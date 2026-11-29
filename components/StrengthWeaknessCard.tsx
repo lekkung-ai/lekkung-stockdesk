@@ -98,7 +98,26 @@ function LeadersPane({ leaders }: { leaders: OvLeaders }) {
   }
   return (
     <>
-      <div className="overflow-x-auto mt-2 -mx-1 px-1">
+      {/* มือถือ: รายการ 2 บรรทัดต่อหุ้น (ตารางกว้างเกินจอ ป้ายจะหลุดขอบ) */}
+      <ul className="md:hidden mt-2 divide-y divide-white/[0.05]">
+        {top.map(r => (
+          <li key={r.t} className="py-2">
+            <div className="flex items-center gap-2 text-[14px]">
+              <Link href={`/stock/${r.t}`} className="font-bold text-white hover:text-[#7dd3fc]">{r.t}</Link>
+              <span className={`text-[12px] font-bold px-1.5 py-0.5 rounded ${r.stage === 'S.Bull' ? 'bg-[#064e3b] text-[#a7f3d0]' : 'bg-[#14532d] text-[#bbf7d0]'}`}>{r.stage ?? '—'}</span>
+              <span className="text-white/55 text-[13px]">RS {r.rs ?? '—'}</span>
+              <span className={`ml-auto tabular-nums ${pctCls(r.chg)}`}>{signedPct(r.chg)}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-1 mt-1 text-[12px] text-white/45">
+              <span>{r.grp ?? '—'} · ห่าง high {signedPct(r.distHigh, 1)}</span>
+              {tagView(r).map(t => (
+                <span key={t.text} title={t.title} className={`font-semibold rounded px-1.5 py-0.5 whitespace-nowrap ${t.cls}`}>{t.text}</span>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden md:block overflow-x-auto mt-2 -mx-1 px-1">
         <table className="w-full min-w-[640px] border-collapse">
           <thead>
             <tr className="text-[12px] text-white/40 text-left">
