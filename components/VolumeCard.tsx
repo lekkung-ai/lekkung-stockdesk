@@ -8,7 +8,8 @@ function formatVolume(v: number): { main: string; unit: string } {
   return { main: v.toLocaleString('th-TH', { maximumFractionDigits: 0 }), unit: 'ล้านบาท' };
 }
 
-export default function VolumeCard({ large = false }: { large?: boolean } = {}) {
+// subline = บรรทัดรองจาก pipeline (overview.json volume.ratio · มูลค่าหุ้นที่ติดตาม เทียบเฉลี่ย 50 วัน) · null = ไม่แสดง
+export default function VolumeCard({ large = false, subline = null }: { large?: boolean; subline?: string | null } = {}) {
   const [value, setValue] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -45,6 +46,7 @@ export default function VolumeCard({ large = false }: { large?: boolean } = {}) 
           <p className={`${subCls} mt-1.5 text-white/20`}>ไม่มีข้อมูล</p>
         </>
       )}
+      {subline && <p className="text-[12px] mt-1.5 text-white/45" data-testid="home-volume-ratio">{subline}</p>}
     </div>
   );
 }

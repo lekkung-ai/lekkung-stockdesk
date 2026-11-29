@@ -1,22 +1,23 @@
 import Link from 'next/link'; // Trigger Vercel Build
 import rawSectorMap from '@/data/scans/sector_map.json';
-import { bangkokParts } from '@/lib/utils';
 import rawStageDefault from '@/data/scans/market_stage.json';
 import rawCombinedDefault from '@/data/scans/combined.json';
 import rawSepaDefault from '@/data/scans/sepa.json';
 import rawKellDefault from '@/data/scans/oliver_kell.json';
 import rawBreakoutDefault from '@/data/scans/breakout.json';
 import rawBreadth from '@/data/scans/breadth.json';
+import rawOverview from '@/data/scans/overview.json';
 import TopRSTable from '@/components/TopRSTable';
 import SetIndexCard from '@/components/SetIndexCard';
 import CapitalEventsCard from '@/components/CapitalEventsCard';
 import VolumeCard from '@/components/VolumeCard';
 import InvestorTypeSection from '@/components/InvestorTypeSection';
-import SectorTodayTable from '@/components/SectorTodayTable';
+import MarketSummaryBar from '@/components/MarketSummaryBar';
+import StrengthWeaknessCard from '@/components/StrengthWeaknessCard';
+import { readOverview, thaiShortDate, volumeRatioText, type ScannerKey } from '@/lib/overviewData';
 import IndexImpactSection from '@/components/IndexImpactSection';
 import { getNewSepaTickers } from '@/lib/newSepaTickers';
 import { rankTopRS } from '@/lib/fundFilter';
-import { readMarketStage } from '@/lib/sepaTier';
 
 interface StageEntry {
   Ticker: string;
@@ -46,8 +47,14 @@ interface SectorMap {
 
 const sectorMap = rawSectorMap as SectorMap;
 
-// สภาพตลาด: ค่าเดียวกับหน้า /breadth และแถบใน /sepa (breadth.json → market_stage)
-const MARKET = readMarketStage(rawBreadth);
+// Overview v2: ไฟสัญญาณ / Strength-Weakness / ผู้นำ / volume ratio / scanner Δ (overview.json จาก data_engine
+// build_overview.py) · อ่านแบบไม่เชื่อ shape — ส่วนไหนเป็น null หน้าแสดง "ยังไม่มีข้อมูล…" (lib/overviewData.ts)
+const OV = readOverview(rawOverview as unknown);
+const OV_AS_OF = thaiShortDate(OV.asOf);
+const OV_VOLUME_LINE = (() => {
+  const t = volumeRatioText(OV.volume?.ratio ?? null);
+  return t ? `${t} · คิดจากหุ้นที่ติดตาม${OV_AS_OF ? ` · ณ ปิด ${OV_AS_OF}` : ''}` : null;
+})();
 
 // % หุ้นเหนือ SMA 50/200: แถวล่าสุดของ breadth.json (สูตรและตัวหารเดียวกับหน้า /breadth)
 interface BreadthMaRow {
@@ -71,14 +78,6 @@ const STAGE_COLORS: Record<string, string> = {
   'Bear': '#ef5350',
   'IPO': '#6b7280', // หุ้นจดทะเบียนใหม่ ข้อมูลยังไม่พอคำนวณ stage
 };
-const THAI_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-function formatThaiDateShort(iso: string | undefined): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '—';
-  const p = bangkokParts(d);
-  return `${p.day} ${THAI_MONTHS_SHORT[p.month - 1]}`;
-}
 
 export default function OverviewPage() {
   const rawStage = rawStageDefault;
@@ -91,7 +90,6 @@ export default function OverviewPage() {
   const _c = rawCombined as ScanEntry[] | { generated_at?: string; data: ScanEntry[] };
   const combinedData: ScanEntry[] = Array.isArray(_c) ? _c : (_c.data ?? []);
   const total = stageData.length;
-  const scanDateLabel = formatThaiDateShort(Array.isArray(_c) ? undefined : _c.generated_at);
 
   // ── Signal counts ─────────────────────────────────────────────────────
   const sepaCount = rawSepa.length;
@@ -160,15 +158,13 @@ export default function OverviewPage() {
     );
   }
 
-  // % of the scanned universe passing the full 8-point Trend Template (sepa.json) — supporting figure only.
-  const sepaPassPct = total > 0 ? (sepaCount / total) * 100 : 0;
 
   const signals = [
-    { label: 'SEPA Pass',      count: sepaCount,     href: '/sepa',         color: '#1D9E75', bg: 'bg-[#1D9E75]/[0.08] border-[#1D9E75]/20 hover:border-[#1D9E75]/40', newCount: newSepaCount },
-    { label: 'Oliver Kell',    count: kellCount,     href: '/kell',         color: '#378ADD', bg: 'bg-[#378ADD]/[0.08] border-[#378ADD]/20 hover:border-[#378ADD]/40', newCount: 0 },
-    { label: 'Breakout Setup', count: breakoutCount, href: '/breakout',     color: '#EF9F27', bg: 'bg-[#EF9F27]/[0.08] border-[#EF9F27]/20 hover:border-[#EF9F27]/40', newCount: 0 },
-    { label: 'Dual Pass',      count: dualPass,      href: '/scanner',      color: '#7F77DD', bg: 'bg-[#7F77DD]/[0.08] border-[#7F77DD]/20 hover:border-[#7F77DD]/40', newCount: 0 },
-    { label: 'Stage 2 (Bull)', count: stage2Count,   href: '/market-stage', color: '#27AE60', bg: 'bg-[#27AE60]/[0.08] border-[#27AE60]/20 hover:border-[#27AE60]/40', newCount: 0 },
+    { key: 'sepa' as ScannerKey, label: 'SEPA Pass',      count: sepaCount,     href: '/sepa',         color: '#1D9E75', bg: 'bg-[#1D9E75]/[0.08] border-[#1D9E75]/20 hover:border-[#1D9E75]/40', newCount: newSepaCount },
+    { key: 'kell' as ScannerKey, label: 'Oliver Kell',    count: kellCount,     href: '/kell',         color: '#378ADD', bg: 'bg-[#378ADD]/[0.08] border-[#378ADD]/20 hover:border-[#378ADD]/40', newCount: 0 },
+    { key: 'breakout' as ScannerKey, label: 'Breakout Setup', count: breakoutCount, href: '/breakout',     color: '#EF9F27', bg: 'bg-[#EF9F27]/[0.08] border-[#EF9F27]/20 hover:border-[#EF9F27]/40', newCount: 0 },
+    { key: 'dual' as ScannerKey, label: 'Dual Pass',      count: dualPass,      href: '/scanner',      color: '#7F77DD', bg: 'bg-[#7F77DD]/[0.08] border-[#7F77DD]/20 hover:border-[#7F77DD]/40', newCount: 0 },
+    { key: 'stage2' as ScannerKey, label: 'Stage 2 (Bull)', count: stage2Count,   href: '/market-stage', color: '#27AE60', bg: 'bg-[#27AE60]/[0.08] border-[#27AE60]/20 hover:border-[#27AE60]/40', newCount: 0 },
   ];
 
   return (
@@ -178,39 +174,14 @@ export default function OverviewPage() {
         <p className="text-[12px] text-white/35 mt-0.5">SET · Universe: {total} stocks</p>
       </div>
 
-      {/* ── 1. Top row: SET Index / Volume / สภาพตลาด (primary), SET50/SET100 (secondary) ── */}
+      {/* ── 0. สรุปตลาด (ไฟสัญญาณ · overview.json) — แทนการ์ด "สภาพตลาด" เดิม ── */}
+      <MarketSummaryBar light={OV.light} asOfLabel={OV_AS_OF} />
+
+      {/* ── 1. Top row: SET Index / Volume (primary), SET50/SET100 (secondary) ── */}
       <div className="space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <SetIndexCard large />
-          <VolumeCard large />
-          <Link
-            href="/breadth"
-            data-testid="home-market-stage"
-            aria-label={MARKET ? `สภาพตลาด: ${MARKET.stage}${MARKET.ddCount != null ? ` · DD 25 วัน: ${MARKET.ddCount}` : ''}` : 'สภาพตลาด: —'}
-            className="relative block bg-[#13161e] border border-white/[0.07] hover:border-white/20 rounded-xl p-6 transition-colors"
-          >
-            <span
-              className="absolute top-2.5 right-3 text-[9.5px] text-white/20 tabular-nums"
-              title="ข้อมูล scan (SEPA/Stage/RS ฯลฯ) อัปเดตล่าสุดวันนี้"
-            >
-              scan ณ {scanDateLabel}
-            </span>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-white/35 mb-1.5">สภาพตลาด</p>
-            <p
-              className={`text-[36px] font-bold leading-none ${MARKET?.caution ? 'text-[#EF9F27]' : 'text-white/85'}`}
-              data-testid="home-market-stage-label"
-            >
-              {MARKET?.stage ?? '—'}
-            </p>
-            {MARKET?.ddCount != null && (
-              <p className={`text-[14px] mt-1.5 ${MARKET.caution ? 'text-[#EF9F27]/80' : 'text-white/50'}`}>
-                DD 25 วัน: <span className="tabular-nums font-semibold" data-testid="home-market-stage-dd">{MARKET.ddCount}</span>
-              </p>
-            )}
-            <p className="text-[12px] mt-1 text-white/35 tabular-nums">
-              หุ้นผ่าน SEPA {sepaPassPct.toFixed(1)}% ({sepaCount}/{total})
-            </p>
-          </Link>
+          <VolumeCard large subline={OV_VOLUME_LINE} />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] gap-3 items-stretch">
           <div className="grid grid-cols-2 gap-3">
@@ -229,8 +200,8 @@ export default function OverviewPage() {
         <InvestorTypeSection />
       </div>
 
-      {/* ── 4. Sector วันนี้ (market-cap weighted, per market) ── */}
-      <SectorTodayTable scanDateLabel={scanDateLabel} />
+      {/* ── 4. Strength / Weakness / ผู้นำ (ปิดตลาด · overview.json) — แทน "Sector วันนี้" (แบบสดอยู่ที่ Sector Map) ── */}
+      <StrengthWeaknessCard groups={OV.groups} leaders={OV.leaders} asOfLabel={OV_AS_OF} />
 
       {/* ── 5. Market Structure (SMA Breadth + Stage Distribution + Sector Breadth) ── */}
       <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-5 space-y-6">
@@ -297,7 +268,12 @@ export default function OverviewPage() {
 
       {/* ── 6. Scanner Signal Summary ── */}
       <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-white/25 mb-3">Scanner Signals</p>
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-white/25 mb-3">
+          Scanner Signals
+          {Object.values(OV.scannerDelta).some(v => v != null) && (
+            <span className="normal-case tracking-normal font-normal text-[12px] text-white/35"> · เทียบสแกนวันทำการก่อนหน้า</span>
+          )}
+        </p>
         <div className="flex flex-wrap gap-2 md:flex-nowrap md:overflow-x-auto md:pb-1 md:-mx-4 md:px-4 lg:mx-0 lg:px-0 md:scrollbar-none">
           {signals.map(sig => (
             <Link
@@ -305,8 +281,18 @@ export default function OverviewPage() {
               href={sig.href}
               className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl border transition-all flex-shrink-0 ${sig.bg}`}
             >
-              <span className="text-[22px] font-bold tabular-nums leading-none" style={{ color: sig.color }}>
-                {sig.count}
+              <span className="flex flex-col items-start">
+                <span className="text-[22px] font-bold tabular-nums leading-none" style={{ color: sig.color }}>
+                  {sig.count}
+                </span>
+                {OV.scannerDelta[sig.key] != null && (
+                  <span
+                    className={`text-[12px] font-semibold tabular-nums mt-0.5 ${(OV.scannerDelta[sig.key] ?? 0) > 0 ? 'text-[#86efac]' : (OV.scannerDelta[sig.key] ?? 0) < 0 ? 'text-[#fca5a5]' : 'text-white/35'}`}
+                    data-testid={`home-signal-delta-${sig.key}`}
+                  >
+                    {(OV.scannerDelta[sig.key] ?? 0) > 0 ? '+' : (OV.scannerDelta[sig.key] ?? 0) < 0 ? '−' : ''}{Math.abs(OV.scannerDelta[sig.key] ?? 0)}
+                  </span>
+                )}
               </span>
               <span className="text-[11px] font-medium text-white/55 whitespace-nowrap">
                 {sig.label}
