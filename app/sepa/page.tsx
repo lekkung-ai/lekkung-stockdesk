@@ -34,6 +34,8 @@ import ReportCardBar from '@/components/ReportCardBar';
 import ReportCardButton from '@/components/ReportCardButton';
 import { sepaCompositeScore } from '@/lib/compositeScore';
 import rawBreadth from '@/data/scans/breadth.json';
+import rawBearLeaders from '@/data/scans/rs7_bear_leaders.json';
+import { badgeNote, badgeText, badgeTitle, readBearLeaders, sortBadgeFirst } from '@/lib/rs7BearLeaders';
 import NewsFlagBadges from '@/components/NewsFlagBadges';
 import {
   tierOf, inTier, parseTierFilter, vcpFootprint, vcpTooltip, isVolumeDry, toNum, compareNullLast, readMarketStage,
@@ -218,6 +220,9 @@ export default function SepaPage() {
   );
 }
 
+// ป้าย "ผู้นำตอนตลาดลง" (rs7_bear_leaders.json · อ่านแบบตรวจทีละฟิลด์ — window = null / ไม่มีไฟล์ = ไม่มีป้าย)
+const BEAR = readBearLeaders(rawBearLeaders as unknown);
+
 function SepaContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -341,6 +346,8 @@ function SepaContent() {
             return total(b.Ticker) - total(a.Ticker) || b.RS_Rating - a.RS_Rating;
         }
       });
+      // ลำดับเริ่มต้น (composite): ผู้นำตอนตลาดลงขึ้นก่อน (days มาก→น้อย) แล้วคงลำดับเดิม · เลือกโหมดอื่น/กดหัวคอลัมน์ = ไม่แตะ
+      if (sortMode === 'composite') sortBadgeFirst(result, BEAR, r => r.Ticker);
     }
     return result;
   }, [preLiq, liq, tier, sortConfig, sortMode]);
@@ -462,6 +469,9 @@ function SepaContent() {
       ) : (
       <div className="space-y-4">
       <MarketStageStrip />
+      {BEAR && sepaData.some(s => BEAR.badges.has(s.Ticker.toUpperCase())) && (
+        <p className="text-[13px] text-white/55" data-testid="sepa-bear-note">{badgeNote(BEAR)}</p>
+      )}
       <MobileScanProgress shown={visibleCount} total={totalCount} />
       <TableWrap>
         <thead className="border-b border-white/[0.06] bg-white/[0.015]">
@@ -503,6 +513,15 @@ function SepaContent() {
                       <TierBadge tier={TIERS.get(s.Ticker)} />
                       <FundamentalBadge pass={s.Fundamental_Pass} />
                       {newSet.has(s.Ticker) && <NewBadge />}
+                      {BEAR?.badges.has(s.Ticker.toUpperCase()) && (
+                        <span
+                          className="ml-1.5 inline-block align-middle text-[12px] font-semibold px-1.5 py-0.5 rounded-md bg-[#e76624]/15 text-[#fdba74] border border-[#e76624]/35 whitespace-nowrap"
+                          title={badgeTitle(BEAR.badges.get(s.Ticker.toUpperCase())!, BEAR)}
+                          data-testid="sepa-bear-badge"
+                        >
+                          {badgeText(BEAR.badges.get(s.Ticker.toUpperCase())!, BEAR)}
+                        </span>
+                      )}
                       <NewsFlagBadges ticker={s.Ticker} className="ml-1.5" />
                     </div>
                     <AddMyStockButton ticker={s.Ticker} />
