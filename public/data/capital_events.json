@@ -1,72 +1,27 @@
 {
- "generated_at": "2026-11-28T21:02:13+07:00",
- "as_of": "2026-11-28",
+ "generated_at": "2026-11-29T09:02:01+07:00",
+ "as_of": "2026-11-29",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 40,
+   "headlines": 38,
    "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
-   "ok": false
+   "ok": true
   },
   "requests": 4
  },
  "counts": {
-  "board": 14,
-  "ro_result": 3,
-  "listing": 16
+  "listing": 16,
+  "board": 13,
+  "ro_result": 2,
+  "XR": 6,
+  "XW": 6
  },
- "warnings": [
-  "settrade x-calendar failed: HTTP Error 502: Bad Gateway - XR/XW empty this run"
- ],
+ "warnings": [],
  "events": [
-  {
-   "id": "BOARD:TL:107241601",
-   "kind": "board",
-   "ticker": "TL",
-   "date": "2026-10-29",
-   "tags": [
-    "PP",
-    "RO"
-   ],
-   "title": "แจ้งมติที่ประชุมคณะกรรมการ เรื่อง การเข้าลงทุนในบริษัท เซเว่นโซลูชั่น จำกัด การเพิ่มทุน จัดสรรหุ้นเพิ่มทุนให้แก่ผู้ถือหุ้นเดิมตามสัดส่วน (Right Offering) และบุคคลในวงจำกัด (Private Placement) และการกำหนดวันประชุม EGM ครั้งที่ 2/2569 (แก้ไข)",
-   "origin": {
-    "source": "set-news",
-    "news_id": "107241601",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107241601&symbol=TL"
-   }
-  },
-  {
-   "id": "RORES:WAVE:107245401",
-   "kind": "ro_result",
-   "ticker": "WAVE",
-   "date": "2026-10-29",
-   "news_id": "107245401",
-   "report_date": "2026-10-29",
-   "security": "หุ้นสามัญ",
-   "offered_to": "ผู้ถือหุ้นสามัญทั้งหมด",
-   "ratio": {
-    "a": 3.0,
-    "b": 1.0
-   },
-   "price": 0.04,
-   "subscription": [
-    "2026-10-14",
-    "2026-10-21"
-   ],
-   "allotted": 3820979033,
-   "sold": 1611111190,
-   "left": 2209867843,
-   "proceeds": 64444447.6,
-   "take_up_pct": 42.16,
-   "origin": {
-    "source": "set-news",
-    "news_id": "107245401",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107245401&symbol=WAVE"
-   }
-  },
   {
    "id": "LIST:PRECHA:2026-11-03:107279201",
    "kind": "listing",
@@ -140,10 +95,11 @@
     "pdf": "https://weblink.set.or.th/dat/news/202611/0397NWS021120260800040680T.pdf"
    },
    "result": {
-    "news_id": "107245401",
+    "news_id": null,
     "allotted": 3820979033,
     "sold": 1611111190,
-    "take_up_pct": 42.16
+    "take_up_pct": 42.16,
+    "from": "listing÷ratio"
    }
   },
   {
@@ -584,6 +540,97 @@
    }
   },
   {
+   "id": "XR:BTW:2026-11-19",
+   "kind": "XR",
+   "ticker": "BTW",
+   "date": "2026-11-19",
+   "record_date": "2026-11-20",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": 2.0,
+    "new": 3.0,
+    "text": "2 : 3"
+   },
+   "price": 0.05,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 1134000000,
+   "shares": {
+    "old": 756000000,
+    "new": 1134000000,
+    "basis": "max"
+   },
+   "linked": [
+    "XW:BTW:2026-11-19",
+    "XW:BTW:2026-11-19#2"
+   ],
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XW:BTW:2026-11-19",
+   "kind": "XW",
+   "ticker": "BTW",
+   "date": "2026-11-19",
+   "record_date": "2026-11-20",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": 1.0,
+    "new": 12100.0,
+    "text": "1 : 12,100"
+   },
+   "price": null,
+   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
+   "allot_share": 363000000,
+   "shares": {
+    "old": 30000,
+    "new": 363000000,
+    "basis": "max"
+   },
+   "linked": [
+    "XR:BTW:2026-11-19"
+   ],
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XW:BTW:2026-11-19#2",
+   "kind": "XW",
+   "ticker": "BTW",
+   "date": "2026-11-19",
+   "record_date": "2026-11-20",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": 2.0,
+    "new": 1.0,
+    "text": "2 : 1"
+   },
+   "price": null,
+   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
+   "allot_share": 567000000,
+   "shares": {
+    "old": 1134000000,
+    "new": 567000000,
+    "basis": "max"
+   },
+   "linked": [
+    "XR:BTW:2026-11-19"
+   ],
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
    "id": "BOARD:SOLAR:108196601",
    "kind": "board",
    "ticker": "SOLAR",
@@ -596,6 +643,66 @@
     "source": "set-news",
     "news_id": "108196601",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108196601&symbol=SOLAR"
+   }
+  },
+  {
+   "id": "XR:TWZ:2026-11-20",
+   "kind": "XR",
+   "ticker": "TWZ",
+   "date": "2026-11-20",
+   "record_date": "2026-11-23",
+   "subscription": {
+    "begin": "2027-01-25",
+    "end": "2027-01-29"
+   },
+   "ratio": {
+    "old": 8.0,
+    "new": 3.0,
+    "text": "8 : 3"
+   },
+   "price": 0.01,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 7447841817,
+   "shares": {
+    "old": 19860911512,
+    "new": 7447841817,
+    "basis": "max"
+   },
+   "linked": [
+    "XW:TWZ:2026-11-20"
+   ],
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XW:TWZ:2026-11-20",
+   "kind": "XW",
+   "ticker": "TWZ",
+   "date": "2026-11-20",
+   "record_date": "2026-11-23",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": 2.0,
+    "new": 1.0,
+    "text": "2 : 1"
+   },
+   "price": null,
+   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
+   "allot_share": 3723920909,
+   "shares": {
+    "old": 7447841818,
+    "new": 3723920909,
+    "basis": "max"
+   },
+   "linked": [
+    "XR:TWZ:2026-11-20"
+   ],
+   "origin": {
+    "source": "settrade-calendar"
    }
   },
   {
@@ -756,6 +863,66 @@
    }
   },
   {
+   "id": "XR:META:2026-11-24",
+   "kind": "XR",
+   "ticker": "META",
+   "date": "2026-11-24",
+   "record_date": "2026-11-25",
+   "subscription": {
+    "begin": "2026-12-09",
+    "end": "2026-12-18"
+   },
+   "ratio": {
+    "old": 1.0,
+    "new": 33.0,
+    "text": "1 : 33"
+   },
+   "price": 0.1127,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 2440800120,
+   "shares": {
+    "old": 73963640,
+    "new": 2440800120,
+    "basis": "max"
+   },
+   "linked": [
+    "XW:META:2026-11-24"
+   ],
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XW:META:2026-11-24",
+   "kind": "XW",
+   "ticker": "META",
+   "date": "2026-11-24",
+   "record_date": "2026-11-25",
+   "subscription": {
+    "begin": "2026-12-09",
+    "end": "2026-12-18"
+   },
+   "ratio": {
+    "old": 33.0,
+    "new": 10.0,
+    "text": "33 : 10"
+   },
+   "price": null,
+   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
+   "allot_share": 739636400,
+   "shares": {
+    "old": 2440800120,
+    "new": 739636400,
+    "basis": "max"
+   },
+   "linked": [
+    "XR:META:2026-11-24"
+   ],
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
    "id": "BOARD:SOLAR:108255101",
    "kind": "board",
    "ticker": "SOLAR",
@@ -829,6 +996,34 @@
    }
   },
   {
+   "id": "XR:SOLAR:2026-11-26",
+   "kind": "XR",
+   "ticker": "SOLAR",
+   "date": "2026-11-26",
+   "record_date": "2026-11-27",
+   "subscription": {
+    "begin": "2026-12-18",
+    "end": "2026-12-24"
+   },
+   "ratio": {
+    "old": 5.500003,
+    "new": 1.0,
+    "text": "5.500003 : 1"
+   },
+   "price": 0.32,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 261424000,
+   "shares": {
+    "old": 1437832784,
+    "new": 261424000,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
    "id": "LIST:AJA:2026-11-27:108287801",
    "kind": "listing",
    "ticker": "AJA",
@@ -861,6 +1056,34 @@
    }
   },
   {
+   "id": "XR:B52:2026-11-27",
+   "kind": "XR",
+   "ticker": "B52",
+   "date": "2026-11-27",
+   "record_date": "2026-11-30",
+   "subscription": {
+    "begin": "2027-01-15",
+    "end": "2027-01-21"
+   },
+   "ratio": {
+    "old": 2.0,
+    "new": 3.0,
+    "text": "2 : 3"
+   },
+   "price": 0.15,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 1509420294,
+   "shares": {
+    "old": 1006280196,
+    "new": 1509420294,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
    "id": "LIST:B:2026-11-30:108306601",
    "kind": "listing",
    "ticker": "B",
@@ -890,6 +1113,90 @@
     "news_id": "108306601",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108306601&symbol=B",
     "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS271120260808049280T.pdf"
+   }
+  },
+  {
+   "id": "XW:KGEN:2026-12-15",
+   "kind": "XW",
+   "ticker": "KGEN",
+   "date": "2026-12-15",
+   "record_date": "2026-12-17",
+   "subscription": {
+    "begin": "2027-01-12",
+    "end": "2027-01-18"
+   },
+   "ratio": {
+    "old": 5.0,
+    "new": 1.0,
+    "text": "5 : 1"
+   },
+   "price": 0.05,
+   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
+   "allot_share": 548316763,
+   "shares": {
+    "old": 2741583815,
+    "new": 548316763,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XR:NOBLE:2026-12-29",
+   "kind": "XR",
+   "ticker": "NOBLE",
+   "date": "2026-12-29",
+   "record_date": "2026-12-30",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": 2.29,
+    "new": 1.0,
+    "text": "2.29 : 1"
+   },
+   "price": null,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 597997245,
+   "shares": {
+    "old": 1369413691,
+    "new": 597997245,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XW:JAK:2027-01-07",
+   "kind": "XW",
+   "ticker": "JAK",
+   "date": "2027-01-07",
+   "record_date": "2027-01-08",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": 3.2,
+    "new": 1.0,
+    "text": "3.2 : 1"
+   },
+   "price": null,
+   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
+   "allot_share": 100000000,
+   "shares": {
+    "old": 320000000,
+    "new": 100000000,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
    }
   }
  ],
