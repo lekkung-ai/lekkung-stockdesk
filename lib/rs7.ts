@@ -2,6 +2,8 @@
 // data-engine tools/scanner/scan_rs7.py เขียนไฟล์นี้ · เกณฑ์ตัวเลขทั้งหมดมาจาก config{} ในไฟล์ (ไม่พิมพ์ซ้ำในโค้ด)
 // ตัวโหลดไฟล์ (fs) อยู่ที่ lib/rs7Data.ts
 
+import { isSetTradingDay } from './setHolidays';
+
 export type Rs7Config = Record<string, unknown>;
 
 export interface Rs7Pattern { id: number; key: string; status: string }
@@ -60,7 +62,8 @@ export interface Rs7SeriesRow {
   set_close: number;
   phase: string; // 'A' | 'B' | 'C' | '-'
   n1: number; n2: number; n3: number;
-  n_sectors_123: number;
+  /** จำนวนกลุ่มของหุ้นแบบ 1–3 ต่อวัน · null = ไฟล์ไม่มีฟิลด์นี้ (กราฟไม่แสดงชั้น "มาจากกี่กลุ่ม") */
+  n_sectors_123: number | null;
   n_all: number;
 }
 
@@ -133,7 +136,7 @@ function parseSeriesRow(r: unknown): Rs7SeriesRow | null {
   return {
     date: r.date, set_close: r.set_close as number, phase: str(r.phase) ?? '-',
     n1: num(r.n1) ?? 0, n2: num(r.n2) ?? 0, n3: num(r.n3) ?? 0,
-    n_sectors_123: num(r.n_sectors_123) ?? 0, n_all: num(r.n_all) ?? 0,
+    n_sectors_123: num(r.n_sectors_123), n_all: num(r.n_all) ?? 0,
   };
 }
 
@@ -383,4 +386,22 @@ export const CHART_RANGES: { key: ChartRange; label: string; bars: number }[] = 
 export const DEFAULT_CHART_RANGE: ChartRange = '6m';
 export const chartBars = (r: ChartRange): number => CHART_RANGES.find(x => x.key === r)?.bars ?? 126;
 export const SERIES_COLORS = { n1: '#338ced', n2: '#e76624', n3: '#00a888' } as const;
+/** ชั้นที่ 3 ของกราฟ "มาจากกี่กลุ่ม" (ข้อมูลประกอบ ไม่ใช่สัญญาณ): แท่ง ≥ SECTOR_CLUSTER_MIN กลุ่ม = สีส้ม อื่น ๆ = เทา */
+export const SECTOR_CLUSTER_MIN = 3;
+export const SECTOR_BAR = { hot: '#e76624', base: '#6b7280' } as const;
+/** ซีรีส์มีฟิลด์ n_sectors_123 อย่างน้อย 1 แถวไหม (ไม่มี = ไม่แสดงชั้นที่ 3) */
+export const hasSectorSeries = (series: Rs7SeriesRow[]): boolean => series.some(r => r.n_sectors_123 != null);
+
+/** วันที่เท่าไรของช่วงปัจจุบัน = จำนวนวันทำการ SET ตั้งแต่ since ถึง date (รวมทั้งสองวัน) · ข้อมูลไม่พอ → null */
+export function phaseDayNumber(since: string | null, date: string | null): number | null {
+  const ok = (x: string | null): x is string => !!x && /^\d{4}-\d{2}-\d{2}$/.test(x);
+  if (!ok(since) || !ok(date) || since > date) return null;
+  let n = 0;
+  const d = new Date(since + 'T00:00:00Z');
+  const end = new Date(date + 'T00:00:00Z');
+  for (let i = 0; d <= end && i < 800; i++, d.setUTCDate(d.getUTCDate() + 1)) {
+    if (isSetTradingDay(d.toISOString().slice(0, 10))) n++;
+  }
+  return n;
+}
 export const PHASE_BAND: Record<'A' | 'B', string> = { A: 'rgba(239,68,68,0.16)', B: 'rgba(245,158,11,0.16)' };

@@ -166,3 +166,23 @@ describe('parseRs7 / fallback', () => {
     expect(d!.patternNames[3]).toBe('Confirming');
   });
 });
+
+describe('phaseDayNumber / ชั้นกลุ่ม', () => {
+  it('นับวันทำการของช่วง (ข้ามเสาร์–อาทิตย์ + วันหยุด)', async () => {
+    const { phaseDayNumber } = await import('./rs7');
+    expect(phaseDayNumber('2026-11-02', '2026-11-27')).toBe(20);
+    expect(phaseDayNumber('2026-11-27', '2026-11-27')).toBe(1);
+    expect(phaseDayNumber('2026-12-04', '2026-12-08')).toBe(2); // ศ. + อ. (ข้าม ส.-อา. + ชดเชย 7 ธ.ค.)
+    expect(phaseDayNumber(null, '2026-11-27')).toBeNull();
+    expect(phaseDayNumber('2026-11-28', '2026-11-27')).toBeNull();
+  });
+  it('n_sectors_123 ไม่มีในไฟล์ → null · hasSectorSeries เป็น false', async () => {
+    const { hasSectorSeries } = await import('./rs7');
+    const row = { date: '2026-11-27', set_close: 1, phase: 'A', n1: 1, n2: 0, n3: 0, n_all: 1 };
+    const d = parseRs7({ as_of: '2026-11-27', config: {}, stocks: [], series: [row, { ...row, date: '2026-11-26', n_sectors_123: 2 }] })!;
+    expect(d.series[0].n_sectors_123).toBeNull();
+    expect(d.series[1].n_sectors_123).toBe(2);
+    expect(hasSectorSeries(d.series)).toBe(true);
+    expect(hasSectorSeries([d.series[0]])).toBe(false);
+  });
+});
