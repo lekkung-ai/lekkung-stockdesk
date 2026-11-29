@@ -1,5 +1,4 @@
 import Link from 'next/link'; // Trigger Vercel Build
-import rawSectorMap from '@/data/scans/sector_map.json';
 import rawStageDefault from '@/data/scans/market_stage.json';
 import rawCombinedDefault from '@/data/scans/combined.json';
 import rawSepaDefault from '@/data/scans/sepa.json';
@@ -7,7 +6,6 @@ import rawKellDefault from '@/data/scans/oliver_kell.json';
 import rawBreakoutDefault from '@/data/scans/breakout.json';
 import rawBreadth from '@/data/scans/breadth.json';
 import rawOverview from '@/data/scans/overview.json';
-import TopRSTable from '@/components/TopRSTable';
 import SetIndexCard from '@/components/SetIndexCard';
 import CapitalEventsCard from '@/components/CapitalEventsCard';
 import VolumeCard from '@/components/VolumeCard';
@@ -17,7 +15,6 @@ import StrengthWeaknessCard from '@/components/StrengthWeaknessCard';
 import { readOverview, thaiShortDate, volumeRatioText, type ScannerKey } from '@/lib/overviewData';
 import IndexImpactSection from '@/components/IndexImpactSection';
 import { getNewSepaTickers } from '@/lib/newSepaTickers';
-import { rankTopRS } from '@/lib/fundFilter';
 
 interface StageEntry {
   Ticker: string;
@@ -40,13 +37,6 @@ interface ScanEntry {
   kell: boolean;
   breakout: boolean;
 }
-interface SectorMap {
-  sectors: unknown[];
-  ticker_to_sector: Record<string, { sector: string; subsector: string }>;
-}
-
-const sectorMap = rawSectorMap as SectorMap;
-
 // Overview v2: ไฟสัญญาณ / Strength-Weakness / ผู้นำ / volume ratio / scanner Δ (overview.json จาก data_engine
 // build_overview.py) · อ่านแบบไม่เชื่อ shape — ส่วนไหนเป็น null หน้าแสดง "ยังไม่มีข้อมูล…" (lib/overviewData.ts)
 const OV = readOverview(rawOverview as unknown);
@@ -124,39 +114,9 @@ export default function OverviewPage() {
     color: STAGE_COLORS[st] ?? '#6b7280',
   }));
 
-  // ── Top RS ────────────────────────────────────────────────────────────
-  const stageMap = new Map(stageData.map(s => [s.Ticker, s.Stage]));
-  const combinedMap = new Map(combinedData.map(s => [s.ticker, s]));
   // scan closes for the capital-events card (ticker → price; the card computes everything else)
   const capitalPrices: Record<string, number> = {};
   for (const s of combinedData) if (typeof s.price === 'number' && s.price > 0) capitalPrices[s.ticker] = s.price;
-  // rs_score มาก→น้อย · เท่ากันใช้ RS_Raw · กองทุนไม่ติดอันดับ (lib/fundFilter.rankTopRS)
-  const topRS = rankTopRS(combinedData, 10);
-
-  const topRSMissingSector: string[] = [];
-  const topRSRows = topRS.map(entry => {
-    const sector = sectorMap.ticker_to_sector[entry.ticker]?.sector ?? null;
-    if (!sector) topRSMissingSector.push(entry.ticker);
-    return {
-      ticker: entry.ticker,
-      sector,
-      rsScore: entry.rs_score as number, // rankTopRS กรอง null ออกแล้ว
-      rsRaw: entry.RS_Raw ?? null,
-      stage: stageMap.get(entry.ticker) ?? entry.stage,
-      signals: {
-        sepa: combinedMap.get(entry.ticker)?.sepa ?? false,
-        kell: combinedMap.get(entry.ticker)?.kell ?? false,
-        breakout: combinedMap.get(entry.ticker)?.breakout ?? false,
-        combo: combinedMap.get(entry.ticker)?.combo_score ?? 0,
-        isNew: newSepaTickers.has(entry.ticker),
-      },
-    };
-  });
-  if (topRSMissingSector.length > 0) {
-    console.warn(
-      `[Overview] ${topRSMissingSector.length} Top RS ticker(s) have no sector_map.json mapping: ${topRSMissingSector.join(', ')}`
-    );
-  }
 
 
   const signals = [
@@ -305,14 +265,6 @@ export default function OverviewPage() {
         </div>
       </div>
 
-      {/* ── 7. Top RS Leaders ── */}
-      <div className="bg-[#13161e] border border-white/[0.07] rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-white/[0.06]">
-          <h2 className="text-[13px] font-semibold text-white">Top RS Leaders</h2>
-          <p className="text-[11px] text-white/30 mt-0.5">10 หุ้น RS Score สูงสุด</p>
-        </div>
-        <TopRSTable rows={topRSRows} />
-      </div>
     </div>
   );
 }
