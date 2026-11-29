@@ -7,7 +7,7 @@ import { breadthConfig } from '@/lib/breadthData';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
   GROUP_RANK, PHASE_INFO, STATUS_MEANING, actionSentence, cfgNum, cfgPair, filterStocks, fmtCfgPct, fmtPct, fmtPrice,
-  patternAvailability, patternCounts, patternName, phaseCondition, phaseKey, phaseNotes, sortStocks, statusGroup,
+  patternAvailability, patternCounts, patternName, phaseCondition, phaseDayNumber, phaseKey, phaseNotes, sortStocks, statusGroup,
   type PhaseKey, type Rs7Data, type Rs7Pattern, type Rs7Stock, type StatusGroup,
 } from '@/lib/rs7';
 import Rs7Chart from './Rs7Chart';
@@ -115,6 +115,11 @@ function PhaseCard({ data }: { data: Rs7Data }) {
   const info = PHASE_INFO[key];
   const style = PHASE_STYLE[key];
   const f = p.last_ftd;
+  const counts = patternCounts(data.stocks);
+  // วันที่ N ของช่วง X = จำนวนวันทำการ SET ตั้งแต่ phase.since ถึงวันของข้อมูล (lib/setHolidays) · ไม่อยู่ช่วง A/B/C ไม่แสดง
+  const dayNo = key === 'neutral' ? null : phaseDayNumber(p.since, p.date ?? data.asOf);
+  const inPhase = info.look;
+  const outPhase = [1, 2, 3, 4, 5, 6, 7].filter(id => !inPhase.includes(id));
   return (
     <section className={`${CARD} p-4`} data-testid="rs7-phase" data-phase={key}>
       <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
@@ -123,6 +128,11 @@ function PhaseCard({ data }: { data: Rs7Data }) {
           <div className={`mt-0.5 text-[24px] font-bold ${style.name}`}>
             {key === 'neutral' ? info.name : `${info.letter} · ${info.name}`}
           </div>
+          {dayNo != null && (
+            <div className="mt-0.5 text-[14px] font-semibold text-white/85" data-testid="rs7-phase-day">
+              วันที่ {dayNo} ของช่วง {info.letter} (เริ่ม {formatShortThaiDate(p.since ?? '')})
+            </div>
+          )}
           <div className="mt-1 text-[15px] text-white">{info.sentence}</div>
           <div className="mt-0.5 text-[13px] text-white/55">{phaseCondition(key, data.config)}</div>
           <div className="mt-3 flex flex-wrap gap-x-7 gap-y-3">
@@ -156,17 +166,28 @@ function PhaseCard({ data }: { data: Rs7Data }) {
           </div>
           <div className="mt-2.5 rounded-lg bg-[#1a1e29] px-3 py-2.5 text-[14px] text-white/85">
             <span className="text-white/50">ช่วงนี้หาแบบ </span>
-            {info.look.map(id => (
-              <span key={id} className="inline-block mr-1.5 px-2 rounded-md bg-white/10 font-semibold text-white">
-                {id} {patternName(data, id)}
+            {inPhase.map(id => (
+              <span key={id} className="inline-block mr-1.5 px-2 rounded-md bg-white/10 font-semibold text-white" data-testid={`rs7-phase-chip-${id}`}>
+                {id} {patternName(data, id)} <b className="tabular-nums text-[#7dd3fc]">{counts[id]?.total ?? 0}</b> ตัว
               </span>
             ))}
+            <div className="mt-1.5 text-[13px] text-white/35" data-testid="rs7-phase-out">
+              <span>ไม่ใช่ช่วงนี้: </span>
+              {outPhase.map(id => (
+                <span key={id} className="inline-block mr-1.5 px-1.5 rounded-md bg-white/[0.04]">
+                  {id} {patternName(data, id)} <span className="tabular-nums">{counts[id]?.total ?? 0}</span>
+                </span>
+              ))}
+            </div>
             <div className="mt-1.5"><span className="text-white/50">ควรทำ: </span>{info.doText}</div>
           </div>
         </div>
       </div>
       <div className="mt-3 space-y-0.5 text-[13px] text-white/45" data-testid="rs7-phase-notes">
         {phaseNotes(key).map(t => <div key={t}>{t}</div>)}
+        <div>
+          ขนาดพอร์ต → <Link href="/" className="text-[#7dd3fc] hover:underline" data-testid="rs7-size-link">ไฟสัญญาณหน้า Overview</Link>
+        </div>
       </div>
     </section>
   );
