@@ -15,6 +15,7 @@ import StrengthWeaknessCard from '@/components/StrengthWeaknessCard';
 import { readOverview, thaiShortDate, volumeRatioText, type ScannerKey } from '@/lib/overviewData';
 import IndexImpactSection from '@/components/IndexImpactSection';
 import { getNewSepaTickers } from '@/lib/newSepaTickers';
+import { bangkokDateKey } from '@/lib/utils';
 
 interface StageEntry {
   Ticker: string;
@@ -92,7 +93,9 @@ export default function OverviewPage() {
   // recent saved history snapshot. Empty set (no crash) if there's no prior
   // snapshot to compare against.
   const newSepaTickers = getNewSepaTickers(
-    rawSepa.map(r => r.Ticker).filter((t): t is string => !!t)
+    rawSepa.map(r => r.Ticker).filter((t): t is string => !!t),
+    // วันของสแกน (combined.json generated_at เวลาไทย) → เทียบกับวันทำการก่อนหน้า
+    Array.isArray(_c) || !_c.generated_at ? null : bangkokDateKey(new Date(_c.generated_at)),
   );
   const newSepaCount = newSepaTickers.size;
 
