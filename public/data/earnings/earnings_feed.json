@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-27T18:12:56.693465+07:00",
+  "generatedAt": "2026-11-30T18:12:29.253698+07:00",
   "windowDays": 45,
   "universeSize": 910,
   "buckets": {
     "profit_growth": {
       "label": "กำไรโต",
-      "count": 359,
+      "count": 358,
       "top3": [
         {
           "ticker": "RPC",
@@ -77,7 +77,7 @@
     },
     "loss_worse": {
       "label": "ขาดทุน-แย่ลง",
-      "count": 142,
+      "count": 141,
       "top3": [
         {
           "ticker": "FANCY",
@@ -105,7 +105,7 @@
       "sector": "Property",
       "subsector": "Property Development",
       "market": "SET",
-      "announceDate": "2026-11-27T08:11:57+07:00",
+      "announceDate": "2026-11-27T08:11:00+07:00",
       "quarter": "ประจำปี 2569",
       "periodEnd": "30 กันยายน 2569",
       "netProfit": -181215950.0,
@@ -155,7 +155,7 @@
       "reason": "",
       "reason_source": "none",
       "gap_pct": 0.0,
-      "drift_d1_pct": null,
+      "drift_d1_pct": 0.0,
       "drift_d2_pct": null,
       "drift_d5_pct": null,
       "price_path": {
@@ -167,6 +167,7 @@
           0.0
         ],
         "post": [
+          0.0,
           0.0
         ]
       }
@@ -226,7 +227,7 @@
       "reason": "",
       "reason_source": "none",
       "gap_pct": 0.53,
-      "drift_d1_pct": null,
+      "drift_d1_pct": 1.6,
       "drift_d2_pct": null,
       "drift_d5_pct": null,
       "price_path": {
@@ -238,7 +239,8 @@
           0.0
         ],
         "post": [
-          0.53
+          0.53,
+          1.6
         ]
       }
     },
@@ -297,7 +299,7 @@
       "reason": "โดยมีแรงขับเคลื่อนสำคัญจากการลงทุนด้านปัญญาประดิษฐ์ (AI) และศูนย์ข้อมูล (Data Center) ซึ่งช่วยหนุนการผลิตและการส่งออกสินค้าอิเล็กทรอนิกส์ โดยเฉพาะในเอเชีย ขณะที่มาตรการภาษีนำเข้าของสหรัฐฯ เพิ่มต้นทุนและความไม่แน่นอนให้กับการค้าโลก",
       "reason_source": "mda_extract",
       "gap_pct": 0.0,
-      "drift_d1_pct": null,
+      "drift_d1_pct": 0.0,
       "drift_d2_pct": null,
       "drift_d5_pct": null,
       "price_path": {
@@ -309,6 +311,7 @@
           0.0
         ],
         "post": [
+          0.0,
           0.0
         ]
       }
@@ -347,7 +350,7 @@
       "reason": "",
       "reason_source": "none",
       "gap_pct": 0.0,
-      "drift_d1_pct": null,
+      "drift_d1_pct": 0.57,
       "drift_d2_pct": null,
       "drift_d5_pct": null,
       "price_path": {
@@ -359,7 +362,8 @@
           0.0
         ],
         "post": [
-          0.0
+          0.0,
+          0.57
         ]
       }
     },
@@ -418,7 +422,7 @@
       "reason": "",
       "reason_source": "none",
       "gap_pct": 2.3,
-      "drift_d1_pct": null,
+      "drift_d1_pct": 4.28,
       "drift_d2_pct": null,
       "drift_d5_pct": null,
       "price_path": {
@@ -430,7 +434,8 @@
           0.0
         ],
         "post": [
-          2.3
+          2.3,
+          4.28
         ]
       }
     },
@@ -482,7 +487,8 @@
         "post": [
           0.0,
           0.0,
-          0.39
+          0.39,
+          1.16
         ]
       }
     },
@@ -556,7 +562,8 @@
           0.0,
           -6.25,
           -8.75,
-          -7.92
+          -7.92,
+          -5.42
         ]
       }
     },
@@ -617,7 +624,7 @@
       "gap_pct": 0.0,
       "drift_d1_pct": -20.0,
       "drift_d2_pct": -20.0,
-      "drift_d5_pct": null,
+      "drift_d5_pct": -20.0,
       "price_path": {
         "pre": [
           0.0,
@@ -631,7 +638,8 @@
           -20.0,
           -20.0,
           -20.0,
-          -40.0
+          -40.0,
+          -20.0
         ]
       }
     },
@@ -692,7 +700,7 @@
       "gap_pct": 0.0,
       "drift_d1_pct": 0.88,
       "drift_d2_pct": 0.0,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 0.88,
       "price_path": {
         "pre": [
           14.91,
@@ -706,7 +714,8 @@
           0.88,
           0.0,
           -0.88,
-          0.0
+          0.0,
+          0.88
         ]
       }
     },
@@ -70628,158 +70637,6 @@
           -5.26
         ]
       }
-    },
-    {
-      "ticker": "DOD",
-      "sector": "Consumer",
-      "subsector": "",
-      "market": "MAI",
-      "announceDate": "2026-10-14T19:00:00+07:00",
-      "quarter": "ไตรมาส 1/2569",
-      "periodEnd": "31 มีนาคม 2569",
-      "netProfit": -21874000.0,
-      "netProfitPrior": 27204000.0,
-      "netProfitYoY": -180.40729304514042,
-      "netProfitPriorQ": 941000.0,
-      "netProfitQoQ": -2424.548352816153,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 9582000.0,
-      "netProfitPriorQYoY": null,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q1/68",
-          "np": 27204000.0
-        },
-        {
-          "q": "Q2/68",
-          "np": 9582000.0
-        },
-        {
-          "q": "Q3/68",
-          "np": 10022000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 12778790.0
-        },
-        {
-          "q": "Q1/69",
-          "np": -21874000.0
-        }
-      ],
-      "cumMonths": null,
-      "netProfitCum": null,
-      "netProfitCumPrior": null,
-      "eps": -0.049,
-      "epsPrior": 0.06,
-      "epsYoY": -181.66666666666666,
-      "auditorOpinion": "มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
-      "isCorrection": true,
-      "bucket": "loss_worse",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107096601&symbol=DOD",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107096101&symbol=DOD",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107096701&symbol=DOD",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 1 (F45) (สอบทานแล้ว)(แก้ไขหน้ารายงานผู้สอบบัญชี เพิ่มเติม)",
-      "reason": "บริษัทมีรายได้จากการขาย 119.91 ล้านบาท ลดลง 51.16 ล้านบาท หรือลดลงในอัตราร้อย ละ 29.91 และมีขาดทุนจากการดำเนินงาน 15.14 ล้านบาท ในขณะที่ช่วงเวลาเดียวกันของปีก่อนมีกำไรจากการ ดำเนินงาน 15.47 ล้านบาท คิดเป็นการลดลง 30.61 ล้านบาท",
-      "reason_source": "mda_extract",
-      "gap_pct": -3.85,
-      "drift_d1_pct": 6.41,
-      "drift_d2_pct": 2.56,
-      "drift_d5_pct": 2.56,
-      "price_path": {
-        "pre": [
-          3.85,
-          2.56,
-          -1.28,
-          -3.85,
-          0.0
-        ],
-        "post": [
-          -3.85,
-          6.41,
-          2.56,
-          3.85,
-          3.85,
-          2.56
-        ]
-      }
-    },
-    {
-      "ticker": "TISCO",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-14T08:35:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 1804704000.0,
-      "netProfitPrior": 1730223000.0,
-      "netProfitYoY": 4.304705231637771,
-      "netProfitPriorQ": 1763850000.0,
-      "netProfitQoQ": 2.3161833489242283,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 1643518000.0,
-      "netProfitPriorQYoY": 7.321611324001319,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 1730223000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 1641779000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 1733624000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 1763850000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 1804704000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 5302178000.0,
-      "netProfitCumPrior": 5017119000.0,
-      "eps": 2.25,
-      "epsPrior": 2.16,
-      "epsYoY": 4.16666666666666,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107091001&symbol=TISCO",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17919349860581&symbol=TISCO",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107091101&symbol=TISCO",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 0.4,
-      "drift_d1_pct": 0.4,
-      "drift_d2_pct": 0.8,
-      "drift_d5_pct": 0.8,
-      "price_path": {
-        "pre": [
-          -0.8,
-          0.8,
-          -0.8,
-          -0.8,
-          0.0
-        ],
-        "post": [
-          0.4,
-          0.4,
-          0.8,
-          0.0,
-          0.8,
-          0.8
-        ]
-      }
     }
   ],
   "calendar": [
@@ -76365,7 +76222,7 @@
     },
     {
       "ticker": "UV",
-      "date": "2026-11-27T08:11:57+07:00",
+      "date": "2026-11-27T08:11:00+07:00",
       "status": "confirmed",
       "quarter": "ประจำปี 2569"
     },
