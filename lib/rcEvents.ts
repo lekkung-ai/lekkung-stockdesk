@@ -44,6 +44,20 @@ export interface LukWeakGroup {
 export interface Rs7Recent { date: string; ticker: string; pattern: number; status: string; phase: string | null; entry: number | null; r5: number | null; r10: number | null; r20: number | null; source: string | null }
 export interface LukRecent { date: string; symbol: string; setup: string; regime: string | null; triggered: boolean | null; entry: number | null; stopped_entry_day: boolean | null; r_close: number | null; r5: number | null; r10: number | null; r_stop: number | null; source: string | null }
 
+// ── รายการจุดซื้อครบ + สรุป (data-engine 8c503ff · ฟิลด์ใหม่ ไม่มี/ผิดรูป → null แล้วหน้าซ่อนส่วนนั้น)
+export interface Rs7BuyEvent {
+  date: string; ticker: string; pattern: number; status: string; phase: string | null; entry: number | null;
+  r5: number | null; r10: number | null; r20: number | null; set5: number | null; set10: number | null; set20: number | null;
+  mfe: number | null; mae: number | null; source: string | null;
+}
+export interface LukEvent {
+  date: string; symbol: string; setup: string; regime: string | null; entry: number | null; stop: number | null;
+  stoppedEntryDay: boolean | null; rClose: number | null; r5: number | null; r10: number | null; rStop: number | null; source: string | null;
+}
+export type Grade = 'good' | 'ok' | 'mixed' | 'bad' | 'na';
+export interface SummaryCard { key: string; question: string; value: string; valueLabel: string; note: string; grade: Grade; gradeLabel: string }
+export interface RcSummary { verdict: string; detail: string | null; now: string | null; cards: SummaryCard[]; gradeRules: string[] }
+
 export interface SourceRange { from: string; to: string; days: number }
 export type Sources = { backfill: SourceRange | null; live: SourceRange | null };
 
@@ -57,17 +71,92 @@ export interface RcEventsData {
     buy: { all: Rs7BuyGroup; by_pattern: Rs7BuyGroup[]; by_phase: Rs7BuyGroup[] } | null;
     watch: { all: Rs7WatchGroup; by_status: Rs7WatchGroup[]; by_pattern: Rs7WatchGroup[] } | null;
     recent: Rs7Recent[];
+    events: Rs7BuyEvent[] | null;
+    summary: RcSummary | null;
   };
   luk: {
     long: { all: LukLongGroup; by_setup: LukLongGroup[]; by_regime: LukLongGroup[] } | null;
     weak: { by_setup: LukWeakGroup[] } | null;
     recent: LukRecent[];
+    events: LukEvent[] | null;
+    summary: RcSummary | null;
   };
   warnings: string[];
 }
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const arr = <T,>(x: unknown): T[] => (Array.isArray(x) ? (x as T[]) : []);
+
+const str = (x: unknown): string | null => (typeof x === 'string' && x ? x : null);
+const num = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null);
+
+/** {fields, rows} → แถวที่ตรวจทีละฟิลด์ · ไม่ใช่รูปนี้ → null · แถวที่ขาดฟิลด์บังคับถูกข้าม */
+function readRows<T>(raw: unknown, build: (get: (f: string) => unknown) => T | null): T[] | null {
+  if (!isObj(raw) || !Array.isArray(raw.fields) || !Array.isArray(raw.rows)) return null;
+  const idx = new Map<string, number>();
+  raw.fields.forEach((f, i) => { if (typeof f === 'string') idx.set(f, i); });
+  const out: T[] = [];
+  for (const row of raw.rows) {
+    if (!Array.isArray(row)) continue;
+    const e = build(f => { const i = idx.get(f); return i == null ? undefined : row[i]; });
+    if (e) out.push(e);
+  }
+  return out;
+}
+
+export function parseRs7Events(raw: unknown): Rs7BuyEvent[] | null {
+  return readRows(raw, g => {
+    const date = str(g('date')), ticker = str(g('ticker')), pattern = num(g('pattern')), status = str(g('status'));
+    if (!date || !ticker || pattern == null || !status) return null;
+    return {
+      date, ticker, pattern, status, phase: str(g('phase')), entry: num(g('entry')), r5: num(g('r5')), r10: num(g('r10')), r20: num(g('r20')),
+      set5: num(g('set5')), set10: num(g('set10')), set20: num(g('set20')), mfe: num(g('mfe')), mae: num(g('mae')), source: str(g('source')),
+    };
+  });
+}
+
+export function parseLukEvents(raw: unknown): LukEvent[] | null {
+  return readRows(raw, g => {
+    const date = str(g('date')), symbol = str(g('symbol')), setup = str(g('setup'));
+    if (!date || !symbol || !setup) return null;
+    const sed = g('stopped_entry_day');
+    return {
+      date, symbol, setup, regime: str(g('regime')), entry: num(g('entry')), stop: num(g('stop')),
+      stoppedEntryDay: typeof sed === 'boolean' ? sed : null, rClose: num(g('r_close')), r5: num(g('r5')), r10: num(g('r10')),
+      rStop: num(g('r_stop')), source: str(g('source')),
+    };
+  });
+}
+
+const GRADES: Grade[] = ['good', 'ok', 'mixed', 'bad', 'na'];
+
+export function parseSummary(raw: unknown): RcSummary | null {
+  if (!isObj(raw)) return null;
+  const verdict = str(raw.verdict);
+  if (!verdict) return null;
+  const cards: SummaryCard[] = [];
+  for (const c of arr<unknown>(raw.cards)) {
+    if (!isObj(c)) continue;
+    const key = str(c.key), question = str(c.question), value = str(c.value);
+    if (!key || !question || !value) continue;
+    const grade = GRADES.includes(c.grade as Grade) ? (c.grade as Grade) : 'na';
+    cards.push({ key, question, value, valueLabel: str(c.value_label) ?? '', note: str(c.note) ?? '', grade, gradeLabel: str(c.grade_label) ?? '' });
+  }
+  return { verdict, detail: str(raw.detail), now: str(raw.now), cards, gradeRules: arr<unknown>(raw.grade_rules).filter((x): x is string => typeof x === 'string') };
+}
+
+/** ค่าเป็นส่วนต่างเทียบ SET (จุด %) ไม่ใช่ % → "+2.2%" → "+2.2 จุด" */
+export const asPoints = (v: string): string => v.replace(/%$/, ' จุด');
+
+/** สีแถบ "ตอนนี้" ตามสภาพตลาดในข้อความ: ช่วง A/B/C หรือ regime · ไม่รู้ = เทา */
+export function nowTone(now: string | null | undefined): 'red' | 'amber' | 'green' | 'gray' {
+  if (!now) return 'gray';
+  const ph = /ช่วง ([ABC])\b/.exec(now)?.[1];
+  if (ph) return ph === 'A' ? 'red' : ph === 'B' ? 'amber' : 'green';
+  const rg = /regime = (\w+)/.exec(now)?.[1];
+  if (rg) return rg === 'LONG' ? 'green' : rg === 'MIXED' ? 'amber' : rg === 'DEFENSIVE' || rg === 'SHORT' ? 'red' : 'gray';
+  return 'gray';
+}
 
 /** raw → RcEventsData · ไม่ใช่ไฟล์นี้ (ไม่มี generated_at / rs7 / luk) → null (หน้าขึ้น "ยังไม่มีข้อมูล") */
 export function parseRcEvents(raw: unknown): RcEventsData | null {
@@ -87,8 +176,10 @@ export function parseRcEvents(raw: unknown): RcEventsData | null {
       buy: buy ? { all: buy.all, by_pattern: arr(buy.by_pattern), by_phase: arr(buy.by_phase) } : null,
       watch: watch ? { all: watch.all, by_status: arr(watch.by_status), by_pattern: arr(watch.by_pattern) } : null,
       recent: arr(rs7.recent),
-    } : { buy: null, watch: null, recent: [] },
-    luk: { long: long ? { all: long.all, by_setup: arr(long.by_setup), by_regime: arr(long.by_regime) } : null, weak, recent: arr(luk.recent) },
+      events: parseRs7Events(isObj(rs7.buy) ? rs7.buy.events : undefined), summary: parseSummary(rs7.summary),
+    } : { buy: null, watch: null, recent: [], events: null, summary: parseSummary(rs7.summary) },
+    luk: { long: long ? { all: long.all, by_setup: arr(long.by_setup), by_regime: arr(long.by_regime) } : null, weak, recent: arr(luk.recent),
+      events: parseLukEvents(isObj(luk.long) ? luk.long.events : undefined), summary: parseSummary(luk.summary) },
     warnings: arr<unknown>(raw.warnings).filter((w): w is string => typeof w === 'string'),
   };
 }
