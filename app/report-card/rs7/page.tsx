@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { loadRcEvents } from '@/lib/rcEventsData';
 import { PENDING_NOTE, PHASE_LABEL, PHASE_READ, STATUS_LABEL, fmtInt, fmtRate, sourceText, type Rs7BuyGroup, type Rs7WatchGroup } from '@/lib/rcEvents';
-import { HBars, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
+import { HBars, KbLink, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
 import { Rs7Explorer } from '@/components/reportCard/EventsExplorer';
 import { PHASE_NAME, patternEn, patternName } from '@/lib/rcNames';
 import type { BarItem } from '@/lib/rcFilter';
+import { knowledgeHref } from '@/lib/knowledge/rsKb';
 import { BackLink, BarPair, Fallback, Pt, Ret, Section, SmallBadge, TD, TDR, TH, THR, Warnings, thaiDate } from '@/components/reportCard/EventsUi';
 
 export const metadata: Metadata = { title: 'RS Leaders — Report Card' };
@@ -33,10 +34,11 @@ export default function Rs7ReportCardPage() {
           ราคาเข้า = ราคาปิดวันที่เกิดจุดซื้อ · วัดผล 5 / 10 / 20 วันทำการ · ไม่มีกฎขาย (ดูผลถือครบกำหนด) · MFE/MAE ภายใน 20 วัน
         </p>
         {data && <p className="mt-0.5 text-[13px] text-white/45" data-testid="rce-sources">{sourceText(data.sources.rs7, thaiDate)}</p>}
+        <KbLink href={knowledgeHref('rs7')} label="รูปแบบต่าง ๆ คืออะไร" />
       </div>
       {!data && <Fallback text="ยังไม่มีข้อมูล Report Card แบบเหตุการณ์ · จะมาในรอบสแกนถัดไป" />}
       {data && !buy && <Fallback text="ยังไม่มีสัญญาณซื้อของ RS-7 ที่วัดผลได้" />}
-      <SummaryHead summary={data?.rs7.summary ?? null} kbLabel="รูปแบบต่าง ๆ คืออะไร" />
+      <SummaryHead summary={data?.rs7.summary ?? null} />
       <QuestionCards summary={data?.rs7.summary ?? null} />
       {buy && (patBars.length > 0 || phaseBars.length > 0) && (
         <div className="grid gap-4 lg:grid-cols-2">

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { loadRcEvents } from '@/lib/rcEventsData';
 import { PENDING_NOTE, SETUP_LABEL, fmtInt, fmtRate, sourceText, type LukLongGroup, type LukWeakGroup } from '@/lib/rcEvents';
-import { HBars, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
+import { HBars, KbLink, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
 import { LukExplorer } from '@/components/reportCard/EventsExplorer';
 import type { BarItem } from '@/lib/rcFilter';
+import { knowledgeHref } from '@/lib/knowledge/rsKb';
 import { BackLink, Fallback, Pt, Ret, Section, SmallBadge, TD, TDR, TH, THR, Warnings, thaiDate } from '@/components/reportCard/EventsUi';
 
 export const metadata: Metadata = { title: 'Martin Luk — Report Card' };
@@ -28,6 +29,7 @@ export default function LukReportCardPage() {
           วัดจากกราฟรายวันแทนกราฟ 1 นาที/5 นาทีที่ Luk ใช้จริง → ใช้ดูทิศทาง ไม่ใช่ผลเทรดจริง
         </p>
         {data && <p className="mt-0.5 text-[13px] text-white/45" data-testid="rce-sources">{sourceText(data.sources.luk, thaiDate)}</p>}
+        <KbLink href={knowledgeHref('luk')} label="Martin Luk คืออะไร" />
       </div>
       {!data && <Fallback text="ยังไม่มีข้อมูล Report Card แบบเหตุการณ์ · จะมาในรอบสแกนถัดไป" />}
       {data && !long && <Fallback text="ยังไม่มีรายการฝั่งซื้อของ Martin Luk ที่วัดผลได้" />}

@@ -34,5 +34,3 @@ export const phaseName = (ph: string | null | undefined): string => (ph ? PHASE_
 /** ป้ายสั้น: A / B / C / neutral → "A" … "ไม่อยู่ช่วงไหน" */
 export const phaseTag = (ph: string | null | undefined): string => (ph === 'neutral' ? 'ไม่อยู่ช่วงไหน' : ph ?? '—');
 
-/** Knowledge Base จริงของแอปอยู่ที่ /knowledge (แท็บ RS จะมาในรอบถัดไป) */
-export const KNOWLEDGE_HREF = '/knowledge';

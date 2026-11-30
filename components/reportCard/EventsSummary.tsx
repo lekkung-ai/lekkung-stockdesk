@@ -5,7 +5,6 @@ import type { ReactNode } from 'react';
 import { asPoints, fmtRate, nowTone, type Grade, type RcSummary } from '@/lib/rcEvents';
 import type { BarItem } from '@/lib/rcFilter';
 import { sortBars } from '@/lib/rcFilter';
-import { KNOWLEDGE_HREF } from '@/lib/rcNames';
 import { CARD, Ret, SmallBadge } from '@/components/reportCard/EventsUi';
 
 const GRADE_STYLE: Record<Grade, { bg: string; fg: string }> = {
@@ -18,7 +17,7 @@ const NOW_STYLE = {
 };
 
 /** verdict (ตัวใหญ่) + detail + แถบ now (null → ไม่แสดง) · summary = null → ไม่แสดงทั้งส่วน */
-export function SummaryHead({ summary, kbLabel }: { summary: RcSummary | null; kbLabel?: string }) {
+export function SummaryHead({ summary }: { summary: RcSummary | null }) {
   if (!summary) return null;
   const tone = NOW_STYLE[nowTone(summary.now)];
   return (
@@ -31,9 +30,13 @@ export function SummaryHead({ summary, kbLabel }: { summary: RcSummary | null; k
           {summary.now}
         </div>
       )}
-      {kbLabel && <Link href={KNOWLEDGE_HREF} className="mt-3 inline-block text-[13px] text-[#7dd3fc] hover:underline" data-testid="rce-kb">{kbLabel} → Knowledge Base</Link>}
     </section>
   );
+}
+
+/** ลิงก์ไปแท็บที่ตรงกันใน Knowledge Base (แสดงเสมอ ไม่ขึ้นกับว่าไฟล์มี summary แล้วหรือยัง) */
+export function KbLink({ href, label }: { href: string; label: string }) {
+  return <Link href={href} className="mt-1 inline-block text-[13px] text-[#7dd3fc] hover:underline" data-testid="rce-kb">{label} → Knowledge Base</Link>;
 }
 
 /** การ์ดคำถาม (จาก summary.cards) · ส่วนต่างเทียบ SET แสดงหน่วย "จุด" */
