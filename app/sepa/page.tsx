@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, Suspense } from 'react';
 import { LIQ_DEFAULT, LIQ_LABELS, LIQ_SETS, inLiqSet, type LiqSet } from '@/lib/liquidity';
+import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Check, X } from 'lucide-react';
 import { sepaData, SepaEntry } from '@/lib/strategyData';
@@ -389,6 +390,7 @@ function SepaContent() {
           <ModeToggle mode={mode} onChange={setMode} />
         </div>
       </div>
+      <Link href="/vcp-review" className="inline-block text-[13px] text-[#7dd3fc] hover:underline" data-testid="sepa-vcp-link">ตรวจ VCP → VCP Review</Link>
       <StaleDataBanner generatedAt={getScanGeneratedAt('sepa')} />
       <ScanWarningBanner scanKey="sepa" label="SEPA" />
       <ReportCardBar scanKey="sepa" />

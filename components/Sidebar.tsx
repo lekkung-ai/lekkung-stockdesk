@@ -30,6 +30,7 @@ interface NavItem {
   href: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
   indent?: boolean;
+  indent2?: boolean; // เมนูย่อยของเมนูที่ indent อยู่แล้ว (เช่น VCP Review ใต้ SEPA)
   count?: number;
   exact?: boolean;
   // Highlight for any path under this prefix (e.g. both /set-index/set50 and /set-index/set100)
@@ -79,7 +80,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Martin Luk', href: '/luk', icon: Crosshair, indent: true },
       { label: 'CAN SLIM (O\'Neil)', href: '/oneil', icon: TrendingUp, indent: true, count: COUNTS.oneil },
       { label: 'SEPA Trend Template', href: '/sepa', icon: TrendingUp, indent: true, count: COUNTS.sepa },
-      { label: 'VCP Review', href: '/vcp-review', icon: ClipboardCheck, indent: true },
+      { label: 'VCP Review', href: '/vcp-review', icon: ClipboardCheck, indent: true, indent2: true },
       { label: 'Oliver Kell EMAC', href: '/kell', icon: BarChart2, indent: true, count: COUNTS.kell },
       { label: 'Stage Analysis', href: '/stage-analysis', icon: Layers, indent: true, count: COUNTS.weinstein },
       { label: 'Market Stage', href: '/market-stage', icon: Layers, indent: true, count: COUNTS.uptrend },
@@ -173,7 +174,9 @@ export default function Sidebar({ open, desktopOpen, onClose }: SidebarProps) {
                   'py-2.5 md:py-[6px]',
                   open ? 'justify-start' : 'justify-center',
                   'md:justify-start',
-                  item.indent
+                  item.indent2
+                    ? `${open ? 'pl-11 pr-2' : 'px-2'} md:pl-11 md:pr-2`
+                    : item.indent
                     ? `${open ? 'pl-7 pr-2' : 'px-2'} md:pl-7 md:pr-2`
                     : 'px-2',
                   active
