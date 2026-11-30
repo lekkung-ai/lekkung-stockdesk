@@ -98,6 +98,7 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
           <HorizonSpark horizons={card.horizons} color={color} />
         </div>
       )}
+      <div className={`${TS.body} text-[#7dd3fc] mt-3 text-right`}>ดูรายหุ้น →</div>
     </Link>
   );
 }

@@ -32,6 +32,7 @@ export default function EventScanCards({ data }: { data: RcEventsData | null }) 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <Link href="/report-card/rs7" className={`${CARD} block p-4 hover:border-white/20 transition-colors`} data-testid="rce-card-rs7">
             <div className="text-[16px] font-bold text-white">RS Leaders (Minervini 7)</div>
+            {data.rs7.summary && <div className="mt-1 text-[14px] font-semibold text-white/90" data-testid="rce-card-verdict">{data.rs7.summary.verdict}</div>}
             <div className="text-[13px] text-white/50">สัญญาณซื้อ = BREAKOUT / PIVOT_RECLAIM / BASE_BREAKOUT · {fmtInt(rs7?.n)} ครั้ง</div>
             {rs7 ? (
               <>
@@ -46,9 +47,11 @@ export default function EventScanCards({ data }: { data: RcEventsData | null }) 
                 </div>
               </>
             ) : <div className="mt-3 text-[13px] text-white/50">ยังไม่มีสัญญาณซื้อที่วัดผลได้</div>}
+            <div className="mt-3 text-right text-[13px] text-[#7dd3fc]">ดูรายหุ้น →</div>
           </Link>
           <Link href="/report-card/luk" className={`${CARD} block p-4 hover:border-white/20 transition-colors`} data-testid="rce-card-luk">
             <div className="text-[16px] font-bold text-white">Martin Luk</div>
+            {data.luk.summary && <div className="mt-1 text-[14px] font-semibold text-white/90" data-testid="rce-card-verdict">{data.luk.summary.verdict}</div>}
             <div className="text-[13px] text-white/50">จุดเข้า = วันถัดไปทะลุ high + 1 tick · Long Pullback {fmtInt(lp?.n_events)} รายการ</div>
             {lp ? (
               <>
@@ -61,6 +64,7 @@ export default function EventScanCards({ data }: { data: RcEventsData | null }) 
                 <div className="mt-2 text-[12px] text-white/45">* นับแบบระวังสุด: แท่งเดียวกันแตะทั้งจุดเข้าและ stop = โดน stop (กราฟรายวันไม่รู้ว่าอะไรก่อน)</div>
               </>
             ) : <div className="mt-3 text-[13px] text-white/50">ยังไม่มีรายการที่วัดผลได้</div>}
+            <div className="mt-3 text-right text-[13px] text-[#7dd3fc]">ดูรายหุ้น →</div>
           </Link>
         </div>
       )}
