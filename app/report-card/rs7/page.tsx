@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { loadRcEvents } from '@/lib/rcEventsData';
 import { PENDING_NOTE, PHASE_LABEL, PHASE_READ, STATUS_LABEL, fmtInt, fmtRate, sourceText, type Rs7BuyGroup, type Rs7WatchGroup } from '@/lib/rcEvents';
+import { HBars, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
+import { Rs7Explorer } from '@/components/reportCard/EventsExplorer';
+import { PHASE_NAME, patternEn, patternName } from '@/lib/rcNames';
+import type { BarItem } from '@/lib/rcFilter';
 import { BackLink, BarPair, Fallback, Pt, Ret, Section, SmallBadge, TD, TDR, TH, THR, Warnings, thaiDate } from '@/components/reportCard/EventsUi';
 
 export const metadata: Metadata = { title: 'RS Leaders — Report Card' };
@@ -11,6 +15,15 @@ export default function Rs7ReportCardPage() {
   const buy = data?.rs7.buy ?? null;
   const watch = data?.rs7.watch ?? null;
   const scale = Math.max(1, ...((buy?.by_pattern ?? []).flatMap(g => [Math.abs(g.d20.avg ?? 0), Math.abs(g.d20.set_avg ?? 0)])));
+  const events = data?.rs7.events ?? null;
+  const patBars: BarItem[] = (buy?.by_pattern ?? []).map(g => ({
+    key: String(g.pattern), label: `${g.pattern} ${patternName(g.pattern as number)}`, sub: patternEn(g.pattern as number),
+    win: g.d20.win_pct, avg: g.d20.avg, n: g.d20.n, small: g.small_sample,
+  }));
+  const phaseBars: BarItem[] = (buy?.by_phase ?? []).map(g => ({
+    key: String(g.phase), label: g.phase === 'neutral' ? PHASE_NAME.neutral : `${g.phase} ${PHASE_NAME[g.phase ?? ''] ?? ''}`,
+    win: g.d20.win_pct, avg: g.d20.avg, n: g.d20.n, small: g.small_sample,
+  }));
   return (
     <div className="p-4 md:p-6 space-y-4">
       <div>
@@ -23,6 +36,21 @@ export default function Rs7ReportCardPage() {
       </div>
       {!data && <Fallback text="ยังไม่มีข้อมูล Report Card แบบเหตุการณ์ · จะมาในรอบสแกนถัดไป" />}
       {data && !buy && <Fallback text="ยังไม่มีสัญญาณซื้อของ RS-7 ที่วัดผลได้" />}
+      <SummaryHead summary={data?.rs7.summary ?? null} kbLabel="รูปแบบต่าง ๆ คืออะไร" />
+      <QuestionCards summary={data?.rs7.summary ?? null} />
+      {buy && (patBars.length > 0 || phaseBars.length > 0) && (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <HBars testid="rce-hb-pattern" title="รูปแบบไหนได้ผลดีกว่า" items={patBars}
+            sub={<>แท่ง = % ครั้งที่ชนะใน 20 วัน · เรียงดีไปแย่ · เส้นกลาง = 50% · จาง = ตัวอย่างน้อยกว่า {data?.smallSampleN ?? 30} ครั้ง</>} />
+          <HBars testid="rce-hb-phase" title="ตลาดตอนซื้อ" items={phaseBars}
+            sub={<>ช่วงดัชนีวันที่เกิดจุดซื้อ · แท่ง = % ครั้งที่ชนะใน 20 วัน · จาง = ตัวอย่างน้อย</>} />
+        </div>
+      )}
+      {events && events.length > 0 && <Rs7Explorer events={events} />}
+      {data && (
+        <details className="rounded-xl border border-white/[0.07] bg-[#13161e] p-4" data-testid="rce-old">
+          <summary className="cursor-pointer text-[14px] font-semibold text-white/70">รายละเอียด: ตารางแยกรูปแบบ / ช่วง / ฝั่งเฝ้า / จุดซื้อล่าสุด / วิธีวัด</summary>
+          <div className="mt-3 space-y-4">
       {data && buy && (
         <>
           <Section title="ผลเฉลี่ย 20 วันหลังจุดซื้อ เทียบ SET ช่วงเดียวกัน แยกตามรูปแบบ" testid="rce-bars"
@@ -77,6 +105,9 @@ export default function Rs7ReportCardPage() {
         </Section>
       )}
       {data && <Definitions defs={[data.definitions.rs7_buy, data.definitions.rs7_watch, data.definitions.common]} />}
+          </div>
+        </details>
+      )}
       {data && <Warnings warnings={data.warnings} />}
     </div>
   );
