@@ -1,19 +1,43 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { KNOWLEDGE_TABS } from '@/lib/knowledge/patterns';
+import { buildLukTab, buildRsTab } from '@/lib/knowledge/rsKbTabs';
+import type { RsPattern } from '@/lib/knowledge/rsKb';
+import { useKbData } from '@/components/KbDataProvider';
+import KnowledgeRsCard from '@/components/KnowledgeRsCard';
 import KnowledgeChart from '@/components/KnowledgeChart';
 import KnowledgeRelationshipTable from '@/components/KnowledgeRelationshipTable';
 
+// หน้า static (○): ส่วนที่อ่าน ?tab=&p= (ลิงก์จาก Report Card) อยู่ใน Suspense
 export default function KnowledgePage() {
-  const [tabId, setTabId] = useState(KNOWLEDGE_TABS[0].id);
-  const tab = KNOWLEDGE_TABS.find(t => t.id === tabId) ?? KNOWLEDGE_TABS[0];
-  const [patternId, setPatternId] = useState(tab.patterns[0].id);
+  return (
+    <Suspense fallback={null}>
+      <KnowledgeInner />
+    </Suspense>
+  );
+}
+
+function KnowledgeInner() {
+  const kb = useKbData();
+  // แท็บเดิม 7 อัน + RS Leaders (7) + Martin Luk (ต่อท้าย)
+  const tabs = useMemo(() => [...KNOWLEDGE_TABS, buildRsTab(kb), buildLukTab(kb)], [kb]);
+  const params = useSearchParams();
+  const wantTab = params.get('tab');
+  const wantP = params.get('p');
+  const [tabId, setTabId] = useState(() => (tabs.some(t => t.id === wantTab) ? (wantTab as string) : tabs[0].id));
+  const tab = tabs.find(t => t.id === tabId) ?? tabs[0];
+  const [patternId, setPatternId] = useState(() => {
+    const t = tabs.find(x => x.id === wantTab);
+    return t?.patterns.find(x => x.id === wantP)?.id ?? (t ?? tabs[0]).patterns[0].id;
+  });
   const pattern = tab.patterns.find(p => p.id === patternId) ?? tab.patterns[0];
+  const rsPattern = 'rs' in pattern ? (pattern as RsPattern) : null;
 
   function selectTab(id: string) {
     setTabId(id);
-    const newTab = KNOWLEDGE_TABS.find(t => t.id === id);
+    const newTab = tabs.find(t => t.id === id);
     if (newTab) setPatternId(newTab.patterns[0].id);
   }
 
@@ -33,7 +57,7 @@ export default function KnowledgePage() {
 
       {/* Tab bar */}
       <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1 md:overflow-visible md:flex-wrap">
-        {KNOWLEDGE_TABS.map(t => (
+        {tabs.map(t => (
           <button
             key={t.id}
             onClick={() => selectTab(t.id)}
@@ -65,8 +89,12 @@ export default function KnowledgePage() {
 
       {/* Chart (left) + criteria card (right) */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-4 items-start">
-        <KnowledgeChart shape={pattern.shape} markers={pattern.markers} zones={pattern.zones} />
+        <KnowledgeChart
+          shape={pattern.shape} markers={pattern.markers} zones={pattern.zones}
+          {...(rsPattern ? { lines: rsPattern.rs.lines, legend: rsPattern.rs.legend, readable: true } : {})}
+        />
 
+        {rsPattern ? <KnowledgeRsCard pattern={rsPattern} /> : (
         <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-5 space-y-5">
           <div>
             <h2 className="text-[14px] font-bold text-white mb-1.5">{pattern.name}</h2>
@@ -134,6 +162,7 @@ export default function KnowledgePage() {
             </>
           )}
         </div>
+        )}
       </div>
 
       {tab.showRelationshipTable && <KnowledgeRelationshipTable onJumpToStage={jumpToStage} />}

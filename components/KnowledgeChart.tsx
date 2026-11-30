@@ -22,12 +22,21 @@ export default function KnowledgeChart({
   markers,
   zones,
   height = 340,
+  lines,
+  legend,
+  readable = false,
 }: {
   shape: ShapeConfig;
   markers: MarkerConfig[];
   zones?: ZoneConfig[];
   height?: number;
+  // เส้นซ้อนบนแกนราคาเดียวกัน (เช่น SET เป็น index 100 เทียบหุ้น) · data = ค่าต่อแท่ง · ไม่ส่ง = ไม่มีเส้น (แท็บเดิม)
+  lines?: { color: string; data: number[]; dashed?: boolean }[];
+  legend?: { color: string; label: string; dashed?: boolean }[];
+  readable?: boolean; // แท็บใหม่ (RS Leaders / Martin Luk): ข้อความไทยในกราฟ ≥ 12px · แท็บเดิมไม่ส่ง = ขนาดเดิม
 }) {
+  const tiny = readable ? 'text-[12px]' : 'text-[10px]';
+  const zoneTiny = readable ? 'text-[12px]' : 'text-[9px]';
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const [zoneRects, setZoneRects] = useState<ZoneRect[]>([]);
@@ -81,6 +90,11 @@ export default function KnowledgeChart({
     const ema200 = calcEMA(bars, 200);
     if (ema200.length) {
       chart.addSeries(LineSeries, { color: '#AA00FF', lineWidth: 1, lastValueVisible: false, priceLineVisible: false }).setData(ema200);
+    }
+
+    for (const ln of lines ?? []) {
+      chart.addSeries(LineSeries, { color: ln.color, lineWidth: 2, lineStyle: ln.dashed ? 2 : 0, lastValueVisible: false, priceLineVisible: false })
+        .setData(ln.data.flatMap((v, i) => (bars[i] ? [{ time: bars[i].time, value: v }] : [])));
     }
 
     if (markers.length) {
@@ -139,7 +153,7 @@ export default function KnowledgeChart({
     ro.observe(containerRef.current);
 
     return () => { ro.disconnect(); chart.remove(); chartRef.current = null; };
-  }, [shape, markers, zones, height]);
+  }, [shape, markers, zones, height, lines]);
 
   return (
     <div className="bg-[#13161e] border border-white/[0.07] rounded-xl overflow-hidden">
@@ -152,7 +166,13 @@ export default function KnowledgeChart({
           <div className="w-3 h-0.5 rounded-full" style={{ background: '#AA00FF' }} />
           <span className="text-[10px] text-white/30">EMA200</span>
         </div>
-        <span className="text-[10px] text-white/20 ml-auto">ข้อมูลจำลอง (synthetic) — ไม่ใช่ราคาจริง</span>
+        {(legend ?? []).map(l => (
+          <div key={l.label} className="flex items-center gap-1.5">
+            <div className="w-3 h-0.5 rounded-full" style={{ background: l.color, opacity: l.dashed ? 0.7 : 1 }} />
+            <span className={`${tiny} text-white/50`}>{l.label}</span>
+          </div>
+        ))}
+        <span className={`${tiny} ${readable ? 'text-white/50' : 'text-white/20'} ml-auto`}>ข้อมูลจำลอง (synthetic) — ไม่ใช่ราคาจริง</span>
       </div>
       <div className="relative" style={{ minHeight: height }}>
         {zoneRects.map((r, i) => (
@@ -161,7 +181,7 @@ export default function KnowledgeChart({
             className="absolute top-0 pointer-events-none"
             style={{ left: r.left, width: r.width, height: Math.round(height * 0.72), background: r.color }}
           >
-            <span className="absolute top-1.5 left-1.5 text-[9px] font-medium text-white/45 whitespace-nowrap">
+            <span className={`absolute top-1.5 left-1.5 ${zoneTiny} font-medium text-white/45 whitespace-nowrap`}>
               {r.label}
             </span>
           </div>
