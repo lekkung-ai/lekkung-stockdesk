@@ -1,68 +1,83 @@
 [
   {
+    "Ticker": "SSP",
+    "RS_Rating": 99,
+    "RS_Raw": 0.6628182945
+  },
+  {
+    "Ticker": "TRT",
+    "RS_Rating": 99,
+    "RS_Raw": 0.7661974524
+  },
+  {
+    "Ticker": "HANA",
+    "RS_Rating": 99,
+    "RS_Raw": 0.7130684529
+  },
+  {
     "Ticker": "TNDT",
     "RS_Rating": 99,
     "RS_Raw": 0.9228070082
   },
   {
-    "Ticker": "KCE",
+    "Ticker": "UMS",
     "RS_Rating": 99,
-    "RS_Raw": 0.8143422889
-  },
-  {
-    "Ticker": "KGEN",
-    "RS_Rating": 99,
-    "RS_Raw": 0.8833695885
-  },
-  {
-    "Ticker": "LTMH",
-    "RS_Rating": 99,
-    "RS_Raw": 1.1906398155
+    "RS_Raw": 0.9945056276
   },
   {
     "Ticker": "RWI",
     "RS_Rating": 99,
-    "RS_Raw": 1.871627156
-  },
-  {
-    "Ticker": "SSP",
-    "RS_Rating": 99,
-    "RS_Raw": 0.6618704304
-  },
-  {
-    "Ticker": "MADAME",
-    "RS_Rating": 99,
-    "RS_Raw": 0.784248991
-  },
-  {
-    "Ticker": "SMT",
-    "RS_Rating": 99,
-    "RS_Raw": 1.4530525671
-  },
-  {
-    "Ticker": "EURO",
-    "RS_Rating": 99,
-    "RS_Raw": 0.650495301
-  },
-  {
-    "Ticker": "TRT",
-    "RS_Rating": 99,
-    "RS_Raw": 0.715790304
-  },
-  {
-    "Ticker": "ML",
-    "RS_Rating": 99,
-    "RS_Raw": 1.8541192769
+    "RS_Raw": 2.0227655854
   },
   {
     "Ticker": "TAE",
     "RS_Rating": 99,
-    "RS_Raw": 0.6616189675
+    "RS_Raw": 0.6731214359
   },
   {
-    "Ticker": "UMS",
+    "Ticker": "ML",
     "RS_Rating": 99,
-    "RS_Raw": 0.8658570224
+    "RS_Raw": 1.6203527901
+  },
+  {
+    "Ticker": "MADAME",
+    "RS_Rating": 99,
+    "RS_Raw": 0.7814466411
+  },
+  {
+    "Ticker": "KGEN",
+    "RS_Rating": 99,
+    "RS_Raw": 0.9594669898
+  },
+  {
+    "Ticker": "SMT",
+    "RS_Rating": 99,
+    "RS_Raw": 1.5284691307
+  },
+  {
+    "Ticker": "LTMH",
+    "RS_Rating": 99,
+    "RS_Raw": 1.1671185726
+  },
+  {
+    "Ticker": "KCE",
+    "RS_Rating": 99,
+    "RS_Raw": 0.8177323819
+  },
+  {
+    "Ticker": "PLANB",
+    "RS_Rating": 98,
+    "RS_Raw": 0.5590629072
+  },
+  {
+    "Ticker": "STC",
+    "RS_Rating": 98,
+    "RS_Raw": 0.5856604834
+  },
+  {
+    "Ticker": "KLINIQ",
+    "RS_Rating": 98,
+    "RS_Raw": 0.4699932195
   },
   {
     "Ticker": "MORE",
@@ -70,3599 +85,3574 @@
     "RS_Raw": 0.5771428331
   },
   {
-    "Ticker": "HANA",
-    "RS_Rating": 98,
-    "RS_Raw": 0.6437037477
-  },
-  {
-    "Ticker": "GGC",
-    "RS_Rating": 98,
-    "RS_Raw": 0.457299398
-  },
-  {
-    "Ticker": "PLANB",
-    "RS_Rating": 98,
-    "RS_Raw": 0.5644195098
-  },
-  {
-    "Ticker": "SPRC",
-    "RS_Rating": 98,
-    "RS_Raw": 0.6115625375
-  },
-  {
-    "Ticker": "GUNKUL",
-    "RS_Rating": 98,
-    "RS_Raw": 0.4521271647
-  },
-  {
     "Ticker": "CTW",
     "RS_Rating": 98,
-    "RS_Raw": 0.5213393524
-  },
-  {
-    "Ticker": "STC",
-    "RS_Rating": 98,
-    "RS_Raw": 0.6026696349
+    "RS_Raw": 0.5159104867
   },
   {
     "Ticker": "CRC",
     "RS_Rating": 98,
-    "RS_Raw": 0.4439093673
+    "RS_Raw": 0.4540261792
+  },
+  {
+    "Ticker": "SPRC",
+    "RS_Rating": 98,
+    "RS_Raw": 0.61653985
+  },
+  {
+    "Ticker": "GUNKUL",
+    "RS_Rating": 98,
+    "RS_Raw": 0.4492739826
+  },
+  {
+    "Ticker": "EURO",
+    "RS_Rating": 98,
+    "RS_Raw": 0.6533579495
   },
   {
     "Ticker": "ABM",
     "RS_Rating": 97,
-    "RS_Raw": 0.3967125554
+    "RS_Raw": 0.4006717519
   },
   {
-    "Ticker": "ASEFA",
+    "Ticker": "TRITN",
     "RS_Rating": 97,
-    "RS_Raw": 0.4373920457
-  },
-  {
-    "Ticker": "RJH",
-    "RS_Rating": 97,
-    "RS_Raw": 0.388676033
-  },
-  {
-    "Ticker": "TC",
-    "RS_Rating": 97,
-    "RS_Raw": 0.413498397
-  },
-  {
-    "Ticker": "STECH",
-    "RS_Rating": 97,
-    "RS_Raw": 0.3937569446
-  },
-  {
-    "Ticker": "SRICHA",
-    "RS_Rating": 97,
-    "RS_Raw": 0.4016223281
+    "RS_Raw": 0.4
   },
   {
     "Ticker": "XO",
     "RS_Rating": 97,
-    "RS_Raw": 0.3753941299
+    "RS_Raw": 0.4224616249
   },
   {
-    "Ticker": "APP",
+    "Ticker": "SRICHA",
     "RS_Rating": 97,
-    "RS_Raw": 0.4049381459
+    "RS_Raw": 0.4071602142
   },
   {
-    "Ticker": "TFG",
-    "RS_Rating": 96,
-    "RS_Raw": 0.3544006614
+    "Ticker": "STECH",
+    "RS_Rating": 97,
+    "RS_Raw": 0.4233421817
   },
   {
-    "Ticker": "KLINIQ",
-    "RS_Rating": 96,
-    "RS_Raw": 0.3606855133
+    "Ticker": "GGC",
+    "RS_Rating": 97,
+    "RS_Raw": 0.4449805012
+  },
+  {
+    "Ticker": "ASEFA",
+    "RS_Rating": 97,
+    "RS_Raw": 0.4084311114
+  },
+  {
+    "Ticker": "RJH",
+    "RS_Rating": 97,
+    "RS_Raw": 0.4052137713
   },
   {
     "Ticker": "TSE",
     "RS_Rating": 96,
-    "RS_Raw": 0.3682374528
-  },
-  {
-    "Ticker": "PDJ",
-    "RS_Rating": 96,
-    "RS_Raw": 0.3431671255
-  },
-  {
-    "Ticker": "PTL",
-    "RS_Rating": 96,
-    "RS_Raw": 0.3413743459
-  },
-  {
-    "Ticker": "SINGER",
-    "RS_Rating": 96,
-    "RS_Raw": 0.348489258
+    "RS_Raw": 0.3763561311
   },
   {
     "Ticker": "GRAMMY",
     "RS_Rating": 96,
-    "RS_Raw": 0.3470355494
+    "RS_Raw": 0.378665708
+  },
+  {
+    "Ticker": "TKN",
+    "RS_Rating": 96,
+    "RS_Raw": 0.3704271451
+  },
+  {
+    "Ticker": "SJWD",
+    "RS_Rating": 96,
+    "RS_Raw": 0.3598684824
   },
   {
     "Ticker": "TEAM",
     "RS_Rating": 96,
-    "RS_Raw": 0.3343900832
-  },
-  {
-    "Ticker": "PEER",
-    "RS_Rating": 96,
-    "RS_Raw": 0.3722221308
-  },
-  {
-    "Ticker": "TKN",
-    "RS_Rating": 95,
-    "RS_Raw": 0.3081184838
-  },
-  {
-    "Ticker": "BSM",
-    "RS_Rating": 95,
-    "RS_Raw": 0.3084053105
+    "RS_Raw": 0.3615243649
   },
   {
     "Ticker": "BJC",
-    "RS_Rating": 95,
-    "RS_Raw": 0.3121890278
+    "RS_Rating": 96,
+    "RS_Raw": 0.3657438195
   },
   {
-    "Ticker": "MIDA",
-    "RS_Rating": 95,
-    "RS_Raw": 0.3246247574
+    "Ticker": "APP",
+    "RS_Rating": 96,
+    "RS_Raw": 0.3978648219
   },
   {
-    "Ticker": "SOLAR",
-    "RS_Rating": 95,
-    "RS_Raw": 0.3251738505
+    "Ticker": "TFG",
+    "RS_Rating": 96,
+    "RS_Raw": 0.3944011474
   },
   {
-    "Ticker": "BBGI",
-    "RS_Rating": 95,
-    "RS_Raw": 0.3182825734
+    "Ticker": "SINGER",
+    "RS_Rating": 96,
+    "RS_Raw": 0.388117125
   },
   {
-    "Ticker": "BANPU",
+    "Ticker": "PTL",
     "RS_Rating": 95,
-    "RS_Raw": 0.3319885968
+    "RS_Raw": 0.3268354936
+  },
+  {
+    "Ticker": "IT",
+    "RS_Rating": 95,
+    "RS_Raw": 0.3439398684
   },
   {
     "Ticker": "PORT",
     "RS_Rating": 95,
-    "RS_Raw": 0.3125045585
+    "RS_Raw": 0.3441159949
   },
   {
-    "Ticker": "IT",
-    "RS_Rating": 94,
-    "RS_Raw": 0.3049159515
+    "Ticker": "MIDA",
+    "RS_Rating": 95,
+    "RS_Raw": 0.3480313228
+  },
+  {
+    "Ticker": "TC",
+    "RS_Rating": 95,
+    "RS_Raw": 0.3493872658
+  },
+  {
+    "Ticker": "PDJ",
+    "RS_Rating": 95,
+    "RS_Raw": 0.3442312277
   },
   {
     "Ticker": "IRPC",
+    "RS_Rating": 95,
+    "RS_Raw": 0.3486757857
+  },
+  {
+    "Ticker": "KKP",
+    "RS_Rating": 95,
+    "RS_Raw": 0.3263212832
+  },
+  {
+    "Ticker": "SGC",
     "RS_Rating": 94,
-    "RS_Raw": 0.27944639
+    "RS_Raw": 0.3240894486
+  },
+  {
+    "Ticker": "STECON",
+    "RS_Rating": 94,
+    "RS_Raw": 0.3181296682
+  },
+  {
+    "Ticker": "MAJOR",
+    "RS_Rating": 94,
+    "RS_Raw": 0.3118968412
   },
   {
     "Ticker": "NTF",
     "RS_Rating": 94,
-    "RS_Raw": 0.3018858739
-  },
-  {
-    "Ticker": "KKP",
-    "RS_Rating": 94,
-    "RS_Raw": 0.2858692395
-  },
-  {
-    "Ticker": "KTB",
-    "RS_Rating": 94,
-    "RS_Raw": 0.2776806302
-  },
-  {
-    "Ticker": "PSP",
-    "RS_Rating": 94,
-    "RS_Raw": 0.275279359
+    "RS_Raw": 0.2842120386
   },
   {
     "Ticker": "CGH",
     "RS_Rating": 94,
-    "RS_Raw": 0.2997394571
+    "RS_Raw": 0.3172466978
   },
   {
-    "Ticker": "SJWD",
+    "Ticker": "SOLAR",
     "RS_Rating": 94,
-    "RS_Raw": 0.2882348369
+    "RS_Raw": 0.3184264473
   },
   {
-    "Ticker": "TRITN",
+    "Ticker": "CFRESH",
     "RS_Rating": 94,
-    "RS_Raw": 0.3
+    "RS_Raw": 0.3189080577
   },
   {
-    "Ticker": "CSR",
+    "Ticker": "BANPU",
+    "RS_Rating": 94,
+    "RS_Raw": 0.3073221695
+  },
+  {
+    "Ticker": "BBGI",
+    "RS_Rating": 94,
+    "RS_Raw": 0.2970712374
+  },
+  {
+    "Ticker": "PTTGC",
     "RS_Rating": 93,
-    "RS_Raw": 0.2579965085
+    "RS_Raw": 0.2839978402
+  },
+  {
+    "Ticker": "BSM",
+    "RS_Rating": 93,
+    "RS_Raw": 0.2776350885
+  },
+  {
+    "Ticker": "KTB",
+    "RS_Rating": 93,
+    "RS_Raw": 0.2818194331
+  },
+  {
+    "Ticker": "STOWER",
+    "RS_Rating": 93,
+    "RS_Raw": 0.2666666667
+  },
+  {
+    "Ticker": "PSP",
+    "RS_Rating": 93,
+    "RS_Raw": 0.2675578262
+  },
+  {
+    "Ticker": "CREDIT",
+    "RS_Rating": 93,
+    "RS_Raw": 0.2696929204
+  },
+  {
+    "Ticker": "PEER",
+    "RS_Rating": 93,
+    "RS_Raw": 0.2666666004
   },
   {
     "Ticker": "KCG",
     "RS_Rating": 93,
-    "RS_Raw": 0.2620199898
-  },
-  {
-    "Ticker": "SCGD",
-    "RS_Rating": 93,
-    "RS_Raw": 0.2662249748
-  },
-  {
-    "Ticker": "PAP",
-    "RS_Rating": 93,
-    "RS_Raw": 0.2625631077
-  },
-  {
-    "Ticker": "MAJOR",
-    "RS_Rating": 93,
-    "RS_Raw": 0.2735133398
-  },
-  {
-    "Ticker": "CFRESH",
-    "RS_Rating": 93,
-    "RS_Raw": 0.2725405496
-  },
-  {
-    "Ticker": "STECON",
-    "RS_Rating": 93,
-    "RS_Raw": 0.2693100351
-  },
-  {
-    "Ticker": "SGC",
-    "RS_Rating": 93,
-    "RS_Raw": 0.2593072928
-  },
-  {
-    "Ticker": "BAY",
-    "RS_Rating": 92,
-    "RS_Raw": 0.2445812091
-  },
-  {
-    "Ticker": "HTECH",
-    "RS_Rating": 92,
-    "RS_Raw": 0.2494639915
-  },
-  {
-    "Ticker": "BIZ",
-    "RS_Rating": 92,
-    "RS_Raw": 0.238325127
-  },
-  {
-    "Ticker": "PTTGC",
-    "RS_Rating": 92,
-    "RS_Raw": 0.2453361716
-  },
-  {
-    "Ticker": "AF",
-    "RS_Rating": 92,
-    "RS_Raw": 0.2450830414
-  },
-  {
-    "Ticker": "TMT",
-    "RS_Rating": 92,
-    "RS_Raw": 0.2439934707
+    "RS_Raw": 0.2794751112
   },
   {
     "Ticker": "PLAT",
     "RS_Rating": 92,
-    "RS_Raw": 0.2445595464
+    "RS_Raw": 0.2525973181
   },
   {
-    "Ticker": "ACG",
+    "Ticker": "CSR",
     "RS_Rating": 92,
-    "RS_Raw": 0.236837127
+    "RS_Raw": 0.2519046032
   },
   {
-    "Ticker": "CREDIT",
+    "Ticker": "BAY",
     "RS_Rating": 92,
-    "RS_Raw": 0.2360869194
+    "RS_Raw": 0.2522299063
   },
   {
-    "Ticker": "SIMAT",
-    "RS_Rating": 91,
-    "RS_Raw": 0.2140969192
-  },
-  {
-    "Ticker": "TCAP",
-    "RS_Rating": 91,
-    "RS_Raw": 0.2253093532
+    "Ticker": "SCGD",
+    "RS_Rating": 92,
+    "RS_Raw": 0.263412353
   },
   {
     "Ticker": "CBG",
-    "RS_Rating": 91,
-    "RS_Raw": 0.2312671839
-  },
-  {
-    "Ticker": "THANA",
-    "RS_Rating": 91,
-    "RS_Raw": 0.212505678
+    "RS_Rating": 92,
+    "RS_Raw": 0.2590915863
   },
   {
     "Ticker": "EPG",
-    "RS_Rating": 91,
-    "RS_Raw": 0.232621434
+    "RS_Rating": 92,
+    "RS_Raw": 0.262006579
+  },
+  {
+    "Ticker": "HTECH",
+    "RS_Rating": 92,
+    "RS_Raw": 0.2553737393
+  },
+  {
+    "Ticker": "TMT",
+    "RS_Rating": 92,
+    "RS_Raw": 0.2653815656
+  },
+  {
+    "Ticker": "JCK",
+    "RS_Rating": 92,
+    "RS_Raw": 0.257142845
   },
   {
     "Ticker": "MPJ",
     "RS_Rating": 91,
-    "RS_Raw": 0.2242403366
+    "RS_Raw": 0.2455424783
+  },
+  {
+    "Ticker": "BIZ",
+    "RS_Rating": 91,
+    "RS_Raw": 0.2480596969
+  },
+  {
+    "Ticker": "KBANK",
+    "RS_Rating": 91,
+    "RS_Raw": 0.2358584283
   },
   {
     "Ticker": "PIS",
     "RS_Rating": 91,
-    "RS_Raw": 0.2309504334
+    "RS_Raw": 0.2430733671
+  },
+  {
+    "Ticker": "PAP",
+    "RS_Rating": 91,
+    "RS_Raw": 0.2430659444
+  },
+  {
+    "Ticker": "TCAP",
+    "RS_Rating": 91,
+    "RS_Raw": 0.2368101289
   },
   {
     "Ticker": "COM7",
     "RS_Rating": 91,
-    "RS_Raw": 0.2190351322
-  },
-  {
-    "Ticker": "WAVE",
-    "RS_Rating": 90,
-    "RS_Raw": 0.2
-  },
-  {
-    "Ticker": "RCL",
-    "RS_Rating": 90,
-    "RS_Raw": 0.2071343083
-  },
-  {
-    "Ticker": "GABLE",
-    "RS_Rating": 90,
-    "RS_Raw": 0.2110845668
+    "RS_Raw": 0.2352623847
   },
   {
     "Ticker": "AWC",
-    "RS_Rating": 90,
-    "RS_Raw": 0.2019884757
-  },
-  {
-    "Ticker": "MFEC",
-    "RS_Rating": 90,
-    "RS_Raw": 0.2030110476
+    "RS_Rating": 91,
+    "RS_Raw": 0.2387643627
   },
   {
     "Ticker": "GC",
     "RS_Rating": 90,
-    "RS_Raw": 0.2092288124
+    "RS_Raw": 0.2226176417
   },
   {
-    "Ticker": "VIBE",
+    "Ticker": "RCL",
     "RS_Rating": 90,
-    "RS_Raw": 0.2041771158
+    "RS_Raw": 0.2232123941
+  },
+  {
+    "Ticker": "SUTHA",
+    "RS_Rating": 90,
+    "RS_Raw": 0.2138673862
+  },
+  {
+    "Ticker": "RPC",
+    "RS_Rating": 90,
+    "RS_Raw": 0.2168870606
+  },
+  {
+    "Ticker": "CENTEL",
+    "RS_Rating": 90,
+    "RS_Raw": 0.2284430037
+  },
+  {
+    "Ticker": "KISS",
+    "RS_Rating": 90,
+    "RS_Raw": 0.2102985264
+  },
+  {
+    "Ticker": "BGRIM",
+    "RS_Rating": 90,
+    "RS_Raw": 0.2231357329
+  },
+  {
+    "Ticker": "KUMWEL",
+    "RS_Rating": 90,
+    "RS_Raw": 0.2229185556
+  },
+  {
+    "Ticker": "MFEC",
+    "RS_Rating": 90,
+    "RS_Raw": 0.2209214592
   },
   {
     "Ticker": "BKIH",
-    "RS_Rating": 90,
-    "RS_Raw": 0.2003162008
-  },
-  {
-    "Ticker": "KBANK",
-    "RS_Rating": 90,
-    "RS_Raw": 0.1996290748
-  },
-  {
-    "Ticker": "ALUCON",
     "RS_Rating": 89,
-    "RS_Raw": 0.199316618
-  },
-  {
-    "Ticker": "HPT",
-    "RS_Rating": 89,
-    "RS_Raw": 0.1867617518
-  },
-  {
-    "Ticker": "TPBI",
-    "RS_Rating": 89,
-    "RS_Raw": 0.1929375424
+    "RS_Raw": 0.1957995611
   },
   {
     "Ticker": "OSP",
     "RS_Rating": 89,
-    "RS_Raw": 0.1872508606
+    "RS_Raw": 0.2071765371
+  },
+  {
+    "Ticker": "GABLE",
+    "RS_Rating": 89,
+    "RS_Raw": 0.1972715871
+  },
+  {
+    "Ticker": "TPBI",
+    "RS_Rating": 89,
+    "RS_Raw": 0.1985666695
+  },
+  {
+    "Ticker": "NYT",
+    "RS_Rating": 89,
+    "RS_Raw": 0.1971580806
   },
   {
     "Ticker": "MASTEC",
     "RS_Rating": 89,
-    "RS_Raw": 0.1936200452
+    "RS_Raw": 0.2025802444
   },
   {
-    "Ticker": "ITNS",
+    "Ticker": "TOP",
     "RS_Rating": 89,
-    "RS_Raw": 0.1992478017
-  },
-  {
-    "Ticker": "ADB",
-    "RS_Rating": 89,
-    "RS_Raw": 0.1950859331
-  },
-  {
-    "Ticker": "PROUD",
-    "RS_Rating": 89,
-    "RS_Raw": 0.187179647
-  },
-  {
-    "Ticker": "NUT",
-    "RS_Rating": 88,
-    "RS_Raw": 0.1761313307
-  },
-  {
-    "Ticker": "UBA",
-    "RS_Rating": 88,
-    "RS_Raw": 0.1838670989
-  },
-  {
-    "Ticker": "NYT",
-    "RS_Rating": 88,
-    "RS_Raw": 0.1814120081
-  },
-  {
-    "Ticker": "CENTEL",
-    "RS_Rating": 88,
-    "RS_Raw": 0.183008152
-  },
-  {
-    "Ticker": "BGRIM",
-    "RS_Rating": 88,
-    "RS_Raw": 0.1800138134
+    "RS_Raw": 0.2079415697
   },
   {
     "Ticker": "S11",
-    "RS_Rating": 88,
-    "RS_Raw": 0.1834794816
+    "RS_Rating": 89,
+    "RS_Raw": 0.2038003111
   },
   {
-    "Ticker": "METCO",
+    "Ticker": "TTB",
     "RS_Rating": 88,
-    "RS_Raw": 0.1815215072
+    "RS_Raw": 0.1898432358
   },
   {
-    "Ticker": "PRG",
+    "Ticker": "PYLON",
     "RS_Rating": 88,
-    "RS_Raw": 0.1765642041
+    "RS_Raw": 0.1883586583
   },
   {
-    "Ticker": "WFX",
+    "Ticker": "ACG",
     "RS_Rating": 88,
-    "RS_Raw": 0.1779640575
-  },
-  {
-    "Ticker": "KISS",
-    "RS_Rating": 87,
-    "RS_Raw": 0.1759453739
+    "RS_Raw": 0.1881944747
   },
   {
     "Ticker": "FTE",
-    "RS_Rating": 87,
-    "RS_Raw": 0.1759212279
+    "RS_Rating": 88,
+    "RS_Raw": 0.189597673
   },
   {
-    "Ticker": "MGT",
-    "RS_Rating": 87,
-    "RS_Raw": 0.1717385273
+    "Ticker": "PROUD",
+    "RS_Rating": 88,
+    "RS_Raw": 0.1877781872
   },
   {
-    "Ticker": "QTC",
-    "RS_Rating": 87,
-    "RS_Raw": 0.1676942321
+    "Ticker": "CHG",
+    "RS_Rating": 88,
+    "RS_Raw": 0.1895946055
   },
   {
-    "Ticker": "JCK",
-    "RS_Rating": 87,
-    "RS_Raw": 0.1642857685
+    "Ticker": "CNT",
+    "RS_Rating": 88,
+    "RS_Raw": 0.1951326554
+  },
+  {
+    "Ticker": "AIE",
+    "RS_Rating": 88,
+    "RS_Raw": 0.1881502928
+  },
+  {
+    "Ticker": "ALUCON",
+    "RS_Rating": 88,
+    "RS_Raw": 0.1918150903
   },
   {
     "Ticker": "SYMC",
     "RS_Rating": 87,
-    "RS_Raw": 0.1707010254
+    "RS_Raw": 0.1770787646
   },
   {
-    "Ticker": "AIE",
+    "Ticker": "QTC",
     "RS_Rating": 87,
-    "RS_Raw": 0.1668965566
+    "RS_Raw": 0.1702396085
   },
   {
-    "Ticker": "BA",
+    "Ticker": "METCO",
     "RS_Rating": 87,
-    "RS_Raw": 0.1701550368
+    "RS_Raw": 0.1786008355
   },
   {
-    "Ticker": "STANLY",
-    "RS_Rating": 86,
-    "RS_Raw": 0.1613040454
+    "Ticker": "SCL",
+    "RS_Rating": 87,
+    "RS_Raw": 0.1686961337
   },
   {
-    "Ticker": "TOP",
-    "RS_Rating": 86,
-    "RS_Raw": 0.1585671446
+    "Ticker": "ITNS",
+    "RS_Rating": 87,
+    "RS_Raw": 0.166238803
   },
   {
-    "Ticker": "CHG",
+    "Ticker": "ADB",
+    "RS_Rating": 87,
+    "RS_Raw": 0.1769883017
+  },
+  {
+    "Ticker": "NUT",
+    "RS_Rating": 87,
+    "RS_Raw": 0.1854172527
+  },
+  {
+    "Ticker": "UBA",
+    "RS_Rating": 87,
+    "RS_Raw": 0.1763363016
+  },
+  {
+    "Ticker": "SWC",
     "RS_Rating": 86,
-    "RS_Raw": 0.1641132412
+    "RS_Raw": 0.1642486261
+  },
+  {
+    "Ticker": "MICRO",
+    "RS_Rating": 86,
+    "RS_Raw": 0.1590120875
   },
   {
     "Ticker": "TKS",
     "RS_Rating": 86,
-    "RS_Raw": 0.1610137384
+    "RS_Raw": 0.1656403833
+  },
+  {
+    "Ticker": "NAT",
+    "RS_Rating": 86,
+    "RS_Raw": 0.1622077076
+  },
+  {
+    "Ticker": "BA",
+    "RS_Rating": 86,
+    "RS_Raw": 0.1620317397
   },
   {
     "Ticker": "PHOL",
     "RS_Rating": 86,
-    "RS_Raw": 0.1542165151
+    "RS_Raw": 0.1636123224
   },
   {
-    "Ticker": "TTB",
+    "Ticker": "THANA",
     "RS_Rating": 86,
-    "RS_Raw": 0.1636002537
+    "RS_Raw": 0.1659731669
   },
   {
-    "Ticker": "PYLON",
+    "Ticker": "SIMAT",
     "RS_Rating": 86,
-    "RS_Raw": 0.163282075
+    "RS_Raw": 0.1636329508
   },
   {
-    "Ticker": "SUTHA",
+    "Ticker": "PRG",
     "RS_Rating": 86,
-    "RS_Raw": 0.1610901628
-  },
-  {
-    "Ticker": "VCOM",
-    "RS_Rating": 86,
-    "RS_Raw": 0.1625304666
-  },
-  {
-    "Ticker": "BIOTEC",
-    "RS_Rating": 85,
-    "RS_Raw": 0.1477582265
-  },
-  {
-    "Ticker": "CHARAN",
-    "RS_Rating": 85,
-    "RS_Raw": 0.1469899409
-  },
-  {
-    "Ticker": "NNCL",
-    "RS_Rating": 85,
-    "RS_Raw": 0.1482994634
-  },
-  {
-    "Ticker": "NAT",
-    "RS_Rating": 85,
-    "RS_Raw": 0.1472414382
-  },
-  {
-    "Ticker": "SNC",
-    "RS_Rating": 85,
-    "RS_Raw": 0.1476939821
-  },
-  {
-    "Ticker": "SCP",
-    "RS_Rating": 85,
-    "RS_Raw": 0.1492465999
-  },
-  {
-    "Ticker": "KUMWEL",
-    "RS_Rating": 85,
-    "RS_Raw": 0.1470750212
+    "RS_Raw": 0.1648676833
   },
   {
     "Ticker": "LHFG",
     "RS_Rating": 85,
-    "RS_Raw": 0.1506456555
-  },
-  {
-    "Ticker": "MICRO",
-    "RS_Rating": 84,
-    "RS_Raw": 0.1291375772
-  },
-  {
-    "Ticker": "SCL",
-    "RS_Rating": 84,
-    "RS_Raw": 0.1465174338
-  },
-  {
-    "Ticker": "RPC",
-    "RS_Rating": 84,
-    "RS_Raw": 0.1435130966
-  },
-  {
-    "Ticker": "FTI",
-    "RS_Rating": 84,
-    "RS_Raw": 0.134408819
-  },
-  {
-    "Ticker": "PPM",
-    "RS_Rating": 84,
-    "RS_Raw": 0.1423620177
+    "RS_Raw": 0.1554358285
   },
   {
     "Ticker": "MTI",
-    "RS_Rating": 84,
-    "RS_Raw": 0.1353462314
+    "RS_Rating": 85,
+    "RS_Raw": 0.158499575
   },
   {
-    "Ticker": "CNT",
-    "RS_Rating": 84,
-    "RS_Raw": 0.14097754
+    "Ticker": "WHAUP",
+    "RS_Rating": 85,
+    "RS_Raw": 0.1553926207
   },
   {
-    "Ticker": "SCAP",
+    "Ticker": "SCGP",
+    "RS_Rating": 85,
+    "RS_Raw": 0.1558170089
+  },
+  {
+    "Ticker": "CHARAN",
+    "RS_Rating": 85,
+    "RS_Raw": 0.1529959469
+  },
+  {
+    "Ticker": "STANLY",
+    "RS_Rating": 85,
+    "RS_Raw": 0.1587859451
+  },
+  {
+    "Ticker": "TQR",
+    "RS_Rating": 85,
+    "RS_Raw": 0.1538904189
+  },
+  {
+    "Ticker": "VCOM",
+    "RS_Rating": 85,
+    "RS_Raw": 0.1559529282
+  },
+  {
+    "Ticker": "TERA",
     "RS_Rating": 84,
-    "RS_Raw": 0.1366133711
+    "RS_Raw": 0.145569945
+  },
+  {
+    "Ticker": "FANCY",
+    "RS_Rating": 84,
+    "RS_Raw": 0.1440640864
+  },
+  {
+    "Ticker": "TFI",
+    "RS_Rating": 84,
+    "RS_Raw": 0.1500000279
+  },
+  {
+    "Ticker": "SCB",
+    "RS_Rating": 84,
+    "RS_Raw": 0.1478309756
   },
   {
     "Ticker": "DEMCO",
     "RS_Rating": 84,
-    "RS_Raw": 0.1306556774
+    "RS_Raw": 0.1525846626
+  },
+  {
+    "Ticker": "SNC",
+    "RS_Rating": 84,
+    "RS_Raw": 0.1516139137
+  },
+  {
+    "Ticker": "AF",
+    "RS_Rating": 84,
+    "RS_Raw": 0.1470356114
+  },
+  {
+    "Ticker": "BTG",
+    "RS_Rating": 84,
+    "RS_Raw": 0.150169629
+  },
+  {
+    "Ticker": "SCP",
+    "RS_Rating": 84,
+    "RS_Raw": 0.1452752891
   },
   {
     "Ticker": "ICHI",
     "RS_Rating": 83,
-    "RS_Raw": 0.124139992
+    "RS_Raw": 0.1419931002
   },
   {
-    "Ticker": "UP",
+    "Ticker": "WFX",
     "RS_Rating": 83,
-    "RS_Raw": 0.1236703098
+    "RS_Raw": 0.144022253
   },
   {
-    "Ticker": "CPW",
+    "Ticker": "JAK",
     "RS_Rating": 83,
-    "RS_Raw": 0.1226940459
+    "RS_Raw": 0.1372541896
   },
   {
-    "Ticker": "WHAUP",
+    "Ticker": "HPT",
     "RS_Rating": 83,
-    "RS_Raw": 0.1271134357
+    "RS_Raw": 0.1349333229
   },
   {
-    "Ticker": "POWER",
+    "Ticker": "UKEM",
     "RS_Rating": 83,
-    "RS_Raw": 0.1213792919
-  },
-  {
-    "Ticker": "RBF",
-    "RS_Rating": 83,
-    "RS_Raw": 0.1218423201
-  },
-  {
-    "Ticker": "JDF",
-    "RS_Rating": 83,
-    "RS_Raw": 0.1234718601
-  },
-  {
-    "Ticker": "SCB",
-    "RS_Rating": 83,
-    "RS_Raw": 0.1261105241
-  },
-  {
-    "Ticker": "SAT",
-    "RS_Rating": 82,
-    "RS_Raw": 0.1189901011
+    "RS_Raw": 0.1427754271
   },
   {
     "Ticker": "INSET",
+    "RS_Rating": 83,
+    "RS_Raw": 0.1395673312
+  },
+  {
+    "Ticker": "MGC",
+    "RS_Rating": 83,
+    "RS_Raw": 0.1341982366
+  },
+  {
+    "Ticker": "NNCL",
+    "RS_Rating": 83,
+    "RS_Raw": 0.1374482578
+  },
+  {
+    "Ticker": "BIOTEC",
     "RS_Rating": 82,
-    "RS_Raw": 0.1147262864
+    "RS_Raw": 0.1270418103
   },
   {
-    "Ticker": "WINMED",
+    "Ticker": "JDF",
     "RS_Rating": 82,
-    "RS_Raw": 0.1142539636
+    "RS_Raw": 0.1316359006
   },
   {
-    "Ticker": "THANI",
+    "Ticker": "GPSC",
     "RS_Rating": 82,
-    "RS_Raw": 0.1153378608
+    "RS_Raw": 0.1339146164
   },
   {
-    "Ticker": "TQR",
+    "Ticker": "SCAP",
     "RS_Rating": 82,
-    "RS_Raw": 0.117289004
+    "RS_Raw": 0.1273330117
   },
   {
-    "Ticker": "FANCY",
+    "Ticker": "PPM",
     "RS_Rating": 82,
-    "RS_Raw": 0.1147600601
+    "RS_Raw": 0.1327096079
   },
   {
-    "Ticker": "TPP",
+    "Ticker": "FTI",
     "RS_Rating": 82,
-    "RS_Raw": 0.113453444
+    "RS_Raw": 0.127054661
   },
   {
-    "Ticker": "ONEE",
+    "Ticker": "YUASA",
     "RS_Rating": 82,
-    "RS_Raw": 0.1157037353
-  },
-  {
-    "Ticker": "BTG",
-    "RS_Rating": 81,
-    "RS_Raw": 0.1107184968
-  },
-  {
-    "Ticker": "MENA",
-    "RS_Rating": 81,
-    "RS_Raw": 0.1090364737
-  },
-  {
-    "Ticker": "BCH",
-    "RS_Rating": 81,
-    "RS_Raw": 0.107936383
+    "RS_Raw": 0.1307675904
   },
   {
     "Ticker": "PTTEP",
+    "RS_Rating": 82,
+    "RS_Raw": 0.130163309
+  },
+  {
+    "Ticker": "CPW",
     "RS_Rating": 81,
-    "RS_Raw": 0.1119199252
+    "RS_Raw": 0.1199354917
   },
   {
-    "Ticker": "SWC",
+    "Ticker": "THANI",
     "RS_Rating": 81,
-    "RS_Raw": 0.112763365
+    "RS_Raw": 0.1196999909
   },
   {
-    "Ticker": "PPPM",
+    "Ticker": "BEM",
     "RS_Rating": 81,
-    "RS_Raw": 0.1125763394
+    "RS_Raw": 0.1213201557
   },
   {
-    "Ticker": "PSL",
+    "Ticker": "DIMET",
     "RS_Rating": 81,
-    "RS_Raw": 0.1082617369
+    "RS_Raw": 0.1199999732
   },
   {
-    "Ticker": "TACC",
+    "Ticker": "POWER",
     "RS_Rating": 81,
-    "RS_Raw": 0.107944763
-  },
-  {
-    "Ticker": "TOA",
-    "RS_Rating": 81,
-    "RS_Raw": 0.1122462094
-  },
-  {
-    "Ticker": "ADD",
-    "RS_Rating": 80,
-    "RS_Raw": 0.1021410983
-  },
-  {
-    "Ticker": "TISCO",
-    "RS_Rating": 80,
-    "RS_Raw": 0.1015888326
-  },
-  {
-    "Ticker": "SCGP",
-    "RS_Rating": 80,
-    "RS_Raw": 0.1023077547
-  },
-  {
-    "Ticker": "BKGI",
-    "RS_Rating": 80,
-    "RS_Raw": 0.1043556097
+    "RS_Raw": 0.1214633964
   },
   {
     "Ticker": "PDG",
-    "RS_Rating": 80,
-    "RS_Raw": 0.1072225429
+    "RS_Rating": 81,
+    "RS_Raw": 0.1233465084
   },
   {
-    "Ticker": "DMT",
-    "RS_Rating": 80,
-    "RS_Raw": 0.1027977541
+    "Ticker": "ERW",
+    "RS_Rating": 81,
+    "RS_Raw": 0.1223405623
   },
   {
-    "Ticker": "TITLE",
+    "Ticker": "KGI",
+    "RS_Rating": 81,
+    "RS_Raw": 0.1238462403
+  },
+  {
+    "Ticker": "UP",
+    "RS_Rating": 81,
+    "RS_Raw": 0.1195259006
+  },
+  {
+    "Ticker": "SAT",
     "RS_Rating": 80,
-    "RS_Raw": 0.1039903946
+    "RS_Raw": 0.1163931872
+  },
+  {
+    "Ticker": "BCH",
+    "RS_Rating": 80,
+    "RS_Raw": 0.1171987494
   },
   {
     "Ticker": "RATCH",
     "RS_Rating": 80,
-    "RS_Raw": 0.1077234614
+    "RS_Raw": 0.11547184
+  },
+  {
+    "Ticker": "TIGER",
+    "RS_Rating": 80,
+    "RS_Raw": 0.1155074347
+  },
+  {
+    "Ticker": "ONEE",
+    "RS_Rating": 80,
+    "RS_Raw": 0.118266665
+  },
+  {
+    "Ticker": "MGT",
+    "RS_Rating": 80,
+    "RS_Raw": 0.1172889155
+  },
+  {
+    "Ticker": "ANI",
+    "RS_Rating": 80,
+    "RS_Raw": 0.116843361
+  },
+  {
+    "Ticker": "AMATA",
+    "RS_Rating": 80,
+    "RS_Raw": 0.1152878371
+  },
+  {
+    "Ticker": "DMT",
+    "RS_Rating": 79,
+    "RS_Raw": 0.1120262542
+  },
+  {
+    "Ticker": "MENA",
+    "RS_Rating": 79,
+    "RS_Raw": 0.111794049
   },
   {
     "Ticker": "AI",
     "RS_Rating": 79,
-    "RS_Raw": 0.1005549411
+    "RS_Raw": 0.1114382108
   },
   {
-    "Ticker": "JAK",
+    "Ticker": "WINMED",
     "RS_Rating": 79,
-    "RS_Raw": 0.1004874062
+    "RS_Raw": 0.1130475409
   },
   {
-    "Ticker": "PEACE",
+    "Ticker": "BKGI",
     "RS_Rating": 79,
-    "RS_Raw": 0.0997966929
-  },
-  {
-    "Ticker": "SKR",
-    "RS_Rating": 79,
-    "RS_Raw": 0.1007630991
-  },
-  {
-    "Ticker": "SKE",
-    "RS_Rating": 79,
-    "RS_Raw": 0.0994151983
-  },
-  {
-    "Ticker": "AMATA",
-    "RS_Rating": 79,
-    "RS_Raw": 0.1015063061
+    "RS_Raw": 0.1137963639
   },
   {
     "Ticker": "CPALL",
     "RS_Rating": 79,
-    "RS_Raw": 0.099965739
+    "RS_Raw": 0.1078778161
   },
   {
-    "Ticker": "YUASA",
+    "Ticker": "QTCG",
     "RS_Rating": 79,
-    "RS_Raw": 0.1003568019
+    "RS_Raw": 0.1142857293
   },
   {
-    "Ticker": "BEM",
+    "Ticker": "RAM",
     "RS_Rating": 79,
-    "RS_Raw": 0.1003362061
+    "RS_Raw": 0.1093322654
   },
   {
-    "Ticker": "UKEM",
-    "RS_Rating": 78,
-    "RS_Raw": 0.0955781304
+    "Ticker": "PSL",
+    "RS_Rating": 79,
+    "RS_Raw": 0.1096558605
   },
   {
-    "Ticker": "KGI",
+    "Ticker": "TVO",
     "RS_Rating": 78,
-    "RS_Raw": 0.0958437989
-  },
-  {
-    "Ticker": "GTB",
-    "RS_Rating": 78,
-    "RS_Raw": 0.0979614357
-  },
-  {
-    "Ticker": "ERW",
-    "RS_Rating": 78,
-    "RS_Raw": 0.0964171844
+    "RS_Raw": 0.107229415
   },
   {
     "Ticker": "KTC",
     "RS_Rating": 78,
-    "RS_Raw": 0.0989958445
+    "RS_Raw": 0.1069852734
   },
   {
-    "Ticker": "TASCO",
+    "Ticker": "SKR",
     "RS_Rating": 78,
-    "RS_Raw": 0.0957243525
+    "RS_Raw": 0.104312021
   },
   {
-    "Ticker": "PCC",
+    "Ticker": "TACC",
     "RS_Rating": 78,
-    "RS_Raw": 0.0948371046
+    "RS_Raw": 0.1065565189
   },
   {
-    "Ticker": "AE",
+    "Ticker": "TISCO",
     "RS_Rating": 78,
-    "RS_Raw": 0.0960714181
+    "RS_Raw": 0.1076393711
   },
   {
-    "Ticker": "MDX",
-    "RS_Rating": 77,
-    "RS_Raw": 0.0913380026
+    "Ticker": "RBF",
+    "RS_Rating": 78,
+    "RS_Raw": 0.1077010435
   },
   {
-    "Ticker": "TCJ",
-    "RS_Rating": 77,
-    "RS_Raw": 0.0904894086
-  },
-  {
-    "Ticker": "STOWER",
-    "RS_Rating": 77,
-    "RS_Raw": 0.0933333274
-  },
-  {
-    "Ticker": "NVD",
-    "RS_Rating": 77,
-    "RS_Raw": 0.0907268875
-  },
-  {
-    "Ticker": "ANI",
-    "RS_Rating": 77,
-    "RS_Raw": 0.093990321
-  },
-  {
-    "Ticker": "2S",
-    "RS_Rating": 77,
-    "RS_Raw": 0.0902090839
+    "Ticker": "TPP",
+    "RS_Rating": 78,
+    "RS_Raw": 0.1024568606
   },
   {
     "Ticker": "SPI",
-    "RS_Rating": 77,
-    "RS_Raw": 0.094588294
+    "RS_Rating": 78,
+    "RS_Raw": 0.1024483074
   },
   {
-    "Ticker": "TVO",
+    "Ticker": "UBE",
     "RS_Rating": 77,
-    "RS_Raw": 0.0930681827
+    "RS_Raw": 0.0974268823
   },
   {
-    "Ticker": "PTT",
+    "Ticker": "TOA",
     "RS_Rating": 77,
-    "RS_Raw": 0.0899592866
+    "RS_Raw": 0.1018774335
+  },
+  {
+    "Ticker": "PPPM",
+    "RS_Rating": 77,
+    "RS_Raw": 0.0977145095
+  },
+  {
+    "Ticker": "PRM",
+    "RS_Rating": 77,
+    "RS_Raw": 0.098656586
+  },
+  {
+    "Ticker": "RSP",
+    "RS_Rating": 77,
+    "RS_Raw": 0.1001856239
+  },
+  {
+    "Ticker": "KBS",
+    "RS_Rating": 77,
+    "RS_Raw": 0.0978017216
+  },
+  {
+    "Ticker": "GTB",
+    "RS_Rating": 77,
+    "RS_Raw": 0.0979470455
+  },
+  {
+    "Ticker": "VIBE",
+    "RS_Rating": 77,
+    "RS_Raw": 0.0996147916
+  },
+  {
+    "Ticker": "PEACE",
+    "RS_Rating": 77,
+    "RS_Raw": 0.0990905744
   },
   {
     "Ticker": "EASON",
     "RS_Rating": 76,
-    "RS_Raw": 0.0891054053
+    "RS_Raw": 0.0942491972
   },
   {
-    "Ticker": "GPI",
+    "Ticker": "TITLE",
     "RS_Rating": 76,
-    "RS_Raw": 0.0838446171
+    "RS_Raw": 0.0924588179
   },
   {
-    "Ticker": "PRM",
+    "Ticker": "EGCO",
     "RS_Rating": 76,
-    "RS_Raw": 0.0887956148
+    "RS_Raw": 0.0971768284
+  },
+  {
+    "Ticker": "2S",
+    "RS_Rating": 76,
+    "RS_Raw": 0.0943668715
+  },
+  {
+    "Ticker": "PTT",
+    "RS_Rating": 76,
+    "RS_Raw": 0.0931274163
+  },
+  {
+    "Ticker": "TU",
+    "RS_Rating": 76,
+    "RS_Raw": 0.094892718
+  },
+  {
+    "Ticker": "D",
+    "RS_Rating": 76,
+    "RS_Raw": 0.0955160224
+  },
+  {
+    "Ticker": "NVD",
+    "RS_Rating": 76,
+    "RS_Raw": 0.0936591445
   },
   {
     "Ticker": "AH",
-    "RS_Rating": 76,
-    "RS_Raw": 0.0839275449
-  },
-  {
-    "Ticker": "WIIK",
-    "RS_Rating": 76,
-    "RS_Raw": 0.0852183104
-  },
-  {
-    "Ticker": "RAM",
-    "RS_Rating": 76,
-    "RS_Raw": 0.0894638632
-  },
-  {
-    "Ticker": "IRC",
-    "RS_Rating": 76,
-    "RS_Raw": 0.0844502697
-  },
-  {
-    "Ticker": "KBS",
-    "RS_Rating": 76,
-    "RS_Raw": 0.0890811548
-  },
-  {
-    "Ticker": "MFC",
     "RS_Rating": 75,
-    "RS_Raw": 0.0829669576
+    "RS_Raw": 0.0913277436
+  },
+  {
+    "Ticker": "TPAC",
+    "RS_Rating": 75,
+    "RS_Raw": 0.0888881453
+  },
+  {
+    "Ticker": "FM",
+    "RS_Rating": 75,
+    "RS_Raw": 0.0881827041
   },
   {
     "Ticker": "BDMS",
     "RS_Rating": 75,
-    "RS_Raw": 0.078279078
+    "RS_Raw": 0.088593522
   },
   {
-    "Ticker": "D",
+    "Ticker": "TASCO",
     "RS_Rating": 75,
-    "RS_Raw": 0.0784836852
+    "RS_Raw": 0.0874101772
   },
   {
-    "Ticker": "CAZ",
+    "Ticker": "GULF",
     "RS_Rating": 75,
-    "RS_Raw": 0.0769284967
+    "RS_Raw": 0.088546113
   },
   {
-    "Ticker": "ROCK",
+    "Ticker": "WIIK",
     "RS_Rating": 75,
-    "RS_Raw": 0.077279022
+    "RS_Raw": 0.0872303572
+  },
+  {
+    "Ticker": "PCC",
+    "RS_Rating": 75,
+    "RS_Raw": 0.0883191814
+  },
+  {
+    "Ticker": "MDX",
+    "RS_Rating": 75,
+    "RS_Raw": 0.0904289042
+  },
+  {
+    "Ticker": "MFC",
+    "RS_Rating": 74,
+    "RS_Raw": 0.0835191741
+  },
+  {
+    "Ticker": "CMO",
+    "RS_Rating": 74,
+    "RS_Raw": 0.081387144
+  },
+  {
+    "Ticker": "GPI",
+    "RS_Rating": 74,
+    "RS_Raw": 0.0867088429
   },
   {
     "Ticker": "ASIA",
-    "RS_Rating": 75,
+    "RS_Rating": 74,
     "RS_Raw": 0.0817963488
   },
   {
     "Ticker": "TIPH",
-    "RS_Rating": 75,
-    "RS_Raw": 0.0813626689
-  },
-  {
-    "Ticker": "ROJNA",
-    "RS_Rating": 75,
-    "RS_Raw": 0.0761263639
-  },
-  {
-    "Ticker": "JCT",
-    "RS_Rating": 75,
-    "RS_Raw": 0.0814275923
-  },
-  {
-    "Ticker": "WINNER",
     "RS_Rating": 74,
-    "RS_Raw": 0.0757597868
-  },
-  {
-    "Ticker": "TURTLE",
-    "RS_Rating": 74,
-    "RS_Raw": 0.0742909337
-  },
-  {
-    "Ticker": "SMPC",
-    "RS_Rating": 74,
-    "RS_Raw": 0.0733390958
+    "RS_Raw": 0.085321216
   },
   {
     "Ticker": "NEO",
     "RS_Rating": 74,
-    "RS_Raw": 0.0743776428
+    "RS_Raw": 0.0854566964
   },
   {
-    "Ticker": "LHK",
+    "Ticker": "CPN",
     "RS_Rating": 74,
-    "RS_Raw": 0.0749015815
+    "RS_Raw": 0.0817073499
+  },
+  {
+    "Ticker": "ADD",
+    "RS_Rating": 74,
+    "RS_Raw": 0.0816193232
+  },
+  {
+    "Ticker": "STP",
+    "RS_Rating": 73,
+    "RS_Raw": 0.0810358881
   },
   {
     "Ticker": "UTP",
-    "RS_Rating": 74,
-    "RS_Raw": 0.0752147673
+    "RS_Rating": 73,
+    "RS_Raw": 0.0807623719
+  },
+  {
+    "Ticker": "CPH",
+    "RS_Rating": 73,
+    "RS_Raw": 0.0764916054
   },
   {
     "Ticker": "AKR",
-    "RS_Rating": 74,
-    "RS_Raw": 0.0755052779
+    "RS_Rating": 73,
+    "RS_Raw": 0.0780535231
   },
   {
     "Ticker": "ARROW",
-    "RS_Rating": 74,
-    "RS_Raw": 0.0743194088
+    "RS_Rating": 73,
+    "RS_Raw": 0.077570822
   },
   {
-    "Ticker": "EGCO",
+    "Ticker": "SMPC",
     "RS_Rating": 73,
-    "RS_Raw": 0.071022079
-  },
-  {
-    "Ticker": "SPG",
-    "RS_Rating": 73,
-    "RS_Raw": 0.069803154
-  },
-  {
-    "Ticker": "CSC",
-    "RS_Rating": 73,
-    "RS_Raw": 0.0688334724
-  },
-  {
-    "Ticker": "FM",
-    "RS_Rating": 73,
-    "RS_Raw": 0.0698858135
+    "RS_Raw": 0.0792088367
   },
   {
     "Ticker": "STA",
     "RS_Rating": 73,
-    "RS_Raw": 0.0723194788
+    "RS_Raw": 0.076735449
   },
   {
-    "Ticker": "TPAC",
+    "Ticker": "BBL",
     "RS_Rating": 73,
-    "RS_Raw": 0.0688837126
+    "RS_Raw": 0.0807791005
   },
   {
-    "Ticker": "IP",
+    "Ticker": "MBK",
     "RS_Rating": 73,
-    "RS_Raw": 0.0699007044
+    "RS_Raw": 0.0766743706
   },
   {
-    "Ticker": "TTT",
-    "RS_Rating": 73,
-    "RS_Raw": 0.0732305015
-  },
-  {
-    "Ticker": "GPSC",
-    "RS_Rating": 73,
-    "RS_Raw": 0.0709868988
-  },
-  {
-    "Ticker": "ICN",
+    "Ticker": "AE",
     "RS_Rating": 72,
-    "RS_Raw": 0.0645409534
+    "RS_Raw": 0.0730158559
   },
   {
-    "Ticker": "SSSC",
+    "Ticker": "ROJNA",
     "RS_Rating": 72,
-    "RS_Raw": 0.0682588917
+    "RS_Raw": 0.0763845687
   },
   {
-    "Ticker": "CPH",
+    "Ticker": "SVT",
     "RS_Rating": 72,
-    "RS_Raw": 0.0638477786
+    "RS_Raw": 0.0736513203
   },
   {
-    "Ticker": "ESTAR",
+    "Ticker": "IRC",
     "RS_Rating": 72,
-    "RS_Raw": 0.068614767
+    "RS_Raw": 0.0715645398
   },
   {
-    "Ticker": "ASW",
+    "Ticker": "LOXLEY",
     "RS_Rating": 72,
-    "RS_Raw": 0.0670460945
-  },
-  {
-    "Ticker": "CMO",
-    "RS_Rating": 72,
-    "RS_Raw": 0.0624154576
-  },
-  {
-    "Ticker": "MOONG",
-    "RS_Rating": 72,
-    "RS_Raw": 0.0665644096
-  },
-  {
-    "Ticker": "TSC",
-    "RS_Rating": 72,
-    "RS_Raw": 0.0649847324
-  },
-  {
-    "Ticker": "UBE",
-    "RS_Rating": 71,
-    "RS_Raw": 0.0607371092
-  },
-  {
-    "Ticker": "TTW",
-    "RS_Rating": 71,
-    "RS_Raw": 0.0614209705
+    "RS_Raw": 0.0718845719
   },
   {
     "Ticker": "TNR",
-    "RS_Rating": 71,
-    "RS_Raw": 0.0616396869
+    "RS_Rating": 72,
+    "RS_Raw": 0.074078514
+  },
+  {
+    "Ticker": "TTT",
+    "RS_Rating": 72,
+    "RS_Raw": 0.0732305015
+  },
+  {
+    "Ticker": "AYUD",
+    "RS_Rating": 72,
+    "RS_Raw": 0.0759104
   },
   {
     "Ticker": "SEAOIL",
     "RS_Rating": 71,
-    "RS_Raw": 0.061805458
+    "RS_Raw": 0.0690608938
+  },
+  {
+    "Ticker": "MST",
+    "RS_Rating": 71,
+    "RS_Raw": 0.0705593734
   },
   {
     "Ticker": "BCP",
     "RS_Rating": 71,
-    "RS_Raw": 0.0603912858
+    "RS_Raw": 0.0703074379
   },
   {
-    "Ticker": "SELIC",
+    "Ticker": "IP",
     "RS_Rating": 71,
-    "RS_Raw": 0.0616382424
+    "RS_Raw": 0.0683781323
   },
   {
-    "Ticker": "AYUD",
+    "Ticker": "TSC",
     "RS_Rating": 71,
-    "RS_Raw": 0.0612139632
+    "RS_Raw": 0.0707626135
   },
   {
-    "Ticker": "BBL",
+    "Ticker": "SCC",
     "RS_Rating": 71,
-    "RS_Raw": 0.0618200329
+    "RS_Raw": 0.0707993616
   },
   {
-    "Ticker": "TWP",
+    "Ticker": "LHK",
     "RS_Rating": 71,
-    "RS_Raw": 0.0602662049
+    "RS_Raw": 0.0700149936
   },
   {
-    "Ticker": "MST",
-    "RS_Rating": 70,
-    "RS_Raw": 0.0576246959
+    "Ticker": "WINNER",
+    "RS_Rating": 71,
+    "RS_Raw": 0.0714785019
   },
   {
-    "Ticker": "STP",
-    "RS_Rating": 70,
-    "RS_Raw": 0.0574293946
+    "Ticker": "ROCK",
+    "RS_Rating": 71,
+    "RS_Raw": 0.0711110983
   },
   {
-    "Ticker": "NTSC",
+    "Ticker": "BM",
     "RS_Rating": 70,
-    "RS_Raw": 0.0593630034
+    "RS_Raw": 0.066868022
   },
   {
-    "Ticker": "LOXLEY",
+    "Ticker": "ASW",
     "RS_Rating": 70,
-    "RS_Raw": 0.0568392191
-  },
-  {
-    "Ticker": "ADVICE",
-    "RS_Rating": 70,
-    "RS_Raw": 0.0564180602
+    "RS_Raw": 0.0670460945
   },
   {
     "Ticker": "ILM",
     "RS_Rating": 70,
-    "RS_Raw": 0.059334259
+    "RS_Raw": 0.0649500233
   },
   {
-    "Ticker": "SCCC",
+    "Ticker": "TQM",
     "RS_Rating": 70,
-    "RS_Raw": 0.0565456189
+    "RS_Raw": 0.0637344535
   },
   {
-    "Ticker": "CPN",
+    "Ticker": "ICN",
     "RS_Rating": 70,
-    "RS_Raw": 0.0587600432
+    "RS_Raw": 0.065126218
   },
   {
-    "Ticker": "TU",
-    "RS_Rating": 69,
-    "RS_Raw": 0.0547135235
+    "Ticker": "BCT",
+    "RS_Rating": 70,
+    "RS_Raw": 0.0589528322
   },
   {
-    "Ticker": "MBK",
-    "RS_Rating": 69,
-    "RS_Raw": 0.0515648607
+    "Ticker": "CSC",
+    "RS_Rating": 70,
+    "RS_Raw": 0.0674313451
   },
   {
-    "Ticker": "STARM",
+    "Ticker": "SKE",
+    "RS_Rating": 70,
+    "RS_Raw": 0.0597222025
+  },
+  {
+    "Ticker": "TTW",
     "RS_Rating": 69,
-    "RS_Raw": 0.050370103
+    "RS_Raw": 0.0580770066
+  },
+  {
+    "Ticker": "ADVICE",
+    "RS_Rating": 69,
+    "RS_Raw": 0.0564777074
+  },
+  {
+    "Ticker": "SALEE",
+    "RS_Rating": 69,
+    "RS_Raw": 0.0535577717
   },
   {
     "Ticker": "DRT",
     "RS_Rating": 69,
-    "RS_Raw": 0.0522225734
+    "RS_Raw": 0.0529743077
   },
   {
-    "Ticker": "MGC",
+    "Ticker": "ASP",
     "RS_Rating": 69,
-    "RS_Raw": 0.054679236
+    "RS_Raw": 0.0554242353
   },
   {
-    "Ticker": "KIAT",
+    "Ticker": "CK",
     "RS_Rating": 69,
-    "RS_Raw": 0.0513739488
+    "RS_Raw": 0.0580608344
   },
   {
-    "Ticker": "BCT",
+    "Ticker": "SELIC",
     "RS_Rating": 69,
-    "RS_Raw": 0.0526266844
+    "RS_Raw": 0.0585259703
   },
   {
     "Ticker": "SIS",
     "RS_Rating": 69,
-    "RS_Raw": 0.0509084528
+    "RS_Raw": 0.0534936295
   },
   {
-    "Ticker": "SPVI",
+    "Ticker": "SSSC",
     "RS_Rating": 69,
-    "RS_Raw": 0.048183676
+    "RS_Raw": 0.0576101127
   },
   {
-    "Ticker": "SRS",
+    "Ticker": "TPCS",
     "RS_Rating": 68,
-    "RS_Raw": 0.0433640827
+    "RS_Raw": 0.0522681656
   },
   {
-    "Ticker": "ASP",
+    "Ticker": "BGC",
     "RS_Rating": 68,
-    "RS_Raw": 0.0468122624
+    "RS_Raw": 0.0520116978
   },
   {
-    "Ticker": "SINO",
+    "Ticker": "MOONG",
     "RS_Rating": 68,
-    "RS_Raw": 0.0440230939
+    "RS_Raw": 0.0518962293
   },
   {
-    "Ticker": "SPCG",
+    "Ticker": "SEAFCO",
     "RS_Rating": 68,
-    "RS_Raw": 0.04377053
+    "RS_Raw": 0.0528665465
   },
   {
-    "Ticker": "FPT",
+    "Ticker": "NTSC",
     "RS_Rating": 68,
-    "RS_Raw": 0.0433004568
+    "RS_Raw": 0.0508403281
   },
   {
-    "Ticker": "QTCG",
+    "Ticker": "KIAT",
     "RS_Rating": 68,
-    "RS_Raw": 0.0477273083
+    "RS_Raw": 0.0513739488
   },
   {
-    "Ticker": "UPF",
+    "Ticker": "SCCC",
     "RS_Rating": 68,
-    "RS_Raw": 0.0449083241
+    "RS_Raw": 0.0524789857
   },
   {
-    "Ticker": "CMAN",
+    "Ticker": "WHA",
     "RS_Rating": 68,
-    "RS_Raw": 0.0450758336
-  },
-  {
-    "Ticker": "SVT",
-    "RS_Rating": 67,
-    "RS_Raw": 0.0406179749
-  },
-  {
-    "Ticker": "TQM",
-    "RS_Rating": 67,
-    "RS_Raw": 0.0387298385
-  },
-  {
-    "Ticker": "TMD",
-    "RS_Rating": 67,
-    "RS_Raw": 0.0429577953
+    "RS_Raw": 0.0506898733
   },
   {
     "Ticker": "MCA",
     "RS_Rating": 67,
-    "RS_Raw": 0.0401634515
+    "RS_Raw": 0.0487190659
   },
   {
-    "Ticker": "FE",
+    "Ticker": "AOT",
     "RS_Rating": 67,
-    "RS_Raw": 0.0422213785
+    "RS_Raw": 0.0467821233
   },
   {
-    "Ticker": "BGC",
+    "Ticker": "GTV",
     "RS_Rating": 67,
-    "RS_Raw": 0.0424979811
+    "RS_Raw": 0.05
   },
   {
-    "Ticker": "PACO",
+    "Ticker": "SUSCO",
     "RS_Rating": 67,
-    "RS_Raw": 0.0377863896
+    "RS_Raw": 0.0479003377
   },
   {
-    "Ticker": "GULF",
+    "Ticker": "TMD",
     "RS_Rating": 67,
-    "RS_Raw": 0.0414777428
+    "RS_Raw": 0.0489742188
   },
   {
-    "Ticker": "SALEE",
+    "Ticker": "MITSIB",
     "RS_Rating": 67,
-    "RS_Raw": 0.0404256058
+    "RS_Raw": 0.0466211833
   },
   {
-    "Ticker": "MEGA",
+    "Ticker": "SO",
+    "RS_Rating": 67,
+    "RS_Raw": 0.0496248029
+  },
+  {
+    "Ticker": "ITC",
+    "RS_Rating": 67,
+    "RS_Raw": 0.0474473816
+  },
+  {
+    "Ticker": "BH",
+    "RS_Rating": 67,
+    "RS_Raw": 0.0484946936
+  },
+  {
+    "Ticker": "TOG",
     "RS_Rating": 66,
-    "RS_Raw": 0.0352882737
+    "RS_Raw": 0.0423944362
+  },
+  {
+    "Ticker": "SINO",
+    "RS_Rating": 66,
+    "RS_Raw": 0.0436762177
+  },
+  {
+    "Ticker": "CMAN",
+    "RS_Rating": 66,
+    "RS_Raw": 0.0428709149
+  },
+  {
+    "Ticker": "VS",
+    "RS_Rating": 66,
+    "RS_Raw": 0.0445290705
+  },
+  {
+    "Ticker": "TCJ",
+    "RS_Rating": 66,
+    "RS_Raw": 0.045975835
+  },
+  {
+    "Ticker": "JCT",
+    "RS_Rating": 66,
+    "RS_Raw": 0.0441690574
+  },
+  {
+    "Ticker": "SPVI",
+    "RS_Rating": 66,
+    "RS_Raw": 0.046595893
   },
   {
     "Ticker": "CSS",
     "RS_Rating": 66,
-    "RS_Raw": 0.0356385868
+    "RS_Raw": 0.0416244361
   },
   {
-    "Ticker": "JR",
-    "RS_Rating": 66,
-    "RS_Raw": 0.0353253064
-  },
-  {
-    "Ticker": "SO",
-    "RS_Rating": 66,
-    "RS_Raw": 0.0343392888
-  },
-  {
-    "Ticker": "BM",
-    "RS_Rating": 66,
-    "RS_Raw": 0.0349450911
-  },
-  {
-    "Ticker": "JUBILE",
-    "RS_Rating": 66,
-    "RS_Raw": 0.0335976279
-  },
-  {
-    "Ticker": "SUSCO",
-    "RS_Rating": 66,
-    "RS_Raw": 0.0350666199
-  },
-  {
-    "Ticker": "IFS",
-    "RS_Rating": 66,
-    "RS_Raw": 0.0349940797
-  },
-  {
-    "Ticker": "TOG",
+    "Ticker": "UPF",
     "RS_Rating": 65,
-    "RS_Raw": 0.0293965422
+    "RS_Raw": 0.0382477352
   },
   {
-    "Ticker": "CPT",
+    "Ticker": "STARM",
     "RS_Rating": 65,
-    "RS_Raw": 0.033293703
-  },
-  {
-    "Ticker": "AAI",
-    "RS_Rating": 65,
-    "RS_Raw": 0.0315929069
-  },
-  {
-    "Ticker": "APCO",
-    "RS_Rating": 65,
-    "RS_Raw": 0.0327289438
-  },
-  {
-    "Ticker": "EKH",
-    "RS_Rating": 65,
-    "RS_Raw": 0.0274000509
-  },
-  {
-    "Ticker": "CPAXT",
-    "RS_Rating": 65,
-    "RS_Raw": 0.033226163
-  },
-  {
-    "Ticker": "HARN",
-    "RS_Rating": 65,
-    "RS_Raw": 0.0315050908
+    "RS_Raw": 0.0402376259
   },
   {
     "Ticker": "SAUCE",
     "RS_Rating": 65,
-    "RS_Raw": 0.0321797484
+    "RS_Raw": 0.0374352584
+  },
+  {
+    "Ticker": "SPCG",
+    "RS_Rating": 65,
+    "RS_Raw": 0.0394312006
+  },
+  {
+    "Ticker": "VIH",
+    "RS_Rating": 65,
+    "RS_Raw": 0.0408248323
+  },
+  {
+    "Ticker": "CAZ",
+    "RS_Rating": 65,
+    "RS_Raw": 0.0410382457
+  },
+  {
+    "Ticker": "EVER",
+    "RS_Rating": 65,
+    "RS_Raw": 0.0399999911
+  },
+  {
+    "Ticker": "FE",
+    "RS_Rating": 65,
+    "RS_Raw": 0.0394113231
+  },
+  {
+    "Ticker": "IFS",
+    "RS_Rating": 65,
+    "RS_Raw": 0.0385408766
   },
   {
     "Ticker": "SFLEX",
-    "RS_Rating": 65,
-    "RS_Raw": 0.0267351556
+    "RS_Rating": 64,
+    "RS_Raw": 0.0318121243
+  },
+  {
+    "Ticker": "PACO",
+    "RS_Rating": 64,
+    "RS_Raw": 0.0322934672
+  },
+  {
+    "Ticker": "JMART",
+    "RS_Rating": 64,
+    "RS_Raw": 0.0356515336
+  },
+  {
+    "Ticker": "TWP",
+    "RS_Rating": 64,
+    "RS_Raw": 0.0355167114
+  },
+  {
+    "Ticker": "APCO",
+    "RS_Rating": 64,
+    "RS_Raw": 0.0357858594
+  },
+  {
+    "Ticker": "JR",
+    "RS_Rating": 64,
+    "RS_Raw": 0.0361781784
+  },
+  {
+    "Ticker": "MEGA",
+    "RS_Rating": 64,
+    "RS_Raw": 0.0324974349
   },
   {
     "Ticker": "BUI",
     "RS_Rating": 64,
-    "RS_Raw": 0.0264800249
+    "RS_Raw": 0.0355363696
   },
   {
-    "Ticker": "POLY",
-    "RS_Rating": 64,
-    "RS_Raw": 0.023716178
+    "Ticker": "BPS",
+    "RS_Rating": 63,
+    "RS_Raw": 0.0308554766
   },
   {
-    "Ticker": "OCC",
-    "RS_Rating": 64,
-    "RS_Raw": 0.0258709593
+    "Ticker": "III",
+    "RS_Rating": 63,
+    "RS_Raw": 0.0279352709
   },
   {
-    "Ticker": "HTC",
-    "RS_Rating": 64,
-    "RS_Raw": 0.0234981895
+    "Ticker": "TVH",
+    "RS_Rating": 63,
+    "RS_Raw": 0.03058985
   },
   {
-    "Ticker": "TSTE",
-    "RS_Rating": 64,
-    "RS_Raw": 0.0237027879
+    "Ticker": "FPT",
+    "RS_Rating": 63,
+    "RS_Raw": 0.0273618846
   },
   {
-    "Ticker": "FORTH",
-    "RS_Rating": 64,
-    "RS_Raw": 0.0234041983
+    "Ticker": "EKH",
+    "RS_Rating": 63,
+    "RS_Raw": 0.0271650042
   },
   {
-    "Ticker": "VIH",
-    "RS_Rating": 64,
-    "RS_Raw": 0.0230692067
+    "Ticker": "THIP",
+    "RS_Rating": 63,
+    "RS_Raw": 0.0305002943
   },
   {
     "Ticker": "HMPRO",
-    "RS_Rating": 64,
-    "RS_Raw": 0.0254976375
+    "RS_Rating": 63,
+    "RS_Raw": 0.0313034673
+  },
+  {
+    "Ticker": "OCC",
+    "RS_Rating": 63,
+    "RS_Raw": 0.0281755147
+  },
+  {
+    "Ticker": "AAI",
+    "RS_Rating": 63,
+    "RS_Raw": 0.029995661
   },
   {
     "Ticker": "SAV",
-    "RS_Rating": 63,
-    "RS_Raw": 0.0167590981
-  },
-  {
-    "Ticker": "AOT",
-    "RS_Rating": 63,
-    "RS_Raw": 0.0208010307
-  },
-  {
-    "Ticker": "CPI",
-    "RS_Rating": 63,
-    "RS_Raw": 0.0218219521
-  },
-  {
-    "Ticker": "EVER",
-    "RS_Rating": 63,
-    "RS_Raw": 0.0228571159
-  },
-  {
-    "Ticker": "BH",
-    "RS_Rating": 63,
-    "RS_Raw": 0.0212897333
-  },
-  {
-    "Ticker": "WHA",
-    "RS_Rating": 63,
-    "RS_Raw": 0.022335952
-  },
-  {
-    "Ticker": "SPC",
-    "RS_Rating": 63,
-    "RS_Raw": 0.0215840821
-  },
-  {
-    "Ticker": "LPH",
-    "RS_Rating": 63,
-    "RS_Raw": 0.0207447834
-  },
-  {
-    "Ticker": "SABINA",
-    "RS_Rating": 63,
-    "RS_Raw": 0.0205213499
-  },
-  {
-    "Ticker": "ITC",
     "RS_Rating": 62,
-    "RS_Raw": 0.0134305699
+    "RS_Raw": 0.0247898892
+  },
+  {
+    "Ticker": "CPAXT",
+    "RS_Rating": 62,
+    "RS_Raw": 0.0239656968
+  },
+  {
+    "Ticker": "HARN",
+    "RS_Rating": 62,
+    "RS_Raw": 0.0243595887
+  },
+  {
+    "Ticker": "PRAKIT",
+    "RS_Rating": 62,
+    "RS_Raw": 0.0270605445
   },
   {
     "Ticker": "TAN",
     "RS_Rating": 62,
-    "RS_Raw": 0.0160515709
+    "RS_Raw": 0.0265394256
   },
   {
-    "Ticker": "SIAM",
+    "Ticker": "IVL",
     "RS_Rating": 62,
-    "RS_Raw": 0.0155689339
+    "RS_Raw": 0.0267388746
   },
   {
-    "Ticker": "PANEL",
+    "Ticker": "TLI",
     "RS_Rating": 62,
-    "RS_Raw": 0.0141573706
+    "RS_Raw": 0.0243532504
   },
   {
-    "Ticker": "CK",
+    "Ticker": "POLY",
     "RS_Rating": 62,
-    "RS_Raw": 0.0165849518
+    "RS_Raw": 0.0263771408
   },
   {
-    "Ticker": "MITSIB",
-    "RS_Rating": 62,
-    "RS_Raw": 0.0167020215
-  },
-  {
-    "Ticker": "SSF",
-    "RS_Rating": 62,
-    "RS_Raw": 0.0131448491
-  },
-  {
-    "Ticker": "BKD",
-    "RS_Rating": 62,
-    "RS_Raw": 0.0136034665
-  },
-  {
-    "Ticker": "TVH",
+    "Ticker": "CPI",
     "RS_Rating": 61,
-    "RS_Raw": 0.0107419356
+    "RS_Raw": 0.0177213267
   },
   {
-    "Ticker": "TPCS",
+    "Ticker": "TPA",
     "RS_Rating": 61,
-    "RS_Raw": 0.0124394354
+    "RS_Raw": 0.0201731917
   },
   {
-    "Ticker": "SIRI",
+    "Ticker": "HTC",
     "RS_Rating": 61,
-    "RS_Raw": 0.0111695219
+    "RS_Raw": 0.0210449557
   },
   {
-    "Ticker": "TRU",
+    "Ticker": "SPC",
     "RS_Rating": 61,
-    "RS_Raw": 0.0104534113
+    "RS_Raw": 0.0235432882
   },
   {
-    "Ticker": "CFARM",
+    "Ticker": "PMC",
     "RS_Rating": 61,
-    "RS_Raw": 0.012051653
+    "RS_Raw": 0.0215091944
   },
   {
-    "Ticker": "LANNA",
+    "Ticker": "SYNTEC",
     "RS_Rating": 61,
-    "RS_Raw": 0.0102484537
+    "RS_Raw": 0.0205528153
   },
   {
-    "Ticker": "PRTR",
+    "Ticker": "JUBILE",
     "RS_Rating": 61,
-    "RS_Raw": 0.0093809882
+    "RS_Raw": 0.0182077177
   },
   {
-    "Ticker": "TATG",
+    "Ticker": "SABINA",
     "RS_Rating": 61,
-    "RS_Raw": 0.011806951
+    "RS_Raw": 0.0231608606
   },
   {
-    "Ticker": "THG",
+    "Ticker": "KCM",
     "RS_Rating": 61,
-    "RS_Raw": 0.0130330381
+    "RS_Raw": 0.0184945378
   },
   {
-    "Ticker": "SCM",
+    "Ticker": "XPG",
     "RS_Rating": 60,
-    "RS_Raw": 0.0090475889
+    "RS_Raw": 0.0162693186
   },
   {
-    "Ticker": "RSP",
+    "Ticker": "LPH",
     "RS_Rating": 60,
-    "RS_Raw": 0.0071052937
-  },
-  {
-    "Ticker": "TIGER",
-    "RS_Rating": 60,
-    "RS_Raw": 0.008051488
-  },
-  {
-    "Ticker": "PG",
-    "RS_Rating": 60,
-    "RS_Raw": 0.0080095215
+    "RS_Raw": 0.0174059955
   },
   {
     "Ticker": "AP",
     "RS_Rating": 60,
-    "RS_Raw": 0.0058704071
+    "RS_Raw": 0.0167139036
   },
   {
-    "Ticker": "KJL",
+    "Ticker": "SIRI",
     "RS_Rating": 60,
-    "RS_Raw": 0.008954799
+    "RS_Raw": 0.0156173755
   },
   {
-    "Ticker": "ALT",
+    "Ticker": "TATG",
     "RS_Rating": 60,
-    "RS_Raw": 0.006710563
+    "RS_Raw": 0.0173905982
   },
   {
-    "Ticker": "THIP",
+    "Ticker": "SRS",
     "RS_Rating": 60,
-    "RS_Raw": 0.0053738725
+    "RS_Raw": 0.017159148
   },
   {
-    "Ticker": "TERA",
-    "RS_Rating": 59,
-    "RS_Raw": 0.0038022035
+    "Ticker": "THG",
+    "RS_Rating": 60,
+    "RS_Raw": 0.0159202263
   },
   {
-    "Ticker": "SCC",
-    "RS_Rating": 59,
-    "RS_Raw": 0.0022799918
+    "Ticker": "TRUE",
+    "RS_Rating": 60,
+    "RS_Raw": 0.0169611459
   },
   {
-    "Ticker": "PRAKIT",
+    "Ticker": "ITD",
     "RS_Rating": 59,
-    "RS_Raw": 0.0018416846
+    "RS_Raw": 0.0149927853
   },
   {
-    "Ticker": "TTI",
+    "Ticker": "SSF",
     "RS_Rating": 59,
-    "RS_Raw": 0.004901196
+    "RS_Raw": 0.0153214092
   },
   {
-    "Ticker": "SMIT",
+    "Ticker": "SPG",
     "RS_Rating": 59,
-    "RS_Raw": 0.0051392811
+    "RS_Raw": 0.0127894453
   },
   {
-    "Ticker": "KCM",
+    "Ticker": "PRTR",
     "RS_Rating": 59,
-    "RS_Raw": 0.0012531237
+    "RS_Raw": 0.0132228325
   },
   {
-    "Ticker": "SYNTEC",
+    "Ticker": "MC",
     "RS_Rating": 59,
-    "RS_Raw": 0.003128666
+    "RS_Raw": 0.0141118196
   },
   {
-    "Ticker": "SEAFCO",
+    "Ticker": "PANEL",
     "RS_Rating": 59,
-    "RS_Raw": 0.0041276574
+    "RS_Raw": 0.0139256682
+  },
+  {
+    "Ticker": "SGP",
+    "RS_Rating": 59,
+    "RS_Raw": 0.0120468047
   },
   {
     "Ticker": "WP",
     "RS_Rating": 59,
-    "RS_Raw": 0.0033804061
+    "RS_Raw": 0.0132233025
   },
   {
-    "Ticker": "SGP",
+    "Ticker": "LANNA",
+    "RS_Rating": 59,
+    "RS_Raw": 0.014786408
+  },
+  {
+    "Ticker": "HFT",
     "RS_Rating": 58,
-    "RS_Raw": -0.0031426604
+    "RS_Raw": 0.0097611628
   },
   {
-    "Ticker": "SUPER",
+    "Ticker": "PG",
     "RS_Rating": 58,
-    "RS_Raw": 0.0
+    "RS_Raw": 0.0110918425
   },
   {
-    "Ticker": "SPTX",
+    "Ticker": "SMIT",
     "RS_Rating": 58,
-    "RS_Raw": 0.0
+    "RS_Raw": 0.009787985
   },
   {
-    "Ticker": "PMC",
+    "Ticker": "CPT",
     "RS_Rating": 58,
-    "RS_Raw": -0.0015057236
+    "RS_Raw": 0.008836744
   },
   {
-    "Ticker": "ILINK",
+    "Ticker": "SIAM",
     "RS_Rating": 58,
-    "RS_Raw": -0.0003377596
+    "RS_Raw": 0.0090854184
   },
   {
-    "Ticker": "PPS",
+    "Ticker": "ESTAR",
     "RS_Rating": 58,
-    "RS_Raw": -0.0005952104
+    "RS_Raw": 0.0101780536
   },
   {
-    "Ticker": "AIT",
+    "Ticker": "THREL",
     "RS_Rating": 58,
-    "RS_Raw": -0.0017831472
+    "RS_Raw": 0.010935698
   },
   {
-    "Ticker": "BPS",
+    "Ticker": "QH",
     "RS_Rating": 58,
-    "RS_Raw": -0.0021716852
+    "RS_Raw": 0.0105998597
   },
   {
-    "Ticker": "SLP",
+    "Ticker": "SICT",
     "RS_Rating": 57,
-    "RS_Raw": -0.0060926094
-  },
-  {
-    "Ticker": "ASN",
-    "RS_Rating": 57,
-    "RS_Raw": -0.0065991503
-  },
-  {
-    "Ticker": "NER",
-    "RS_Rating": 57,
-    "RS_Raw": -0.0048023106
-  },
-  {
-    "Ticker": "PREB",
-    "RS_Rating": 57,
-    "RS_Raw": -0.0046162368
+    "RS_Raw": 0.0033329845
   },
   {
     "Ticker": "STELLA",
     "RS_Rating": 57,
-    "RS_Raw": -0.0062802094
+    "RS_Raw": 0.0041959712
   },
   {
-    "Ticker": "OHTL",
+    "Ticker": "TRU",
     "RS_Rating": 57,
-    "RS_Raw": -0.0033114366
+    "RS_Raw": 0.0029678627
   },
   {
-    "Ticker": "QH",
+    "Ticker": "COLOUR",
     "RS_Rating": 57,
-    "RS_Raw": -0.0065688962
+    "RS_Raw": 0.0042689118
   },
   {
-    "Ticker": "III",
+    "Ticker": "NSL",
     "RS_Rating": 57,
-    "RS_Raw": -0.0059799847
+    "RS_Raw": 0.0042286503
   },
   {
-    "Ticker": "KYE",
+    "Ticker": "FORTH",
     "RS_Rating": 57,
-    "RS_Raw": -0.0032725088
+    "RS_Raw": 0.0065009125
   },
   {
-    "Ticker": "PRAPAT",
+    "Ticker": "KJL",
+    "RS_Rating": 57,
+    "RS_Raw": 0.0055457063
+  },
+  {
+    "Ticker": "SMART",
+    "RS_Rating": 57,
+    "RS_Raw": 0.0068636627
+  },
+  {
+    "Ticker": "S",
+    "RS_Rating": 57,
+    "RS_Raw": 0.0086449748
+  },
+  {
+    "Ticker": "ALT",
     "RS_Rating": 56,
-    "RS_Raw": -0.0098688826
+    "RS_Raw": 0.0027606023
   },
   {
-    "Ticker": "A5",
+    "Ticker": "ADVANC",
     "RS_Rating": 56,
-    "RS_Raw": -0.0067139458
+    "RS_Raw": 0.0027090476
   },
   {
-    "Ticker": "RPH",
+    "Ticker": "TKT",
     "RS_Rating": 56,
-    "RS_Raw": -0.0087495324
-  },
-  {
-    "Ticker": "ITD",
-    "RS_Rating": 56,
-    "RS_Raw": -0.0088474905
-  },
-  {
-    "Ticker": "THREL",
-    "RS_Rating": 56,
-    "RS_Raw": -0.0092847688
-  },
-  {
-    "Ticker": "SONIC",
-    "RS_Rating": 56,
-    "RS_Raw": -0.0091310596
-  },
-  {
-    "Ticker": "SNPS",
-    "RS_Rating": 56,
-    "RS_Raw": -0.0103445077
-  },
-  {
-    "Ticker": "PCE",
-    "RS_Rating": 56,
-    "RS_Raw": -0.0085703667
-  },
-  {
-    "Ticker": "JMART",
-    "RS_Rating": 55,
-    "RS_Raw": -0.0103859036
-  },
-  {
-    "Ticker": "SVOA",
-    "RS_Rating": 55,
-    "RS_Raw": -0.0118069091
-  },
-  {
-    "Ticker": "TLI",
-    "RS_Rating": 55,
-    "RS_Raw": -0.0112772729
-  },
-  {
-    "Ticker": "EASTW",
-    "RS_Rating": 55,
-    "RS_Raw": -0.0125722428
+    "RS_Raw": 0.0010543789
   },
   {
     "Ticker": "ASK",
-    "RS_Rating": 55,
-    "RS_Raw": -0.0118456779
+    "RS_Rating": 56,
+    "RS_Raw": 0.0026635522
   },
   {
-    "Ticker": "VARO",
-    "RS_Rating": 55,
-    "RS_Raw": -0.0107409585
+    "Ticker": "QLT",
+    "RS_Rating": 56,
+    "RS_Raw": 0.0018749933
+  },
+  {
+    "Ticker": "CFARM",
+    "RS_Rating": 56,
+    "RS_Raw": 0.0014376764
+  },
+  {
+    "Ticker": "SVOA",
+    "RS_Rating": 56,
+    "RS_Raw": 0.0011890368
+  },
+  {
+    "Ticker": "TSTE",
+    "RS_Rating": 56,
+    "RS_Raw": 0.0021941349
   },
   {
     "Ticker": "VL",
     "RS_Rating": 55,
-    "RS_Raw": -0.0104001787
+    "RS_Raw": 0.0007505009
   },
   {
-    "Ticker": "NSL",
+    "Ticker": "SNPS",
     "RS_Rating": 55,
-    "RS_Raw": -0.0117091702
+    "RS_Raw": -0.0021858927
   },
   {
-    "Ticker": "DEXON",
+    "Ticker": "MRDIYT",
     "RS_Rating": 55,
-    "RS_Raw": -0.013246236
+    "RS_Raw": -0.0010556801
   },
   {
-    "Ticker": "MCS",
+    "Ticker": "CIG",
+    "RS_Rating": 55,
+    "RS_Raw": 0.0
+  },
+  {
+    "Ticker": "PPS",
+    "RS_Rating": 55,
+    "RS_Raw": -0.0005952104
+  },
+  {
+    "Ticker": "AKP",
+    "RS_Rating": 55,
+    "RS_Raw": -0.0010720979
+  },
+  {
+    "Ticker": "ETL",
+    "RS_Rating": 55,
+    "RS_Raw": -0.0005309479
+  },
+  {
+    "Ticker": "AMARC",
+    "RS_Rating": 55,
+    "RS_Raw": -0.0021350355
+  },
+  {
+    "Ticker": "SPTX",
+    "RS_Rating": 55,
+    "RS_Raw": 0.0
+  },
+  {
+    "Ticker": "PRAPAT",
     "RS_Rating": 54,
-    "RS_Raw": -0.0152441014
-  },
-  {
-    "Ticker": "PR9",
-    "RS_Rating": 54,
-    "RS_Raw": -0.0150129202
-  },
-  {
-    "Ticker": "SUC",
-    "RS_Rating": 54,
-    "RS_Raw": -0.0146703583
-  },
-  {
-    "Ticker": "SECURE",
-    "RS_Rating": 54,
-    "RS_Raw": -0.0158242523
-  },
-  {
-    "Ticker": "KDH",
-    "RS_Rating": 54,
-    "RS_Raw": -0.0148809722
-  },
-  {
-    "Ticker": "SMART",
-    "RS_Rating": 54,
-    "RS_Raw": -0.0134086903
-  },
-  {
-    "Ticker": "BEYOND",
-    "RS_Rating": 54,
-    "RS_Raw": -0.0147221139
-  },
-  {
-    "Ticker": "ZEN",
-    "RS_Rating": 54,
-    "RS_Raw": -0.0154122013
-  },
-  {
-    "Ticker": "IVL",
-    "RS_Rating": 53,
-    "RS_Raw": -0.0168837834
-  },
-  {
-    "Ticker": "MC",
-    "RS_Rating": 53,
-    "RS_Raw": -0.0171607738
-  },
-  {
-    "Ticker": "AFC",
-    "RS_Rating": 53,
-    "RS_Raw": -0.0170288624
-  },
-  {
-    "Ticker": "CHOTI",
-    "RS_Rating": 53,
-    "RS_Raw": -0.0163325931
+    "RS_Raw": -0.0049582818
   },
   {
     "Ticker": "BIS",
-    "RS_Rating": 53,
-    "RS_Raw": -0.0162659026
+    "RS_Rating": 54,
+    "RS_Raw": -0.0035811593
   },
   {
-    "Ticker": "CI",
-    "RS_Rating": 53,
-    "RS_Raw": -0.0162394431
+    "Ticker": "SC",
+    "RS_Rating": 54,
+    "RS_Raw": -0.0055750222
   },
   {
-    "Ticker": "HFT",
+    "Ticker": "AGE",
+    "RS_Rating": 54,
+    "RS_Raw": -0.0029426155
+  },
+  {
+    "Ticker": "A5",
+    "RS_Rating": 54,
+    "RS_Raw": -0.0033807175
+  },
+  {
+    "Ticker": "NER",
+    "RS_Rating": 54,
+    "RS_Raw": -0.003875264
+  },
+  {
+    "Ticker": "ILINK",
+    "RS_Rating": 54,
+    "RS_Raw": -0.0030818119
+  },
+  {
+    "Ticker": "AIT",
+    "RS_Rating": 54,
+    "RS_Raw": -0.0047427162
+  },
+  {
+    "Ticker": "KYE",
     "RS_Rating": 53,
-    "RS_Raw": -0.0187874858
+    "RS_Raw": -0.0066822281
+  },
+  {
+    "Ticker": "INET",
+    "RS_Rating": 53,
+    "RS_Raw": -0.0056721829
+  },
+  {
+    "Ticker": "PREB",
+    "RS_Rating": 53,
+    "RS_Raw": -0.0060261253
+  },
+  {
+    "Ticker": "ZEN",
+    "RS_Rating": 53,
+    "RS_Raw": -0.0058385799
   },
   {
     "Ticker": "SK",
     "RS_Rating": 53,
-    "RS_Raw": -0.0184476384
+    "RS_Raw": -0.0076768444
   },
   {
-    "Ticker": "ICC",
+    "Ticker": "TTI",
     "RS_Rating": 53,
-    "RS_Raw": -0.0186108362
+    "RS_Raw": -0.0067142736
   },
   {
-    "Ticker": "TMILL",
-    "RS_Rating": 52,
-    "RS_Raw": -0.0187918222
+    "Ticker": "DEXON",
+    "RS_Rating": 53,
+    "RS_Raw": -0.0083254888
   },
   {
-    "Ticker": "MRDIYT",
-    "RS_Rating": 52,
-    "RS_Raw": -0.0201143892
+    "Ticker": "VARO",
+    "RS_Rating": 53,
+    "RS_Raw": -0.0056219783
   },
   {
-    "Ticker": "ASIAN",
-    "RS_Rating": 52,
-    "RS_Raw": -0.0199450528
-  },
-  {
-    "Ticker": "FPI",
-    "RS_Rating": 52,
-    "RS_Raw": -0.0194409383
-  },
-  {
-    "Ticker": "XPG",
-    "RS_Rating": 52,
-    "RS_Raw": -0.0205452064
-  },
-  {
-    "Ticker": "SC",
-    "RS_Rating": 52,
-    "RS_Raw": -0.019187229
-  },
-  {
-    "Ticker": "SICT",
-    "RS_Rating": 52,
-    "RS_Raw": -0.0189362377
-  },
-  {
-    "Ticker": "TEGH",
-    "RS_Rating": 52,
-    "RS_Raw": -0.0191158675
+    "Ticker": "HUMAN",
+    "RS_Rating": 53,
+    "RS_Raw": -0.00757889
   },
   {
     "Ticker": "COMAN",
-    "RS_Rating": 51,
-    "RS_Raw": -0.0214669255
+    "RS_Rating": 52,
+    "RS_Raw": -0.0098193481
   },
   {
-    "Ticker": "GENCO",
-    "RS_Rating": 51,
-    "RS_Raw": -0.0228197258
+    "Ticker": "GLOBAL",
+    "RS_Rating": 52,
+    "RS_Raw": -0.0112210773
   },
   {
-    "Ticker": "ADVANC",
-    "RS_Rating": 51,
-    "RS_Raw": -0.0224169762
+    "Ticker": "TRUBB",
+    "RS_Rating": 52,
+    "RS_Raw": -0.008795991
   },
   {
-    "Ticker": "ACE",
-    "RS_Rating": 51,
-    "RS_Raw": -0.0214572404
+    "Ticker": "MCS",
+    "RS_Rating": 52,
+    "RS_Raw": -0.0105737144
   },
   {
-    "Ticker": "BOL",
-    "RS_Rating": 51,
-    "RS_Raw": -0.021317701
+    "Ticker": "SECURE",
+    "RS_Rating": 52,
+    "RS_Raw": -0.0086671844
   },
   {
-    "Ticker": "PB",
-    "RS_Rating": 51,
-    "RS_Raw": -0.020944932
+    "Ticker": "SUC",
+    "RS_Rating": 52,
+    "RS_Raw": -0.0091776391
   },
   {
-    "Ticker": "GREEN",
+    "Ticker": "BKD",
+    "RS_Rating": 52,
+    "RS_Raw": -0.0092954835
+  },
+  {
+    "Ticker": "PR9",
+    "RS_Rating": 52,
+    "RS_Raw": -0.0109345286
+  },
+  {
+    "Ticker": "MATI",
     "RS_Rating": 51,
-    "RS_Raw": -0.0224941915
+    "RS_Raw": -0.0136364675
   },
   {
     "Ticker": "TFM",
     "RS_Rating": 51,
-    "RS_Raw": -0.0224873561
+    "RS_Raw": -0.0126115131
   },
   {
-    "Ticker": "VS",
-    "RS_Rating": 50,
-    "RS_Raw": -0.0246743418
+    "Ticker": "RPH",
+    "RS_Rating": 51,
+    "RS_Raw": -0.0146731698
   },
   {
-    "Ticker": "TPLAS",
-    "RS_Rating": 50,
-    "RS_Raw": -0.0238701352
+    "Ticker": "KDH",
+    "RS_Rating": 51,
+    "RS_Raw": -0.0136893554
+  },
+  {
+    "Ticker": "SONIC",
+    "RS_Rating": 51,
+    "RS_Raw": -0.0122562322
+  },
+  {
+    "Ticker": "MINT",
+    "RS_Rating": 51,
+    "RS_Raw": -0.0116032808
+  },
+  {
+    "Ticker": "ACE",
+    "RS_Rating": 51,
+    "RS_Raw": -0.0153025727
+  },
+  {
+    "Ticker": "TPIPL",
+    "RS_Rating": 51,
+    "RS_Raw": -0.0129526759
   },
   {
     "Ticker": "GFPT",
     "RS_Rating": 50,
-    "RS_Raw": -0.0258212764
+    "RS_Raw": -0.0189657629
   },
   {
-    "Ticker": "AGE",
+    "Ticker": "ICC",
     "RS_Rating": 50,
-    "RS_Raw": -0.0237201405
+    "RS_Raw": -0.0186108362
   },
   {
-    "Ticker": "KTIS",
+    "Ticker": "OR",
     "RS_Rating": 50,
-    "RS_Raw": -0.0234253737
+    "RS_Raw": -0.0183969652
   },
   {
-    "Ticker": "SENX",
+    "Ticker": "OHTL",
     "RS_Rating": 50,
-    "RS_Raw": -0.0253290024
+    "RS_Raw": -0.0166013098
   },
   {
-    "Ticker": "SA",
+    "Ticker": "ETE",
     "RS_Rating": 50,
-    "RS_Raw": -0.0251781302
+    "RS_Raw": -0.0180706559
   },
   {
-    "Ticker": "INET",
+    "Ticker": "AFC",
     "RS_Rating": 50,
-    "RS_Raw": -0.0255843463
+    "RS_Raw": -0.0170288624
   },
   {
-    "Ticker": "DITTO",
+    "Ticker": "PT",
     "RS_Rating": 50,
-    "RS_Raw": -0.026597962
+    "RS_Raw": -0.0171502923
   },
   {
-    "Ticker": "LEE",
-    "RS_Rating": 49,
-    "RS_Raw": -0.0282713137
+    "Ticker": "FPI",
+    "RS_Rating": 50,
+    "RS_Raw": -0.0155781747
+  },
+  {
+    "Ticker": "BOL",
+    "RS_Rating": 50,
+    "RS_Raw": -0.0157683432
   },
   {
     "Ticker": "DCC",
     "RS_Rating": 49,
-    "RS_Raw": -0.0275459651
+    "RS_Raw": -0.0223115009
   },
   {
-    "Ticker": "PT",
+    "Ticker": "TMILL",
     "RS_Rating": 49,
-    "RS_Raw": -0.0268334272
+    "RS_Raw": -0.0200185911
   },
   {
-    "Ticker": "BLA",
+    "Ticker": "WPH",
     "RS_Rating": 49,
-    "RS_Raw": -0.0277492966
-  },
-  {
-    "Ticker": "S",
-    "RS_Rating": 49,
-    "RS_Raw": -0.0288941427
-  },
-  {
-    "Ticker": "BTW",
-    "RS_Rating": 49,
-    "RS_Raw": -0.0292207534
-  },
-  {
-    "Ticker": "PSH",
-    "RS_Rating": 49,
-    "RS_Raw": -0.0271416196
-  },
-  {
-    "Ticker": "TRUBB",
-    "RS_Rating": 49,
-    "RS_Raw": -0.0269649834
-  },
-  {
-    "Ticker": "TFMAMA",
-    "RS_Rating": 48,
-    "RS_Raw": -0.0308013372
-  },
-  {
-    "Ticker": "SANKO",
-    "RS_Rating": 48,
-    "RS_Raw": -0.0311080131
-  },
-  {
-    "Ticker": "TMW",
-    "RS_Rating": 48,
-    "RS_Raw": -0.0307570995
-  },
-  {
-    "Ticker": "STGT",
-    "RS_Rating": 48,
-    "RS_Raw": -0.031174483
+    "RS_Raw": -0.0213743137
   },
   {
     "Ticker": "MBAX",
-    "RS_Rating": 48,
-    "RS_Raw": -0.0294286297
+    "RS_Rating": 49,
+    "RS_Raw": -0.0211260513
   },
   {
-    "Ticker": "GLOBAL",
+    "Ticker": "PCE",
+    "RS_Rating": 49,
+    "RS_Raw": -0.0198322988
+  },
+  {
+    "Ticker": "TEGH",
+    "RS_Rating": 49,
+    "RS_Raw": -0.0207424079
+  },
+  {
+    "Ticker": "SLP",
+    "RS_Rating": 49,
+    "RS_Raw": -0.0224473324
+  },
+  {
+    "Ticker": "KTIS",
+    "RS_Rating": 49,
+    "RS_Raw": -0.0223372593
+  },
+  {
+    "Ticker": "LEE",
     "RS_Rating": 48,
-    "RS_Raw": -0.0304309138
+    "RS_Raw": -0.026534288
+  },
+  {
+    "Ticker": "PSH",
+    "RS_Rating": 48,
+    "RS_Raw": -0.0260939385
+  },
+  {
+    "Ticker": "TNP",
+    "RS_Rating": 48,
+    "RS_Raw": -0.0226048335
+  },
+  {
+    "Ticker": "MOSHI",
+    "RS_Rating": 48,
+    "RS_Raw": -0.0259627266
+  },
+  {
+    "Ticker": "ASIAN",
+    "RS_Rating": 48,
+    "RS_Raw": -0.0269403868
+  },
+  {
+    "Ticker": "UPOIC",
+    "RS_Rating": 48,
+    "RS_Raw": -0.0248385958
+  },
+  {
+    "Ticker": "NPK",
+    "RS_Rating": 48,
+    "RS_Raw": -0.0263271155
+  },
+  {
+    "Ticker": "SENX",
+    "RS_Rating": 48,
+    "RS_Raw": -0.0246774131
   },
   {
     "Ticker": "TMAN",
     "RS_Rating": 48,
-    "RS_Raw": -0.0293584824
+    "RS_Raw": -0.0267569188
   },
   {
-    "Ticker": "BR",
-    "RS_Rating": 48,
-    "RS_Raw": -0.0309745882
-  },
-  {
-    "Ticker": "FLOYD",
-    "RS_Rating": 48,
-    "RS_Raw": -0.030594468
-  },
-  {
-    "Ticker": "TM",
+    "Ticker": "BLA",
     "RS_Rating": 47,
-    "RS_Raw": -0.0354122686
+    "RS_Raw": -0.0291943743
   },
   {
-    "Ticker": "PRIN",
+    "Ticker": "SUPER",
     "RS_Rating": 47,
-    "RS_Raw": -0.0351166181
+    "RS_Raw": -0.0307692255
   },
   {
-    "Ticker": "TPIPL",
+    "Ticker": "GREEN",
     "RS_Rating": 47,
-    "RS_Raw": -0.0313859216
+    "RS_Raw": -0.030220435
   },
   {
-    "Ticker": "DIMET",
+    "Ticker": "SITHAI",
     "RS_Rating": 47,
-    "RS_Raw": -0.0333333271
-  },
-  {
-    "Ticker": "IRCP",
-    "RS_Rating": 47,
-    "RS_Raw": -0.0341045118
+    "RS_Raw": -0.0294253589
   },
   {
     "Ticker": "VIBHA",
     "RS_Rating": 47,
-    "RS_Raw": -0.033950614
+    "RS_Raw": -0.0297923353
   },
   {
-    "Ticker": "OR",
+    "Ticker": "SA",
     "RS_Rating": 47,
-    "RS_Raw": -0.0336183113
-  },
-  {
-    "Ticker": "PM",
-    "RS_Rating": 47,
-    "RS_Raw": -0.0327382729
-  },
-  {
-    "Ticker": "M-CHAI",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0389325455
-  },
-  {
-    "Ticker": "GBX",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0363502804
-  },
-  {
-    "Ticker": "TKT",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0356505425
-  },
-  {
-    "Ticker": "TRUE",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0382250482
-  },
-  {
-    "Ticker": "BRR",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0360535447
-  },
-  {
-    "Ticker": "ETL",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0381483223
-  },
-  {
-    "Ticker": "AMARC",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0372239727
-  },
-  {
-    "Ticker": "TSTH",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0368992641
-  },
-  {
-    "Ticker": "SITHAI",
-    "RS_Rating": 46,
-    "RS_Raw": -0.0377924535
-  },
-  {
-    "Ticker": "WPH",
-    "RS_Rating": 45,
-    "RS_Raw": -0.0392988766
-  },
-  {
-    "Ticker": "META",
-    "RS_Rating": 45,
-    "RS_Raw": -0.0391292984
-  },
-  {
-    "Ticker": "AMATAV",
-    "RS_Rating": 45,
-    "RS_Raw": -0.0396114758
-  },
-  {
-    "Ticker": "TYCN",
-    "RS_Rating": 45,
-    "RS_Raw": -0.0394877339
-  },
-  {
-    "Ticker": "TPA",
-    "RS_Rating": 45,
-    "RS_Raw": -0.0401709544
+    "RS_Raw": -0.0295152899
   },
   {
     "Ticker": "TEKA",
-    "RS_Rating": 45,
-    "RS_Raw": -0.0392644815
-  },
-  {
-    "Ticker": "LST",
-    "RS_Rating": 45,
-    "RS_Raw": -0.038997604
+    "RS_Rating": 47,
+    "RS_Raw": -0.0311996274
   },
   {
     "Ticker": "VRANDA",
-    "RS_Rating": 45,
-    "RS_Raw": -0.0400918818
+    "RS_Rating": 47,
+    "RS_Raw": -0.028100528
+  },
+  {
+    "Ticker": "LH",
+    "RS_Rating": 46,
+    "RS_Raw": -0.0348545815
   },
   {
     "Ticker": "NKT",
-    "RS_Rating": 44,
-    "RS_Raw": -0.0424716827
+    "RS_Rating": 46,
+    "RS_Raw": -0.0341008545
   },
   {
-    "Ticker": "SCG",
-    "RS_Rating": 44,
-    "RS_Raw": -0.0406099215
-  },
-  {
-    "Ticker": "TBN",
-    "RS_Rating": 44,
-    "RS_Raw": -0.0436155586
+    "Ticker": "PRIN",
+    "RS_Rating": 46,
+    "RS_Raw": -0.0351166181
   },
   {
     "Ticker": "KCC",
-    "RS_Rating": 44,
-    "RS_Raw": -0.0433840596
+    "RS_Rating": 46,
+    "RS_Raw": -0.0331459669
+  },
+  {
+    "Ticker": "PB",
+    "RS_Rating": 46,
+    "RS_Raw": -0.0324049179
+  },
+  {
+    "Ticker": "PERM",
+    "RS_Rating": 46,
+    "RS_Raw": -0.0331172463
+  },
+  {
+    "Ticker": "TMW",
+    "RS_Rating": 46,
+    "RS_Raw": -0.0338833661
+  },
+  {
+    "Ticker": "CHOTI",
+    "RS_Rating": 46,
+    "RS_Raw": -0.0312558594
+  },
+  {
+    "Ticker": "TFMAMA",
+    "RS_Rating": 46,
+    "RS_Raw": -0.0329602915
+  },
+  {
+    "Ticker": "BR",
+    "RS_Rating": 45,
+    "RS_Raw": -0.0364166859
+  },
+  {
+    "Ticker": "BROCK",
+    "RS_Rating": 45,
+    "RS_Raw": -0.0359881167
   },
   {
     "Ticker": "MODERN",
-    "RS_Rating": 44,
-    "RS_Raw": -0.04154102
+    "RS_Rating": 45,
+    "RS_Raw": -0.0364965038
   },
   {
-    "Ticker": "MATI",
-    "RS_Rating": 44,
-    "RS_Raw": -0.0424317851
+    "Ticker": "WIN",
+    "RS_Rating": 45,
+    "RS_Raw": -0.0371326358
   },
   {
-    "Ticker": "UPOIC",
-    "RS_Rating": 44,
-    "RS_Raw": -0.0401999291
+    "Ticker": "TBN",
+    "RS_Rating": 45,
+    "RS_Raw": -0.036929033
   },
   {
-    "Ticker": "TMC",
+    "Ticker": "TM",
+    "RS_Rating": 45,
+    "RS_Raw": -0.0365130937
+  },
+  {
+    "Ticker": "BAFS",
+    "RS_Rating": 45,
+    "RS_Raw": -0.0376034539
+  },
+  {
+    "Ticker": "TRV",
+    "RS_Rating": 45,
+    "RS_Raw": -0.0355249445
+  },
+  {
+    "Ticker": "SAK",
     "RS_Rating": 44,
-    "RS_Raw": -0.0412891577
+    "RS_Raw": -0.0400758661
+  },
+  {
+    "Ticker": "CPF",
+    "RS_Rating": 44,
+    "RS_Raw": -0.0403254972
+  },
+  {
+    "Ticker": "IRCP",
+    "RS_Rating": 44,
+    "RS_Raw": -0.0405413064
+  },
+  {
+    "Ticker": "TYCN",
+    "RS_Rating": 44,
+    "RS_Raw": -0.0394877339
+  },
+  {
+    "Ticker": "PM",
+    "RS_Rating": 44,
+    "RS_Raw": -0.0386707031
+  },
+  {
+    "Ticker": "GENCO",
+    "RS_Rating": 44,
+    "RS_Raw": -0.0377369506
+  },
+  {
+    "Ticker": "CCP",
+    "RS_Rating": 44,
+    "RS_Raw": -0.041379359
   },
   {
     "Ticker": "BJCHI",
     "RS_Rating": 44,
-    "RS_Raw": -0.0409488546
+    "RS_Raw": -0.0396319598
   },
   {
-    "Ticker": "K",
+    "Ticker": "SANKO",
+    "RS_Rating": 44,
+    "RS_Raw": -0.0408194705
+  },
+  {
+    "Ticker": "LST",
     "RS_Rating": 43,
-    "RS_Raw": -0.0441122817
+    "RS_Raw": -0.0415291052
   },
   {
-    "Ticker": "QLT",
+    "Ticker": "TMC",
     "RS_Rating": 43,
-    "RS_Raw": -0.0472165329
+    "RS_Raw": -0.0470546919
   },
   {
-    "Ticker": "WACOAL",
+    "Ticker": "SAMART",
     "RS_Rating": 43,
-    "RS_Raw": -0.0459379015
-  },
-  {
-    "Ticker": "MINT",
-    "RS_Rating": 43,
-    "RS_Raw": -0.0472142218
-  },
-  {
-    "Ticker": "CHOW",
-    "RS_Rating": 43,
-    "RS_Raw": -0.046307904
-  },
-  {
-    "Ticker": "SR",
-    "RS_Rating": 43,
-    "RS_Raw": -0.0450419833
-  },
-  {
-    "Ticker": "BAFS",
-    "RS_Rating": 43,
-    "RS_Raw": -0.0460995112
-  },
-  {
-    "Ticker": "SKY",
-    "RS_Rating": 43,
-    "RS_Raw": -0.0445225028
-  },
-  {
-    "Ticker": "PCSGH",
-    "RS_Rating": 42,
-    "RS_Raw": -0.0476025601
-  },
-  {
-    "Ticker": "ETE",
-    "RS_Rating": 42,
-    "RS_Raw": -0.0505920037
-  },
-  {
-    "Ticker": "S&J",
-    "RS_Rating": 42,
-    "RS_Raw": -0.052004519
+    "RS_Raw": -0.0416930641
   },
   {
     "Ticker": "GYT",
-    "RS_Rating": 42,
-    "RS_Raw": -0.0491997515
+    "RS_Rating": 43,
+    "RS_Raw": -0.0464407329
   },
   {
-    "Ticker": "HUMAN",
-    "RS_Rating": 42,
-    "RS_Raw": -0.0493503383
+    "Ticker": "STGT",
+    "RS_Rating": 43,
+    "RS_Raw": -0.0427971358
   },
   {
-    "Ticker": "MOSHI",
-    "RS_Rating": 42,
-    "RS_Raw": -0.0502737486
+    "Ticker": "MK",
+    "RS_Rating": 43,
+    "RS_Raw": -0.04474698
+  },
+  {
+    "Ticker": "TNPC",
+    "RS_Rating": 43,
+    "RS_Raw": -0.0421747205
+  },
+  {
+    "Ticker": "AHC",
+    "RS_Rating": 43,
+    "RS_Raw": -0.0454964627
   },
   {
     "Ticker": "KSL",
     "RS_Rating": 42,
-    "RS_Raw": -0.0489154162
+    "RS_Raw": -0.0488641718
   },
   {
-    "Ticker": "MK",
+    "Ticker": "NV",
     "RS_Rating": 42,
-    "RS_Raw": -0.048806193
+    "RS_Raw": -0.0499773803
   },
   {
-    "Ticker": "AKP",
+    "Ticker": "CRD",
     "RS_Rating": 42,
-    "RS_Raw": -0.0481436038
+    "RS_Raw": -0.0504401098
   },
   {
-    "Ticker": "ASIMAR",
+    "Ticker": "AMATAV",
+    "RS_Rating": 42,
+    "RS_Raw": -0.0491599815
+  },
+  {
+    "Ticker": "CHOW",
+    "RS_Rating": 42,
+    "RS_Raw": -0.048183804
+  },
+  {
+    "Ticker": "BIG",
+    "RS_Rating": 42,
+    "RS_Raw": -0.0477706171
+  },
+  {
+    "Ticker": "TPLAS",
+    "RS_Rating": 42,
+    "RS_Raw": -0.0484954928
+  },
+  {
+    "Ticker": "CI",
+    "RS_Rating": 42,
+    "RS_Raw": -0.0488052363
+  },
+  {
+    "Ticker": "ASN",
+    "RS_Rating": 42,
+    "RS_Raw": -0.0488888741
+  },
+  {
+    "Ticker": "GBX",
     "RS_Rating": 41,
-    "RS_Raw": -0.0527019864
+    "RS_Raw": -0.0508471163
   },
   {
-    "Ticker": "PATO",
+    "Ticker": "S&J",
     "RS_Rating": 41,
-    "RS_Raw": -0.0548815425
+    "RS_Raw": -0.052004519
   },
   {
-    "Ticker": "BEC",
+    "Ticker": "WACOAL",
     "RS_Rating": 41,
-    "RS_Raw": -0.0543943859
+    "RS_Raw": -0.0509081006
   },
   {
-    "Ticker": "BLC",
+    "Ticker": "SKY",
     "RS_Rating": 41,
-    "RS_Raw": -0.0540320427
+    "RS_Raw": -0.0519486305
   },
   {
-    "Ticker": "SAMART",
+    "Ticker": "PCSGH",
     "RS_Rating": 41,
-    "RS_Raw": -0.0551539551
+    "RS_Raw": -0.0525509096
   },
   {
-    "Ticker": "TGH",
+    "Ticker": "BRR",
     "RS_Rating": 41,
-    "RS_Raw": -0.0522242865
+    "RS_Raw": -0.0504949017
   },
   {
-    "Ticker": "TNP",
+    "Ticker": "SCN",
     "RS_Rating": 41,
-    "RS_Raw": -0.055124535
-  },
-  {
-    "Ticker": "BAM",
-    "RS_Rating": 41,
-    "RS_Raw": -0.0550482961
-  },
-  {
-    "Ticker": "TK",
-    "RS_Rating": 40,
-    "RS_Raw": -0.0552121853
+    "RS_Raw": -0.0523792478
   },
   {
     "Ticker": "AEONTS",
-    "RS_Rating": 40,
-    "RS_Raw": -0.0591455574
+    "RS_Rating": 41,
+    "RS_Raw": -0.053397182
   },
   {
-    "Ticker": "DTCENT",
+    "Ticker": "ALLA",
     "RS_Rating": 40,
-    "RS_Raw": -0.0558382708
+    "RS_Raw": -0.0561375132
   },
   {
-    "Ticker": "COLOUR",
+    "Ticker": "WICE",
     "RS_Rating": 40,
-    "RS_Raw": -0.0562213711
+    "RS_Raw": -0.0536766656
+  },
+  {
+    "Ticker": "SAAM",
+    "RS_Rating": 40,
+    "RS_Raw": -0.0563084417
+  },
+  {
+    "Ticker": "TMI",
+    "RS_Rating": 40,
+    "RS_Raw": -0.0562194131
+  },
+  {
+    "Ticker": "EASTW",
+    "RS_Rating": 40,
+    "RS_Raw": -0.0539381959
   },
   {
     "Ticker": "AURA",
     "RS_Rating": 40,
-    "RS_Raw": -0.0554280932
+    "RS_Raw": -0.0564767941
   },
   {
-    "Ticker": "PERM",
+    "Ticker": "TSTH",
     "RS_Rating": 40,
-    "RS_Raw": -0.0590485517
+    "RS_Raw": -0.0546737034
   },
   {
-    "Ticker": "SAK",
+    "Ticker": "M-CHAI",
     "RS_Rating": 40,
-    "RS_Raw": -0.0552728883
+    "RS_Raw": -0.0577353362
   },
   {
-    "Ticker": "TPS",
+    "Ticker": "BEYOND",
     "RS_Rating": 40,
-    "RS_Raw": -0.0564078943
-  },
-  {
-    "Ticker": "RT",
-    "RS_Rating": 40,
-    "RS_Raw": -0.0592611167
-  },
-  {
-    "Ticker": "TIPCO",
-    "RS_Rating": 39,
-    "RS_Raw": -0.0594393227
-  },
-  {
-    "Ticker": "EP",
-    "RS_Rating": 39,
-    "RS_Raw": -0.0644291716
-  },
-  {
-    "Ticker": "SNNP",
-    "RS_Rating": 39,
-    "RS_Raw": -0.0642460782
-  },
-  {
-    "Ticker": "BIG",
-    "RS_Rating": 39,
-    "RS_Raw": -0.059307391
-  },
-  {
-    "Ticker": "NPK",
-    "RS_Rating": 39,
-    "RS_Raw": -0.0648877095
-  },
-  {
-    "Ticker": "AHC",
-    "RS_Rating": 39,
-    "RS_Raw": -0.0633677753
-  },
-  {
-    "Ticker": "LPN",
-    "RS_Rating": 39,
-    "RS_Raw": -0.064803145
-  },
-  {
-    "Ticker": "ALLA",
-    "RS_Rating": 39,
-    "RS_Raw": -0.0639359582
-  },
-  {
-    "Ticker": "WIN",
-    "RS_Rating": 38,
-    "RS_Raw": -0.0657405266
-  },
-  {
-    "Ticker": "LH",
-    "RS_Rating": 38,
-    "RS_Raw": -0.0687021028
-  },
-  {
-    "Ticker": "NV",
-    "RS_Rating": 38,
-    "RS_Raw": -0.0670323181
-  },
-  {
-    "Ticker": "GCAP",
-    "RS_Rating": 38,
-    "RS_Raw": -0.0651785687
+    "RS_Raw": -0.0573183973
   },
   {
     "Ticker": "FMT",
-    "RS_Rating": 38,
-    "RS_Raw": -0.0672064182
+    "RS_Rating": 39,
+    "RS_Raw": -0.057813161
   },
   {
-    "Ticker": "SCN",
-    "RS_Rating": 38,
-    "RS_Raw": -0.0667769733
+    "Ticker": "CPL",
+    "RS_Rating": 39,
+    "RS_Raw": -0.0601972469
   },
   {
-    "Ticker": "NTV",
-    "RS_Rating": 38,
-    "RS_Raw": -0.0682024671
+    "Ticker": "TPS",
+    "RS_Rating": 39,
+    "RS_Raw": -0.0602465171
   },
   {
-    "Ticker": "SAAM",
+    "Ticker": "MUD",
+    "RS_Rating": 39,
+    "RS_Raw": -0.0590075415
+  },
+  {
+    "Ticker": "ARIP",
+    "RS_Rating": 39,
+    "RS_Raw": -0.058656826
+  },
+  {
+    "Ticker": "FLOYD",
+    "RS_Rating": 39,
+    "RS_Raw": -0.0584310887
+  },
+  {
+    "Ticker": "SPREME",
+    "RS_Rating": 39,
+    "RS_Raw": -0.0597980556
+  },
+  {
+    "Ticker": "BEC",
+    "RS_Rating": 39,
+    "RS_Raw": -0.0587332728
+  },
+  {
+    "Ticker": "CHAO",
     "RS_Rating": 38,
-    "RS_Raw": -0.0653484243
+    "RS_Raw": -0.0617232332
+  },
+  {
+    "Ticker": "DTCENT",
+    "RS_Rating": 38,
+    "RS_Raw": -0.063758108
   },
   {
     "Ticker": "KCAR",
     "RS_Rating": 38,
-    "RS_Raw": -0.0667049952
+    "RS_Raw": -0.0602540159
   },
   {
-    "Ticker": "CCP",
-    "RS_Rating": 37,
-    "RS_Raw": -0.0708528717
+    "Ticker": "K",
+    "RS_Rating": 38,
+    "RS_Raw": -0.0626770935
   },
   {
-    "Ticker": "BROCK",
-    "RS_Rating": 37,
-    "RS_Raw": -0.07300738
+    "Ticker": "ASIMAR",
+    "RS_Rating": 38,
+    "RS_Raw": -0.060957828
   },
   {
-    "Ticker": "CPL",
-    "RS_Rating": 37,
-    "RS_Raw": -0.071716391
+    "Ticker": "PATO",
+    "RS_Rating": 38,
+    "RS_Raw": -0.0621356221
   },
   {
-    "Ticker": "PMTA",
-    "RS_Rating": 37,
-    "RS_Raw": -0.0727462737
+    "Ticker": "JMT",
+    "RS_Rating": 38,
+    "RS_Raw": -0.064181449
   },
   {
-    "Ticker": "SFT",
-    "RS_Rating": 37,
-    "RS_Raw": -0.0703318081
+    "Ticker": "THMUI",
+    "RS_Rating": 38,
+    "RS_Raw": -0.0612820464
   },
   {
-    "Ticker": "SPALI",
+    "Ticker": "NTV",
+    "RS_Rating": 38,
+    "RS_Raw": -0.0608424493
+  },
+  {
+    "Ticker": "TK",
     "RS_Rating": 37,
-    "RS_Raw": -0.074904802
+    "RS_Raw": -0.0677992169
   },
   {
     "Ticker": "SHANG",
     "RS_Rating": 37,
-    "RS_Raw": -0.0707932478
+    "RS_Raw": -0.0674158133
   },
   {
-    "Ticker": "THMUI",
+    "Ticker": "BAM",
     "RS_Rating": 37,
-    "RS_Raw": -0.0692592706
+    "RS_Raw": -0.0651657078
+  },
+  {
+    "Ticker": "TCOAT",
+    "RS_Rating": 37,
+    "RS_Raw": -0.0673274555
+  },
+  {
+    "Ticker": "RT",
+    "RS_Rating": 37,
+    "RS_Raw": -0.0679277879
+  },
+  {
+    "Ticker": "SAPPE",
+    "RS_Rating": 37,
+    "RS_Raw": -0.0656418429
+  },
+  {
+    "Ticker": "LPN",
+    "RS_Rating": 37,
+    "RS_Raw": -0.0672852406
+  },
+  {
+    "Ticker": "TL",
+    "RS_Rating": 37,
+    "RS_Raw": -0.0660110731
+  },
+  {
+    "Ticker": "PLT",
+    "RS_Rating": 36,
+    "RS_Raw": -0.0716487456
+  },
+  {
+    "Ticker": "TTA",
+    "RS_Rating": 36,
+    "RS_Raw": -0.0699843573
   },
   {
     "Ticker": "NCAP",
     "RS_Rating": 36,
-    "RS_Raw": -0.0778121255
+    "RS_Raw": -0.0715966062
   },
   {
-    "Ticker": "CRD",
+    "Ticker": "SNNP",
     "RS_Rating": 36,
-    "RS_Raw": -0.0761038658
+    "RS_Raw": -0.0714443716
   },
   {
-    "Ticker": "SAPPE",
+    "Ticker": "TIPCO",
     "RS_Rating": 36,
-    "RS_Raw": -0.0785914693
+    "RS_Raw": -0.071856073
   },
   {
-    "Ticker": "NKI",
+    "Ticker": "EP",
     "RS_Rating": 36,
-    "RS_Raw": -0.0796411978
+    "RS_Raw": -0.070125406
   },
   {
-    "Ticker": "CSP",
+    "Ticker": "SFT",
     "RS_Rating": 36,
-    "RS_Raw": -0.0750492685
+    "RS_Raw": -0.0704049941
   },
   {
-    "Ticker": "BLAND",
+    "Ticker": "BTW",
     "RS_Rating": 36,
-    "RS_Raw": -0.0778984684
+    "RS_Raw": -0.0692207445
   },
   {
-    "Ticker": "PIN",
+    "Ticker": "TGH",
     "RS_Rating": 36,
-    "RS_Raw": -0.0765008202
-  },
-  {
-    "Ticker": "DUSIT",
-    "RS_Rating": 36,
-    "RS_Raw": -0.0786217592
-  },
-  {
-    "Ticker": "LEO",
-    "RS_Rating": 36,
-    "RS_Raw": -0.0769088269
-  },
-  {
-    "Ticker": "SGF",
-    "RS_Rating": 35,
-    "RS_Raw": -0.0818702931
-  },
-  {
-    "Ticker": "NL",
-    "RS_Rating": 35,
-    "RS_Raw": -0.0816019044
+    "RS_Raw": -0.0704507258
   },
   {
     "Ticker": "UAC",
     "RS_Rating": 35,
-    "RS_Raw": -0.0835922063
+    "RS_Raw": -0.0792683587
   },
   {
-    "Ticker": "WICE",
+    "Ticker": "DUSIT",
     "RS_Rating": 35,
-    "RS_Raw": -0.0823596604
+    "RS_Raw": -0.0768779648
   },
   {
-    "Ticker": "SPREME",
+    "Ticker": "PMTA",
     "RS_Rating": 35,
-    "RS_Raw": -0.0808829172
-  },
-  {
-    "Ticker": "TNL",
-    "RS_Rating": 35,
-    "RS_Raw": -0.0839375306
-  },
-  {
-    "Ticker": "TNPC",
-    "RS_Rating": 35,
-    "RS_Raw": -0.0797931216
-  },
-  {
-    "Ticker": "CHAO",
-    "RS_Rating": 35,
-    "RS_Raw": -0.0826143902
-  },
-  {
-    "Ticker": "PLT",
-    "RS_Rating": 34,
-    "RS_Raw": -0.0851490351
-  },
-  {
-    "Ticker": "VNG",
-    "RS_Rating": 34,
-    "RS_Raw": -0.0848132183
+    "RS_Raw": -0.0727462737
   },
   {
     "Ticker": "ITEL",
-    "RS_Rating": 34,
-    "RS_Raw": -0.0842747216
+    "RS_Rating": 35,
+    "RS_Raw": -0.0740373616
   },
   {
-    "Ticker": "TCOAT",
-    "RS_Rating": 34,
-    "RS_Raw": -0.0865752376
+    "Ticker": "GCAP",
+    "RS_Rating": 35,
+    "RS_Raw": -0.0765714474
   },
   {
-    "Ticker": "MUD",
-    "RS_Rating": 34,
-    "RS_Raw": -0.0840244551
+    "Ticker": "BLAND",
+    "RS_Rating": 35,
+    "RS_Raw": -0.0733319588
   },
   {
-    "Ticker": "SNP",
-    "RS_Rating": 34,
-    "RS_Raw": -0.0865314868
+    "Ticker": "NL",
+    "RS_Rating": 35,
+    "RS_Raw": -0.0761828351
   },
   {
-    "Ticker": "TMI",
-    "RS_Rating": 34,
-    "RS_Raw": -0.0894714189
+    "Ticker": "SPALI",
+    "RS_Rating": 35,
+    "RS_Raw": -0.0744057496
   },
   {
-    "Ticker": "TTA",
+    "Ticker": "LEO",
     "RS_Rating": 34,
-    "RS_Raw": -0.0843200427
+    "RS_Raw": -0.0812209016
   },
   {
-    "Ticker": "CGD",
+    "Ticker": "DITTO",
     "RS_Rating": 34,
-    "RS_Raw": -0.0848484687
+    "RS_Raw": -0.080584232
   },
   {
-    "Ticker": "KOOL",
+    "Ticker": "FSX",
+    "RS_Rating": 34,
+    "RS_Raw": -0.0825552919
+  },
+  {
+    "Ticker": "CSP",
+    "RS_Rating": 34,
+    "RS_Raw": -0.0810903119
+  },
+  {
+    "Ticker": "TURBO",
+    "RS_Rating": 34,
+    "RS_Raw": -0.0798239405
+  },
+  {
+    "Ticker": "TNH",
+    "RS_Rating": 34,
+    "RS_Raw": -0.0799595046
+  },
+  {
+    "Ticker": "PIN",
+    "RS_Rating": 34,
+    "RS_Raw": -0.0803472618
+  },
+  {
+    "Ticker": "EFORL",
+    "RS_Rating": 34,
+    "RS_Raw": -0.0822078141
+  },
+  {
+    "Ticker": "PTG",
+    "RS_Rating": 34,
+    "RS_Raw": -0.0803273305
+  },
+  {
+    "Ticker": "SR",
     "RS_Rating": 33,
-    "RS_Raw": -0.0935404556
+    "RS_Raw": -0.0835603044
+  },
+  {
+    "Ticker": "LALIN",
+    "RS_Rating": 33,
+    "RS_Raw": -0.0871770647
+  },
+  {
+    "Ticker": "TVDH",
+    "RS_Rating": 33,
+    "RS_Raw": -0.0844444559
+  },
+  {
+    "Ticker": "DOHOME",
+    "RS_Rating": 33,
+    "RS_Raw": -0.0865235426
+  },
+  {
+    "Ticker": "CKP",
+    "RS_Rating": 33,
+    "RS_Raw": -0.0854278804
+  },
+  {
+    "Ticker": "IMH",
+    "RS_Rating": 33,
+    "RS_Raw": -0.0850827039
   },
   {
     "Ticker": "SKN",
     "RS_Rating": 33,
-    "RS_Raw": -0.0922372507
+    "RS_Raw": -0.0854040393
   },
   {
-    "Ticker": "NC",
+    "Ticker": "AMC",
     "RS_Rating": 33,
-    "RS_Raw": -0.092210971
-  },
-  {
-    "Ticker": "AMA",
-    "RS_Rating": 33,
-    "RS_Raw": -0.0909091384
+    "RS_Raw": -0.0856349324
   },
   {
     "Ticker": "UVAN",
-    "RS_Rating": 33,
-    "RS_Raw": -0.0909912634
+    "RS_Rating": 32,
+    "RS_Raw": -0.0922954144
   },
   {
-    "Ticker": "TL",
-    "RS_Rating": 33,
-    "RS_Raw": -0.0932567567
+    "Ticker": "SNP",
+    "RS_Rating": 32,
+    "RS_Raw": -0.0905254382
   },
   {
-    "Ticker": "CPF",
-    "RS_Rating": 33,
-    "RS_Raw": -0.0918353167
+    "Ticker": "VNG",
+    "RS_Rating": 32,
+    "RS_Raw": -0.0916076696
   },
   {
-    "Ticker": "ASAP",
-    "RS_Rating": 33,
-    "RS_Raw": -0.0928060214
+    "Ticker": "SGF",
+    "RS_Rating": 32,
+    "RS_Raw": -0.0910206244
+  },
+  {
+    "Ticker": "SE",
+    "RS_Rating": 32,
+    "RS_Raw": -0.0929465463
+  },
+  {
+    "Ticker": "CM",
+    "RS_Rating": 32,
+    "RS_Raw": -0.0883454066
+  },
+  {
+    "Ticker": "AMA",
+    "RS_Rating": 32,
+    "RS_Raw": -0.0924252116
+  },
+  {
+    "Ticker": "UNIQ",
+    "RS_Rating": 32,
+    "RS_Raw": -0.0904754271
   },
   {
     "Ticker": "INOX",
     "RS_Rating": 32,
-    "RS_Raw": -0.095931298
+    "RS_Raw": -0.0886194044
   },
   {
-    "Ticker": "TURBO",
-    "RS_Rating": 32,
-    "RS_Raw": -0.0944245254
-  },
-  {
-    "Ticker": "EAST",
-    "RS_Rating": 32,
-    "RS_Raw": -0.093971944
-  },
-  {
-    "Ticker": "TNH",
-    "RS_Rating": 32,
-    "RS_Raw": -0.0950620311
-  },
-  {
-    "Ticker": "ARIP",
-    "RS_Rating": 32,
-    "RS_Raw": -0.095576814
-  },
-  {
-    "Ticker": "M",
-    "RS_Rating": 32,
-    "RS_Raw": -0.0954209428
-  },
-  {
-    "Ticker": "SYNEX",
-    "RS_Rating": 32,
-    "RS_Raw": -0.0936016957
-  },
-  {
-    "Ticker": "JMT",
-    "RS_Rating": 32,
-    "RS_Raw": -0.0957775046
-  },
-  {
-    "Ticker": "CKP",
-    "RS_Rating": 32,
-    "RS_Raw": -0.0946407815
-  },
-  {
-    "Ticker": "GTV",
+    "Ticker": "NKI",
     "RS_Rating": 31,
-    "RS_Raw": -0.1
+    "RS_Raw": -0.0934234249
   },
   {
-    "Ticker": "THE",
+    "Ticker": "NC",
     "RS_Rating": 31,
-    "RS_Raw": -0.0998450139
+    "RS_Raw": -0.0930545283
   },
   {
-    "Ticker": "TRV",
+    "Ticker": "KOOL",
     "RS_Rating": 31,
-    "RS_Raw": -0.0992853251
+    "RS_Raw": -0.0935404556
   },
   {
-    "Ticker": "CM",
+    "Ticker": "SCG",
     "RS_Rating": 31,
-    "RS_Raw": -0.0960648963
-  },
-  {
-    "Ticker": "LALIN",
-    "RS_Rating": 31,
-    "RS_Raw": -0.0966764265
-  },
-  {
-    "Ticker": "BCPG",
-    "RS_Rating": 31,
-    "RS_Raw": -0.0960122794
-  },
-  {
-    "Ticker": "EMC",
-    "RS_Rating": 31,
-    "RS_Raw": -0.1
+    "RS_Raw": -0.0958312257
   },
   {
     "Ticker": "Q-CON",
     "RS_Rating": 31,
-    "RS_Raw": -0.096310612
+    "RS_Raw": -0.0974492038
   },
   {
-    "Ticker": "AMC",
-    "RS_Rating": 30,
-    "RS_Raw": -0.1025754043
+    "Ticker": "M",
+    "RS_Rating": 31,
+    "RS_Raw": -0.0932516149
   },
   {
-    "Ticker": "L&E",
-    "RS_Rating": 30,
-    "RS_Raw": -0.1046570652
+    "Ticker": "BLC",
+    "RS_Rating": 31,
+    "RS_Raw": -0.0946191303
   },
   {
-    "Ticker": "UEC",
-    "RS_Rating": 30,
-    "RS_Raw": -0.1014604066
+    "Ticker": "KK",
+    "RS_Rating": 31,
+    "RS_Raw": -0.0947000841
   },
   {
-    "Ticker": "MEDEZE",
+    "Ticker": "EMC",
     "RS_Rating": 30,
-    "RS_Raw": -0.1029652067
+    "RS_Raw": -0.1
+  },
+  {
+    "Ticker": "PIMO",
+    "RS_Rating": 30,
+    "RS_Raw": -0.1040681873
   },
   {
     "Ticker": "CCET",
     "RS_Rating": 30,
-    "RS_Raw": -0.1006444611
+    "RS_Raw": -0.1038464847
   },
   {
-    "Ticker": "NDR",
+    "Ticker": "SPA",
     "RS_Rating": 30,
-    "RS_Raw": -0.1040429901
+    "RS_Raw": -0.1007895695
   },
   {
-    "Ticker": "TWPC",
+    "Ticker": "CH",
     "RS_Rating": 30,
-    "RS_Raw": -0.1008837528
+    "RS_Raw": -0.1054653435
   },
   {
-    "Ticker": "SAMTEL",
+    "Ticker": "MEDEZE",
     "RS_Rating": 30,
-    "RS_Raw": -0.1041896149
-  },
-  {
-    "Ticker": "BVG",
-    "RS_Rating": 30,
-    "RS_Raw": -0.1045556131
-  },
-  {
-    "Ticker": "TFI",
-    "RS_Rating": 29,
-    "RS_Raw": -0.1066666726
-  },
-  {
-    "Ticker": "UNIQ",
-    "RS_Rating": 29,
-    "RS_Raw": -0.1049100867
-  },
-  {
-    "Ticker": "TIDLOR",
-    "RS_Rating": 29,
-    "RS_Raw": -0.1072072995
-  },
-  {
-    "Ticker": "PTG",
-    "RS_Rating": 29,
-    "RS_Raw": -0.1052312727
+    "RS_Raw": -0.1019387172
   },
   {
     "Ticker": "KWC",
-    "RS_Rating": 29,
+    "RS_Rating": 30,
     "RS_Raw": -0.105577754
   },
   {
-    "Ticker": "TOPP",
-    "RS_Rating": 29,
-    "RS_Raw": -0.1070680972
-  },
-  {
     "Ticker": "CMR",
-    "RS_Rating": 29,
-    "RS_Raw": -0.1067092245
-  },
-  {
-    "Ticker": "DOHOME",
-    "RS_Rating": 29,
-    "RS_Raw": -0.1069278114
-  },
-  {
-    "Ticker": "KK",
-    "RS_Rating": 28,
-    "RS_Raw": -0.1073135234
-  },
-  {
-    "Ticker": "SAWAD",
-    "RS_Rating": 28,
-    "RS_Raw": -0.113448543
+    "RS_Rating": 30,
+    "RS_Raw": -0.0979846919
   },
   {
     "Ticker": "ATLAS",
-    "RS_Rating": 28,
-    "RS_Raw": -0.1101357496
-  },
-  {
-    "Ticker": "PIMO",
-    "RS_Rating": 28,
-    "RS_Raw": -0.1106496194
-  },
-  {
-    "Ticker": "ETC",
-    "RS_Rating": 28,
-    "RS_Raw": -0.1126611229
-  },
-  {
-    "Ticker": "PRIME",
-    "RS_Rating": 28,
-    "RS_Raw": -0.1083333225
-  },
-  {
-    "Ticker": "F&D",
-    "RS_Rating": 28,
-    "RS_Raw": -0.1077973638
-  },
-  {
-    "Ticker": "SVR",
-    "RS_Rating": 28,
-    "RS_Raw": -0.1151517774
-  },
-  {
-    "Ticker": "KAMART",
-    "RS_Rating": 28,
-    "RS_Raw": -0.1150910542
+    "RS_Rating": 30,
+    "RS_Raw": -0.1042404308
   },
   {
     "Ticker": "UBIS",
-    "RS_Rating": 27,
-    "RS_Raw": -0.120786718
+    "RS_Rating": 29,
+    "RS_Raw": -0.1094563978
   },
   {
-    "Ticker": "MANRIN",
-    "RS_Rating": 27,
-    "RS_Raw": -0.1180523804
+    "Ticker": "SYNEX",
+    "RS_Rating": 29,
+    "RS_Raw": -0.1097784226
   },
   {
-    "Ticker": "IMH",
-    "RS_Rating": 27,
-    "RS_Raw": -0.1165661453
+    "Ticker": "F&D",
+    "RS_Rating": 29,
+    "RS_Raw": -0.1077973638
   },
   {
-    "Ticker": "NCH",
-    "RS_Rating": 27,
-    "RS_Raw": -0.1168379665
+    "Ticker": "TURTLE",
+    "RS_Rating": 29,
+    "RS_Raw": -0.1078615812
+  },
+  {
+    "Ticker": "SHR",
+    "RS_Rating": 29,
+    "RS_Raw": -0.1101895366
+  },
+  {
+    "Ticker": "SAMTEL",
+    "RS_Rating": 29,
+    "RS_Raw": -0.1067577976
+  },
+  {
+    "Ticker": "NCP",
+    "RS_Rating": 29,
+    "RS_Raw": -0.1071798751
+  },
+  {
+    "Ticker": "EAST",
+    "RS_Rating": 29,
+    "RS_Raw": -0.1058883183
+  },
+  {
+    "Ticker": "THE",
+    "RS_Rating": 28,
+    "RS_Raw": -0.1110721206
+  },
+  {
+    "Ticker": "READY",
+    "RS_Rating": 28,
+    "RS_Raw": -0.1102312064
+  },
+  {
+    "Ticker": "UEC",
+    "RS_Rating": 28,
+    "RS_Raw": -0.1146720166
+  },
+  {
+    "Ticker": "ZAA",
+    "RS_Rating": 28,
+    "RS_Raw": -0.1118430257
+  },
+  {
+    "Ticker": "BVG",
+    "RS_Rating": 28,
+    "RS_Raw": -0.1133409724
+  },
+  {
+    "Ticker": "SCM",
+    "RS_Rating": 28,
+    "RS_Raw": -0.1147252813
   },
   {
     "Ticker": "TKC",
-    "RS_Rating": 27,
-    "RS_Raw": -0.117409361
+    "RS_Rating": 28,
+    "RS_Raw": -0.1115923736
   },
   {
-    "Ticker": "TEAMG",
+    "Ticker": "ASAP",
+    "RS_Rating": 28,
+    "RS_Raw": -0.1148472148
+  },
+  {
+    "Ticker": "TNL",
+    "RS_Rating": 28,
+    "RS_Raw": -0.1121364778
+  },
+  {
+    "Ticker": "TIDLOR",
     "RS_Rating": 27,
-    "RS_Raw": -0.1159067873
+    "RS_Raw": -0.115339082
+  },
+  {
+    "Ticker": "NDR",
+    "RS_Rating": 27,
+    "RS_Raw": -0.1173176543
+  },
+  {
+    "Ticker": "WASH",
+    "RS_Rating": 27,
+    "RS_Raw": -0.116279406
+  },
+  {
+    "Ticker": "BBIK",
+    "RS_Rating": 27,
+    "RS_Raw": -0.1170005712
+  },
+  {
+    "Ticker": "KAMART",
+    "RS_Rating": 27,
+    "RS_Raw": -0.115392786
   },
   {
     "Ticker": "OGC",
     "RS_Rating": 27,
-    "RS_Raw": -0.1191454502
+    "RS_Raw": -0.117314256
   },
   {
-    "Ticker": "JSP",
+    "Ticker": "L&E",
     "RS_Rating": 27,
-    "RS_Raw": -0.1161051666
+    "RS_Raw": -0.1152963657
   },
   {
-    "Ticker": "SE",
-    "RS_Rating": 26,
-    "RS_Raw": -0.1273891185
+    "Ticker": "BC",
+    "RS_Rating": 27,
+    "RS_Raw": -0.1175843667
   },
   {
-    "Ticker": "WGE",
+    "Ticker": "AMR",
     "RS_Rating": 26,
-    "RS_Raw": -0.1224591216
+    "RS_Raw": -0.1213981106
   },
   {
-    "Ticker": "SST",
+    "Ticker": "STPI",
     "RS_Rating": 26,
-    "RS_Raw": -0.1226614619
-  },
-  {
-    "Ticker": "ZAA",
-    "RS_Rating": 26,
-    "RS_Raw": -0.128876976
-  },
-  {
-    "Ticker": "WASH",
-    "RS_Rating": 26,
-    "RS_Raw": -0.1286895347
+    "RS_Raw": -0.1198275039
   },
   {
     "Ticker": "TAKUNI",
     "RS_Rating": 26,
-    "RS_Raw": -0.1269124445
+    "RS_Raw": -0.1211981471
   },
   {
-    "Ticker": "SPA",
+    "Ticker": "TWPC",
     "RS_Rating": 26,
-    "RS_Raw": -0.1247061276
+    "RS_Raw": -0.1210245114
   },
   {
-    "Ticker": "FN",
+    "Ticker": "SAWAD",
     "RS_Rating": 26,
-    "RS_Raw": -0.1222548077
+    "RS_Raw": -0.1176818106
   },
   {
-    "Ticker": "SHR",
+    "Ticker": "OKJ",
     "RS_Rating": 26,
-    "RS_Raw": -0.1214027939
+    "RS_Raw": -0.1203429964
   },
   {
-    "Ticker": "AQUA",
-    "RS_Rating": 25,
-    "RS_Raw": -0.13333334
+    "Ticker": "BCPG",
+    "RS_Rating": 26,
+    "RS_Raw": -0.1208884086
   },
   {
-    "Ticker": "BBIK",
-    "RS_Rating": 25,
-    "RS_Raw": -0.1329227561
+    "Ticker": "MTC",
+    "RS_Rating": 26,
+    "RS_Raw": -0.1218156808
   },
   {
-    "Ticker": "PL",
-    "RS_Rating": 25,
-    "RS_Raw": -0.1333827173
+    "Ticker": "TCC",
+    "RS_Rating": 26,
+    "RS_Raw": -0.1202586287
   },
   {
-    "Ticker": "B",
+    "Ticker": "SST",
     "RS_Rating": 25,
-    "RS_Raw": -0.1300000045
-  },
-  {
-    "Ticker": "PRINC",
-    "RS_Rating": 25,
-    "RS_Raw": -0.1312886338
-  },
-  {
-    "Ticker": "NEP",
-    "RS_Rating": 25,
-    "RS_Raw": -0.1318249758
+    "RS_Raw": -0.1222832304
   },
   {
     "Ticker": "HENG",
     "RS_Rating": 25,
-    "RS_Raw": -0.1326161723
+    "RS_Raw": -0.1228016374
   },
   {
-    "Ticker": "CH",
+    "Ticker": "TEAMG",
     "RS_Rating": 25,
-    "RS_Raw": -0.1290898376
+    "RS_Raw": -0.1231600398
   },
   {
-    "Ticker": "NAM",
+    "Ticker": "SVR",
+    "RS_Rating": 25,
+    "RS_Raw": -0.1232489364
+  },
+  {
+    "Ticker": "CGD",
+    "RS_Rating": 25,
+    "RS_Raw": -0.1227272486
+  },
+  {
+    "Ticker": "SMD100",
+    "RS_Rating": 25,
+    "RS_Raw": -0.1232135662
+  },
+  {
+    "Ticker": "ETC",
+    "RS_Rating": 25,
+    "RS_Raw": -0.1238318197
+  },
+  {
+    "Ticker": "PRIME",
+    "RS_Rating": 25,
+    "RS_Raw": -0.1238095099
+  },
+  {
+    "Ticker": "NCH",
     "RS_Rating": 24,
-    "RS_Raw": -0.1381372255
+    "RS_Raw": -0.1265891506
+  },
+  {
+    "Ticker": "JSP",
+    "RS_Rating": 24,
+    "RS_Raw": -0.1293871908
+  },
+  {
+    "Ticker": "WGE",
+    "RS_Rating": 24,
+    "RS_Raw": -0.13112409
+  },
+  {
+    "Ticker": "NEP",
+    "RS_Rating": 24,
+    "RS_Raw": -0.1318249758
+  },
+  {
+    "Ticker": "PL",
+    "RS_Rating": 24,
+    "RS_Raw": -0.1283714409
+  },
+  {
+    "Ticker": "B",
+    "RS_Rating": 24,
+    "RS_Raw": -0.1300000045
+  },
+  {
+    "Ticker": "CHASE",
+    "RS_Rating": 24,
+    "RS_Raw": -0.1316206988
+  },
+  {
+    "Ticker": "ACC",
+    "RS_Rating": 24,
+    "RS_Raw": -0.1281242519
   },
   {
     "Ticker": "TRP",
     "RS_Rating": 24,
-    "RS_Raw": -0.137658741
+    "RS_Raw": -0.1326604848
   },
   {
-    "Ticker": "SPACK",
-    "RS_Rating": 24,
-    "RS_Raw": -0.1389195292
-  },
-  {
-    "Ticker": "SMD100",
-    "RS_Rating": 24,
-    "RS_Raw": -0.1364801741
-  },
-  {
-    "Ticker": "MTC",
-    "RS_Rating": 24,
-    "RS_Raw": -0.1372539119
-  },
-  {
-    "Ticker": "SAWANG",
-    "RS_Rating": 24,
-    "RS_Raw": -0.1413870983
-  },
-  {
-    "Ticker": "TCC",
-    "RS_Rating": 24,
-    "RS_Raw": -0.1413234245
-  },
-  {
-    "Ticker": "CPR",
-    "RS_Rating": 24,
-    "RS_Raw": -0.13832601
-  },
-  {
-    "Ticker": "SE-ED",
-    "RS_Rating": 24,
-    "RS_Raw": -0.1413532995
-  },
-  {
-    "Ticker": "APURE",
+    "Ticker": "TSI",
     "RS_Rating": 23,
-    "RS_Raw": -0.1444376259
+    "RS_Raw": -0.1333333333
   },
   {
-    "Ticker": "COCOCO",
+    "Ticker": "ROCTEC",
     "RS_Rating": 23,
-    "RS_Raw": -0.1480821048
-  },
-  {
-    "Ticker": "FSX",
-    "RS_Rating": 23,
-    "RS_Raw": -0.1477032772
-  },
-  {
-    "Ticker": "UV",
-    "RS_Rating": 23,
-    "RS_Raw": -0.1432164119
-  },
-  {
-    "Ticker": "IDG",
-    "RS_Rating": 23,
-    "RS_Raw": -0.1469824706
-  },
-  {
-    "Ticker": "MALEE",
-    "RS_Rating": 23,
-    "RS_Raw": -0.1484290115
-  },
-  {
-    "Ticker": "ATP30",
-    "RS_Rating": 23,
-    "RS_Raw": -0.1480524538
+    "RS_Raw": -0.1349682637
   },
   {
     "Ticker": "MSC",
     "RS_Rating": 23,
-    "RS_Raw": -0.1430549026
+    "RS_Raw": -0.1359294108
   },
   {
-    "Ticker": "AUCT",
-    "RS_Rating": 22,
-    "RS_Raw": -0.1538514318
+    "Ticker": "KC",
+    "RS_Rating": 23,
+    "RS_Raw": -0.1333333333
   },
   {
-    "Ticker": "TGPRO",
-    "RS_Rating": 22,
-    "RS_Raw": -0.15
+    "Ticker": "PAF",
+    "RS_Rating": 23,
+    "RS_Raw": -0.1327580365
   },
   {
-    "Ticker": "VGI",
-    "RS_Rating": 22,
-    "RS_Raw": -0.1512604803
+    "Ticker": "NAM",
+    "RS_Rating": 23,
+    "RS_Raw": -0.1330744869
   },
   {
-    "Ticker": "SAF",
-    "RS_Rating": 22,
-    "RS_Raw": -0.1510305037
+    "Ticker": "MANRIN",
+    "RS_Rating": 23,
+    "RS_Raw": -0.1367558682
   },
   {
-    "Ticker": "UMI",
-    "RS_Rating": 22,
-    "RS_Raw": -0.1524471724
+    "Ticker": "IDG",
+    "RS_Rating": 23,
+    "RS_Raw": -0.1362742749
   },
   {
-    "Ticker": "FSMART",
+    "Ticker": "UV",
     "RS_Rating": 22,
-    "RS_Raw": -0.1564343762
+    "RS_Raw": -0.1406919025
   },
   {
-    "Ticker": "MCOT",
+    "Ticker": "CPR",
     "RS_Rating": 22,
-    "RS_Raw": -0.1492494344
-  },
-  {
-    "Ticker": "I2",
-    "RS_Rating": 22,
-    "RS_Raw": -0.1498579888
+    "RS_Raw": -0.1425608117
   },
   {
     "Ticker": "TNITY",
     "RS_Rating": 22,
-    "RS_Raw": -0.1523812744
-  },
-  {
-    "Ticker": "NCP",
-    "RS_Rating": 21,
-    "RS_Raw": -0.1571307662
-  },
-  {
-    "Ticker": "READY",
-    "RS_Rating": 21,
-    "RS_Raw": -0.161267931
-  },
-  {
-    "Ticker": "BSBM",
-    "RS_Rating": 21,
-    "RS_Raw": -0.164997714
-  },
-  {
-    "Ticker": "SORKON",
-    "RS_Rating": 21,
-    "RS_Raw": -0.1566796092
-  },
-  {
-    "Ticker": "ROCTEC",
-    "RS_Rating": 21,
-    "RS_Raw": -0.1629112105
-  },
-  {
-    "Ticker": "OKJ",
-    "RS_Rating": 21,
-    "RS_Raw": -0.1593842472
-  },
-  {
-    "Ticker": "DDD",
-    "RS_Rating": 21,
-    "RS_Raw": -0.1582396871
-  },
-  {
-    "Ticker": "AU",
-    "RS_Rating": 21,
-    "RS_Raw": -0.1645162891
-  },
-  {
-    "Ticker": "MAGURO",
-    "RS_Rating": 20,
-    "RS_Raw": -0.1687464354
-  },
-  {
-    "Ticker": "EFORL",
-    "RS_Rating": 20,
-    "RS_Raw": -0.1694596947
-  },
-  {
-    "Ticker": "PAF",
-    "RS_Rating": 20,
-    "RS_Raw": -0.1668727306
-  },
-  {
-    "Ticker": "PK",
-    "RS_Rating": 20,
-    "RS_Raw": -0.1653255798
-  },
-  {
-    "Ticker": "STPI",
-    "RS_Rating": 20,
-    "RS_Raw": -0.168846161
-  },
-  {
-    "Ticker": "UREKA",
-    "RS_Rating": 20,
-    "RS_Raw": -0.1669174813
-  },
-  {
-    "Ticker": "RS",
-    "RS_Rating": 20,
-    "RS_Raw": -0.1654548525
+    "RS_Raw": -0.1412718832
   },
   {
     "Ticker": "MMM",
-    "RS_Rating": 20,
-    "RS_Raw": -0.1699351122
+    "RS_Rating": 22,
+    "RS_Raw": -0.1379893996
   },
   {
-    "Ticker": "BC",
-    "RS_Rating": 20,
-    "RS_Raw": -0.1695942655
+    "Ticker": "UMI",
+    "RS_Rating": 22,
+    "RS_Raw": -0.1427261455
   },
   {
-    "Ticker": "EA",
+    "Ticker": "SAWANG",
+    "RS_Rating": 22,
+    "RS_Raw": -0.1413870983
+  },
+  {
+    "Ticker": "SE-ED",
+    "RS_Rating": 22,
+    "RS_Raw": -0.1413532995
+  },
+  {
+    "Ticker": "FSMART",
+    "RS_Rating": 22,
+    "RS_Raw": -0.1389290923
+  },
+  {
+    "Ticker": "ZIGA",
+    "RS_Rating": 22,
+    "RS_Raw": -0.1418282065
+  },
+  {
+    "Ticker": "PRINC",
+    "RS_Rating": 21,
+    "RS_Raw": -0.1460651203
+  },
+  {
+    "Ticker": "MALEE",
+    "RS_Rating": 21,
+    "RS_Raw": -0.1451546234
+  },
+  {
+    "Ticker": "TOPP",
+    "RS_Rating": 21,
+    "RS_Raw": -0.1442735931
+  },
+  {
+    "Ticker": "I2",
+    "RS_Rating": 21,
+    "RS_Raw": -0.1477192824
+  },
+  {
+    "Ticker": "SAF",
+    "RS_Rating": 21,
+    "RS_Raw": -0.146367896
+  },
+  {
+    "Ticker": "ATP30",
+    "RS_Rating": 21,
+    "RS_Raw": -0.1458517709
+  },
+  {
+    "Ticker": "VGI",
+    "RS_Rating": 21,
+    "RS_Raw": -0.143152463
+  },
+  {
+    "Ticker": "AUCT",
+    "RS_Rating": 21,
+    "RS_Raw": -0.1488431985
+  },
+  {
+    "Ticker": "CMC",
+    "RS_Rating": 20,
+    "RS_Raw": -0.1537250759
+  },
+  {
+    "Ticker": "AQUA",
+    "RS_Rating": 20,
+    "RS_Raw": -0.1515151544
+  },
+  {
+    "Ticker": "ITTHI",
+    "RS_Rating": 20,
+    "RS_Raw": -0.1589335893
+  },
+  {
+    "Ticker": "MCOT",
+    "RS_Rating": 20,
+    "RS_Raw": -0.1543922424
+  },
+  {
+    "Ticker": "DDD",
+    "RS_Rating": 20,
+    "RS_Raw": -0.1590550983
+  },
+  {
+    "Ticker": "AU",
+    "RS_Rating": 20,
+    "RS_Raw": -0.158261381
+  },
+  {
+    "Ticker": "SPACK",
+    "RS_Rating": 20,
+    "RS_Raw": -0.1595482701
+  },
+  {
+    "Ticker": "SORKON",
+    "RS_Rating": 20,
+    "RS_Raw": -0.1527826098
+  },
+  {
+    "Ticker": "PHG",
+    "RS_Rating": 20,
+    "RS_Raw": -0.1567317814
+  },
+  {
+    "Ticker": "COCOCO",
     "RS_Rating": 19,
-    "RS_Raw": -0.1726520231
+    "RS_Raw": -0.1620169454
   },
   {
     "Ticker": "IHL",
     "RS_Rating": 19,
-    "RS_Raw": -0.1735488724
+    "RS_Raw": -0.1651767641
   },
   {
-    "Ticker": "PHG",
+    "Ticker": "RABBIT",
     "RS_Rating": 19,
-    "RS_Raw": -0.1700029993
-  },
-  {
-    "Ticker": "LDC",
-    "RS_Rating": 19,
-    "RS_Raw": -0.1706349184
+    "RS_Raw": -0.1622926066
   },
   {
     "Ticker": "SAMCO",
     "RS_Rating": 19,
-    "RS_Raw": -0.1744731071
+    "RS_Raw": -0.166602011
   },
   {
-    "Ticker": "ZIGA",
+    "Ticker": "TBSP",
     "RS_Rating": 19,
-    "RS_Raw": -0.1735327461
+    "RS_Raw": -0.1658169756
   },
   {
-    "Ticker": "AMR",
+    "Ticker": "BSBM",
     "RS_Rating": 19,
-    "RS_Raw": -0.1752582426
+    "RS_Raw": -0.164997714
   },
   {
-    "Ticker": "MATCH",
+    "Ticker": "FN",
     "RS_Rating": 19,
-    "RS_Raw": -0.1715279258
+    "RS_Raw": -0.1650983925
   },
   {
-    "Ticker": "CMC",
-    "RS_Rating": 18,
-    "RS_Raw": -0.179894682
+    "Ticker": "RICHY",
+    "RS_Rating": 19,
+    "RS_Raw": -0.16640525
   },
   {
-    "Ticker": "ORN",
+    "Ticker": "MASTER",
     "RS_Rating": 18,
-    "RS_Raw": -0.1807604904
-  },
-  {
-    "Ticker": "BTNC",
-    "RS_Rating": 18,
-    "RS_Raw": -0.1776380894
-  },
-  {
-    "Ticker": "WINDOW",
-    "RS_Rating": 18,
-    "RS_Raw": -0.1772866821
-  },
-  {
-    "Ticker": "AJA",
-    "RS_Rating": 18,
-    "RS_Raw": -0.1759453794
-  },
-  {
-    "Ticker": "IIG",
-    "RS_Rating": 18,
-    "RS_Raw": -0.1802918816
+    "RS_Raw": -0.1688336683
   },
   {
     "Ticker": "YONG",
     "RS_Rating": 18,
-    "RS_Raw": -0.1779898034
-  },
-  {
-    "Ticker": "SEI",
-    "RS_Rating": 18,
-    "RS_Raw": -0.1774628029
-  },
-  {
-    "Ticker": "ANAN",
-    "RS_Rating": 18,
-    "RS_Raw": -0.1807031664
-  },
-  {
-    "Ticker": "SAFE",
-    "RS_Rating": 17,
-    "RS_Raw": -0.1889333964
+    "RS_Raw": -0.1701278463
   },
   {
     "Ticker": "CHAYO",
-    "RS_Rating": 17,
-    "RS_Raw": -0.1880650734
+    "RS_Rating": 18,
+    "RS_Raw": -0.1739810325
   },
   {
-    "Ticker": "RABBIT",
-    "RS_Rating": 17,
-    "RS_Raw": -0.1865637091
+    "Ticker": "APURE",
+    "RS_Rating": 18,
+    "RS_Raw": -0.1715629154
   },
   {
-    "Ticker": "FVC",
-    "RS_Rating": 17,
-    "RS_Raw": -0.1862668632
-  },
-  {
-    "Ticker": "ITTHI",
-    "RS_Rating": 17,
-    "RS_Raw": -0.1815214664
-  },
-  {
-    "Ticker": "CHASE",
-    "RS_Rating": 17,
-    "RS_Raw": -0.1823567156
+    "Ticker": "MAGURO",
+    "RS_Rating": 18,
+    "RS_Raw": -0.1716923322
   },
   {
     "Ticker": "APCS",
+    "RS_Rating": 18,
+    "RS_Raw": -0.1734891944
+  },
+  {
+    "Ticker": "UREKA",
+    "RS_Rating": 18,
+    "RS_Raw": -0.1682613071
+  },
+  {
+    "Ticker": "PK",
+    "RS_Rating": 18,
+    "RS_Raw": -0.1675502296
+  },
+  {
+    "Ticker": "AMANAH",
+    "RS_Rating": 18,
+    "RS_Raw": -0.1692915281
+  },
+  {
+    "Ticker": "ANAN",
     "RS_Rating": 17,
-    "RS_Raw": -0.1873503391
+    "RS_Raw": -0.178559711
   },
   {
-    "Ticker": "MASTER",
+    "Ticker": "LDC",
     "RS_Rating": 17,
-    "RS_Raw": -0.1881469104
+    "RS_Raw": -0.1743357579
   },
   {
-    "Ticker": "KWM",
-    "RS_Rating": 16,
-    "RS_Raw": -0.1992317337
+    "Ticker": "KTMS",
+    "RS_Rating": 17,
+    "RS_Raw": -0.1778438349
   },
   {
-    "Ticker": "TBSP",
+    "Ticker": "ORN",
+    "RS_Rating": 17,
+    "RS_Raw": -0.1777516266
+  },
+  {
+    "Ticker": "BTNC",
+    "RS_Rating": 17,
+    "RS_Raw": -0.1776380894
+  },
+  {
+    "Ticker": "AJA",
+    "RS_Rating": 17,
+    "RS_Raw": -0.1759453794
+  },
+  {
+    "Ticker": "IIG",
+    "RS_Rating": 17,
+    "RS_Raw": -0.1770132779
+  },
+  {
+    "Ticker": "PJW",
+    "RS_Rating": 17,
+    "RS_Raw": -0.1761862952
+  },
+  {
+    "Ticker": "SEI",
     "RS_Rating": 16,
-    "RS_Raw": -0.1978744918
+    "RS_Raw": -0.1788545088
   },
   {
     "Ticker": "LIT",
     "RS_Rating": 16,
-    "RS_Raw": -0.1957237392
+    "RS_Raw": -0.187564133
   },
   {
-    "Ticker": "CWT",
+    "Ticker": "SAFE",
     "RS_Rating": 16,
-    "RS_Raw": -0.198408988
+    "RS_Raw": -0.1856269075
   },
   {
-    "Ticker": "NRF",
+    "Ticker": "FVC",
     "RS_Rating": 16,
-    "RS_Raw": -0.1906354777
+    "RS_Raw": -0.1816691579
   },
   {
     "Ticker": "SISB",
     "RS_Rating": 16,
-    "RS_Raw": -0.1965855566
+    "RS_Raw": -0.1927604125
   },
   {
-    "Ticker": "AMANAH",
+    "Ticker": "WINDOW",
     "RS_Rating": 16,
-    "RS_Raw": -0.1991264628
+    "RS_Raw": -0.1836030352
   },
   {
-    "Ticker": "ACC",
+    "Ticker": "EA",
     "RS_Rating": 16,
-    "RS_Raw": -0.1966820476
+    "RS_Raw": -0.1808556499
   },
   {
-    "Ticker": "PJW",
-    "RS_Rating": 15,
-    "RS_Raw": -0.1997407531
-  },
-  {
-    "Ticker": "KC",
-    "RS_Rating": 15,
-    "RS_Raw": -0.2
-  },
-  {
-    "Ticker": "CIVIL",
-    "RS_Rating": 15,
-    "RS_Raw": -0.2018598888
-  },
-  {
-    "Ticker": "TWZ",
-    "RS_Rating": 15,
-    "RS_Raw": -0.2
+    "Ticker": "DHOUSE",
+    "RS_Rating": 16,
+    "RS_Raw": -0.1989010535
   },
   {
     "Ticker": "WORK",
     "RS_Rating": 15,
-    "RS_Raw": -0.2082130898
+    "RS_Raw": -0.2019831284
   },
   {
-    "Ticker": "SDC",
+    "Ticker": "TGPRO",
     "RS_Rating": 15,
     "RS_Raw": -0.2
-  },
-  {
-    "Ticker": "RICHY",
-    "RS_Rating": 15,
-    "RS_Raw": -0.1997075936
-  },
-  {
-    "Ticker": "KTMS",
-    "RS_Rating": 15,
-    "RS_Raw": -0.2042137198
-  },
-  {
-    "Ticker": "NATION",
-    "RS_Rating": 15,
-    "RS_Raw": -0.2
-  },
-  {
-    "Ticker": "TH",
-    "RS_Rating": 14,
-    "RS_Raw": -0.2149661252
   },
   {
     "Ticker": "CHIC",
-    "RS_Rating": 14,
-    "RS_Raw": -0.2209014095
-  },
-  {
-    "Ticker": "RP",
-    "RS_Rating": 14,
-    "RS_Raw": -0.2119273174
+    "RS_Rating": 15,
+    "RS_Raw": -0.2044562262
   },
   {
     "Ticker": "TVT",
-    "RS_Rating": 14,
-    "RS_Raw": -0.2159735512
+    "RS_Rating": 15,
+    "RS_Raw": -0.2033068776
   },
   {
-    "Ticker": "MJD",
+    "Ticker": "TH",
+    "RS_Rating": 15,
+    "RS_Raw": -0.2052801058
+  },
+  {
+    "Ticker": "KWM",
+    "RS_Rating": 15,
+    "RS_Raw": -0.2096329514
+  },
+  {
+    "Ticker": "RP",
+    "RS_Rating": 15,
+    "RS_Raw": -0.2040892102
+  },
+  {
+    "Ticker": "THRE",
+    "RS_Rating": 15,
+    "RS_Raw": -0.2024509946
+  },
+  {
+    "Ticker": "CIVIL",
+    "RS_Rating": 15,
+    "RS_Raw": -0.2001507122
+  },
+  {
+    "Ticker": "MATCH",
     "RS_Rating": 14,
-    "RS_Raw": -0.214155835
+    "RS_Raw": -0.2117147271
   },
   {
     "Ticker": "JPARK",
     "RS_Rating": 14,
-    "RS_Raw": -0.2214630725
+    "RS_Raw": -0.210082393
   },
   {
-    "Ticker": "APO",
+    "Ticker": "BTS",
     "RS_Rating": 14,
-    "RS_Raw": -0.2105719869
+    "RS_Raw": -0.2165023547
+  },
+  {
+    "Ticker": "MEB",
+    "RS_Rating": 14,
+    "RS_Raw": -0.2170658597
+  },
+  {
+    "Ticker": "CPANEL",
+    "RS_Rating": 14,
+    "RS_Raw": -0.2177378799
   },
   {
     "Ticker": "GEL",
@@ -3670,99 +3660,99 @@
     "RS_Raw": -0.2100000089
   },
   {
-    "Ticker": "KUN",
-    "RS_Rating": 13,
-    "RS_Raw": -0.222995406
+    "Ticker": "CRANE",
+    "RS_Rating": 14,
+    "RS_Raw": -0.2104305645
   },
   {
-    "Ticker": "TPL",
-    "RS_Rating": 13,
-    "RS_Raw": -0.2325841542
-  },
-  {
-    "Ticker": "CPANEL",
-    "RS_Rating": 13,
-    "RS_Raw": -0.2267179637
-  },
-  {
-    "Ticker": "BTS",
-    "RS_Rating": 13,
-    "RS_Raw": -0.2259703077
-  },
-  {
-    "Ticker": "88TH",
-    "RS_Rating": 13,
-    "RS_Raw": -0.2331442807
-  },
-  {
-    "Ticker": "MOTHER",
-    "RS_Rating": 13,
-    "RS_Raw": -0.2323697174
+    "Ticker": "RML",
+    "RS_Rating": 14,
+    "RS_Raw": -0.2159130046
   },
   {
     "Ticker": "HL",
     "RS_Rating": 13,
-    "RS_Raw": -0.2224780128
+    "RS_Raw": -0.227229425
   },
   {
-    "Ticker": "AIRA",
+    "Ticker": "MOTHER",
     "RS_Rating": 13,
-    "RS_Raw": -0.230743482
-  },
-  {
-    "Ticker": "SUN",
-    "RS_Rating": 13,
-    "RS_Raw": -0.2252434894
+    "RS_Raw": -0.218923938
   },
   {
     "Ticker": "GST",
-    "RS_Rating": 12,
-    "RS_Raw": -0.2444261081
+    "RS_Rating": 13,
+    "RS_Raw": -0.2258559031
   },
   {
-    "Ticker": "TPIPP",
+    "Ticker": "MJD",
+    "RS_Rating": 13,
+    "RS_Raw": -0.2222699388
+  },
+  {
+    "Ticker": "RS",
+    "RS_Rating": 13,
+    "RS_Raw": -0.2226330852
+  },
+  {
+    "Ticker": "CWT",
+    "RS_Rating": 13,
+    "RS_Raw": -0.2195424107
+  },
+  {
+    "Ticker": "MTW",
+    "RS_Rating": 13,
+    "RS_Raw": -0.224421718
+  },
+  {
+    "Ticker": "THAI",
+    "RS_Rating": 13,
+    "RS_Raw": -0.2273641314
+  },
+  {
+    "Ticker": "KUN",
+    "RS_Rating": 13,
+    "RS_Raw": -0.2211812648
+  },
+  {
+    "Ticker": "AIRA",
     "RS_Rating": 12,
-    "RS_Raw": -0.2402289553
+    "RS_Raw": -0.2347468788
+  },
+  {
+    "Ticker": "88TH",
+    "RS_Rating": 12,
+    "RS_Raw": -0.2385752724
+  },
+  {
+    "Ticker": "IVF",
+    "RS_Rating": 12,
+    "RS_Raw": -0.2396737127
   },
   {
     "Ticker": "ASTR",
     "RS_Rating": 12,
-    "RS_Raw": -0.2385943138
+    "RS_Raw": -0.232902324
   },
   {
-    "Ticker": "MEB",
+    "Ticker": "APO",
     "RS_Rating": 12,
-    "RS_Raw": -0.2356228456
+    "RS_Raw": -0.2402879435
   },
   {
-    "Ticker": "DHOUSE",
+    "Ticker": "SUN",
     "RS_Rating": 12,
-    "RS_Raw": -0.2352381239
+    "RS_Raw": -0.2301743779
   },
   {
-    "Ticker": "THAI",
+    "Ticker": "SDC",
     "RS_Rating": 12,
-    "RS_Raw": -0.2375338134
+    "RS_Raw": -0.2333333333
   },
   {
-    "Ticker": "PSGC",
+    "Ticker": "J",
     "RS_Rating": 12,
-    "RS_Raw": -0.2435136775
-  },
-  {
-    "Ticker": "MTW",
-    "RS_Rating": 12,
-    "RS_Raw": -0.2387478342
-  },
-  {
-    "Ticker": "IND",
-    "RS_Rating": 11,
-    "RS_Raw": -0.2549635187
-  },
-  {
-    "Ticker": "SENA",
-    "RS_Rating": 11,
-    "RS_Raw": -0.2553868982
+    "RS_Raw": -0.2425258546
   },
   {
     "Ticker": "GJS",
@@ -3770,104 +3760,104 @@
     "RS_Raw": -0.2546153391
   },
   {
-    "Ticker": "AJ",
+    "Ticker": "TPL",
     "RS_Rating": 11,
-    "RS_Raw": -0.2616684462
+    "RS_Raw": -0.2510794969
   },
   {
-    "Ticker": "ORI",
+    "Ticker": "NATION",
     "RS_Rating": 11,
-    "RS_Raw": -0.2528233191
+    "RS_Raw": -0.25
   },
   {
     "Ticker": "HANN",
     "RS_Rating": 11,
-    "RS_Raw": -0.2454766987
+    "RS_Raw": -0.2546383091
+  },
+  {
+    "Ticker": "ORI",
+    "RS_Rating": 11,
+    "RS_Raw": -0.2480492731
+  },
+  {
+    "Ticker": "PSGC",
+    "RS_Rating": 11,
+    "RS_Raw": -0.2478059084
+  },
+  {
+    "Ticker": "AJ",
+    "RS_Rating": 11,
+    "RS_Raw": -0.2530749797
+  },
+  {
+    "Ticker": "IND",
+    "RS_Rating": 11,
+    "RS_Raw": -0.253367358
   },
   {
     "Ticker": "GFC",
     "RS_Rating": 11,
-    "RS_Raw": -0.2509079218
+    "RS_Raw": -0.251524714
   },
   {
-    "Ticker": "IVF",
-    "RS_Rating": 11,
-    "RS_Raw": -0.2513611948
-  },
-  {
-    "Ticker": "CRANE",
-    "RS_Rating": 11,
-    "RS_Raw": -0.2479020594
-  },
-  {
-    "Ticker": "CEN",
+    "Ticker": "BTC",
     "RS_Rating": 10,
-    "RS_Raw": -0.2694091508
+    "RS_Raw": -0.2652964393
   },
   {
-    "Ticker": "THRE",
+    "Ticker": "KASET",
     "RS_Rating": 10,
-    "RS_Raw": -0.2657238524
+    "RS_Raw": -0.264730146
   },
   {
-    "Ticker": "IROYAL",
+    "Ticker": "NEX",
     "RS_Rating": 10,
-    "RS_Raw": -0.2707884038
+    "RS_Raw": -0.2784040262
   },
   {
-    "Ticker": "STX",
+    "Ticker": "DELTA",
     "RS_Rating": 10,
-    "RS_Raw": -0.2632049261
+    "RS_Raw": -0.271330397
   },
   {
-    "Ticker": "DCON",
-    "RS_Rating": 10,
-    "RS_Raw": -0.2635753593
-  },
-  {
-    "Ticker": "GLORY",
-    "RS_Rating": 10,
-    "RS_Raw": -0.2690418504
-  },
-  {
-    "Ticker": "CIG",
+    "Ticker": "WAVE",
     "RS_Rating": 10,
     "RS_Raw": -0.2666666667
   },
   {
-    "Ticker": "RML",
+    "Ticker": "SENA",
     "RS_Rating": 10,
-    "RS_Raw": -0.2635897597
+    "RS_Raw": -0.256249931
   },
   {
-    "Ticker": "BTC",
-    "RS_Rating": 9,
-    "RS_Raw": -0.2841673894
+    "Ticker": "DCON",
+    "RS_Rating": 10,
+    "RS_Raw": -0.2571763904
   },
   {
-    "Ticker": "KASET",
-    "RS_Rating": 9,
-    "RS_Raw": -0.2731968093
+    "Ticker": "CEN",
+    "RS_Rating": 10,
+    "RS_Raw": -0.2743041641
   },
   {
-    "Ticker": "J",
+    "Ticker": "TPIPP",
     "RS_Rating": 9,
-    "RS_Raw": -0.288502596
+    "RS_Raw": -0.285643262
   },
   {
-    "Ticker": "AMARIN",
+    "Ticker": "BEAUTY",
     "RS_Rating": 9,
-    "RS_Raw": -0.2819741822
+    "RS_Raw": -0.2857323434
   },
   {
-    "Ticker": "AS",
+    "Ticker": "ARIN",
     "RS_Rating": 9,
-    "RS_Raw": -0.28436086
+    "RS_Raw": -0.2880969532
   },
   {
-    "Ticker": "DELTA",
+    "Ticker": "BE8",
     "RS_Rating": 9,
-    "RS_Raw": -0.2725122351
+    "RS_Raw": -0.2838944346
   },
   {
     "Ticker": "INSURE",
@@ -3875,294 +3865,289 @@
     "RS_Raw": -0.2801442594
   },
   {
-    "Ticker": "PTC",
+    "Ticker": "AMARIN",
     "RS_Rating": 9,
-    "RS_Raw": -0.2821567943
+    "RS_Raw": -0.2786452558
   },
   {
-    "Ticker": "NEX",
+    "Ticker": "SCI",
     "RS_Rating": 9,
-    "RS_Raw": -0.2791190615
+    "RS_Raw": -0.2885613733
+  },
+  {
+    "Ticker": "GLORY",
+    "RS_Rating": 9,
+    "RS_Raw": -0.2803776745
+  },
+  {
+    "Ticker": "AS",
+    "RS_Rating": 9,
+    "RS_Raw": -0.280270966
   },
   {
     "Ticker": "PQS",
     "RS_Rating": 8,
-    "RS_Raw": -0.293474015
+    "RS_Raw": -0.2916746665
   },
   {
-    "Ticker": "BE8",
+    "Ticker": "SMO",
     "RS_Rating": 8,
-    "RS_Raw": -0.3070508294
+    "RS_Raw": -0.2961640948
   },
   {
-    "Ticker": "BGT",
+    "Ticker": "STX",
     "RS_Rating": 8,
-    "RS_Raw": -0.2956205863
-  },
-  {
-    "Ticker": "SCI",
-    "RS_Rating": 8,
-    "RS_Raw": -0.3082752375
-  },
-  {
-    "Ticker": "SQ",
-    "RS_Rating": 8,
-    "RS_Raw": -0.3016640565
-  },
-  {
-    "Ticker": "NETBAY",
-    "RS_Rating": 8,
-    "RS_Raw": -0.3023791644
+    "RS_Raw": -0.2911206405
   },
   {
     "Ticker": "BRI",
     "RS_Rating": 8,
-    "RS_Raw": -0.2940108937
+    "RS_Raw": -0.2953118269
   },
   {
-    "Ticker": "BEAUTY",
+    "Ticker": "A",
     "RS_Rating": 8,
-    "RS_Raw": -0.3066662588
+    "RS_Raw": -0.2954746623
+  },
+  {
+    "Ticker": "TWZ",
+    "RS_Rating": 8,
+    "RS_Raw": -0.3
+  },
+  {
+    "Ticker": "BGT",
+    "RS_Rating": 8,
+    "RS_Raw": -0.2890797316
+  },
+  {
+    "Ticker": "PTC",
+    "RS_Rating": 8,
+    "RS_Raw": -0.2970890603
   },
   {
     "Ticker": "CEYE",
     "RS_Rating": 7,
-    "RS_Raw": -0.3324931114
+    "RS_Raw": -0.3164166432
   },
   {
-    "Ticker": "DTCI",
+    "Ticker": "IROYAL",
     "RS_Rating": 7,
-    "RS_Raw": -0.3293499969
+    "RS_Raw": -0.3024300512
   },
   {
     "Ticker": "NOVA",
     "RS_Rating": 7,
-    "RS_Raw": -0.3308089236
+    "RS_Raw": -0.316844174
   },
   {
-    "Ticker": "TGE",
+    "Ticker": "META",
     "RS_Rating": 7,
-    "RS_Raw": -0.3504521592
-  },
-  {
-    "Ticker": "BLESS",
-    "RS_Rating": 7,
-    "RS_Raw": -0.3186354374
-  },
-  {
-    "Ticker": "XYZ",
-    "RS_Rating": 7,
-    "RS_Raw": -0.3413125483
-  },
-  {
-    "Ticker": "ARIN",
-    "RS_Rating": 7,
-    "RS_Raw": -0.3223598799
-  },
-  {
-    "Ticker": "PRI",
-    "RS_Rating": 7,
-    "RS_Raw": -0.3328037119
-  },
-  {
-    "Ticker": "SMO",
-    "RS_Rating": 7,
-    "RS_Raw": -0.3360785787
+    "RS_Raw": -0.3136637729
   },
   {
     "Ticker": "YGG",
-    "RS_Rating": 6,
-    "RS_Raw": -0.3628322607
+    "RS_Rating": 7,
+    "RS_Raw": -0.3173202551
   },
   {
-    "Ticker": "NOBLE",
-    "RS_Rating": 6,
-    "RS_Raw": -0.3551053249
+    "Ticker": "DTCI",
+    "RS_Rating": 7,
+    "RS_Raw": -0.3238717899
   },
   {
-    "Ticker": "ONSENS",
+    "Ticker": "NETBAY",
+    "RS_Rating": 7,
+    "RS_Raw": -0.3025537862
+  },
+  {
+    "Ticker": "FNS",
+    "RS_Rating": 7,
+    "RS_Raw": -0.3142226674
+  },
+  {
+    "Ticker": "SQ",
+    "RS_Rating": 7,
+    "RS_Raw": -0.3045049714
+  },
+  {
+    "Ticker": "PRI",
     "RS_Rating": 6,
-    "RS_Raw": -0.362968894
+    "RS_Raw": -0.330554901
   },
   {
     "Ticker": "BWG",
     "RS_Rating": 6,
-    "RS_Raw": -0.354175278
+    "RS_Raw": -0.3476272947
   },
   {
-    "Ticker": "VPO",
+    "Ticker": "BLESS",
     "RS_Rating": 6,
-    "RS_Raw": -0.3683171882
-  },
-  {
-    "Ticker": "FNS",
-    "RS_Rating": 6,
-    "RS_Raw": -0.3698933408
+    "RS_Raw": -0.3503882746
   },
   {
     "Ticker": "STI",
     "RS_Rating": 6,
-    "RS_Raw": -0.3517435288
+    "RS_Raw": -0.3498242458
+  },
+  {
+    "Ticker": "QDC",
+    "RS_Rating": 6,
+    "RS_Raw": -0.3537830874
+  },
+  {
+    "Ticker": "BYD",
+    "RS_Rating": 6,
+    "RS_Raw": -0.3527398383
+  },
+  {
+    "Ticker": "XYZ",
+    "RS_Rating": 6,
+    "RS_Raw": -0.355003026
+  },
+  {
+    "Ticker": "TGE",
+    "RS_Rating": 6,
+    "RS_Raw": -0.3275789957
   },
   {
     "Ticker": "CITY",
-    "RS_Rating": 6,
-    "RS_Raw": -0.3736354017
+    "RS_Rating": 5,
+    "RS_Raw": -0.3805233442
   },
   {
     "Ticker": "CHEWA",
     "RS_Rating": 5,
-    "RS_Raw": -0.3768500555
+    "RS_Raw": -0.3840396014
   },
   {
-    "Ticker": "BYD",
+    "Ticker": "NOBLE",
     "RS_Rating": 5,
-    "RS_Raw": -0.3814766048
+    "RS_Raw": -0.3571260007
   },
   {
-    "Ticker": "PPP",
+    "Ticker": "VPO",
     "RS_Rating": 5,
-    "RS_Raw": -0.3961935755
+    "RS_Raw": -0.402083075
   },
   {
-    "Ticker": "B52",
+    "Ticker": "ONSENS",
     "RS_Rating": 5,
-    "RS_Raw": -0.4005118065
+    "RS_Raw": -0.3593944965
   },
   {
-    "Ticker": "PROS",
+    "Ticker": "TRC",
     "RS_Rating": 5,
-    "RS_Raw": -0.4003045399
+    "RS_Raw": -0.3738776467
   },
   {
-    "Ticker": "TSI",
+    "Ticker": "PLANET",
     "RS_Rating": 5,
-    "RS_Raw": -0.3800000045
+    "RS_Raw": -0.3681055038
+  },
+  {
+    "Ticker": "NRF",
+    "RS_Rating": 5,
+    "RS_Raw": -0.3571189503
   },
   {
     "Ticker": "AAV",
     "RS_Rating": 5,
-    "RS_Raw": -0.3783777675
-  },
-  {
-    "Ticker": "TVDH",
-    "RS_Rating": 5,
-    "RS_Raw": -0.4050000045
-  },
-  {
-    "Ticker": "WARRIX",
-    "RS_Rating": 5,
-    "RS_Raw": -0.4123267346
-  },
-  {
-    "Ticker": "PLANET",
-    "RS_Rating": 4,
-    "RS_Raw": -0.4339758205
-  },
-  {
-    "Ticker": "QDC",
-    "RS_Rating": 4,
-    "RS_Raw": -0.4518620002
+    "RS_Raw": -0.389316635
   },
   {
     "Ticker": "SKIN",
     "RS_Rating": 4,
-    "RS_Raw": -0.4548908377
+    "RS_Raw": -0.4345908804
   },
   {
-    "Ticker": "TPCH",
+    "Ticker": "WARRIX",
     "RS_Rating": 4,
-    "RS_Raw": -0.4216098937
+    "RS_Raw": -0.4138245016
   },
   {
-    "Ticker": "PROEN",
+    "Ticker": "ALPHAX",
     "RS_Rating": 4,
-    "RS_Raw": -0.4561414229
-  },
-  {
-    "Ticker": "JAS",
-    "RS_Rating": 4,
-    "RS_Raw": -0.4618434675
-  },
-  {
-    "Ticker": "MGI",
-    "RS_Rating": 4,
-    "RS_Raw": -0.4493173116
+    "RS_Raw": -0.442250941
   },
   {
     "Ticker": "PLUS",
     "RS_Rating": 4,
-    "RS_Raw": -0.4498291435
+    "RS_Raw": -0.4076673225
   },
   {
-    "Ticker": "PRECHA",
-    "RS_Rating": 3,
-    "RS_Raw": -0.5191203484
+    "Ticker": "TPCH",
+    "RS_Rating": 4,
+    "RS_Raw": -0.4065014925
   },
   {
-    "Ticker": "XBIO",
-    "RS_Rating": 3,
-    "RS_Raw": -0.488053476
+    "Ticker": "PPP",
+    "RS_Rating": 4,
+    "RS_Raw": -0.4244846391
   },
   {
-    "Ticker": "MONO",
+    "Ticker": "PROS",
+    "RS_Rating": 4,
+    "RS_Raw": -0.4382446483
+  },
+  {
+    "Ticker": "B52",
+    "RS_Rating": 4,
+    "RS_Raw": -0.4468686773
+  },
+  {
+    "Ticker": "MGI",
     "RS_Rating": 3,
-    "RS_Raw": -0.5212073901
+    "RS_Raw": -0.45704015
   },
   {
     "Ticker": "LTS",
     "RS_Rating": 3,
-    "RS_Raw": -0.4817393053
+    "RS_Raw": -0.471270295
+  },
+  {
+    "Ticker": "JAS",
+    "RS_Rating": 3,
+    "RS_Raw": -0.462634363
+  },
+  {
+    "Ticker": "MONO",
+    "RS_Rating": 3,
+    "RS_Raw": -0.5041545778
+  },
+  {
+    "Ticker": "XBIO",
+    "RS_Rating": 3,
+    "RS_Raw": -0.4769423593
   },
   {
     "Ticker": "EMPIRE",
     "RS_Rating": 3,
-    "RS_Raw": -0.4677500134
-  },
-  {
-    "Ticker": "ALPHAX",
-    "RS_Rating": 3,
-    "RS_Raw": -0.4964286237
-  },
-  {
-    "Ticker": "A",
-    "RS_Rating": 3,
-    "RS_Raw": -0.4833011204
+    "RS_Raw": -0.4879702193
   },
   {
     "Ticker": "TPOLY",
     "RS_Rating": 3,
-    "RS_Raw": -0.4924637688
+    "RS_Raw": -0.4595008158
   },
   {
-    "Ticker": "PLE",
+    "Ticker": "PROEN",
     "RS_Rating": 3,
-    "RS_Raw": -0.4675704269
+    "RS_Raw": -0.4834608683
   },
   {
-    "Ticker": "BKA",
-    "RS_Rating": 2,
-    "RS_Raw": -0.6334972535
-  },
-  {
-    "Ticker": "GRAND",
-    "RS_Rating": 2,
-    "RS_Raw": -0.5833333333
+    "Ticker": "PRECHA",
+    "RS_Rating": 3,
+    "RS_Raw": -0.5019042361
   },
   {
     "Ticker": "HYDRO",
     "RS_Rating": 2,
-    "RS_Raw": -0.6080164574
+    "RS_Raw": -0.6029638695
   },
   {
-    "Ticker": "TCMC",
+    "Ticker": "PF",
     "RS_Rating": 2,
-    "RS_Raw": -0.6273425667
-  },
-  {
-    "Ticker": "DOD",
-    "RS_Rating": 2,
-    "RS_Raw": -0.5643816583
+    "RS_Raw": -0.540000006
   },
   {
     "Ticker": "TR",
@@ -4170,19 +4155,44 @@
     "RS_Raw": -0.6033558747
   },
   {
-    "Ticker": "NCL",
+    "Ticker": "GRAND",
     "RS_Rating": 2,
-    "RS_Raw": -0.6168531134
+    "RS_Raw": -0.6166666667
   },
   {
-    "Ticker": "TRC",
+    "Ticker": "DOD",
     "RS_Rating": 2,
-    "RS_Raw": -0.5441958169
+    "RS_Raw": -0.5704878282
+  },
+  {
+    "Ticker": "PLE",
+    "RS_Rating": 2,
+    "RS_Raw": -0.5777777833
+  },
+  {
+    "Ticker": "NCL",
+    "RS_Rating": 2,
+    "RS_Raw": -0.618664706
+  },
+  {
+    "Ticker": "TCMC",
+    "RS_Rating": 2,
+    "RS_Raw": -0.5917856264
+  },
+  {
+    "Ticker": "DPAINT",
+    "RS_Rating": 1,
+    "RS_Raw": -0.716852781
+  },
+  {
+    "Ticker": "BKA",
+    "RS_Rating": 1,
+    "RS_Raw": -0.6524840973
   },
   {
     "Ticker": "JTS",
     "RS_Rating": 1,
-    "RS_Raw": -0.6397122167
+    "RS_Raw": -0.6339614507
   },
   {
     "Ticker": "ROH",
@@ -4190,128 +4200,118 @@
     "RS_Raw": -0.8925619908
   },
   {
-    "Ticker": "PF",
-    "RS_Rating": 1,
-    "RS_Raw": -0.7766666682
-  },
-  {
-    "Ticker": "DPAINT",
-    "RS_Rating": 1,
-    "RS_Raw": -0.6867323104
-  },
-  {
-    "Ticker": "LHHOTEL",
+    "Ticker": "B-WORK",
     "RS_Rating": null,
-    "RS_Raw": 0.0352665956
-  },
-  {
-    "Ticker": "AIMIRT",
-    "RS_Rating": null,
-    "RS_Raw": 0.068530351
-  },
-  {
-    "Ticker": "KTBSTMR",
-    "RS_Rating": null,
-    "RS_Raw": 0.1225938648
-  },
-  {
-    "Ticker": "ALLY",
-    "RS_Rating": null,
-    "RS_Raw": 0.0395037048
-  },
-  {
-    "Ticker": "M-PAT",
-    "RS_Rating": null,
-    "RS_Raw": -0.0754136045
-  },
-  {
-    "Ticker": "SIRIPRT",
-    "RS_Rating": null,
-    "RS_Raw": -0.1981105031
-  },
-  {
-    "Ticker": "ISSARA",
-    "RS_Rating": null,
-    "RS_Raw": -0.23075231
+    "RS_Raw": 0.1214285302
   },
   {
     "Ticker": "MNIT2",
     "RS_Rating": null,
-    "RS_Raw": 0.0338119999
+    "RS_Raw": 0.0596276383
   },
   {
     "Ticker": "WHART",
     "RS_Rating": null,
-    "RS_Raw": 0.0495278705
+    "RS_Raw": 0.0603315481
   },
   {
     "Ticker": "AIMCG",
     "RS_Rating": null,
-    "RS_Raw": -0.1319875619
-  },
-  {
-    "Ticker": "B-WORK",
-    "RS_Rating": null,
-    "RS_Raw": 0.1283315753
-  },
-  {
-    "Ticker": "TU-PF",
-    "RS_Rating": null,
-    "RS_Raw": -0.0614980492
-  },
-  {
-    "Ticker": "LHSC",
-    "RS_Rating": null,
-    "RS_Raw": 0.0922641896
-  },
-  {
-    "Ticker": "BOFFICE",
-    "RS_Rating": null,
-    "RS_Raw": 0.0046700263
-  },
-  {
-    "Ticker": "SPRIME",
-    "RS_Rating": null,
-    "RS_Raw": 0.1205024956
+    "RS_Raw": -0.1381124646
   },
   {
     "Ticker": "SSTRT",
     "RS_Rating": null,
-    "RS_Raw": 0.053890483
+    "RS_Raw": 0.0614130933
   },
   {
-    "Ticker": "AMATAR",
+    "Ticker": "SIRIPRT",
     "RS_Rating": null,
-    "RS_Raw": 0.0728671232
+    "RS_Raw": -0.2171758125
   },
   {
-    "Ticker": "WHABT",
+    "Ticker": "BOFFICE",
     "RS_Rating": null,
-    "RS_Raw": 0.0513937647
+    "RS_Raw": -0.0025646893
+  },
+  {
+    "Ticker": "LHHOTEL",
+    "RS_Rating": null,
+    "RS_Raw": 0.0438755545
   },
   {
     "Ticker": "MII",
     "RS_Rating": null,
-    "RS_Raw": 0.2358514444
-  },
-  {
-    "Ticker": "TPRIME",
-    "RS_Rating": null,
-    "RS_Raw": 0.1511227325
-  },
-  {
-    "Ticker": "WHAIR",
-    "RS_Rating": null,
-    "RS_Raw": 0.1570374493
-  },
-  {
-    "Ticker": "IMPACT",
-    "RS_Rating": null,
-    "RS_Raw": 0.1239614343
+    "RS_Raw": 0.2321294727
   },
   {
     "Ticker": "AXTRART",
     "RS_Rating": null,
-    "RS_Raw": -0.040855414
+    "RS_Raw": -0.0243885091
+  },
+  {
+    "Ticker": "ALLY",
+    "RS_Rating": null,
+    "RS_Raw": 0.0478231266
+  },
+  {
+    "Ticker": "SPRIME",
+    "RS_Rating": null,
+    "RS_Raw": 0.1131588447
+  },
+  {
+    "Ticker": "M-PAT",
+    "RS_Rating": null,
+    "RS_Raw": -0.0691834205
+  },
+  {
+    "Ticker": "KTBSTMR",
+    "RS_Rating": null,
+    "RS_Raw": 0.1248082133
+  },
+  {
+    "Ticker": "AIMIRT",
+    "RS_Rating": null,
+    "RS_Raw": 0.0801038396
+  },
+  {
+    "Ticker": "LHSC",
+    "RS_Rating": null,
+    "RS_Raw": 0.1131229284
+  },
+  {
+    "Ticker": "IMPACT",
+    "RS_Rating": null,
+    "RS_Raw": 0.1396278182
+  },
+  {
+    "Ticker": "TU-PF",
+    "RS_Rating": null,
+    "RS_Raw": -0.1079827264
+  },
+  {
+    "Ticker": "WHAIR",
+    "RS_Rating": null,
+    "RS_Raw": 0.1572584659
+  },
+  {
+    "Ticker": "TPRIME",
+    "RS_Rating": null,
+    "RS_Raw": 0.1513252934
+  },
+  {
+    "Ticker": "AMATAR",
+    "RS_Rating": null,
+    "RS_Raw": 0.0865483173
+  },
+  {
+    "Ticker": "ISSARA",
+    "RS_Rating": null,
+    "RS_Raw": -0.2328503726
+  },
+  {
+    "Ticker": "WHABT",
+    "RS_Rating": null,
+    "RS_Raw": 0.0549592012
   }
 ]

@@ -1,8 +1,432 @@
 {
-  "generated_at": "2026-11-30T09:46:05+07:00",
+  "generated_at": "2026-11-30T18:08:48+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "ff642a48-588c-4010-ad84-2d4184bb9d61",
+      "title": "BUY by GLOBLEX | Millennium Group Corporation (Asia) Public Company L imited (MGC) | Research as of 30 November 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130071-buy-globlex-mgc",
+      "tickers": [
+        "MGC"
+      ],
+      "symbolId": "115693",
+      "broker": "GLOBLEX",
+      "rating": "BUY",
+      "companyName": "Millennium Group Corporation (Asia) Public Company L imited",
+      "date": "2026-11-30T17:34:02+07:00",
+      "ts": 1796034842000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/research_36729_1_20261130-MGC_U_EN.pdf"
+    },
+    {
+      "uuid": "ea472a4b-a138-473c-aefe-bb6194661fd2",
+      "title": "A- โดย TRIS | บริษัท กรุงไทยคาร์เร้นท์ แอนด์ ลีส จำกัด (มหาชน) (KCAR) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130070-a--tris-kcar",
+      "tickers": [
+        "KCAR"
+      ],
+      "symbolId": "6895",
+      "broker": "TRIS",
+      "rating": "A-",
+      "companyName": "บริษัท กรุงไทยคาร์เร้นท์ แอนด์ ลีส จำกัด (มหาชน)",
+      "date": "2026-11-30T17:31:05+07:00",
+      "ts": 1796034665000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/KCAR30Nov26-t.pdf"
+    },
+    {
+      "uuid": "7e3ec88b-3108-4c49-92e6-b19ae37ed6a3",
+      "title": "A- by TRIS | KRUNGTHAI CAR RENT AND LEASE PUBLIC COMPANY LIMITED (KCAR) | Research as of 30 November 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130069-a--tris-kcar",
+      "tickers": [
+        "KCAR"
+      ],
+      "symbolId": "6895",
+      "broker": "TRIS",
+      "rating": "A-",
+      "companyName": "KRUNGTHAI CAR RENT AND LEASE PUBLIC COMPANY LIMITED",
+      "date": "2026-11-30T17:04:34+07:00",
+      "ts": 1796033074000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/KCAR30Nov26-e.pdf"
+    },
+    {
+      "uuid": "8e617c2c-0591-43d2-a253-c095e368b63b",
+      "title": "WBUY โดย LHS | บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน) (PTTEP) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130054-wbuy-lhs-pttep",
+      "tickers": [
+        "PTTEP"
+      ],
+      "symbolId": "957",
+      "broker": "LHS",
+      "rating": "WBUY",
+      "companyName": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+      "date": "2026-11-30T14:35:35+07:00",
+      "ts": 1796024135000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/PTTEP_20261130.pdf"
+    },
+    {
+      "uuid": "c2ac0c65-620f-48e7-bd15-6257f7042ea6",
+      "title": "TBUY โดย LHS | บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน) (BCH) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130053-tbuy-lhs-bch",
+      "tickers": [
+        "BCH"
+      ],
+      "symbolId": "5271",
+      "broker": "LHS",
+      "rating": "TBUY",
+      "companyName": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+      "date": "2026-11-30T13:45:32+07:00",
+      "ts": 1796021132000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/BCH_20261130.pdf"
+    },
+    {
+      "uuid": "8fd3158f-0558-4538-81a6-3e50ffa38fd9",
+      "title": "BBB โดย TRIS | บริษัท ซุปเปอร์ เอนเนอร์ยี คอร์เปอเรชั่น จำกัด (มหาชน) (SUPER) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130051-bbb-tris-super",
+      "tickers": [
+        "SUPER"
+      ],
+      "symbolId": "6148",
+      "broker": "TRIS",
+      "rating": "BBB",
+      "companyName": "บริษัท ซุปเปอร์ เอนเนอร์ยี คอร์เปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-11-30T13:45:31+07:00",
+      "ts": 1796021131000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/SUPER30Nov26-t.pdf"
+    },
+    {
+      "uuid": "feb4c8b3-97fe-4f56-b08d-47d5df300263",
+      "title": "BBB by TRIS | SUPER ENERGY CORPORATION PUBLIC COMPANY LIMITED (SUPER) | Research as of 30 November 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130050-bbb-tris-super",
+      "tickers": [
+        "SUPER"
+      ],
+      "symbolId": "6148",
+      "broker": "TRIS",
+      "rating": "BBB",
+      "companyName": "SUPER ENERGY CORPORATION PUBLIC COMPANY LIMITED",
+      "date": "2026-11-30T13:45:31+07:00",
+      "ts": 1796021131000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/SUPER30Nov26-e.pdf"
+    },
+    {
+      "uuid": "70e486be-11eb-4d07-8db6-b52a765f532d",
+      "title": "BUY โดย ASL | บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน) (BCH) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130046-buy-asl-bch",
+      "tickers": [
+        "BCH"
+      ],
+      "symbolId": "5271",
+      "broker": "ASL",
+      "rating": "BUY",
+      "companyName": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+      "date": "2026-11-30T13:27:24+07:00",
+      "ts": 1796020044000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/BCH-Earnings-Result-3Q26-30112026.pdf"
+    },
+    {
+      "uuid": "7063f779-f9e0-4857-8971-f381f916b691",
+      "title": "BUY by KSS | THE SIAM CEMENT PUBLIC COMPANY LIMITED (SCC) | Research as of 30 November 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130044-buy-kss-scc",
+      "tickers": [
+        "SCC"
+      ],
+      "symbolId": "9",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "THE SIAM CEMENT PUBLIC COMPANY LIMITED",
+      "date": "2026-11-30T13:27:20+07:00",
+      "ts": 1796020040000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/261130-SCC_QC-(E).pdf"
+    },
+    {
+      "uuid": "a825de20-4259-4d91-91dc-1ec7ae60a73a",
+      "title": "BUY (Upgrade) โดย YUANTA | บริษัท ปูนซิเมนต์ไทย จำกัด(มหาชน) (SCC) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130040-buy-upgrade-yuanta-scc",
+      "tickers": [
+        "SCC"
+      ],
+      "symbolId": "9",
+      "broker": "YUANTA",
+      "rating": "BUY (Upgrade)",
+      "companyName": "บริษัท ปูนซิเมนต์ไทย จำกัด(มหาชน)",
+      "date": "2026-11-30T12:55:37+07:00",
+      "ts": 1796018137000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/SCC_Analyst_Note_301126.pdf"
+    },
+    {
+      "uuid": "882869e7-f29d-460f-b031-63ec49b0aa16",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท ช.การช่าง จำกัด (มหาชน) (CK) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130037-buy-maintain-yuanta-ck",
+      "tickers": [
+        "CK"
+      ],
+      "symbolId": "1357",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท ช.การช่าง จำกัด (มหาชน)",
+      "date": "2026-11-30T12:55:36+07:00",
+      "ts": 1796018136000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/CK_Update_301126.pdf"
+    },
+    {
+      "uuid": "20722f17-495c-44c1-bc00-46c090b99eeb",
+      "title": "TRADING (Maintain) โดย YUANTA | บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน) (BCH) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130036-trading-maintain-yuanta-bch",
+      "tickers": [
+        "BCH"
+      ],
+      "symbolId": "5271",
+      "broker": "YUANTA",
+      "rating": "TRADING (Maintain)",
+      "companyName": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+      "date": "2026-11-30T12:55:36+07:00",
+      "ts": 1796018136000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/BCH_AnalystNote_301126.pdf"
+    },
+    {
+      "uuid": "738e5a09-89b7-49dc-be00-cef4532d91ac",
+      "title": "BUY by GLOBLEX | SCG PACKAGING PUBLIC COMPANY LIMITED (SCGP) | Research as of 30 November 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130030-buy-globlex-scgp",
+      "tickers": [
+        "SCGP"
+      ],
+      "symbolId": "98012",
+      "broker": "GLOBLEX",
+      "rating": "BUY",
+      "companyName": "SCG PACKAGING PUBLIC COMPANY LIMITED",
+      "date": "2026-11-30T12:36:14+07:00",
+      "ts": 1796016974000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/research_36725_1_20261130-SCGP_U_EN.pdf"
+    },
+    {
+      "uuid": "ed153daf-1093-41b2-b194-71005250ee63",
+      "title": "Neutral (Maintained) โดย KGI | บริษัท เอเชีย เอวิเอชั่น จำกัด (มหาชน) (AAV) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130029-neutral-maintained-kgi-aav",
+      "tickers": [
+        "AAV"
+      ],
+      "symbolId": "16399",
+      "broker": "KGI",
+      "rating": "Neutral (Maintained)",
+      "companyName": "บริษัท เอเชีย เอวิเอชั่น จำกัด (มหาชน)",
+      "date": "2026-11-30T12:36:12+07:00",
+      "ts": 1796016972000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/Alert_AAV_2026_11_30_th.pdf"
+    },
+    {
+      "uuid": "87e72e89-8f28-4629-9024-429054107de3",
+      "title": "Neutral (Maintained) by KGI | ASIA AVIATION PUBLIC COMPANY LIMITED (AAV) | Research as of 30 November 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130028-neutral-maintained-kgi-aav",
+      "tickers": [
+        "AAV"
+      ],
+      "symbolId": "16399",
+      "broker": "KGI",
+      "rating": "Neutral (Maintained)",
+      "companyName": "ASIA AVIATION PUBLIC COMPANY LIMITED",
+      "date": "2026-11-30T12:36:11+07:00",
+      "ts": 1796016971000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/Alert_AAV_2026_11_30_th.pdf"
+    },
+    {
+      "uuid": "d2251437-2571-44b6-b49a-267d7df5d83f",
+      "title": "Outperform (Maintained) โดย KGI | บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน) (BCH) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130027-outperform-maintained-kgi-bch",
+      "tickers": [
+        "BCH"
+      ],
+      "symbolId": "5271",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+      "date": "2026-11-30T12:29:57+07:00",
+      "ts": 1796016597000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/Daily-Story_BCH_2026_11_30_e_th.pdf"
+    },
+    {
+      "uuid": "604e5161-9ea2-483f-857a-5835c229a416",
+      "title": "LHS | Weekly Picks | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130004-lhs-weekly-picks",
+      "tickers": [
+        "BEM",
+        "ICHI",
+        "KBANK"
+      ],
+      "symbolId": "77582,20792,41",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Weekly Picks",
+      "date": "2026-11-30T11:23:17+07:00",
+      "ts": 1796012597000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/Weekly-Picks_20261130.pdf"
+    },
+    {
+      "uuid": "3688b8a6-47ce-42e4-82f3-636fea291b8b",
+      "title": "BUY โดย KSS | บริษัท ปูนซิเมนต์ไทย จำกัด(มหาชน) (SCC) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130000-buy-kss-scc",
+      "tickers": [
+        "SCC"
+      ],
+      "symbolId": "9",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท ปูนซิเมนต์ไทย จำกัด(มหาชน)",
+      "date": "2026-11-30T11:20:05+07:00",
+      "ts": 1796012405000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/261130-SCC_QC.pdf"
+    },
+    {
+      "uuid": "2c682d2d-a83a-4f7c-8e15-b3eac7ed6285",
+      "title": "BUY โดย KSS | บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน) (BCH) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129999-buy-kss-bch",
+      "tickers": [
+        "BCH"
+      ],
+      "symbolId": "5271",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+      "date": "2026-11-30T11:20:05+07:00",
+      "ts": 1796012405000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/261130_BCH_QC.pdf"
+    },
+    {
+      "uuid": "815fa130-8f69-4dc1-8cda-b39ffb0c1334",
+      "title": "BUY โดย KSS | บริษัท ทางด่วนและรถไฟฟ้ากรุงเทพ จำกัด (มหาชน) (BEM) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129997-buy-kss-bem",
+      "tickers": [
+        "BEM"
+      ],
+      "symbolId": "77582",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท ทางด่วนและรถไฟฟ้ากรุงเทพ จำกัด (มหาชน)",
+      "date": "2026-11-30T11:17:10+07:00",
+      "ts": 1796012230000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/QC_BEM_261130.pdf"
+    },
+    {
+      "uuid": "916bbd3a-e86a-4e72-b8f6-e2805b7ac1b4",
+      "title": "BUY โดย SBITO | บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน) (BCH) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129990-buy-sbito-bch",
+      "tickers": [
+        "BCH"
+      ],
+      "symbolId": "5271",
+      "broker": "SBITO",
+      "rating": "BUY",
+      "companyName": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+      "date": "2026-11-30T10:44:58+07:00",
+      "ts": 1796010298000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/Fundamental-301169---BCH.pdf"
+    },
+    {
+      "uuid": "e64422c8-ae0b-4f6e-9933-7590e50c1ce2",
+      "title": "Top Pick โดย SBITO | บริษัท ฮานา ไมโครอิเล็คโทรนิคส จำกัด (มหาชน) (HANA) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129989-top-pick-sbito-hana",
+      "tickers": [
+        "HANA"
+      ],
+      "symbolId": "902",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัท ฮานา ไมโครอิเล็คโทรนิคส จำกัด (มหาชน)",
+      "date": "2026-11-30T10:44:57+07:00",
+      "ts": 1796010297000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/Top-Pick-301169---HANA.pdf"
+    },
+    {
+      "uuid": "48ca3f9f-3068-49ed-8f76-aecdd5404485",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/technic/129985-trinity-quick-win---moring-stock",
+      "tickers": [
+        "BH",
+        "CPF"
+      ],
+      "symbolId": "478,273",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-11-30T10:36:00+07:00",
+      "ts": 1796009760000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/MORNING-STOCKs30NOV26-BH_CPF.pdf"
+    },
+    {
+      "uuid": "755dbd0b-2a61-4de4-9f60-5fe1512ad366",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129968-trinity-block-trade--moring-stock",
+      "tickers": [
+        "AMATA",
+        "WHA"
+      ],
+      "symbolId": "1609,17351",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-11-30T10:22:56+07:00",
+      "ts": 1796008976000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/BlockTrade-Morning-30NOV26_WHA,AMATA.pdf"
+    },
+    {
+      "uuid": "d8b86788-d19e-4947-8410-31c98967fa0e",
+      "title": "BUY โดย PST | บริษัท โมชิ โมชิ รีเทล คอร์ปอเรชั่น จำกัด (มหาชน) (MOSHI) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129967-buy-pst-moshi",
+      "tickers": [
+        "MOSHI"
+      ],
+      "symbolId": "114628",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท โมชิ โมชิ รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-11-30T10:22:55+07:00",
+      "ts": 1796008975000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/moshi113026_t.pdf"
+    },
+    {
+      "uuid": "8492a771-c0ec-485e-bfab-f36d81448a87",
+      "title": "Buy (Maintain recommendation) โดย PST | บริษัท สเตคอน กรุ๊ป จำกัด (มหาชน) (STECON) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129966-buy-maintain-recommendation-pst-stecon",
+      "tickers": [
+        "STECON"
+      ],
+      "symbolId": "124457",
+      "broker": "PST",
+      "rating": "Buy (Maintain recommendation)",
+      "companyName": "บริษัท สเตคอน กรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-11-30T10:22:55+07:00",
+      "ts": 1796008975000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/STECON113026_t.pdf"
+    },
+    {
+      "uuid": "1aeff870-ddc4-407e-ad37-907042d58ac9",
+      "title": "BUY โดย PI | บริษัท สมบูรณ์ แอ๊ดวานซ์ เทคโนโลยี จำกัด (มหาชน) (SAT) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129955-buy-pi-sat",
+      "tickers": [
+        "SAT"
+      ],
+      "symbolId": "5494",
+      "broker": "PI",
+      "rating": "BUY",
+      "companyName": "บริษัท สมบูรณ์ แอ๊ดวานซ์ เทคโนโลยี จำกัด (มหาชน)",
+      "date": "2026-11-30T09:50:21+07:00",
+      "ts": 1796007021000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/SAT-261130.pdf"
+    },
+    {
+      "uuid": "183f870c-141e-4848-aeea-cd9602446821",
+      "title": "BUY โดย PI | บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน) (BCH) | บทวิเคราะห์ประจำวันที่ 30 พฤศจิกายน 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/129954-buy-pi-bch",
+      "tickers": [
+        "BCH"
+      ],
+      "symbolId": "5271",
+      "broker": "PI",
+      "rating": "BUY",
+      "companyName": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+      "date": "2026-11-30T09:41:38+07:00",
+      "ts": 1796006498000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Nov/BCH-261130.pdf"
+    },
     {
       "uuid": "f82a8023-16c9-47b4-9647-15eb57a16197",
       "title": "BUY by KSS | BANGCHAK CORPORATION PUBLIC COMPANY LIMITED (BCP) | Research as of 27 November 2026",
