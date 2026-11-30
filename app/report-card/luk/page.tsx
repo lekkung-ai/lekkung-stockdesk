@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { loadRcEvents } from '@/lib/rcEventsData';
 import { PENDING_NOTE, SETUP_LABEL, fmtInt, fmtRate, sourceText, type LukLongGroup, type LukWeakGroup } from '@/lib/rcEvents';
+import { HBars, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
+import { LukExplorer } from '@/components/reportCard/EventsExplorer';
+import type { BarItem } from '@/lib/rcFilter';
 import { BackLink, Fallback, Pt, Ret, Section, SmallBadge, TD, TDR, TH, THR, Warnings, thaiDate } from '@/components/reportCard/EventsUi';
 
 export const metadata: Metadata = { title: 'Martin Luk — Report Card' };
@@ -12,6 +15,10 @@ export default function LukReportCardPage() {
   const data = loadRcEvents();
   const long = data?.luk.long ?? null;
   const weak = data?.luk.weak ?? null;
+  const events = data?.luk.events ?? null;
+  const bar = (g: LukLongGroup, key: string, label: string): BarItem => ({ key, label, win: g.r10.win_pct, avg: g.r10.avg, n: g.r10.n, small: g.small_sample });
+  const regimeBars = (long?.by_regime ?? []).map(g => bar(g, g.regime ?? '-', REGIME_LABEL[g.regime ?? ''] ?? g.regime ?? '-'));
+  const setupBars = (long?.by_setup ?? []).map(g => bar(g, g.setup ?? '-', SETUP_LABEL[g.setup ?? ''] ?? g.setup ?? '-'));
   return (
     <div className="p-4 md:p-6 space-y-4">
       <div>
@@ -24,6 +31,21 @@ export default function LukReportCardPage() {
       </div>
       {!data && <Fallback text="ยังไม่มีข้อมูล Report Card แบบเหตุการณ์ · จะมาในรอบสแกนถัดไป" />}
       {data && !long && <Fallback text="ยังไม่มีรายการฝั่งซื้อของ Martin Luk ที่วัดผลได้" />}
+      <SummaryHead summary={data?.luk.summary ?? null} />
+      <QuestionCards summary={data?.luk.summary ?? null} />
+      {long && (regimeBars.length > 0 || setupBars.length > 0) && (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <HBars testid="rce-hb-regime" title="regime ตอนเข้า" items={regimeBars}
+            sub={<>แท่ง = % ครั้งที่ชนะใน 10 วัน (ถือครบ ที่เข้าได้จริง) · เรียงดีไปแย่ · เส้นกลาง = 50% · จาง = ตัวอย่างน้อย</>} />
+          <HBars testid="rce-hb-setup" title="แบบ setup" items={setupBars}
+            sub={<>แท่ง = % ครั้งที่ชนะใน 10 วัน · จาง = ตัวอย่างน้อย</>} />
+        </div>
+      )}
+      {events && events.length > 0 && <LukExplorer events={events} />}
+      {data && (
+        <details className="rounded-xl border border-white/[0.07] bg-[#13161e] p-4" data-testid="rce-old">
+          <summary className="cursor-pointer text-[14px] font-semibold text-white/70">รายละเอียด: ตารางแยก setup / regime / หุ้นอ่อนแรง / รายการล่าสุด / วิธีวัด</summary>
+          <div className="mt-3 space-y-4">
       {data && long && (
         <>
           <Section title="ฝั่งซื้อ แยกตาม setup" testid="rce-luk-setup"
@@ -75,6 +97,9 @@ export default function LukReportCardPage() {
             {[data.definitions.luk_long, data.definitions.luk_weak, data.definitions.common].filter(Boolean).map(d => <li key={d}>{d}</li>)}
           </ul>
         </Section>
+      )}
+          </div>
+        </details>
       )}
       {data && <Warnings warnings={data.warnings} />}
     </div>
