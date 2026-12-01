@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T21:02:16+07:00",
- "as_of": "2026-11-30",
+ "generated_at": "2026-12-01T09:02:15+07:00",
+ "as_of": "2026-12-01",
  "schema_version": 1,
  "sources": {
   "set_news": {
@@ -17,8 +17,8 @@
   "listing": 16,
   "board": 13,
   "ro_result": 2,
-  "XR": 5,
-  "XW": 4
+  "XR": 4,
+  "XW": 3
  },
  "warnings": [],
  "events": [
@@ -552,66 +552,6 @@
     "source": "set-news",
     "news_id": "108196601",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108196601&symbol=SOLAR"
-   }
-  },
-  {
-   "id": "XR:TWZ:2026-11-20",
-   "kind": "XR",
-   "ticker": "TWZ",
-   "date": "2026-11-20",
-   "record_date": "2026-11-23",
-   "subscription": {
-    "begin": "2027-01-25",
-    "end": "2027-01-29"
-   },
-   "ratio": {
-    "old": 8.0,
-    "new": 3.0,
-    "text": "8 : 3"
-   },
-   "price": 0.01,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 7447841817,
-   "shares": {
-    "old": 19860911512,
-    "new": 7447841817,
-    "basis": "max"
-   },
-   "linked": [
-    "XW:TWZ:2026-11-20"
-   ],
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
-   "id": "XW:TWZ:2026-11-20",
-   "kind": "XW",
-   "ticker": "TWZ",
-   "date": "2026-11-20",
-   "record_date": "2026-11-23",
-   "subscription": {
-    "begin": null,
-    "end": null
-   },
-   "ratio": {
-    "old": 2.0,
-    "new": 1.0,
-    "text": "2 : 1"
-   },
-   "price": null,
-   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
-   "allot_share": 3723920909,
-   "shares": {
-    "old": 7447841818,
-    "new": 3723920909,
-    "basis": "max"
-   },
-   "linked": [
-    "XR:TWZ:2026-11-20"
-   ],
-   "origin": {
-    "source": "settrade-calendar"
    }
   },
   {
