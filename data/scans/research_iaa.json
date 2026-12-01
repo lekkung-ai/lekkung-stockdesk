@@ -1,8 +1,279 @@
 {
-  "generated_at": "2026-12-01T09:46:13+07:00",
+  "generated_at": "2026-12-01T18:09:28+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "2ca6ff21-2687-439e-aa8c-d085fad54cf0",
+      "title": "Trading by ASP | ELECTRICITY GENERATING PUBLIC COMPANY LIMITED (EGCO) | Research as of 1 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130174-trading-asp-egco",
+      "tickers": [
+        "EGCO"
+      ],
+      "symbolId": "1283",
+      "broker": "ASP",
+      "rating": "Trading",
+      "companyName": "ELECTRICITY GENERATING PUBLIC COMPANY LIMITED",
+      "date": "2026-12-01T14:40:05+07:00",
+      "ts": 1796110805000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/EGCO20261130.pdf"
+    },
+    {
+      "uuid": "629d8e33-f80e-4812-957e-019d579aefa1",
+      "title": "BUY by GLOBLEX | GLOBAL POWER SYNERGY PUBLIC COMPANY LIMITED (GPSC) | Research as of 1 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130170-buy-globlex-gpsc",
+      "tickers": [
+        "GPSC"
+      ],
+      "symbolId": "51704",
+      "broker": "GLOBLEX",
+      "rating": "BUY",
+      "companyName": "GLOBAL POWER SYNERGY PUBLIC COMPANY LIMITED",
+      "date": "2026-12-01T14:11:37+07:00",
+      "ts": 1796109097000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/research_36736_1_20261201-GPSC_U_EN.pdf"
+    },
+    {
+      "uuid": "c6399988-2e6a-4288-b8f3-8d80cdde89a2",
+      "title": "TRINITY | QUICK WIN AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130169-trinity-quick-win-afternoon-stock",
+      "tickers": [
+        "EGCO"
+      ],
+      "symbolId": "1283",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN AFTERNOON Stock",
+      "date": "2026-12-01T14:11:37+07:00",
+      "ts": 1796109097000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/research_36735_1_20261201-EGCO_U_EN.pdf"
+    },
+    {
+      "uuid": "c7c7064f-04f3-4ead-b392-8b6e96b7ba6b",
+      "title": "TRINITY | Block Trade AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130168-trinity-block-trade-afternoon-stock",
+      "tickers": [
+        "MINT"
+      ],
+      "symbolId": "343",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade AFTERNOON Stock",
+      "date": "2026-12-01T14:11:36+07:00",
+      "ts": 1796109096000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Afternoon-01DEC26-MINT.pdf"
+    },
+    {
+      "uuid": "21e619de-c0b1-433d-a55a-2d5772cb3973",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130164-lhs-trading-ideas",
+      "tickers": [
+        "BEM",
+        "ICHI"
+      ],
+      "symbolId": "77582,20792",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-01T13:45:55+07:00",
+      "ts": 1796107555000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Trading-Ideas_20261201.pdf"
+    },
+    {
+      "uuid": "ab8027a0-e96c-445a-8ca5-21766db7e0a0",
+      "title": "KGI | กลยุทธ์การลงทุน | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/market/130155-kgi-strategy",
+      "tickers": [],
+      "symbolId": null,
+      "broker": "KGI",
+      "rating": null,
+      "companyName": "กลยุทธ์การลงทุน",
+      "date": "2026-12-01T13:33:55+07:00",
+      "ts": 1796106835000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_Strategy_2026_12_01_t_th.pdf"
+    },
+    {
+      "uuid": "cca4ec88-ee28-4ee1-83d2-c4189854234a",
+      "title": "Neutral (Maintained) โดย KGI | บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน) (PTTEP) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130149-neutral-maintained-kgi-pttep",
+      "tickers": [
+        "PTTEP"
+      ],
+      "symbolId": "957",
+      "broker": "KGI",
+      "rating": "Neutral (Maintained)",
+      "companyName": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+      "date": "2026-12-01T12:52:59+07:00",
+      "ts": 1796104379000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_PTTEP_2026_12_01_e_th.pdf"
+    },
+    {
+      "uuid": "d3ad80e3-c6df-4150-bc72-ce238d4d5e68",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท ดับบลิวเอชเอ คอร์ปอเรชั่น จำกัด (มหาชน) (WHA) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130141-buy-maintain-yuanta-wha",
+      "tickers": [
+        "WHA"
+      ],
+      "symbolId": "17351",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท ดับบลิวเอชเอ คอร์ปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-12-01T11:30:50+07:00",
+      "ts": 1796099450000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/WHA_Company_Update_011226.pdf"
+    },
+    {
+      "uuid": "599fedb3-c144-4729-8f8a-8c8fbdba7f2b",
+      "title": "TRADING (Downgrade) โดย YUANTA | บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน) (PTTEP) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130140-trading-downgrade-yuanta-pttep",
+      "tickers": [
+        "PTTEP"
+      ],
+      "symbolId": "957",
+      "broker": "YUANTA",
+      "rating": "TRADING (Downgrade)",
+      "companyName": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+      "date": "2026-12-01T11:30:50+07:00",
+      "ts": 1796099450000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/PTTEP_Company_update_011226.pdf"
+    },
+    {
+      "uuid": "ac613156-e550-43bc-aab5-1c688f76c0de",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130135-trinity-quick-win---moring-stock",
+      "tickers": [
+        "SCGP",
+        "STA"
+      ],
+      "symbolId": "98012,709",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-01T11:05:43+07:00",
+      "ts": 1796097943000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs01DEC26-scgp;sta.pdf"
+    },
+    {
+      "uuid": "afae09e9-458d-4a15-9612-da70c6e67427",
+      "title": "BUY โดย KSS | บริษัท ผลิตไฟฟ้า จำกัด (มหาชน) (EGCO) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130129-buy-kss-egco",
+      "tickers": [
+        "EGCO"
+      ],
+      "symbolId": "1283",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท ผลิตไฟฟ้า จำกัด (มหาชน)",
+      "date": "2026-12-01T11:03:42+07:00",
+      "ts": 1796097822000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261201_EGCO_QC.pdf"
+    },
+    {
+      "uuid": "5e370c43-7b07-4d27-83fe-e47468ad19a2",
+      "title": "Neutral โดย KSS | บริษัท ทีทีดับบลิว จำกัด (มหาชน) (TTW) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130123-neutral-kss-ttw",
+      "tickers": [
+        "TTW"
+      ],
+      "symbolId": "9645",
+      "broker": "KSS",
+      "rating": "Neutral",
+      "companyName": "บริษัท ทีทีดับบลิว จำกัด (มหาชน)",
+      "date": "2026-12-01T10:54:28+07:00",
+      "ts": 1796097268000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261201_TTW_QC.pdf"
+    },
+    {
+      "uuid": "81ffa316-ee28-4840-aeea-894e77854df4",
+      "title": "Top Pick โดย SBITO | บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน) (KCE) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130122-top-pick-sbito-kce",
+      "tickers": [
+        "KCE"
+      ],
+      "symbolId": "330",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน)",
+      "date": "2026-12-01T10:54:25+07:00",
+      "ts": 1796097265000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-011269---KCE.pdf"
+    },
+    {
+      "uuid": "a3cac7cc-3f94-4e2e-a2a9-d2a0f64005dc",
+      "title": "Gradual buying โดย PST | บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) (CPF) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130118-gradual-buying-pst-cpf",
+      "tickers": [
+        "CPF"
+      ],
+      "symbolId": "273",
+      "broker": "PST",
+      "rating": "Gradual buying",
+      "companyName": "บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน)",
+      "date": "2026-12-01T10:46:51+07:00",
+      "ts": 1796096811000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/CPF120126_t.pdf"
+    },
+    {
+      "uuid": "240c927c-0651-4727-80ec-1585151e2cbb",
+      "title": "BUY โดย PST | บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน) (BCH) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130117-buy-pst-bch",
+      "tickers": [
+        "BCH"
+      ],
+      "symbolId": "5271",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",
+      "date": "2026-12-01T10:46:51+07:00",
+      "ts": 1796096811000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BCH120126_t.pdf"
+    },
+    {
+      "uuid": "4143db3a-d141-4de3-8c8f-5136553c94c9",
+      "title": "Trading Buy โดย TRINITY | บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน) (PTTEP) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130095-trading-buy-trinity-pttep",
+      "tickers": [
+        "PTTEP"
+      ],
+      "symbolId": "957",
+      "broker": "TRINITY",
+      "rating": "Trading Buy",
+      "companyName": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+      "date": "2026-12-01T10:03:03+07:00",
+      "ts": 1796094183000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/PTTEP_Thai_20261201.pdf"
+    },
+    {
+      "uuid": "900c9455-23ef-4ca3-bae7-1de1b5f340fa",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130087-trinity-block-trade--moring-stock",
+      "tickers": [
+        "KCE",
+        "SCB"
+      ],
+      "symbolId": "330,110272",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-12-01T09:35:45+07:00",
+      "ts": 1796092545000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-01DEC26;KCE,SCB.pdf"
+    },
+    {
+      "uuid": "a6339c4a-dc3d-4b27-b7df-a061c4d2e31e",
+      "title": "BUY โดย MST | บริษัท ไมเนอร์ อินเตอร์เนชั่นแนล จำกัด (มหาชน) (MINT) | บทวิเคราะห์ประจำวันที่ 1 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130085-buy-mst-mint",
+      "tickers": [
+        "MINT"
+      ],
+      "symbolId": "343",
+      "broker": "MST",
+      "rating": "BUY",
+      "companyName": "บริษัท ไมเนอร์ อินเตอร์เนชั่นแนล จำกัด (มหาชน)",
+      "date": "2026-12-01T09:25:11+07:00",
+      "ts": 1796091911000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261201_MINT_press.pdf"
+    },
     {
       "uuid": "ff642a48-588c-4010-ad84-2d4184bb9d61",
       "title": "BUY by GLOBLEX | Millennium Group Corporation (Asia) Public Company L imited (MGC) | Research as of 30 November 2026",
