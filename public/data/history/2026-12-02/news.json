@@ -1,10 +1,597 @@
 [
   {
+    "title": "แจ้งความคืบหน้าการไม่ชำระค่าเช่าตามกำหนดของผู้เช่าของกองทุนรวมอสังหาริมทรัพย์ ไทยแลนด์ โฮสพีทาลิตี้ ฉบับที่ 18",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108368201&symbol=TLHPF",
+    "pubDate": "2026-12-02T17:01:12+07:00",
+    "ts": 1796205672000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "TLHPF"
+  },
+  {
+    "title": "วันนี้มีบิ๊กล็อต 19 หลักทรัพย์ TTB ซื้อขายสูงสุด 14,053.45 ลบ.",
+    "link": "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=Zy9wTnVxR0tsS0k9",
+    "pubDate": "2026-12-02 17:01:00",
+    "ts": 1796205660000,
+    "source": "EFIN",
+    "tickerHint": "TTB"
+  },
+  {
+    "title": "รายการทางการเงินที่มีความเสี่ยงต่อฐานะการเงินและผลการดำเนินงาน (แก้ไข)",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108367301&symbol=JCK",
+    "pubDate": "2026-12-02T17:01:00+07:00",
+    "ts": 1796205660000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "JCK"
+  },
+  {
+    "title": "รายงานผลการซื้อหุ้นคืน ณ วันที่ 2 ธันวาคม 2569",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108367401&symbol=SKR",
+    "pubDate": "2026-12-02T17:00:18+07:00",
+    "ts": 1796205618000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "SKR"
+  },
+  {
+    "title": "สรุป 5 อันดับหุ้นที่มีปริมาณการซื้อขายผิดปกติ วันที่ 2 ธ.ค. 69",
+    "link": "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=SUZUbWtqeEo2NTQ9",
+    "pubDate": "2026-12-02 17:00:00",
+    "ts": 1796205600000,
+    "source": "EFIN"
+  },
+  {
+    "title": "สรุป 5 อันดับหุ้น Most Swing วันที่ 2 ธ.ค. 69",
+    "link": "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=V2FwNU82UGtQOXM9",
+    "pubDate": "2026-12-02 17:00:00",
+    "ts": 1796205600000,
+    "source": "EFIN"
+  },
+  {
+    "title": "SCB FM มองเงินบาทปลายปี 33.50-34.00 บาท จับตาดอลลาร์แข็ง–บอนด์ยีลด์สหรัฐ",
+    "link": "https://www.prachachat.net/finance/news-2105946",
+    "pubDate": "Wed, 02 Dec 2026 09:59:11 +0000",
+    "ts": 1796205551000,
+    "source": "Prachachat"
+  },
+  {
+    "title": "สรุป SET100 วันนี้ OSP บวกสูงสุด 4.35%",
+    "link": "https://www.kaohoon.com/summary/886514",
+    "pubDate": "Wed, 02 Dec 2026 09:53:08 +0000",
+    "ts": 1796205188000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "กสทช. ผนึกภาคีเครือข่าย ลุยรื้อถอนสายสื่อสาร ‘ถนนทรงวาด’ ลงใต้ดิน ยกระดับทัศนียภาพย่านเศรษฐกิจ-ท่องเที่ยว เตือน 1-15 ธ.ค. เลี่ยงพื้นที่บางส่วน",
+    "link": "https://www.matichon.co.th/economy/news_5999895",
+    "pubDate": "Wed, 02 Dec 2026 09:50:21 +0000",
+    "ts": 1796205021000,
+    "source": "มติชน"
+  },
+  {
+    "title": "วราวุธ ชูยุทธศาสตร์อุตฯก่อสร้าง มุ่งความยั่งยืน ดึงเทคโนโลยียกระดับคุณภาพชีวิต",
+    "link": "https://www.matichon.co.th/economy/news_5999968",
+    "pubDate": "Wed, 02 Dec 2026 09:48:00 +0000",
+    "ts": 1796204880000,
+    "source": "มติชน"
+  },
+  {
+    "title": "GCAP หนุน Thai AAM โชว์โดรน 1 หมื่นลำเฉลิมพระเกียรติฯ",
+    "link": "https://www.kaohoon.com/news/886487",
+    "pubDate": "Wed, 02 Dec 2026 09:47:03 +0000",
+    "ts": 1796204823000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "TTB ปล่อยกู้สีเขียว 2.3 พันลบ. หนุน AIRA ปั้น DoubleTree by Hilton สีลม",
+    "link": "https://www.kaohoon.com/news/886502",
+    "pubDate": "Wed, 02 Dec 2026 09:46:28 +0000",
+    "ts": 1796204788000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "ตลท.หนุนรัฐเพิ่มลงทุน 6.5 ล้านลบ.ต่อปี เดินหน้าเชื่อมลงทุนโลก เพิ่มมั่งคั่งคนไทย",
+    "link": "https://hoonsmart.com/archives/451750",
+    "pubDate": "Wed, 02 Dec 2026 09:44:59 +0000",
+    "ts": 1796204699000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "กรมโรงงาน หารือไจก้าเร่งระบบจัดการซากรถหมดอายุครบวงจร มุ่งศก.หมุนเวียน",
+    "link": "https://www.matichon.co.th/economy/news_5999861",
+    "pubDate": "Wed, 02 Dec 2026 09:38:22 +0000",
+    "ts": 1796204302000,
+    "source": "มติชน"
+  },
+  {
+    "title": "ททท.เฮรับชุดไทยขึ้นทะเบียนยูเนสโก ชูจุดขายต่อยอดเส้นทางท่องเที่ยวสร้างสรรค์",
+    "link": "https://www.matichon.co.th/economy/news_5999843",
+    "pubDate": "Wed, 02 Dec 2026 09:37:41 +0000",
+    "ts": 1796204261000,
+    "source": "มติชน"
+  },
+  {
+    "title": "สรุป Earnings Call : NEX ปักธงปี 70 โต รับออร์เดอร์รถ EV พุ่งกว่า 1.6 พันคัน - เล็งศึกษานำแบรนด์ BAW เข้ามาประกอบในไทย",
+    "link": "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=UGZQSSthVWxKRkE9",
+    "pubDate": "2026-12-02 16:37:00",
+    "ts": 1796204220000,
+    "source": "EFIN",
+    "tickerHint": "NEX"
+  },
+  {
+    "title": "PRINC ดัน “พริ้นซ์ สุวรรณภูมิ” สู่ Flagship Hospital ชู 3 ศูนย์รักษาโรคซับซ้อนไร้รอยต่อ",
+    "link": "https://www.kaohoon.com/pr/886483",
+    "pubDate": "Wed, 02 Dec 2026 09:33:57 +0000",
+    "ts": 1796204037000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "PRTR โชว์ศักยภาพ Total HR Solutions ในงาน JUMP+ Investor Day 2026 ชูโอกาสเติบโตระยะยาว",
+    "link": "https://www.ryt9.com/s/prg/12861036",
+    "pubDate": "Wed, 02 Dec 2026 16:31:01 +0700",
+    "ts": 1796203861000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "“เดอะ เวย์ คอมมิวนิเคชั่น” ร่วมหนุนกิจกรรม “เทียนส่องใจ” สภากาชาดไทย รับวันเอดส์โลก",
+    "link": "https://www.kaohoon.com/pr/886484",
+    "pubDate": "Wed, 02 Dec 2026 09:20:53 +0000",
+    "ts": 1796203253000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "Asia Markets: สรุปภาวะตลาดหุ้นในภูมิภาคเอเชียประจำวันที่ 2 ธันวาคม 2569",
+    "link": "https://www.infoquest.co.th/2026/688926",
+    "pubDate": "Wed, 02 Dec 2026 09:20:21 +0000",
+    "ts": 1796203221000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "Asia Markets: สรุปภาวะตลาดหุ้นในภูมิภาคเอเชียประจำวันที่ 2 ธันวาคม 2569",
+    "link": "https://www.ryt9.com/s/iq/12861025",
+    "pubDate": "Wed, 02 Dec 2026 16:20:21 +0700",
+    "ts": 1796203221000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "ครม.ยกเว้นอากรฯ ดันไมโครอินชัวรันส์",
+    "link": "https://hoonsmart.com/archives/451768",
+    "pubDate": "Wed, 02 Dec 2026 09:17:40 +0000",
+    "ts": 1796203060000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "FPI รับรางวัล Sustainability Disclosure Recognition 2569 ตอกย้ำองค์กรโปร่งใส",
+    "link": "https://www.kaohoon.com/pr/886480",
+    "pubDate": "Wed, 02 Dec 2026 09:16:05 +0000",
+    "ts": 1796202965000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "แก๊ง 4 โมงเย็น 2 ธ.ค.69",
+    "link": "https://www.youtube.com/watch?v=PqxdBISBZsE#new_tab",
+    "pubDate": "Wed, 02 Dec 2026 09:14:58 +0000",
+    "ts": 1796202898000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "บลจ.ยูโอบี ร่วมยินดีกองทุนสำรองเลี้ยงธนาคารกรุงไทย รับโล่รางวัลกองทุนพัฒนาดีเด่น ประเภทกองทุนเดี่ยว",
+    "link": "https://hoonsmart.com/archives/451771",
+    "pubDate": "Wed, 02 Dec 2026 09:14:31 +0000",
+    "ts": 1796202871000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "ตลาดหุ้นยุโรปทรงตัวหลังบวก 4 วันติด จับตาข้อมูลเศรษฐกิจลุ้นทิศทางดอกเบี้ยธนาคารกลาง",
+    "link": "https://www.infoquest.co.th/2026/688892",
+    "pubDate": "Wed, 02 Dec 2026 09:10:14 +0000",
+    "ts": 1796202614000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "ตลาดหุ้นยุโรปทรงตัวหลังบวก 4 วันติด จับตาข้อมูลเศรษฐกิจลุ้นทิศทางดอกเบี้ยธนาคารกลาง",
+    "link": "https://www.ryt9.com/s/iq/12861022",
+    "pubDate": "Wed, 02 Dec 2026 16:10:14 +0700",
+    "ts": 1796202614000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "StockDailyJournal 03/12/69 (SNNP TQR WHA)",
+    "link": "https://www.share2trade.com/news/61894/stockdailyjournal-03-12-69-snnp-tqr-wha",
+    "pubDate": "Wed, 02 Dec 2026 16:08:37 +0700",
+    "ts": 1796202517000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "Singapore Airlines ไฟเขียวอัดฉีดเงินเกือบพันล้านดอลลาร์อุ้ม Air India",
+    "link": "https://www.ryt9.com/s/iq/12861021",
+    "pubDate": "Wed, 02 Dec 2026 16:04:39 +0700",
+    "ts": 1796202279000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "สคร. โชว์ยอดเบิกจ่าย ต.ค. 69 โต 9% แตะ 2.2 หมื่นล้านบาท ดันการลงทุนรัฐวิสาหกิจ",
+    "link": "https://www.prachachat.net/finance/news-2105920",
+    "pubDate": "Wed, 02 Dec 2026 09:02:22 +0000",
+    "ts": 1796202142000,
+    "source": "Prachachat"
+  },
+  {
+    "title": "หุ้น Xiaomi ร่วง 3.2% หลังขึ้นราคาสมาร์ตโฟน-แท็บเล็ต รับมือต้นทุนชิ้นส่วนพุ่ง",
+    "link": "https://www.infoquest.co.th/2026/688867",
+    "pubDate": "Wed, 02 Dec 2026 08:59:14 +0000",
+    "ts": 1796201954000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "หุ้น Xiaomi ร่วง 3.2% หลังขึ้นราคาสมาร์ตโฟน-แท็บเล็ต รับมือต้นทุนชิ้นส่วนพุ่ง",
+    "link": "https://www.ryt9.com/s/iq/12861020",
+    "pubDate": "Wed, 02 Dec 2026 15:59:14 +0700",
+    "ts": 1796201954000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "BINANCE เปิดเกมรุก “All Finance” ผสาน AI-บล็อกเชน ยกระดับการเงินโลก",
+    "link": "https://www.kaohoon.com/news/886453",
+    "pubDate": "Wed, 02 Dec 2026 08:57:50 +0000",
+    "ts": 1796201870000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "“กกร.” ทำหนังสือส่งภาครัฐ ชะลอขึ้นค่าไฟธุรกิจ 22.5% เตรียมชงเข้าวง กรอ. 14 ธ.ค.นี้",
+    "link": "https://www.kaohoon.com/news/886465",
+    "pubDate": "Wed, 02 Dec 2026 08:56:24 +0000",
+    "ts": 1796201784000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "คปภ.เสริมแกร่งตำรวจเหนือ เช็กพ.ร.บ.ช่วยคนเจ็บ",
+    "link": "https://hoonsmart.com/archives/451764",
+    "pubDate": "Wed, 02 Dec 2026 08:56:10 +0000",
+    "ts": 1796201770000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "หนังสือพิมพ์อิเล็กทรอนิกส์ Share2Trad 3 ธ.ค. 2569 (TQR TSE STARM KGEN)",
+    "link": "https://www.share2trade.com/news/61898/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B8%9E%E0%B8%B4%E0%B8%A1%E0%B8%9E%E0%B9%8C%E0%B8%AD%E0%B8%B4%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%97%E0%B8%A3%E0%B8%AD%E0%B8%99%E0%B8%B4%E0%B8%81%E0%B8%AA%E0%B9%8C-share2trad-3-%E0%B8%98%E0%B8%84-2569-tqr-tse-starm-kgen",
+    "pubDate": "Wed, 02 Dec 2026 15:56:05 +0700",
+    "ts": 1796201765000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "Krungthai CIO ชี้หุ้นโลกเริ่มฟื้นรับแรงหนุนสายเทคฯ แต่เงินเฟ้อ-สงครามการค้ายังกดดัน ชูกลยุทธ์ Barbell กระจายความเสี่ยง",
+    "link": "https://www.infoquest.co.th/2026/688123",
+    "pubDate": "Wed, 02 Dec 2026 08:55:28 +0000",
+    "ts": 1796201728000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "Krungthai CIO ชี้หุ้นโลกเริ่มฟื้นรับแรงหนุนสายเทคฯ แต่เงินเฟ้อ-สงครามการค้ายังกดดัน ชูกลยุทธ์ Barbell กระจายความเสี่ยง",
+    "link": "https://www.ryt9.com/s/iq/12861018",
+    "pubDate": "Wed, 02 Dec 2026 15:55:28 +0700",
+    "ts": 1796201728000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "ASP การันตีโปร่งใส คว้า Sustainability Disclosure Acknowledgement ต่อเนื่อง 2 ปี",
+    "link": "https://www.kaohoon.com/pr/886457",
+    "pubDate": "Wed, 02 Dec 2026 08:53:32 +0000",
+    "ts": 1796201612000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "รพ.พริ้นซ์ สุวรรณภูมิ ฉลองครบรอบ 7 ปี ปักหมุด “Flagship Hospital”  ชู 3 ศูนย์เฉพาะทาง “กระดูกและข้อ-หัวใจ-สมอง”",
+    "link": "https://www.share2trade.com/news/61897/%E0%B8%A3%E0%B8%9E%E0%B8%9E%E0%B8%A3%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B8%8B%E0%B9%8C-%E0%B8%AA%E0%B8%B8%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%A0%E0%B8%B9%E0%B8%A1%E0%B8%B4-%E0%B8%89%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B8%A3%E0%B8%AD%E0%B8%9A-7-%E0%B8%9B%E0%B8%B5-%E0%B8%9B%E0%B8%B1%E0%B8%81%E0%B8%AB%E0%B8%A1%E0%B8%B8%E0%B8%94-flagship-hospital-%E0%B8%8A%E0%B8%B9-3-%E0%B8%A8%E0%B8%B9%E0%B8%99%E0%B8%A2%E0%B9%8C%E0%B9%80%E0%B8%89%E0%B8%9E%E0%B8%B2%E0%B8%B0%E0%B8%97%E0%B8%B2%E0%B8%87-%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B9%E0%B8%81%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%82%E0%B9%89%E0%B8%AD-%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B9%83%E0%B8%88-%E0%B8%AA%E0%B8%A1%E0%B8%AD%E0%B8%87",
+    "pubDate": "Wed, 02 Dec 2026 15:53:29 +0700",
+    "ts": 1796201609000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "SCBX เร่งเกม AI การเงิน ลุย ปั้นระบบธนาคารแห่งอนาคต",
+    "link": "https://www.kaohoon.com/news/886448",
+    "pubDate": "Wed, 02 Dec 2026 08:52:40 +0000",
+    "ts": 1796201560000,
+    "source": "ข่าวหุ้น (ด่วน)"
+  },
+  {
+    "title": "คนไทยมากกว่า 6 ล้านคน กำลังป่วยโรค ‘เบาหวาน’ มากสุดคือชนิดที่ 2 เสี่ยงได้ตั้งแต่อายุน้อย สาเหตุหลัก กินเกินจำเป็น-ไม่ออกกำลัง-น้ำหนักเกิน",
+    "link": "https://brandinside.asia/over-6-million-thais-diabetes/",
+    "pubDate": "Wed, 02 Dec 2026 08:52:01 +0000",
+    "ts": 1796201521000,
+    "source": "Brand Inside"
+  },
+  {
+    "title": "CREDIT คว้าแบงก์เติบโตยอดเยี่ยม ดันยอดสินเชื่อทะลุ 2 แสนลบ. ลุยดิจิทัลอัพเกรดบริการ",
+    "link": "https://www.kaohoon.com/news/886439",
+    "pubDate": "Wed, 02 Dec 2026 08:51:41 +0000",
+    "ts": 1796201501000,
+    "source": "ข่าวหุ้น (ด่วน)"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นฮ่องกง: ฮั่งเส็งปิดลบ 137.54 จุด หุ้นเทคฯ ฉุดตลาด ตึงเครียดจีน-สหรัฐฯ",
+    "link": "https://www.infoquest.co.th/2026/688873",
+    "pubDate": "Wed, 02 Dec 2026 08:50:56 +0000",
+    "ts": 1796201456000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นฮ่องกง: ฮั่งเส็งปิดลบ 137.54 จุด หุ้นเทคฯ ฉุดตลาด ตึงเครียดจีน-สหรัฐฯ",
+    "link": "https://www.ryt9.com/s/iq/12861015",
+    "pubDate": "Wed, 02 Dec 2026 15:50:56 +0700",
+    "ts": 1796201456000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "UOB ชี้เอกชนไทยตื่นตัว แห่ดึง AI เสริมทัพ-กระจายฐานผลิตลุยอาเซียน หนีเสี่ยงภูมิรัฐศาสตร์",
+    "link": "https://www.kaohoon.com/news/886459",
+    "pubDate": "Wed, 02 Dec 2026 08:50:44 +0000",
+    "ts": 1796201444000,
+    "source": "ข่าวหุ้น (ด่วน)"
+  },
+  {
+    "title": "ธ.ไทยเครดิต คว้ารางวัล “Best Growth Performance Bank” จาก House of Business Awards 2026 ตอกย้ำการเติบโตอย่างแข็งแกร่งเคียงข้างผู้ประกอบการ",
+    "link": "https://www.thaipr.net/business/3784957",
+    "pubDate": "Wed, 02 Dec 2026 15:49:44 +0700",
+    "ts": 1796201384000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "คมนาคม กางแผนปีใหม่ สั่งหยุดงานก่อสร้าง ตั้งเป้าลดอุบัติเหตุ คาดเดินทางขนส่งสาธารณะ 20 ล้านคน-เที่ยว",
+    "link": "https://www.matichon.co.th/economy/news_5999709",
+    "pubDate": "Wed, 02 Dec 2026 08:49:14 +0000",
+    "ts": 1796201354000,
+    "source": "มติชน"
+  },
+  {
+    "title": "SME D Bank ขับเคลื่อนนโยบาย ก.คลัง ผนึก “ARI-AMC” ช่วยเอสเอ็มอีแก้ปัญหาหนี้ เต็มเติมด้วยมาตรการ ‘3 ลด’ สร้างโอกาสเริ่มต้นใหม่ ธุรกิจไปต่อได้อย่างยั่งยืน",
+    "link": "https://www.thaipr.net/finance/3784954",
+    "pubDate": "Wed, 02 Dec 2026 15:47:59 +0700",
+    "ts": 1796201279000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "จับตามหาดไทยเล็งปรับเกณฑ์ ‘โซลาร์รูฟท็อป’ จาก 5 kW เหลือ 3-4 kW หลังยอดสมัครต่ำเป้า ‘เอกนิติ’ ชี้ต้องผ่านอนุกลั่นกรองก่อน",
+    "link": "https://thestandard.co/interior-ministry-considers-solar-rooftop-adjustments/",
+    "pubDate": "Wed, 02 Dec 2026 08:47:45 +0000",
+    "ts": 1796201265000,
+    "source": "Standard Wealth"
+  },
+  {
+    "title": "EA ชูแผนแปลงหนี้เป็นทุน”ไทยสมายล์บัส”กว่าหมื่นล้านลุ้นผถห.เคาะ 4 ธ.ค.แก้โจทย์หนี้ค้างจ่าย-ส่วนทุนติดลบ ปลดล็อกประมูลงานรัฐ เดินหน้าฟื้น E-Mobility",
+    "link": "https://www.infoquest.co.th/2026/688782",
+    "pubDate": "Wed, 02 Dec 2026 08:45:34 +0000",
+    "ts": 1796201134000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "EA ชูแผนแปลงหนี้เป็นทุนไทยสมายล์บัสกว่าหมื่นล้านลุ้นผถห.เคาะ 4 ธ.ค.แก้โจทย์หนี้ค้างจ่าย-ส่วนทุนติดลบ ปลดล็อกประมูลงานรัฐ เดินหน้าฟื้น E-Mobility",
+    "link": "https://www.ryt9.com/s/iq/12861013",
+    "pubDate": "Wed, 02 Dec 2026 15:45:34 +0700",
+    "ts": 1796201134000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "จากเมืองไทยสู่เวทีฟินเทคระดับโลก: SCBX นำนวัตกรรม FinTech ฝีมือคนไทย",
+    "link": "https://www.thaipr.net/finance/3784950",
+    "pubDate": "Wed, 02 Dec 2026 15:42:56 +0700",
+    "ts": 1796200976000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "จากเมืองไทยสู่เวทีฟินเทคระดับโลก: SCBX นำนวัตกรรม FinTech ฝีมือคนไทย",
+    "link": "https://www.ryt9.com/s/prg/12861011",
+    "pubDate": "Wed, 02 Dec 2026 15:42:28 +0700",
+    "ts": 1796200948000,
+    "source": "RYT9 (SET)"
+  },
+  {
+    "title": "EA เสนอแผนแปลงหนี้ TSB ขอผู้ถือหุ้นอนุมัติ 4 ธ.ค. นี้ เชื่อผลงานปี 70 ดีกว่าปี 69",
+    "link": "https://www.share2trade.com/news/61896/ea-%E0%B9%80%E0%B8%AA%E0%B8%99%E0%B8%AD%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B8%87%E0%B8%AB%E0%B8%99%E0%B8%B5%E0%B9%89-tsb-%E0%B8%82%E0%B8%AD%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%96%E0%B8%B7%E0%B8%AD%E0%B8%AB%E0%B8%B8%E0%B9%89%E0%B8%99%E0%B8%AD%E0%B8%99%E0%B8%B8%E0%B8%A1%E0%B8%B1%E0%B8%95%E0%B8%B4-4-%E0%B8%98%E0%B8%84-%E0%B8%99%E0%B8%B5%E0%B9%89-%E0%B9%80%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%9C%E0%B8%A5%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%B5-70-%E0%B8%94%E0%B8%B5%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%9B%E0%B8%B5-69",
+    "pubDate": "Wed, 02 Dec 2026 15:39:52 +0700",
+    "ts": 1796200792000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "สางน้ำมันขาดแคลนเชียงราย จ่อส่งอัยการคดีใบกำกับขนส่งผิดกม. 463 ฉบับ ชง กจร. ฟันราคาแพงเกินจริง",
+    "link": "https://www.matichon.co.th/economy/news_5999631",
+    "pubDate": "Wed, 02 Dec 2026 08:37:40 +0000",
+    "ts": 1796200660000,
+    "source": "มติชน"
+  },
+  {
+    "title": "โสภณ ปัดดองคำร้องฝ่ายค้าน เอาผิด ป.ป.ช. คดี ศักดิ์สยาม ยันเซ็นส่งศาลฎีกาแล้ว",
+    "link": "https://www.ryt9.com/s/iq/12861000",
+    "pubDate": "Wed, 02 Dec 2026 15:33:55 +0700",
+    "ts": 1796200435000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "ม.หอค้าไทย ชี้Q4คึกคัก ดันจีดีพี2% กาง 4 ปัจจัยกดดันเศรษฐกิจไทย ชี้โอกาสปี70ศก.โตแตะ 3%",
+    "link": "https://www.matichon.co.th/economy/news_5999716",
+    "pubDate": "Wed, 02 Dec 2026 08:32:46 +0000",
+    "ts": 1796200366000,
+    "source": "มติชน"
+  },
+  {
+    "title": "บีโอไอกาง 3 ลูกดอกลงทุนไทยปี 70 ปรับทิศ-ยกระดับโครงสร้างอุตฯ สู่ประเทศเศรษฐกิจใหม่",
+    "link": "https://www.matichon.co.th/economy/news_5999657",
+    "pubDate": "Wed, 02 Dec 2026 08:30:27 +0000",
+    "ts": 1796200227000,
+    "source": "มติชน"
+  },
+  {
+    "title": "SCB FM คาดเงินบาทแข็งค่าปลายปีกรอบ 33.50-34.00 บาท/ดอลล์ ก่อนอ่อนค่าต้นปี 70 รับดอลล์แกร่ง-ศก.ไทยโตต่ำ",
+    "link": "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=SzNsSk1JWHg2Tms9",
+    "pubDate": "2026-12-02 15:28:00",
+    "ts": 1796200080000,
+    "source": "EFIN"
+  },
+  {
+    "title": "ททท. ชูชุดไทยขึ้นทะเบียนยูเนสโก ดัน Soft Power ปั้นเส้นทางท่องเที่ยววัฒนธรรม",
+    "link": "https://www.thaipbs.or.th/news/content/573673",
+    "pubDate": "Wed, 2 Dec 2026 15:27:13 +0700",
+    "ts": 1796200033000,
+    "source": "Thai PBS (เศรษฐกิจ)"
+  },
+  {
+    "title": "คลังจับมือ ARI-AMC สานต่อ ‘ปิดหนี้ไว ไปต่อได้’ อุ้มลูกหนี้แบงก์รัฐ 2 แสนราย",
+    "link": "https://www.matichon.co.th/economy/news_5999555",
+    "pubDate": "Wed, 02 Dec 2026 08:24:25 +0000",
+    "ts": 1796199865000,
+    "source": "มติชน"
+  },
+  {
+    "title": "AIRA ปั้นอสังหาฯ Flagship รุกธุรกิจโรงแรม จับมือ TTB ปล่อย Green Loan 2.3 พันลบ.ผุด DoubleTree สีลม",
+    "link": "https://www.efinancethai.com/LastestNews/LatestNewsMain.aspx?id=ZkRrOHUwZThhRFk9",
+    "pubDate": "2026-12-02 15:24:00",
+    "ts": 1796199840000,
+    "source": "EFIN",
+    "tickerHint": "AIRA"
+  },
+  {
+    "title": "เดอะ เวย์ คอมมิวนิเคชั่น ร่วมสนับสนุนกิจกรรม “เทียนส่องใจ” สภากาชาดไทย เนื่องในวันเอดส์โลก ประจำปี 2569",
+    "link": "https://www.share2trade.com/news/61893/%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%B0-%E0%B9%80%E0%B8%A7%E0%B8%A2%E0%B9%8C-%E0%B8%84%E0%B8%AD%E0%B8%A1%E0%B8%A1%E0%B8%B4%E0%B8%A7%E0%B8%99%E0%B8%B4%E0%B9%80%E0%B8%84%E0%B8%8A%E0%B8%B1%E0%B9%88%E0%B8%99-%E0%B8%A3%E0%B9%88%E0%B8%A7%E0%B8%A1%E0%B8%AA%E0%B8%99%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%99%E0%B8%B8%E0%B8%99%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%AA%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%88-%E0%B8%AA%E0%B8%A0%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%8A%E0%B8%B2%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2-%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%AD%E0%B8%94%E0%B8%AA%E0%B9%8C%E0%B9%82%E0%B8%A5%E0%B8%81-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B3%E0%B8%9B%E0%B8%B5-2569",
+    "pubDate": "Wed, 02 Dec 2026 15:23:52 +0700",
+    "ts": 1796199832000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "บลจ.กสิกรไทย มองหุ้นเทคโนโลยีเอเชียเด่นรับการเติบโต AI เปิดตัว K-ATECHUH เพิ่มทางเลือกลงทุนหลังตลาดปรับฐาน",
+    "link": "https://www.thaipr.net/finance/3784905",
+    "pubDate": "Wed, 02 Dec 2026 15:23:11 +0700",
+    "ts": 1796199791000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "ผยง ศรีวณิช รับรางวัลพ่อดีเด่นแห่งชาติ ประจำปี 69 ต้นแบบยึดมั่นสถาบันครอบครัว",
+    "link": "https://www.prachachat.net/finance/news-2105872",
+    "pubDate": "Wed, 02 Dec 2026 08:22:56 +0000",
+    "ts": 1796199776000,
+    "source": "Prachachat"
+  },
+  {
+    "title": "บลจ.กสิกรไทย มองหุ้นเทคโนโลยีเอเชียเด่นรับการเติบโต AI เปิดตัว K-ATECHUH เพิ่มทางเลือกลงทุนหลังตลาดปรับฐาน",
+    "link": "https://www.ryt9.com/s/prg/12860994",
+    "pubDate": "Wed, 02 Dec 2026 15:22:29 +0700",
+    "ts": 1796199749000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "เปิดโปงพฤติกรรม Locate  กลุ่ม HFT เอาเปรียบรายย่อย",
+    "link": "https://hoonsmart.com/archives/451637",
+    "pubDate": "Wed, 02 Dec 2026 08:20:47 +0000",
+    "ts": 1796199647000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "ไอร่า พร็อพเพอร์ตี้ – ทีทีบี ลงนาม Green Loan  หนุนพัฒนา DoubleTree by Hilton Bangkok Silom ย่านสีลม",
+    "link": "https://www.share2trade.com/news/61892/%E0%B9%84%E0%B8%AD%E0%B8%A3%E0%B9%88%E0%B8%B2-%E0%B8%9E%E0%B8%A3%E0%B9%87%E0%B8%AD%E0%B8%9E%E0%B9%80%E0%B8%9E%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%B5%E0%B9%89-%E0%B8%97%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B8%9A%E0%B8%B5-%E0%B8%A5%E0%B8%87%E0%B8%99%E0%B8%B2%E0%B8%A1-green-loan-%E0%B8%AB%E0%B8%99%E0%B8%B8%E0%B8%99%E0%B8%9E%E0%B8%B1%E0%B8%92%E0%B8%99%E0%B8%B2-doubletree-by-hilton-bangkok-silom-%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%B5%E0%B8%A5%E0%B8%A1",
+    "pubDate": "Wed, 02 Dec 2026 15:15:21 +0700",
+    "ts": 1796199321000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "มาสเตอร์การ์ดจับมือธนาคารกรุงไทยต่อยอด Agentic Commerce ด้วยการชำระเงินผ่านบัญชีธนาคาร",
+    "link": "https://www.thaipr.net/finance/3784885",
+    "pubDate": "Wed, 02 Dec 2026 15:13:49 +0700",
+    "ts": 1796199229000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "อ.พรายพล ห่วงค่าไฟ 2 อัตรา ต้นทุนเอกชนเพิ่มสุดท้ายผลักภาระปชช. แนะรัฐใช้งบอุดหนุนตรง",
+    "link": "https://www.matichon.co.th/economy/news_5999535",
+    "pubDate": "Wed, 02 Dec 2026 08:12:31 +0000",
+    "ts": 1796199151000,
+    "source": "มติชน"
+  },
+  {
+    "title": "ยูโอบี เผยผลสำรวจธุรกิจไทยมีมุมมองดีขึ้น กังวลความเสี่ยงภูมิรัฐศาสตร์ มองโอกาสโตต่างประเทศ",
+    "link": "https://www.prachachat.net/finance/news-2105852",
+    "pubDate": "Wed, 02 Dec 2026 08:11:09 +0000",
+    "ts": 1796199069000,
+    "source": "Prachachat"
+  },
+  {
+    "title": "ชุดไทยฟีเวอร์ปลุกเศรษฐกิจ คาดเงินธุรกิจเกี่ยวเนื่องสะพัด 1-2 หมื่นล้าน",
+    "link": "https://www.thaipbs.or.th/news/content/573670",
+    "pubDate": "Wed, 2 Dec 2026 15:06:06 +0700",
+    "ts": 1796198766000,
+    "source": "Thai PBS (เศรษฐกิจ)"
+  },
+  {
+    "title": "‘เจนเซ่น’ ยอมรับแล้ว! ชิป NVIDIA หลุดเข้า ‘จีน’ จริง สภาจี้ ‘รัฐบาลสหรัฐฯ’ ปล่อยผ่านมาได้ไง?",
+    "link": "https://brandinside.asia/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china/",
+    "pubDate": "Wed, 02 Dec 2026 08:05:32 +0000",
+    "ts": 1796198732000,
+    "source": "Brand Inside"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นจีน: เซี่ยงไฮ้คอมโพสิตปิดบวก 0.4% จับตา PMI ภาคบริการ",
+    "link": "https://www.infoquest.co.th/2026/688830",
+    "pubDate": "Wed, 02 Dec 2026 08:05:21 +0000",
+    "ts": 1796198721000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นจีน: เซี่ยงไฮ้คอมโพสิตปิดบวก 0.4% จับตา PMI ภาคบริการ",
+    "link": "https://www.ryt9.com/s/iq/12860981",
+    "pubDate": "Wed, 02 Dec 2026 15:05:21 +0700",
+    "ts": 1796198721000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "PRTR โชว์ศักยภาพ Total HR Solutions  ในงาน JUMP+ Investor Day 2026 ชูโอกาสเติบโตระยะยาว",
+    "link": "https://www.share2trade.com/news/61891/prtr-%E0%B9%82%E0%B8%8A%E0%B8%A7%E0%B9%8C%E0%B8%A8%E0%B8%B1%E0%B8%81%E0%B8%A2%E0%B8%A0%E0%B8%B2%E0%B8%9E-total-hr-solutions-%E0%B9%83%E0%B8%99%E0%B8%87%E0%B8%B2%E0%B8%99-jump-investor-day-2026-%E0%B8%8A%E0%B8%B9%E0%B9%82%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%AA%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%9A%E0%B9%82%E0%B8%95%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B0%E0%B8%A2%E0%B8%B2%E0%B8%A7",
+    "pubDate": "Wed, 02 Dec 2026 15:05:18 +0700",
+    "ts": 1796198718000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "APCO โชว์งบ Q3/69 รายได้รวม 41.57 ล้านบาท เจาะตลาด Brain Health เร่งขยายธุรกิจทั้งในและต่างประเทศ",
+    "link": "https://www.share2trade.com/news/61890/apco-%E0%B9%82%E0%B8%8A%E0%B8%A7%E0%B9%8C%E0%B8%87%E0%B8%9A-q3-69-%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%A3%E0%B8%A7%E0%B8%A1-4157-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B9%80%E0%B8%88%E0%B8%B2%E0%B8%B0%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94-brain-health-%E0%B9%80%E0%B8%A3%E0%B9%88%E0%B8%87%E0%B8%82%E0%B8%A2%E0%B8%B2%E0%B8%A2%E0%B8%98%E0%B8%B8%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%97%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%83%E0%B8%99%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%95%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8",
+    "pubDate": "Wed, 02 Dec 2026 15:03:04 +0700",
+    "ts": 1796198584000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "บิทคับ แคปปิตอล กรุ๊ป จัดงาน The Bangkok Banquet เปิดเวทีเตรียมความพร้อม Stablecoin ตั้งเป้าไทยสู่ผู้นำการเงินของภูมิภาค",
+    "link": "https://www.thaipr.net/finance/3784864",
+    "pubDate": "Wed, 02 Dec 2026 15:01:24 +0700",
+    "ts": 1796198484000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "โอสถสภา Go Live ระบบ SAP S/4HANA ยกระดับ Digital Core รับการเติบโตระยะยาว",
+    "link": "https://hoonsmart.com/archives/451746",
+    "pubDate": "Wed, 02 Dec 2026 08:01:04 +0000",
+    "ts": 1796198464000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "เอกนิติ จับมือแบงก์รัฐ ARI-AMC ต่อยอดปิดหนี้ไว ไปต่อได้ หนุนแก้หนี้รวม 1.2 ล้านบัญชี",
+    "link": "https://www.prachachat.net/finance/news-2105837",
+    "pubDate": "Wed, 02 Dec 2026 07:57:29 +0000",
+    "ts": 1796198249000,
+    "source": "Prachachat"
+  },
+  {
     "title": "efin Review : เปิดแนวคิดลงทุนสุดอมตะของ “วอร์เรน บัฟเฟตต์”",
     "link": "https://www.efinancethai.com/efinReview/warren-edward-buffett",
     "pubDate": "2026-12-02 14:57:00",
     "ts": 1796198220000,
     "source": "EFIN"
+  },
+  {
+    "title": "“เมืองไทยประกันชีวิต” ยกระดับบริการสุขภาพ  เชื่อมระบบเคลมรพ.เครือข่ายไร้รอยต่อ",
+    "link": "https://hoonsmart.com/archives/451740",
+    "pubDate": "Wed, 02 Dec 2026 07:53:53 +0000",
+    "ts": 1796198033000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "TIDLOR นำนอนแบงก์ร่วง ธปท.คุมเข้ม บอนด์ยีลด์ทะลุ 5% กำไร Q4 แผ่ว เฟดจ่อขยับดอก",
+    "link": "https://hoonsmart.com/archives/451724",
+    "pubDate": "Wed, 02 Dec 2026 07:53:13 +0000",
+    "ts": 1796197993000,
+    "source": "HOONSMART"
   },
   {
     "title": "ภาวะตลาดหุ้นโตเกียว: นิกเกอิปิดบวก 276.88 จุด บวก 5 วันติด คลายกังวลมูลค่าหุ้น AI",
@@ -90,6 +677,13 @@
     "pubDate": "Wed, 02 Dec 2026 07:38:35 +0000",
     "ts": 1796197115000,
     "source": "Prachachat"
+  },
+  {
+    "title": "ซัมซุงแต่งตั้ง ‘สิทธิโชค นพชินบุต’ นั่งเก้าอี้ประธานบริษัท ไทยซัมซุง อิเลคโทรนิคส์ นับเป็ประธานบริษัทชาวไทยคนแรก ประกาศดึงนวัตกรรมยกระดับชีวิตผู้บริโภค",
+    "link": "https://thestandard.co/sitthichoke-nopchinabutr-president-thai-samsung/",
+    "pubDate": "Wed, 02 Dec 2026 07:37:54 +0000",
+    "ts": 1796197074000,
+    "source": "Standard Wealth"
   },
   {
     "title": "“สรรพากร” คุมเข้มภาษีนิติบุคคล ห้ามนำสินบนหักรายจ่าย-หนุนเข้าสมาชิก OECD ปี 71",
@@ -315,6 +909,13 @@
     "pubDate": "Wed, 02 Dec 2026 13:21:54 +0700",
     "ts": 1796192514000,
     "source": "Share2Trade"
+  },
+  {
+    "title": "บลจ.กสิกรไทยมองหุ้นเทคโนโลยีเอเชียเด่น เปิดตัว K-ATECHUH รับจังหวะตลาดปรับฐาน",
+    "link": "https://hoonsmart.com/archives/451731",
+    "pubDate": "Wed, 02 Dec 2026 06:21:04 +0000",
+    "ts": 1796192464000,
+    "source": "HOONSMART"
   },
   {
     "title": "“เอกนิติ” ผุด 3 มาตรการลดพึ่งน้ำมันนำเข้า ชูรถเก่าแลกรถใหม่-จูนเครื่องฟรี คาดเข้าประชุมบอร์ดกลั่นกรองฯ 1-2 วันนี้",
