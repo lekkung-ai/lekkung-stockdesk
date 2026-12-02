@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-01T21:02:06+07:00",
- "as_of": "2026-12-01",
+ "generated_at": "2026-12-02T09:02:28+07:00",
+ "as_of": "2026-12-02",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 38,
-   "fetched_now": 0,
+   "headlines": 39,
+   "fetched_now": 1,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 5
  },
  "counts": {
-  "listing": 16,
+  "listing": 17,
   "board": 13,
   "ro_result": 2,
   "XR": 4,
@@ -965,6 +965,38 @@
    }
   },
   {
+   "id": "LIST:BTS:2026-12-03:108362101",
+   "kind": "listing",
+   "ticker": "BTS",
+   "announce_date": "2026-12-02",
+   "date": "2026-12-03",
+   "source_type": "W",
+   "shares": {
+    "old": 16093803620,
+    "new": 2546,
+    "total": 16093806166,
+    "basis": "actual"
+   },
+   "price": 14.387,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 1.036
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-11-20"
+   ],
+   "par": 4.0,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108362101",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108362101&symbol=BTS",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS021220260800025790T.pdf"
+   }
+  },
+  {
    "id": "XW:KGEN:2026-12-15",
    "kind": "XW",
    "ticker": "KGEN",
@@ -1611,37 +1643,6 @@
    "date": "2026-10-28",
    "reason": "PP allottees do not add up to the new shares"
   },
-  "107207601": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "CAZ",
-   "date": "2026-10-27",
-   "data": {
-    "ticker": "CAZ",
-    "date": "2026-10-28",
-    "source_type": "W",
-    "shares": {
-     "old": 305652339,
-     "new": 3715000,
-     "total": 309367339,
-     "basis": "actual"
-    },
-    "price": 0.8,
-    "prices": null,
-    "ratio": {
-     "a": 1.0,
-     "b": 1.0
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-15",
-     "2026-10-15"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202610/8000NWS271020260800017690T.pdf"
-  },
   "108306601": {
    "status": "ok",
    "kind": "listing",
@@ -1671,6 +1672,36 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS271120260808049280T.pdf"
+  },
+  "108362101": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "BTS",
+   "date": "2026-12-02",
+   "data": {
+    "ticker": "BTS",
+    "date": "2026-12-03",
+    "source_type": "W",
+    "shares": {
+     "old": 16093803620,
+     "new": 2546,
+     "total": 16093806166,
+     "basis": "actual"
+    },
+    "price": 14.387,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 1.036
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-11-20"
+    ],
+    "par": 4.0,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS021220260800025790T.pdf"
   }
  }
 }
