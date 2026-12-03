@@ -1,0 +1,662 @@
+[
+  {
+    "Ticker": "ADD",
+    "Price": 3.66,
+    "Volume": 21330,
+    "Avg50Vol": 15018,
+    "MaxDownVol10D": 13100,
+    "Signal": "PPBP",
+    "History_Days": 710,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "AI",
+    "Price": 3.36,
+    "Volume": 821990,
+    "Avg50Vol": 187838,
+    "MaxDownVol10D": 225300,
+    "Signal": "PPBP",
+    "History_Days": 671,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "ALUCON",
+    "Price": 262.0,
+    "Volume": 707,
+    "Avg50Vol": 478,
+    "MaxDownVol10D": 700,
+    "Signal": "PPBP",
+    "History_Days": 670,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "AMARIN",
+    "Price": 1.62,
+    "Volume": 46210,
+    "Avg50Vol": 10990,
+    "MaxDownVol10D": 25200,
+    "Signal": "PPBP",
+    "History_Days": 669,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "ASIAN",
+    "Price": 6.98,
+    "Volume": 531510,
+    "Avg50Vol": 341632,
+    "MaxDownVol10D": 399400,
+    "Signal": "PPBP",
+    "History_Days": 669,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "ASW",
+    "Price": 7.54,
+    "Volume": 3626508,
+    "Avg50Vol": 250070,
+    "MaxDownVol10D": 3622000,
+    "Signal": "PPBP",
+    "History_Days": 708,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "BPS",
+    "Price": 0.6,
+    "Volume": 1480401,
+    "Avg50Vol": 818308,
+    "MaxDownVol10D": 525100,
+    "Signal": "PPBP",
+    "History_Days": 635,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "CBG",
+    "Price": 61.25,
+    "Volume": 10419082,
+    "Avg50Vol": 4614710,
+    "MaxDownVol10D": 6549300,
+    "Signal": "PPBP",
+    "History_Days": 698,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "CENTEL",
+    "Price": 46.9,
+    "Volume": 5004203,
+    "Avg50Vol": 3126868,
+    "MaxDownVol10D": 4837800,
+    "Signal": "PPBP",
+    "History_Days": 670,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "CITY",
+    "Price": 0.92,
+    "Volume": 116100,
+    "Avg50Vol": 58926,
+    "MaxDownVol10D": 31500,
+    "Signal": "PPBP",
+    "History_Days": 673,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "CPAXT",
+    "Price": 16.3,
+    "Volume": 30362864,
+    "Avg50Vol": 9006500,
+    "MaxDownVol10D": 18127100,
+    "Signal": "PPBP",
+    "History_Days": 520,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "CREDIT",
+    "Price": 25.6,
+    "Volume": 4301317,
+    "Avg50Vol": 1207480,
+    "MaxDownVol10D": 834800,
+    "Signal": "PPBP",
+    "History_Days": 669,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "CWT",
+    "Price": 0.78,
+    "Volume": 1815321,
+    "Avg50Vol": 482710,
+    "MaxDownVol10D": 331100,
+    "Signal": "PPBP",
+    "History_Days": 677,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "DELTA",
+    "Price": 191.0,
+    "Volume": 43537327,
+    "Avg50Vol": 23866816,
+    "MaxDownVol10D": 42049000,
+    "Signal": "PPBP",
+    "History_Days": 680,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "DITTO",
+    "Price": 11.95,
+    "Volume": 1796103,
+    "Avg50Vol": 1015658,
+    "MaxDownVol10D": 1387400,
+    "Signal": "PPBP",
+    "History_Days": 708,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "EMPIRE",
+    "Price": 0.13,
+    "Volume": 69151961,
+    "Avg50Vol": 10033372,
+    "MaxDownVol10D": 55993700,
+    "Signal": "PPBP",
+    "History_Days": 710,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "EURO",
+    "Price": 8.7,
+    "Volume": 423300,
+    "Avg50Vol": 76454,
+    "MaxDownVol10D": 356700,
+    "Signal": "PPBP",
+    "History_Days": 667,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "HFT",
+    "Price": 4.02,
+    "Volume": 66100,
+    "Avg50Vol": 42614,
+    "MaxDownVol10D": 14200,
+    "Signal": "PPBP",
+    "History_Days": 684,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "HUMAN",
+    "Price": 4.82,
+    "Volume": 4237665,
+    "Avg50Vol": 2259204,
+    "MaxDownVol10D": 2569900,
+    "Signal": "PPBP",
+    "History_Days": 709,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "ICHI",
+    "Price": 16.35,
+    "Volume": 26063890,
+    "Avg50Vol": 4814396,
+    "MaxDownVol10D": 7480500,
+    "Signal": "PPBP",
+    "History_Days": 691,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "ITC",
+    "Price": 17.65,
+    "Volume": 9115446,
+    "Avg50Vol": 5550404,
+    "MaxDownVol10D": 8832700,
+    "Signal": "PPBP",
+    "History_Days": 709,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "JR",
+    "Price": 1.79,
+    "Volume": 84100,
+    "Avg50Vol": 48892,
+    "MaxDownVol10D": 46400,
+    "Signal": "PPBP",
+    "History_Days": 708,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "K",
+    "Price": 1.04,
+    "Volume": 202301,
+    "Avg50Vol": 55350,
+    "MaxDownVol10D": 34900,
+    "Signal": "PPBP",
+    "History_Days": 701,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "KC",
+    "Price": 0.02,
+    "Volume": 5180700,
+    "Avg50Vol": 958014,
+    "MaxDownVol10D": 130100,
+    "Signal": "PPBP",
+    "History_Days": 682,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "KCAR",
+    "Price": 4.62,
+    "Volume": 69703,
+    "Avg50Vol": 28626,
+    "MaxDownVol10D": 56700,
+    "Signal": "PPBP",
+    "History_Days": 680,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "KCM",
+    "Price": 0.35,
+    "Volume": 11756336,
+    "Avg50Vol": 141150,
+    "MaxDownVol10D": 60200,
+    "Signal": "PPBP",
+    "History_Days": 691,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "KLINIQ",
+    "Price": 37.9,
+    "Volume": 785941,
+    "Avg50Vol": 423406,
+    "MaxDownVol10D": 688500,
+    "Signal": "PPBP",
+    "History_Days": 713,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "KWM",
+    "Price": 0.69,
+    "Volume": 406600,
+    "Avg50Vol": 96152,
+    "MaxDownVol10D": 104400,
+    "Signal": "PPBP",
+    "History_Days": 708,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "MAJOR",
+    "Price": 9.5,
+    "Volume": 3732706,
+    "Avg50Vol": 2185828,
+    "MaxDownVol10D": 2963800,
+    "Signal": "PPBP",
+    "History_Days": 676,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "MATI",
+    "Price": 3.36,
+    "Volume": 1300,
+    "Avg50Vol": 158,
+    "MaxDownVol10D": 0,
+    "Signal": "PPBP",
+    "History_Days": 669,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "MCA",
+    "Price": 1.2,
+    "Volume": 51600,
+    "Avg50Vol": 46074,
+    "MaxDownVol10D": 40200,
+    "Signal": "PPBP",
+    "History_Days": 713,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "MEDEZE",
+    "Price": 5.88,
+    "Volume": 375601,
+    "Avg50Vol": 323218,
+    "MaxDownVol10D": 345700,
+    "Signal": "PPBP",
+    "History_Days": 517,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "MRDIYT",
+    "Price": 9.08,
+    "Volume": 7276844,
+    "Avg50Vol": 4856540,
+    "MaxDownVol10D": 3209900,
+    "Signal": "PPBP",
+    "History_Days": 262,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "NETBAY",
+    "Price": 9.94,
+    "Volume": 227459,
+    "Avg50Vol": 201220,
+    "MaxDownVol10D": 127600,
+    "Signal": "PPBP",
+    "History_Days": 704,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "NSL",
+    "Price": 23.0,
+    "Volume": 446318,
+    "Avg50Vol": 376140,
+    "MaxDownVol10D": 374600,
+    "Signal": "PPBP",
+    "History_Days": 710,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "NTSC",
+    "Price": 7.1,
+    "Volume": 63800,
+    "Avg50Vol": 44764,
+    "MaxDownVol10D": 57000,
+    "Signal": "PPBP",
+    "History_Days": 720,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "ONSENS",
+    "Price": 0.69,
+    "Volume": 1001000,
+    "Avg50Vol": 324976,
+    "MaxDownVol10D": 339300,
+    "Signal": "PPBP",
+    "History_Days": 280,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "OSP",
+    "Price": 21.0,
+    "Volume": 23862030,
+    "Avg50Vol": 12665460,
+    "MaxDownVol10D": 12336300,
+    "Signal": "PPBP",
+    "History_Days": 707,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PHOL",
+    "Price": 3.4,
+    "Volume": 345147,
+    "Avg50Vol": 106298,
+    "MaxDownVol10D": 307800,
+    "Signal": "PPBP",
+    "History_Days": 691,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PK",
+    "Price": 0.43,
+    "Volume": 780000,
+    "Avg50Vol": 406300,
+    "MaxDownVol10D": 227000,
+    "Signal": "PPBP",
+    "History_Days": 668,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PLANET",
+    "Price": 0.35,
+    "Volume": 834200,
+    "Avg50Vol": 777200,
+    "MaxDownVol10D": 831400,
+    "Signal": "PPBP",
+    "History_Days": 693,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PLAT",
+    "Price": 1.68,
+    "Volume": 6148463,
+    "Avg50Vol": 1552318,
+    "MaxDownVol10D": 2395300,
+    "Signal": "PPBP",
+    "History_Days": 699,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PPPM",
+    "Price": 0.31,
+    "Volume": 805000,
+    "Avg50Vol": 543772,
+    "MaxDownVol10D": 246800,
+    "Signal": "PPBP",
+    "History_Days": 668,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PRI",
+    "Price": 3.14,
+    "Volume": 1201300,
+    "Avg50Vol": 125584,
+    "MaxDownVol10D": 327600,
+    "Signal": "PPBP",
+    "History_Days": 709,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PRIME",
+    "Price": 0.05,
+    "Volume": 1194901,
+    "Avg50Vol": 778208,
+    "MaxDownVol10D": 1169600,
+    "Signal": "PPBP",
+    "History_Days": 687,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PROEN",
+    "Price": 0.75,
+    "Volume": 16702703,
+    "Avg50Vol": 1178100,
+    "MaxDownVol10D": 5921700,
+    "Signal": "PPBP",
+    "History_Days": 708,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "PSL",
+    "Price": 9.06,
+    "Volume": 8242261,
+    "Avg50Vol": 7969816,
+    "MaxDownVol10D": 4445000,
+    "Signal": "PPBP",
+    "History_Days": 675,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "SA",
+    "Price": 6.9,
+    "Volume": 23900,
+    "Avg50Vol": 14916,
+    "MaxDownVol10D": 6400,
+    "Signal": "PPBP",
+    "History_Days": 709,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "SANKO",
+    "Price": 1.0,
+    "Volume": 911300,
+    "Avg50Vol": 786606,
+    "MaxDownVol10D": 181500,
+    "Signal": "PPBP",
+    "History_Days": 689,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "SAPPE",
+    "Price": 31.7,
+    "Volume": 774515,
+    "Avg50Vol": 292654,
+    "MaxDownVol10D": 393200,
+    "Signal": "PPBP",
+    "History_Days": 696,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "SAT",
+    "Price": 16.95,
+    "Volume": 1600220,
+    "Avg50Vol": 699492,
+    "MaxDownVol10D": 1528500,
+    "Signal": "PPBP",
+    "History_Days": 671,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "SIMAT",
+    "Price": 1.43,
+    "Volume": 7726400,
+    "Avg50Vol": 1838240,
+    "MaxDownVol10D": 2633100,
+    "Signal": "PPBP",
+    "History_Days": 678,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "SMD100",
+    "Price": 1.55,
+    "Volume": 91206,
+    "Avg50Vol": 77566,
+    "MaxDownVol10D": 90000,
+    "Signal": "PPBP",
+    "History_Days": 710,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "SUTHA",
+    "Price": 3.3,
+    "Volume": 26800,
+    "Avg50Vol": 6332,
+    "MaxDownVol10D": 12000,
+    "Signal": "PPBP",
+    "History_Days": 691,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TEAMG",
+    "Price": 2.72,
+    "Volume": 1945262,
+    "Avg50Vol": 1029982,
+    "MaxDownVol10D": 741700,
+    "Signal": "PPBP",
+    "History_Days": 705,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TH",
+    "Price": 0.41,
+    "Volume": 5562335,
+    "Avg50Vol": 687278,
+    "MaxDownVol10D": 947000,
+    "Signal": "PPBP",
+    "History_Days": 666,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TIPH",
+    "Price": 24.5,
+    "Volume": 368534,
+    "Avg50Vol": 337198,
+    "MaxDownVol10D": 367800,
+    "Signal": "PPBP",
+    "History_Days": 708,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TKC",
+    "Price": 8.02,
+    "Volume": 64334,
+    "Avg50Vol": 26772,
+    "MaxDownVol10D": 27000,
+    "Signal": "PPBP",
+    "History_Days": 709,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TMAN",
+    "Price": 10.5,
+    "Volume": 334514,
+    "Avg50Vol": 212402,
+    "MaxDownVol10D": 149400,
+    "Signal": "PPBP",
+    "History_Days": 512,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TRV",
+    "Price": 1.44,
+    "Volume": 42800,
+    "Avg50Vol": 1952,
+    "MaxDownVol10D": 6300,
+    "Signal": "PPBP",
+    "History_Days": 704,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TTA",
+    "Price": 4.98,
+    "Volume": 3758661,
+    "Avg50Vol": 2840262,
+    "MaxDownVol10D": 3690600,
+    "Signal": "PPBP",
+    "History_Days": 667,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TU",
+    "Price": 13.75,
+    "Volume": 28366862,
+    "Avg50Vol": 16997708,
+    "MaxDownVol10D": 20705400,
+    "Signal": "PPBP",
+    "History_Days": 661,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TURTLE",
+    "Price": 2.26,
+    "Volume": 18000,
+    "Avg50Vol": 114,
+    "MaxDownVol10D": 1900,
+    "Signal": "PPBP",
+    "History_Days": 671,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "TVH",
+    "Price": 10.3,
+    "Volume": 64902,
+    "Avg50Vol": 54884,
+    "MaxDownVol10D": 62900,
+    "Signal": "PPBP",
+    "History_Days": 710,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "WPH",
+    "Price": 6.14,
+    "Volume": 748871,
+    "Avg50Vol": 229942,
+    "MaxDownVol10D": 500100,
+    "Signal": "PPBP",
+    "History_Days": 718,
+    "Is_New_Listing": false
+  },
+  {
+    "Ticker": "YUASA",
+    "Price": 15.05,
+    "Volume": 58302,
+    "Avg50Vol": 31548,
+    "MaxDownVol10D": 19100,
+    "Signal": "PPBP",
+    "History_Days": 666,
+    "Is_New_Listing": false
+  }
+]
