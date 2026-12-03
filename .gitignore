@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# build-time summaries of data/history (scripts/build-history-summary.mjs)
+/data/generated/
+
 # next.js
 /.next/
 /out/

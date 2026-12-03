@@ -1,11 +1,14 @@
-// ตัวโหลดข้อมูลสถานะการจดทะเบียน (server เท่านั้น — อ่านไฟล์ตอน request ผ่าน fs)
-// data/history/**, public/data/history/** อยู่ใน outputFileTracingIncludes ของ next.config.ts แล้ว
+// ตัวโหลดข้อมูลสถานะการจดทะเบียน (server เท่านั้น)
+// ประวัติ universe_changes + ข่าว SET ทุกวัน อ่านจากไฟล์สรุป data/generated/listing_status_inputs.json
+// (scripts/build-history-summary.mjs สร้างตอน prebuild) — ห้ามอ่าน data/history/ ตรง ๆ ตอน request:
+// Turbopack จะลากทั้งโฟลเดอร์ (~250 MB) เข้า function แล้ว Vercel deploy ล้ม (2026-12-01)
 import fs from 'fs';
 import path from 'path';
 import rawSectorMap from '@/data/scans/sector_map.json';
 import rawCombined from '@/data/scans/combined.json';
 import rawManual from '@/data/manual_listing_changes.json';
 import { TRADINGVIEW_HEADERS } from '@/lib/tradingview';
+import { readListingStatusInputs } from '@/lib/historySummary/listing';
 import {
   buildListingIndex,
   getListingStatus,
@@ -18,10 +21,7 @@ import {
   type UniverseSnapshot,
 } from '@/lib/listingStatus';
 
-const ROOT = process.cwd();
-const SNAPSHOT_DIR = path.join(ROOT, 'data', 'history');
-const LATEST_SNAPSHOT = path.join(ROOT, 'data', 'scans', 'universe_changes.json');
-const NEWS_DIR = path.join(ROOT, 'public', 'data', 'history');
+const LATEST_SNAPSHOT = path.join(process.cwd(), 'data', 'scans', 'universe_changes.json');
 
 function readJson(file: string): unknown {
   try {
@@ -31,46 +31,38 @@ function readJson(file: string): unknown {
   }
 }
 
-function listDateDirs(dir: string): string[] {
-  try {
-    return fs.readdirSync(dir).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
-  } catch {
-    return [];
-  }
-}
-
 function loadSnapshots(): UniverseSnapshot[] {
   const out: UniverseSnapshot[] = [];
-  const add = (raw: unknown, fallbackDate: string | null) => {
-    if (!raw || typeof raw !== 'object') return;
-    const r = raw as Record<string, unknown>;
-    const gen = typeof r.generated_at === 'string' ? r.generated_at.slice(0, 10) : null;
+  const push = (generatedAt: unknown, fallbackDate: string | null, delisted: unknown, added: unknown, renamed: unknown) => {
+    const gen = typeof generatedAt === 'string' ? generatedAt.slice(0, 10) : null;
     const date = gen ?? fallbackDate;
     if (!date) return;
     out.push({
       date,
-      delisted: Array.isArray(r.delisted) ? r.delisted : null,
-      new: Array.isArray(r.new) ? r.new : null,
-      renamed: Array.isArray(r.renamed) ? r.renamed : null,
+      delisted: Array.isArray(delisted) ? delisted : null,
+      new: Array.isArray(added) ? added : null,
+      renamed: Array.isArray(renamed) ? renamed : null,
     });
   };
-  for (const d of listDateDirs(SNAPSHOT_DIR)) add(readJson(path.join(SNAPSHOT_DIR, d, 'universe_changes.json')), d);
-  add(readJson(LATEST_SNAPSHOT), null);
+  // ทุกวันใน data/history/<date>/universe_changes.json (เรียงตามโฟลเดอร์) แล้วตามด้วยไฟล์ล่าสุดใน data/scans
+  for (const s of readListingStatusInputs().snapshots) push(s.generated_at, s.dir, s.delisted, s.new, s.renamed);
+  const latest = readJson(LATEST_SNAPSHOT);
+  if (latest && typeof latest === 'object') {
+    const r = latest as Record<string, unknown>;
+    push(r.generated_at, null, r.delisted, r.new, r.renamed);
+  }
   return out;
 }
 
 function loadNews(): NewsItemLike[] {
-  const out: NewsItemLike[] = [];
-  for (const d of listDateDirs(NEWS_DIR)) {
-    const raw = readJson(path.join(NEWS_DIR, d, 'news.json'));
-    const rows = Array.isArray(raw) ? raw : Array.isArray((raw as { items?: unknown })?.items) ? (raw as { items: unknown[] }).items : [];
-    for (const it of rows as NewsItemLike[]) {
-      if (it && String(it.source ?? '').startsWith('SET')) {
-        out.push({ title: it.title, source: it.source, tickerHint: it.tickerHint, ts: it.ts, pubDate: it.pubDate });
-      }
-    }
-  }
-  return out;
+  // ข่าวที่ source ขึ้นต้นด้วย SET ของทุกวันใน public/data/history/<date>/news.json (ตัดเหลือ 5 ฟิลด์แล้ว)
+  return readListingStatusInputs().setNews.map(it => ({
+    title: it.title,
+    source: it.source,
+    tickerHint: it.tickerHint,
+    ts: it.ts,
+    pubDate: it.pubDate,
+  })) as NewsItemLike[];
 }
 
 function listedTickers(): string[] {

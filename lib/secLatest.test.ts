@@ -2,7 +2,19 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { findLatestSecDay, hasRealRows } from './secLatest';
+import { findLatestSecDay as findLatestIn, hasRealRows } from './secLatest';
+
+// Same shape scripts/build-history-summary.mjs writes (date folders + parsed files, corrupt = absent),
+// built from a temp folder so the cases below still read like the real data/history layout.
+function findLatestSecDay(historyDir: string, fname: string, emptyCol: string, todayISO: string, maxDays?: number) {
+  let dirs: string[] = [];
+  try { dirs = fs.readdirSync(historyDir).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort(); } catch { dirs = []; }
+  const days: Record<string, unknown> = {};
+  for (const d of dirs) {
+    try { const v = JSON.parse(fs.readFileSync(path.join(historyDir, d, fname), 'utf-8')); if (v != null) days[d] = v; } catch { /* missing / corrupt */ }
+  }
+  return findLatestIn({ dirs, days }, emptyCol, todayISO, maxDays);
+}
 
 const EMPTY = { rows: [{ 'ชื่อบริษัท': 'ไม่พบข้อมูล' }] };
 const REAL = { rows: [{ 'ชื่อบริษัท': 'X (ABC)' }] };

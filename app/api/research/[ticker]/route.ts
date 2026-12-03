@@ -1,6 +1,4 @@
 import type { NextRequest } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import {
   type Feed,
   type FeedItem,
@@ -12,6 +10,7 @@ import {
 import rawIaaResearch from '@/data/scans/research_iaa.json';
 import { IAA_SOURCE_NAME } from '@/lib/researchRating';
 import { settleExceptStragglers } from '@/lib/serverMemo';
+import { archivedResearchDay } from '@/lib/historySummary/research';
 
 // Broker-research feeds — probed 2026-07-12. Both are WordPress category
 // feeds (same /feed pattern as the general news route), containing actual
@@ -41,23 +40,17 @@ const FEED_TIMEOUT_MS = 12000;
 const LIVE_REVALIDATE_SEC = 60; // same reasoning as the news route - share one upstream fetch per minute instead of hitting Kaohoon on every page view
 const GENERAL_TOKENS = new Set(['ALL', 'GENERAL', '_']);
 
-// Daily snapshots written by scripts/save_research.py, same layout/reasoning
-// as app/api/news/[ticker]/route.ts's loadHistoricalItems().
+// Daily snapshots written by scripts/save_research.py (public/data/history/<date>/research.json),
+// read from the build-time summary data/generated/research_recent.json (lib/historySummary/) -
+// never from public/data/history/ itself (that traced the whole folder into this function).
 const HISTORY_DAYS = 7;
-const HISTORY_DIR = path.join(process.cwd(), 'public', 'data', 'history');
 
 function loadHistoricalResearch(): FeedItem[] {
   const items: FeedItem[] = [];
   const now = Date.now();
   for (let i = 0; i < HISTORY_DAYS; i++) {
-    const date = new Date(now - i * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-    const filePath = path.join(HISTORY_DIR, date, 'research.json');
-    try {
-      const raw = fs.readFileSync(filePath, 'utf-8');
-      items.push(...(JSON.parse(raw) as FeedItem[]));
-    } catch {
-      // no snapshot for this day yet — not an error, just nothing to add
-    }
+    // no snapshot for this day yet -> [] (not an error, just nothing to add)
+    items.push(...archivedResearchDay<FeedItem>(i, now));
   }
   return items;
 }

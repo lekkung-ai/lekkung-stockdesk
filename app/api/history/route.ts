@@ -1,15 +1,12 @@
-import fs from 'fs';
-import path from 'path';
+import { readHistoryIndex } from '@/lib/historySummary/historyIndex';
 
+// data/history/index.json, copied into the build-time summary data/generated/history_index.json
+// (no request-time reads under data/history/ - see lib/historySummary/).
 export async function GET() {
-  const indexPath = path.join(process.cwd(), 'data', 'history', 'index.json');
-  try {
-    const dates: string[] = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
-    return Response.json(
-      { dates: [...dates].sort().reverse() },
-      { headers: { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=60' } }
-    );
-  } catch {
-    return Response.json({ dates: [] });
-  }
+  const dates = readHistoryIndex();
+  if (dates.length === 0) return Response.json({ dates: [] });
+  return Response.json(
+    { dates: [...dates].sort().reverse() },
+    { headers: { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=60' } }
+  );
 }

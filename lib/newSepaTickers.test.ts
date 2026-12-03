@@ -2,7 +2,23 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { getNewSepaTickers, previousTradingDay } from './newSepaTickers';
+import { getNewSepaTickers as getNewSepaFrom, previousTradingDay, type SepaHistorySource } from './newSepaTickers';
+
+// The temp folder mimics data/history/; the source reads it the way scripts/build-history-summary.mjs
+// summarises it (index.json + Ticker list of each <date>/sepa.json, missing/not-array = null).
+function dirSource(dir: string): SepaHistorySource {
+  const read = (rel: string): unknown => { try { return JSON.parse(fs.readFileSync(path.join(dir, rel), 'utf-8')); } catch { return undefined; } };
+  return {
+    indexDates: () => read('index.json'),
+    sepaTickersOn: date => {
+      const raw = read(path.join(date, 'sepa.json'));
+      if (!Array.isArray(raw)) return null;
+      return raw.map(r => (r && typeof r === 'object' ? (r as { Ticker?: unknown }).Ticker : null))
+        .filter((t): t is string => typeof t === 'string' && t !== '');
+    },
+  };
+}
+const getNewSepaTickers = (today: string[], scanDate: string | null, dir: string) => getNewSepaFrom(today, scanDate, dirSource(dir));
 
 describe('previousTradingDay', () => {
   it('skips weekends and SET holidays', () => {

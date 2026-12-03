@@ -1,6 +1,4 @@
 import type { NextRequest } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import {
   enumerateDaysISO,
   getCachedSecDay,
@@ -11,6 +9,7 @@ import {
   todayISOBangkok,
 } from '@/lib/secScrape';
 import { findLatestSecDay } from '@/lib/secLatest';
+import { readSecSnapshots } from '@/lib/historySummary/sec';
 
 export const maxDuration = 60;
 
@@ -32,15 +31,12 @@ interface StaticDayPayload {
   dateBasis?: string;
 }
 
-function readStaticDay(date: string, fname: string): StaticDayPayload | null {
-  try {
-    const p = path.join(process.cwd(), 'data', 'history', date, fname);
-    if (fs.existsSync(p)) {
-      const d = JSON.parse(fs.readFileSync(p, 'utf-8'));
-      if (Array.isArray(d?.rows)) return d;
-    }
-  } catch {}
-  return null;
+// Dated snapshot (data/history/<date>/r59.json) from the build-time summary
+// data/generated/sec_r59.json - never data/history/ itself at request time (that traced the whole
+// ~250 MB folder into this function).
+function readStaticDay(date: string): StaticDayPayload | null {
+  const d = readSecSnapshots('r59').days[date] as StaticDayPayload | undefined;
+  return d && Array.isArray(d.rows) ? d : null;
 }
 
 function buildFields(secDateStr: string) {
@@ -82,7 +78,7 @@ async function buildPayload(fromISO: string, toISO: string) {
   let anyParseFailure = false;
 
   for (const dayISO of days) {
-    const staticDay = readStaticDay(dayISO, 'r59.json');
+    const staticDay = readStaticDay(dayISO);
     let dayRows: Record<string, string>[] = [];
 
     if (staticDay) {
@@ -147,7 +143,7 @@ export async function GET(req: NextRequest) {
   // falls back to its normal ?date= request for today.
   if (req.nextUrl.searchParams.get('latest') === '1') {
     const today = todayISOBangkok();
-    const r = findLatestSecDay(path.join(process.cwd(), 'data', 'history'), 'r59.json', 'ชื่อบริษัท', today);
+    const r = findLatestSecDay(readSecSnapshots('r59'), 'ชื่อบริษัท', today);
     let day: Awaited<ReturnType<typeof buildPayload>> | null = null;
     if (r.latest && req.nextUrl.searchParams.get('include') === 'day') {
       try { day = await buildPayload(r.latest, r.latest); } catch { day = null; }

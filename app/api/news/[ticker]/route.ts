@@ -1,6 +1,4 @@
 import type { NextRequest } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import {
   type Feed,
   type FeedItem as NewsItem,
@@ -15,6 +13,7 @@ import { fetchEfinanceThai } from '@/lib/efinanceThai';
 import { fetchSetNews } from '@/lib/setNews';
 import { createMemo, memoized, settleExceptStragglers } from '@/lib/serverMemo';
 import { bangkokDateKey } from '@/lib/utils';
+import { archivedNewsDay } from '@/lib/historySummary/news';
 
 // Every feed is attempted in parallel; fetchFeed() logs whether each URL actually
 // works (see console output). A failing feed is skipped, not fatal.
@@ -164,10 +163,10 @@ function getSentiment(text: string): 'pos' | 'neg' | 'neu' {
   return 'neu';
 }
 
-// Daily snapshots written by scripts/save_news.py, same layout as Big Lot's
-// public/data/history/<date>/biglot.json. Read at request time (not a static
-// import) so new days show up without a redeploy — the batch script commits
-// straight into public/, which the running server can already see on disk.
+// Daily snapshots written by scripts/save_news.py (public/data/history/<date>/news.json), read
+// from the build-time summary data/generated/news_recent.json (lib/historySummary/) - never
+// from public/data/history/ itself: that dynamic read traced the whole folder into this function.
+// Every data push redeploys, so the summary is as fresh as the folder was.
 const HISTORY_DAYS = 7; // matches the news page's date-picker min range
 // SET disclosures only. A quiet stock can go weeks without filing anything
 // (ZIGA's last one before 2026-08-21 was 2026-08-11), so a 7-day archive gives
@@ -179,22 +178,14 @@ const HISTORY_DAYS = 7; // matches the news page's date-picker min range
 // RSS/general sources: two-month-old general news adds no value and would
 // bloat the /api/news/ALL payload.
 const SET_HISTORY_DAYS = 60;
-const HISTORY_DIR = path.join(process.cwd(), 'public', 'data', 'history');
 const SET_SOURCE = 'SET (ตลาดหลักทรัพย์)';
 
 let historicalCache: { data: NewsItem[]; timestamp: number } | null = null;
 let setHistoricalCache: { data: NewsItem[]; timestamp: number } | null = null;
 
-function readDayItems(daysAgo: number, now: number): NewsItem[] {
-  const date = new Date(now - daysAgo * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-  const filePath = path.join(HISTORY_DIR, date, 'news.json');
-  try {
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    return JSON.parse(raw) as NewsItem[];
-  } catch {
-    // no snapshot for this day yet — not an error, just nothing to add
-    return [];
-  }
+// no snapshot for that day -> [] (not an error, just nothing to add)
+function readDayItems(daysAgo: number, now: number, setOnly = false): NewsItem[] {
+  return archivedNewsDay<NewsItem>(daysAgo, now, setOnly);
 }
 
 function loadHistoricalItems(): NewsItem[] {
@@ -223,7 +214,7 @@ function loadSetHistoricalItems(): NewsItem[] {
   const items: NewsItem[] = [];
   const seen = new Set<string>();
   for (let i = 0; i < SET_HISTORY_DAYS; i++) {
-    for (const item of readDayItems(i, now)) {
+    for (const item of readDayItems(i, now, true)) {
       if (item.source !== SET_SOURCE) continue;
       const key = normalizeUrl(item.link ?? '');
       if (!key || seen.has(key)) continue;
