@@ -91,7 +91,7 @@ function KnowledgeInner() {
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-4 items-start">
         <KnowledgeChart
           shape={pattern.shape} markers={pattern.markers} zones={pattern.zones}
-          {...(rsPattern ? { lines: rsPattern.rs.lines, legend: rsPattern.rs.legend, readable: true } : {})}
+          {...(rsPattern ? { lines: rsPattern.rs.lines, legend: rsPattern.rs.legend, readable: true, showEma: false } : {})}
         />
 
         {rsPattern ? <KnowledgeRsCard pattern={rsPattern} /> : (

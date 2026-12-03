@@ -2,18 +2,19 @@
 
 import { useSyncExternalStore } from 'react';
 import { formatThaiDate } from '@/lib/utils';
-import { freshnessCutoffMs } from '@/components/StaleDataBanner';
+import { isScanStale, scanDateOf } from '@/lib/staleScan';
 
 // Small "last updated" label for a data file's generated_at. Turns orange with
-// "ข้อมูลไม่อัปเดต" once the data is older than one business day — same cutoff
-// as StaleDataBanner, so a frozen pipeline can't hide behind a fixed "today" label.
+// "ข้อมูลไม่อัปเดต" when the data is older than the expected scan day — the same rule as
+// the site-wide bar (lib/staleScan.ts: latest SET trading day after 18:45 ICT, else the
+// trading day before; SET holidays skipped), so a frozen pipeline can't hide behind a fixed "today" label.
 
 const noopSubscribe = () => () => {};
 
 function isStale(generatedAt: string | null | undefined): boolean {
-  if (!generatedAt) return true;
-  const ms = new Date(generatedAt).getTime();
-  return Number.isNaN(ms) || ms < freshnessCutoffMs(Date.now());
+  // ไม่มีค่า / อ่านไม่ได้ = ค้าง (เหมือนเดิม) · นอกนั้นใช้กฎเดียวกับ StaleScanBar
+  if (!scanDateOf(generatedAt)) return true;
+  return isScanStale(generatedAt, Date.now());
 }
 
 export default function DataUpdatedBadge({ generatedAt }: { generatedAt: string | null | undefined }) {

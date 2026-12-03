@@ -25,6 +25,7 @@ export default function KnowledgeChart({
   lines,
   legend,
   readable = false,
+  showEma = true,
 }: {
   shape: ShapeConfig;
   markers: MarkerConfig[];
@@ -34,6 +35,7 @@ export default function KnowledgeChart({
   lines?: { color: string; data: number[]; dashed?: boolean }[];
   legend?: { color: string; label: string; dashed?: boolean }[];
   readable?: boolean; // แท็บใหม่ (RS Leaders / Martin Luk): ข้อความไทยในกราฟ ≥ 12px · แท็บเดิมไม่ส่ง = ขนาดเดิม
+  showEma?: boolean; // false = ไม่วาดเส้น EMA50/EMA200 และไม่มีป้าย (แท็บ RS Leaders / Martin Luk) · แท็บเดิมไม่ส่ง = มีเหมือนเดิม
 }) {
   const tiny = readable ? 'text-[12px]' : 'text-[10px]';
   const zoneTiny = readable ? 'text-[12px]' : 'text-[9px]';
@@ -83,11 +85,11 @@ export default function KnowledgeChart({
     });
     candles.setData(bars);
 
-    const ema50 = calcEMA(bars, 50);
+    const ema50 = showEma ? calcEMA(bars, 50) : [];
     if (ema50.length) {
       chart.addSeries(LineSeries, { color: '#EF9F27', lineWidth: 1, lastValueVisible: false, priceLineVisible: false }).setData(ema50);
     }
-    const ema200 = calcEMA(bars, 200);
+    const ema200 = showEma ? calcEMA(bars, 200) : [];
     if (ema200.length) {
       chart.addSeries(LineSeries, { color: '#AA00FF', lineWidth: 1, lastValueVisible: false, priceLineVisible: false }).setData(ema200);
     }
@@ -153,19 +155,23 @@ export default function KnowledgeChart({
     ro.observe(containerRef.current);
 
     return () => { ro.disconnect(); chart.remove(); chartRef.current = null; };
-  }, [shape, markers, zones, height, lines]);
+  }, [shape, markers, zones, height, lines, showEma]);
 
   return (
     <div className="bg-[#13161e] border border-white/[0.07] rounded-xl overflow-hidden">
       <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.06] flex-wrap">
-        <div className="flex items-center gap-1.5">
-          <div className="w-3 h-0.5 rounded-full" style={{ background: '#EF9F27' }} />
-          <span className="text-[10px] text-white/30">EMA50</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-3 h-0.5 rounded-full" style={{ background: '#AA00FF' }} />
-          <span className="text-[10px] text-white/30">EMA200</span>
-        </div>
+        {showEma && (
+          <>
+            <div className="flex items-center gap-1.5">
+              <div className="w-3 h-0.5 rounded-full" style={{ background: '#EF9F27' }} />
+              <span className="text-[10px] text-white/30">EMA50</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <div className="w-3 h-0.5 rounded-full" style={{ background: '#AA00FF' }} />
+              <span className="text-[10px] text-white/30">EMA200</span>
+            </div>
+          </>
+        )}
         {(legend ?? []).map(l => (
           <div key={l.label} className="flex items-center gap-1.5">
             <div className="w-3 h-0.5 rounded-full" style={{ background: l.color, opacity: l.dashed ? 0.7 : 1 }} />
