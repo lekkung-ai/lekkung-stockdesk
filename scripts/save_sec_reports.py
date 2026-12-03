@@ -4,7 +4,8 @@ the SEC office received / disclosed the filing) and save as static JSON so the
 dashboard can paint instantly, then refresh live in the browser.
 
 Usage:
-    python -X utf8 save_sec_reports.py [YYYY-MM-DD]
+    python -X utf8 save_sec_reports.py [YYYY-MM-DD] [--out-root <tmp dir>]
+    exit 1 when a report could not be fetched (nothing written for it)
 
 Output:
     stockdesk/public/data/sec/r59.json
@@ -202,12 +203,79 @@ def fetch_r246(date_from: str, date_to: str):
     return headers, cleaned_rows
 
 
+# ── Day status (3 states) ─────────────────────────────────────────────────────
+# OK     : fetched, result table found, at least one real filing
+# EMPTY  : fetched, result table found, no filing that day (SEC shows one "ไม่พบข้อมูล" row)
+# FAILED : HTTP error / blocked / result table not found → write nothing, keep the files as they are
+# 2026-11-11..12-03 SEC answered 403 every run; the old code printed "Warning", the workflow added
+# `|| echo`, the job stayed green and no snapshot was written for 17 trading days.
+OK, EMPTY, FAILED = "ok", "empty", "failed"
+EMPTY_MARK = "ไม่พบข้อมูล"
+
+
+def real_rows(rows):
+    return [r for r in rows if isinstance(r, dict) and r and EMPTY_MARK not in r.values()]
+
+
+def fetch_day(fetcher, query_sec_date: str):
+    """-> (status, headers, rows, error). Never raises."""
+    try:
+        headers, rows = fetcher(query_sec_date, query_sec_date)
+    except Exception as e:  # noqa: BLE001
+        return FAILED, [], [], f"{e.__class__.__name__}: {e}"
+    if not headers:
+        return FAILED, [], [], "result table not found in SEC response (layout change or error page)"
+    rows = real_rows(rows)
+    return (OK if rows else EMPTY), headers, rows, None
+
+
+def write_day(stockdesk_dir: str, name: str, status: str, payload: dict, run_date: str):
+    """Writes for OK / EMPTY only - FAILED never reaches here.
+    History: data/history/<run_date>/<name>.json (EMPTY = rows [] + fetched_ok, so a quiet day is
+    distinguishable from a failed one). Current snapshot public/data/sec/<name>.json: only ever the
+    run_date's data; an EMPTY result never replaces a same-day snapshot that already has rows."""
+    out_dir = os.path.join(stockdesk_dir, "public", "data", "sec")
+    os.makedirs(out_dir, exist_ok=True)
+    snap_file = os.path.join(out_dir, f"{name}.json")
+    skip_snapshot = False
+    if status == EMPTY and os.path.exists(snap_file):
+        try:
+            with open(snap_file, "r", encoding="utf-8") as f:
+                prev = json.load(f)
+            if prev.get("date") == run_date and real_rows(prev.get("rows") or []):
+                print(f"    [SEC-GUARD] {name}: 0 rows now, keeping the {len(prev['rows'])}-row snapshot already saved for {run_date}")
+                skip_snapshot = True
+        except Exception:  # noqa: BLE001
+            pass
+    if not skip_snapshot:
+        with open(snap_file, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+        print(f"    {name.upper()}: {len(payload['rows'])} rows -> {snap_file}")
+
+    hist_dir = os.path.join(stockdesk_dir, "data", "history", run_date)
+    hist_file = os.path.join(hist_dir, f"{name}.json")
+    if status == EMPTY and os.path.exists(hist_file):
+        try:
+            with open(hist_file, "r", encoding="utf-8") as f:
+                if real_rows(json.load(f).get("rows") or []):
+                    print(f"    {name.upper()}: history for {run_date} already has rows - not replaced by an empty result")
+                    return
+        except Exception:  # noqa: BLE001
+            pass
+    os.makedirs(hist_dir, exist_ok=True)
+    with open(hist_file, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"    {name.upper()} history -> {hist_file} ({len(payload['rows'])} rows, {status})")
+
+
 # ── Main ────────────────────────────────────────────────────────────────────────
 
-def main():
+def main(argv=None, jobs=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("run_date", nargs="?", default=None, help="advisory date YYYY-MM-DD (default: today)")
-    args = parser.parse_args()
+    parser.add_argument("--out-root", default=None,
+                        help="write public/data/sec + data/history under this dir instead of the repo (testing)")
+    args = parser.parse_args(argv)
 
     # Use UTC so the "date" field matches the client's todayISO()
     # (new Date().toISOString()), keeping the JSON snapshot in sync with the
@@ -221,28 +289,28 @@ def main():
             query_sec_date = dt.strftime("%d/%m/%Y")
         except ValueError:
             print(f"Error: Invalid date format '{run_date}'. Expected YYYY-MM-DD.")
-            sys.exit(1)
+            return 1
     else:
         query_sec_date = now_utc.strftime("%d/%m/%Y")
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    stockdesk_dir = os.path.dirname(script_dir)
-    out_dir = os.path.join(stockdesk_dir, "public", "data", "sec")
-    os.makedirs(out_dir, exist_ok=True)
+    stockdesk_dir = args.out_root or os.path.dirname(script_dir)
 
-    jobs = [
-        ("r59", fetch_r59, "วันที่ สนง.รับเอกสาร"),
-        ("r246", fetch_r246, "วันที่เผยแพร่"),
-    ]
+    if jobs is None:
+        jobs = [
+            ("r59", fetch_r59, "วันที่ สนง.รับเอกสาร"),
+            ("r246", fetch_r246, "วันที่เผยแพร่"),
+        ]
 
+    failed = []
     for name, fetcher, basis in jobs:
         print(f"  Fetching {name} for {run_date} ({query_sec_date})...")
-        try:
-            headers, rows = fetcher(query_sec_date, query_sec_date)
-        except Exception as e:  # noqa: BLE001
-            print(f"    Warning: {name} failed: {e}")
+        status, headers, rows, err = fetch_day(fetcher, query_sec_date)
+        if status == FAILED:
+            failed.append(name)
+            print(f"::warning title=SEC {name} fetch failed::{run_date}: {err} - nothing written, "
+                  f"public/data/sec/{name}.json and data/history keep their previous content")
             continue
-
         payload = {
             "generatedAt": now_utc.isoformat(timespec="seconds"),
             "date": run_date,
@@ -250,39 +318,18 @@ def main():
             "to": run_date,
             "dateBasis": basis,
             "fetchDate": run_date,
+            "fetched_ok": True,
+            "status": status,
             "headers": headers,
             "rows": rows,
         }
+        write_day(stockdesk_dir, name, status, payload, run_date)
 
-        # (1) Snapshot เดิม (คงไว้สำหรับ backward compatibility)
-        snap_file = os.path.join(out_dir, f"{name}.json")
-        skip_snapshot = False
-        if len(rows) == 0 and os.path.exists(snap_file):
-            try:
-                with open(snap_file, "r", encoding="utf-8") as f:
-                    prev = json.load(f)
-                if len(prev.get("rows", [])) > 0 and prev.get("date") == run_date:
-                    print(f"    [SEC-GUARD] Fetch returned 0 rows for {name}, preserving previous {len(prev['rows'])} rows snapshot for {run_date}")
-                    skip_snapshot = True
-            except Exception:
-                pass
-
-        if not skip_snapshot:
-            with open(snap_file, "w", encoding="utf-8") as f:
-                json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-            print(f"    {name.upper()}: {len(rows)} rows -> {snap_file}")
-
-        # (2) History ใหม่
-        if len(rows) == 0:
-            print(f"    {name.upper()}: 0 rows for {run_date} — ไม่เขียน history (วันนี้ไม่มีข้อมูล)")
-        else:
-            hist_dir = os.path.join(stockdesk_dir, "data", "history", run_date)
-            os.makedirs(hist_dir, exist_ok=True)
-            hist_file = os.path.join(hist_dir, f"{name}.json")
-            with open(hist_file, "w", encoding="utf-8") as f:
-                json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-            print(f"    {name.upper()} history -> {hist_file} ({len(rows)} rows)")
+    if failed:
+        print(f"SEC fetch failed for: {', '.join(failed)} (exit 1 - the workflow step is continue-on-error)")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
