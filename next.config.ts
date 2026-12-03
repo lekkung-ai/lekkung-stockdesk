@@ -14,19 +14,21 @@ const nextConfig: NextConfig = {
     // error surfaced anywhere. This is what happened to /earnings:
     // public/data/earnings/ was never added here when that route was built.
     //
-    // Bind each pattern to the routes that really read it, never history
-    // folders under '/*': on 2026-11-20 '/*' carried all of data/history
-    // (~197 MB) + public/data/history (~25 MB) into all 79 functions
-    // (/stock/[ticker] 244 MB of Vercel's 250 MB), so Vercel could not group
-    // routes and the deploy failed with "No more than 12 Serverless Functions".
+    // Bind each pattern to the routes that really read it, never history folders under '/*'.
     // Route keys are globs: '/stock/*' = /stock/[ticker] ('[' is a glob char).
+    //
+    // No route reads data/history/ or public/data/history/ at request time any more: a dynamic
+    // path.join(cwd, 'data', 'history', date, file) made Turbopack trace the whole folder
+    // (/stock/[ticker] 250.96 MB > Vercel's 250 MB, every deploy failed from 2026-12-01).
+    // Routes read small summaries in data/generated/ instead (scripts/build-history-summary.mjs,
+    // run by `npm run build`; readers in lib/historySummary/).
+    // Check with `npm run check:fn-size` after `next build`.
     '/*': [
       './public/data/earnings/**/*',
     ],
     '/stock/*': [
-      // lib/listingStatusData.ts: universe_changes snapshot of every date + SET news of every date
-      './data/history/*/universe_changes.json',
-      './public/data/history/*/news.json',
+      // lib/listingStatusData.ts: universe_changes of every date + SET news of every date (summary)
+      './data/generated/listing_status_inputs.json',
       // lib/sepaChecklistData.ts / lib/kellChecklistData.ts อ่านตอน request (ไฟล์อาจยังไม่มี → การ์ดแบบเดิม)
       './data/scans/sepa_checklist.json',
       './data/scans/kell_checklist.json',
@@ -43,42 +45,26 @@ const nextConfig: NextConfig = {
       './data/scans/nvdr.json',
       './data/scans/sector_rs_history.json',
     ],
-    // lib/listingStatusData.ts (same reads as /stock/*)
-    '/api/listing-status': [
-      './data/history/*/universe_changes.json',
-      './public/data/history/*/news.json',
-    ],
-    // app/api/history: the date index only
-    '/api/history': ['./data/history/index.json'],
-    // daily snapshots read by date (readStaticDay + lib/secLatest findLatestSecDay)
-    '/api/sec/r59': ['./data/history/*/r59.json'],
-    '/api/sec/r246': ['./data/history/*/r246.json'],
-    // last 7 / 60 days of news snapshots, last 7 days of research snapshots
-    '/api/news/*': ['./public/data/history/*/news.json'],
-    '/api/research/*': ['./public/data/history/*/research.json'],
+    // lib/listingStatusData.ts (same summary as /stock/*)
+    '/api/listing-status': ['./data/generated/listing_status_inputs.json'],
+    // app/api/history: copy of data/history/index.json
+    '/api/history': ['./data/generated/history_index.json'],
+    // every dated SEC snapshot (readStaticDay + lib/secLatest findLatestSecDay)
+    '/api/sec/r59': ['./data/generated/sec_r59.json'],
+    '/api/sec/r246': ['./data/generated/sec_r246.json'],
+    // news: last 7 days (all sources) + last 60 days (SET only); research: last 7 days
+    '/api/news/*': ['./data/generated/news_recent.json'],
+    '/api/research/*': ['./data/generated/research_recent.json'],
   },
-  // Turbopack traces fs reads with a dynamic date (path.join(cwd, 'data', 'history', date, file))
-  // as the whole folder. Excludes run after includes, so keep only the file each route reads
-  // (history folders are exactly <dir>/index.json + <dir>/<date>/<file>).
-  // Note: Next joins these with path.join, so on a Windows build the backslashes escape '!(' and
-  // only '*.json' takes effect - the local Windows trace stays big; Vercel (Linux) applies them all.
+  // Safety net: keep both history folders out of every function. Plain globs only - Turbopack
+  // applies these itself and never matched the old extglob '!(file)' patterns (on Linux either),
+  // which is why /stock/[ticker] still carried the whole folder after 223f38e1.
+  // The browser still fetches public/data/history/* as static files; that is not a function.
   outputFileTracingExcludes: {
-    '/stock/*': [
-      './data/history/*.json',
-      './data/history/*/!(universe_changes.json)',
-      './public/data/history/*.json',
-      './public/data/history/*/!(news.json)',
+    '/*': [
+      './data/history/**',
+      './public/data/history/**',
     ],
-    '/api/listing-status': [
-      './data/history/*.json',
-      './data/history/*/!(universe_changes.json)',
-      './public/data/history/*.json',
-      './public/data/history/*/!(news.json)',
-    ],
-    '/api/sec/r59': ['./data/history/*.json', './data/history/*/!(r59.json)'],
-    '/api/sec/r246': ['./data/history/*.json', './data/history/*/!(r246.json)'],
-    '/api/news/*': ['./public/data/history/*.json', './public/data/history/*/!(news.json)'],
-    '/api/research/*': ['./public/data/history/*.json', './public/data/history/*/!(research.json)'],
   },
 };
 
