@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
+import StaleScanBar from './StaleScanBar';
 
 const DESKTOP_OPEN_KEY = 'sidebarDesktopOpen';
 
@@ -50,6 +51,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
+        <StaleScanBar />
         <TopBar onMenuClick={toggleSidebar} sidebarDesktopOpen={desktopOpen} />
         <main id="app-scroll" className="flex-1 overflow-y-auto">{children}</main>
       </div>

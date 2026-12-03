@@ -18,3 +18,14 @@ export function getScanGeneratedAt(scanKey: string): string | null {
 export function hasScanKey(scanKey: string): boolean {
   return scanKey in generatedAtMap;
 }
+
+// generated_at ที่ใหม่สุดในมานิเฟสต์ = รอบสแกนล่าสุดที่ฝังมากับ build (ใช้กับแถบเตือนข้อมูลค้างทุกหน้า)
+export function newestScanGeneratedAt(): string | null {
+  let best: string | null = null;
+  let bestMs = -Infinity;
+  for (const v of Object.values(generatedAtMap)) {
+    const ms = new Date(v).getTime();
+    if (!Number.isNaN(ms) && ms > bestMs) { best = v; bestMs = ms; }
+  }
+  return best;
+}
