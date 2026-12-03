@@ -1,0 +1,65 @@
+name: Build check
+
+# next build + function size + dynamic route count whenever code (not data) changes.
+# The automated data commits (data/**, public/data/**) never match the path filter, so they do not trigger it.
+# Read-only: no push, no commit, no secrets. The build needs no env vars (no .env is read).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'lib/**'
+      - 'components/**'
+      - 'scripts/build-history-summary.mjs'
+      - 'scripts/check-fn-size.mjs'
+      - 'scripts/check-route-count.mjs'
+      - 'next.config.*'
+      - 'package*.json'
+      - 'tsconfig*.json'
+      - '.github/workflows/build-check.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'lib/**'
+      - 'components/**'
+      - 'scripts/build-history-summary.mjs'
+      - 'scripts/check-fn-size.mjs'
+      - 'scripts/check-route-count.mjs'
+      - 'next.config.*'
+      - 'package*.json'
+      - 'tsconfig*.json'
+      - '.github/workflows/build-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build (also writes data/generated summaries)
+        run: set -o pipefail; npm run build 2>&1 | tee build.log
+
+      - name: Function size (warn > 150 MB, fail > 200 MB)
+        run: npm run check:fn-size
+
+      - name: Dynamic route count (max 43)
+        run: node scripts/check-route-count.mjs build.log
