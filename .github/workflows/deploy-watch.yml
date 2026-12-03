@@ -1,0 +1,35 @@
+name: Deploy watch
+
+# Is the Vercel deploy of main healthy? Read-only: reads commit statuses through the GitHub API with
+# the job's own GITHUB_TOKEN, writes nothing to the repo, needs no Vercel token.
+# The job goes red (GitHub e-mails the repo owner) when the newest finished deploy failed, or when
+# there has been no successful deploy for 30 hours. Pending deploys are not counted as failures.
+# 2026-12-01..03: deploys failed for two days and nobody noticed (function over 250 MB).
+on:
+  schedule:
+    # 12:15, 19:30 and 22:30 Bangkok time (UTC+7) -> UTC
+    - cron: '15 5 * * *'
+    - cron: '30 12 * * *'
+    - cron: '30 15 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  statuses: read
+
+jobs:
+  deploy-watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/deploy-watch.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Check Vercel deploy status of main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEPLOY_WATCH_REF: main
+        run: node scripts/deploy-watch.mjs
