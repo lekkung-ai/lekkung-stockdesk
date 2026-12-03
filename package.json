@@ -6,6 +6,7 @@
     "dev": "node scripts/build-history-summary.mjs && next dev",
     "build": "node scripts/build-history-summary.mjs && next build",
     "build:history-summary": "node scripts/build-history-summary.mjs",
+    "check:fn-size": "node scripts/check-fn-size.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run"
