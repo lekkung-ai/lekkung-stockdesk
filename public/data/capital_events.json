@@ -1,107 +1,27 @@
 {
- "generated_at": "2026-12-02T21:02:27+07:00",
- "as_of": "2026-12-02",
+ "generated_at": "2026-12-03T09:01:53+07:00",
+ "as_of": "2026-12-03",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 39,
+   "headlines": 37,
    "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 5
  },
  "counts": {
-  "listing": 17,
+  "listing": 15,
   "board": 13,
   "ro_result": 2,
-  "XR": 4,
+  "XR": 5,
   "XW": 3
  },
  "warnings": [],
  "events": [
-  {
-   "id": "LIST:PRECHA:2026-11-03:107279201",
-   "kind": "listing",
-   "ticker": "PRECHA",
-   "announce_date": "2026-11-02",
-   "date": "2026-11-03",
-   "source_type": "RO",
-   "shares": {
-    "old": 336000000,
-    "new": 523291767,
-    "total": 859291767,
-    "basis": "actual"
-   },
-   "price": 0.2,
-   "prices": null,
-   "ratio": {
-    "a": 1.0,
-    "b": 2.5
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-10-05",
-    "2026-10-09"
-   ],
-   "par": 1.0,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "107279201",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107279201&symbol=PRECHA",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS021120260800029460T.pdf"
-   },
-   "result": {
-    "news_id": null,
-    "allotted": 840000000,
-    "sold": 523291767,
-    "take_up_pct": 62.3,
-    "from": "listing÷ratio"
-   }
-  },
-  {
-   "id": "LIST:WAVE:2026-11-03:107279301",
-   "kind": "listing",
-   "ticker": "WAVE",
-   "announce_date": "2026-11-02",
-   "date": "2026-11-03",
-   "source_type": "RO",
-   "shares": {
-    "old": 11462937100,
-    "new": 1611111190,
-    "total": 13074048290,
-    "basis": "actual"
-   },
-   "price": 0.04,
-   "prices": null,
-   "ratio": {
-    "a": 3.0,
-    "b": 1.0
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-10-14",
-    "2026-10-21"
-   ],
-   "par": 0.5,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "107279301",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107279301&symbol=WAVE",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/0397NWS021120260800040680T.pdf"
-   },
-   "result": {
-    "news_id": null,
-    "allotted": 3820979033,
-    "sold": 1611111190,
-    "take_up_pct": 42.16,
-    "from": "listing÷ratio"
-   }
-  },
   {
    "id": "LIST:PPPM:2026-11-05:107325101",
    "kind": "listing",
@@ -1079,6 +999,34 @@
    "origin": {
     "source": "settrade-calendar"
    }
+  },
+  {
+   "id": "XR:VNG:2027-01-20",
+   "kind": "XR",
+   "ticker": "VNG",
+   "date": "2027-01-20",
+   "record_date": "2027-01-21",
+   "subscription": {
+    "begin": "2027-02-08",
+    "end": "2027-02-12"
+   },
+   "ratio": {
+    "old": 10.0,
+    "new": 1.0,
+    "text": "10 : 1"
+   },
+   "price": 1.69,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 173523748,
+   "shares": {
+    "old": 1735237480,
+    "new": 173523748,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
   }
  ],
  "fetched": {
@@ -1635,13 +1583,6 @@
     "take_up_pct": 42.16
    },
    "pdf": "https://weblink.set.or.th/dat/news/202610/0397NWS291020261732382760T.pdf"
-  },
-  "107222501": {
-   "status": "invalid",
-   "kind": "listing",
-   "ticker": "CSC",
-   "date": "2026-10-28",
-   "reason": "PP allottees do not add up to the new shares"
   },
   "108306601": {
    "status": "ok",
