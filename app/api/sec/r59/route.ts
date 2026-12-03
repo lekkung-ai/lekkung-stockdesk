@@ -8,7 +8,8 @@ import {
   businessDaysBetween,
   todayISOBangkok,
 } from '@/lib/secScrape';
-import { findLatestSecDay } from '@/lib/secLatest';
+import { findLatestSecDay, secFreshness } from '@/lib/secLatest';
+import { expectedScanDate } from '@/lib/staleScan';
 import { readSecSnapshots } from '@/lib/historySummary/sec';
 
 export const maxDuration = 60;
@@ -148,7 +149,8 @@ export async function GET(req: NextRequest) {
     if (r.latest && req.nextUrl.searchParams.get('include') === 'day') {
       try { day = await buildPayload(r.latest, r.latest); } catch { day = null; }
     }
-    return Response.json({ ...r, today, ...(day ? { day } : {}) }, { headers: { 'Cache-Control': CACHE_OK } });
+    // freshness: "ข้อมูลล่าสุด …" + warning bar when no new filing for > 3 trading days
+    return Response.json({ ...r, ...secFreshness(r, expectedScanDate(Date.now())), today, ...(day ? { day } : {}) }, { headers: { 'Cache-Control': CACHE_OK } });
   }
   const fromParam = req.nextUrl.searchParams.get('from');
   const toParam = req.nextUrl.searchParams.get('to');

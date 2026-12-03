@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import SecFreshnessNote, { parseSecFreshness, type SecFreshnessInfo } from '@/components/SecFreshnessNote';
 import { bangkokDateKey } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 import { RefreshCw, Search, Calendar, ArrowDown, ArrowUp, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -69,6 +70,7 @@ export default function Report59Page() {
   const [query, setQuery] = useState('');
   const [selectedDate, setSelectedDate] = useState(''); // '' until the opening day is resolved (see below)
   const [openedOn, setOpenedOn] = useState<{ date: string; todaySnapshot: boolean } | null>(null);
+  const [freshness, setFreshness] = useState<SecFreshnessInfo | null>(null); // ข้อมูลล่าสุด + แถบเตือนค้าง
   const [page, setPage] = useState(1);
   const [sortCol, setSortCol] = useState(COL_PUBLISH);
   const [sortDesc, setSortDesc] = useState(true);
@@ -143,6 +145,7 @@ export default function Report59Page() {
       .then(res => (res.ok ? res.json() : null))
       .then(j => {
         if (cancelled) return;
+        setFreshness(parseSecFreshness(j));
         const latest = typeof j?.latest === 'string' ? j.latest : null;
         const today = typeof j?.today === 'string' ? j.today : todayISO();
         // `day` is only ever the payload for `latest`, which is also the day opened below
@@ -226,7 +229,10 @@ export default function Report59Page() {
         </button>
       </div>
 
-      {openedOn && selectedDate === openedOn.date && (
+      <SecFreshnessNote info={freshness} />
+
+      {/* ค้างเกิน 3 วันทำการ → แถบเตือนด้านบนแทน (ไม่บอกว่า "ข้อมูลของวันนี้จะมาหลัง 18:00") */}
+      {openedOn && selectedDate === openedOn.date && !freshness?.stale && (
         <p className="text-[12px] text-amber-400/80" data-testid="sec-opened-on">
           {openedOn.todaySnapshot ? 'วันนี้ยังไม่มีรายงาน' : 'ข้อมูลของวันนี้จะมาหลัง 18:00'} · กำลังแสดงข้อมูลวันที่ {isoToThaiLabel(openedOn.date)}
         </p>

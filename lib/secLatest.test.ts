@@ -50,14 +50,14 @@ describe('hasRealRows', () => {
 
 describe('findLatestSecDay', () => {
   it('skips empty / corrupt / future days and reports whether today has a snapshot', () => {
-    expect(findLatestSecDay(dir, 'r59.json', 'ชื่อบริษัท', '2026-10-01')).toEqual({ latest: '2026-09-29', todaySnapshot: false });
-    expect(findLatestSecDay(dir, 'r59.json', 'ชื่อบริษัท', '2026-09-30')).toEqual({ latest: '2026-09-29', todaySnapshot: true });
-    expect(findLatestSecDay(dir, 'r59.json', 'ชื่อบริษัท', '2026-09-29')).toEqual({ latest: '2026-09-29', todaySnapshot: true });
+    expect(findLatestSecDay(dir, 'r59.json', 'ชื่อบริษัท', '2026-10-01')).toEqual({ latest: '2026-09-29', todaySnapshot: false, latestFetch: '2026-09-30' });
+    expect(findLatestSecDay(dir, 'r59.json', 'ชื่อบริษัท', '2026-09-30')).toEqual({ latest: '2026-09-29', todaySnapshot: true, latestFetch: '2026-09-30' });
+    expect(findLatestSecDay(dir, 'r59.json', 'ชื่อบริษัท', '2026-09-29')).toEqual({ latest: '2026-09-29', todaySnapshot: true, latestFetch: '2026-09-29' });
     expect(findLatestSecDay(dir, 'r59.json', 'ชื่อบริษัท', '2026-10-02').latest).toBe('2026-10-02');
   });
   it('null when nothing usable (other file name, missing dir, maxDays window)', () => {
-    expect(findLatestSecDay(dir, 'r246.json', 'หลักทรัพย์', '2026-10-01')).toEqual({ latest: null, todaySnapshot: false });
-    expect(findLatestSecDay(path.join(dir, 'nope'), 'r59.json', 'ชื่อบริษัท', '2026-10-01')).toEqual({ latest: null, todaySnapshot: false });
+    expect(findLatestSecDay(dir, 'r246.json', 'หลักทรัพย์', '2026-10-01')).toEqual({ latest: null, todaySnapshot: false, latestFetch: null });
+    expect(findLatestSecDay(path.join(dir, 'nope'), 'r59.json', 'ชื่อบริษัท', '2026-10-01')).toEqual({ latest: null, todaySnapshot: false, latestFetch: null });
     expect(findLatestSecDay(dir, 'r59.json', 'ชื่อบริษัท', '2026-10-01', 2).latest).toBeNull();
   });
 });
