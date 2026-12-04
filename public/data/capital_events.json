@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-03T21:02:04+07:00",
- "as_of": "2026-12-03",
+ "generated_at": "2026-12-04T09:02:04+07:00",
+ "as_of": "2026-12-04",
  "schema_version": 1,
  "sources": {
   "set_news": {
@@ -1557,32 +1557,6 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS021120260800029460T.pdf"
-  },
-  "107245401": {
-   "status": "ok",
-   "kind": "ro_result",
-   "ticker": "WAVE",
-   "date": "2026-10-29",
-   "data": {
-    "report_date": "2026-10-29",
-    "security": "หุ้นสามัญ",
-    "offered_to": "ผู้ถือหุ้นสามัญทั้งหมด",
-    "ratio": {
-     "a": 3.0,
-     "b": 1.0
-    },
-    "price": 0.04,
-    "subscription": [
-     "2026-10-14",
-     "2026-10-21"
-    ],
-    "allotted": 3820979033,
-    "sold": 1611111190,
-    "left": 2209867843,
-    "proceeds": 64444447.6,
-    "take_up_pct": 42.16
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202610/0397NWS291020261732382760T.pdf"
   },
   "108306601": {
    "status": "ok",
