@@ -23,6 +23,14 @@ jobs:
       - name: Fetch feeds and write daily snapshots
         run: python scripts/save_news.py
 
+      - name: SEC 59-2 / 246-2 from RYT9 + SET news summaries
+        # market.sec.or.th answers 403 since 2026-11-11 -> rows from the next-morning summaries whose
+        # headlines save_news.py just stored (scripts/save_sec_from_news.py: <= 10 requests, set.or.th /
+        # ryt9.com only, cache per document). A failed fetch writes nothing + ::warning:: + exit 1 ->
+        # continue-on-error keeps the job green and the news commit still goes out.
+        continue-on-error: true
+        run: python -X utf8 scripts/save_sec_from_news.py
+
       - name: Build news flags (scan-page badges)
         # Rule-based flags from the SET news just saved + earnings_feed + XD/XR calendar.
         # Non-fatal: a failure keeps the previous news_flags.json and the news commit still goes out.
@@ -38,5 +46,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           ADD="public/data/history public/data/news_flags.json"
+          # SEC rows from save_sec_from_news.py (only r59/r246 in data/history change in this job)
+          for f in $(git status --porcelain --untracked-files=all -- data/history public/data/sec data/sec_news_cache.json | awk '{print $NF}'); do
+            ADD="$ADD $f"
+          done
           if [ -f public/data/capital_events.json ]; then ADD="$ADD public/data/capital_events.json"; fi
           python scripts/safe_push.py --repo . --message "Automated news snapshot update" --add $ADD
