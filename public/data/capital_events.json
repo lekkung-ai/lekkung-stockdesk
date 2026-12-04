@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T17:01:56+07:00",
+ "generated_at": "2026-12-04T21:02:01+07:00",
  "as_of": "2026-12-04",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 37,
+   "headlines": 38,
    "fetched_now": 0,
    "pending": 0
   },
@@ -15,7 +15,7 @@
  },
  "counts": {
   "listing": 15,
-  "board": 13,
+  "board": 14,
   "ro_result": 2,
   "XR": 5,
   "XW": 3
@@ -914,6 +914,21 @@
     "news_id": "108362101",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108362101&symbol=BTS",
     "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS021220260800025790T.pdf"
+   }
+  },
+  {
+   "id": "BOARD:SOLAR:108408101",
+   "kind": "board",
+   "ticker": "SOLAR",
+   "date": "2026-12-04",
+   "tags": [
+    "PP"
+   ],
+   "title": "แจ้งการจัดสรรหุ้นเพิ่มทุนแบบ General Mandate (แก้ไข)",
+   "origin": {
+    "source": "set-news",
+    "news_id": "108408101",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108408101&symbol=SOLAR"
    }
   },
   {
