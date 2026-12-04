@@ -1,8 +1,23 @@
 {
-  "generated_at": "2026-12-03T18:08:50+07:00",
+  "generated_at": "2026-12-04T09:47:04+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "abc4668e-2182-4836-ad8f-8dc407fc3a8d",
+      "title": "BUY โดย MST | บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน) (KCE) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130398-buy-mst-kce",
+      "tickers": [
+        "KCE"
+      ],
+      "symbolId": "330",
+      "broker": "MST",
+      "rating": "BUY",
+      "companyName": "บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน)",
+      "date": "2026-12-04T08:51:07+07:00",
+      "ts": 1796349067000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261204_KCE-3Q26-Update_press.pdf"
+    },
     {
       "uuid": "be7347ac-059b-472b-a3e2-36dc452dbe14",
       "title": "TRIS | TRIS Rating Sees No Immediate Rating Impact on BCP from Fire Incident at Phra Khanong Refinery | Research as of 3 December 2026",
