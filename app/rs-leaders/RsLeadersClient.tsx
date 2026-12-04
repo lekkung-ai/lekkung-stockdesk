@@ -3,31 +3,17 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import FullWidthPage from '@/components/FullWidthPage';
-import { patternHref } from '@/lib/rcNames';
+import { STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, isBuyStatus, patternHref, patternName as patternTh, statusLabel, statusTip } from '@/lib/rcNames';
 import { breadthConfig } from '@/lib/breadthData';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
-  GROUP_RANK, PHASE_INFO, STATUS_MEANING, actionSentence, cfgNum, cfgPair, filterStocks, fmtCfgPct, fmtPct, fmtPrice,
-  patternAvailability, patternCounts, patternName, phaseCondition, phaseDayNumber, phaseKey, phaseNotes, sortStocks, statusGroup,
-  type PhaseKey, type Rs7Data, type Rs7Pattern, type Rs7Stock, type StatusGroup,
+  GROUP_RANK, PHASE_INFO, actionSentence, cfgNum, cfgPair, filterStocks, fmtCfgPct, fmtPct, fmtPrice,
+  patternAvailability, patternCounts, patternName, phaseCondition, phaseDayNumber, phaseHere, phaseKey, phaseNotes, phaseWhy, patternPhase, sortStocks, statusGroup,
+  type PhaseKey, type Rs7Data, type Rs7Pattern, type Rs7Stock,
 } from '@/lib/rs7';
 import Rs7Chart from './Rs7Chart';
 
 const CARD = 'bg-[#13161e] border border-white/[0.07] rounded-xl';
-
-const GROUP_CHIP: Record<StatusGroup, string> = {
-  trigger: 'bg-[#14352a] text-[#86efac] border-[#166534]',
-  setup: 'bg-[#1e293b] text-[#93c5fd] border-[#1e3a8a]',
-  watch: 'bg-[#2a2410] text-[#fcd34d] border-[#713f12]',
-  reset: 'bg-[#2e1065] text-[#c4b5fd] border-[#4c1d95]',
-};
-
-const PHASE_STYLE: Record<PhaseKey, { name: string; on: string }> = {
-  A: { name: 'text-[#fca5a5]', on: 'bg-[#3b1418] border-[#7f1d1d] text-[#fecaca]' },
-  B: { name: 'text-[#fcd34d]', on: 'bg-[#2a2410] border-[#713f12] text-[#fde68a]' },
-  C: { name: 'text-[#86efac]', on: 'bg-[#14352a] border-[#166534] text-[#bbf7d0]' },
-  neutral: { name: 'text-white/70', on: 'bg-white/10 border-white/20 text-white' },
-};
 
 const STAGE_COLOR: Record<string, { color: string; bg: string }> = {
   'S.Bull': { color: '#1D9E75', bg: 'rgba(29,158,117,.15)' },
@@ -45,9 +31,9 @@ export default function RsLeadersClient({ data }: { data: Rs7Data | null }) {
   return (
     <FullWidthPage className="space-y-4">
       <div>
-        <div className="text-[13px] text-white/50">SCANNER › RS Leaders (Minervini 7)</div>
+        <div className="text-[13px] text-white/75">SCANNER › RS Leaders (Minervini 7)</div>
         <h1 className="mt-1 text-[22px] font-extrabold text-white">RS Leaders · 7 รูปแบบหุ้นผู้นำ</h1>
-        <p className="mt-1 text-[13px] text-white/60">
+        <p className="mt-1 text-[13px] text-white/80">
           ดูว่าตลาดอยู่ช่วงไหนของรอบ แล้วหาหุ้นผู้นำที่เหมาะกับช่วงนั้น · ราคา/RS ในตารางจากสแกนล่าสุด
           {data?.asOf && <span className="ml-2 text-white/80 font-semibold" data-testid="rs7-asof">ข้อมูลสแกน {thaiDate(data.asOf)}</span>}
         </p>
@@ -73,7 +59,7 @@ function Empty({ text }: { text: string }) {
 function Warnings({ warnings }: { warnings: string[] }) {
   if (!warnings.length) return null;
   return (
-    <div className="text-[12px] text-white/40 space-y-0.5" data-testid="rs7-warnings">
+    <div className="text-[12px] text-white/70 space-y-0.5" data-testid="rs7-warnings">
       {warnings.map((w, i) => <div key={i}>⚠ {w}</div>)}
     </div>
   );
@@ -109,82 +95,87 @@ function Content({ data }: { data: Rs7Data }) {
   );
 }
 
-// ── การ์ดช่วงดัชนี ─────────────────────────────────────────────────────────
+// ── การ์ดช่วงดัชนี (อ่านง่าย: สีตามช่วง · ตัวเลขใหญ่ · ประโยค "ทำไม" · "ควรทำ" เป็นกล่องเด่น) ─────────────────────────
+const PHASE_PILL: Record<PhaseKey, string> = {
+  A: 'bg-[#7f1d1d] text-[#fee2e2]', B: 'bg-[#78350f] text-[#fef3c7]', C: 'bg-[#065f46] text-[#d1fae5]', neutral: 'bg-[#334155] text-[#f1f5f9]',
+};
+const PHASE_PILL_TEXT: Record<PhaseKey, string> = { A: 'ช่วง A', B: 'ช่วง B', C: 'ช่วง C', neutral: 'ระหว่างช่วง' };
+// ชิปรูปแบบสีตามช่วงที่รูปแบบนั้นใช้ (1·4·7 = A · 2·5 = B · 3·6 = C)
+const PATTERN_CHIP: Record<'A' | 'B' | 'C', string> = {
+  A: 'bg-[#3b1418] border-[#7f1d1d] text-[#fecaca]', B: 'bg-[#3a2a0b] border-[#78350f] text-[#fde68a]', C: 'bg-[#0b2e24] border-[#065f46] text-[#a7f3d0]',
+};
+const STEP_STYLE: Record<'A' | 'B' | 'C', string> = { A: 'text-[#fca5a5]', B: 'text-[#fcd34d]', C: 'text-[#86efac]' };
+
 function PhaseCard({ data }: { data: Rs7Data }) {
   const p = data.phase!;
   const key = phaseKey(p);
   const info = PHASE_INFO[key];
-  const style = PHASE_STYLE[key];
   const f = p.last_ftd;
   const counts = patternCounts(data.stocks);
+  const why = phaseWhy(p, data.config);
+  const here = phaseHere(p);
   // วันที่ N ของช่วง X = จำนวนวันทำการ SET ตั้งแต่ phase.since ถึงวันของข้อมูล (lib/setHolidays) · ไม่อยู่ช่วง A/B/C ไม่แสดง
   const dayNo = key === 'neutral' ? null : phaseDayNumber(p.since, p.date ?? data.asOf);
-  const inPhase = info.look;
-  const outPhase = [1, 2, 3, 4, 5, 6, 7].filter(id => !inPhase.includes(id));
+  const ids = [1, 2, 3, 4, 5, 6, 7];
+  const hasToday = ids.filter(id => (counts[id]?.total ?? 0) > 0);
+  const none = ids.filter(id => (counts[id]?.total ?? 0) === 0);
   return (
-    <section className={`${CARD} p-4`} data-testid="rs7-phase" data-phase={key}>
-      <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+    <section className={`${CARD} p-5`} data-testid="rs7-phase" data-phase={key}>
+      <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <div className="text-[12px] font-semibold text-white/50">ดัชนีตอนนี้อยู่ช่วง</div>
-          <div className={`mt-0.5 text-[24px] font-bold ${style.name}`}>
-            {key === 'neutral' ? info.name : `${info.letter} · ${info.name}`}
+          <div className="text-[14px] font-semibold text-white/80">ตอนนี้ดัชนีอยู่ช่วง</div>
+          <div className="mt-1 flex flex-wrap items-center gap-2.5">
+            <span className={`rounded-full px-3 py-0.5 text-[14px] font-bold ${PHASE_PILL[key]}`} data-testid="rs7-phase-pill">{PHASE_PILL_TEXT[key]}</span>
+            <span className="text-[26px] font-bold text-white">{key === 'neutral' ? info.name : `${info.letter} · ${info.name}`}</span>
           </div>
           {dayNo != null && (
-            <div className="mt-0.5 text-[14px] font-semibold text-white/85" data-testid="rs7-phase-day">
+            <div className="mt-0.5 text-[15px] font-semibold text-white" data-testid="rs7-phase-day">
               วันที่ {dayNo} ของช่วง {info.letter} (เริ่ม {formatShortThaiDate(p.since ?? '')})
             </div>
           )}
-          <div className="mt-1 text-[15px] text-white">{info.sentence}</div>
-          <div className="mt-0.5 text-[13px] text-white/55">{phaseCondition(key, data.config)}</div>
-          <div className="mt-3 flex flex-wrap gap-x-7 gap-y-3">
-            <Fact k="ห่าง high 52 สัปดาห์" v={fmtPct(p.idx_dd)} h={`high ${fmtPrice(p.idx_high)} · ${thaiDate(p.idx_high_date)}`} />
+          {why && <div className="mt-2 text-[16px] leading-relaxed text-white" data-testid="rs7-phase-why">{why}</div>}
+          <div className="mt-1 text-[14px] text-white/80">{info.sentence} · {phaseCondition(key, data.config)}</div>
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4" data-testid="rs7-facts">
+            <Fact k="ห่าง high 52 สัปดาห์" v={fmtPct(p.idx_dd)} tone="dn" h={`high ${fmtPrice(p.idx_high)} · ${thaiDate(p.idx_high_date)}`} />
             <Fact
-              k="เหนือจุดต่ำ" v={fmtPct(p.above_low)}
+              k="เหนือจุดต่ำ" v={fmtPct(p.above_low)} tone="up"
               h={`low ${fmtPrice(p.idx_low)} · ${thaiDate(p.idx_low_date)}${p.bars_since_low != null ? ` (${p.bars_since_low} วันก่อน)` : ''}`}
             />
-            <Fact
-              k="FTD ล่าสุด (เกณฑ์เดิมของระบบ)" v={f ? thaiDate(f.date) : 'ยังไม่มี'}
-              h={f ? `วันที่ ${f.rally_day} ของ rally · ${f.bars_ago} วันก่อน` : 'ยังไม่เคยเกิดในช่วงข้อมูล'}
-            />
-            <Fact k="ช่วงนี้เริ่มเมื่อ" v={thaiDate(p.since)} h={p.date ? `SET ${fmtPrice(p.idx_close)} · ${thaiDate(p.date)}` : ''} />
+            <Fact k="FTD ล่าสุด" v={f ? formatShortThaiDate(f.date) : 'ยังไม่มี'} h={f ? `วันที่ ${f.rally_day} ของ rally · ${f.bars_ago} วันก่อน` : 'ยังไม่เคยเกิดในช่วงข้อมูล'} />
+            <Fact k="อยู่ช่วงนี้ตั้งแต่" v={p.since ? formatShortThaiDate(p.since) : '-'} h={p.date ? `SET ${fmtPrice(p.idx_close)} · ${thaiDate(p.date)}` : ''} />
           </div>
         </div>
         <div>
-          <div className="text-[12px] font-semibold text-white/50">ตำแหน่งในรอบตลาด</div>
-          <div className="mt-1.5 flex gap-1.5" data-testid="rs7-steps">
+          <div className="text-[14px] font-semibold text-white/80">ตำแหน่งในรอบตลาด</div>
+          <div className="mt-1.5 grid grid-cols-3 gap-2" data-testid="rs7-steps">
             {(['A', 'B', 'C'] as const).map(k => (
               <div
                 key={k}
                 data-on={key === k}
-                className={`flex-1 rounded-lg border px-2.5 py-2 text-[13px] ${
-                  key === k ? PHASE_STYLE[k].on : 'bg-[#1a1e29] border-transparent text-white/55'
-                }`}
+                className={`rounded-[10px] border px-3 py-2.5 ${key === k ? 'border-white bg-[#1a1e29] ring-2 ring-white/70' : 'border-white/[0.12] bg-[#10131b]'}`}
               >
-                <b className="block text-[14px] text-white">{PHASE_INFO[k].letter} {PHASE_INFO[k].name}</b>
-                หา {PHASE_INFO[k].look.join(' · ')}
+                <b className={`block text-[15px] ${STEP_STYLE[k]}`}>{PHASE_INFO[k].letter} {PHASE_INFO[k].name}</b>
+                <span className="text-[13px] text-white/80">หา {PHASE_INFO[k].look.join(' · ')}</span>
               </div>
             ))}
           </div>
-          <div className="mt-2.5 rounded-lg bg-[#1a1e29] px-3 py-2.5 text-[14px] text-white/85">
-            <span className="text-white/50">ช่วงนี้หาแบบ </span>
-            {inPhase.map(id => (
-              <Link key={id} href={patternHref(id)} className="inline-block mr-1.5 px-2 rounded-md bg-white/10 font-semibold text-white" data-testid={`rs7-phase-chip-${id}`}>
-                {id} {patternName(data, id)} <b className="tabular-nums text-[#7dd3fc]">{counts[id]?.total ?? 0}</b> ตัว
-              </Link>
-            ))}
-            <div className="mt-1.5 text-[13px] text-white/35" data-testid="rs7-phase-out">
-              <span>ไม่ใช่ช่วงนี้: </span>
-              {outPhase.map(id => (
-                <Link key={id} href={patternHref(id)} className="inline-block mr-1.5 px-1.5 rounded-md bg-white/[0.04]">
-                  {id} {patternName(data, id)} <span className="tabular-nums">{counts[id]?.total ?? 0}</span>
-                </Link>
-              ))}
-            </div>
-            <div className="mt-1.5"><span className="text-white/50">ควรทำ: </span>{info.doText}</div>
+          <div className="mt-2 text-[14px] font-semibold text-white/90" data-testid="rs7-here">▲ {here.text}</div>
+          <div className="mt-3 rounded-[10px] border border-[#475569] border-l-4 border-l-[#7dd3fc] bg-[#1e293b] px-3.5 py-3" data-testid="rs7-todo">
+            <div className="text-[13px] font-bold text-[#7dd3fc]">ควรทำ</div>
+            <div className="mt-0.5 text-[16px] leading-relaxed text-white">{info.doText}</div>
           </div>
+          <div className="mt-3 flex flex-wrap gap-1" data-testid="rs7-phase-chips">
+            {hasToday.map(id => <PatternChip key={id} id={id} count={counts[id].total} />)}
+            {hasToday.length === 0 && <span className="text-[14px] text-white/80">วันนี้ยังไม่มีหุ้นติดรูปแบบไหนเลย</span>}
+          </div>
+          {none.length > 0 && hasToday.length > 0 && (
+            <div className="mt-1.5 text-[14px] text-white/75" data-testid="rs7-phase-out">
+              รูปแบบที่วันนี้ไม่มี: {none.map(id => <Link key={id} href={patternHref(id)} className="mr-1.5 font-semibold hover:underline">{id}</Link>)}
+            </div>
+          )}
         </div>
       </div>
-      <div className="mt-3 space-y-0.5 text-[13px] text-white/45" data-testid="rs7-phase-notes">
+      <div className="mt-4 space-y-0.5 text-[14px] text-white/75" data-testid="rs7-phase-notes">
         {phaseNotes(key).map(t => <div key={t}>{t}</div>)}
         <div>
           ขนาดพอร์ต → <Link href="/" className="text-[#7dd3fc] hover:underline" data-testid="rs7-size-link">ไฟสัญญาณหน้า Overview</Link>
@@ -194,12 +185,27 @@ function PhaseCard({ data }: { data: Rs7Data }) {
   );
 }
 
-function Fact({ k, v, h }: { k: string; v: string; h?: string }) {
+/** ชิปจำนวนหุ้นของรูปแบบวันนี้ · สีตามช่วงที่รูปแบบนั้นใช้ · กด = ไป Knowledge Base */
+function PatternChip({ id, count }: { id: number; count: number }) {
+  const ph = patternPhase(id);
   return (
-    <div>
-      <div className="text-[12px] text-white/45">{k}</div>
-      <div className="text-[16px] font-bold text-white tabular-nums">{v}</div>
-      {h && <div className="text-[12px] text-white/55">{h}</div>}
+    <Link
+      href={patternHref(id)}
+      title={`${patternTh(id)} → ดูหน้าตารูปแบบใน Knowledge Base`}
+      data-testid={`rs7-phase-chip-${id}`}
+      className={`mr-1 inline-flex items-baseline gap-1.5 rounded-lg border px-2.5 py-1 text-[14px] hover:brightness-125 ${ph ? PATTERN_CHIP[ph] : 'border-white/20 bg-white/10 text-white'}`}
+    >
+      <b className="text-[15px]">{id}</b> {patternTh(id)} <b className="tabular-nums text-white">{count} ตัว</b>
+    </Link>
+  );
+}
+
+function Fact({ k, v, h, tone }: { k: string; v: string; h?: string; tone?: 'up' | 'dn' }) {
+  return (
+    <div className="rounded-[10px] border border-white/[0.12] bg-[#10131b] px-3 py-2.5">
+      <div className="text-[13px] text-white/80">{k}</div>
+      <div className={`mt-0.5 text-[22px] font-bold tabular-nums ${tone === 'dn' ? 'text-[#fca5a5]' : tone === 'up' ? 'text-[#86efac]' : 'text-white'}`}>{v}</div>
+      {h && <div className="text-[13px] text-white/70">{h}</div>}
     </div>
   );
 }
@@ -226,10 +232,10 @@ function PatternCards({ data, counts, filterId, onFilter }: {
             filterId == null ? 'bg-[#1a1e29] border-white/30' : 'bg-[#13161e] border-white/[0.07]'
           }`}
         >
-          <div className="text-[12px] text-white/45">ทั้งหมด</div>
+          <div className="text-[12px] text-white/70">ทั้งหมด</div>
           <div className="text-[14px] font-bold text-white">ทุกรูปแบบ</div>
           <div className="mt-0.5 text-[22px] font-bold text-white tabular-nums">{total}</div>
-          <div className="text-[12px] text-white/55">ตัวที่เข้าอย่างน้อย 1 แบบ</div>
+          <div className="text-[12px] text-white/75">ตัวที่เข้าอย่างน้อย 1 แบบ</div>
         </button>
         {[1, 2, 3, 4, 5, 6, 7].map(id => {
           const c = counts[id];
@@ -247,15 +253,15 @@ function PatternCards({ data, counts, filterId, onFilter }: {
                 filterId === id ? 'bg-[#1a1e29] border-white/30' : 'bg-[#13161e] border-white/[0.07]'
               } ${faded ? 'opacity-55' : ''}`}
             >
-              <div className="text-[12px] text-white/45">{id} · {CARD_NOTE[id]}</div>
+              <div className="text-[12px] text-white/70">{id} · {CARD_NOTE[id]}</div>
               <div className="text-[14px] font-bold text-white">{patternName(data, id)}</div>
               <div className="mt-0.5 text-[22px] font-bold text-white tabular-nums">{faded ? '–' : c.total}</div>
-              <div className="text-[12px] text-white/55">{faded ? av.wait : cardBreakdown(id, c)}</div>
+              <div className="text-[12px] text-white/75">{faded ? av.wait : cardBreakdown(id, c)}</div>
             </button>
           );
         })}
       </div>
-      <div className="text-[13px] text-white/45">
+      <div className="text-[13px] text-white/70">
         การ์ดที่จางคือรูปแบบที่ช่วงดัชนีตอนนี้ยังเกิดไม่ได้ · กดการ์ดเพื่อกรองตาราง · หุ้นตัวเดียวติดได้หลายรูปแบบ
       </div>
     </section>
@@ -272,7 +278,7 @@ function cardBreakdown(id: number, c: ReturnType<typeof patternCounts>[number]):
 }
 
 // ── ตาราง ──────────────────────────────────────────────────────────────────
-const TH = 'px-2 py-2 text-[12px] font-medium text-white/45 whitespace-nowrap border-b border-white/[0.07]';
+const TH = 'px-2 py-2 text-[12px] font-medium text-white/70 whitespace-nowrap border-b border-white/[0.07]';
 const TD = 'px-2 py-2.5 border-b border-white/[0.05] align-top';
 
 function StockTable({ data, rows, filterId, phase, onClear }: {
@@ -283,15 +289,15 @@ function StockTable({ data, rows, filterId, phase, onClear }: {
     <section className={`${CARD} p-4`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-[15px] font-extrabold text-white">
-          รายชื่อหุ้น {filterId != null && <span className="text-white/60 font-semibold">· เฉพาะ {filterId} {patternName(data, filterId)}</span>}
-          <span className="ml-2 text-[13px] font-normal text-white/50" data-testid="rs7-row-count">{rows.length} ตัว</span>
+          รายชื่อหุ้น {filterId != null && <span className="text-white/80 font-semibold">· เฉพาะ {filterId} {patternName(data, filterId)}</span>}
+          <span className="ml-2 text-[13px] font-normal text-white/75" data-testid="rs7-row-count">{rows.length} ตัว</span>
         </h2>
         {filterId != null && (
           <button type="button" onClick={onClear} className="text-[13px] text-[#93c5fd] cursor-pointer hover:underline">ล้างตัวกรอง</button>
         )}
       </div>
       {rows.length === 0 ? (
-        <div className="py-8 text-center text-[14px] text-white/55" data-testid="rs7-no-rows">ไม่มีหุ้นเข้ารูปแบบนี้ในสแกนวันนี้</div>
+        <div className="py-8 text-center text-[14px] text-white/75" data-testid="rs7-no-rows">ไม่มีหุ้นเข้ารูปแบบนี้ในสแกนวันนี้</div>
       ) : (
         <div className="mt-2 overflow-x-auto" data-testid="rs7-table-wrap">
           <table className="w-full text-[14px] border-collapse min-w-[1040px]" data-testid="rs7-table">
@@ -316,7 +322,7 @@ function StockTable({ data, rows, filterId, phase, onClear }: {
           </table>
         </div>
       )}
-      <div className="mt-3 text-[13px] text-white/45">
+      <div className="mt-3 text-[13px] text-white/70">
         RS Rating / Stage / Trend Template = ค่าเดิมของระบบ (ตัวเดียวกับหน้า SEPA) · RS line = ราคาหุ้น ÷ SET ·
         &quot;มด&quot; = จำนวนวันปิดบวกในช่วงล่าสุด (≥ 12 ดีมาก) · กดชื่อหุ้น → /stock
       </div>
@@ -333,7 +339,7 @@ function StockRow({ s, data, filterId, phase }: { s: Rs7Stock; data: Rs7Data; fi
     <tr data-ticker={s.ticker} className="hover:bg-white/[0.02]">
       <td className={`${TD} sticky left-0 z-10 bg-[#13161e]`}>
         <Link href={`/stock/${encodeURIComponent(s.ticker)}`} className="font-bold text-[#60a5fa] hover:underline">{s.ticker}</Link>
-        {s.sector && <div className="text-[12px] text-white/40">{s.sector}</div>}
+        {s.sector && <div className="text-[12px] text-white/70">{s.sector}</div>}
       </td>
       <td className={TD}>
         {sorted.map(p => (
@@ -341,9 +347,12 @@ function StockRow({ s, data, filterId, phase }: { s: Rs7Stock; data: Rs7Data; fi
             key={`${p.id}-${p.status}`}
             href={patternHref(p.id)}
             data-chip={statusGroup(p.status)}
-            className={`inline-block mr-1 my-0.5 px-2 py-px rounded-md border text-[12px] font-bold whitespace-nowrap ${GROUP_CHIP[statusGroup(p.status)]}`}
+            data-testid="rs7-row-chip"
+            title={`${patternTh(p.id)} → ดูหน้าตารูปแบบใน Knowledge Base`}
+            className={`mr-1 my-0.5 inline-flex items-baseline gap-1.5 whitespace-nowrap rounded-lg border px-2.5 py-1 text-[14px] hover:brightness-125 ${patternPhase(p.id) ? PATTERN_CHIP[patternPhase(p.id) as 'A' | 'B' | 'C'] : 'border-white/20 bg-white/10 text-white'}`}
           >
-            {p.id} {patternName(data, p.id)} · {p.status}
+            <b className="text-[15px]">{p.id}</b> {patternTh(p.id)}
+            <span className="font-semibold text-white" title={statusTip(p.status) || undefined} data-status={p.status}>{statusLabel(p.status)}</span>
           </Link>
         ))}
       </td>
@@ -355,7 +364,7 @@ function StockRow({ s, data, filterId, phase }: { s: Rs7Stock; data: Rs7Data; fi
       </td>
       <td className={`${TD} text-right tabular-nums`}>{fmtPct(s.tight10, 1, false)}</td>
       <td className={`${TD} text-right tabular-nums`}>{s.ants15 ?? '-'}</td>
-      <td className={`${TD} text-right tabular-nums ${ttFull ? 'text-[#22c55e]' : 'text-white/45'}`}>
+      <td className={`${TD} text-right tabular-nums ${ttFull ? 'text-[#22c55e]' : 'text-white/70'}`}>
         {s.tt ? `${ttFull ? '✓ ' : ''}${s.tt.pass}/${s.tt.total}` : '-'}
       </td>
       <td className={TD}>
@@ -363,7 +372,7 @@ function StockRow({ s, data, filterId, phase }: { s: Rs7Stock; data: Rs7Data; fi
           <span className="inline-block px-2 py-px rounded-md text-[12px] font-bold" style={{ color: stage?.color ?? '#9CA3AF', background: stage?.bg ?? 'rgba(156,163,175,.15)' }}>{s.stage}</span>
         ) : '-'}
       </td>
-      <td className={`${TD} text-[13px] text-white/65 min-w-[230px] max-w-[330px]`}>
+      <td className={`${TD} text-[13px] text-white/85 min-w-[230px] max-w-[330px]`}>
         {sorted.map(p => (
           <div key={`${p.id}-${p.status}`} className={sorted.length > 1 ? 'mb-1' : ''}>
             {sorted.length > 1 && <b className="text-white/80">{p.id}: </b>}
@@ -396,8 +405,8 @@ function Criteria({ data }: { data: Rs7Data }) {
   })).filter(g => g.items.length);
   return (
     <section className={`${CARD} p-4`} data-testid="rs7-criteria">
-      <h2 className="text-[15px] font-extrabold text-white">เกณฑ์ที่ใช้ <span className="text-[13px] font-normal text-white/50">(ยังไม่ backtest · ปรับได้จากไฟล์ตั้งค่าที่เดียว)</span></h2>
-      <ul className="mt-2 space-y-1.5 text-[13px] text-white/60 list-disc pl-5">
+      <h2 className="text-[15px] font-extrabold text-white">เกณฑ์ที่ใช้ <span className="text-[13px] font-normal text-white/75">(ยังไม่ backtest · ปรับได้จากไฟล์ตั้งค่าที่เดียว)</span></h2>
+      <ul className="mt-2 space-y-1.5 text-[13px] text-white/80 list-disc pl-5">
         <li><b className="text-white/85">ปรับฐาน</b> ดัชนีลงจาก high ≥ {fmtCfgPct(cfgNum(c, 'corr_th'))} · ช่วง A ใกล้ low ≤ {fmtCfgPct(cfgNum(c, 'near_low'))}</li>
         <li>
           <b className="text-white/85">FTD</b> ใช้เกณฑ์เดิมของระบบ (≥ {breadthConfig.ftd_min_gain_pct}% วันที่ {breadthConfig.ftd_window_start_day}–{breadthConfig.ftd_window_end_day} ของการเด้ง)
@@ -409,14 +418,14 @@ function Criteria({ data }: { data: Rs7Data }) {
         </li>
         <li><b className="text-white/85">Trend Template</b> + RS Rating ≥ {cfgNum(c, 'rs_rating_min') ?? '?'} ตามหน้า SEPA · RS line = ราคาหุ้น ÷ SET</li>
       </ul>
-      <details className="mt-3 text-[13px] text-white/60">
+      <details className="mt-3 text-[13px] text-white/80">
         <summary className="cursor-pointer text-[#93c5fd]">ดูตัวเลขรายรูปแบบทั้งหมด (จาก config ในไฟล์ rs7.json)</summary>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">
           {groups.map(g => (
             <div key={g.title}>
               <div className="font-semibold text-white/80">{g.title}</div>
               <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5">
-                {g.items.map(([k, v]) => <span key={k} className="tabular-nums"><span className="text-white/45">{k}</span> {fmtVal(v)}</span>)}
+                {g.items.map(([k, v]) => <span key={k} className="tabular-nums"><span className="text-white/70">{k}</span> {fmtVal(v)}</span>)}
               </div>
             </div>
           ))}
@@ -429,12 +438,12 @@ function Criteria({ data }: { data: Rs7Data }) {
 function StatusMeaning() {
   return (
     <section className={`${CARD} p-4`} data-testid="rs7-status-meaning">
-      <h2 className="text-[15px] font-extrabold text-white">ความหมายสถานะ</h2>
-      <ul className="mt-2 space-y-2 text-[13px] text-white/60">
-        {STATUS_MEANING.map(m => (
-          <li key={m.label} className="flex items-start gap-2">
-            <span className={`shrink-0 inline-block px-2 py-px rounded-md border text-[12px] font-bold ${GROUP_CHIP[m.group]}`}>{m.label}</span>
-            <span>{m.text}</span>
+      <h2 className="text-[15px] font-extrabold text-white">ความหมายสถานะ <span className="text-[13px] font-normal text-white/75">{STATUS_NOT_MINERVINI}</span></h2>
+      <ul className="mt-2 space-y-2 text-[14px] text-white/80">
+        {STATUS_ORDER.map(s => (
+          <li key={s} className="flex items-start gap-2">
+            <span className={`shrink-0 inline-block px-2 py-px rounded-md border text-[13px] font-bold ${isBuyStatus(s) ? 'bg-[#14352a] text-[#86efac] border-[#166534]' : 'bg-[#1e293b] text-[#cbd5e1] border-white/15'}`}>{statusLabel(s)}</span>
+            <span>{STATUS_INFO[s].meaning}</span>
           </li>
         ))}
       </ul>

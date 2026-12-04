@@ -246,12 +246,6 @@ export const PATTERN_NAME_FALLBACK: Record<number, string> = {
 export const patternName = (data: Pick<Rs7Data, 'patternNames'>, id: number): string =>
   data.patternNames[id] ?? PATTERN_NAME_FALLBACK[id] ?? `แบบ ${id}`;
 
-export const STATUS_MEANING: { label: string; text: string; group: StatusGroup }[] = [
-  { label: 'BREAKOUT / RECLAIM', text: 'เกิดจุดซื้อวันนี้', group: 'trigger' },
-  { label: 'SETUP', text: 'ใกล้จุดซื้อ ตั้ง alert', group: 'setup' },
-  { label: 'WATCH / REST / RUNNING', text: 'เฝ้า ยังไม่ซื้อ', group: 'watch' },
-  { label: 'PIVOT_RESET / BASE_RESET', text: 'เบรกล้มแล้วกำลังตั้งใหม่ · Pivot = ฐานไม่หลุด รอกลับเหนือ pivot เดิม · Base = ฐานพัง รอฐานใหม่', group: 'reset' },
-];
 
 /** ประโยค "ทำอะไรต่อ" ของ 1 รูปแบบ — กติกาตายตัว ไม่ใช้ AI · phase = ช่วงดัชนีวันนี้ (ช่วง A/B → ไม้ pilot) */
 export function actionSentence(s: Rs7Stock, p: Rs7Pattern, phase: PhaseKey, cfg: Rs7Config): string {
@@ -405,3 +399,73 @@ export function phaseDayNumber(since: string | null, date: string | null): numbe
   return n;
 }
 export const PHASE_BAND: Record<'A' | 'B', string> = { A: 'rgba(239,68,68,0.16)', B: 'rgba(245,158,11,0.16)' };
+
+// ── ประโยค "ทำไม" ของการ์ดช่วง + ตำแหน่งในรอบ + สีรูปแบบ (template เดียว · สร้างจากกติกาจริงของ scan_rs7.index_features) ────────
+// กติกาในสแกน: A = ดัชนีลงจาก high 252 วัน ≥ corr_th และห่าง low 126 วันไม่เกิน near_low ·
+//   B = เคยปรับฐานใน corr_recent_win วัน · low ผ่านมา phase_b_bsl วัน · มี FTD ภายใน phase_b_ftd_within วัน (หลัง low) · ยังห่าง high > b_max_near_high ·
+//   C = เคยปรับฐาน · ดัชนีเหนือ SMA50 ที่กำลังขึ้น · (เด้งจาก low ≥ phase_c_rally หรือ low ผ่านมา > phase_c_bsl_gt วัน) · ลำดับ A > B > C
+// ค่าที่ไม่มีในไฟล์ → ข้ามประโยคส่วนนั้น (ไม่ใส่ตัวเลขมั่ว) · ไม่มีส่วนไหนเลย → null (ซ่อนบรรทัด)
+const pct1 = (x: number): string => `${+(Math.abs(x) * 100).toFixed(1)}%`;
+
+export function phaseWhy(p: Rs7Phase, cfg: Rs7Config): string | null {
+  const corr = cfgNum(cfg, 'corr_th'), near = cfgNum(cfg, 'near_low'), bo = cfgPair(cfg, 'phase_b_bsl');
+  const ftdWin = cfgNum(cfg, 'phase_b_ftd_within'), bHigh = cfgNum(cfg, 'b_max_near_high');
+  const cRally = cfgNum(cfg, 'phase_c_rally'), cBsl = cfgNum(cfg, 'phase_c_bsl_gt'), corrWin = cfgNum(cfg, 'corr_recent_win');
+  const dd = p.idx_dd, up = p.above_low, bsl = p.bars_since_low, ftd = p.last_ftd;
+  const need = (label: string, v: number | null) => (v == null ? '' : ` (${label} ${pct1(v)})`);
+  const join = (xs: (string | null)[]): string | null => {
+    const o = xs.filter((x): x is string => !!x);
+    return o.length ? o.join(' · ') : null;
+  };
+  switch (p.today) {
+    case 'A':
+      return join([
+        dd != null ? `ดัชนีห่าง high ${pct1(dd)}${need('ช่วง A ต้อง ≥', corr)}` : null,
+        up != null ? `และเหนือจุดต่ำแค่ ${pct1(up)}${need('ต้องไม่เกิน', near)} → ยังปรับฐานอยู่ใกล้จุดต่ำ` : null,
+      ]);
+    case 'B':
+      return join([
+        bsl != null ? `ดัชนีทำ low มา ${bsl} วัน${bo ? ` (ช่วง B = ${bo[0]}–${bo[1]} วัน)` : ''}` : null,
+        ftd ? `มี FTD เมื่อ ${ftd.bars_ago} วันก่อน${ftdWin != null ? ` (ต้องไม่เกิน ${ftdWin} วัน)` : ''}` : null,
+        dd != null ? `ยังห่าง high ${pct1(dd)}${bHigh != null ? ` (ต้องมากกว่า ${pct1(bHigh)})` : ''}` : null,
+      ]);
+    case 'C': {
+      const rally = up != null && cRally != null && up >= cRally;
+      return join([
+        p.idx_above_sma50 ? 'ดัชนียืนเหนือ SMA50 ที่กำลังขึ้น' : null,
+        rally ? `เด้งจาก low ${pct1(up as number)} (ช่วง C ต้อง ≥ ${pct1(cRally as number)})`
+          : bsl != null && cBsl != null && bsl > cBsl ? `low ผ่านมา ${bsl} วันแล้ว (ต้องมากกว่า ${cBsl} วัน)` : null,
+      ]);
+    }
+    default: {
+      if (!p.corr_recent) {
+        return `ดัชนีไม่ได้ปรับฐานเกิน ${corr != null ? pct1(corr) : 'เกณฑ์'}${corrWin != null ? ` ใน ${corrWin} วันที่ผ่านมา` : ''} → ไม่เข้าช่วง A / B / C`;
+      }
+      const notA = dd != null && corr != null && Math.abs(dd) < corr
+        ? `ห่าง high แค่ ${pct1(dd)} (A ต้อง ≥ ${pct1(corr)})`
+        : up != null && near != null && up > near ? `เหนือจุดต่ำ ${pct1(up)} แล้ว (A ต้องไม่เกิน ${pct1(near)})` : null;
+      let notB: string | null = null;
+      if (bo && bsl != null && (bsl < bo[0] || bsl > bo[1])) notB = `low ผ่านมา ${bsl} วัน (B ต้อง ${bo[0]}–${bo[1]} วัน)`;
+      else if (ftdWin != null && (!ftd || ftd.bars_ago > ftdWin || (bsl != null && ftd.bars_ago >= bsl))) {
+        notB = `ยังไม่มี FTD ภายใน ${ftdWin} วันหลัง low${ftd ? ` (FTD ล่าสุด ${ftd.bars_ago} วันก่อน)` : ''}`;
+      } else if (dd != null && bHigh != null && Math.abs(dd) <= bHigh) notB = `ดัชนีกลับใกล้ high แล้ว (ห่างแค่ ${pct1(dd)})`;
+      const notC = !p.idx_above_sma50
+        ? 'ดัชนียังต่ำกว่า SMA50'
+        : up != null && cRally != null && up < cRally && bsl != null && cBsl != null && bsl <= cBsl
+          ? `เด้งจาก low แค่ ${pct1(up)} (C ต้อง ≥ ${pct1(cRally)}) และ low ผ่านมาแค่ ${bsl} วัน`
+          : 'SMA50 ของดัชนียังไม่ชี้ขึ้น';
+      return join([notA && `ไม่ใช่ A: ${notA}`, notB && `ไม่ใช่ B: ${notB}`, `ไม่ใช่ C: ${notC}`]);
+    }
+  }
+}
+
+/** ตำแหน่งในรอบ: ช่วงเดียว = "ตอนนี้อยู่ช่วง X" · ไม่อยู่ช่วงไหน = ระหว่างขั้น (ตามว่าเคยปรับฐานและดัชนีเหนือ SMA50 ไหม) */
+export function phaseHere(p: Rs7Phase): { text: string; between: 'AB' | 'BC' | null } {
+  if (p.today !== 'neutral') return { text: `ตอนนี้อยู่ช่วง ${p.today}`, between: null };
+  if (!p.corr_recent) return { text: 'ตอนนี้ไม่ได้อยู่ในรอบปรับฐาน', between: null };
+  return p.idx_above_sma50 ? { text: 'ตอนนี้อยู่ระหว่าง B กับ C', between: 'BC' } : { text: 'ตอนนี้อยู่ระหว่าง A กับ B', between: 'AB' };
+}
+
+/** รูปแบบ → ช่วงที่ใช้ (สีชิป): 1·4·7 = A · 2·5 = B · 3·6 = C */
+export const PATTERN_PHASE: Record<number, 'A' | 'B' | 'C'> = { 1: 'A', 4: 'A', 7: 'A', 2: 'B', 5: 'B', 3: 'C', 6: 'C' };
+export const patternPhase = (id: number): 'A' | 'B' | 'C' | null => PATTERN_PHASE[id] ?? null;
