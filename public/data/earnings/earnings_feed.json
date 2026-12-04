@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T18:13:21.720994+07:00",
+  "generatedAt": "2026-12-04T18:12:25.759870+07:00",
   "windowDays": 45,
   "universeSize": 910,
   "buckets": {
     "profit_growth": {
       "label": "กำไรโต",
-      "count": 358,
+      "count": 355,
       "top3": [
         {
           "ticker": "RPC",
@@ -41,7 +41,7 @@
     },
     "profit_shrink": {
       "label": "กำไรหด",
-      "count": 223,
+      "count": 222,
       "top3": [
         {
           "ticker": "PAF",
@@ -148,7 +148,8 @@
         "post": [
           -0.58,
           0.0,
-          0.0
+          0.0,
+          0.29
         ]
       }
     },
@@ -209,7 +210,7 @@
       "gap_pct": 0.0,
       "drift_d1_pct": 0.0,
       "drift_d2_pct": 0.0,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 0.0,
       "price_path": {
         "pre": [
           1.23,
@@ -219,6 +220,7 @@
           0.0
         ],
         "post": [
+          0.0,
           0.0,
           0.0,
           0.0,
@@ -284,7 +286,7 @@
       "gap_pct": 0.53,
       "drift_d1_pct": 1.6,
       "drift_d2_pct": 1.6,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 1.07,
       "price_path": {
         "pre": [
           0.53,
@@ -298,7 +300,8 @@
           1.6,
           1.6,
           1.07,
-          1.6
+          1.6,
+          1.07
         ]
       }
     },
@@ -359,7 +362,7 @@
       "gap_pct": 0.0,
       "drift_d1_pct": 0.0,
       "drift_d2_pct": 0.38,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 1.15,
       "price_path": {
         "pre": [
           -1.15,
@@ -373,7 +376,8 @@
           0.0,
           0.38,
           0.38,
-          0.77
+          0.77,
+          1.15
         ]
       }
     },
@@ -413,7 +417,7 @@
       "gap_pct": 0.0,
       "drift_d1_pct": 0.57,
       "drift_d2_pct": 0.85,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 0.85,
       "price_path": {
         "pre": [
           1.71,
@@ -427,7 +431,8 @@
           0.57,
           0.85,
           1.14,
-          1.14
+          1.14,
+          0.85
         ]
       }
     },
@@ -488,7 +493,7 @@
       "gap_pct": 2.3,
       "drift_d1_pct": 4.28,
       "drift_d2_pct": 3.95,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 4.93,
       "price_path": {
         "pre": [
           0.0,
@@ -502,7 +507,8 @@
           4.28,
           3.95,
           4.28,
-          4.61
+          4.61,
+          4.93
         ]
       }
     },
@@ -70304,310 +70310,6 @@
           1.37,
           2.74,
           2.74
-        ]
-      }
-    },
-    {
-      "ticker": "KTC",
-      "sector": "Financials",
-      "subsector": "Finance & Securities",
-      "market": "SET",
-      "announceDate": "2026-10-20T17:46:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 2124703000.0,
-      "netProfitPrior": 1951300000.0,
-      "netProfitYoY": 8.88653718034131,
-      "netProfitPriorQ": 2225308000.0,
-      "netProfitQoQ": -4.520947212700444,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 1894792000.0,
-      "netProfitPriorQYoY": 17.44339220347141,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 1951300000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 2075034000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 2171234000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 2225308000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 2124703000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 6521245000.0,
-      "netProfitCumPrior": 5706601000.0,
-      "eps": 0.82,
-      "epsPrior": 0.76,
-      "epsYoY": 7.894736842105256,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107161601&symbol=KTC",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17924533694471&symbol=KTC",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107161701&symbol=KTC",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": -0.7,
-      "drift_d1_pct": -2.11,
-      "drift_d2_pct": 0.0,
-      "drift_d5_pct": -0.7,
-      "price_path": {
-        "pre": [
-          -0.7,
-          -1.41,
-          -0.7,
-          -0.7,
-          0.0
-        ],
-        "post": [
-          -0.7,
-          -2.11,
-          0.0,
-          -1.41,
-          0.0,
-          -0.7
-        ]
-      }
-    },
-    {
-      "ticker": "TTB",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-20T12:33:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 5456664000.0,
-      "netProfitPrior": 5299085000.0,
-      "netProfitYoY": 2.97370206365816,
-      "netProfitPriorQ": 5512966000.0,
-      "netProfitQoQ": -1.0212651411236708,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 5004268000.0,
-      "netProfitPriorQYoY": 10.16528291450418,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 5299085000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 5240051000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 5169791000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 5512966000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 5456664000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 16139421000.0,
-      "netProfitCumPrior": 15399365000.0,
-      "eps": 0.06,
-      "epsPrior": 0.06,
-      "epsYoY": 0.0,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107154301&symbol=TTB",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17924533685011&symbol=TTB",
-      "mdaUrl": null,
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": -6.21,
-      "drift_d1_pct": -6.9,
-      "drift_d2_pct": -6.21,
-      "drift_d5_pct": -4.83,
-      "price_path": {
-        "pre": [
-          -1.38,
-          0.0,
-          0.0,
-          1.38,
-          0.0
-        ],
-        "post": [
-          -6.21,
-          -6.9,
-          -6.21,
-          -5.52,
-          -5.52,
-          -4.83
-        ]
-      }
-    },
-    {
-      "ticker": "KKP",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-19T19:07:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 2388135000.0,
-      "netProfitPrior": 1669882000.0,
-      "netProfitYoY": 43.01220086209685,
-      "netProfitPriorQ": 2122087000.0,
-      "netProfitQoQ": 12.537092023088592,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 1409402000.0,
-      "netProfitPriorQYoY": 50.56648138714149,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 1669882000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 1772010000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 1955494000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 2122087000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 2388135000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 6465716000.0,
-      "netProfitCumPrior": 4140903000.0,
-      "eps": 2.78,
-      "epsPrior": 2.02,
-      "epsYoY": 37.623762376237615,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107138401&symbol=KKP",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17923663576231&symbol=KKP",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107146401&symbol=KKP",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 2.62,
-      "drift_d1_pct": 0.0,
-      "drift_d2_pct": 2.18,
-      "drift_d5_pct": 4.37,
-      "price_path": {
-        "pre": [
-          -3.06,
-          -0.87,
-          -0.87,
-          -0.87,
-          0.0
-        ],
-        "post": [
-          2.62,
-          0.0,
-          2.18,
-          5.68,
-          4.37,
-          4.37
-        ]
-      }
-    },
-    {
-      "ticker": "LHFG",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-19T19:07:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 808387000.0,
-      "netProfitPrior": 924604000.0,
-      "netProfitYoY": -12.569381053943093,
-      "netProfitPriorQ": 696084000.0,
-      "netProfitQoQ": 16.13354135420438,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 550955000.0,
-      "netProfitPriorQYoY": 26.341352742056973,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 924604000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 840544000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 842497000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 696084000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 808387000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 2346968000.0,
-      "netProfitCumPrior": 2045325000.0,
-      "eps": 0.038,
-      "epsPrior": 0.044,
-      "epsYoY": -13.636363636363633,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_shrink",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107146101&symbol=LHFG",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17923663576191&symbol=LHFG",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107146201&symbol=LHFG",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 0.0,
-      "drift_d1_pct": 0.0,
-      "drift_d2_pct": 0.0,
-      "drift_d5_pct": 0.81,
-      "price_path": {
-        "pre": [
-          -2.42,
-          -2.42,
-          -1.61,
-          -0.81,
-          0.0
-        ],
-        "post": [
-          0.0,
-          0.0,
-          0.0,
-          0.81,
-          0.0,
-          0.81
         ]
       }
     }
