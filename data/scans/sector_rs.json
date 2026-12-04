@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-03T18:05:45.352867+07:00",
+  "generated_at": "2026-12-04T18:05:34.536568+07:00",
   "method": "median_stock_rs",
   "sectors": {
     "MAI": {
-      "Resources": {
-        "rsScore": 40,
-        "count": 11
-      },
-      "Industrials": {
-        "rsScore": 60,
-        "count": 46
-      },
-      "Services": {
-        "rsScore": 30,
-        "count": 62
-      },
       "Consumer": {
-        "rsScore": 26,
+        "rsScore": 27,
         "count": 20
       },
+      "Services": {
+        "rsScore": 32,
+        "count": 62
+      },
+      "Industrials": {
+        "rsScore": 58,
+        "count": 46
+      },
+      "Resources": {
+        "rsScore": 46,
+        "count": 11
+      },
       "Property": {
-        "rsScore": 25,
+        "rsScore": 26,
         "count": 36
       },
       "Agro": {
-        "rsScore": 50,
+        "rsScore": 53,
         "count": 13
       },
       "Technology": {
@@ -32,41 +32,41 @@
         "count": 24
       },
       "Financials": {
-        "rsScore": 42,
+        "rsScore": 38,
         "count": 10
       }
     },
     "SET": {
-      "Technology": {
-        "rsScore": 48,
-        "count": 44
-      },
-      "Agro": {
-        "rsScore": 50,
-        "count": 71
-      },
-      "Financials": {
-        "rsScore": 60,
-        "count": 67
-      },
       "Resources": {
-        "rsScore": 67,
+        "rsScore": 66,
         "count": 55
       },
-      "Services": {
-        "rsScore": 58,
-        "count": 129
-      },
-      "Property": {
+      "Technology": {
         "rsScore": 42,
-        "count": 110
+        "count": 44
+      },
+      "Financials": {
+        "rsScore": 56,
+        "count": 67
+      },
+      "Agro": {
+        "rsScore": 48,
+        "count": 71
+      },
+      "Services": {
+        "rsScore": 59,
+        "count": 129
       },
       "Industrials": {
         "rsScore": 60,
         "count": 93
       },
+      "Property": {
+        "rsScore": 42,
+        "count": 110
+      },
       "Consump": {
-        "rsScore": 50,
+        "rsScore": 53,
         "count": 47
       }
     }

@@ -1,8 +1,311 @@
 {
-  "generated_at": "2026-12-04T09:47:04+07:00",
+  "generated_at": "2026-12-04T18:08:46+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "232ea912-6f0a-4f73-9be4-6f971aa22dc8",
+      "title": "BB+ by TRIS | L.P.N. DEVELOPMENT PUBLIC COMPANY LIMITED (LPN) | Research as of 4 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130492-bb-tris-lpn",
+      "tickers": [
+        "LPN"
+      ],
+      "symbolId": "1271",
+      "broker": "TRIS",
+      "rating": "BB+",
+      "companyName": "L.P.N. DEVELOPMENT PUBLIC COMPANY LIMITED",
+      "date": "2026-12-04T17:31:26+07:00",
+      "ts": 1796380286000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/LPN4Dec26-t.pdf"
+    },
+    {
+      "uuid": "6b7e507f-ddb4-4fbe-9ef3-4074e5fd63e4",
+      "title": "BB+ โดย TRIS | บริษัท แอล.พี.เอ็น.ดีเวลลอปเมนท์ จำกัด (มหาชน) (LPN) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130493-bb-tris-lpn",
+      "tickers": [
+        "LPN"
+      ],
+      "symbolId": "1271",
+      "broker": "TRIS",
+      "rating": "BB+",
+      "companyName": "บริษัท แอล.พี.เอ็น.ดีเวลลอปเมนท์ จำกัด (มหาชน)",
+      "date": "2026-12-04T17:00:16+07:00",
+      "ts": 1796378416000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/LPN4Dec26-e.pdf"
+    },
+    {
+      "uuid": "a2924d70-2fb5-4430-8027-301d81332731",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130475-lhs-trading-ideas",
+      "tickers": [
+        "BBIK",
+        "CPALL"
+      ],
+      "symbolId": "105466,4086",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-04T12:45:09+07:00",
+      "ts": 1796363109000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Trading-Ideas_20261204.pdf"
+    },
+    {
+      "uuid": "a8c7a603-6dd8-42f7-82fc-e2ca2dd118ff",
+      "title": "BUY by KSS | ICHITAN GROUP PUBLIC COMPANY LIMITED (ICHI) | Research as of 4 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130472-buy-kss-ichi",
+      "tickers": [
+        "ICHI"
+      ],
+      "symbolId": "20792",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "ICHITAN GROUP PUBLIC COMPANY LIMITED",
+      "date": "2026-12-04T11:50:12+07:00",
+      "ts": 1796359812000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261204_ICHI_CU(E).pdf"
+    },
+    {
+      "uuid": "c6476ef6-b2d7-49c4-ab72-cbfa93fc54c8",
+      "title": "BBB+ โดย TRIS | บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) (CPF) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130470-bbb-tris-cpf",
+      "tickers": [
+        "CPF"
+      ],
+      "symbolId": "273",
+      "broker": "TRIS",
+      "rating": "BBB+",
+      "companyName": "บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน)",
+      "date": "2026-12-04T11:50:09+07:00",
+      "ts": 1796359809000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/CPF4Dec26-e.pdf"
+    },
+    {
+      "uuid": "578f87eb-eab1-4fd3-8f00-024d0815ad07",
+      "title": "BBB+ by TRIS | CHAROEN POKPHAND FOODS PUBLIC COMPANY LIMITED (CPF) | Research as of 4 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130469-bbb-tris-cpf",
+      "tickers": [
+        "CPF"
+      ],
+      "symbolId": "273",
+      "broker": "TRIS",
+      "rating": "BBB+",
+      "companyName": "CHAROEN POKPHAND FOODS PUBLIC COMPANY LIMITED",
+      "date": "2026-12-04T11:50:09+07:00",
+      "ts": 1796359809000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/CPF4Dec26-e.pdf"
+    },
+    {
+      "uuid": "4251b60b-e8e7-4091-bd74-f6f927262caa",
+      "title": "TRADING (Maintain) โดย YUANTA | บริษัท ทีทีดับบลิว จำกัด (มหาชน) (TTW) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130468-trading-maintain-yuanta-ttw",
+      "tickers": [
+        "TTW"
+      ],
+      "symbolId": "9645",
+      "broker": "YUANTA",
+      "rating": "TRADING (Maintain)",
+      "companyName": "บริษัท ทีทีดับบลิว จำกัด (มหาชน)",
+      "date": "2026-12-04T11:48:57+07:00",
+      "ts": 1796359737000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/TTW_Company_Update_041226.pdf"
+    },
+    {
+      "uuid": "dabc1a34-2e31-436b-90ea-a4ec8cbfeebf",
+      "title": "Outperform (Maintained) โดย KGI | บริษัท ปตท. จำกัด (มหาชน) (PTT) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130464-outperform-maintained-kgi-ptt",
+      "tickers": [
+        "PTT"
+      ],
+      "symbolId": "2599",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "บริษัท ปตท. จำกัด (มหาชน)",
+      "date": "2026-12-04T11:33:55+07:00",
+      "ts": 1796358835000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_PTT_2026_12_04_th.pdf"
+    },
+    {
+      "uuid": "1c3c2c7f-4224-4a8a-abec-3d960129c45a",
+      "title": "Outperform (Maintained) by KGI | PTT PUBLIC COMPANY LIMITED (PTT) | Research as of 4 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130463-outperform-maintained-kgi-ptt",
+      "tickers": [
+        "PTT"
+      ],
+      "symbolId": "2599",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "PTT PUBLIC COMPANY LIMITED",
+      "date": "2026-12-04T11:33:53+07:00",
+      "ts": 1796358833000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_PTT_2026_12_04_e_th.pdf"
+    },
+    {
+      "uuid": "c73331f4-7c0f-481e-a9c1-699320489b43",
+      "title": "Reduce by KSS | ASIA AVIATION PUBLIC COMPANY LIMITED (AAV) | Research as of 4 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130458-reduce-kss-aav",
+      "tickers": [
+        "AAV"
+      ],
+      "symbolId": "16399",
+      "broker": "KSS",
+      "rating": "Reduce",
+      "companyName": "ASIA AVIATION PUBLIC COMPANY LIMITED",
+      "date": "2026-12-04T11:33:50+07:00",
+      "ts": 1796358830000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261204_AAV_QC-(E).pdf"
+    },
+    {
+      "uuid": "694fc882-4ea4-42e2-9ace-4409db6b89c5",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130448-trinity-quick-win---moring-stock",
+      "tickers": [
+        "KTB",
+        "SAPPE"
+      ],
+      "symbolId": "422,21233",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-04T10:57:22+07:00",
+      "ts": 1796356642000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs01DEC26-ktb;sappe.pdf"
+    },
+    {
+      "uuid": "d91b3881-70e6-4098-8fe4-29495ffd17f6",
+      "title": "Top Pick โดย SBITO | บริษัท ฮานา ไมโครอิเล็คโทรนิคส จำกัด (มหาชน) (HANA) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130446-top-pick-sbito-hana",
+      "tickers": [
+        "HANA"
+      ],
+      "symbolId": "902",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัท ฮานา ไมโครอิเล็คโทรนิคส จำกัด (มหาชน)",
+      "date": "2026-12-04T10:48:09+07:00",
+      "ts": 1796356089000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-041269---HANA.pdf"
+    },
+    {
+      "uuid": "6299c8f8-77b2-4bbc-adb5-2bd2dd863a10",
+      "title": "BUY by KSS | KCE ELECTRONICS PUBLIC COMPANY LIMITED (KCE) | Research as of 4 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130438-buy-kss-kce",
+      "tickers": [
+        "KCE"
+      ],
+      "symbolId": "330",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "KCE ELECTRONICS PUBLIC COMPANY LIMITED",
+      "date": "2026-12-04T10:38:22+07:00",
+      "ts": 1796355502000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/KCE_261204_EP.pdf"
+    },
+    {
+      "uuid": "682f899b-828e-4530-a7d3-909a0aaaf4f9",
+      "title": "BUY โดย KSS | บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน) (KCE) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130437-buy-kss-kce",
+      "tickers": [
+        "KCE"
+      ],
+      "symbolId": "330",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน)",
+      "date": "2026-12-04T10:26:14+07:00",
+      "ts": 1796354774000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/EP_KCE_261204.pdf"
+    },
+    {
+      "uuid": "3d20476d-2867-46bb-b08d-800a7b7571da",
+      "title": "Reduce โดย KSS | บริษัท เอเชีย เอวิเอชั่น จำกัด (มหาชน) (AAV) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130434-reduce-kss-aav",
+      "tickers": [
+        "AAV"
+      ],
+      "symbolId": "16399",
+      "broker": "KSS",
+      "rating": "Reduce",
+      "companyName": "บริษัท เอเชีย เอวิเอชั่น จำกัด (มหาชน)",
+      "date": "2026-12-04T10:26:12+07:00",
+      "ts": 1796354772000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261204_AAV_QC.pdf"
+    },
+    {
+      "uuid": "b0473b30-04ef-4e9e-b5ed-e4ac25a34221",
+      "title": "BUY โดย KSS | บริษัท อิชิตัน กรุ๊ป จำกัด (มหาชน) (ICHI) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130433-buy-kss-ichi",
+      "tickers": [
+        "ICHI"
+      ],
+      "symbolId": "20792",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท อิชิตัน กรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-04T10:26:11+07:00",
+      "ts": 1796354771000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261204_ICHI_CU.pdf"
+    },
+    {
+      "uuid": "1882e7fe-a7d3-4019-b7cc-60455ca93ccc",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130421-trinity-block-trade--moring-stock",
+      "tickers": [
+        "KCE",
+        "SCB"
+      ],
+      "symbolId": "330,110272",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-12-04T09:46:46+07:00",
+      "ts": 1796352406000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-04DEC26;scb,kce.pdf"
+    },
+    {
+      "uuid": "70a51829-1985-4f3d-9209-673960d8146b",
+      "title": "BUY โดย PST | ธนาคารทหารไทยธนชาต จำกัด (มหาชน) (TTB) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130418-buy-pst-ttb",
+      "tickers": [
+        "TTB"
+      ],
+      "symbolId": "181",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "ธนาคารทหารไทยธนชาต จำกัด (มหาชน)",
+      "date": "2026-12-04T09:22:33+07:00",
+      "ts": 1796350953000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/TTB120426_t.pdf"
+    },
+    {
+      "uuid": "5f1b678e-d15e-464f-b1bf-7af78b2d488a",
+      "title": "ADD โดย LHS | บริษัท บางกอกแล็ป แอนด์ คอสเมติค จำกัด (มหาชน) (BLC) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130409-add-lhs-blc",
+      "tickers": [
+        "BLC"
+      ],
+      "symbolId": "117315",
+      "broker": "LHS",
+      "rating": "ADD",
+      "companyName": "บริษัท บางกอกแล็ป แอนด์ คอสเมติค จำกัด (มหาชน)",
+      "date": "2026-12-04T09:06:40+07:00",
+      "ts": 1796350000000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/file_20261204081040.pdf"
+    },
+    {
+      "uuid": "2a79046f-0be7-410f-9349-56274085bf78",
+      "title": "BUY โดย PI | บริษัท ไทยยูเนี่ยน กรุ๊ป จำกัด (มหาชน) (TU) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130403-buy-pi-tu",
+      "tickers": [
+        "TU"
+      ],
+      "symbolId": "1247",
+      "broker": "PI",
+      "rating": "BUY",
+      "companyName": "บริษัท ไทยยูเนี่ยน กรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-04T09:00:58+07:00",
+      "ts": 1796349658000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/TU-261204.pdf"
+    },
     {
       "uuid": "abc4668e-2182-4836-ad8f-8dc407fc3a8d",
       "title": "BUY โดย MST | บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน) (KCE) | บทวิเคราะห์ประจำวันที่ 4 ธันวาคม 2569",

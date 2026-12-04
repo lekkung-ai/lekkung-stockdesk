@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-12-04T18:05:34.536568+07:00",
+  "method": "median_stock_rs",
+  "sectors": {
+    "MAI": {
+      "Consumer": {
+        "rsScore": 27,
+        "count": 20
+      },
+      "Services": {
+        "rsScore": 32,
+        "count": 62
+      },
+      "Industrials": {
+        "rsScore": 58,
+        "count": 46
+      },
+      "Resources": {
+        "rsScore": 46,
+        "count": 11
+      },
+      "Property": {
+        "rsScore": 26,
+        "count": 36
+      },
+      "Agro": {
+        "rsScore": 53,
+        "count": 13
+      },
+      "Technology": {
+        "rsScore": 50,
+        "count": 24
+      },
+      "Financials": {
+        "rsScore": 38,
+        "count": 10
+      }
+    },
+    "SET": {
+      "Resources": {
+        "rsScore": 66,
+        "count": 55
+      },
+      "Technology": {
+        "rsScore": 42,
+        "count": 44
+      },
+      "Financials": {
+        "rsScore": 56,
+        "count": 67
+      },
+      "Agro": {
+        "rsScore": 48,
+        "count": 71
+      },
+      "Services": {
+        "rsScore": 59,
+        "count": 129
+      },
+      "Industrials": {
+        "rsScore": 60,
+        "count": 93
+      },
+      "Property": {
+        "rsScore": 42,
+        "count": 110
+      },
+      "Consump": {
+        "rsScore": 53,
+        "count": 47
+      }
+    }
+  }
+}
