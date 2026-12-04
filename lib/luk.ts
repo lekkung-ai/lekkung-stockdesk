@@ -153,7 +153,7 @@ export const MODE_INFO: Record<LukMode, ModeInfo> = {
   SHORT: { name: 'SHORT', meaning: 'ไม่เล่นฝั่งซื้อ', sub: 'ไม่เล่นฝั่งซื้อ' },
 };
 export const MODE_ORDER: LukMode[] = ['LONG', 'MIXED', 'DEFENSIVE', 'SHORT'];
-export const REGIME_NOTE = 'คนละอย่างกับสถานะตลาดหน้า Overview และช่วง A/B/C ของ RS Leaders · ถ้าโดน stop ติดกันหลายไม้ ให้ลด risk เอง (หลักของ Luk)';
+export const REGIME_NOTE = 'ป้ายนี้คือสภาพตลาดที่คิดจากหุ้นผู้นำ ไม่ใช่สัญญาณชอร์ต · คนละอย่างกับสถานะตลาดหน้า Overview และช่วง A/B/C ของ RS Leaders · ถ้าโดน stop ติดกันหลายไม้ ให้ลด risk เอง (หลักของ Luk)';
 
 /** ประโยคสรุปของโหมดปัจจุบัน — เลขจากไฟล์ (ผู้นำกี่ % เหนือ EMA21 · risk ต่อไม้) */
 export function regimeSentence(r: LukRegime): string {

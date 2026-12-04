@@ -73,12 +73,13 @@ export function buildLukTab(kb: KbData): RsTab {
   const base = (seed: number, segs: ShapeConfig['segments']): ShapeConfig => ({ seed, startPrice: 100, segments: segs });
   const overview: RsPattern = {
     id: 'overview', name: 'ภาพรวม · regime และตัวกรอง',
-    description: 'ระบบนี้ทำ watchlist สำหรับพรุ่งนี้ ไม่ใช่สัญญาณซื้อ — ดู regime ของตลาดก่อน (LONG / MIXED / DEFENSIVE / SHORT) แล้วค่อยดูรายชื่อผู้นำที่ย่อหรืออ่อนแรงตามแบบของ Luk · ' + DAILY_NOTE,
+    description: `ระบบนี้ทำ watchlist สำหรับพรุ่งนี้ ไม่ใช่สัญญาณซื้อ — ดูสภาพตลาด (regime) ก่อน — 'ขาขึ้น' (LONG) · 'ก้ำกึ่ง' (MIXED) · 'ตั้งรับ' (DEFENSIVE) · 'ขาลงชัด' (SHORT) ซึ่งคิดจากหุ้นผู้นำ ไม่ใช่สัญญาณชอร์ต แล้วค่อยดูรายชื่อผู้นำที่ย่อหรืออ่อนแรงตามแบบของ Luk · ` + DAILY_NOTE,
     checklist: [
       when([num(c, 'min_price'), num(c, 'min_value20_mb'), num(c, 'min_adr_pct')],
         ([p, v, a]) => `ตัวกรอง: ราคา ≥ ${p} บาท · มูลค่าซื้อขายเฉลี่ย 20 วัน ≥ ${v} ล้านบาท · ADR ≥ ${a}%`, 'ตัวกรอง: ราคา มูลค่าซื้อขาย และ ADR ผ่านขั้นต่ำ'),
       when([num(c, 'leader_top_n')], ([n]) => `ผู้นำ = Top ${n} ตาม RS Rating`, 'ผู้นำ = กลุ่มบนสุดตาม RS Rating'),
-      kb.lukRule ?? 'regime แบ่ง 4 แบบ: LONG (ตลาดเอื้อฝั่งซื้อ) · MIXED · DEFENSIVE · SHORT — จากสัดส่วนผู้นำที่ยืนเหนือ EMA21',
+      kb.lukRule ?? "regime แบ่ง 4 แบบ: 'ขาขึ้น' (LONG) · 'ก้ำกึ่ง' (MIXED) · 'ตั้งรับ' (DEFENSIVE) · 'ขาลงชัด' (SHORT) — จากสัดส่วนผู้นำที่ยืนเหนือ EMA21",
+      "ป้ายนี้คือสภาพตลาดที่คิดจากหุ้นผู้นำ (หุ้นไทยในระบบนี้ไม่มีชอร์ต) — 'ขาลงชัด' ไม่ใช่สัญญาณชอร์ต",
     ],
     entry: [ENTRY_RULE, lukStop(c)],
     failure: ['Stop ไม่ครอบคลุมความเสี่ยงจาก gap และหุ้นธีมเดียวกันหลายตัวพร้อมกัน', 'ฝั่งหุ้นอ่อนแรงเป็นคำเตือน ไม่ใช่สัญญาณชอร์ต'],

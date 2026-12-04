@@ -10,7 +10,8 @@ import {
   LUK_ALL, RS7_ALL, distinct, filterLuk, filterRs7, paginate, sortLuk, sortRs7, summarizeLuk, summarizeRs7,
   type LukFilter, type Rs7Filter, type StopFilter,
 } from '@/lib/rcFilter';
-import { PHASE_NAME, patternName, patternEn, triggerName } from '@/lib/rcNames';
+import { PHASE_NAME, lukSetupHref, patternBlurb, patternHref, patternName, triggerName } from '@/lib/rcNames';
+import RegimeLabel from '@/components/reportCard/RegimeLabel';
 import { CARD, Pt, Ret, TD, TDR, TH, THR, thaiDate } from '@/components/reportCard/EventsUi';
 
 const PHASE_STYLE: Record<string, { bg: string; fg: string }> = {
@@ -121,8 +122,8 @@ export function Rs7Explorer({ events }: { events: Rs7BuyEvent[] }) {
                   <DateCell d={r.date} src={r.source} />
                   <td className={`${TD} text-left`}><Stock t={r.ticker} /></td>
                   <td className={`${TD} text-left`}>
-                    <div className="font-semibold text-white/90">{r.pattern} {patternName(r.pattern)}</div>
-                    <div className="text-[12px] text-white/50">{patternEn(r.pattern)} · {triggerName(r.status)}</div>
+                    <Link href={patternHref(r.pattern)} className="font-semibold text-white/90 hover:underline" data-testid={`rce-pattern-link-${r.pattern}`}>{r.pattern} {patternName(r.pattern)}</Link>
+                    <div className="text-[12px] text-white/50">{patternBlurb(r.pattern)} · {triggerName(r.status)}</div>
                   </td>
                   <td className={`${TD} text-left`}><PhaseBadge ph={r.phase} /></td>
                   <td className={`${TDR} text-[#7dd3fc]`}>{r.entry?.toFixed(2) ?? '—'}</td>
@@ -142,7 +143,7 @@ export function Rs7Explorer({ events }: { events: Rs7BuyEvent[] }) {
 // ── Luk ────────────────────────────────────────────────────────────────────
 const STOP_OPTS: { v: StopFilter; t: string }[] = [{ v: 'all', t: 'ทั้งหมด' }, { v: 'hit', t: 'โดน stop' }, { v: 'miss', t: 'ไม่โดน' }];
 
-export function LukExplorer({ events }: { events: LukEvent[] }) {
+export function LukExplorer({ events, regimeRule = null }: { events: LukEvent[]; regimeRule?: string | null }) {
   const [f, setF] = useState<LukFilter>(LUK_ALL);
   const [page, setPage] = useState(1);
   const sorted = useMemo(() => sortLuk(events), [events]);
@@ -169,8 +170,8 @@ export function LukExplorer({ events }: { events: LukEvent[] }) {
           className="rounded-md border border-white/10 px-2.5 py-0.5 text-[13px] font-semibold text-white/70 disabled:opacity-40">ทั้งหมด</button>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5" data-testid="rce-f-regime">
-        <Lbl>regime</Lbl>
-        {regimes.map(r => <Chip key={r} on={f.regimes.includes(r)} onClick={() => set({ regimes: toggle(f.regimes, r) })}>{r}</Chip>)}
+        <Lbl>สภาพตลาด</Lbl>
+        {regimes.map(r => <Chip key={r} on={f.regimes.includes(r)} onClick={() => set({ regimes: toggle(f.regimes, r) })}><RegimeLabel code={r} rule={regimeRule} /></Chip>)}
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5" data-testid="rce-f-setup">
         <Lbl>setup</Lbl>
@@ -186,7 +187,7 @@ export function LukExplorer({ events }: { events: LukEvent[] }) {
         <div className="mt-2 overflow-x-auto">
           <table className="w-full min-w-[960px] border-collapse text-[14px]" data-testid="rce-table">
             <thead><tr>
-              <th className={`${TH} text-left`}>วันที่</th><th className={`${TH} text-left`}>หุ้น</th><th className={`${TH} text-left`}>Setup</th><th className={`${TH} text-left`}>regime</th>
+              <th className={`${TH} text-left`}>วันที่</th><th className={`${TH} text-left`}>หุ้น</th><th className={`${TH} text-left`}>Setup</th><th className={`${TH} text-left`}>สภาพตลาด</th>
               <th className={THR}>ราคาเข้า</th><th className={THR}>stop</th><th className={THR}>โดน stop วันเข้า</th><th className={THR}>ปิดวันเข้า</th>
               <th className={THR}>5 วัน</th><th className={THR}>10 วัน</th><th className={THR}>ผลถ้าใช้ stop</th>
             </tr></thead>
@@ -195,8 +196,8 @@ export function LukExplorer({ events }: { events: LukEvent[] }) {
                 <tr key={`${r.date}-${r.symbol}-${r.setup}`} data-row="1">
                   <DateCell d={r.date} src={r.source} />
                   <td className={`${TD} text-left`}><Stock t={r.symbol} /></td>
-                  <td className={`${TD} text-left whitespace-nowrap`}>{SETUP_LABEL[r.setup] ?? r.setup}</td>
-                  <td className={`${TD} text-left`}>{r.regime ?? '—'}</td>
+                  <td className={`${TD} text-left whitespace-nowrap`}><Link href={lukSetupHref(r.setup)} className="hover:underline" data-testid={`rce-setup-link-${r.setup}`}>{SETUP_LABEL[r.setup] ?? r.setup}</Link></td>
+                  <td className={`${TD} text-left whitespace-nowrap`}><RegimeLabel code={r.regime} rule={regimeRule} /></td>
                   <td className={`${TDR} text-[#7dd3fc]`}>{r.entry?.toFixed(2) ?? '—'}</td>
                   <td className={TDR}>{r.stop?.toFixed(2) ?? '—'}</td>
                   <td className={TDR}>{r.stoppedEntryDay == null ? '—' : r.stoppedEntryDay ? <span className="text-[#fca5a5]">โดน</span> : <span className="text-white/55">ไม่โดน</span>}</td>

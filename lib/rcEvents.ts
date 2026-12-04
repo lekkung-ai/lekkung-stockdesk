@@ -153,7 +153,7 @@ export function nowTone(now: string | null | undefined): 'red' | 'amber' | 'gree
   if (!now) return 'gray';
   const ph = /ช่วง ([ABC])\b/.exec(now)?.[1];
   if (ph) return ph === 'A' ? 'red' : ph === 'B' ? 'amber' : 'green';
-  const rg = /regime = (\w+)/.exec(now)?.[1];
+  const rg = /\((LONG|MIXED|DEFENSIVE|SHORT)\)/.exec(now)?.[1] ?? /regime = (\w+)/.exec(now)?.[1];
   if (rg) return rg === 'LONG' ? 'green' : rg === 'MIXED' ? 'amber' : rg === 'DEFENSIVE' || rg === 'SHORT' ? 'red' : 'gray';
   return 'gray';
 }

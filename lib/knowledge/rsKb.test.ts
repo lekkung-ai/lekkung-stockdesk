@@ -63,7 +63,7 @@ describe('readConfig / parseKbData', () => {
     expect(parseKbData('x', [], null).rs7).toBeNull();
   });
   it('regime.rule จาก luk.json', () => {
-    expect(FULL.lukRule).toBe('LONG: ผู้นำ ≥ 60% …');
+    expect(FULL.lukRule).toBe("'ขาขึ้น' (LONG): ผู้นำ ≥ 60% …");
     expect(parseKbData(null, { regime: { rule: 5 } }, null).lukRule).toBeNull();
   });
 });
@@ -146,7 +146,7 @@ describe('Martin Luk tab', () => {
     const ov = tab.patterns[0];
     expect(ov.checklist[0]).toBe('ตัวกรอง: ราคา ≥ 2 บาท · มูลค่าซื้อขายเฉลี่ย 20 วัน ≥ 50 ล้านบาท · ADR ≥ 3%');
     expect(ov.checklist[1]).toBe('ผู้นำ = Top 30 ตาม RS Rating');
-    expect(ov.checklist[2]).toBe('LONG: ผู้นำ ≥ 60% …');
+    expect(ov.checklist[2]).toBe("'ขาขึ้น' (LONG): ผู้นำ ≥ 60% …");
     expect(ov.entry.join('|')).toContain('ทะลุ high ของวันสัญญาณ + 1 tick');
     expect(ov.entry.join('|')).toContain('1.5% กับ 3 tick');
     expect(ov.entry.join('|')).toContain('risk 0.3%');
@@ -165,7 +165,7 @@ describe('Martin Luk tab', () => {
     expect(t0.patterns.every(p => p.rs.rc === null)).toBe(true);
   });
   it('ผลย้อนหลัง: ภาพรวมตาม regime · หุ้นอ่อนแรง · ลิงก์ /report-card/luk', () => {
-    expect(tab.patterns[0].rs.rc).toBe('LONG ผล 10 วัน +2.0% ชนะ 55%');
+    expect(tab.patterns[0].rs.rc).toBe("'ขาขึ้น' (LONG) ผล 10 วัน +2.0% ชนะ 55%");
     expect(tab.patterns[3].rs.rc).toBe('เด้งอ่อน 120 รายการ แพ้ SET ใน 5 วัน 56%');
     expect(tab.patterns[1].rs.rc).toBeNull();
     expect(tab.patterns[0].rs.rcHref).toBe('/report-card/luk');

@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
-import { loadRcEvents } from '@/lib/rcEventsData';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { loadLukRule, loadRcEvents } from '@/lib/rcEventsData';
+import { lukSetupHref, regimeText } from '@/lib/rcNames';
+import RegimeLabel from '@/components/reportCard/RegimeLabel';
 import { PENDING_NOTE, SETUP_LABEL, fmtInt, fmtRate, sourceText, type LukLongGroup, type LukWeakGroup } from '@/lib/rcEvents';
 import { HBars, KbLink, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
 import { LukExplorer } from '@/components/reportCard/EventsExplorer';
@@ -9,7 +13,6 @@ import { BackLink, Fallback, Pt, Ret, Section, SmallBadge, TD, TDR, TH, THR, War
 
 export const metadata: Metadata = { title: 'Martin Luk — Report Card' };
 
-const REGIME_LABEL: Record<string, string> = { LONG: 'LONG', MIXED: 'MIXED', DEFENSIVE: 'DEFENSIVE', SHORT: 'SHORT' };
 
 // static ○: อ่าน data/scans/report_card_events.json ตอน build (ไม่มีไฟล์ → ข้อความรอข้อมูล)
 export default function LukReportCardPage() {
@@ -17,9 +20,10 @@ export default function LukReportCardPage() {
   const long = data?.luk.long ?? null;
   const weak = data?.luk.weak ?? null;
   const events = data?.luk.events ?? null;
-  const bar = (g: LukLongGroup, key: string, label: string): BarItem => ({ key, label, win: g.r10.win_pct, avg: g.r10.avg, n: g.r10.n, small: g.small_sample });
-  const regimeBars = (long?.by_regime ?? []).map(g => bar(g, g.regime ?? '-', REGIME_LABEL[g.regime ?? ''] ?? g.regime ?? '-'));
-  const setupBars = (long?.by_setup ?? []).map(g => bar(g, g.setup ?? '-', SETUP_LABEL[g.setup ?? ''] ?? g.setup ?? '-'));
+  const rule = loadLukRule();
+  const bar = (g: LukLongGroup, key: string, label: string, extra: Partial<BarItem> = {}): BarItem => ({ key, label, win: g.r10.win_pct, avg: g.r10.avg, n: g.r10.n, small: g.small_sample, ...extra });
+  const regimeBars = (long?.by_regime ?? []).map(g => bar(g, g.regime ?? '-', regimeText(g.regime ?? '-'), { regimeCode: g.regime }));
+  const setupBars = (long?.by_setup ?? []).map(g => bar(g, g.setup ?? '-', SETUP_LABEL[g.setup ?? ''] ?? g.setup ?? '-', { href: lukSetupHref(g.setup) }));
   return (
     <div className="p-4 md:p-6 space-y-4">
       <div>
@@ -37,13 +41,13 @@ export default function LukReportCardPage() {
       <QuestionCards summary={data?.luk.summary ?? null} />
       {long && (regimeBars.length > 0 || setupBars.length > 0) && (
         <div className="grid gap-4 lg:grid-cols-2">
-          <HBars testid="rce-hb-regime" title="regime ตอนเข้า" items={regimeBars}
+          <HBars testid="rce-hb-regime" title="สภาพตลาดตอนเข้า (regime)" items={regimeBars} regimeRule={rule}
             sub={<>แท่ง = % ครั้งที่ชนะใน 10 วัน (ถือครบ ที่เข้าได้จริง) · เรียงดีไปแย่ · เส้นกลาง = 50% · จาง = ตัวอย่างน้อย</>} />
           <HBars testid="rce-hb-setup" title="แบบ setup" items={setupBars}
             sub={<>แท่ง = % ครั้งที่ชนะใน 10 วัน · จาง = ตัวอย่างน้อย</>} />
         </div>
       )}
-      {events && events.length > 0 && <LukExplorer events={events} />}
+      {events && events.length > 0 && <LukExplorer events={events} regimeRule={rule} />}
       {data && (
         <details className="rounded-xl border border-white/[0.07] bg-[#13161e] p-4" data-testid="rce-old">
           <summary className="cursor-pointer text-[14px] font-semibold text-white/70">รายละเอียด: ตารางแยก setup / regime / หุ้นอ่อนแรง / รายการล่าสุด / วิธีวัด</summary>
@@ -52,10 +56,10 @@ export default function LukReportCardPage() {
         <>
           <Section title="ฝั่งซื้อ แยกตาม setup" testid="rce-luk-setup"
             sub={<>* แท่งเดียวกันแตะทั้งจุดเข้าและ stop = นับว่าโดน stop (ระวังสุด) · ตัวเลขจริงอาจดีกว่านี้ถ้าเข้าด้วยกราฟเล็ก · {PENDING_NOTE}</>}>
-            <LongTable rows={[...long.by_setup.map(g => ({ key: SETUP_LABEL[g.setup ?? ''] ?? g.setup ?? '-', g })), { key: 'ทั้งหมด', g: long.all }]} />
+            <LongTable rows={[...long.by_setup.map(g => ({ key: SETUP_LABEL[g.setup ?? ''] ?? g.setup ?? '-', g, label: <Link href={lukSetupHref(g.setup)} className="hover:underline">{SETUP_LABEL[g.setup ?? ''] ?? g.setup ?? '-'}</Link> })), { key: 'ทั้งหมด', g: long.all }]} />
           </Section>
           <Section title="ฝั่งซื้อ แยกตาม regime วันเกิด" testid="rce-luk-regime">
-            <LongTable rows={long.by_regime.map(g => ({ key: REGIME_LABEL[g.regime ?? ''] ?? g.regime ?? '-', g }))} />
+            <LongTable rows={long.by_regime.map(g => ({ key: regimeText(g.regime ?? '-'), g, label: <RegimeLabel code={g.regime} rule={rule} /> }))} />
           </Section>
         </>
       )}
@@ -79,8 +83,8 @@ export default function LukReportCardPage() {
                   <tr key={`${r.date}-${r.symbol}-${r.setup}`}>
                     <td className={`${TD} text-left whitespace-nowrap`}>{thaiDate(r.date)}{r.source === 'backfill' && <span className="ml-1 text-[12px] text-white/35">ย้อนหลัง</span>}</td>
                     <td className={`${TD} text-left`}><a href={`/stock/${encodeURIComponent(r.symbol)}`} className="font-bold text-[#60a5fa] hover:underline">{r.symbol}</a></td>
-                    <td className={`${TD} text-left whitespace-nowrap`}>{SETUP_LABEL[r.setup] ?? r.setup}</td>
-                    <td className={TDR}>{r.regime ?? '-'}</td>
+                    <td className={`${TD} text-left whitespace-nowrap`}><Link href={lukSetupHref(r.setup)} className="hover:underline">{SETUP_LABEL[r.setup] ?? r.setup}</Link></td>
+                    <td className={TDR}><RegimeLabel code={r.regime} rule={rule} /></td>
                     <td className={TDR}>{r.triggered == null ? <span className="text-white/35">pending</span> : r.triggered ? (r.stopped_entry_day ? 'เข้า · โดน stop' : 'เข้า') : 'ไม่เข้า'}</td>
                     <td className={`${TDR} text-[#7dd3fc]`}>{r.entry?.toFixed(2) ?? '—'}</td>
                     {[r.r_close, r.r5, r.r10, r.r_stop].map((v, i) => (
@@ -108,7 +112,7 @@ export default function LukReportCardPage() {
   );
 }
 
-function LongTable({ rows }: { rows: { key: string; g: LukLongGroup }[] }) {
+function LongTable({ rows }: { rows: { key: string; g: LukLongGroup; label?: ReactNode }[] }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[880px] border-collapse text-[14px]">
@@ -118,9 +122,9 @@ function LongTable({ rows }: { rows: { key: string; g: LukLongGroup }[] }) {
           <th className={THR}>ชนะ (10 วัน)</th><th className={THR}>ใช้ stop</th><th className={THR}>MFE / MAE 10 วัน</th>
         </tr></thead>
         <tbody>
-          {rows.map(({ key, g }) => (
+          {rows.map(({ key, g, label }) => (
             <tr key={key} className={g.small_sample ? 'opacity-55' : ''} data-row={key}>
-              <td className={`${TD} text-left whitespace-nowrap`}>{key}<SmallBadge show={g.small_sample} /></td>
+              <td className={`${TD} text-left whitespace-nowrap`}>{label ?? key}<SmallBadge show={g.small_sample} /></td>
               <td className={TDR}>{fmtInt(g.n_events)}{g.pending > 0 && <div className="text-[12px] text-white/35">pending {g.pending}</div>}</td>
               <td className={TDR}>{fmtRate(g.trigger_pct)}<div className="text-[12px] text-white/35">{fmtInt(g.triggered)} ครั้ง</div></td>
               <td className={TDR}>{fmtRate(g.stopped_entry_day_pct)}</td>

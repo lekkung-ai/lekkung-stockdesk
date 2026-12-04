@@ -8,6 +8,17 @@ import { parseRcEvents, type RcEventsData } from '@/lib/rcEvents';
 
 const FILE = path.join(process.cwd(), 'data', 'scans', 'report_card_events.json');
 
+/** กติกา regime (luk.json → regime.rule) ใช้เป็น tooltip ของป้าย regime · ไม่มีไฟล์/ไม่มีฟิลด์ → null */
+export function loadLukRule(): string | null {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'scans', 'luk.json'), 'utf-8')) as { regime?: { rule?: unknown } } | null;
+    const r = raw?.regime?.rule;
+    return typeof r === 'string' && r ? r : null;
+  } catch {
+    return null;
+  }
+}
+
 export function loadRcEvents(): RcEventsData | null {
   try {
     return parseRcEvents(JSON.parse(fs.readFileSync(FILE, 'utf-8')) as unknown);

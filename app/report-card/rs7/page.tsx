@@ -3,7 +3,7 @@ import { loadRcEvents } from '@/lib/rcEventsData';
 import { PENDING_NOTE, PHASE_LABEL, PHASE_READ, STATUS_LABEL, fmtInt, fmtRate, sourceText, type Rs7BuyGroup, type Rs7WatchGroup } from '@/lib/rcEvents';
 import { HBars, KbLink, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
 import { Rs7Explorer } from '@/components/reportCard/EventsExplorer';
-import { PHASE_NAME, patternEn, patternName } from '@/lib/rcNames';
+import { PHASE_NAME, patternBlurb, patternHref, patternName } from '@/lib/rcNames';
 import type { BarItem } from '@/lib/rcFilter';
 import { knowledgeHref } from '@/lib/knowledge/rsKb';
 import { BackLink, BarPair, Fallback, Pt, Ret, Section, SmallBadge, TD, TDR, TH, THR, Warnings, thaiDate } from '@/components/reportCard/EventsUi';
@@ -18,7 +18,7 @@ export default function Rs7ReportCardPage() {
   const scale = Math.max(1, ...((buy?.by_pattern ?? []).flatMap(g => [Math.abs(g.d20.avg ?? 0), Math.abs(g.d20.set_avg ?? 0)])));
   const events = data?.rs7.events ?? null;
   const patBars: BarItem[] = (buy?.by_pattern ?? []).map(g => ({
-    key: String(g.pattern), label: `${g.pattern} ${patternName(g.pattern as number)}`, sub: patternEn(g.pattern as number),
+    key: String(g.pattern), label: `${g.pattern} ${patternName(g.pattern as number)}`, sub: patternBlurb(g.pattern as number), href: patternHref(g.pattern as number),
     win: g.d20.win_pct, avg: g.d20.avg, n: g.d20.n, small: g.small_sample,
   }));
   const phaseBars: BarItem[] = (buy?.by_phase ?? []).map(g => ({

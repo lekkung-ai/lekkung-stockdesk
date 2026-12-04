@@ -5,6 +5,7 @@
 // ไฟล์นี้ import แบบ relative (vitest ไม่มี alias @)
 import type { KnowledgePattern, KnowledgeTab } from './patterns';
 import type { MarkerConfig, Segment, ShapeConfig, ZoneConfig } from './syntheticData';
+import { kbHref, regimeText, thaiizeRegimes } from '../rcNames';
 import { fmtP, fmtRate, type LukLongGroup, type LukWeakGroup, type RcEventsData, type Rs7BuyGroup, type Rs7WatchGroup } from '../rcEvents';
 
 // ── ข้อมูลที่หน้า KB ใช้ (ส่งจาก server layout → client) ─────────────────────────
@@ -32,7 +33,7 @@ export function readConfig(raw: unknown): Cfg | null {
 }
 
 export function parseKbData(rs7Raw: unknown, lukRaw: unknown, rc: RcEventsData | null): KbData {
-  const rule = isObj(lukRaw) && isObj(lukRaw.regime) && typeof lukRaw.regime.rule === 'string' && lukRaw.regime.rule ? lukRaw.regime.rule : null;
+  const rule = isObj(lukRaw) && isObj(lukRaw.regime) && typeof lukRaw.regime.rule === 'string' && lukRaw.regime.rule ? thaiizeRegimes(lukRaw.regime.rule) : null;
   const buy = rc?.rs7.buy ?? null;
   const watch = rc?.rs7.watch ?? null;
   const long = rc?.luk.long ?? null;
@@ -135,7 +136,7 @@ export const LUK_RC_HREF = '/report-card/luk';
 
 /** ลิงก์เข้า KB: /knowledge?tab=rs7&p=p7 (p ไม่ใส่ = ภาพรวม) */
 export function knowledgeHref(tab: typeof RS7_TAB_ID | typeof LUK_TAB_ID, p?: string): string {
-  return `/knowledge?tab=${tab}${p ? `&p=${p}` : ''}`;
+  return kbHref(tab, p);
 }
 
 // ── ผลย้อนหลังจริง ───────────────────────────────────────────────────────────
@@ -162,7 +163,7 @@ export function rcLukLine(g: LukLongGroup | undefined | null): string | null {
 }
 export function rcLukRegimeLine(groups: LukLongGroup[]): string | null {
   const parts = groups.flatMap(g => (g.r10.n > 0 && g.r10.win_pct != null
-    ? [`${g.regime} ผล 10 วัน ${fmtP(g.r10.avg)} ชนะ ${fmtRate(g.r10.win_pct)}${g.small_sample ? ' (ตัวอย่างน้อย)' : ''}`] : []));
+    ? [`${regimeText(g.regime ?? '')} ผล 10 วัน ${fmtP(g.r10.avg)} ชนะ ${fmtRate(g.r10.win_pct)}${g.small_sample ? ' (ตัวอย่างน้อย)' : ''}`] : []));
   return parts.length ? parts.join(' · ') : null;
 }
 export function rcWeakLine(groups: LukWeakGroup[]): string | null {

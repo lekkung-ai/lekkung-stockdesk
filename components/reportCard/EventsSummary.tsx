@@ -6,6 +6,7 @@ import { asPoints, fmtRate, nowTone, type Grade, type RcSummary } from '@/lib/rc
 import type { BarItem } from '@/lib/rcFilter';
 import { sortBars } from '@/lib/rcFilter';
 import { CARD, Ret, SmallBadge } from '@/components/reportCard/EventsUi';
+import RegimeLabel from '@/components/reportCard/RegimeLabel';
 
 const GRADE_STYLE: Record<Grade, { bg: string; fg: string }> = {
   good: { bg: '#064e3b', fg: '#a7f3d0' }, ok: { bg: '#3b2f0b', fg: '#fde68a' }, mixed: { bg: '#3b2f0b', fg: '#fde68a' },
@@ -65,7 +66,7 @@ export function QuestionCards({ summary }: { summary: RcSummary | null }) {
 }
 
 /** กราฟแท่งแนวนอน: ความยาว = win% · เส้นกลาง 50% · ดี → แย่ · ตัวอย่างน้อย = จาง + ป้าย */
-export function HBars({ title, sub, items, testid }: { title: string; sub: ReactNode; items: BarItem[]; testid: string }) {
+export function HBars({ title, sub, items, testid, regimeRule }: { title: string; sub: ReactNode; items: BarItem[]; testid: string; regimeRule?: string | null }) {
   if (!items.length) return null;
   return (
     <section className={`${CARD} p-4`} data-testid={testid}>
@@ -75,7 +76,11 @@ export function HBars({ title, sub, items, testid }: { title: string; sub: React
         {sortBars(items).map(it => (
           <div key={it.key} className={`grid grid-cols-1 items-center gap-x-3 gap-y-0.5 py-1 sm:grid-cols-[170px_1fr_150px] ${it.small ? 'opacity-60' : ''}`} data-bar={it.key}>
             <div className="text-[14px] leading-tight text-white/85">
-              {it.label}
+              {it.regimeCode
+                ? <RegimeLabel code={it.regimeCode} rule={regimeRule} />
+                : it.href
+                  ? <Link href={it.href} className="hover:underline hover:text-white" data-testid={`rce-bar-link-${it.key}`}>{it.label}</Link>
+                  : it.label}
               <span className="block text-[12px] text-white/40">{it.sub ? `${it.sub} · ` : ''}{it.n} ครั้ง<SmallBadge show={it.small} /></span>
             </div>
             <div className="relative h-[18px] rounded bg-white/[0.06]" role="img" aria-label={`ชนะ ${fmtRate(it.win)}`}>

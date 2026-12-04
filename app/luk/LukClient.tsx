@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import FullWidthPage from '@/components/FullWidthPage';
+import RegimeLabel from '@/components/reportCard/RegimeLabel';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
   MODE_INFO, MODE_ORDER, REGIME_NOTE, TAB_LABEL, TAB_ORDER, THEME_ADVICE, WEAK_HEADER,
@@ -134,7 +135,7 @@ function RegimeCard({ data }: { data: LukData }) {
       <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <div className="text-[12px] font-semibold text-white/50">สภาพตลาดของแท็บนี้ (Regime)</div>
-          <div className={`mt-0.5 text-[26px] font-bold ${style.name}`}>{MODE_INFO[r.mode].name}</div>
+          <div className={`mt-0.5 text-[26px] font-bold ${style.name}`}><RegimeLabel code={r.mode} rule={r.rule} /></div>
           <div className="mt-1 text-[15px] text-white">{regimeSentence(r)}</div>
           <div className="mt-3 flex gap-1.5" data-testid="luk-modes">
             {MODE_ORDER.map(m => (
@@ -143,7 +144,7 @@ function RegimeCard({ data }: { data: LukData }) {
                 data-on={r.mode === m}
                 className={`flex-1 rounded-lg border px-2.5 py-2 text-[12px] ${r.mode === m ? MODE_STYLE[m].on : 'bg-[#1a1e29] border-transparent text-white/55'}`}
               >
-                <b className="block text-[14px] text-white">{MODE_INFO[m].name}</b>
+                <b className="block text-[14px] text-white"><RegimeLabel code={m} rule={r.rule} /></b>
                 {MODE_INFO[m].sub}
               </div>
             ))}

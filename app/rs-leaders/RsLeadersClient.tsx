@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import FullWidthPage from '@/components/FullWidthPage';
+import { patternHref } from '@/lib/rcNames';
 import { breadthConfig } from '@/lib/breadthData';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
@@ -167,16 +168,16 @@ function PhaseCard({ data }: { data: Rs7Data }) {
           <div className="mt-2.5 rounded-lg bg-[#1a1e29] px-3 py-2.5 text-[14px] text-white/85">
             <span className="text-white/50">ช่วงนี้หาแบบ </span>
             {inPhase.map(id => (
-              <span key={id} className="inline-block mr-1.5 px-2 rounded-md bg-white/10 font-semibold text-white" data-testid={`rs7-phase-chip-${id}`}>
+              <Link key={id} href={patternHref(id)} className="inline-block mr-1.5 px-2 rounded-md bg-white/10 font-semibold text-white" data-testid={`rs7-phase-chip-${id}`}>
                 {id} {patternName(data, id)} <b className="tabular-nums text-[#7dd3fc]">{counts[id]?.total ?? 0}</b> ตัว
-              </span>
+              </Link>
             ))}
             <div className="mt-1.5 text-[13px] text-white/35" data-testid="rs7-phase-out">
               <span>ไม่ใช่ช่วงนี้: </span>
               {outPhase.map(id => (
-                <span key={id} className="inline-block mr-1.5 px-1.5 rounded-md bg-white/[0.04]">
+                <Link key={id} href={patternHref(id)} className="inline-block mr-1.5 px-1.5 rounded-md bg-white/[0.04]">
                   {id} {patternName(data, id)} <span className="tabular-nums">{counts[id]?.total ?? 0}</span>
-                </span>
+                </Link>
               ))}
             </div>
             <div className="mt-1.5"><span className="text-white/50">ควรทำ: </span>{info.doText}</div>
@@ -336,13 +337,14 @@ function StockRow({ s, data, filterId, phase }: { s: Rs7Stock; data: Rs7Data; fi
       </td>
       <td className={TD}>
         {sorted.map(p => (
-          <span
+          <Link
             key={`${p.id}-${p.status}`}
+            href={patternHref(p.id)}
             data-chip={statusGroup(p.status)}
             className={`inline-block mr-1 my-0.5 px-2 py-px rounded-md border text-[12px] font-bold whitespace-nowrap ${GROUP_CHIP[statusGroup(p.status)]}`}
           >
             {p.id} {patternName(data, p.id)} · {p.status}
-          </span>
+          </Link>
         ))}
       </td>
       <td className={`${TD} text-right tabular-nums font-semibold text-[#7dd3fc]`}>{fmtPrice(s.close)}</td>

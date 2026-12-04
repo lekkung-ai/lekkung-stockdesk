@@ -73,7 +73,11 @@ export function summarizeLuk(rows: LukEvent[]): LukSum {
 export const distinct = <T,>(xs: T[]): T[] => Array.from(new Set(xs));
 
 // ── กราฟแท่ง (ความยาว = win%) ───────────────────────────────────────────────
-export interface BarItem { key: string; label: string; sub?: string; win: number | null; avg: number | null; n: number; small: boolean }
+export interface BarItem {
+  key: string; label: string; sub?: string; win: number | null; avg: number | null; n: number; small: boolean;
+  href?: string;          // ชื่อกดได้ → ไป Knowledge Base (เปิดแท็บเดิม)
+  regimeCode?: string;    // ป้าย regime ของ Luk (ชื่อไทย + รหัสในวงเล็บ)
+}
 
 /** ดี → แย่ (win% มาก → น้อย · ไม่มีค่า = ท้ายสุด) */
 export function sortBars(items: BarItem[]): BarItem[] {
