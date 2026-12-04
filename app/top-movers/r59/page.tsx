@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { secTicker } from '@/lib/secRows';
 import SecFreshnessNote, { parseSecFreshness, type SecFreshnessInfo } from '@/components/SecFreshnessNote';
 import { bangkokDateKey } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
@@ -24,10 +25,8 @@ function isoToThaiLabel(iso: string): string {
   return `${parseInt(d)} ${MONTHS[parseInt(m) - 1]} ${parseInt(y) + 543}`;
 }
 
-function extractTicker(companyName: string): string | null {
-  const m = companyName.match(/\(([A-Z][A-Z0-9]{0,9})\)\s*$/);
-  return m ? m[1] : null;
-}
+// 'ชื่อบริษัท (TICKER)' หรือชื่อหุ้นเปล่า ๆ (แถวจาก RYT9 ที่ยังไม่มีชื่อเต็ม) → TICKER
+const extractTicker = (companyName: string): string | null => secTicker(companyName);
 
 function BuySellBadge({ action }: { action: string }) {
   const isBuy = /ซื้อ/.test(action);
@@ -219,7 +218,7 @@ export default function Report59Page() {
         <div>
           <h1 className="text-[18px] font-bold text-white">รายงาน 59-2</h1>
           <p className="text-[12px] text-white/35 mt-0.5">
-            การซื้อขายหลักทรัพย์ของผู้บริหาร · SEC · กรองตามวันที่ สนง.รับเอกสาร
+            การซื้อขายหลักทรัพย์ของผู้บริหาร · <span data-testid="sec-source">ที่มา: สรุปจาก ก.ล.ต. ผ่าน RYT9 / SET</span> · กรองตามวันที่ สนง.รับเอกสาร
             {fetchDate && ` · ดึงข้อมูลเมื่อ ${isoToThaiLabel(fetchDate)}`}
             {refreshing && ' · กำลังอัปเดต…'}
           </p>
@@ -231,10 +230,10 @@ export default function Report59Page() {
 
       <SecFreshnessNote info={freshness} />
 
-      {/* ค้างเกิน 3 วันทำการ → แถบเตือนด้านบนแทน (ไม่บอกว่า "ข้อมูลของวันนี้จะมาหลัง 18:00") */}
+      {/* ค้างเกิน 3 วันทำการ → แถบเตือนด้านบนแทน */}
       {openedOn && selectedDate === openedOn.date && !freshness?.stale && (
         <p className="text-[12px] text-amber-400/80" data-testid="sec-opened-on">
-          {openedOn.todaySnapshot ? 'วันนี้ยังไม่มีรายงาน' : 'ข้อมูลของวันนี้จะมาหลัง 18:00'} · กำลังแสดงข้อมูลวันที่ {isoToThaiLabel(openedOn.date)}
+          ข้อมูลของแต่ละวันมาเช้าวันทำการถัดไป · กำลังแสดงข้อมูลวันที่ {isoToThaiLabel(openedOn.date)}
         </p>
       )}
 

@@ -87,6 +87,7 @@ const COL_AFTER = '% หลังได้มา/จำหน่าย';
 // key ก่อน/หลัง มีเว้นวรรคหลัง % (ตาม HTML ต้นทาง SEC) — อย่าแก้
 const COL_BEFORE_G = '% ก่อนได้มา/จำหน่าย (กลุ่ม)';
 const COL_AFTER_G = '% หลังได้มา/จำหน่าย (กลุ่ม)';
+const COL_COMPANY = 'ชื่อบริษัท'; // ข่าว SET 246-2 (ตั้งแต่ 11 พ.ย. 2569): ใช้แสดงเมื่อจับคู่ชื่อหุ้นไม่ได้
 
 export default function Report246Page() {
   const router = useRouter();
@@ -201,7 +202,8 @@ export default function Report246Page() {
         const q = query.toLowerCase();
         const ticker = (row[COL_TICKER] ?? '').toLowerCase();
         const person = (row[COL_PERSON] ?? '').toLowerCase();
-        if (!ticker.includes(q) && !person.includes(q)) return false;
+        const company = (row[COL_COMPANY] ?? '').toLowerCase();
+        if (!ticker.includes(q) && !person.includes(q) && !company.includes(q)) return false;
       }
       return true;
     });
@@ -245,7 +247,7 @@ export default function Report246Page() {
         <div>
           <h1 className="text-[18px] font-bold text-white">รายงาน 246</h1>
           <p className="text-[12px] text-white/35 mt-0.5">
-            การได้มา/จำหน่ายหลักทรัพย์ของผู้ถือหุ้นรายใหญ่ · SEC · กรองตามวันที่เผยแพร่
+            การได้มา/จำหน่ายหลักทรัพย์ของผู้ถือหุ้นรายใหญ่ · <span data-testid="sec-source">ที่มา: สรุปจาก ก.ล.ต. ผ่าน RYT9 / SET</span> · กรองตามวันที่เผยแพร่
             {fetchDate && ` · ดึงข้อมูลเมื่อ ${isoToThaiLabel(fetchDate)}`}
             {refreshing && ' · กำลังอัปเดต…'}
           </p>
@@ -257,10 +259,10 @@ export default function Report246Page() {
 
       <SecFreshnessNote info={freshness} />
 
-      {/* ค้างเกิน 3 วันทำการ → แถบเตือนด้านบนแทน (ไม่บอกว่า "ข้อมูลของวันนี้จะมาหลัง 18:00") */}
+      {/* ค้างเกิน 3 วันทำการ → แถบเตือนด้านบนแทน */}
       {openedOn && selectedDate === openedOn.date && !freshness?.stale && (
         <p className="text-[12px] text-amber-400/80" data-testid="sec-opened-on">
-          {openedOn.todaySnapshot ? 'วันนี้ยังไม่มีรายงาน' : 'ข้อมูลของวันนี้จะมาหลัง 18:00'} · กำลังแสดงข้อมูลวันที่ {isoToThaiLabel(openedOn.date)}
+          ข้อมูลของแต่ละวันมาเช้าวันทำการถัดไป · กำลังแสดงข้อมูลวันที่ {isoToThaiLabel(openedOn.date)}
         </p>
       )}
 
@@ -428,12 +430,19 @@ export default function Report246Page() {
             <tbody className="divide-y divide-white/[0.03]">
                 {pageRows.map((row, i) => (
                   <tr key={i} className="hover:bg-white/[0.02] transition-colors">
-                    <td
-                      onClick={() => row[COL_TICKER] && router.push(`/stock/${row[COL_TICKER]}`)}
-                      className="sticky left-0 z-10 bg-[#13161e] px-3 py-2.5 text-[14px] font-semibold text-blue-400 cursor-pointer hover:text-blue-300 whitespace-nowrap"
-                    >
-                      {row[COL_TICKER] ?? '—'}
-                    </td>
+                    {row[COL_TICKER] ? (
+                      <td
+                        onClick={() => router.push(`/stock/${row[COL_TICKER]}`)}
+                        className="sticky left-0 z-10 bg-[#13161e] px-3 py-2.5 text-[14px] font-semibold text-blue-400 cursor-pointer hover:text-blue-300 whitespace-nowrap"
+                      >
+                        {row[COL_TICKER]}
+                      </td>
+                    ) : (
+                      // จับคู่ชื่อบริษัทกับชื่อหุ้นไม่ได้ (ข่าว SET 246-2 มีแต่ชื่อไทย) → แสดงชื่อบริษัท ไม่มีลิงก์ ไม่เดา
+                      <td className="sticky left-0 z-10 bg-[#13161e] px-3 py-2.5 text-[13px] text-white/70 whitespace-normal max-w-[200px] leading-snug" data-testid="sec-company-only">
+                        {row[COL_COMPANY] || '—'}
+                      </td>
+                    )}
                     <td className="px-3 py-2.5 text-[14px] text-white/65 whitespace-normal max-w-[250px] leading-relaxed align-top">
                       {row[COL_PERSON] ?? '—'}
                     </td>

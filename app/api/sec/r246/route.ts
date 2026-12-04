@@ -1,27 +1,19 @@
 import type { NextRequest } from 'next/server';
 import {
-  cleanSupHeader,
   enumerateDaysISO,
-  getCachedSecDay,
   isoToBELabel,
-  sleep,
   thaiDateToISO,
   businessDaysBetween,
   todayISOBangkok,
 } from '@/lib/secScrape';
-import { findLatestSecDay, secFreshness } from '@/lib/secLatest';
-import { expectedScanDate } from '@/lib/staleScan';
+import { findLatestSecDay, secDueDate, secFreshness } from '@/lib/secLatest';
 import { readSecSnapshots } from '@/lib/historySummary/sec';
+import { dedupeSecRows } from '@/lib/secRows';
 
 export const maxDuration = 60;
 
-const BASE = 'https://market.sec.or.th/public/idisc/th/r246';
-const ROUTE_KEY = 'r246';
 const TX_COL = 'วันที่ได้มา/จำหน่าย'; // transaction date - the only date column SEC's own table exposes
 const PUBLISH_COL = 'วันที่เผยแพร่'; // disclosure date - the field we actually filter by (rblDateType=2), reconstructed per-day since SEC never returns it as a column
-const REPORT_NO_COL = 'หมายเลข';
-const HEADER_SIGNATURE = ['หลักทรัพย์', 'วิธีการ', TX_COL, REPORT_NO_COL];
-const LIVE_FETCH_DELAY_MS = 350;
 
 interface StaticDayPayload {
   headers?: string[];
@@ -38,20 +30,6 @@ function readStaticDay(date: string): StaticDayPayload | null {
   return d && Array.isArray(d.rows) ? d : null;
 }
 
-function buildFields(secDateStr: string) {
-  return {
-    'ctl00$CPH$BsCompany': '',
-    'ctl00$CPH$BsCompany_t': '',
-    'ctl00$CPH$BsCompany_v': '',
-    'ctl00$CPH$txtSearchPerson': '',
-    // rblDateType 2 = "วันที่เผยแพร่" (disclosure/publish date)
-    'ctl00$CPH$rblDateType': '2',
-    'ctl00$CPH$BSDateFrom': secDateStr,
-    'ctl00$CPH$BSDateTo': secDateStr,
-    'ctl00$CPH$btSearch': 'Search',
-  };
-}
-
 function daysAgoISO(days: number): string {
   const d = new Date(Date.now() + 7 * 60 * 60 * 1000);
   d.setUTCDate(d.getUTCDate() - days);
@@ -61,27 +39,17 @@ function daysAgoISO(days: number): string {
 // 59-2 / 246-2 may be at most 5 min behind: 30 s browser + 60 s fresh + 180 s stale-while-revalidate.
 const CACHE_OK = 'public, max-age=30, s-maxage=60, stale-while-revalidate=180';
 
-// Rows for [fromISO, toISO]: dated snapshots from data/history first, live SEC scrape only for
-// days without one (see getCachedSecDay). Shared by the ?date= / ?from= path and by ?latest=1&include=day.
+// Rows for [fromISO, toISO] from the dated snapshots only (build-time summary of data/history). market.sec.or.th
+// answers 403 since 2026-11-11, so a day without a snapshot is simply not there yet / no source - no live scrape.
+// Shared by the ?date= / ?from= path and by ?latest=1&include=day.
 async function buildPayload(fromISO: string, toISO: string) {
   const { days, truncated } = enumerateDaysISO(fromISO, toISO);
-  const todayISOStr = todayISOBangkok();
   const allRows: Record<string, string>[] = [];
-  let anyParseFailure = false;
 
   for (const dayISO of days) {
     const staticDay = readStaticDay(dayISO);
-    let dayRows: Record<string, string>[] = [];
-
-    if (staticDay) {
-      dayRows = staticDay.rows ?? [];
-    } else {
-      const isToday = dayISO === todayISOStr;
-      const result = await getCachedSecDay(ROUTE_KEY, BASE, buildFields, HEADER_SIGNATURE, cleanSupHeader, dayISO, isToday);
-      if (!result.found) { anyParseFailure = true; continue; }
-      dayRows = result.rows;
-      if (result.live) await sleep(LIVE_FETCH_DELAY_MS);
-    }
+    if (!staticDay) continue;
+    const dayRows: Record<string, string>[] = staticDay.rows ?? [];
 
     const beLabel = isoToBELabel(dayISO);
     for (const rawRow of dayRows) {
@@ -96,16 +64,10 @@ async function buildPayload(fromISO: string, toISO: string) {
     }
   }
 
-  // Dedupe by report number - a filing can be resubmitted/corrected and
-  // reappear under a later disclosure date; keep the most recently
-  // published version.
-  const byKey = new Map<string, Record<string, string>>();
-  for (const row of allRows) {
-    const key = row[REPORT_NO_COL] || `${row['หลักทรัพย์']}|${row['ชื่อผู้ได้มา/จำหน่าย']}|${row[TX_COL]}`;
-    const existing = byKey.get(key);
-    if (!existing || row['__publishISO'] > existing['__publishISO']) byKey.set(key, row);
-  }
-  const rows = [...byKey.values()].sort((a, b) => b['__publishISO'].localeCompare(a['__publishISO']));
+  // Dedupe: ticker (or company name when unmatched) + filer + transaction date + % change + % after + ordinal
+  // (lib/secRows) - the SEC report number the old key used is not in the SET summaries.
+  const rows = dedupeSecRows(allRows, r => [r['หลักทรัพย์'] || r['ชื่อบริษัท'], r['ชื่อผู้ได้มา/จำหน่าย'], r[TX_COL], r['%ได้มา/จำหน่าย'], r['% หลังได้มา/จำหน่าย']])
+    .sort((a, b) => b['__publishISO'].localeCompare(a['__publishISO']));
 
   const headers = rows.length > 0
     ? Object.keys(rows[0]).filter(h => !h.startsWith('__'))
@@ -120,13 +82,12 @@ async function buildPayload(fromISO: string, toISO: string) {
     from: fromISO,
     to: toISO,
     truncated,
-    ...(anyParseFailure ? { partial: true } : {}),
   };
 }
 
 export async function GET(req: NextRequest) {
   // ?latest=1 → the day the page should open on: newest snapshot with real filings (+ today, and whether
-  // today's snapshot exists yet - it lands after ~18:00). Snapshot-only, never scrapes SEC.
+  // today's snapshot exists yet - day D lands the next trading-day morning). Snapshot-only.
   // &include=day also returns that day's rows as `day` (the body ?date=<latest> would give), so the
   // page opens on one request instead of two. No snapshot-with-filings → no `day`; the page then
   // falls back to its normal ?date= request for today.
@@ -138,7 +99,7 @@ export async function GET(req: NextRequest) {
       try { day = await buildPayload(r.latest, r.latest); } catch { day = null; }
     }
     // freshness: "ข้อมูลล่าสุด …" + warning bar when no new filing for > 3 trading days
-    return Response.json({ ...r, ...secFreshness(r, expectedScanDate(Date.now())), today, ...(day ? { day } : {}) }, { headers: { 'Cache-Control': CACHE_OK } });
+    return Response.json({ ...r, ...secFreshness(r, secDueDate(Date.now())), today, ...(day ? { day } : {}) }, { headers: { 'Cache-Control': CACHE_OK } });
   }
   const fromParam = req.nextUrl.searchParams.get('from');
   const toParam = req.nextUrl.searchParams.get('to');

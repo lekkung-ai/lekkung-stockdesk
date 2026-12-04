@@ -1,6 +1,6 @@
 // Which day /top-movers/r59 and /r246 open on: the newest data/history/<date>/<file> snapshot that
 // holds at least one real filing (the pipeline writes a single "ไม่พบข้อมูล" row on days with none).
-// Snapshots land after ~18:00 Bangkok, so before that today has no snapshot yet.
+// Since 2026-11-11 a day D lands the next trading-day morning (RYT9 / SET summaries, secDueDate).
 //
 // Snapshots come from the build-time summary (lib/historySummary/sec.ts), never from
 // data/history/ at request time - that traced the whole folder into the function.
@@ -12,7 +12,7 @@ export interface SecLatestDay {
   /** today's snapshot exists (with or without rows) */
   todaySnapshot: boolean;
   /** newest snapshot date the pipeline fetched successfully, with or without filings (a day with no
-   *  file = SEC fetch failed - scripts/save_sec_reports.py writes rows [] + fetched_ok on quiet days) */
+   *  file = not fetched yet / failed - scripts/save_sec_from_news.py writes rows [] + fetched_ok on quiet days) */
   latestFetch: string | null;
 }
 
@@ -86,7 +86,36 @@ export interface SecFreshness {
   fetchFailingSince: string | null;
 }
 
-/** dueISO = newest day whose snapshot should exist by now (lib/staleScan expectedScanDate) */
+const BKK_OFFSET_MS = 7 * 60 * 60 * 1000;
+/** นาทีของวัน (ICT) ที่ถือว่าสรุปของวันทำการก่อนหน้าควรมาแล้ว = 10:00 (RYT9 ~07:40, ข่าว SET ~07:00 + news-fetch ทุก 2 ชม.) */
+export const SEC_DUE_MINUTE = 10 * 60;
+
+function prevDay(iso: string): string {
+  const d = new Date(iso + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+function previousTradingDay(iso: string): string {
+  let d = prevDay(iso);
+  for (let i = 0; i < 20 && !isSetTradingDay(d); i++) d = prevDay(d);
+  return d;
+}
+
+/**
+ * วันรายงานใหม่สุดที่ควรมีแล้ว ณ nowMs: ข้อมูลของวันทำการ D มาเช้าวันทำการถัดไป (สรุปของ ก.ล.ต. ผ่าน RYT9 / ข่าว SET)
+ * → วันทำการล่าสุด T ที่ผ่าน 10:00 แล้ว (วันนี้ถ้าเป็นวันทำการและเลย 10:00) · ควรมีถึงวันทำการก่อน T
+ * เช่น จันทร์ 09:00 → พฤหัส · จันทร์ 10:30 → ศุกร์ · จันทร์ 7 ธ.ค. 2569 (วันหยุด) → พฤหัส 3 ธ.ค.
+ */
+export function secDueDate(nowMs: number): string {
+  const bkk = new Date(nowMs + BKK_OFFSET_MS);
+  const today = bkk.toISOString().slice(0, 10);
+  const minute = bkk.getUTCHours() * 60 + bkk.getUTCMinutes();
+  const t = isSetTradingDay(today) && minute >= SEC_DUE_MINUTE ? today : previousTradingDay(today);
+  return previousTradingDay(t);
+}
+
+/** dueISO = newest report day that should exist by now (secDueDate) */
 export function secFreshness(r: Pick<SecLatestDay, 'latest' | 'latestFetch'>, dueISO: string): SecFreshness {
   const staleTradingDays = r.latest ? tradingDaysAfter(r.latest, dueISO) : null;
   const stale = staleTradingDays === null || staleTradingDays > SEC_STALE_TRADING_DAYS;

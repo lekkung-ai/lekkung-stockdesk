@@ -1,6 +1,6 @@
 // "ข้อมูลล่าสุด {วันที่}" + แถบเตือนของหน้า รายงาน 59-2 / 246-2
 // ค่ามาจาก /api/sec/r59|r246?latest=1 (lib/secLatest.ts secFreshness · build-time summary ไม่อ่าน data/history ตอนรัน)
-// 2026-11-11..12-03 ดึงจาก ก.ล.ต. ไม่ได้ (403) แต่หน้าเปิดที่ 10 พ.ย. เงียบ ๆ พร้อมข้อความ "ข้อมูลของวันนี้จะมาหลัง 18:00"
+// 2026-11-11..12-03 ดึงจาก ก.ล.ต. ไม่ได้ (403) แต่หน้าเปิดที่ 10 พ.ย. เงียบ ๆ · ตั้งแต่ 2026-12-04 แหล่ง = สรุปผ่าน RYT9 / ข่าว SET (D+1)
 const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 
 export interface SecFreshnessInfo {
@@ -39,7 +39,7 @@ export default function SecFreshnessNote({ info }: { info: SecFreshnessInfo | nu
       {info.stale && (
         <div role="alert" className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[13px] text-amber-300">
           {info.fetchFailingSince
-            ? `ดึงจาก ก.ล.ต. ไม่ได้ตั้งแต่ ${secDateLabel(info.fetchFailingSince)} · รายการหลังวันนั้นยังไม่มีในระบบ`
+            ? `ยังไม่ได้สรุปจาก ก.ล.ต. (RYT9 / SET) ตั้งแต่ ${secDateLabel(info.fetchFailingSince)} · รายการหลังวันนั้นยังไม่มีในระบบ`
             : `ไม่มีรายงานใหม่จาก ก.ล.ต. เกิน 3 วันทำการ${info.staleTradingDays != null ? ` (${info.staleTradingDays} วันทำการ)` : ''}`}
         </div>
       )}
