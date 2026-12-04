@@ -51,6 +51,26 @@ export default function KnowledgeRsCard({ pattern }: { pattern: RsPattern }) {
         </div>
       )}
 
+      {rs.table && (
+        <div data-testid="kb-table">
+          <h3 className={`${H} text-white/45`}>{rs.table.title}</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[420px] border-collapse text-[13px]">
+              <thead>
+                <tr>{rs.table.head.map(h => <th key={h} className="px-2 py-1.5 text-left text-[12px] font-semibold text-white/60 border-b border-white/[0.1]">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {rs.table.rows.map(r => (
+                  <tr key={r[0]} data-row={r[0]}>
+                    {r.map((c, i) => <td key={i} className={`px-2 py-2 align-top border-b border-white/[0.06] ${i === 0 ? 'font-semibold text-white whitespace-nowrap' : 'text-white/75'}`}>{c}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
       {rs.rc && (
         <div>
           <h3 className={`${H} text-white/45`}>ผลย้อนหลังจริง (Report Card)</h3>

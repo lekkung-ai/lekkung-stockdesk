@@ -10,7 +10,8 @@ import {
   LUK_ALL, RS7_ALL, distinct, filterLuk, filterRs7, paginate, sortLuk, sortRs7, summarizeLuk, summarizeRs7,
   type LukFilter, type Rs7Filter, type StopFilter,
 } from '@/lib/rcFilter';
-import { PHASE_NAME, lukSetupHref, patternBlurb, patternHref, patternName, triggerName } from '@/lib/rcNames';
+import { PHASE_NAME, lukSetupHref, patternBlurb, patternHref, patternName } from '@/lib/rcNames';
+import StatusLabel from '@/components/reportCard/StatusLabel';
 import RegimeLabel from '@/components/reportCard/RegimeLabel';
 import { CARD, Pt, Ret, TD, TDR, TH, THR, thaiDate } from '@/components/reportCard/EventsUi';
 
@@ -123,7 +124,7 @@ export function Rs7Explorer({ events }: { events: Rs7BuyEvent[] }) {
                   <td className={`${TD} text-left`}><Stock t={r.ticker} /></td>
                   <td className={`${TD} text-left`}>
                     <Link href={patternHref(r.pattern)} className="font-semibold text-white/90 hover:underline" data-testid={`rce-pattern-link-${r.pattern}`}>{r.pattern} {patternName(r.pattern)}</Link>
-                    <div className="text-[12px] text-white/50">{patternBlurb(r.pattern)} · {triggerName(r.status)}</div>
+                    <div className="text-[12px] text-white/50">{patternBlurb(r.pattern)} · <StatusLabel status={r.status} className="font-semibold text-white/80" /></div>
                   </td>
                   <td className={`${TD} text-left`}><PhaseBadge ph={r.phase} /></td>
                   <td className={`${TDR} text-[#7dd3fc]`}>{r.entry?.toFixed(2) ?? '—'}</td>

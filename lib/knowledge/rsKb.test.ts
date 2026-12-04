@@ -108,7 +108,9 @@ describe('RS Leaders tab — ตัวเลขจาก config เท่าน�
     expect(t.patterns[1].checklist[3]).toBe('ฐาน 10 วันแคบ');
   });
   it('ที่มาบอกตรง ๆ ว่าตั้งเอง', () => {
-    for (const p of tab.patterns) expect(p.rs.source).toContain('ไม่ใช่ตัวเลขของ Minervini');
+    for (const p of tab.patterns.slice(1)) expect(p.rs.source).toContain('ไม่ใช่ตัวเลขของ Minervini');
+    expect(tab.patterns[0].rs.source).toContain('สถานะ + การแยก Pivot/Base reset + ตัวเลขเกณฑ์ส่วนใหญ่ = ระบบเราตั้งเอง');
+    expect(tab.patterns[0].rs.source).toContain('คลิปเคส MELI');
     expect(tab.patterns[7].rs.source).toContain('MELI');
   });
 });

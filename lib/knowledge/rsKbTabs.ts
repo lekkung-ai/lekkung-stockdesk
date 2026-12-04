@@ -1,11 +1,11 @@
 // ประกอบแท็บ Knowledge Base "RS Leaders (7)" และ "Martin Luk" จากเนื้อหา (rsKb.ts) + ข้อมูลจริง (KbData)
 import type { ShapeConfig } from './syntheticData';
 import {
-  LUK_RC_HREF, LUK_TAB_ID, MARKS, PHASE_ZONES, RS7_DEFS, RS7_RC_HREF, RS7_SRC_NOTE, RS7_TAB_ID, SET_PTS, STOCK_PTS, SRC_WEBINAR,
+  LUK_RC_HREF, LUK_TAB_ID, MARKS, PHASE_ZONES, RS7_DEFS, RS7_RC_HREF, RS7_SRC_NOTE, RS7_TAB_ID, SET_PTS, STOCK_PTS,
   interpSeries, mk, num, rcLukLine, rcLukRegimeLine, rcPhasesLine, rcWeakLine, shapeFromPoints, when,
   type Cfg, type KbData, type RsPattern, type RsTab,
 } from './rsKb';
-import { patternEn, patternName } from '../rcNames';
+import { RS7_SOURCE_NOTE, STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, patternEn, patternName, statusLabel, statusTh } from '../rcNames';
 
 const P = (v: number): string => `${Math.round(v * 100)}%`;
 const SET_LINE = interpSeries(SET_PTS, 120);
@@ -31,8 +31,13 @@ export function buildRsTab(kb: KbData): RsTab {
     rs: {
       warn: ['รูปแบบเดียวกันให้ผลต่างกันมากตามช่วงตลาด — ดูผลย้อนหลังแยกช่วงด้านล่างก่อนตัดสินใจ'],
       rc: rcPhasesLine(kb.rs7?.byPhase ?? []), rcHref: RS7_RC_HREF,
-      source: `${SRC_WEBINAR} · ${RS7_SRC_NOTE}`,
+      source: RS7_SOURCE_NOTE,
       legend: [{ color: '#9ca3af', label: 'ดัชนี SET (index 100)' }],
+      table: {
+        title: `สถานะ ${STATUS_NOT_MINERVINI}`,
+        head: ['สถานะ', 'ใช้กับแบบ', 'ความหมาย', 'จุดซื้อ'],
+        rows: STATUS_ORDER.map(s => [`${statusLabel(s)} (${s})`, STATUS_INFO[s].patterns.map(n => `${n} ${patternName(n)}`).join(' · '), STATUS_INFO[s].meaning, STATUS_INFO[s].buy ? '⭐ จุดซื้อ' : '—']),
+      },
     },
   };
   const patterns: RsPattern[] = RS7_DEFS.map(d => {
@@ -42,7 +47,7 @@ export function buildRsTab(kb: KbData): RsTab {
     return {
       id: `p${d.n}`, name: `${d.n} ${patternEn(d.n)}`,
       description: d.what, checklist: d.scan(c), entry: d.entry(c), failure: d.warn,
-      shape, markers: marks.map(([x, t]) => mk(x, t)), zones: PHASE_ZONES,
+      shape, markers: marks.map(([x, t]) => mk(x, statusTh(t))), zones: PHASE_ZONES,
       rs: {
         tag: `${patternName(d.n)} · เกิดช่วง ${d.phase}`, warn: d.warn, rc: d.rc(kb), rcHref: RS7_RC_HREF,
         source: d.src + ' · ' + RS7_SRC_NOTE,

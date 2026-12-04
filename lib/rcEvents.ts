@@ -211,10 +211,6 @@ export const SETUP_LABEL: Record<string, string> = {
   LONG_PULLBACK: 'Long Pullback', EPISODIC_PIVOT: 'Episodic Pivot',
   SHORT_WEAK_BOUNCE: 'เด้งอ่อน (Weak bounce)', PARABOLIC_SHORT: 'วิ่งแนวตั้ง (Parabolic)',
 };
-export const STATUS_LABEL: Record<string, string> = {
-  SETUP: 'SETUP', WATCH: 'WATCH', REST: 'REST', RUNNING: 'RUNNING', FIRST_PULLBACK: 'FIRST_PULLBACK',
-  PIVOT_RESET: 'PIVOT_RESET', BASE_RESET: 'BASE_RESET',
-};
 
 // ── สรุปสำหรับการ์ดหน้า /report-card ──────────────────────────────────────
 export interface Rs7Summary { n: number; d20: HorizonStat; best: Rs7BuyGroup | null; worst: Rs7BuyGroup | null }

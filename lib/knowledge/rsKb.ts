@@ -5,7 +5,7 @@
 // ไฟล์นี้ import แบบ relative (vitest ไม่มี alias @)
 import type { KnowledgePattern, KnowledgeTab } from './patterns';
 import type { MarkerConfig, Segment, ShapeConfig, ZoneConfig } from './syntheticData';
-import { kbHref, regimeText, thaiizeRegimes } from '../rcNames';
+import { kbHref, regimeText, statusNamed, thaiizeRegimes } from '../rcNames';
 import { fmtP, fmtRate, type LukLongGroup, type LukWeakGroup, type RcEventsData, type Rs7BuyGroup, type Rs7WatchGroup } from '../rcEvents';
 
 // ── ข้อมูลที่หน้า KB ใช้ (ส่งจาก server layout → client) ─────────────────────────
@@ -63,7 +63,7 @@ export function when<T extends (number | null)[]>(vals: T, withNum: (v: { [K in 
 
 /** BREAKOUT = ปิดเหนือ pivot + วอลุ่ม ≥ vol_mult × เฉลี่ย vol_avg_win วัน */
 const boEntry = (c: Cfg | null) =>
-  'BREAKOUT = ปิดเหนือ pivot ' + when([num(c, 'vol_mult'), num(c, 'vol_avg_win')], ([m, w]) => `พร้อมวอลุ่ม ≥ ${m} เท่าของค่าเฉลี่ย ${w} วัน`, 'พร้อมวอลุ่มสูงกว่าปกติ');
+  `${statusNamed('BREAKOUT')} = ปิดเหนือ pivot ` + when([num(c, 'vol_mult'), num(c, 'vol_avg_win')], ([m, w]) => `พร้อมวอลุ่ม ≥ ${m} เท่าของค่าเฉลี่ย ${w} วัน`, 'พร้อมวอลุ่มสูงกว่าปกติ');
 
 // ── กราฟจำลอง: index 100 บนแกนเดียว (หุ้น = แท่งเทียน · SET = เส้นประ) ─────────────────
 type Pt = [number, number];
@@ -125,6 +125,7 @@ export interface RsExtra {
   source: string;
   lines?: { color: string; data: number[]; dashed?: boolean }[];
   legend?: { color: string; label: string; dashed?: boolean }[];
+  table?: { title: string; head: string[]; rows: string[][] };   // ตารางประกอบ (เช่น ตาราง "สถานะ" ในภาพรวม)
 }
 export type RsPattern = KnowledgePattern & { rs: RsExtra };
 export type RsTab = Omit<KnowledgeTab, 'patterns'> & { patterns: RsPattern[] };
@@ -192,7 +193,7 @@ export const RS7_DEFS: RsDef[] = [
       'RS line ใกล้ high' + when([num(c, 'rs_near')], ([r]) => ` (ห่างไม่เกิน ${P(1 - r)})`, '') + ' · ผลตอบแทน 20 วันชนะดัชนีชัด',
       when([num(c, 'pred_tight10')], ([t]) => `ฐาน 10 วันแคบ (ไม่เกิน ${P(t)})`, 'ฐาน 10 วันแคบ'),
     ],
-    entry: c => ['SETUP = ฐานพร้อมเบรก', boEntry(c)],
+    entry: c => [`${statusNamed('SETUP')} = ฐานพร้อมเบรก`, boEntry(c)],
     warn: ['ตลาดอาจลงอีกขาหลังเบรก → ไม้เล็ก stop แคบ'],
     src: SRC_WEBINAR,
     rc: d => rcBuyLine(d.rs7?.byPattern.find(g => g.pattern === 1)),
@@ -206,7 +207,7 @@ export const RS7_DEFS: RsDef[] = [
       'RS line ใกล้ high',
       'เบรกพร้อมวอลุ่มวันนี้',
     ],
-    entry: c => ['BREAKOUT = วันที่เบรกพร้อมวอลุ่ม · ' + boEntry(c).replace('BREAKOUT = ', '')],
+    entry: c => [boEntry(c)],
     warn: ['FTD มีทั้งรอบจริงและรอบหลอก ถ้าตลาดล้มกลับ สัญญาณนี้เจ็บที่สุด'],
     src: `${SRC_WEBINAR} · TraderLion เรียกแนวคิดคล้ายกันว่า "right off the lows"`,
     rc: d => rcBuyLine(d.rs7?.byPattern.find(g => g.pattern === 2)),
@@ -221,7 +222,7 @@ export const RS7_DEFS: RsDef[] = [
       when([num(c, 'conf_tight30'), num(c, 'conf_tight10')], ([a, b]) => `ฐาน 30 วันไม่เกิน ${P(a)} · 10 วันล่าสุดไม่เกิน ${P(b)}`, 'ฐานแคบลงเรื่อย ๆ'),
     ],
     entry: c => [
-      'SETUP ' + when([num(c, 'conf_setup_to_pivot')], ([p]) => `เมื่อห่าง pivot ไม่เกิน ${P(p)}`, 'เมื่อใกล้ pivot'),
+      `${statusNamed('SETUP')} ` + when([num(c, 'conf_setup_to_pivot')], ([p]) => `เมื่อห่าง pivot ไม่เกิน ${P(p)}`, 'เมื่อใกล้ pivot'),
       boEntry(c),
     ],
     warn: ['มาช้ากว่าแบบอื่น ราคาอาจขึ้นมาไกลแล้ว'],
@@ -236,7 +237,7 @@ export const RS7_DEFS: RsDef[] = [
       'หุ้นเรียง SMA50 > 150 > 200 · ' + when([num(c, 'sore_ret63'), num(c, 'sore_dist')], ([r, d]) => `บวก 63 วันอย่างน้อย ${P(r)} · ห่าง high ไม่เกิน ${P(d)}`, 'บวก 63 วันชัดเจน · ห่าง high ไม่มาก'),
       when([num(c, 'sore_rsnh_within'), num(c, 'sore_spread63')], ([w, s]) => `RS line ทำ new high ใน ${w} วัน · ชนะดัชนี 63 วันอย่างน้อย ${P(s)}`, 'RS line ทำ new high ในช่วงสั้น ๆ · ชนะดัชนี 63 วันชัด'),
     ],
-    entry: () => ['ไม่มีจุดซื้อของตัวเอง (สถานะ WATCH) → รอให้รูปแบบอื่นเกิดตามมา'],
+    entry: () => [`ไม่มีจุดซื้อของตัวเอง (สถานะ ${statusNamed('WATCH')}) → รอให้รูปแบบอื่นเกิดตามมา`],
     warn: ['อย่าซื้อเพราะแข็งอย่างเดียว — ดูผลย้อนหลังด้านล่างว่ารายการเฝ้านี้นำไปสู่จุดซื้อบ่อยแค่ไหน'],
     src: `${SRC_WEBINAR} · หนังสือ Trade Like a Stock Market Wizard`,
     rc: d => rcWatchLine(d.rs7?.watchByPattern.find(g => g.pattern === 4)),
@@ -250,7 +251,7 @@ export const RS7_DEFS: RsDef[] = [
       when([num(c, 'fast_reach_pct'), num(c, 'fast_days')], ([r, d]) => `กลับมาห่าง high ไม่เกิน ${P(r)} ภายใน ${d} แท่ง`, 'กลับมาใกล้ high เดิมได้เร็ว'),
     ],
     entry: c => [
-      'ไม่ไล่ซื้อ รอย่อแรก (FIRST_PULLBACK' + (pair(c, 'fast_pb') ? `: ย่อ ${range(pair(c, 'fast_pb') as [number, number], x => String(Math.round(x * 100)))}% วอลุ่มเบา)` : ' วอลุ่มเบา)'),
+      `ไม่ไล่ซื้อ รอย่อแรก (${statusNamed('FIRST_PULLBACK')}` + (pair(c, 'fast_pb') ? `: ย่อ ${range(pair(c, 'fast_pb') as [number, number], x => String(Math.round(x * 100)))}% วอลุ่มเบา)` : ' วอลุ่มเบา)'),
     ],
     warn: ['ตอนวิ่งแรงจะ extended มาก ซื้อตอนวิ่งเสี่ยงโดนย่อ'],
     src: `${SRC_WEBINAR} · TraderLion · หนังสือ Follow the Leaders`,
@@ -264,7 +265,7 @@ export const RS7_DEFS: RsDef[] = [
       'วันที่ดัชนีทำ low RS ยังใกล้ high · ตอนนี้ RS พักลงมา' + (pair(c, 'rest_rsgap') ? ` ${range(pair(c, 'rest_rsgap') as [number, number], x => String(Math.round(x * 100)))}%` : ' เล็กน้อย'),
       'เหนือ SMA50 · ' + when([num(c, 'rest_dist'), num(c, 'rest_tight20')], ([d, t]) => `ห่าง high ไม่เกิน ${P(d)} · ฐาน 20 วันไม่เกิน ${P(t)}`, 'ห่าง high ไม่มาก · ฐานแคบ'),
     ],
-    entry: c => ['REST = กำลังพักตัว', boEntry(c)],
+    entry: c => [`${statusNamed('REST')} = กำลังพักตัว`, boEntry(c)],
     warn: ['ถ้าพักนานจน RS หลุดมาก อาจหมดรอบนำแล้ว'],
     src: `${SRC_WEBINAR} (ช่วงนาทีที่ 38)`,
     rc: d => rcBuyLine(d.rs7?.byPattern.find(g => g.pattern === 6)),
@@ -277,7 +278,7 @@ export const RS7_DEFS: RsDef[] = [
       'Base reset: หลุดฐานเดิม → ' + when([num(c, 'base_min_days')], ([d]) => `ผ่านไปอย่างน้อย ${d} วัน`, 'ผ่านไประยะหนึ่ง') + ' แล้วตั้งฐานใหม่ที่ยก low',
       when([num(c, 'rs_up_bars'), num(c, 'base_min_rs_rating'), num(c, 'base_max_dist')], ([u, r, d]) => `RS สูงกว่า ${u} วันก่อน · RS Rating ≥ ${r} · ห่าง high ไม่เกิน ${P(d)}`, 'RS สูงกว่าเมื่อก่อนหน้า · RS Rating ผ่านเกณฑ์ · ห่าง high ไม่มาก'),
     ],
-    entry: () => ['PIVOT_RECLAIM = กลับขึ้นเหนือ pivot เดิม', 'BASE_BREAKOUT = เบรกฐานใหม่'],
+    entry: () => [`${statusNamed('PIVOT_RECLAIM')} = กลับขึ้นเหนือ pivot เดิมพร้อมวอลุ่ม`, `${statusNamed('BASE_BREAKOUT')} = เบรกฐานใหม่พร้อมวอลุ่ม`],
     warn: ['ห้ามถัวตอนล้ม — ออกตาม stop ก่อน แล้วรอจุดซื้อใหม่'],
     src: 'คลิปเคส MELI ของ Minervini',
     rc: d => rcBuyLine(d.rs7?.byPattern.find(g => g.pattern === 7)),

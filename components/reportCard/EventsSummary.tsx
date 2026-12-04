@@ -7,6 +7,7 @@ import type { BarItem } from '@/lib/rcFilter';
 import { sortBars } from '@/lib/rcFilter';
 import { CARD, Ret, SmallBadge } from '@/components/reportCard/EventsUi';
 import RegimeLabel from '@/components/reportCard/RegimeLabel';
+import { thaiizeStatuses } from '@/lib/rcNames';
 
 const GRADE_STYLE: Record<Grade, { bg: string; fg: string }> = {
   good: { bg: '#064e3b', fg: '#a7f3d0' }, ok: { bg: '#3b2f0b', fg: '#fde68a' }, mixed: { bg: '#3b2f0b', fg: '#fde68a' },
@@ -57,7 +58,7 @@ export function QuestionCards({ summary }: { summary: RcSummary | null }) {
             <div className="mt-1 text-[15px] font-bold text-white">{c.question}</div>
             <div className="mt-1.5 text-[26px] font-bold leading-tight text-white">{value}</div>
             {c.valueLabel && <div className="text-[12px] text-white/45">{c.valueLabel}</div>}
-            {c.note && <p className="mt-2 text-[13px] text-white/60">{c.note}</p>}
+            {c.note && <p className="mt-2 text-[13px] text-white/60">{thaiizeStatuses(c.note)}</p>}
           </div>
         );
       })}

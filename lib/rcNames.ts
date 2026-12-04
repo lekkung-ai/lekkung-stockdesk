@@ -14,12 +14,6 @@ export const PATTERN_EN: Record<number, string> = {
   1: 'Predictive', 2: 'Coincident', 3: 'Confirming', 4: 'Sore thumbs', 5: 'Fast rebound', 6: 'Lead and rest', 7: 'Failure reset',
 };
 
-export const TRIGGER_NAME: Record<string, string> = {
-  BREAKOUT: 'เบรกจุดซื้อ',
-  PIVOT_RECLAIM: 'กลับขึ้นเหนือจุดซื้อเดิม',
-  BASE_BREAKOUT: 'เบรกฐานใหม่',
-};
-
 export const PHASE_NAME: Record<string, string> = {
   A: 'ตลาดปรับฐาน',
   B: 'หลัง low ถึง FTD',
@@ -29,7 +23,7 @@ export const PHASE_NAME: Record<string, string> = {
 
 export const patternName = (p: number): string => PATTERN_NAME[p] ?? `รูปแบบ ${p}`;
 export const patternEn = (p: number): string => PATTERN_EN[p] ?? '';
-export const triggerName = (s: string): string => TRIGGER_NAME[s] ?? s;
+export const triggerName = (s: string): string => statusTh(s);
 export const phaseName = (ph: string | null | undefined): string => (ph ? PHASE_NAME[ph] ?? ph : '—');
 /** ป้ายสั้น: A / B / C / neutral → "A" … "ไม่อยู่ช่วงไหน" */
 export const phaseTag = (ph: string | null | undefined): string => (ph === 'neutral' ? 'ไม่อยู่ช่วงไหน' : ph ?? '—');
@@ -81,3 +75,37 @@ export function regimeTip(code: string, rule: string | null | undefined): string
   const r = (regimeRuleFor(code, rule) ?? 'สภาพตลาดที่คิดจากหุ้นผู้นำ (ผู้นำยืนเหนือ EMA21 กี่ %)').replace(/^'[^']+' \([A-Z]+\):\s*/, '');
   return `${regimeText(code)} — ${r}${code === 'SHORT' ? ' · ไม่ใช่สัญญาณชอร์ต' : ''}`;
 }
+
+// ── สถานะของ RS-7 (ป้ายที่ระบบเราตั้งเอง ไม่ใช่คำของ Minervini) — ตารางเดียวของทั้งเว็บ ─────────────────────
+// ความหมายเขียนจากกติกาจริงใน data_engine scan_rs7.py (ไม่ใส่ตัวเลขเกณฑ์ — ตัวเลขอยู่ที่ config ใน rs7.json)
+// is_buy ⭐ = 3 สถานะที่ Report Card นับเป็นจุดซื้อ (RS7_TRIGGERS ของ report_card_events.py)
+export interface StatusInfo { th: string; meaning: string; buy: boolean; patterns: number[] }
+export const STATUS_INFO: Record<string, StatusInfo> = {
+  WATCH: { th: 'เฝ้าดู', buy: false, patterns: [4], meaning: 'แข็งสวนตลาดตามเงื่อนไขแล้ว แต่ยังไม่ใช่จุดซื้อ (แบบ 4 ไม่มีจุดซื้อของตัวเอง) — เก็บไว้เป็นรายชื่อเฝ้า' },
+  SETUP: { th: 'ฐานพร้อม', buy: false, patterns: [1, 3], meaning: 'ผ่านเงื่อนไขของแบบนั้นแล้ว ฐานพร้อม ใกล้ pivot แต่ยังไม่เบรกพร้อมวอลุ่ม — ตั้ง alert' },
+  REST: { th: 'กำลังพัก', buy: false, patterns: [6], meaning: 'หุ้นที่นำมาตั้งแต่ตลาดลง ตอนนี้พักตัวแคบ ๆ ให้ตลาดตามทัน — รอเบรกพร้อมวอลุ่ม' },
+  PIVOT_RESET: { th: 'รอกลับเหนือจุดซื้อเดิม', buy: false, patterns: [7], meaning: 'เคยเบรกแล้วโดนตบกลับใต้ pivot เดิมแต่ไม่หลุดฐาน ตอนนี้แคบลงใหม่ — รอกลับขึ้นเหนือ pivot เดิมพร้อมวอลุ่ม' },
+  BASE_RESET: { th: 'ตั้งฐานใหม่', buy: false, patterns: [7], meaning: 'ฐานเดิมหลุดแล้ว ผ่านไประยะหนึ่งกลับมาตั้งฐานใหม่ที่ยก low — รอเบรกฐานใหม่พร้อมวอลุ่ม' },
+  RUNNING: { th: 'กำลังวิ่ง', buy: false, patterns: [5], meaning: 'เด้งแรงกว่าดัชนีและกลับใกล้ high เร็ว ตอนนี้กำลังวิ่ง — ยังไม่ใช่จังหวะย่อ ไม่ไล่' },
+  EXTENDED: { th: 'วิ่งไกลแล้ว ไม่ไล่', buy: false, patterns: [5], meaning: 'ราคาห่างเหนือค่าเฉลี่ยระยะสั้นมาก — รอย่อแรกก่อน' },
+  FIRST_PULLBACK: { th: 'ย่อแรก', buy: false, patterns: [5], meaning: 'ย่อครั้งแรกหลังวิ่ง วอลุ่มเบา — จุดเข้าคือเมื่อกลับเหนือ high ของฐานสั้น' },
+  BREAKOUT: { th: 'เบรกจุดซื้อ', buy: true, patterns: [1, 2, 3, 6], meaning: 'ปิดเหนือ pivot พร้อมวอลุ่มสูงกว่าปกติ — เกิดจุดซื้อวันนี้' },
+  PIVOT_RECLAIM: { th: 'กลับขึ้นเหนือจุดซื้อเดิม', buy: true, patterns: [7], meaning: 'หลังโดนตบ กลับขึ้นเหนือ pivot เดิมพร้อมวอลุ่ม — เกิดจุดซื้อวันนี้' },
+  BASE_BREAKOUT: { th: 'เบรกฐานใหม่', buy: true, patterns: [7], meaning: 'เบรก high ของฐานใหม่พร้อมวอลุ่ม — เกิดจุดซื้อวันนี้' },
+};
+export const STATUS_ORDER = ['WATCH', 'SETUP', 'REST', 'PIVOT_RESET', 'BASE_RESET', 'RUNNING', 'EXTENDED', 'FIRST_PULLBACK', 'BREAKOUT', 'PIVOT_RECLAIM', 'BASE_BREAKOUT'];
+export const STATUS_NOT_MINERVINI = '(ป้ายของระบบ ไม่ใช่คำของ Minervini)';
+export const RS7_SOURCE_NOTE = 'ชื่อรูปแบบ = Minervini (webinar How to Spot Leading Stocks in a Bear Market · Trade Like a Stock Market Wizard · คลิปเคส MELI · แหล่งส่วนใหญ่เป็นบทสรุปวิดีโอ) · สถานะ + การแยก Pivot/Base reset + ตัวเลขเกณฑ์ส่วนใหญ่ = ระบบเราตั้งเอง';
+
+/** "เบรกจุดซื้อ ⭐ (BREAKOUT)" — ใช้ในข้อความอธิบาย */
+export const statusNamed = (s: string): string => (STATUS_INFO[s] ? `${STATUS_INFO[s].th}${STATUS_INFO[s].buy ? ' ⭐' : ''} (${s})` : s);
+export const isBuyStatus = (s: string): boolean => STATUS_INFO[s]?.buy === true;
+/** ชื่อไทย · ไม่รู้จัก → รหัสเดิม */
+export const statusTh = (s: string): string => STATUS_INFO[s]?.th ?? s;
+/** "⭐ เบรกจุดซื้อ" (จุดซื้อมี ⭐) */
+export const statusLabel = (s: string): string => `${isBuyStatus(s) ? '⭐ ' : ''}${statusTh(s)}`;
+/** tooltip = ความหมาย + หมายเหตุว่าเป็นป้ายของระบบ · ไม่รู้จัก → '' */
+export const statusTip = (s: string): string => (STATUS_INFO[s] ? `${STATUS_INFO[s].meaning} ${STATUS_NOT_MINERVINI}` : '');
+const STATUS_RE = /\b(WATCH|SETUP|REST|PIVOT_RESET|BASE_RESET|RUNNING|EXTENDED|FIRST_PULLBACK|BREAKOUT|PIVOT_RECLAIM|BASE_BREAKOUT)\b/g;
+/** แทนรหัสสถานะในข้อความยาว (เช่น note ของการ์ด) ด้วยชื่อไทย */
+export const thaiizeStatuses = (text: string): string => text.replace(STATUS_RE, (_m, c: string) => STATUS_INFO[c].th);

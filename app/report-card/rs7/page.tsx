@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { loadRcEvents } from '@/lib/rcEventsData';
-import { PENDING_NOTE, PHASE_LABEL, PHASE_READ, STATUS_LABEL, fmtInt, fmtRate, sourceText, type Rs7BuyGroup, type Rs7WatchGroup } from '@/lib/rcEvents';
+import { PENDING_NOTE, PHASE_LABEL, PHASE_READ, fmtInt, fmtRate, sourceText, type Rs7BuyGroup, type Rs7WatchGroup } from '@/lib/rcEvents';
 import { HBars, KbLink, QuestionCards, SummaryHead } from '@/components/reportCard/EventsSummary';
 import { Rs7Explorer } from '@/components/reportCard/EventsExplorer';
+import StatusLabel from '@/components/reportCard/StatusLabel';
 import { PHASE_NAME, patternBlurb, patternHref, patternName } from '@/lib/rcNames';
 import type { BarItem } from '@/lib/rcFilter';
 import { knowledgeHref } from '@/lib/knowledge/rsKb';
@@ -77,7 +79,7 @@ export default function Rs7ReportCardPage() {
         <Section title="ฝั่งเฝ้า: เข้า list แล้วเกิดอะไรต่อ" testid="rce-watch"
           sub={<>{fmtRate(watch.all.converted_pct)} ของรายการที่ขึ้นสถานะเฝ้า เกิดจุดซื้อภายใน 20 วัน (รวม {fmtInt(watch.all.n_entries)} ครั้ง)</>}>
           <div className="grid gap-4 lg:grid-cols-2">
-            <WatchTable title="แยกตามสถานะ" rows={watch.by_status.map(g => ({ key: STATUS_LABEL[g.status ?? ''] ?? g.status ?? '-', g }))} />
+            <WatchTable title="แยกตามสถานะ" rows={watch.by_status.map(g => ({ key: g.status ?? '-', g, label: <StatusLabel status={g.status ?? '-'} /> }))} />
             <WatchTable title="แยกตามรูปแบบ" rows={watch.by_pattern.map(g => ({ key: `${g.pattern} ${g.name}`, g }))} />
           </div>
         </Section>
@@ -95,7 +97,7 @@ export default function Rs7ReportCardPage() {
                   <tr key={`${r.date}-${r.ticker}-${r.pattern}`}>
                     <td className={`${TD} text-left whitespace-nowrap`}>{thaiDate(r.date)}{r.source === 'backfill' && <span className="ml-1 text-[12px] text-white/35">ย้อนหลัง</span>}</td>
                     <td className={`${TD} text-left`}><a href={`/stock/${encodeURIComponent(r.ticker)}`} className="font-bold text-[#60a5fa] hover:underline">{r.ticker}</a></td>
-                    <td className={`${TD} text-left whitespace-nowrap`}>{r.pattern} · {r.status}</td>
+                    <td className={`${TD} text-left whitespace-nowrap`}>{r.pattern} · <StatusLabel status={r.status} /></td>
                     <td className={TDR}>{r.phase ?? '-'}</td>
                     <td className={`${TDR} text-[#7dd3fc]`}>{r.entry?.toFixed(2) ?? '—'}</td>
                     {[r.r5, r.r10, r.r20].map((v, i) => <td key={i} className={TDR}>{v == null ? <span className="text-white/35">pending</span> : <Ret v={v} />}</td>)}
@@ -144,7 +146,7 @@ function BuyTable({ rows, withRead = false }: { rows: { key: string; g: Rs7BuyGr
   );
 }
 
-function WatchTable({ title, rows }: { title: string; rows: { key: string; g: Rs7WatchGroup }[] }) {
+function WatchTable({ title, rows }: { title: string; rows: { key: string; g: Rs7WatchGroup; label?: ReactNode }[] }) {
   return (
     <div className="overflow-x-auto">
       <div className="mb-1 text-[13px] font-semibold text-white/70">{title}</div>
@@ -154,9 +156,9 @@ function WatchTable({ title, rows }: { title: string; rows: { key: string; g: Rs
           <th className={THR}>เกิดจุดซื้อใน 20 วัน</th><th className={THR}>ผล 20 วัน</th>
         </tr></thead>
         <tbody>
-          {rows.map(({ key, g }) => (
+          {rows.map(({ key, g, label }) => (
             <tr key={key} className={g.small_sample ? 'opacity-55' : ''}>
-              <td className={`${TD} text-left whitespace-nowrap`}>{key}<SmallBadge show={g.small_sample} /></td>
+              <td className={`${TD} text-left whitespace-nowrap`}>{label ?? key}<SmallBadge show={g.small_sample} /></td>
               <td className={TDR}>{fmtInt(g.n_entries)}</td>
               <td className={TDR}>{fmtRate(g.converted_pct)}</td>
               <td className={TDR}><Ret v={g.d20.avg} /></td>
