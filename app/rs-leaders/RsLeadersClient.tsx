@@ -8,7 +8,7 @@ import { breadthConfig } from '@/lib/breadthData';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
   GROUP_RANK, PHASE_INFO, actionSentence, cfgNum, cfgPair, filterStocks, fmtCfgPct, fmtPct, fmtPrice,
-  patternAvailability, patternCounts, patternName, phaseCondition, phaseDayNumber, phaseHere, phaseKey, phaseNotes, phaseWhy, patternPhase, sortStocks, statusGroup,
+  patternAvailability, patternCounts, phaseCondition, phaseDayNumber, phaseHere, phaseKey, phaseNotes, phaseWhy, patternPhase, sortStocks, statusGroup,
   type PhaseKey, type Rs7Data, type Rs7Pattern, type Rs7Stock,
 } from '@/lib/rs7';
 import Rs7Chart from './Rs7Chart';
@@ -254,7 +254,7 @@ function PatternCards({ data, counts, filterId, onFilter }: {
               } ${faded ? 'opacity-55' : ''}`}
             >
               <div className="text-[12px] text-white/70">{id} · {CARD_NOTE[id]}</div>
-              <div className="text-[14px] font-bold text-white">{patternName(data, id)}</div>
+              <div className="text-[14px] font-bold text-white">{patternTh(id)}</div>
               <div className="mt-0.5 text-[22px] font-bold text-white tabular-nums">{faded ? '–' : c.total}</div>
               <div className="text-[12px] text-white/75">{faded ? av.wait : cardBreakdown(id, c)}</div>
             </button>
@@ -289,7 +289,7 @@ function StockTable({ data, rows, filterId, phase, onClear }: {
     <section className={`${CARD} p-4`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-[15px] font-extrabold text-white">
-          รายชื่อหุ้น {filterId != null && <span className="text-white/80 font-semibold">· เฉพาะ {filterId} {patternName(data, filterId)}</span>}
+          รายชื่อหุ้น {filterId != null && <span className="text-white/80 font-semibold">· เฉพาะ {filterId} {patternTh(filterId)}</span>}
           <span className="ml-2 text-[13px] font-normal text-white/75" data-testid="rs7-row-count">{rows.length} ตัว</span>
         </h2>
         {filterId != null && (
