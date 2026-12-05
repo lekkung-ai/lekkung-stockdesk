@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T17:02:19+07:00",
+ "generated_at": "2026-12-05T21:01:46+07:00",
  "as_of": "2026-12-05",
  "schema_version": 1,
  "sources": {
@@ -9,18 +9,18 @@
    "pending": 0
   },
   "settrade_calendar": {
-   "ok": true
+   "ok": false
   },
-  "requests": 5
+  "requests": 2
  },
  "counts": {
   "board": 14,
   "ro_result": 2,
-  "listing": 14,
-  "XR": 4,
-  "XW": 2
+  "listing": 14
  },
- "warnings": [],
+ "warnings": [
+  "settrade x-calendar failed: HTTP Error 502: Bad Gateway - XR/XW empty this run"
+ ],
  "events": [
   {
    "id": "BOARD:FPT:107400601",
@@ -673,34 +673,6 @@
    }
   },
   {
-   "id": "XR:SOLAR:2026-11-26",
-   "kind": "XR",
-   "ticker": "SOLAR",
-   "date": "2026-11-26",
-   "record_date": "2026-11-27",
-   "subscription": {
-    "begin": "2026-12-18",
-    "end": "2026-12-24"
-   },
-   "ratio": {
-    "old": 5.500003,
-    "new": 1.0,
-    "text": "5.500003 : 1"
-   },
-   "price": 0.32,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 261424000,
-   "shares": {
-    "old": 1437832784,
-    "new": 261424000,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
    "id": "LIST:AJA:2026-11-27:108287801",
    "kind": "listing",
    "ticker": "AJA",
@@ -730,34 +702,6 @@
     "news_id": "108287801",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108287801&symbol=AJA",
     "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS261120260800028140T.pdf"
-   }
-  },
-  {
-   "id": "XR:B52:2026-11-27",
-   "kind": "XR",
-   "ticker": "B52",
-   "date": "2026-11-27",
-   "record_date": "2026-11-30",
-   "subscription": {
-    "begin": "2027-01-15",
-    "end": "2027-01-21"
-   },
-   "ratio": {
-    "old": 2.0,
-    "new": 3.0,
-    "text": "2 : 3"
-   },
-   "price": 0.15,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 1509420294,
-   "shares": {
-    "old": 1006280196,
-    "new": 1509420294,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
    }
   },
   {
@@ -837,118 +781,6 @@
     "source": "set-news",
     "news_id": "108408101",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108408101&symbol=SOLAR"
-   }
-  },
-  {
-   "id": "XW:KGEN:2026-12-15",
-   "kind": "XW",
-   "ticker": "KGEN",
-   "date": "2026-12-15",
-   "record_date": "2026-12-17",
-   "subscription": {
-    "begin": "2027-01-12",
-    "end": "2027-01-18"
-   },
-   "ratio": {
-    "old": 5.0,
-    "new": 1.0,
-    "text": "5 : 1"
-   },
-   "price": 0.05,
-   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
-   "allot_share": 548316763,
-   "shares": {
-    "old": 2741583815,
-    "new": 548316763,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
-   "id": "XR:NOBLE:2026-12-29",
-   "kind": "XR",
-   "ticker": "NOBLE",
-   "date": "2026-12-29",
-   "record_date": "2026-12-30",
-   "subscription": {
-    "begin": null,
-    "end": null
-   },
-   "ratio": {
-    "old": 2.29,
-    "new": 1.0,
-    "text": "2.29 : 1"
-   },
-   "price": null,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 597997245,
-   "shares": {
-    "old": 1369413691,
-    "new": 597997245,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
-   "id": "XW:JAK:2027-01-07",
-   "kind": "XW",
-   "ticker": "JAK",
-   "date": "2027-01-07",
-   "record_date": "2027-01-08",
-   "subscription": {
-    "begin": null,
-    "end": null
-   },
-   "ratio": {
-    "old": 3.2,
-    "new": 1.0,
-    "text": "3.2 : 1"
-   },
-   "price": null,
-   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
-   "allot_share": 100000000,
-   "shares": {
-    "old": 320000000,
-    "new": 100000000,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
-   "id": "XR:VNG:2027-01-20",
-   "kind": "XR",
-   "ticker": "VNG",
-   "date": "2027-01-20",
-   "record_date": "2027-01-21",
-   "subscription": {
-    "begin": "2027-02-08",
-    "end": "2027-02-12"
-   },
-   "ratio": {
-    "old": 10.0,
-    "new": 1.0,
-    "text": "10 : 1"
-   },
-   "price": 1.69,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 173523748,
-   "shares": {
-    "old": 1735237480,
-    "new": 173523748,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
    }
   }
  ],
