@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T21:02:01+07:00",
- "as_of": "2026-12-04",
+ "generated_at": "2026-12-05T09:02:04+07:00",
+ "as_of": "2026-12-05",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 38,
+   "headlines": 37,
    "fetched_now": 0,
    "pending": 0
   },
@@ -14,46 +14,14 @@
   "requests": 5
  },
  "counts": {
-  "listing": 15,
   "board": 14,
   "ro_result": 2,
-  "XR": 5,
-  "XW": 3
+  "listing": 14,
+  "XR": 4,
+  "XW": 2
  },
  "warnings": [],
  "events": [
-  {
-   "id": "LIST:PPPM:2026-11-05:107325101",
-   "kind": "listing",
-   "ticker": "PPPM",
-   "announce_date": "2026-11-04",
-   "date": "2026-11-05",
-   "source_type": "W",
-   "shares": {
-    "old": 933150915,
-    "new": 2496751,
-    "total": 935647666,
-    "basis": "actual"
-   },
-   "price": 0.3,
-   "prices": null,
-   "ratio": {
-    "a": 1.0,
-    "b": 1.0
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-10-30"
-   ],
-   "par": 1.0,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "107325101",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107325101&symbol=PPPM",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS041120260800029630T.pdf"
-   }
-  },
   {
    "id": "BOARD:FPT:107400601",
    "kind": "board",
@@ -629,66 +597,6 @@
     "source": "set-news",
     "news_id": "108246001",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108246001&symbol=KGEN"
-   }
-  },
-  {
-   "id": "XR:META:2026-11-24",
-   "kind": "XR",
-   "ticker": "META",
-   "date": "2026-11-24",
-   "record_date": "2026-11-25",
-   "subscription": {
-    "begin": "2026-12-09",
-    "end": "2026-12-18"
-   },
-   "ratio": {
-    "old": 1.0,
-    "new": 33.0,
-    "text": "1 : 33"
-   },
-   "price": 0.1127,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 2440800120,
-   "shares": {
-    "old": 73963640,
-    "new": 2440800120,
-    "basis": "max"
-   },
-   "linked": [
-    "XW:META:2026-11-24"
-   ],
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
-   "id": "XW:META:2026-11-24",
-   "kind": "XW",
-   "ticker": "META",
-   "date": "2026-11-24",
-   "record_date": "2026-11-25",
-   "subscription": {
-    "begin": "2026-12-09",
-    "end": "2026-12-18"
-   },
-   "ratio": {
-    "old": 33.0,
-    "new": 10.0,
-    "text": "33 : 10"
-   },
-   "price": null,
-   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
-   "allot_share": 739636400,
-   "shares": {
-    "old": 2440800120,
-    "new": 739636400,
-    "basis": "max"
-   },
-   "linked": [
-    "XR:META:2026-11-24"
-   ],
-   "origin": {
-    "source": "settrade-calendar"
    }
   },
   {
