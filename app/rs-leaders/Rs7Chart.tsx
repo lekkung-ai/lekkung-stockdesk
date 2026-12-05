@@ -7,7 +7,7 @@ import {
 } from 'lightweight-charts';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
-  CHART_RANGES, DEFAULT_CHART_RANGE, PHASE_BAND, PHASE_INFO, SECTOR_BAR, SECTOR_CLUSTER_MIN, SERIES_COLORS, chartBars,
+  CHART_RANGES, DEFAULT_CHART_RANGE, PHASE_BAND, PHASE_INFO, seriesNote, SECTOR_BAR, SECTOR_CLUSTER_MIN, SERIES_COLORS, chartBars,
   hasSectorSeries, seriesPhaseKey,
   type ChartRange, type Rs7SeriesRow,
 } from '@/lib/rs7';
@@ -241,7 +241,7 @@ export default function Rs7Chart({ series }: { series: Rs7SeriesRow[] }) {
           >
             <div className="font-semibold text-white">{formatShortThaiDate(row.date)} {Number(row.date.slice(0, 4)) + 543}</div>
             <TipRow k="SET" v={row.set_close.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} />
-            <TipRow k="ช่วง" v={row.phase === '-' ? 'ไม่อยู่ช่วงไหน' : `${PHASE_INFO[seriesPhaseKey(row.phase)].letter} · ${PHASE_INFO[seriesPhaseKey(row.phase)].name}`} />
+            <TipRow k="ช่วง" v={row.phase === '-' ? (seriesNote(row)?.name ?? 'ไม่อยู่ช่วงไหน') : `${PHASE_INFO[seriesPhaseKey(row.phase)].letter} · ${PHASE_INFO[seriesPhaseKey(row.phase)].name}`} />
             <TipRow k="1 Predictive" v={String(row.n1)} color={SERIES_COLORS.n1} />
             <TipRow k="2 Coincident" v={String(row.n2)} color={SERIES_COLORS.n2} />
             <TipRow k="3 Confirming" v={String(row.n3)} color={SERIES_COLORS.n3} />

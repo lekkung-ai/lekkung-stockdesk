@@ -126,6 +126,8 @@ export interface RsExtra {
   lines?: { color: string; data: number[]; dashed?: boolean }[];
   legend?: { color: string; label: string; dashed?: boolean }[];
   table?: { title: string; head: string[]; rows: string[][] };   // ตารางประกอบ (เช่น ตาราง "สถานะ" ในภาพรวม)
+  /** ตาราง "ช่วงตลาด" ในภาพรวม (แสดงก่อนตารางสถานะ) · note = บรรทัดที่มาใต้ตาราง */
+  phaseTable?: { title: string; head: string[]; rows: string[][]; note: string };
 }
 export type RsPattern = KnowledgePattern & { rs: RsExtra };
 export type RsTab = Omit<KnowledgeTab, 'patterns'> & { patterns: RsPattern[] };

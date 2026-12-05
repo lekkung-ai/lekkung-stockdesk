@@ -21,6 +21,20 @@ export const PHASE_NAME: Record<string, string> = {
   neutral: 'ไม่อยู่ช่วงไหน',
 };
 
+// ── ป้ายเสริมของวันที่ "ไม่อยู่ช่วงไหน" (rs7.json phase.note / series[].phase_note จาก data_engine scan_rs7.index_features)
+// ป้ายอย่างเดียว: ช่วง A/B/C ไม่เปลี่ยน · Report Card / สถิติยังนับวันนี้เป็น "ไม่อยู่ช่วงไหน" เหมือนเดิม · รหัสที่ไม่รู้จัก → แสดงแบบเดิม
+export interface PhaseNoteInfo { name: string; blurb: string; doText: string }
+export const PHASE_NOTE_INFO: Record<string, PhaseNoteInfo> = {
+  WAIT_FTD: {
+    name: 'รอ FTD',
+    blurb: 'ดัชนีเด้งพ้นจุดต่ำเกินเกณฑ์ช่วง A แล้ว แต่ยังไม่มี FTD ที่เข้าเงื่อนไขช่วง B · ยังห่าง high อยู่',
+    doText: 'รอ FTD ของดัชนีก่อน (ช่วง B เริ่มเมื่อมี FTD หลังจุดต่ำ) · ระหว่างนี้เก็บรายชื่อหุ้นที่ยังแข็งและฐานแน่นไว้ · แบบ 7 Failure reset เกิดได้ทุกช่วง',
+  },
+};
+export const PHASE_NOTE_NOT_MINERVINI = '(ป้ายของระบบ ไม่ใช่คำของ Minervini — Minervini นับช่วงนี้เป็น B)';
+/** รหัสป้าย → ข้อมูลป้าย · ไม่มี / ไม่รู้จัก → null (แสดงแบบเดิม) */
+export const phaseNoteInfo = (code: string | null | undefined): PhaseNoteInfo | null => (code ? PHASE_NOTE_INFO[code] ?? null : null);
+
 export const patternName = (p: number): string => PATTERN_NAME[p] ?? `รูปแบบ ${p}`;
 export const patternEn = (p: number): string => PATTERN_EN[p] ?? '';
 export const triggerName = (s: string): string => statusTh(s);

@@ -5,9 +5,27 @@ import {
   interpSeries, mk, num, rcLukLine, rcLukRegimeLine, rcPhasesLine, rcWeakLine, shapeFromPoints, when,
   type Cfg, type KbData, type RsPattern, type RsTab,
 } from './rsKb';
-import { RS7_SOURCE_NOTE, STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, patternEn, patternName, statusLabel, statusTh } from '../rcNames';
+import { PHASE_NAME, PHASE_NOTE_INFO, PHASE_NOTE_NOT_MINERVINI, RS7_SOURCE_NOTE, STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, patternEn, patternName, statusLabel, statusTh } from '../rcNames';
+
+import { PHASE_INFO, phaseCondition } from '../rs7';
 
 const P = (v: number): string => `${Math.round(v * 100)}%`;
+
+/** ตารางช่วงตลาดของแท็บ RS-7: A / B / C + ป้าย "รอ FTD" + ไม่อยู่ช่วงไหน · เกณฑ์ตัวเลขจาก config จริง (ไม่มี → "?") */
+function phaseTable(c: Cfg | null): NonNullable<RsPattern['rs']['phaseTable']> {
+  const cfg = c ?? {};
+  const look = (k: 'A' | 'B' | 'C' | 'neutral') => PHASE_INFO[k].look.map(n => `${n} ${patternName(n)}`).join(' · ');
+  return {
+    title: 'ช่วงตลาด (ดัชนี SET)',
+    head: ['ช่วง', 'เงื่อนไข', 'หาแบบไหน'],
+    rows: [
+      ...(['A', 'B', 'C'] as const).map(k => [`${k} ${PHASE_NAME[k]}`, phaseCondition(k, cfg), look(k)]),
+      [`${PHASE_NOTE_INFO.WAIT_FTD.name} (ป้ายของระบบ)`, `${PHASE_NOTE_INFO.WAIT_FTD.blurb} · ยังนับเป็น "${PHASE_NAME.neutral}" ในสถิติ / Report Card`, 'ยังไม่ใช่ช่วง B · เก็บรายชื่อรอ'],
+      [PHASE_NAME.neutral, 'ไม่เข้าเงื่อนไขช่วง A / B / C และไม่ใช่กรณีรอ FTD', look('neutral')],
+    ],
+    note: `ชื่อช่วง A / B / C = Minervini · "${PHASE_NOTE_INFO.WAIT_FTD.name}" ${PHASE_NOTE_NOT_MINERVINI} · ตัวเลขเกณฑ์ = ระบบเราตั้งเอง`,
+  };
+}
 const SET_LINE = interpSeries(SET_PTS, 120);
 const SET_LEGEND = [{ color: '#1D9E75', label: 'หุ้น (index 100)' }, { color: '#9ca3af', label: 'SET (index 100)', dashed: true }];
 
@@ -33,6 +51,7 @@ export function buildRsTab(kb: KbData): RsTab {
       rc: rcPhasesLine(kb.rs7?.byPhase ?? []), rcHref: RS7_RC_HREF,
       source: RS7_SOURCE_NOTE,
       legend: [{ color: '#9ca3af', label: 'ดัชนี SET (index 100)' }],
+      phaseTable: phaseTable(c),
       table: {
         title: `สถานะ ${STATUS_NOT_MINERVINI}`,
         head: ['สถานะ', 'ใช้กับแบบ', 'ความหมาย', 'จุดซื้อ'],

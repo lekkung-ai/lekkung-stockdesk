@@ -3,12 +3,12 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import FullWidthPage from '@/components/FullWidthPage';
-import { STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, isBuyStatus, patternHref, patternName as patternTh, statusLabel, statusTip } from '@/lib/rcNames';
+import { PHASE_NOTE_NOT_MINERVINI, STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, isBuyStatus, patternHref, patternName as patternTh, statusLabel, statusTip } from '@/lib/rcNames';
 import { breadthConfig } from '@/lib/breadthData';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
   GROUP_RANK, PHASE_INFO, actionSentence, cfgNum, cfgPair, filterStocks, fmtCfgPct, fmtPct, fmtPrice,
-  patternAvailability, patternCounts, phaseCondition, phaseDayNumber, phaseHere, phaseKey, phaseNotes, phaseWhy, patternPhase, sortStocks, statusGroup,
+  patternAvailability, patternCounts, phaseCondition, phaseDayNumber, phaseHere, phaseKey, phaseNote, phaseNoteWhy, phaseNotes, phaseWhy, patternPhase, sortStocks, statusGroup,
   type PhaseKey, type Rs7Data, type Rs7Pattern, type Rs7Stock,
 } from '@/lib/rs7';
 import Rs7Chart from './Rs7Chart';
@@ -100,6 +100,8 @@ const PHASE_PILL: Record<PhaseKey, string> = {
   A: 'bg-[#7f1d1d] text-[#fee2e2]', B: 'bg-[#78350f] text-[#fef3c7]', C: 'bg-[#065f46] text-[#d1fae5]', neutral: 'bg-[#334155] text-[#f1f5f9]',
 };
 const PHASE_PILL_TEXT: Record<PhaseKey, string> = { A: 'ช่วง A', B: 'ช่วง B', C: 'ช่วง C', neutral: 'ระหว่างช่วง' };
+// ป้ายเสริม "รอ FTD" (ช่วงยังเป็น neutral): สีม่วง ตัวหนังสือชัด — ไม่ซ้ำสี A แดง / B ส้ม / C เขียว
+const NOTE_PILL = 'bg-[#5b21b6] text-[#f5f3ff]';
 // ชิปรูปแบบสีตามช่วงที่รูปแบบนั้นใช้ (1·4·7 = A · 2·5 = B · 3·6 = C)
 const PATTERN_CHIP: Record<'A' | 'B' | 'C', string> = {
   A: 'bg-[#3b1418] border-[#7f1d1d] text-[#fecaca]', B: 'bg-[#3a2a0b] border-[#78350f] text-[#fde68a]', C: 'bg-[#0b2e24] border-[#065f46] text-[#a7f3d0]',
@@ -112,29 +114,43 @@ function PhaseCard({ data }: { data: Rs7Data }) {
   const info = PHASE_INFO[key];
   const f = p.last_ftd;
   const counts = patternCounts(data.stocks);
-  const why = phaseWhy(p, data.config);
+  // ป้ายเสริม (รอ FTD) — ไม่มีฟิลด์ใน rs7.json → null → แสดงแบบเดิมทุกจุด
+  const note = phaseNote(p);
+  const why = (note && phaseNoteWhy(p, data.config)) || phaseWhy(p, data.config);
   const here = phaseHere(p);
-  // วันที่ N ของช่วง X = จำนวนวันทำการ SET ตั้งแต่ phase.since ถึงวันของข้อมูล (lib/setHolidays) · ไม่อยู่ช่วง A/B/C ไม่แสดง
-  const dayNo = key === 'neutral' ? null : phaseDayNumber(p.since, p.date ?? data.asOf);
+  // วันที่ N ของช่วง X = จำนวนวันทำการ SET ตั้งแต่ phase.since ถึงวันของข้อมูล (lib/setHolidays) · ไม่อยู่ช่วง A/B/C ไม่แสดง (ยกเว้นมีป้าย → นับจาก note_since)
+  const dayNo = note ? phaseDayNumber(p.note_since ?? null, p.date ?? data.asOf)
+    : key === 'neutral' ? null : phaseDayNumber(p.since, p.date ?? data.asOf);
   const ids = [1, 2, 3, 4, 5, 6, 7];
   const hasToday = ids.filter(id => (counts[id]?.total ?? 0) > 0);
   const none = ids.filter(id => (counts[id]?.total ?? 0) === 0);
   return (
-    <section className={`${CARD} p-5`} data-testid="rs7-phase" data-phase={key}>
+    <section className={`${CARD} p-5`} data-testid="rs7-phase" data-phase={key} data-note={note?.code ?? ''}>
       <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
         <div>
           <div className="text-[14px] font-semibold text-white/80">ตอนนี้ดัชนีอยู่ช่วง</div>
           <div className="mt-1 flex flex-wrap items-center gap-2.5">
-            <span className={`rounded-full px-3 py-0.5 text-[14px] font-bold ${PHASE_PILL[key]}`} data-testid="rs7-phase-pill">{PHASE_PILL_TEXT[key]}</span>
-            <span className="text-[26px] font-bold text-white">{key === 'neutral' ? info.name : `${info.letter} · ${info.name}`}</span>
+            <span
+              className={`rounded-full px-3 py-0.5 text-[14px] font-bold ${note ? NOTE_PILL : PHASE_PILL[key]}`}
+              data-testid="rs7-phase-pill" title={note ? `${note.blurb} ${PHASE_NOTE_NOT_MINERVINI}` : undefined}
+            >{note ? note.name : PHASE_PILL_TEXT[key]}</span>
+            <span className="text-[26px] font-bold text-white">{note ? `${note.name} · ระหว่าง A กับ B` : key === 'neutral' ? info.name : `${info.letter} · ${info.name}`}</span>
           </div>
           {dayNo != null && (
             <div className="mt-0.5 text-[15px] font-semibold text-white" data-testid="rs7-phase-day">
-              วันที่ {dayNo} ของช่วง {info.letter} (เริ่ม {formatShortThaiDate(p.since ?? '')})
+              {note
+                ? <>วันที่ {dayNo} ที่{note.name} (เริ่ม {formatShortThaiDate(p.note_since ?? '')})</>
+                : <>วันที่ {dayNo} ของช่วง {info.letter} (เริ่ม {formatShortThaiDate(p.since ?? '')})</>}
             </div>
           )}
           {why && <div className="mt-2 text-[16px] leading-relaxed text-white" data-testid="rs7-phase-why">{why}</div>}
-          <div className="mt-1 text-[14px] text-white/80">{info.sentence} · {phaseCondition(key, data.config)}</div>
+          {note ? (
+            <div className="mt-1 text-[14px] text-white/80" data-testid="rs7-phase-note">
+              {note.blurb} · <span title={PHASE_NOTE_NOT_MINERVINI} className="underline decoration-dotted underline-offset-2">ป้ายของระบบ</span>
+            </div>
+          ) : (
+            <div className="mt-1 text-[14px] text-white/80">{info.sentence} · {phaseCondition(key, data.config)}</div>
+          )}
           <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4" data-testid="rs7-facts">
             <Fact k="ห่าง high 52 สัปดาห์" v={fmtPct(p.idx_dd)} tone="dn" h={`high ${fmtPrice(p.idx_high)} · ${thaiDate(p.idx_high_date)}`} />
             <Fact
@@ -162,7 +178,7 @@ function PhaseCard({ data }: { data: Rs7Data }) {
           <div className="mt-2 text-[14px] font-semibold text-white/90" data-testid="rs7-here">▲ {here.text}</div>
           <div className="mt-3 rounded-[10px] border border-[#475569] border-l-4 border-l-[#7dd3fc] bg-[#1e293b] px-3.5 py-3" data-testid="rs7-todo">
             <div className="text-[13px] font-bold text-[#7dd3fc]">ควรทำ</div>
-            <div className="mt-0.5 text-[16px] leading-relaxed text-white">{info.doText}</div>
+            <div className="mt-0.5 text-[16px] leading-relaxed text-white">{note ? note.doText : info.doText}</div>
           </div>
           <div className="mt-3 flex flex-wrap gap-1" data-testid="rs7-phase-chips">
             {hasToday.map(id => <PatternChip key={id} id={id} count={counts[id].total} />)}

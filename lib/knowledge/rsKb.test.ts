@@ -107,6 +107,15 @@ describe('RS Leaders tab — ตัวเลขจาก config เท่าน�
     expect(t.patterns[1].checklist[1]).toContain('15%');
     expect(t.patterns[1].checklist[3]).toBe('ฐาน 10 วันแคบ');
   });
+  it('ตารางช่วงตลาด: A / B / C + แถว "รอ FTD" (ป้ายของระบบ) + ไม่อยู่ช่วงไหน + บรรทัดที่มา', () => {
+    const pt = buildRsTab({ ...FULL, rs7Config: { ...RS7_CFG, near_low: 0.04, b_max_near_high: 0.03, phase_c_rally: 0.1 } }).patterns[0].rs.phaseTable!;
+    expect(pt.rows.map(r => r[0])).toEqual(['A ตลาดปรับฐาน', 'B หลัง low ถึง FTD', 'C ขาขึ้นยืนยัน', 'รอ FTD (ป้ายของระบบ)', 'ไม่อยู่ช่วงไหน']);
+    expect(pt.rows[0][1]).toContain('8%');
+    expect(pt.rows[0][1]).toContain('4%');
+    expect(pt.rows[3][1]).toContain('ยังไม่มี FTD');
+    expect(pt.note).toContain('(ป้ายของระบบ ไม่ใช่คำของ Minervini — Minervini นับช่วงนี้เป็น B)');
+    expect(buildRsTab(EMPTY_KB).patterns[0].rs.phaseTable!.rows).toHaveLength(5);
+  });
   it('ที่มาบอกตรง ๆ ว่าตั้งเอง', () => {
     for (const p of tab.patterns.slice(1)) expect(p.rs.source).toContain('ไม่ใช่ตัวเลขของ Minervini');
     expect(tab.patterns[0].rs.source).toContain('สถานะ + การแยก Pivot/Base reset + ตัวเลขเกณฑ์ส่วนใหญ่ = ระบบเราตั้งเอง');

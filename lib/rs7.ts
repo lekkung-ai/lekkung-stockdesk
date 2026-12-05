@@ -3,6 +3,7 @@
 // ตัวโหลดไฟล์ (fs) อยู่ที่ lib/rs7Data.ts
 
 import { isSetTradingDay } from './setHolidays';
+import { phaseNoteInfo, type PhaseNoteInfo } from './rcNames';
 
 export type Rs7Config = Record<string, unknown>;
 
@@ -55,12 +56,17 @@ export interface Rs7Phase {
   corr_recent: boolean;
   idx_above_sma50: boolean;
   last_ftd: { date: string; rally_day: number; bars_ago: number; pct: number | null } | null;
+  /** ป้ายเสริมของวันนี้ ("WAIT_FTD") · ไม่มีฟิลด์ / null = ไม่มีป้าย (แสดงแบบเดิม) — ไม่เปลี่ยน today */
+  note?: string | null;
+  note_since?: string | null;
 }
 
 export interface Rs7SeriesRow {
   date: string;
   set_close: number;
   phase: string; // 'A' | 'B' | 'C' | '-'
+  /** ป้ายเสริมของวันนั้น ("WAIT_FTD") · ไม่มีฟิลด์ = null */
+  phase_note?: string | null;
   n1: number; n2: number; n3: number;
   /** จำนวนกลุ่มของหุ้นแบบ 1–3 ต่อวัน · null = ไฟล์ไม่มีฟิลด์นี้ (กราฟไม่แสดงชั้น "มาจากกี่กลุ่ม") */
   n_sectors_123: number | null;
@@ -102,6 +108,7 @@ function parsePhase(p: unknown): Rs7Phase | null {
     last_ftd: f && str(f.date) && num(f.rally_day) != null && num(f.bars_ago) != null
       ? { date: f.date as string, rally_day: f.rally_day as number, bars_ago: f.bars_ago as number, pct: num(f.pct) }
       : null,
+    note: str(p.note), note_since: str(p.note_since),
   };
 }
 
@@ -134,7 +141,7 @@ function parseStock(r: unknown): Rs7Stock | null {
 function parseSeriesRow(r: unknown): Rs7SeriesRow | null {
   if (!isObj(r) || typeof r.date !== 'string' || num(r.set_close) == null) return null;
   return {
-    date: r.date, set_close: r.set_close as number, phase: str(r.phase) ?? '-',
+    date: r.date, set_close: r.set_close as number, phase: str(r.phase) ?? '-', phase_note: str(r.phase_note),
     n1: num(r.n1) ?? 0, n2: num(r.n2) ?? 0, n3: num(r.n3) ?? 0,
     n_sectors_123: num(r.n_sectors_123), n_all: num(r.n_all) ?? 0,
   };
@@ -459,10 +466,44 @@ export function phaseWhy(p: Rs7Phase, cfg: Rs7Config): string | null {
   }
 }
 
+// ── ป้ายเสริม "รอ FTD" (ป้ายอย่างเดียว · ช่วงยังเป็น neutral) ─────────────────────────────────────
+/** ป้ายของวันนี้ — ติดเฉพาะวันที่ today = neutral และรหัสป้ายรู้จัก · อื่น ๆ → null (แสดงแบบเดิม) */
+export function phaseNote(p: Rs7Phase | null | undefined): (PhaseNoteInfo & { code: string }) | null {
+  if (!p || p.today !== 'neutral') return null;
+  const info = phaseNoteInfo(p.note);
+  return info ? { ...info, code: p.note as string } : null;
+}
+/** ป้ายของแถวซีรีส์ (เฉพาะวันที่ phase = '-') */
+export function seriesNote(r: Pick<Rs7SeriesRow, 'phase' | 'phase_note'>): PhaseNoteInfo | null {
+  return r.phase === '-' ? phaseNoteInfo(r.phase_note) : null;
+}
+
+/** ประโยค "ทำไม" ของป้ายรอ FTD จากตัวเลขจริง เช่น "เด้งจากจุดต่ำแล้ว 4.4% เกินเกณฑ์ช่วง A (4%) แต่ยังไม่มี FTD" · ค่าที่ไม่มี → ข้ามส่วนนั้น */
+export function phaseNoteWhy(p: Rs7Phase, cfg: Rs7Config): string | null {
+  if (p.note !== 'WAIT_FTD') return null;
+  const near = cfgNum(cfg, 'near_low'), ftdWin = cfgNum(cfg, 'phase_b_ftd_within');
+  const up = p.above_low, dd = p.idx_dd, bsl = p.bars_since_low, ftd = p.last_ftd;
+  const first = up != null
+    ? `เด้งจากจุดต่ำแล้ว ${pct1(up)}${near != null ? ` เกินเกณฑ์ช่วง A (${pct1(near)})` : ''} แต่ยังไม่มี FTD`
+    : 'ยังไม่มี FTD หลังจุดต่ำ';
+  // FTD ล่าสุดเกิดก่อนจุดต่ำ (ไม่นับ) หรือหลังจุดต่ำแต่นานเกินกรอบของช่วง B
+  const ftdNote = !ftd ? null
+    : bsl != null && ftd.bars_ago >= bsl ? `FTD ล่าสุด ${ftd.bars_ago} วันก่อน เกิดก่อนจุดต่ำรอบนี้`
+      : ftdWin != null && ftd.bars_ago > ftdWin ? `FTD ล่าสุด ${ftd.bars_ago} วันก่อน เกิน ${ftdWin} วันที่ช่วง B กำหนด` : null;
+  const parts = [
+    first + (bsl != null ? ` (ทำ low มา ${bsl} วัน)` : ''),
+    ftdNote,
+    dd != null ? `ดัชนียังห่าง high ${pct1(dd)}` : null,
+  ];
+  return parts.filter(Boolean).join(' · ');
+}
+
 /** ตำแหน่งในรอบ: ช่วงเดียว = "ตอนนี้อยู่ช่วง X" · ไม่อยู่ช่วงไหน = ระหว่างขั้น (ตามว่าเคยปรับฐานและดัชนีเหนือ SMA50 ไหม) */
 export function phaseHere(p: Rs7Phase): { text: string; between: 'AB' | 'BC' | null } {
   if (p.today !== 'neutral') return { text: `ตอนนี้อยู่ช่วง ${p.today}`, between: null };
   if (!p.corr_recent) return { text: 'ตอนนี้ไม่ได้อยู่ในรอบปรับฐาน', between: null };
+  const note = phaseNote(p);
+  if (note) return { text: `ตอนนี้อยู่ระหว่าง A กับ B · ${note.name}`, between: 'AB' };
   return p.idx_above_sma50 ? { text: 'ตอนนี้อยู่ระหว่าง B กับ C', between: 'BC' } : { text: 'ตอนนี้อยู่ระหว่าง A กับ B', between: 'AB' };
 }
 
