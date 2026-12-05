@@ -1,6 +1,7 @@
 // Report Card แบบ "เหตุการณ์" (RS-7 + Martin Luk) — types + logic ล้วนของ data/scans/report_card_events.json
 // data-engine tools/scanner/report_card_events.py เขียนไฟล์นี้ (แยกจาก report_card.json เดิม) · ตัวเลขเป็น % อยู่แล้ว
 // ตัวโหลดไฟล์ (fs ตอน build) อยู่ที่ lib/rcEventsData.ts
+import { PHASE_NAME } from './rcNames';
 
 export interface HorizonStat {
   n: number;
@@ -203,7 +204,7 @@ export const fmtRate = (x: number | null | undefined): string => (x == null || !
 export const fmtInt = (n: number | null | undefined): string => (n == null ? '—' : n.toLocaleString('en-US'));
 export const tone = (x: number | null | undefined): 'pos' | 'neg' | 'flat' => (x == null || !Number.isFinite(x) || x === 0 ? 'flat' : x > 0 ? 'pos' : 'neg');
 
-export const PHASE_LABEL: Record<string, string> = { A: 'A ก่อนจุดต่ำ', B: 'B หลัง low ถึง FTD', C: 'C ขาขึ้นยืนยัน', neutral: 'ไม่อยู่ช่วงไหน' };
+export const PHASE_LABEL: Record<string, string> = { A: 'A ก่อนจุดต่ำ', B: `B ${PHASE_NAME.B}`, C: 'C ขาขึ้นยืนยัน', neutral: 'ไม่อยู่ช่วงไหน' };
 export const PHASE_READ: Record<string, string> = {
   A: 'ซื้อตอนตลาดยังลง ไม้เล็กเท่านั้น', B: 'ช่วง FTD มีทั้งรอบจริงและรอบหลอก', C: 'ช่วงที่ควรได้เปรียบที่สุด', neutral: 'นอกรอบปรับฐาน',
 };

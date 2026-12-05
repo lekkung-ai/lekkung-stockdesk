@@ -16,7 +16,7 @@ export const PATTERN_EN: Record<number, string> = {
 
 export const PHASE_NAME: Record<string, string> = {
   A: 'ตลาดปรับฐาน',
-  B: 'หลัง low ถึง FTD',
+  B: 'หลัง FTD',
   C: 'ขาขึ้นยืนยัน',
   neutral: 'ไม่อยู่ช่วงไหน',
 };

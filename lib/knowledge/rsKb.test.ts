@@ -109,7 +109,7 @@ describe('RS Leaders tab — ตัวเลขจาก config เท่าน�
   });
   it('ตารางช่วงตลาด: A / B / C + แถว "รอ FTD" (ป้ายของระบบ) + ไม่อยู่ช่วงไหน + บรรทัดที่มา', () => {
     const pt = buildRsTab({ ...FULL, rs7Config: { ...RS7_CFG, near_low: 0.04, b_max_near_high: 0.03, phase_c_rally: 0.1 } }).patterns[0].rs.phaseTable!;
-    expect(pt.rows.map(r => r[0])).toEqual(['A ตลาดปรับฐาน', 'B หลัง low ถึง FTD', 'C ขาขึ้นยืนยัน', 'รอ FTD (ป้ายของระบบ)', 'ไม่อยู่ช่วงไหน']);
+    expect(pt.rows.map(r => r[0])).toEqual(['A ตลาดปรับฐาน', 'B หลัง FTD', 'C ขาขึ้นยืนยัน', 'รอ FTD (ป้ายของระบบ)', 'ไม่อยู่ช่วงไหน']);
     expect(pt.rows[0][1]).toContain('8%');
     expect(pt.rows[0][1]).toContain('4%');
     expect(pt.rows[3][1]).toContain('ยังไม่มี FTD');

@@ -3,7 +3,7 @@
 // ตัวโหลดไฟล์ (fs) อยู่ที่ lib/rs7Data.ts
 
 import { isSetTradingDay } from './setHolidays';
-import { phaseNoteInfo, type PhaseNoteInfo } from './rcNames';
+import { PHASE_NAME, phaseNoteInfo, type PhaseNoteInfo } from './rcNames';
 
 export type Rs7Config = Record<string, unknown>;
 
@@ -205,7 +205,7 @@ export const PHASE_INFO: Record<PhaseKey, PhaseInfo> = {
     doText: 'สะสมรายชื่อ A-list จาก 1 Predictive · 4 Sore thumbs · 7 Failure reset · ถ้าซื้อ = ไม้ pilot เล็ก stop แคบ เพราะดัชนีอาจลงอีกขา',
   },
   B: {
-    letter: 'B', name: 'หลัง low ถึง FTD', sentence: 'ดัชนีเด้งจาก low แล้วมี FTD ยืนยัน', look: [2, 5],
+    letter: 'B', name: PHASE_NAME.B, sentence: 'ดัชนีเด้งจาก low แล้วมี FTD ยืนยัน', look: [2, 5],
     doText: 'ซื้อตัวที่ขึ้น 2 Coincident และ 5 Fast rebound (รอย่อแรก) ด้วยไม้ pilot · ต้องมีหุ้นออกจากฐานแน่นๆ ด้วย FTD อย่างเดียวไม่ใช่สัญญาณซื้อ',
   },
   C: {

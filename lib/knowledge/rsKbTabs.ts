@@ -35,7 +35,7 @@ export function buildRsTab(kb: KbData): RsTab {
   const overview: RsPattern = {
     id: 'overview', name: 'ภาพรวม · 3 ช่วงตลาด',
     description: 'Minervini มองว่าหุ้นผู้นำรอบใหม่โผล่ออกมาตั้งแต่ตอนตลาดยังลง ทั้ง 7 รูปแบบจึงผูกกับช่วงของดัชนี: A ตลาดปรับฐาน'
-      + when([num(c, 'corr_th')], ([t]) => ` (SET ลงจาก high เกิน ${P(t)})`, '') + ' → B หลังดัชนีทำ low จนถึง FTD → C ขาขึ้นยืนยันแล้ว',
+      + when([num(c, 'corr_th')], ([t]) => ` (SET ลงจาก high เกิน ${P(t)})`, '') + ` → B ${PHASE_NAME.B} (มี FTD หลังดัชนีทำ low) → C ${PHASE_NAME.C}แล้ว`,
     checklist: [
       'ช่วง A: หา 1 Predictive · 4 Sore thumbs · 7 Failure reset → สะสมรายชื่อหุ้นที่แข็งไว้ก่อน',
       'ช่วง B: หา 2 Coincident · 5 Fast rebound → ไม้แรก (pilot)',
