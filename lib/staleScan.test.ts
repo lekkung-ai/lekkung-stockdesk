@@ -35,7 +35,11 @@ describe('expectedScanDate', () => {
     expect(expectedScanDate(ict('2026-12-11', '19:00'))).toBe('2026-12-11');
   });
   it('year without a holiday calendar steps back one extra trading day', () => {
-    expect(expectedScanDate(ict('2027-01-05', '19:00'))).toBe('2027-01-04');
+    expect(expectedScanDate(ict('2028-01-05', '19:00'))).toBe('2028-01-04');
+  });
+  it('2027 has a calendar: same-day scan after 18:45, holidays skipped', () => {
+    expect(expectedScanDate(ict('2027-01-05', '19:00'))).toBe('2027-01-05');
+    expect(expectedScanDate(ict('2027-01-04', '10:00'))).toBe('2026-12-30'); // 1 Jan + 31 Dec holidays
   });
   it('does not depend on the viewer timezone (UTC ms input)', () => {
     // 18:45 ICT = 11:45 UTC

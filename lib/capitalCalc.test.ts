@@ -158,13 +158,24 @@ describe('lastCumDate with SET holidays', () => {
     expect(isSetTradingDay('2026-10-16')).toBe(false); // SPECIAL
     expect(isSetHoliday('2026-12-31')).toBe(true);
   });
+  it('2027 (SET Calendar 2027): substitution days skipped, New Year crosses into 2026', () => {
+    expect(hasHolidayCalendar(2027)).toBe(true);
+    expect(lastCumDate('2027-01-04')).toBe('2026-12-30'); // Mon → Fri 1 Jan holiday → Thu 31 Dec holiday → Wed 30
+    expect(lastCumNote('2027-01-04')).toBeNull();
+    const set2027 = ['2027-01-01', '2027-02-22', '2027-04-06', '2027-04-13', '2027-04-14', '2027-04-15',
+      '2027-05-03', '2027-05-04', '2027-05-20', '2027-06-03', '2027-07-19', '2027-07-28',
+      '2027-08-12', '2027-10-13', '2027-10-25', '2027-12-06', '2027-12-10', '2027-12-31'];
+    for (const d of set2027) expect(isSetTradingDay(d), d).toBe(false);
+    expect(isSetTradingDay('2027-02-23')).toBe(true);
+    expect(isSetHoliday('2027-02-21')).toBe(false); // the real Makha Bucha (Sunday) is not listed
+  });
   it('year without a holiday list: Mon–Fri only + note', () => {
     expect(hasHolidayCalendar(2026)).toBe(true);
-    expect(hasHolidayCalendar(2027)).toBe(false); // set_holidays.py has only 2026
-    expect(lastCumDate('2027-01-04')).toBe('2027-01-01'); // Mon → Fri 1 Jan (no 2027 list, so not skipped)
-    expect(lastCumNote('2027-01-04')).toBe('(ยังไม่มีปฏิทินวันหยุดปีนี้)');
+    expect(hasHolidayCalendar(2028)).toBe(false); // set_holidays.py has 2026–2027
+    expect(lastCumDate('2028-01-04')).toBe('2028-01-03'); // Tue → Mon 3 Jan (no 2028 list, so not skipped)
+    expect(lastCumNote('2028-01-04')).toBe('(ยังไม่มีปฏิทินวันหยุดปีนี้)');
     expect(lastCumNote('2026-12-11')).toBeNull();
-    expect(lastCumNote('2027-01-01')).not.toBeNull(); // computed day 31 Dec 2026 is covered, xdate year is not
+    expect(lastCumNote('2028-01-03')).not.toBeNull(); // computed day 31 Dec 2027 is covered, xdate year is not
   });
 });
 
