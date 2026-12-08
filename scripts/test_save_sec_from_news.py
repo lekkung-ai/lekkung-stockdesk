@@ -291,3 +291,86 @@ def test_set246_chain_principle_lines():
         ('ได้มา', 'หุ้น', 'บริษัท บลูเวนเจอร์ กรุ๊ป จำกัด (มหาชน)', 'Chain principle')
     assert (r['วันที่ได้มา/จำหน่าย'], r['%ได้มา/จำหน่าย (กลุ่ม)'], r['% หลังได้มา/จำหน่าย (กลุ่ม)'], r['% ก่อนได้มา/จำหน่าย (กลุ่ม)']) == \
         ('25/11/2569', '65', '65', '0')
+
+
+# ── SET trading days (lib/setHolidays.ts) and RYT9 articles named after a holiday ──
+
+import set_calendar as sc  # noqa: E402
+
+RYT9_HOLIDAY = 'https://www.ryt9.com/s/iq/12861763'  # the 4 Dec 2026 summary, titled "7 ธ.ค. 2569"
+SET59_0402 = 'https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108376701&symbol=BGC'
+
+
+def test_set_calendar_reads_set_holidays_ts():
+    cal, problem = sc.load_set_calendar()
+    assert problem is None
+    assert len([d for d in cal.holidays if d.startswith('2027-')]) == 18
+    assert {'2026-12-07', '2026-12-10', '2026-12-31', '2026-10-16'} <= cal.holidays  # 10-16 = SPECIAL
+    assert not cal.is_trading_day('2026-12-07') and not cal.is_trading_day('2026-12-05')  # holiday, Saturday
+    assert cal.is_trading_day('2026-12-04') and cal.is_trading_day('2026-12-08')
+
+
+def test_set_calendar_strict_or_nothing(tmp_path):
+    src = open(sc.DEFAULT_PATH, encoding='utf-8').read()
+    no2027 = tmp_path / 'no2027.ts'
+    no2027.write_text(src.replace('2027: [', '2028: ['), encoding='utf-8')
+    assert sc.load_set_calendar(str(no2027)) == (None, 'no2027.ts: no holidays for year(s) 2027')
+    nospecial = tmp_path / 'nospecial.ts'
+    nospecial.write_text(src.replace('const SPECIAL', 'const OTHER'), encoding='utf-8')
+    assert sc.load_set_calendar(str(nospecial))[0] is None
+    assert sc.load_set_calendar(str(tmp_path / 'missing.ts'))[0] is None
+
+
+def holiday_article_repo(root):
+    """8 Dec 2026 morning: RYT9 article for Fri 4 Dec titled "7 ธ.ค." (holiday) + SET 59 for 4 Dec."""
+    news(root, '2026-12-08', [
+        item('ข้อมูลแบบรายงานการเปลี่ยนแปลงการถือหลักทรัพย์ของผู้บริหาร 7 ธ.ค. 2569', RYT9_HOLIDAY, 'RYT9 (หุ้น)'),
+        item('SEC News : สรุปแบบ 59 ประจำวันที่ 4 ธันวาคม 2569', SET59_0402, 'SET (ตลาดหลักทรัพย์)', 'BGC'),
+    ])
+
+
+def test_ryt9_article_named_after_holiday_makes_no_day(tmp_path, capsys):
+    holiday_article_repo(tmp_path)
+    f = FakeFetcher({SET59_0402: page('set59_1202_BGC')})  # the RYT9 article must not be requested
+    rc, summary = s.run(str(tmp_path), '2026-11-28', '2026-12-08', 10, fetcher=f,
+                        now=datetime(2026, 12, 8, 10, 30, tzinfo=s.BKK))
+    assert rc == 0 and f.count == 1
+    assert not (tmp_path / 'data' / 'history' / '2026-12-07').exists()
+    h = read(tmp_path, 'data', 'history', '2026-12-04', 'r59.json')
+    assert h['source'] == 'set' and len(h['rows']) == 32
+    assert read(tmp_path, 'public', 'data', 'sec', 'r59.json')['date'] == '2026-12-04'
+    out = capsys.readouterr().out
+    assert '::warning title=SEC RYT9 article on a non-trading day::' in out and '2026-12-07' in out
+
+
+def test_cached_holiday_article_and_stale_current_file(tmp_path):
+    """Next run from the old cache (RYT9 doc already cached for 7 Dec, current file on 7 Dec): no 7 Dec
+    file comes back and the current file goes back to 4 Dec."""
+    holiday_article_repo(tmp_path)
+    (tmp_path / 'data').mkdir()
+    ryt9_rows = s.parse_ryt9_59(page('ryt9_59_1202'))[0][:20]
+    set_rows = s.parse_set59(s.set_body(page('set59_1202_BGC')))[0]
+    (tmp_path / 'data' / 'sec_news_cache.json').write_text(json.dumps({'names': {}, 'docs': {
+        f'ryt9:{RYT9_HOLIDAY}': {'kind': 'ryt9', 'day': '2026-12-07', 'status': 'ok', 'rows': ryt9_rows},
+        'set:108376701': {'kind': 'set59', 'day': '2026-12-04', 'status': 'ok', 'rows': set_rows},
+    }}, ensure_ascii=False), encoding='utf-8')
+    sec = tmp_path / 'public' / 'data' / 'sec'
+    sec.mkdir(parents=True)
+    for name in ('r59', 'r246'):
+        (sec / f'{name}.json').write_text(json.dumps({'date': '2026-12-07', 'source': 'ryt9', 'rows': []}), encoding='utf-8')
+    rc, _ = s.run(str(tmp_path), '2026-11-28', '2026-12-08', 10, fetch=False, now=datetime(2026, 12, 8, 21, 0, tzinfo=s.BKK))
+    assert rc == 0
+    assert not (tmp_path / 'data' / 'history' / '2026-12-07').exists()
+    assert read(tmp_path, 'public', 'data', 'sec', 'r59.json')['date'] == '2026-12-04'
+    assert read(tmp_path, 'public', 'data', 'sec', 'r59.json')['source'] == 'set'
+    assert read(tmp_path, 'public', 'data', 'sec', 'r246.json')['date'] == '2026-12-04'
+
+
+def test_holiday_list_unreadable_keeps_old_behaviour(tmp_path, capsys):
+    holiday_article_repo(tmp_path)
+    f = FakeFetcher({RYT9_HOLIDAY: page('ryt9_59_1202'), SET59_0402: page('set59_1202_BGC')})
+    rc, _ = s.run(str(tmp_path), '2026-11-28', '2026-12-08', 10, fetcher=f,
+                  now=datetime(2026, 12, 8, 10, 30, tzinfo=s.BKK), holidays_path=str(tmp_path / 'missing.ts'))
+    assert rc == 0
+    assert '::warning title=SET holiday list unreadable::' in capsys.readouterr().out
+    assert read(tmp_path, 'data', 'history', '2026-12-07', 'r59.json')['source'] == 'ryt9'  # nothing skipped

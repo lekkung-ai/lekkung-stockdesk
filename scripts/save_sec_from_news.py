@@ -23,6 +23,9 @@ no article for D yet -> nothing written (that is not "no filings") · fetch fail
 ::warning:: + exit 1. 246-2 is "empty" for D only when a 59 summary for D exists (SET publishes both
 summaries together around 07:00) - a later 246-2 document replaces the empty day.
 History days written by save_sec_reports.py (no "source" field, up to 2026-11-10) are never touched.
+A RYT9 article whose title day is not a SET trading day (lib/setHolidays.ts via set_calendar.py) is skipped
+with ::warning:: (RYT9 titled the 4 Dec 2026 summary "7 ธ.ค." - a holiday); that list unreadable ->
+::warning:: and no article is skipped.
 
 Usage:
     python -X utf8 scripts/save_sec_from_news.py                          # news-fetch.yml (<= 10 requests)
@@ -44,10 +47,13 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from set_calendar import DEFAULT_PATH as SET_HOLIDAYS_TS, load_set_calendar  # noqa: E402
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT =os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
       'Chrome/120.0.0.0 Safari/537.36')
 REQUEST_GAP = 2.6
@@ -313,6 +319,23 @@ def news_docs(root, since, until):
     return docs
 
 
+def drop_non_trading_ryt9(docs, cal):
+    """RYT9 sometimes names an article after the day it went out, not the SEC day (the 4 Dec 2026 summary
+    came out 8 Dec titled "7 ธ.ค. 2569", a SET holiday) -> a RYT9 article whose title day is not a SET
+    trading day is dropped with a ::warning::, so it never makes a day of its own and its real day still
+    goes to the SET 59 summary. cal None (lib/setHolidays.ts unreadable) -> nothing dropped (old behaviour)."""
+    if cal is None:
+        return docs
+    out = {}
+    for key, d in docs.items():
+        if d['kind'] == 'ryt9' and not cal.is_trading_day(d['day']):
+            print(f'::warning title=SEC RYT9 article on a non-trading day::"{d["title"]}" ({d["day"]} is not a SET '
+                  f'trading day) - skipped, no file for that day; days without a RYT9 article use the SET 59 summary')
+            continue
+        out[key] = d
+    return out
+
+
 # ── fetching ───────────────────────────────────────────────────────────────────
 
 class Fetcher:
@@ -434,8 +457,9 @@ def build_days(docs, cache, names, person_hist, names_by_ticker):
     return out
 
 
-def write_day(root, name, day, status, source, rows, now_iso):
-    """History D/<name>.json (not over SEC-era files, not when unchanged) + current file when D is new enough.
+def write_day(root, name, day, status, source, rows, now_iso, replace_current=False):
+    """History D/<name>.json (not over SEC-era files, not when unchanged) + current file when D is new enough
+    (replace_current: the current file holds a day that is no longer valid -> any day replaces it).
     -> 'written' | 'unchanged' | 'sec-era'."""
     payload = {'generatedAt': now_iso, 'date': day, 'from': day, 'to': day, 'dateBasis': BASIS[name],
                'fetchDate': now_iso[:10], 'fetched_ok': True, 'status': status, 'source': source,
@@ -454,7 +478,7 @@ def write_day(root, name, day, status, source, rows, now_iso):
     cur_file = os.path.join(root, 'public', 'data', 'sec', f'{name}.json')
     cur = read_json(cur_file) or {}
     cur_day = cur.get('date') or ''
-    if day > cur_day or (day == cur_day and cur.get('source') and cur.get('rows') != rows):
+    if replace_current or day > cur_day or (day == cur_day and cur.get('source') and cur.get('rows') != rows):
         os.makedirs(os.path.dirname(cur_file), exist_ok=True)
         with open(cur_file, 'w', encoding='utf-8') as f:
             json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
@@ -486,14 +510,18 @@ def plan_fetches(docs, cache, names_by_ticker):
     return out
 
 
-def run(root, since, until, max_requests, fetch=True, fetcher=None, now=None):
+def run(root, since, until, max_requests, fetch=True, fetcher=None, now=None, holidays_path=SET_HOLIDAYS_TS):
     now = now or datetime.now(BKK)
     now_iso = now.astimezone(timezone.utc).isoformat(timespec='seconds')
     cache_path = os.path.join(root, 'data', 'sec_news_cache.json')
     cache = read_json(cache_path) or {}
     cache.setdefault('docs', {})
     cache.setdefault('names', {})
-    docs = news_docs(root, since, until)
+    cal, cal_problem = load_set_calendar(holidays_path)
+    if cal is None:
+        print(f'::warning title=SET holiday list unreadable::{cal_problem} - RYT9 articles are not checked '
+              f'against SET trading days this run')
+    docs = drop_non_trading_ryt9(news_docs(root, since, until), cal)
     failed = []
     if fetch:
         fetcher = fetcher or Fetcher(max_requests)
@@ -531,11 +559,21 @@ def run(root, since, until, max_requests, fetch=True, fetcher=None, now=None):
         print(f'requests: {fetcher.count}/{max_requests}')
     names, person_hist, by_ticker = load_name_tables(root, cache)
     built = build_days(docs, cache, names, person_hist, by_ticker)
+    # a current file left on a non-trading day by an older run (RYT9 "7 ธ.ค." article) -> the newest valid
+    # day replaces it (days are written oldest first, so the last one written wins)
+    stale_current = set()
+    for name in ('r59', 'r246'):
+        cur = read_json(os.path.join(root, 'public', 'data', 'sec', f'{name}.json')) or {}
+        cd = str(cur.get('date') or '')
+        if (cal and cur.get('source') and re.fullmatch(r'\d{4}-\d{2}-\d{2}', cd) and cd >= FIRST_NEWS_DAY
+                and not cal.is_trading_day(cd) and any(n == name and d >= FIRST_NEWS_DAY for n, d in built)):
+            print(f'  {name}: current file is on {cd} (not a SET trading day) - replaced by the newest trading day')
+            stale_current.add(name)
     summary = []
     for (name, day), (status, source, rows, unmatched) in sorted(built.items()):
         if day < FIRST_NEWS_DAY:  # SEC-era days (market.sec.or.th snapshots) are never rewritten
             continue
-        res = write_day(root, name, day, status, source, rows, now_iso)
+        res = write_day(root, name, day, status, source, rows, now_iso, replace_current=name in stale_current)
         summary.append((name, day, status, source, len(rows), res))
         if unmatched:
             print(f'  {name} {day}: company name without ticker (kept as name): {", ".join(unmatched)}')
