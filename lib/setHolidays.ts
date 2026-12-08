@@ -48,7 +48,10 @@ const HOLIDAYS: Record<number, string[]> = {
 };
 
 // วันหยุดพิเศษที่ประกาศหลังปฏิทินออก (set_holidays.py: SPECIAL)
-const SPECIAL = ['2026-10-16'];
+const SPECIAL = [
+  '2026-10-16', // SET ปิดทำการ (SET_INDEX ไม่มีแท่ง)
+  '2026-12-16', // SET ปิดทำการพิเศษ (ตลท. แจ้ง 20 พ.ย. 69 · พระราชพิธีถวายพระเพลิงพระบรมศพ สมเด็จพระพันปีหลวง)
+];
 
 /** มีรายการวันหยุดของปีนี้ไหม (ไม่มี = ผลที่คิดจากวันหยุดอาจคลาด) */
 export function hasHolidayCalendar(year: number): boolean {
