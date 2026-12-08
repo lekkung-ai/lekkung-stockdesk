@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-07T21:02:12+07:00",
- "as_of": "2026-12-07",
+ "generated_at": "2026-12-08T09:02:16+07:00",
+ "as_of": "2026-12-08",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 32,
+   "headlines": 34,
    "fetched_now": 0,
    "pending": 0
   },
@@ -16,9 +16,9 @@
  "counts": {
   "ro_result": 1,
   "listing": 13,
-  "board": 12,
-  "XR": 3,
-  "XW": 2
+  "board": 14,
+  "XW": 2,
+  "XR": 2
  },
  "warnings": [],
  "events": [
@@ -606,34 +606,6 @@
    }
   },
   {
-   "id": "XR:B52:2026-11-27",
-   "kind": "XR",
-   "ticker": "B52",
-   "date": "2026-11-27",
-   "record_date": "2026-11-30",
-   "subscription": {
-    "begin": "2027-01-15",
-    "end": "2027-01-21"
-   },
-   "ratio": {
-    "old": 2.0,
-    "new": 3.0,
-    "text": "2 : 3"
-   },
-   "price": 0.15,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 1509420294,
-   "shares": {
-    "old": 1006280196,
-    "new": 1509420294,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
    "id": "LIST:B:2026-11-30:108306601",
    "kind": "listing",
    "ticker": "B",
@@ -710,6 +682,40 @@
     "source": "set-news",
     "news_id": "108408101",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108408101&symbol=SOLAR"
+   }
+  },
+  {
+   "id": "BOARD:EMPIRE:108414001",
+   "kind": "board",
+   "ticker": "EMPIRE",
+   "date": "2026-12-08",
+   "tags": [
+    "RO",
+    "W",
+    "CB"
+   ],
+   "title": "กำหนดวันประชุมวิสามัญผู้ถือหุ้น ครั้งที่ 1/2570 เพื่อพิจารณาการรวมหุ้น การเพิ่มทุนจดทะเบียน และการจัดสรรหุ้นเพิ่มทุนเพื่อเสนอขายแก่ผู้ถือหุ้นเดิมตามสัดส่วน (RO) รองรับ EMPIRE-W3 และหุ้นกู้แปลงสภาพ",
+   "origin": {
+    "source": "set-news",
+    "news_id": "108414001",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108414001&symbol=EMPIRE"
+   }
+  },
+  {
+   "id": "BOARD:EMPIRE:108412001",
+   "kind": "board",
+   "ticker": "EMPIRE",
+   "date": "2026-12-08",
+   "tags": [
+    "RO",
+    "W",
+    "CB"
+   ],
+   "title": "แจ้งมติที่ประชุมคณะกรรมการบริษัท ครั้งที่ 25/2569 เรื่อง การจำหน่ายหุ้นบริษัทย่อย การรวมหุ้น การออก EMPIRE-W3 การเพิ่มทุนและจัดสรรหุ้นเพิ่มทุน (RO และหุ้นกู้แปลงสภาพ) และกำหนดวันประชุมวิสามัญผู้ถือหุ้น ครั้งที่ 1/2570",
+   "origin": {
+    "source": "set-news",
+    "news_id": "108412001",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108412001&symbol=EMPIRE"
    }
   },
   {
@@ -1291,68 +1297,6 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS041120260800029630T.pdf"
-  },
-  "107279301": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "WAVE",
-   "date": "2026-11-02",
-   "data": {
-    "ticker": "WAVE",
-    "date": "2026-11-03",
-    "source_type": "RO",
-    "shares": {
-     "old": 11462937100,
-     "new": 1611111190,
-     "total": 13074048290,
-     "basis": "actual"
-    },
-    "price": 0.04,
-    "prices": null,
-    "ratio": {
-     "a": 3.0,
-     "b": 1.0
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-14",
-     "2026-10-21"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/0397NWS021120260800040680T.pdf"
-  },
-  "107279201": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "PRECHA",
-   "date": "2026-11-02",
-   "data": {
-    "ticker": "PRECHA",
-    "date": "2026-11-03",
-    "source_type": "RO",
-    "shares": {
-     "old": 336000000,
-     "new": 523291767,
-     "total": 859291767,
-     "basis": "actual"
-    },
-    "price": 0.2,
-    "prices": null,
-    "ratio": {
-     "a": 1.0,
-     "b": 2.5
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-05",
-     "2026-10-09"
-    ],
-    "par": 1.0,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS021120260800029460T.pdf"
   },
   "108306601": {
    "status": "ok",
