@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-04T18:12:25.759870+07:00",
+  "generatedAt": "2026-12-08T18:11:26.750182+07:00",
   "windowDays": 45,
   "universeSize": 910,
   "buckets": {
     "profit_growth": {
       "label": "กำไรโต",
-      "count": 355,
+      "count": 354,
       "top3": [
         {
           "ticker": "RPC",
@@ -41,7 +41,7 @@
     },
     "profit_shrink": {
       "label": "กำไรหด",
-      "count": 222,
+      "count": 217,
       "top3": [
         {
           "ticker": "PAF",
@@ -149,6 +149,7 @@
           -0.58,
           0.0,
           0.0,
+          0.29,
           0.29
         ]
       }
@@ -69780,538 +69781,6 @@
           4.55
         ]
       }
-    },
-    {
-      "ticker": "BAREIT",
-      "sector": "Property",
-      "subsector": "Property Fund & REITs",
-      "market": "SET",
-      "announceDate": "2026-10-22T17:40:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": null,
-      "netProfitPrior": null,
-      "netProfitYoY": null,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": null,
-      "netProfitPriorQYoY": null,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": null
-        },
-        {
-          "q": "Q4/68",
-          "np": null
-        },
-        {
-          "q": "Q1/69",
-          "np": null
-        },
-        {
-          "q": "Q2/69",
-          "np": null
-        },
-        {
-          "q": "Q3/69",
-          "np": null
-        }
-      ],
-      "cumMonths": null,
-      "netProfitCum": null,
-      "netProfitCumPrior": null,
-      "eps": null,
-      "epsPrior": null,
-      "epsYoY": null,
-      "auditorOpinion": "ไม่มีเงื่อนไข",
-      "isCorrection": false,
-      "bucket": null,
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107182901&symbol=BAREIT",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17926251220001&symbol=BAREIT",
-      "mdaUrl": null,
-      "headline": "สรุปผลการดำเนินงานของบจ. ไตรมาสที่ 3 (F45)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 0.0,
-      "drift_d1_pct": 0.0,
-      "drift_d2_pct": 2.61,
-      "drift_d5_pct": 2.61,
-      "price_path": {
-        "pre": [
-          -2.61,
-          -3.48,
-          -4.35,
-          -4.35,
-          0.0
-        ],
-        "post": [
-          0.0,
-          0.0,
-          2.61,
-          1.74,
-          2.61,
-          2.61
-        ]
-      }
-    },
-    {
-      "ticker": "CREDIT",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-21T17:46:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 1239003000.0,
-      "netProfitPrior": 1013482000.0,
-      "netProfitYoY": 22.25209722520972,
-      "netProfitPriorQ": 989264000.0,
-      "netProfitQoQ": 25.244929563796926,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 925154000.0,
-      "netProfitPriorQYoY": 6.929657116544921,
-      "profitAcceleration": "accelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 1013482000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 1174610000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 1164674000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 989264000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 1239003000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 3392941000.0,
-      "netProfitCumPrior": 2841674000.0,
-      "eps": 1.01,
-      "epsPrior": 0.82,
-      "epsYoY": 23.17073170731708,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107175701&symbol=CREDIT",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17925384268981&symbol=CREDIT",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107175801&symbol=CREDIT",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "รวมรายได้จากการดำเนินงานสุทธิ 4,604.7 4,112.0 12.0 3,821.4 20.5 12,510.5 10,978.7 14.0 รวมค่าใช้จ่ายจากการดำเนินงานอื่น ๆ 1,823.7 1,745.8 4.5 1,614.4 13.0 5,236.2 4,672.9 12.1 ผลขาดทุนด้านเครดิตที่คาดว่าจะเกิดขึ้น 1,227.7",
-      "reason_source": "mda_extract",
-      "gap_pct": 7.14,
-      "drift_d1_pct": 9.05,
-      "drift_d2_pct": 9.52,
-      "drift_d5_pct": 14.29,
-      "price_path": {
-        "pre": [
-          -0.48,
-          0.95,
-          0.95,
-          0.0,
-          0.0
-        ],
-        "post": [
-          7.14,
-          9.05,
-          9.52,
-          12.86,
-          15.71,
-          14.29
-        ]
-      }
-    },
-    {
-      "ticker": "KTB",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-21T17:04:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 12582101000.0,
-      "netProfitPrior": 14620100000.0,
-      "netProfitYoY": -13.939706294758587,
-      "netProfitPriorQ": 12125223000.0,
-      "netProfitQoQ": 3.7679966793188053,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 11122004000.0,
-      "netProfitPriorQYoY": 9.02012802728717,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 14620100000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 10772801000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 12437176000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 12125223000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 12582101000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 37144500000.0,
-      "netProfitCumPrior": 37455802000.0,
-      "eps": 0.9,
-      "epsPrior": 1.05,
-      "epsYoY": -14.285714285714288,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_shrink",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107173201&symbol=KTB",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107172701&symbol=KTB",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107173301&symbol=KTB",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 0.0,
-      "drift_d1_pct": 1.73,
-      "drift_d2_pct": 2.31,
-      "drift_d5_pct": 1.16,
-      "price_path": {
-        "pre": [
-          -1.16,
-          -0.58,
-          1.73,
-          0.0,
-          0.0
-        ],
-        "post": [
-          0.0,
-          1.73,
-          2.31,
-          2.89,
-          1.73,
-          1.16
-        ]
-      }
-    },
-    {
-      "ticker": "SCB",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-21T12:32:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 10676926000.0,
-      "netProfitPrior": 12056250000.0,
-      "netProfitYoY": -11.44073820632452,
-      "netProfitPriorQ": 11116695000.0,
-      "netProfitQoQ": -3.9559329458980392,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 12786065000.0,
-      "netProfitPriorQYoY": -13.056167006815622,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 12056250000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 10143570000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 10195426000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 11116695000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 10676926000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 31989047000.0,
-      "netProfitCumPrior": 37344410000.0,
-      "eps": 3.17,
-      "epsPrior": 3.58,
-      "epsYoY": -11.452513966480451,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_shrink",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107154101&symbol=SCB",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107168401&symbol=SCB",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107169701&symbol=SCB",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 0.68,
-      "drift_d1_pct": 3.77,
-      "drift_d2_pct": 4.45,
-      "drift_d5_pct": 5.14,
-      "price_path": {
-        "pre": [
-          0.34,
-          -0.34,
-          0.34,
-          0.68,
-          0.0
-        ],
-        "post": [
-          0.68,
-          3.77,
-          4.45,
-          5.14,
-          5.82,
-          5.14
-        ]
-      }
-    },
-    {
-      "ticker": "KBANK",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-21T08:07:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 12719980000.0,
-      "netProfitPrior": 13007190000.0,
-      "netProfitYoY": -2.2080864506476803,
-      "netProfitPriorQ": 13247491000.0,
-      "netProfitQoQ": -3.98196911400053,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 12488192000.0,
-      "netProfitPriorQYoY": 6.080135539235783,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 13007190000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 10277938000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 14667406000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 13247491000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 12719980000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 40634877000.0,
-      "netProfitCumPrior": 39286834000.0,
-      "eps": 5.41,
-      "epsPrior": 5.35,
-      "epsYoY": 1.1214953271028132,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_shrink",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107164801&symbol=KBANK",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107165001&symbol=KBANK",
-      "mdaUrl": null,
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 0.85,
-      "drift_d1_pct": 3.42,
-      "drift_d2_pct": 4.27,
-      "drift_d5_pct": 6.84,
-      "price_path": {
-        "pre": [
-          -1.28,
-          -1.28,
-          0.43,
-          1.28,
-          0.0
-        ],
-        "post": [
-          0.85,
-          3.42,
-          4.27,
-          4.7,
-          6.84,
-          6.84
-        ]
-      }
-    },
-    {
-      "ticker": "BAY",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-20T19:24:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 8660049000.0,
-      "netProfitPrior": 8782891000.0,
-      "netProfitYoY": -1.3986510819728948,
-      "netProfitPriorQ": 8293940000.0,
-      "netProfitQoQ": 4.414174686578393,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 8295367000.0,
-      "netProfitPriorQYoY": -0.01720237332477273,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 8782891000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 7126696000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 8617632000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 8293940000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 8660049000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 25571621000.0,
-      "netProfitCumPrior": 24611742000.0,
-      "eps": 1.18,
-      "epsPrior": 1.19,
-      "epsYoY": -0.8403361344537823,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_shrink",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107133701&symbol=BAY",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107152901&symbol=BAY",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107162301&symbol=BAY",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 1.28,
-      "drift_d1_pct": 2.56,
-      "drift_d2_pct": 2.56,
-      "drift_d5_pct": 1.92,
-      "price_path": {
-        "pre": [
-          2.56,
-          1.28,
-          1.28,
-          0.64,
-          0.0
-        ],
-        "post": [
-          1.28,
-          2.56,
-          2.56,
-          3.21,
-          2.56,
-          1.92
-        ]
-      }
-    },
-    {
-      "ticker": "BBL",
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET",
-      "announceDate": "2026-10-20T18:48:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 9489152000.0,
-      "netProfitPrior": 13789477000.0,
-      "netProfitYoY": -31.185555478282463,
-      "netProfitPriorQ": 9497916000.0,
-      "netProfitQoQ": -0.09227287333347653,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 11839865000.0,
-      "netProfitPriorQYoY": -19.7802001965394,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 13789477000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 7759383000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 10993773000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 9497916000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 9489152000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 29980842000.0,
-      "netProfitCumPrior": 38247126000.0,
-      "eps": 4.97,
-      "epsPrior": 7.22,
-      "epsYoY": -31.163434903047094,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_shrink",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107149701&symbol=BBL",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17924533697251&symbol=BBL",
-      "mdaUrl": null,
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": -0.27,
-      "drift_d1_pct": 0.55,
-      "drift_d2_pct": 1.37,
-      "drift_d5_pct": 2.74,
-      "price_path": {
-        "pre": [
-          0.82,
-          1.1,
-          1.92,
-          1.1,
-          0.0
-        ],
-        "post": [
-          -0.27,
-          0.55,
-          1.37,
-          1.37,
-          2.74,
-          2.74
-        ]
-      }
     }
   ],
   "calendar": [
@@ -70399,12 +69868,6 @@
     {
       "ticker": "TSR",
       "date": "2026-09-21T18:42:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 2/2569"
-    },
-    {
-      "ticker": "TSTH",
-      "date": "2026-10-19T06:33:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 2/2569"
     },
@@ -74208,13 +73671,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "CIMBT",
-      "date": "2026-11-13T17:04:00+07:00",
-      "status": "predicted",
-      "quarter": null,
-      "basedOnLastYear": "2025-11-13T17:04:00+07:00"
-    },
-    {
       "ticker": "DEMCO",
       "date": "2026-11-13T17:04:00+07:00",
       "status": "confirmed",
@@ -75934,6 +75390,20 @@
       "status": "predicted",
       "quarter": null,
       "basedOnLastYear": "2026-01-07T17:17:00+07:00"
+    },
+    {
+      "ticker": "TSTH",
+      "date": "2027-01-19T17:01:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-01-19T17:01:00+07:00"
+    },
+    {
+      "ticker": "CIMBT",
+      "date": "2027-01-20T07:17:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-01-20T07:17:00+07:00"
     }
   ],
   "f45Cache": {
