@@ -242,7 +242,6 @@
         "MTI",
         "NKI",
         "TGH",
-        "THRE",
         "THREH",
         "THREL",
         "TIPH",
@@ -251,7 +250,7 @@
         "TSI",
         "TVH"
       ],
-      "count": 17
+      "count": 16
     },
     {
       "sector": "Industrials",
@@ -2083,11 +2082,6 @@
       "market": "SET"
     },
     "TGH": {
-      "sector": "Financials",
-      "subsector": "Insurance",
-      "market": "SET"
-    },
-    "THRE": {
       "sector": "Financials",
       "subsector": "Insurance",
       "market": "SET"
