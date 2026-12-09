@@ -167,7 +167,6 @@
       "tickers": [
         "BAY",
         "BBL",
-        "CIMBT",
         "CREDIT",
         "KBANK",
         "KKP",
@@ -178,7 +177,7 @@
         "TISCO",
         "TTB"
       ],
-      "count": 12
+      "count": 11
     },
     {
       "sector": "Financials",
@@ -448,7 +447,6 @@
         "ESTAR",
         "EVER",
         "FPT",
-        "GLAND",
         "J",
         "JCK",
         "KC",
@@ -491,7 +489,7 @@
         "WHA",
         "WIN"
       ],
-      "count": 60
+      "count": 59
     },
     {
       "sector": "Property",
@@ -794,7 +792,6 @@
         "DUSIT",
         "ERW",
         "GRAND",
-        "LRH",
         "MANRIN",
         "MINT",
         "OHTL",
@@ -805,7 +802,7 @@
         "SPA",
         "VRANDA"
       ],
-      "count": 17
+      "count": 16
     },
     {
       "sector": "Services",
@@ -1108,6 +1105,7 @@
         "BOL",
         "CEYE",
         "CHIC",
+        "CLV",
         "CMO",
         "D",
         "DEXON",
@@ -1125,7 +1123,6 @@
         "K",
         "KGEN",
         "KK",
-        "KOOL",
         "KTMS",
         "LDC",
         "LEO",
@@ -1792,11 +1789,6 @@
       "market": "SET"
     },
     "BBL": {
-      "sector": "Financials",
-      "subsector": "Banking",
-      "market": "SET"
-    },
-    "CIMBT": {
       "sector": "Financials",
       "subsector": "Banking",
       "market": "SET"
@@ -2772,11 +2764,6 @@
       "market": "SET"
     },
     "FPT": {
-      "sector": "Property",
-      "subsector": "Property Development",
-      "market": "SET"
-    },
-    "GLAND": {
       "sector": "Property",
       "subsector": "Property Development",
       "market": "SET"
@@ -4166,11 +4153,6 @@
       "subsector": "Tourism & Leisure",
       "market": "SET"
     },
-    "LRH": {
-      "sector": "Services",
-      "subsector": "Tourism & Leisure",
-      "market": "SET"
-    },
     "MANRIN": {
       "sector": "Services",
       "subsector": "Tourism & Leisure",
@@ -5396,7 +5378,7 @@
       "subsector": "",
       "market": "MAI"
     },
-    "KOOL": {
+    "CLV": {
       "sector": "Services",
       "subsector": "",
       "market": "MAI"
