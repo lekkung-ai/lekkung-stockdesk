@@ -5,11 +5,21 @@
 //   ผู้นำ                        = overview.json leaders.rows[].grp (นิยามการ์ด Overview)
 //   หุ้นสภาพคล่อง (เกณฑ์จัดอันดับ) = overview.json groups.rows[].n / skipped[].n (นับแบบการ์ด Strength)
 // SET กับ mai ไม่จัดอันดับรวมกัน: buildSectorRank คืนแยกตลาด · mai ไม่มีกลุ่มย่อย → ใช้ sector เป็นหน่วย (เหมือนการ์ด Overview)
+import { inMinAdtv } from './liquidity';
 import { computeSectorSummary, type SectorEntryInput, type SectorSummaryRow, type StageInput, type StageSplit } from './sectorSummary';
 
 export type RankMarket = 'SET' | 'MAI';
 export type RankSortKey = 'rs20' | 'rs5' | 'rs' | 'ema' | 'leaders' | 'name';
 export const DEFAULT_MIN_LIQUID = 5;
+/** เกณฑ์จัดอันดับของ mai (แยกจาก SET: เงินไหล / วอลุ่มไม่เท่ากัน) — จัดอันดับเมื่อมีหุ้น ADTV(MB) ≥ MAI_RANK_MIN_ADTV_MB อย่างน้อย MAI_RANK_MIN_MEMBERS ตัว
+ *  ADTV = คอลัมน์ ADTV(MB) ตัวเดียวกับที่เว็บใช้ (lib/liquidity · market_stage.json) · SET ยังใช้เกณฑ์การ์ด Strength ใน overview.json */
+export const MAI_RANK_MIN_ADTV_MB = 2;
+export const MAI_RANK_MIN_MEMBERS = 3;
+
+/** ข้อความเกณฑ์ใต้ตาราง — สร้างจากค่าคงที่ ไม่พิมพ์ตัวเลขตายตัว */
+export function maiRuleText(): string {
+  return `mai จัดอันดับเมื่อมีหุ้นมูลค่าซื้อขายเฉลี่ย ≥ ${MAI_RANK_MIN_ADTV_MB} ลบ. อย่างน้อย ${MAI_RANK_MIN_MEMBERS} ตัว · SET ใช้เกณฑ์การ์ด Strength`;
+}
 
 export interface RankMember {
   t: string;
@@ -123,7 +133,7 @@ export interface RankInputs {
   sectorRs: unknown; // sector_rs.json
   overview: unknown; // overview.json
   rsRanking: unknown; // rs_ranking.json (array of {Ticker, RS_Rating})
-  stages: StageInput[]; // market_stage.json rows
+  stages: StageInput[]; // market_stage.json rows (ต้องมี 'ADTV(MB)' ถึงจะนับสภาพคล่องของ mai)
   sectors: SectorEntryInput[]; // stockSectorEntries (ไม่รวมกองทุน/REIT)
   pe: (tickers: string[]) => { median: number | null; n: number };
   pbv: (tickers: string[]) => { median: number | null; n: number };
@@ -215,10 +225,11 @@ export function buildSectorRank(inp: RankInputs): SectorRankData {
         }
       } else {
         const key = `mai · ${sector}`;
-        const liquid = ovg ? ovg.liquid.get(key) ?? 0 : null;
+        // mai: เกณฑ์แยก — นับหุ้นที่ ADTV(MB) ≥ MAI_RANK_MIN_ADTV_MB (ไม่ดู overview.json)
+        const liquid = tickers.filter(t => inMinAdtv(stageOf.get(t)?.['ADTV(MB)'], MAI_RANK_MIN_ADTV_MB)).length;
         groupKeys.push(key);
         out.MAI.groups.push({
-          key, name: `mai · ${sector}`, market, sector, total: tickers.length, liquid, ranked: isRanked(liquid, tickers.length, minLiquid),
+          key, name: `mai · ${sector}`, market, sector, total: tickers.length, liquid, ranked: liquid >= MAI_RANK_MIN_MEMBERS,
           rs: seriesLast(node?.rs_series), d5: seriesChange(node?.rs_series, 5), d20: seriesChange(node?.rs_series, 20),
           emaPct: srow?.emaPct ?? null, emaAbove: srow?.emaAbove ?? 0, emaDenom: srow?.emaDenom ?? 0,
           leaders: leaderSets.get(key)?.size ?? 0, members: members(tickers),

@@ -16,7 +16,7 @@ import FullWidthPage from '@/components/FullWidthPage';
 import { TS } from '@/lib/typeScale';
 import { useHeatmapHeight } from '@/lib/heatmapHeight';
 import { tabFromParam } from '@/lib/tabParam';
-import { rankGroups, type RankGroup, type RankSectorHead, type RankSortKey, type SectorRankData } from '@/lib/sectorRank';
+import { MAI_RANK_MIN_ADTV_MB, maiRuleText, rankGroups, type RankGroup, type RankSectorHead, type RankSortKey, type SectorRankData } from '@/lib/sectorRank';
 import type { StageSplit } from '@/lib/sectorSummary';
 
 type Market = 'SET' | 'MAI' | 'WARRANT';
@@ -351,7 +351,7 @@ function RankTable({ rank, generatedAt, market, sectorToday }: {
           <td className="px-2 py-2 text-white/45 tabular-nums w-10" data-testid="group-rank">{r ?? '—'}</td>
           <td className="px-2 py-2">
             <span className="text-white/90 font-medium" style={ind ? { paddingLeft: 0 } : undefined}>{g.name}</span>
-            <span className="ml-2 text-[12px] text-white/40">{g.total} หุ้น{g.liquid != null ? ` · สภาพคล่อง ${g.liquid}` : ''}</span>
+            <span className="ml-2 text-[12px] text-white/40" title={market === 'MAI' ? `หุ้น ADTV ≥ ${MAI_RANK_MIN_ADTV_MB} ลบ.` : undefined}>{g.total} หุ้น{g.liquid != null ? ` · สภาพคล่อง ${g.liquid}` : ''}</span>
             {dim && <span className="ml-2 text-[12px] px-1.5 py-0.5 rounded-full border border-white/10 text-white/50">ไม่จัดอันดับ</span>}
             <span className="ml-2 text-[12px] text-white/30">{isOpen ? '▾ ซ่อนรายชื่อ' : '▸ ดูรายชื่อ'}</span>
             {market === 'MAI' && head && (
@@ -381,7 +381,7 @@ function RankTable({ rank, generatedAt, market, sectorToday }: {
     <div className="bg-[#13161e] border border-white/[0.08] rounded-2xl p-4 space-y-3" data-testid="rank-panel">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <p className="text-[13px] text-white/50">
-          {market === 'SET' ? 'SET' : 'mai (ไม่มีกลุ่มย่อย ใช้ sector เป็นหน่วย)'} · จัดอันดับเฉพาะในตลาดนี้ · เรียงตาม <b className="text-white/80">{SORT_LABEL[sortKey]}</b> · ทุกค่าวัด ณ ปิด {asOf} · หุ้นสภาพคล่องน้อยกว่า {rank.minLiquid} ตัว แสดงจาง ไม่จัดอันดับ
+          {market === 'SET' ? 'SET' : 'mai (ไม่มีกลุ่มย่อย ใช้ sector เป็นหน่วย)'} · จัดอันดับเฉพาะในตลาดนี้ · เรียงตาม <b className="text-white/80">{SORT_LABEL[sortKey]}</b> · ทุกค่าวัด ณ ปิด {asOf} · กลุ่มที่ไม่ผ่านเกณฑ์ แสดงจาง ไม่จัดอันดับ
         </p>
         <div className="flex items-center gap-3">
           <DataUpdatedBadge generatedAt={generatedAt ?? undefined} />
@@ -446,6 +446,9 @@ function RankTable({ rank, generatedAt, market, sectorToday }: {
           </tbody>
         </table>
       </div>
+      <p className="text-[12px] text-white/50 leading-relaxed" data-testid="rank-rule">
+        {market === 'MAI' ? maiRuleText() : `SET จัดอันดับตามเกณฑ์การ์ด Strength (หุ้นสภาพคล่องตามการ์ดอย่างน้อย ${rank.minLiquid} ตัว) · mai ใช้เกณฑ์แยก`}
+      </p>
       <p className="text-[12px] text-white/40 leading-relaxed">
         RS หุ้น = คะแนน 1–99 จากผลตอบแทน 3–12 เดือนเทียบทั้งตลาด · RS กลุ่ม = ค่ากลางของหุ้นในกลุ่ม (ไฟล์ sector_rs_history) · แถวหัวข้อ sector ใช้ RS แบบการ์ดเดิม · แท่ง RS เปลี่ยน 20 วัน: เขียว = ขึ้น · ส้ม = ลง · เทา = ใกล้ 0 (เต็มครึ่งที่ ±{BAR_MAX}) · “วันนี้ (สด)” = ราคาสดถ่วง market cap ไม่ใช่ช่วงเดียวกับคอลัมน์อื่น
       </p>

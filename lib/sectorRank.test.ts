@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSectorRank, isRanked, normGroupKey, rankGroups, seriesChange, type RankGroup, type RankInputs } from './sectorRank';
+import { MAI_RANK_MIN_ADTV_MB, MAI_RANK_MIN_MEMBERS, buildSectorRank, isRanked, maiRuleText, normGroupKey, rankGroups, seriesChange, type RankGroup, type RankInputs } from './sectorRank';
 
 const series = (n: number, f: (i: number) => number) => Array.from({ length: n }, (_, i) => f(i));
 const none = () => ({ median: null, n: 0 });
@@ -22,7 +22,10 @@ function inputs(over: Partial<RankInputs> = {}): RankInputs {
       leaders: { rows: [{ t: 'AAA', grp: 'Health' }, { t: 'BBB', grp: 'Health' }, { t: 'MAI1', grp: 'mai \u00b7 Services' }] },
     },
     rsRanking: [{ Ticker: 'AAA', RS_Rating: 90 }, { Ticker: 'BBB', RS_Rating: 80 }],
-    stages: [{ Ticker: 'AAA', Stage: 'Bull', Price: 10, EMA50: 9 }, { Ticker: 'BBB', Stage: 'Bear', Price: 8, EMA50: 9 }],
+    stages: [
+      { Ticker: 'AAA', Stage: 'Bull', Price: 10, EMA50: 9, 'ADTV(MB)': 50 }, { Ticker: 'BBB', Stage: 'Bear', Price: 8, EMA50: 9, 'ADTV(MB)': 50 },
+      { Ticker: 'MAI1', 'ADTV(MB)': 2 }, { Ticker: 'MAI2', 'ADTV(MB)': 3 }, { Ticker: 'MAI3', 'ADTV(MB)': 10 }, { Ticker: 'MAI4', 'ADTV(MB)': 1.9 },
+    ],
     sectors: [
       { sector: 'Services', subsector: 'Health', market: 'SET', tickers: ['AAA', 'BBB', 'C1', 'C2', 'C3', 'C4'] },
       { sector: 'Services', subsector: 'Tiny', market: 'SET', tickers: ['T1', 'T2', 'T3'] },
@@ -57,6 +60,22 @@ describe('buildSectorRank', () => {
     expect(by).toEqual({ Health: true, Tiny: false, Media: false }); // Media: not in overview → 0 liquid
     expect(isRanked(null, 6)).toBe(true);
     expect(isRanked(null, 4)).toBe(false);
+  });
+  it('mai uses its own rule: ≥ MAI_RANK_MIN_MEMBERS stocks with ADTV ≥ MAI_RANK_MIN_ADTV_MB (boundary included), not the Overview count', () => {
+    expect([MAI_RANK_MIN_ADTV_MB, MAI_RANK_MIN_MEMBERS]).toEqual([2, 3]);
+    expect(d.markets.MAI.groups[0]).toMatchObject({ liquid: 3, ranked: true }); // MAI1 (=2.0) counts, MAI4 (1.9) does not
+    const few = buildSectorRank(inputs({ stages: inputs().stages.map(s => (s.Ticker === 'MAI3' ? { ...s, 'ADTV(MB)': 1 } : s)) }));
+    expect(few.markets.MAI.groups[0]).toMatchObject({ liquid: 2, ranked: false }); // Overview says n=5 but mai ignores it
+    const noAdtv = buildSectorRank(inputs({ stages: [] }));
+    expect(noAdtv.markets.MAI.groups[0]).toMatchObject({ liquid: 0, ranked: false });
+  });
+  it('SET result does not depend on the mai rule or on ADTV: same ranked flags + liquid counts', () => {
+    const noAdtv = buildSectorRank(inputs({ stages: inputs().stages.map(s => ({ Ticker: s.Ticker, Stage: s.Stage, Price: s.Price, EMA50: s.EMA50 })) }));
+    expect(noAdtv.markets.SET.groups.map(g => [g.key, g.liquid, g.ranked])).toEqual(d.markets.SET.groups.map(g => [g.key, g.liquid, g.ranked]));
+  });
+  it('rule text is built from the constants', () => {
+    expect(maiRuleText()).toContain(`≥ ${MAI_RANK_MIN_ADTV_MB} ลบ.`);
+    expect(maiRuleText()).toContain(`อย่างน้อย ${MAI_RANK_MIN_MEMBERS} ตัว`);
   });
   it('leaders counted by grp; MAI keyed as "mai · sector"', () => {
     expect(d.markets.SET.groups.find(g => g.key === 'Health')!.leaders).toBe(2);

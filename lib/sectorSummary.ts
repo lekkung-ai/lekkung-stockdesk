@@ -31,6 +31,7 @@ export interface StageInput {
   Stage?: string | null;
   Price?: number | null;
   EMA50?: number | null;
+  'ADTV(MB)'?: number | null;
 }
 
 export interface SectorSummaryInputs {
