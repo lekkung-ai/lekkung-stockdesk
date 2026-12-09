@@ -1,22 +1,11 @@
 // ตัวโหลดของ /scanner (server เท่านั้น — อ่านด้วย fs ตอน build ของหน้า static ○)
 // ไม่ import JSON ตรง: ไฟล์ไหนไม่มี / อ่านไม่ได้ → ถือว่าว่าง แล้ว build ยังผ่าน · อ่านทีละฟิลด์ ไม่ cast ทั้งไฟล์
-// อ่านเฉพาะ data/scans/ (ห้ามแตะ data/history/)
-import fs from 'fs';
+// ทุกไฟล์อ่านด้วย path literal (lib/quantScannerFiles.ts อธิบายเหตุผล) · อ่านเฉพาะ data/scans/ (ห้ามแตะ data/history/)
 import path from 'path';
-import { inputsFromRaw, isObj, num, str, reportCardsFromRaw, type QsReportCard } from '@/lib/quantScannerInputs';
+import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
+import { isObj, num, str, reportCardsFromRaw, type QsReportCard } from '@/lib/quantScannerInputs';
 import { readOverview, type OvLight } from '@/lib/overviewData';
-import { isFundTicker, tickerToSector } from '@/lib/sectorData';
-import { buildRows, type QsInputs, type QsRow, type StrategyKey } from '@/lib/quantScanner';
-
-const DIR = path.join(process.cwd(), 'data', 'scans');
-
-function readJson(name: string): unknown {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(DIR, `${name}.json`), 'utf-8')) as unknown;
-  } catch {
-    return null;
-  }
-}
+import { buildRows, type QsRow, type StrategyKey } from '@/lib/quantScanner';
 
 export type { QsReportCard };
 
@@ -28,21 +17,13 @@ export interface QuantScannerData {
   reportCard: Partial<Record<StrategyKey, QsReportCard>>;
 }
 
-function loadInputs(): QsInputs {
-  const rs7 = readJson('rs7');
-  return inputsFromRaw({
-    combined: readJson('combined'), marketStage: readJson('market_stage'), sepa: readJson('sepa'),
-    kell: readJson('oliver_kell'), rs7Stocks: isObj(rs7) ? rs7.stocks : null, breakout: readJson('breakout'),
-    lekkung: readJson('lekkung'), ppbp: readJson('ppbp'),
-  }, { isFund: isFundTicker, subsectorOf: t => tickerToSector[t]?.subsector || null });
-}
-
 export function loadQuantScanner(): QuantScannerData {
-  const rows = buildRows(loadInputs());
-  const sp = readJson('sparklines');
+  const cwd = process.cwd();
+  const rows = buildRows(loadQsInputs());
+  const sp = readJsonFile(path.join(cwd, 'data', 'scans', 'sparklines.json'));
   const spData = isObj(sp) && isObj(sp.data) ? sp.data : {};
-  const ov = readOverview(readJson('overview'));
-  const combined = readJson('combined');
+  const ov = readOverview(readJsonFile(path.join(cwd, 'data', 'scans', 'overview.json')));
+  const combined = readJsonFile(path.join(cwd, 'data', 'scans', 'combined.json'));
   return {
     rows: rows.map(r => {
       const s = spData[r.ticker];
@@ -52,6 +33,9 @@ export function loadQuantScanner(): QuantScannerData {
     light: ov.light,
     overviewAsOf: ov.asOf,
     generatedAt: isObj(combined) ? str(combined.generated_at) : null,
-    reportCard: reportCardsFromRaw(readJson('report_card'), readJson('report_card_events')),
+    reportCard: reportCardsFromRaw(
+      readJsonFile(path.join(cwd, 'data', 'scans', 'report_card.json')),
+      readJsonFile(path.join(cwd, 'data', 'scans', 'report_card_events.json')),
+    ),
   };
 }
