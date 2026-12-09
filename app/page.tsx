@@ -149,11 +149,10 @@ export default function OverviewPage() {
           <SetIndexCard large />
           <VolumeCard large subline={OV_VOLUME_LINE} />
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] gap-3 items-stretch">
-          <div className="grid grid-cols-2 gap-3">
-            <SetIndexCard label="SET50" symbol="^SET50.BK" href="/set-index/set50" />
-            <SetIndexCard label="SET100" symbol="^SET100.BK" href="/set-index/set100" />
-          </div>
+        {/* SET50 / SET100: 2 การ์ดเต็มแถว (การ์ดเหตุการณ์ทุนย้ายไปแท็บรายวัน) */}
+        <div className="grid grid-cols-2 gap-3" data-testid="home-set50-100">
+          <SetIndexCard label="SET50" symbol="^SET50.BK" href="/set-index/set50" />
+          <SetIndexCard label="SET100" symbol="^SET100.BK" href="/set-index/set100" />
         </div>
       </div>
 

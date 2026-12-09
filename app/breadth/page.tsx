@@ -53,6 +53,7 @@ function ChartCard({
 export default function BreadthPage() {
   const [chartDays, setChartDays] = useState<number>(90);
   const [showRuleInfo, setShowRuleInfo] = useState<boolean>(false);
+  const [kbOpen, setKbOpen] = useState<boolean>(false); // Knowledge Base พับเป็นค่าเริ่มต้น
   const [dynamicData, setDynamicData] = useState<{
     generatedAt: string;
     stage: MarketStage;
@@ -266,16 +267,28 @@ export default function BreadthPage() {
 
       {/* ── Knowledge Base Section (คู่มือและคำอธิบายองค์ประกอบหน้า Market Breadth) ── */}
       <div className="bg-[#13161e] border border-white/[0.08] rounded-2xl p-5 md:p-6 space-y-6 shadow-sm">
-        <div className="flex items-center gap-2.5 border-b border-white/[0.08] pb-3">
+        <div className={`flex items-center gap-2.5 ${kbOpen ? 'border-b border-white/[0.08] pb-3' : ''}`}>
           <BookOpen className="text-blue-400" size={20} />
-          <div>
+          <div className="flex-1">
             <h2 className="text-[16px] font-bold text-white tracking-tight">Market Breadth Knowledge Base</h2>
-            <p className="text-[11.5px] text-white/40 mt-0.5">
+            <p className="text-[12px] text-white/40 mt-0.5">
               คู่มือและคำอธิบายการใช้งานตัวชี้วัดความกว้างของตลาดหุ้นไทยเพื่อการเทรดและประเมินความเสี่ยง
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => setKbOpen(o => !o)}
+            aria-expanded={kbOpen}
+            aria-controls="breadth-kb-body"
+            data-testid="breadth-kb-toggle"
+            className="shrink-0 rounded-lg border border-white/15 px-3 py-1 text-[13px] font-semibold text-white/80 hover:bg-white/[0.06]"
+          >
+            {kbOpen ? 'พับ ▲' : 'เปิดอ่าน ▼'}
+          </button>
         </div>
 
+        {kbOpen && (
+        <div id="breadth-kb-body" className="space-y-6" data-testid="breadth-kb-body">
         {/* Highlight Question: % เหนือ MA10/20/50/200 เปรียบเทียบกับอะไร? */}
         <div className="bg-blue-500/10 border border-blue-500/25 rounded-xl p-4 space-y-2">
           <h3 className="text-[13.5px] font-bold text-blue-300 flex items-center gap-1.5">
@@ -358,6 +371,8 @@ export default function BreadthPage() {
             </ul>
           </div>
         </div>
+        </div>
+        )}
       </div>
     </FullWidthPage>
   );
