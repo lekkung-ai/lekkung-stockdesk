@@ -1,0 +1,188 @@
+'use client';
+
+// แท็บ "เพิ่งเปลี่ยน" ของ /market-stage — หุ้นที่เปลี่ยน Stage ใน N วันทำการล่าสุด
+// กฎอยู่ใน lib/stageTransitions.ts (recentChanges) · ป้ายกลยุทธ์มาจาก server (lib/quantScanner ชุดเดียวกับ /scanner)
+// ข้อมูลทั้งหมดตัดมาตอน build (lib/marketStageRecentData.ts) — แสดงอย่างเดียว ไม่มีคำแนะนำใหม่
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
+import { countByAssetType, type AssetType } from '@/lib/fundFilter';
+import { tickerToSector } from '@/lib/sectorData';
+import { sparklineMap } from '@/lib/sparklineData';
+import { formatShortThaiDate } from '@/lib/utils';
+import {
+  DEFAULT_RECENT_DAYS, RECENT_DAY_OPTIONS, filterRecent, recentChanges, type ChangeKind, type KindFilter, type RecentChange,
+} from '@/lib/stageTransitions';
+import type { MarketStageRecentData } from '@/lib/marketStageRecentData';
+import { StrategyChip } from '@/components/StrategyPlanTable';
+import { AddMyStockButton, rsColor, stageCls, Td, Th, TableWrap } from '@/components/StrategyTable';
+import AssetTypeToggle from '@/components/AssetTypeToggle';
+import TrendSparkline from '@/components/TrendSparkline';
+
+const ADTV_OPTS = [0, 2, DEFAULT_MIN_ADTV_MB, 10].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
+
+const KIND_LABEL: Record<ChangeKind, string> = { up: 'เข้าขาขึ้น', down: 'ตกเป็นอ่อน', other: 'เปลี่ยนแบบอื่น' };
+const KIND_CLS: Record<ChangeKind, string> = {
+  up: 'text-[#00a888]',
+  down: 'text-[#e76624]',
+  other: 'text-white/45',
+};
+
+const Badge = ({ stage }: { stage: string }) => (
+  <span className={`inline-flex items-center whitespace-nowrap rounded px-1.5 py-0.5 text-[12px] font-semibold ${stageCls(stage)}`}>{stage}</span>
+);
+
+const whenText = (r: RecentChange) => (r.daysAgo === 0 ? 'วันล่าสุด' : `${r.daysAgo} วันทำการก่อน`);
+
+export default function StageRecentView({
+  data, stageOf,
+}: {
+  data: MarketStageRecentData;
+  /** แถว market_stage ของวันนี้: วันใน Stage ปัจจุบัน (Bar_Count) + ADTV */
+  stageOf: (ticker: string) => { days: number | null; adtv: number | null } | null;
+}) {
+  const [days, setDays] = useState<number>(DEFAULT_RECENT_DAYS);
+  const [kind, setKind] = useState<KindFilter>('updown');
+  const [assetType, setAssetType] = useState<AssetType>('stock');
+  const [minAdtv, setMinAdtv] = useState<number>(DEFAULT_MIN_ADTV_MB);
+
+  const changes = useMemo(() => recentChanges(data.tickers, data.dates, days), [data, days]);
+  const base = useMemo(() => {
+    const listed = (t: string) => stageOf(t) != null;
+    const adtvOf = (t: string) => stageOf(t)?.adtv ?? null;
+    return { listed, adtvOf };
+  }, [stageOf]);
+  // ตัวนับ + ปุ่มหุ้น/กองทุน: หลังตัวกรอง ADTV (ตัวนับขาขึ้น/อ่อน ยังตามหุ้น/กองทุนที่เลือก)
+  const byFilters = useMemo(
+    () => filterRecent(changes, { kind: 'all', assetType, minAdtv, ...base }),
+    [changes, assetType, minAdtv, base],
+  );
+  const typeCounts = useMemo(
+    () => countByAssetType(filterRecent(changes, { kind, assetType: 'all', minAdtv, ...base }).map(r => r.ticker)),
+    [changes, kind, minAdtv, base],
+  );
+  const up = byFilters.filter(r => r.kind === 'up').length;
+  const down = byFilters.filter(r => r.kind === 'down').length;
+  const flip = byFilters.filter(r => r.flipFlop).length;
+  const rows = useMemo(() => filterRecent(changes, { kind, assetType, minAdtv, ...base }), [changes, kind, assetType, minAdtv, base]);
+
+  const pill = (on: boolean) => `px-2.5 py-1 rounded-lg text-[12px] font-medium border transition-colors whitespace-nowrap ${
+    on ? 'bg-[#338ced]/15 text-[#9cc8f7] border-[#338ced]/40' : 'bg-white/[0.04] text-white/50 border-white/[0.06] hover:text-white/75'}`;
+  const lastDate = data.dates[data.dates.length - 1];
+
+  if (!data.dates.length) {
+    return <div className="rounded-xl border border-white/[0.07] bg-[#13161e] p-6 text-center text-[13px] text-white/45">ยังไม่มีข้อมูลการเปลี่ยน Stage</div>;
+  }
+
+  const counter = (k: 'up' | 'down', n: number) => (
+    <button onClick={() => setKind(kind === k ? 'updown' : k)} data-testid={`ms-count-${k}`}
+      className={`flex-1 min-w-[150px] rounded-xl border px-4 py-3 text-left transition-colors ${
+        kind === k ? 'border-white/25 bg-white/[0.06]' : 'border-white/[0.07] bg-[#13161e] hover:bg-white/[0.03]'}`}>
+      <div className={`text-[13px] font-semibold ${KIND_CLS[k]}`}>{KIND_LABEL[k]} {days} วันล่าสุด</div>
+      <div className="mt-0.5 text-[24px] font-bold tabular-nums text-white" data-count={n}>{n}</div>
+      <div className="text-[12px] text-white/40">{k === 'up' ? 'จาก Stage อื่นเข้า Bull / S.Bull' : 'จาก Stage อื่นเข้า Warning / Distribution'}</div>
+    </button>
+  );
+
+  return (
+    <div className="space-y-3" data-testid="ms-recent">
+      <div className="flex flex-wrap gap-3">
+        {counter('up', up)}
+        {counter('down', down)}
+      </div>
+
+      <div className="rounded-xl border border-white/[0.07] bg-[#13161e] p-4 space-y-2.5">
+        <div className="flex flex-wrap items-center gap-2" data-testid="ms-days">
+          <span className="text-[12px] text-white/45 w-[86px] shrink-0">ช่วงเวลา</span>
+          {RECENT_DAY_OPTIONS.map(n => (
+            <button key={n} onClick={() => setDays(n)} className={pill(days === n)} data-days={n}>{n} วันทำการ</button>
+          ))}
+          <span className="text-[12px] text-white/35">ถึง {lastDate ? formatShortThaiDate(lastDate) : '—'} · นับวันที่มีสแกน ไม่นับวันหยุด</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2" data-testid="ms-kind">
+          <span className="text-[12px] text-white/45 w-[86px] shrink-0">การเปลี่ยน</span>
+          <button onClick={() => setKind('updown')} className={pill(kind === 'updown')}>เข้าขาขึ้น + ตกเป็นอ่อน</button>
+          <button onClick={() => setKind('up')} className={pill(kind === 'up')}>เข้าขาขึ้น</button>
+          <button onClick={() => setKind('down')} className={pill(kind === 'down')}>ตกเป็นอ่อน</button>
+          <button onClick={() => setKind('all')} className={pill(kind === 'all')}>ทั้งหมด (ทุกการเปลี่ยน)</button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2" data-testid="ms-adtv">
+          <span className="text-[12px] text-white/45 w-[86px] shrink-0">ADTV ขั้นต่ำ</span>
+          {ADTV_OPTS.map(v => (
+            <button key={v} onClick={() => setMinAdtv(v)} className={pill(minAdtv === v)}>{v === 0 ? 'ทั้งหมด' : `${v} ลบ.`}</button>
+          ))}
+          <span className="ml-auto"><AssetTypeToggle value={assetType} counts={typeCounts} onChange={setAssetType} /></span>
+        </div>
+        <p className="text-[12px] text-white/40">
+          Bull ↔ S.Bull และ Warning ↔ Distribution ไม่นับเป็นการเข้าใหม่ · หุ้นที่เปลี่ยนหลายครั้งแสดงแถวเดียว (ครั้งล่าสุด)
+          · เปลี่ยนไปกลับ (≥ 2 ครั้งใน {days} วัน) <b className="text-white/70 tabular-nums" data-testid="ms-flip">{flip}</b> ตัว
+          — ยังไม่ใช้กติกา &quot;ต้องติดกัน 3 วัน&quot; (รอ pipeline)
+        </p>
+      </div>
+
+      <TableWrap>
+        <thead className="border-b border-white/[0.06] bg-white/[0.015]">
+          <tr>
+            <Th>หุ้น</Th>
+            <Th>จาก → เป็น</Th>
+            <Th>เมื่อ</Th>
+            <Th right>วันใน Stage</Th>
+            <Th right>RS</Th>
+            <Th right>Trend</Th>
+            <Th>ติดกลยุทธ์</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(r => {
+            const st = stageOf(r.ticker);
+            const rs = data.rs[r.ticker];
+            const chips = data.chips[r.ticker] ?? [];
+            const sub = tickerToSector[r.ticker]?.subsector || tickerToSector[r.ticker]?.sector;
+            return (
+              <tr key={r.ticker} className="border-b border-white/[0.04] hover:bg-white/[0.025]" data-recent={r.ticker} data-kind={r.kind}>
+                <Td>
+                  <div className="flex items-center gap-2 font-bold text-white">
+                    <Link href={`/stock/${r.ticker}`} className="hover:underline">{r.ticker}</Link>
+                    <AddMyStockButton ticker={r.ticker} />
+                  </div>
+                  {sub && <span className="mt-0.5 block max-w-[150px] truncate text-[12px] text-white/40">{sub}</span>}
+                </Td>
+                <Td>
+                  <div className="flex items-center gap-1.5 whitespace-nowrap">
+                    <Badge stage={r.from} /><span className="text-white/35">→</span><Badge stage={r.to} />
+                  </div>
+                  <div className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[12px]">
+                    <span className={KIND_CLS[r.kind]}>{KIND_LABEL[r.kind]}</span>
+                    {r.changes > 1 && (
+                      <span className="rounded border border-white/10 bg-white/[0.04] px-1.5 text-white/55" data-changes={r.changes}>เปลี่ยน {r.changes} ครั้ง</span>
+                    )}
+                  </div>
+                </Td>
+                <Td>
+                  <div className="whitespace-nowrap text-[13px] text-white/80">{whenText(r)}</div>
+                  <div className="whitespace-nowrap text-[12px] text-white/40">{formatShortThaiDate(r.date)}</div>
+                </Td>
+                <Td right mono><span className="text-white/70">{st?.days != null ? `${st.days} วัน` : '—'}</span></Td>
+                <Td right mono>{rs != null ? <span style={{ color: rsColor(rs) }}>{rs}</span> : <span className="text-white/30">—</span>}</Td>
+                <Td right><div className="flex justify-end"><TrendSparkline data={sparklineMap[r.ticker]} /></div></Td>
+                <Td>
+                  <div className="flex gap-1">
+                    {chips.length ? chips.map(c => <StrategyChip key={c.key} c={c} />) : <span className="text-[12px] text-white/30">—</span>}
+                  </div>
+                </Td>
+              </tr>
+            );
+          })}
+          {rows.length === 0 && (
+            <tr><td colSpan={7} className="py-12 text-center text-[13px] text-white/35">ไม่มีหุ้นที่เปลี่ยน Stage ตามตัวกรองนี้</td></tr>
+          )}
+        </tbody>
+      </TableWrap>
+      <p className="text-[12px] text-white/35">
+        วันใน Stage = Bar_Count ของสแกนวันนี้ (นับวันที่อยู่ใน Stage ปัจจุบัน) · ป้ายกลยุทธ์ = กฎเดียวกับหน้า{' '}
+        <Link href="/scanner" className="text-[#338ced] hover:underline">Quant Scanner</Link>
+      </p>
+    </div>
+  );
+}

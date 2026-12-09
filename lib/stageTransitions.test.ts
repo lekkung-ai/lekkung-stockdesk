@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import { filterRecent, recentChangeOf, recentChanges, type StageRun } from './stageTransitions';
+
+// วันทำการ (ข้ามเสาร์-อาทิตย์ + วันหยุด 7 ธ.ค.) — นับวันจาก dates ไม่ใช่ปฏิทิน
+const DATES = ['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-08'];
+const run = (s: string, a: string, b: string): StageRun => [s, a, b];
+
+describe('recentChangeOf', () => {
+  it('เข้าขาขึ้น: Warning → Bull วันล่าสุด', () => {
+    const c = recentChangeOf('MBK', [run('Warning', '2026-11-01', '2026-12-04'), run('Bull', '2026-12-08', '2026-12-08')], DATES, 5);
+    expect(c).toMatchObject({ kind: 'up', from: 'Warning', to: 'Bull', date: '2026-12-08', daysAgo: 0, changes: 1, flipFlop: false });
+  });
+  it('Bull ↔ S.Bull ไม่นับเป็นเข้าขาขึ้น (เป็น other) · Warning ↔ Distribution ไม่นับเป็นตกเป็นอ่อน', () => {
+    expect(recentChangeOf('A', [run('Bull', '2026-10-01', '2026-12-04'), run('S.Bull', '2026-12-08', '2026-12-08')], DATES, 5))
+      .toMatchObject({ kind: 'other', from: 'Bull', to: 'S.Bull' });
+    expect(recentChangeOf('B', [run('Warning', '2026-10-01', '2026-12-04'), run('Distribution', '2026-12-08', '2026-12-08')], DATES, 5))
+      .toMatchObject({ kind: 'other' });
+  });
+  it('Accumulation → Bull → S.Bull ใน N วัน = เข้าขาขึ้นครั้งเดียว (from Accumulation · to S.Bull · วันที่เข้า Bull)', () => {
+    const c = recentChangeOf('C', [
+      run('Accumulation', '2026-10-01', '2026-12-01'), run('Bull', '2026-12-02', '2026-12-03'), run('S.Bull', '2026-12-04', '2026-12-08'),
+    ], DATES, 5);
+    expect(c).toMatchObject({ kind: 'up', from: 'Accumulation', to: 'S.Bull', date: '2026-12-02', daysAgo: 3, changes: 2, flipFlop: false });
+  });
+  it('เปลี่ยนหลายครั้งใน N วัน → แถวเดียว = ครั้งล่าสุด + จำนวนครั้ง + เปลี่ยนไปกลับ', () => {
+    const runs = [
+      run('S.Bull', '2026-10-01', '2026-12-01'), run('Warning', '2026-12-02', '2026-12-02'),
+      run('Bull', '2026-12-03', '2026-12-03'), run('Warning', '2026-12-04', '2026-12-08'),
+    ];
+    const rows = recentChanges([{ ticker: 'AAI', runs }], DATES, 5);
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ kind: 'down', from: 'Bull', to: 'Warning', date: '2026-12-04', daysAgo: 1, changes: 3, flipFlop: true });
+  });
+  it('N นับวันทำการจาก dates: เปลี่ยน 1 ธ.ค. = 4 วันทำการก่อน (ข้ามวันหยุด 7 ธ.ค. + เสาร์อาทิตย์) · N=1 / 4 ไม่เห็น · N=5 เห็น', () => {
+    const runs = [run('Accumulation', '2026-10-01', '2026-11-30'), run('Bull', '2026-12-01', '2026-12-08')];
+    expect(recentChangeOf('D', runs, DATES, 1)).toBeNull();
+    expect(recentChangeOf('D', runs, DATES, 4)).toBeNull();
+    expect(recentChangeOf('D', runs, DATES, 5)).toMatchObject({ daysAgo: 4, kind: 'up' });
+  });
+  it('ไม่เปลี่ยน / ข้อมูลผิดรูป → null', () => {
+    expect(recentChangeOf('E', [run('Bull', '2026-10-01', '2026-12-08')], DATES, 10)).toBeNull();
+    expect(recentChangeOf('E', 'junk', DATES, 10)).toBeNull();
+    expect(recentChangeOf('E', [run('Bull', '2026-10-01', '2026-12-08')], [], 10)).toBeNull();
+  });
+});
+
+describe('filterRecent', () => {
+  const rows = recentChanges([
+    { ticker: 'UP1', runs: [run('Warning', '2026-10-01', '2026-12-04'), run('Bull', '2026-12-08', '2026-12-08')] },
+    { ticker: 'THIN', runs: [run('Warning', '2026-10-01', '2026-12-04'), run('Bull', '2026-12-08', '2026-12-08')] },
+    { ticker: 'DN1', runs: [run('Bull', '2026-10-01', '2026-12-04'), run('Warning', '2026-12-08', '2026-12-08')] },
+    { ticker: 'OTH', runs: [run('Bull', '2026-10-01', '2026-12-04'), run('S.Bull', '2026-12-08', '2026-12-08')] },
+    { ticker: 'GONE', runs: [run('Warning', '2026-10-01', '2026-12-04'), run('Bull', '2026-12-08', '2026-12-08')] },
+  ], DATES, 5);
+  const adtv: Record<string, number> = { UP1: 50, THIN: 1.2, DN1: 8, OTH: 20 };
+  const base = { assetType: 'stock' as const, adtvOf: (t: string) => adtv[t] ?? null, listed: (t: string) => t !== 'GONE' };
+  const tick = (k: Parameters<typeof filterRecent>[1]) => filterRecent(rows, k).map(r => r.ticker).sort();
+
+  it('หุ้น ADTV ต่ำกว่าขั้นต่ำถูกกรอง · ADTV ทั้งหมด (0) ไม่กรอง · หุ้นที่ไม่อยู่ในลิสต์วันนี้ไม่ขึ้น', () => {
+    expect(tick({ ...base, kind: 'updown', minAdtv: 5 })).toEqual(['DN1', 'UP1']);
+    expect(tick({ ...base, kind: 'updown', minAdtv: 0 })).toEqual(['DN1', 'THIN', 'UP1']);
+  });
+  it('ค่าเริ่มต้นไม่แสดงการเปลี่ยนแบบอื่น · ทั้งหมด = แสดง', () => {
+    expect(tick({ ...base, kind: 'up', minAdtv: 5 })).toEqual(['UP1']);
+    expect(tick({ ...base, kind: 'down', minAdtv: 5 })).toEqual(['DN1']);
+    expect(tick({ ...base, kind: 'all', minAdtv: 5 })).toEqual(['DN1', 'OTH', 'UP1']);
+  });
+});
