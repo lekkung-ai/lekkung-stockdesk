@@ -43,3 +43,24 @@ export function sourcesSpan(s: { backfill?: { from?: string | null; to?: string 
   const to = s?.live?.to ?? s?.backfill?.to ?? null;
   return from && to ? { from, to } : null;
 }
+
+/**
+ * ช่วงที่วัดจริง = วันแรก–วันสุดท้ายของเหตุการณ์ (จุดซื้อ) ที่นับใน n นั้น — จาก events ในไฟล์ ไม่ใช่สูตรใหม่
+ * has = เหตุการณ์นี้ถูกนับในตัวเลขที่แสดงไหม (เช่น มีผล D+20 แล้ว)
+ * expectedN = n ที่ไฟล์สถิติบอก · ถ้าจำนวนที่นับจาก events ไม่เท่า (ไฟล์ไม่ตรงกัน) → null (หน้าแสดง "—" ดีกว่าแสดงช่วงผิด)
+ */
+export function measuredSpan<T extends { date: string }>(
+  events: readonly T[] | null | undefined,
+  has: (e: T) => boolean,
+  expectedN: number | null | undefined,
+): { from: string; to: string; n: number } | null {
+  if (!events?.length || expectedN == null) return null;
+  let from: string | null = null, to: string | null = null, n = 0;
+  for (const e of events) {
+    if (!has(e) || !ISO.test(e.date)) continue;
+    n++;
+    if (from == null || e.date < from) from = e.date;
+    if (to == null || e.date > to) to = e.date;
+  }
+  return from && to && n === expectedN ? { from, to, n } : null;
+}

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { RcEventsData } from '@/lib/rcEvents';
 import { fmtInt, fmtRate, lukPullback, rs7Summary } from '@/lib/rcEvents';
 import { CARD, Pt, Ret, SmallBadge } from '@/components/reportCard/EventsUi';
-import { RS7_MEASURE_NOTE, fmtRcRange, isSmallN, sourcesSpan } from '@/lib/reportCardMeta';
+import { RS7_MEASURE_NOTE, fmtRcRange, isSmallN, measuredSpan } from '@/lib/reportCardMeta';
 
 function Stat({ k, children }: { k: string; children: React.ReactNode }) {
   return (
@@ -17,9 +17,9 @@ function Stat({ k, children }: { k: string; children: React.ReactNode }) {
 export default function EventScanCards({ data }: { data: RcEventsData | null }) {
   const rs7 = data ? rs7Summary(data) : null;
   const lp = data ? lukPullback(data) : null;
-  // ช่วงที่วัด = sources ในไฟล์ report_card_events.json (backfill → live) · n = จำนวนที่วัดครบจริง
-  const rs7Span = sourcesSpan(data?.sources.rs7);
-  const lukSpan = sourcesSpan(data?.sources.luk);
+  // ช่วงที่วัด = วันแรก–วันสุดท้ายของจุดซื้อจริงที่นับใน n นั้น (events ใน report_card_events.json) · ไม่ตรงกับ n → "—"
+  const rs7Span = measuredSpan(data?.rs7.events, e => e.r20 != null, rs7?.d20.n);
+  const lukSpan = measuredSpan(data?.luk.events, e => e.setup === lp?.setup && e.r10 != null, lp?.r10.n);
   const rs7Range = fmtRcRange(rs7Span?.from, rs7Span?.to);
   const lukRange = fmtRcRange(lukSpan?.from, lukSpan?.to);
   return (

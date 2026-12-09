@@ -3,6 +3,8 @@
 //   /scanner : lib/quantScannerData.ts ส่งไฟล์เต็มจาก data/scans/ (ตอน build)
 //   /stock   : lib/stockStrategyPlanData.ts ส่งแถวของหุ้นตัวเดียวจาก data/generated/stock_strategy_inputs.json
 import { parseStock } from './rs7';
+import { parseRs7Events } from './rcEvents';
+import { measuredSpan } from './reportCardMeta';
 import type { QsInputs, StrategyKey } from './quantScanner';
 
 type Obj = Record<string, unknown>;
@@ -89,7 +91,7 @@ const RC_KEY: Partial<Record<StrategyKey, string>> = { sepa: 'sepa', kell: 'kell
 
 /**
  * report_card.json scans[k].horizons["10"] + scan_range (SEPA / Kell / Breakout / Lekkung / PPBP)
- * report_card_events.json rs7.buy.all.d10 + sources.rs7 (backfill.from → live.to; RS-7 วัดเฉพาะวัน ⭐)
+ * report_card_events.json rs7.buy.all.d10 + rs7.buy.events (วันของจุดซื้อ ⭐ ที่มีผล D+10; RS-7 วัดเฉพาะวัน ⭐)
  * ไม่มีไฟล์ / ฟิลด์ → ไม่ใส่กลยุทธ์นั้น (หน้าแสดง "—")
  */
 export function reportCardsFromRaw(rc: unknown, ev: unknown): Partial<Record<StrategyKey, QsReportCard>> {
@@ -108,10 +110,9 @@ export function reportCardsFromRaw(rc: unknown, ev: unknown): Partial<Record<Str
   const d10 = rs7 && isObj(rs7.buy) && isObj(rs7.buy.all) && isObj(rs7.buy.all.d10) ? rs7.buy.all.d10 : null;
   const n = d10 ? num(d10.n) : null;
   if (d10 && n != null && n > 0) {
-    const src = isObj(ev) && isObj(ev.sources) && isObj(ev.sources.rs7) ? ev.sources.rs7 : null;
-    const first = src && isObj(src.backfill) ? str(src.backfill.from) : null;
-    const last = src && isObj(src.live) ? str(src.live.to) : src && isObj(src.backfill) ? str(src.backfill.to) : null;
-    out.rs7 = { n, winPct: num(d10.win_pct), avgPct: num(d10.avg), from: first, to: last, kind: 'event' };
+    // ช่วง = วันแรก–วันสุดท้ายของจุดซื้อ ⭐ ที่นับใน n (events ที่มีผล D+10) · ไม่ตรงกับ n → null
+    const span = measuredSpan(parseRs7Events(isObj(rs7) && isObj(rs7.buy) ? rs7.buy.events : undefined), e => e.r10 != null, n);
+    out.rs7 = { n, winPct: num(d10.win_pct), avgPct: num(d10.avg), from: span?.from ?? null, to: span?.to ?? null, kind: 'event' };
   }
   return out;
 }
