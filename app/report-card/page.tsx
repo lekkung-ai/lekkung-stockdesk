@@ -1,3 +1,4 @@
+import { fmtRcRange, isSmallN } from '@/lib/reportCardMeta';
 import Link from 'next/link';
 import rawReportCard from '@/data/scans/report_card.json';
 import { formatThaiDate } from '@/lib/utils';
@@ -46,7 +47,8 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
   const d5 = card.horizons['5'];
   const color = SCAN_COLORS[scanKey] ?? '#7F77DD';
   const hasD5 = d5 && d5.n > 0;
-  const isSmallSample = sum != null && sum.n_closed > 0 && sum.n_closed < 30;
+  const isSmallSample = sum != null && isSmallN(sum.n_closed);
+  const range = fmtRcRange(card.scan_range?.first_date, card.scan_range?.last_date);
 
   return (
     <Link
@@ -62,6 +64,7 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
           <p className={`${TS.caption} text-white/45 mt-0.5 tabular-nums`}>
             {sum ? <>{fmtInt(sum.n_closed)} ไม้ที่ปิดแล้ว · ยังถือ {fmtInt(sum.n_open)}</> : <>{fmtInt(card.total_picks)} picks สะสม</>}
           </p>
+          {range && <p className={`${TS.caption} text-white/45 tabular-nums`} data-testid="rc-card-range">ช่วงที่วัด {range}</p>}
         </div>
         <div className="flex items-center gap-1.5 flex-shrink-0">
           {isSmallSample && (
@@ -90,6 +93,7 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
             <div className="whitespace-nowrap">
               ชนะ SET ที่ D+5{' '}
               <b className="tabular-nums" style={{ color: returnColor(d5.excess_return_pct) }}>{fmtPct(d5.excess_return_pct)}</b>
+              <span className={`${TS.caption} text-white/45 tabular-nums`}> · n={fmtInt(d5.n)}</span>
             </div>
             <div className={`${TS.caption} text-white/40 mt-1 flex items-center gap-1.5 whitespace-nowrap`}>
               <Measure kind="dn" /> ถือตายตัว
@@ -150,7 +154,7 @@ function ComparisonTable({ horizon }: { horizon: string }) {
             if (!card) return null;
             const m = card.horizons[horizon];
             if (!m) return null;
-            const isSmallSample = m.n > 0 && m.n < 30;
+            const isSmallSample = isSmallN(m.n);
             return (
               <tr key={key}>
                 <td className={`px-3 py-2.5 ${TS.tableCell} font-semibold whitespace-nowrap`} style={{ color: SCAN_COLORS[key] }}>
@@ -165,8 +169,9 @@ function ComparisonTable({ horizon }: { horizon: string }) {
                       </span>
                     )}
                   </span>
+                  <span className={`block ${TS.caption} font-normal text-white/40 tabular-nums`}>{fmtRcRange(card.scan_range?.first_date, card.scan_range?.last_date) ?? ''}</span>
                 </td>
-                <td className={`px-3 py-2.5 ${TS.tableCell} text-white/50 text-right tabular-nums`}>{m.n}</td>
+                <td className={`px-3 py-2.5 ${TS.tableCell} text-white/50 text-right tabular-nums`}>{fmtInt(m.n)}</td>
                 <td className={`px-3 py-2.5 ${TS.tableCell} text-right tabular-nums font-medium`} style={{ color: returnColor(m.avg_return_pct) }}>
                   {fmtPct(m.avg_return_pct)}
                 </td>

@@ -3,7 +3,7 @@
 // อ่านเฉพาะ data/scans/ (ห้ามแตะ data/history/)
 import fs from 'fs';
 import path from 'path';
-import { inputsFromRaw, isObj, num, str } from '@/lib/quantScannerInputs';
+import { inputsFromRaw, isObj, num, str, reportCardsFromRaw, type QsReportCard } from '@/lib/quantScannerInputs';
 import { readOverview, type OvLight } from '@/lib/overviewData';
 import { isFundTicker, tickerToSector } from '@/lib/sectorData';
 import { buildRows, type QsInputs, type QsRow, type StrategyKey } from '@/lib/quantScanner';
@@ -18,7 +18,7 @@ function readJson(name: string): unknown {
   }
 }
 
-export interface QsReportCard { n: number; winPct: number | null; avgPct: number | null; range: string | null }
+export type { QsReportCard };
 
 export interface QuantScannerData {
   rows: (QsRow & { spark: number[] | null })[];
@@ -37,29 +37,6 @@ function loadInputs(): QsInputs {
   }, { isFund: isFundTicker, subsectorOf: t => tickerToSector[t]?.subsector || null });
 }
 
-const RC_KEY: Partial<Record<StrategyKey, string>> = { sepa: 'sepa', kell: 'kell', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp' };
-
-/** Report Card D+10 ต่อกลยุทธ์ (report_card.json horizons["10"] · RS-7 = report_card_events.json rs7.buy.all.d10) */
-function loadReportCard(): Partial<Record<StrategyKey, QsReportCard>> {
-  const out: Partial<Record<StrategyKey, QsReportCard>> = {};
-  const rc = readJson('report_card');
-  const scans = isObj(rc) && isObj(rc.scans) ? rc.scans : {};
-  for (const [k, key] of Object.entries(RC_KEY) as [StrategyKey, string][]) {
-    const s = scans[key];
-    const h = isObj(s) && isObj(s.horizons) && isObj(s.horizons['10']) ? s.horizons['10'] : null;
-    const range = isObj(s) && isObj(s.scan_range) ? s.scan_range : null;
-    const n = h ? num(h.n) : null;
-    if (h && n != null && n > 0) {
-      out[k] = { n, winPct: num(h.win_rate_pct), avgPct: num(h.avg_return_pct), range: range ? `${str(range.first_date) ?? '?'} → ${str(range.last_date) ?? '?'}` : null };
-    }
-  }
-  const ev = readJson('report_card_events');
-  const d10 = isObj(ev) && isObj(ev.rs7) && isObj(ev.rs7.buy) && isObj(ev.rs7.buy.all) && isObj(ev.rs7.buy.all.d10) ? ev.rs7.buy.all.d10 : null;
-  const n = d10 ? num(d10.n) : null;
-  if (d10 && n != null && n > 0) out.rs7 = { n, winPct: num(d10.win_pct), avgPct: num(d10.avg), range: 'วันที่ขึ้น ⭐' };
-  return out;
-}
-
 export function loadQuantScanner(): QuantScannerData {
   const rows = buildRows(loadInputs());
   const sp = readJson('sparklines');
@@ -75,6 +52,6 @@ export function loadQuantScanner(): QuantScannerData {
     light: ov.light,
     overviewAsOf: ov.asOf,
     generatedAt: isObj(combined) ? str(combined.generated_at) : null,
-    reportCard: loadReportCard(),
+    reportCard: reportCardsFromRaw(readJson('report_card'), readJson('report_card_events')),
   };
 }

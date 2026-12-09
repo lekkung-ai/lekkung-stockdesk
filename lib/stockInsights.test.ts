@@ -57,6 +57,10 @@ describe('scan history (card 2)', () => {
     expect(statForSetup('sepa', 'Bear', summary)).toMatchObject({ stage: null, entryStage: 'Bear', n: 496, avgMfe: 8.41 });
     expect(statForSetup('sepa', 'ไม่มีข้อมูล', summary)).toMatchObject({ stage: null, n: 496 });
     expect(statForSetup('sepa', 'S.Bull', undefined)).toBeNull();
+    // ช่วงที่วัด: scan_range ของสแกนนั้นในไฟล์ → from / to ติดไปกับแถวสถิติ · ไม่มี → null
+    expect(statForSetup('sepa', 'S.Bull', { ...summary, scan_range: { first_date: '2026-06-24', last_date: '2026-12-08' } }))
+      .toMatchObject({ from: '2026-06-24', to: '2026-12-08', n: 269 });
+    expect(statForSetup('sepa', 'S.Bull', summary)).toMatchObject({ from: null, to: null });
   });
 
   const rc = {
@@ -100,7 +104,7 @@ describe('scan history (card 2)', () => {
     expect(buildScanHistoryCard({ ticker: 'NONE', dates: undefined, stageRuns: undefined, hitDates: {}, scanDays: null, reportCard: null })).toBeNull();
   });
 
-  const stat = (o: Partial<StatRow>): StatRow => ({ scan: 'sepa', label: 'SEPA', stage: 'S.Bull', entryStage: 'S.Bull', n: 269, winRate: 23.4, avgReturn: -1.72, avgMfe: 10.37, ...o });
+  const stat = (o: Partial<StatRow>): StatRow => ({ scan: 'sepa', label: 'SEPA', stage: 'S.Bull', entryStage: 'S.Bull', n: 269, winRate: 23.4, avgReturn: -1.72, avgMfe: 10.37, from: null, to: null, ...o });
 
   it('summary rules', () => {
     expect(statsSummary([stat({})])?.text).toBe('setup แบบนี้มักวิ่งไปก่อน (SEPA เฉลี่ย +10.4%) แต่คืนกำไรเมื่อรอหลุดสแกน → ควรมีจุดขายทำกำไร');

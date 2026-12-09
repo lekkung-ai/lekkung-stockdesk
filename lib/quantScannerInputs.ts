@@ -3,7 +3,7 @@
 //   /scanner : lib/quantScannerData.ts ส่งไฟล์เต็มจาก data/scans/ (ตอน build)
 //   /stock   : lib/stockStrategyPlanData.ts ส่งแถวของหุ้นตัวเดียวจาก data/generated/stock_strategy_inputs.json
 import { parseStock } from './rs7';
-import type { QsInputs } from './quantScanner';
+import type { QsInputs, StrategyKey } from './quantScanner';
 
 type Obj = Record<string, unknown>;
 export const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -76,4 +76,42 @@ export function inputsFromRaw(
     lekkung: tickers(raw.lekkung),
     ppbp: tickers(raw.ppbp),
   };
+}
+
+// ── Report Card ต่อกลยุทธ์ (D+10) พร้อม "ช่วงที่วัด" + n — อ่านทีละฟิลด์ ไม่มีค่าตายตัว ──
+/** from / to = วันแรก–วันสุดท้ายที่วัด (ISO) · kind: scan = นับจากวันแรกที่ติดสแกน · event = นับเฉพาะวัน ⭐ ของ RS-7 */
+export interface QsReportCard {
+  n: number; winPct: number | null; avgPct: number | null;
+  from: string | null; to: string | null; kind: 'scan' | 'event';
+}
+
+const RC_KEY: Partial<Record<StrategyKey, string>> = { sepa: 'sepa', kell: 'kell', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp' };
+
+/**
+ * report_card.json scans[k].horizons["10"] + scan_range (SEPA / Kell / Breakout / Lekkung / PPBP)
+ * report_card_events.json rs7.buy.all.d10 + sources.rs7 (backfill.from → live.to; RS-7 วัดเฉพาะวัน ⭐)
+ * ไม่มีไฟล์ / ฟิลด์ → ไม่ใส่กลยุทธ์นั้น (หน้าแสดง "—")
+ */
+export function reportCardsFromRaw(rc: unknown, ev: unknown): Partial<Record<StrategyKey, QsReportCard>> {
+  const out: Partial<Record<StrategyKey, QsReportCard>> = {};
+  const scans = isObj(rc) && isObj(rc.scans) ? rc.scans : {};
+  for (const [k, key] of Object.entries(RC_KEY) as [StrategyKey, string][]) {
+    const s = scans[key];
+    const h = isObj(s) && isObj(s.horizons) && isObj(s.horizons['10']) ? s.horizons['10'] : null;
+    const range = isObj(s) && isObj(s.scan_range) ? s.scan_range : null;
+    const n = h ? num(h.n) : null;
+    if (h && n != null && n > 0) {
+      out[k] = { n, winPct: num(h.win_rate_pct), avgPct: num(h.avg_return_pct), from: range ? str(range.first_date) : null, to: range ? str(range.last_date) : null, kind: 'scan' };
+    }
+  }
+  const rs7 = isObj(ev) && isObj(ev.rs7) ? ev.rs7 : null;
+  const d10 = rs7 && isObj(rs7.buy) && isObj(rs7.buy.all) && isObj(rs7.buy.all.d10) ? rs7.buy.all.d10 : null;
+  const n = d10 ? num(d10.n) : null;
+  if (d10 && n != null && n > 0) {
+    const src = isObj(ev) && isObj(ev.sources) && isObj(ev.sources.rs7) ? ev.sources.rs7 : null;
+    const first = src && isObj(src.backfill) ? str(src.backfill.from) : null;
+    const last = src && isObj(src.live) ? str(src.live.to) : src && isObj(src.backfill) ? str(src.backfill.to) : null;
+    out.rs7 = { n, winPct: num(d10.win_pct), avgPct: num(d10.avg), from: first, to: last, kind: 'event' };
+  }
+  return out;
 }

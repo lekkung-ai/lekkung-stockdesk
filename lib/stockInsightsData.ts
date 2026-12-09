@@ -64,7 +64,7 @@ const stageTransitions = () => loadFile('market_stage_transitions.json', raw => 
 const scanDays = () => loadFile('scan_days.json', raw => raw as Record<string, Record<string, unknown> | undefined>);
 /** report_card: เก็บเฉพาะ setups แยกตามหุ้น + setup_summary (ไม่เก็บ scatter/hist ทั้งไฟล์ไว้ใน memory) */
 const reportCard = () => loadFile('report_card.json', raw => {
-  const scans = (raw as { scans?: Record<string, { setups?: unknown; setup_summary?: Record<string, unknown> }> })?.scans ?? {};
+  const scans = (raw as { scans?: Record<string, { setups?: unknown; scan_range?: unknown; setup_summary?: Record<string, unknown> }> })?.scans ?? {};
   const out: Record<string, { byTicker: Map<string, unknown[]>; summary: Record<string, unknown> | undefined }> = {};
   for (const [k, v] of Object.entries(scans)) {
     const byTicker = new Map<string, unknown[]>();
@@ -80,7 +80,7 @@ const reportCard = () => loadFile('report_card.json', raw => {
     const sum = v?.setup_summary;
     out[k] = {
       byTicker,
-      summary: sum ? { n_closed: sum.n_closed, win_rate_pct: sum.win_rate_pct, avg_return_pct: sum.avg_return_pct, avg_mfe_pct: sum.avg_mfe_pct, by_stage: sum.by_stage } : undefined,
+      summary: sum ? { n_closed: sum.n_closed, win_rate_pct: sum.win_rate_pct, avg_return_pct: sum.avg_return_pct, avg_mfe_pct: sum.avg_mfe_pct, by_stage: sum.by_stage, scan_range: v?.scan_range } : undefined,
     };
   }
   return out;

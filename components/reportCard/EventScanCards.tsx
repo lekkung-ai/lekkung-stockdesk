@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { RcEventsData } from '@/lib/rcEvents';
 import { fmtInt, fmtRate, lukPullback, rs7Summary } from '@/lib/rcEvents';
 import { CARD, Pt, Ret, SmallBadge } from '@/components/reportCard/EventsUi';
+import { RS7_MEASURE_NOTE, fmtRcRange, isSmallN, sourcesSpan } from '@/lib/reportCardMeta';
 
 function Stat({ k, children }: { k: string; children: React.ReactNode }) {
   return (
@@ -16,6 +17,11 @@ function Stat({ k, children }: { k: string; children: React.ReactNode }) {
 export default function EventScanCards({ data }: { data: RcEventsData | null }) {
   const rs7 = data ? rs7Summary(data) : null;
   const lp = data ? lukPullback(data) : null;
+  // ช่วงที่วัด = sources ในไฟล์ report_card_events.json (backfill → live) · n = จำนวนที่วัดครบจริง
+  const rs7Span = sourcesSpan(data?.sources.rs7);
+  const lukSpan = sourcesSpan(data?.sources.luk);
+  const rs7Range = fmtRcRange(rs7Span?.from, rs7Span?.to);
+  const lukRange = fmtRcRange(lukSpan?.from, lukSpan?.to);
   return (
     <section className="space-y-3" data-testid="rce-section">
       <div>
@@ -41,6 +47,11 @@ export default function EventScanCards({ data }: { data: RcEventsData | null }) 
                   <Stat k="ชนะ (20 วัน)"><span className="text-white">{fmtRate(rs7.d20.win_pct)}</span></Stat>
                   <Stat k="เทียบ SET (จุด)"><Pt v={rs7.d20.excess_avg} /></Stat>
                 </div>
+                <div className="mt-2 text-[12px] text-white/50 tabular-nums" data-testid="rce-rs7-meta">
+                  ช่วงที่วัด {rs7Range ?? '—'} · วัดครบ 20 วัน n={fmtInt(rs7.d20.n)}
+                  {isSmallN(rs7.d20.n) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[#EF9F27]">ตัวอย่างน้อย</span>}
+                  <span className="block text-[#e76624]/90">{RS7_MEASURE_NOTE}</span>
+                </div>
                 <div className="mt-2 text-[13px] text-white/60">
                   {rs7.best && <>ดีสุด: แบบ {rs7.best.pattern} {rs7.best.name} (<Ret v={rs7.best.d20.avg} />)</>}
                   {rs7.worst && <> · แย่สุด: แบบ {rs7.worst.pattern} {rs7.worst.name} (<Ret v={rs7.worst.d20.avg} />, {rs7.worst.d20.n} ครั้ง)<SmallBadge show={rs7.worst.small_sample} /></>}
@@ -60,6 +71,10 @@ export default function EventScanCards({ data }: { data: RcEventsData | null }) 
                   <Stat k="ผล 10 วัน (ที่เข้าได้)"><Ret v={lp.r10.avg} /></Stat>
                   <Stat k="ชนะ (10 วัน)"><span className="text-white">{fmtRate(lp.r10.win_pct)}</span></Stat>
                   <Stat k="โดน stop วันเข้า*"><span className="text-white">{fmtRate(lp.stopped_entry_day_pct)}</span></Stat>
+                </div>
+                <div className="mt-2 text-[12px] text-white/50 tabular-nums" data-testid="rce-luk-meta">
+                  ช่วงที่วัด {lukRange ?? '—'} · วัดครบ 10 วัน n={fmtInt(lp.r10.n)}
+                  {isSmallN(lp.r10.n) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[#EF9F27]">ตัวอย่างน้อย</span>}
                 </div>
                 <div className="mt-2 text-[12px] text-white/45">* นับแบบระวังสุด: แท่งเดียวกันแตะทั้งจุดเข้าและ stop = โดน stop (กราฟรายวันไม่รู้ว่าอะไรก่อน)</div>
               </>

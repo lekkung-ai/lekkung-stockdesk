@@ -19,6 +19,7 @@ import {
   type ScanHistoryCard as ScanHistoryData,
 } from '@/lib/stockInsights';
 import { STAGE_COLORS } from '@/lib/peadExtras';
+import { fmtRcRange, isSmallN } from '@/lib/reportCardMeta';
 import { STRATEGY_LABEL, type QsChip } from '@/lib/quantScanner';
 import StrategyPlanTable from '@/components/StrategyPlanTable';
 
@@ -359,11 +360,17 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
                       <span className={META}>
                         {s.stage ? ` · เข้าตอน ${s.stage}` : ` · ภาพรวม${s.entryStage && s.entryStage !== 'ไม่มีข้อมูล' ? ` (${s.entryStage} n < 30)` : ''}`}
                       </span>
+                      <span className={`block text-[12px] ${META}`} data-testid="stat-range">
+                        ช่วงที่วัด {fmtRcRange(s.from, s.to) ?? '—'}
+                      </span>
                     </td>
                     <td className={`py-1.5 px-1.5 text-right whitespace-nowrap ${s.winRate == null ? INK : s.winRate >= 50 ? UP_TXT : DOWN_TXT}`}>{s.winRate != null ? `${s.winRate.toFixed(0)}%` : '—'}</td>
                     <td className={`py-1.5 px-1.5 text-right whitespace-nowrap ${signCls(s.avgReturn)}`}>{s.avgReturn != null ? signed(s.avgReturn) : '—'}</td>
                     <td className={`py-1.5 px-1.5 text-right whitespace-nowrap ${signCls(s.avgMfe)}`}>{s.avgMfe != null ? signed(s.avgMfe) : '—'}</td>
-                    <td className={`py-1.5 pl-1.5 text-right whitespace-nowrap ${META}`}>{s.n.toLocaleString('en-US')}</td>
+                    <td className={`py-1.5 pl-1.5 text-right whitespace-nowrap ${META}`}>
+                      {s.n.toLocaleString('en-US')}
+                      {isSmallN(s.n) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[12px] text-[#EF9F27]" data-testid="stat-small">ตัวอย่างน้อย</span>}
+                    </td>
                   </tr>
                 ))}
               </tbody>

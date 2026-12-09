@@ -15,6 +15,7 @@ import { formatThaiDate } from '@/lib/utils';
 import StaleDataBanner from '@/components/StaleDataBanner';
 import TrendSparkline from '@/components/TrendSparkline';
 import ReportCardButton from '@/components/ReportCardButton';
+import { fmtRcRange, isSmallN, RS7_MEASURE_NOTE } from '@/lib/reportCardMeta';
 import StrategyPlanTable, { CHIP_CLS, StrategyChip } from '@/components/StrategyPlanTable';
 import { AddMyStockButton, ExportCSVButton, rsColor, stageCls } from '@/components/StrategyTable';
 
@@ -35,13 +36,19 @@ const fmt = (v: number | null | undefined, d = 2) => (v == null || !Number.isFin
 const sgn = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
 
 
+/** Report Card D+10 + "ช่วงที่วัด" + n เสมอ · n < 30 = ตัวอย่างน้อย · RS-7 บอกว่าวัดคนละแบบ (นับเฉพาะวัน ⭐) */
 function rcText(rc: QsReportCard | undefined) {
   if (!rc) return <span className="text-white/30">—</span>;
+  const range = fmtRcRange(rc.from, rc.to);
   return (
-    <span className="text-white/60">
+    <span className="text-white/60" data-testid="qs-rc">
       D+10 ชนะ <b className="text-white/85 tabular-nums">{fmt(rc.winPct, 0)}%</b>
       {rc.avgPct != null && <> · เฉลี่ย <b className="text-white/85 tabular-nums">{sgn(rc.avgPct)}%</b></>}
-      {' '}· n=<span className="tabular-nums">{rc.n}</span>
+      <span className="block text-[12px] text-white/45 tabular-nums">
+        {range ? `${range} · ` : ''}n={rc.n.toLocaleString('en-US')}
+        {isSmallN(rc.n) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[#EF9F27]">ตัวอย่างน้อย</span>}
+      </span>
+      {rc.kind === 'event' && <span className="block text-[12px] text-[#e76624]/90">{RS7_MEASURE_NOTE}</span>}
     </span>
   );
 }

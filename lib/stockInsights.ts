@@ -79,6 +79,8 @@ export interface StatRow {
   /** stage ของ setup ที่เปิดอยู่ (ใช้กำกับเมื่อ fallback) */
   entryStage: string | null;
   n: number; winRate: number | null; avgReturn: number | null; avgMfe: number | null;
+  /** ช่วงที่วัด (scan_range ของสแกนนั้นใน report_card.json) · null = ไม่มีในไฟล์ */
+  from: string | null; to: string | null;
 }
 export interface ScanHistoryCard {
   dates: string[];
@@ -108,7 +110,7 @@ export function hitsOnDates(hitDates: unknown, dates: string[]): boolean[] {
 }
 
 type RawSetup = Record<string, unknown>;
-type RawSummary = { n_closed?: unknown; win_rate_pct?: unknown; avg_return_pct?: unknown; avg_mfe_pct?: unknown; by_stage?: unknown };
+type RawSummary = { n_closed?: unknown; win_rate_pct?: unknown; avg_return_pct?: unknown; avg_mfe_pct?: unknown; by_stage?: unknown; scan_range?: unknown };
 export type RawReportCardScans = Record<string, { setups?: unknown; setup_summary?: RawSummary } | undefined>;
 
 function toSetupRow(scan: string, s: RawSetup): SetupRow | null {
@@ -156,12 +158,15 @@ export function statForSetup(scan: string, stageAtEntry: string | null, summary:
   const byStage = Array.isArray(summary.by_stage) ? (summary.by_stage as Record<string, unknown>[]) : [];
   const hit = stageAtEntry && stageAtEntry !== NO_STAGE ? byStage.find(b => b.stage === stageAtEntry) : undefined;
   const hitN = hit ? num(hit.n) : null;
+  const sr = summary.scan_range as { first_date?: unknown; last_date?: unknown } | null | undefined;
+  const from = typeof sr?.first_date === 'string' ? sr.first_date : null;
+  const to = typeof sr?.last_date === 'string' ? sr.last_date : null;
   if (hit && hitN != null && hitN >= STAT_MIN_N) {
-    return { scan, label, stage: stageAtEntry, entryStage: stageAtEntry, n: hitN, winRate: num(hit.win_rate_pct), avgReturn: num(hit.avg_return_pct), avgMfe: num(hit.avg_mfe_pct) };
+    return { scan, label, stage: stageAtEntry, entryStage: stageAtEntry, n: hitN, winRate: num(hit.win_rate_pct), avgReturn: num(hit.avg_return_pct), avgMfe: num(hit.avg_mfe_pct), from, to };
   }
   const n = num(summary.n_closed);
   if (n == null || n === 0) return null;
-  return { scan, label, stage: null, entryStage: stageAtEntry, n, winRate: num(summary.win_rate_pct), avgReturn: num(summary.avg_return_pct), avgMfe: num(summary.avg_mfe_pct) };
+  return { scan, label, stage: null, entryStage: stageAtEntry, n, winRate: num(summary.win_rate_pct), avgReturn: num(summary.avg_return_pct), avgMfe: num(summary.avg_mfe_pct), from, to };
 }
 
 export interface HistoryInputs {
