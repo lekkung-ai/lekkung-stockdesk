@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-05",
+  "updated": "2026-12-09",
   "note": "SET + MAI sector list — อัปเดตจาก TradingView 23 มิ.ย. 2569 + patched 10 tickers missing after universe update to 875 (2026-07-11, verified via web search against SET/Settrade company classification pages)",
   "sectors": [
     {
@@ -243,6 +243,7 @@
         "NKI",
         "TGH",
         "THRE",
+        "THREH",
         "THREL",
         "TIPH",
         "TLI",
@@ -250,7 +251,7 @@
         "TSI",
         "TVH"
       ],
-      "count": 16
+      "count": 17
     },
     {
       "sector": "Industrials",
@@ -799,12 +800,13 @@
         "MINT",
         "OHTL",
         "ONSENS",
+        "ROH",
         "SHANG",
         "SHR",
         "SPA",
         "VRANDA"
       ],
-      "count": 16
+      "count": 17
     },
     {
       "sector": "Services",
@@ -1179,6 +1181,7 @@
         "PIS",
         "PLANET",
         "PROEN",
+        "QUICK",
         "READY",
         "SECURE",
         "SICT",
@@ -1190,7 +1193,7 @@
         "TPS",
         "VCOM"
       ],
-      "count": 24
+      "count": 25
     }
   ],
   "ticker_to_sector": {
@@ -5741,6 +5744,21 @@
     },
     "HPT": {
       "sector": "Consumer",
+      "subsector": "",
+      "market": "MAI"
+    },
+    "THREH": {
+      "sector": "Financials",
+      "subsector": "Insurance",
+      "market": "SET"
+    },
+    "ROH": {
+      "sector": "Services",
+      "subsector": "Tourism & Leisure",
+      "market": "SET"
+    },
+    "QUICK": {
+      "sector": "Technology",
       "subsector": "",
       "market": "MAI"
     }
