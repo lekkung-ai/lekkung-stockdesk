@@ -29,11 +29,12 @@ const nextConfig: NextConfig = {
     '/stock/*': [
       // lib/listingStatusData.ts: universe_changes of every date + SET news of every date (summary)
       './data/generated/listing_status_inputs.json',
+      // lib/stockStrategyPlanData.ts: แถวต่อหุ้นของไฟล์สแกน 8 ไฟล์ (การ์ด แผนตามกลยุทธ์ · ~0.15 MB)
+      './data/generated/stock_strategy_inputs.json',
       // lib/sepaChecklistData.ts / lib/kellChecklistData.ts อ่านตอน request (ไฟล์อาจยังไม่มี → การ์ดแบบเดิม)
       './data/scans/sepa_checklist.json',
       './data/scans/kell_checklist.json',
-      // lib/stockInsightsData.ts อ่านตอน request (การ์ด จุดเข้า / ประวัติในสแกน / แรงเงิน ของหน้า /stock)
-      './data/scans/sepa.json',
+      // lib/stockInsightsData.ts อ่านตอน request (การ์ด ประวัติในสแกน / แรงเงิน ของหน้า /stock)
       './data/scans/scan_days.json',
       './data/scans/sepa_history.json',
       './data/scans/oliver_kell_history.json',

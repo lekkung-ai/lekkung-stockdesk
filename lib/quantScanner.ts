@@ -39,6 +39,8 @@ export interface QsChip {
   entryField: string | null;
   /** ระยะราคาถึงจุดเข้า (%) จากฟิลด์ของกลยุทธ์นั้น · + = ยังต่ำกว่าจุดเข้า · − = เลยจุดเข้าแล้ว · ไม่มี = null */
   toEntryPct: number | null;
+  /** RS-7: รหัสสถานะของทุกแบบที่ติด (ใช้สร้างข้อความ "ทำอะไรต่อ") */
+  codes?: string[];
 }
 
 export interface QsRow {
@@ -100,7 +102,7 @@ export function rs7Chip(s: QsRs7In): QsChip | null {
   const status = pats.map(p => `${isBuyStatus(p.status) ? '⭐ ' : ''}${statusTh(p.status)} (แบบ ${p.id} ${patternName(p.id)})`).join(' · ');
   // to_pivot = (ราคา − pivot) / pivot → กลับเครื่องหมายให้ + = ยังต่ำกว่าจุดเข้า เหมือนกลยุทธ์อื่น
   const tp = fin(s.to_pivot);
-  return { key: 'rs7', color, status, entry: fin(s.pivot), entryField: 'pivot', toEntryPct: tp == null ? null : -tp * 100 };
+  return { key: 'rs7', color, status, entry: fin(s.pivot), entryField: 'pivot', toEntryPct: tp == null ? null : -tp * 100, codes: pats.map(p => p.status) };
 }
 
 /** Breakout: ผ่านตัวกรองเริ่มต้นของหน้า /breakout เท่านั้น · BROKE = เขียว · อื่น = เทา */
@@ -143,8 +145,8 @@ export function compareRows(a: QsRow, b: QsRow): number {
   return (b.rs ?? -1) - (a.rs ?? -1);
 }
 
-/** หุ้นสามัญ ราคา ≥ 2 ที่ผ่าน ≥ 1 กลยุทธ์ (PPBP นับเมื่อผ่านตัวอื่นด้วย) — ยังไม่กรอง ADTV / Stage (ผู้ใช้ปรับในหน้า) */
-export function buildRows(inp: QsInputs): QsRow[] {
+/** ป้ายของทุกหุ้น: เฉพาะหุ้นที่ผ่าน ≥ 1 กลยุทธ์หลัก · PPBP ต่อท้ายเมื่อผ่านตัวอื่นด้วย · เรียงตาม STRATEGY_ORDER */
+export function chipMap(inp: QsInputs): Map<string, QsChip[]> {
   const chips = new Map<string, QsChip[]>();
   const add = (t: string, c: QsChip | null) => {
     if (!c) return;
@@ -159,14 +161,30 @@ export function buildRows(inp: QsInputs): QsRow[] {
   for (const b of inp.breakout) add(b.Ticker, breakoutChip(b));
   for (const t of inp.lekkung) add(t, LEKKUNG_CHIP);
   const ppbp = new Set(inp.ppbp);
+  const out = new Map<string, QsChip[]>();
+  for (const [t, list] of chips) {
+    const core = list.filter(c => CORE.has(c.key));
+    if (!core.length) continue;
+    if (ppbp.has(t)) core.push(PPBP_CHIP);
+    core.sort((x, y) => STRATEGY_ORDER.indexOf(x.key) - STRATEGY_ORDER.indexOf(y.key));
+    out.set(t, core);
+  }
+  return out;
+}
 
+/** ป้ายของหุ้นตัวเดียว (หน้า /stock) — กฎชุดเดียวกับ /scanner · ไม่ติดกลยุทธ์ไหน = [] · ไม่กรองราคา / กองทุน (เป็นเกณฑ์ขึ้นลิสต์ของ /scanner) */
+export function strategyChips(inp: QsInputs, ticker: string): QsChip[] {
+  return chipMap(inp).get(ticker) ?? [];
+}
+
+/** หุ้นสามัญ ราคา ≥ 2 ที่ผ่าน ≥ 1 กลยุทธ์ (PPBP นับเมื่อผ่านตัวอื่นด้วย) — ยังไม่กรอง ADTV / Stage (ผู้ใช้ปรับในหน้า) */
+export function buildRows(inp: QsInputs): QsRow[] {
+  const chips = chipMap(inp);
   const rows: QsRow[] = [];
   for (const b of inp.base) {
     if (b.isFund || b.price == null || b.price < QS_MIN_PRICE) continue;
-    const list = (chips.get(b.ticker) ?? []).filter(c => CORE.has(c.key));
-    if (!list.length) continue;
-    if (ppbp.has(b.ticker)) list.push(PPBP_CHIP);
-    list.sort((x, y) => STRATEGY_ORDER.indexOf(x.key) - STRATEGY_ORDER.indexOf(y.key));
+    const list = chips.get(b.ticker);
+    if (!list) continue;
     rows.push({
       ticker: b.ticker, price: b.price, stage: b.stage, rs: b.rs,
       adtv: fin(inp.adtv[b.ticker]), subsector: inp.subsector[b.ticker] ?? null,
@@ -174,6 +192,30 @@ export function buildRows(inp: QsInputs): QsRow[] {
     });
   }
   return rows.sort(compareRows);
+}
+
+/** ข้อความสั้น "ทำอะไรต่อ" — สร้างจากสถานะของป้ายเท่านั้น (ไม่มีคำแนะนำใหม่) */
+export function nextStepText(c: QsChip): string {
+  const passed = c.toEntryPct != null && c.toEntryPct < 0;
+  switch (c.key) {
+    case 'sepa':
+      if (c.color === 'yellow') return 'ใกล้ pivot';
+      return passed ? 'เลยจุดเข้า · อย่าไล่' : 'รอฐาน';
+    case 'kell':
+      return 'ยังไม่มีจุดเข้า';
+    case 'rs7': {
+      if (c.color === 'green') return 'จุดซื้อวันนี้';
+      if (c.color === 'yellow') return 'ใกล้ pivot';
+      if (c.codes?.some(x => x === 'RUNNING' || x === 'EXTENDED')) return 'เลยจุดเข้า · อย่าไล่';
+      return 'รอสัญญาณ';
+    }
+    case 'breakout':
+      return c.color === 'green' ? 'เบรกกรอบวันนี้' : 'รอเบรกกรอบ';
+    case 'ppbp':
+      return 'สัญญาณวันนี้';
+    case 'lekkung':
+      return 'คุณภาพ · ไม่มีจุดเข้า';
+  }
 }
 
 export interface QsFilter {

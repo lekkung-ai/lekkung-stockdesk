@@ -1,7 +1,7 @@
 'use client';
 
 // การ์ดใหม่ 3 ใบของหน้า /stock/[ticker] (mockups/stock-detail-v3.html) — ใช้เฉพาะหน้านี้
-//   EntryPlanCard (คอลัมน์เทคนิค ต่อจาก SEPA/Stage/Kell) · ScanHistoryCard (ต่อจาก EntryPlanCard)
+//   StrategyPlanCard (คอลัมน์เทคนิค ต่อจาก SEPA/Stage/Kell) · ScanHistoryCard (ต่อจาก StrategyPlanCard)
 //   MoneyFlowCard (คอลัมน์พื้นฐาน ต่อจากตัวเลขการเงินย้อนหลัง)
 // style เดียวกับการ์ด v2 ใน StockDetailPage (สี/ขนาด 18/14/12 · ข้อความรอง #848ca0)
 // ข้อมูลทั้งหมดตัดมาจาก server แล้ว (lib/stockInsightsData.ts) · ประโยคสรุปจากกฎใน lib/stockInsights.ts
@@ -9,19 +9,17 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
-  entryNumbers,
-  entrySummary,
   fmtMillion,
   fmtPrice,
-  hasVcpBase,
   isNvdrStale,
   moneyFlowSummary,
   statsSummary,
-  type EntryPlan,
   type MoneyFlowCard as MoneyFlowData,
   type ScanHistoryCard as ScanHistoryData,
 } from '@/lib/stockInsights';
 import { STAGE_COLORS } from '@/lib/peadExtras';
+import { STRATEGY_LABEL, type QsChip } from '@/lib/quantScanner';
+import StrategyPlanTable from '@/components/StrategyPlanTable';
 
 const META = 'text-[#a3aabb]'; // 2026-11-20: สว่างขึ้นจาก #848ca0 — ใช้เฉพาะไฟล์นี้
 const INK2 = 'text-[#b4bac8]';
@@ -83,12 +81,12 @@ function useWidth<T extends HTMLElement>(fallback: number) {
   return [ref, w] as const;
 }
 
-// ── ① จุดเข้า & แผนเทรด ─────────────────────────────────────────────────────
+// ── ① แผนตามกลยุทธ์ ─────────────────────────────────────────────────────
 
 interface Marker { key: string; value: number; label: string; caption: string; valueCls: string; tick: string; tickH: number }
 
-/** เส้นราคาเส้นเดียว SL — ราคา — Pivot — TP · ป้ายริมชิดขอบ · ป้ายที่ชนกันย้ายไปแถวล่าง */
-function PriceLevels({ markers, sl, price, tp }: { markers: Marker[]; sl: number; price: number; tp: number }) {
+/** เส้นราคาเส้นเดียว: ราคาตอนนี้ + จุดเข้าที่มีจริงของแต่ละกลยุทธ์ (ไม่มี SL / TP) · ป้ายริมชิดขอบ · ป้ายที่ชนกันย้ายไปแถวล่าง */
+function PriceLevels({ markers }: { markers: Marker[] }) {
   const [ref, width] = useWidth<HTMLDivElement>(560);
   const lo = Math.min(...markers.map(m => m.value));
   const hi = Math.max(...markers.map(m => m.value));
@@ -114,16 +112,10 @@ function PriceLevels({ markers, sl, price, tp }: { markers: Marker[]; sl: number
   }
   const twoRows = placed.some(p => p.row === 1);
   const LINE = 22;
-  const zone = (a: number, b: number, cls: string) => {
-    const l = pos(Math.min(a, b)), r = pos(Math.max(a, b));
-    return r - l > 0 ? <div className={`absolute h-2.5 rounded-full ${cls}`} style={{ left: `${l}%`, width: `${r - l}%`, top: LINE - 4 }} /> : null;
-  };
 
   return (
     <div ref={ref} className="relative mx-1" style={{ height: twoRows ? 86 : 50 }} data-testid="entry-levels">
       <div className="absolute left-0 right-0 h-0.5 bg-white/[0.07]" style={{ top: LINE }} />
-      {price > sl && zone(sl, price, 'bg-[#E24B4A]/25')}
-      {tp > price && zone(price, tp, 'bg-[#1D9E75]/20')}
       {placed.map(({ m, p, align, row }) => {
         const tr = align === 'left' ? 'translateX(0)' : align === 'right' ? 'translateX(-100%)' : 'translateX(-50%)';
         const items = align === 'left' ? 'items-start' : align === 'right' ? 'items-end' : 'items-center';
@@ -154,71 +146,41 @@ function PriceLevels({ markers, sl, price, tp }: { markers: Marker[]; sl: number
   );
 }
 
-export function EntryPlanCard({ plan, livePrice, isFund }: { plan: EntryPlan | null; livePrice: number | null; isFund: boolean }) {
+/** การ์ด "แผนตามกลยุทธ์" — ตารางเดียวกับแถวกางของ /scanner (กฎใน lib/quantScanner) · คัท = "—" ทุกตัว */
+export function StrategyPlanCard({ chips, livePrice, isFund }: { chips: QsChip[] | null; livePrice: number | null; isFund: boolean }) {
   if (isFund) return null;
-  if (!plan) {
+  const head = (
+    <CardHead
+      title="แผนตามกลยุทธ์"
+      question="หุ้นตัวนี้ผ่านกลยุทธ์ไหน · จุดเข้าอยู่ตรงไหน?"
+      right={
+        <Link href="/scanner" className="text-[13px] text-[#338ced] hover:underline whitespace-nowrap">Quant Scanner →</Link>
+      }
+    />
+  );
+  if (!chips || !chips.length) {
     return (
-      <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state="none">
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <h3 className={`text-[16px] font-semibold ${INK}`}>จุดเข้า &amp; แผนเทรด</h3>
-          <span className={`text-[13px] ${META}`}>ยังไม่มีฐาน VCP (ไม่ผ่าน SEPA)</span>
-        </div>
+      <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state={chips ? 'none' : 'nodata'}>
+        {head}
+        <p className={`text-[14px] ${INK2}`}>{chips ? 'ยังไม่ผ่านกลยุทธ์ใด' : 'ยังไม่มีข้อมูลกลยุทธ์'}</p>
       </div>
     );
   }
-  const price = livePrice ?? plan.scanPrice;
-  const base = hasVcpBase(plan);
-  const n = entryNumbers(plan, price);
-  const slPct = ((plan.sl - plan.scanPrice) / plan.scanPrice) * 100;
-  const tpPct = ((plan.tp - plan.scanPrice) / plan.scanPrice) * 100;
-  const markers: Marker[] = [
-    { key: 'sl', value: plan.sl, label: fmtPrice(plan.sl), caption: `ตัดขาดทุน ${signed(slPct, 0)}`, valueCls: DOWN_TXT, tick: '#b4bac8', tickH: 12 },
-    { key: 'now', value: price, label: fmtPrice(price), caption: 'ราคาตอนนี้', valueCls: INK, tick: '#eceef3', tickH: 16 },
-    { key: 'tp', value: plan.tp, label: fmtPrice(plan.tp), caption: `เป้า ${signed(tpPct, 0)}`, valueCls: UP_TXT, tick: '#b4bac8', tickH: 12 },
-  ];
-  if (base && plan.pivot != null && n.toPivotPct != null) {
-    markers.push({ key: 'pivot', value: plan.pivot, label: fmtPrice(plan.pivot), caption: `Pivot ${signed(n.toPivotPct)}`, valueCls: WARN_TXT, tick: '#EF9F27', tickH: 12 });
+  const entries = chips.filter(c => c.entry != null);
+  const markers: Marker[] = entries.map(c => ({
+    key: c.key, value: c.entry as number, label: fmtPrice(c.entry as number), caption: `${STRATEGY_LABEL[c.key]} ${c.entryField ?? ''}`.trim(),
+    valueCls: WARN_TXT, tick: '#EF9F27', tickH: 12,
+  }));
+  if (markers.length && livePrice != null) {
+    markers.push({ key: 'now', value: livePrice, label: fmtPrice(livePrice), caption: 'ราคาตอนนี้', valueCls: 'text-[#7dd3fc]', tick: '#7dd3fc', tickH: 16 });
   }
-  const dry = plan.volRatio == null ? null : plan.volRatio < 1;
-
   return (
-    <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state={base ? 'base' : 'nobase'}>
-      <CardHead
-        title="จุดเข้า & แผนเทรด"
-        question="ใกล้จุดซื้อไหม?"
-        right={
-          <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-medium whitespace-nowrap bg-white/[0.05] ${INK2} border-white/[0.08]`} data-testid="entry-footprint">
-            {base ? `ฐาน VCP · ${plan.footprint}` : 'ยังไม่มีฐาน VCP'}
-          </span>
-        }
-      />
-      <PriceLevels markers={markers} sl={plan.sl} price={price} tp={plan.tp} />
-      {base && (
-        <div className="grid grid-cols-2 @md:grid-cols-3 gap-2 mt-3">
-          <MiniTile
-            testId="entry-base"
-            label="ฐานราคา"
-            value={plan.weeks != null ? `${plan.weeks % 1 === 0 ? plan.weeks.toFixed(0) : plan.weeks.toFixed(1)} สัปดาห์` : '—'}
-            sub={`ย่อ ${plan.contractions ?? '—'} ครั้ง · แคบลง ${plan.contracting == null ? '—' : plan.contracting ? '✓' : '✗'}`}
-          />
-          <MiniTile
-            testId="entry-depth"
-            label="ความลึก"
-            value={plan.maxDepth != null && plan.finalDepth != null ? `${plan.maxDepth.toFixed(1)}% → ${plan.finalDepth.toFixed(1)}%` : '—'}
-            sub="ย่อครั้งแรก → ล่าสุด"
-          />
-          <MiniTile
-            testId="entry-vol"
-            label="วอลุ่มช่วงย่อ"
-            value={plan.volRatio != null ? `${plan.volRatio.toFixed(2)}×` : '—'}
-            valueCls={dry == null ? INK : dry ? UP_TXT : WARN_TXT}
-            sub={dry == null ? undefined : dry ? 'แห้ง (ดี < 1)' : 'ยังไม่แห้ง (ดี < 1)'}
-          />
-        </div>
-      )}
-      <Hint text={entrySummary(plan, price)} testId="entry-summary" />
+    <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state="plan">
+      {head}
+      {markers.length >= 2 && <PriceLevels markers={markers} />}
+      <StrategyPlanTable chips={chips} />
       <p className={`text-[13px] ${META} mt-2`}>
-        SL / เป้า คำนวณจากราคาปิด ณ วันสแกน ({fmtPrice(plan.scanPrice)}){livePrice == null ? ' · ดึงราคาสดไม่ได้ ใช้ราคาปิดวันสแกน' : ''}
+        ป้าย / จุดเข้า มาจากไฟล์สแกนรอบล่าสุด (กฎเดียวกับหน้า Quant Scanner) · จุดคัทยังไม่มี (รอ refactor)
       </p>
     </div>
   );

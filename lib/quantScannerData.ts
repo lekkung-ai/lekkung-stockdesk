@@ -3,7 +3,7 @@
 // อ่านเฉพาะ data/scans/ (ห้ามแตะ data/history/)
 import fs from 'fs';
 import path from 'path';
-import { parseRs7 } from '@/lib/rs7';
+import { inputsFromRaw, isObj, num, str } from '@/lib/quantScannerInputs';
 import { readOverview, type OvLight } from '@/lib/overviewData';
 import { isFundTicker, tickerToSector } from '@/lib/sectorData';
 import { buildRows, type QsInputs, type QsRow, type StrategyKey } from '@/lib/quantScanner';
@@ -18,23 +18,6 @@ function readJson(name: string): unknown {
   }
 }
 
-type Obj = Record<string, unknown>;
-const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
-const rowsOf = (x: unknown): Obj[] => {
-  const arr = Array.isArray(x) ? x : isObj(x) && Array.isArray(x.data) ? x.data : [];
-  return arr.filter(isObj);
-};
-const num = (v: unknown): number | null => {
-  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
-  if (typeof v === 'string') {
-    const n = Number(v.trim().replace(/%$/, ''));
-    return v.trim() !== '' && Number.isFinite(n) ? n : null;
-  }
-  return null;
-};
-const str = (v: unknown): string | null => (typeof v === 'string' && v !== '' ? v : null);
-const tickers = (x: unknown, key = 'Ticker'): string[] => rowsOf(x).map(r => str(r[key])).filter((t): t is string => t != null);
-
 export interface QsReportCard { n: number; winPct: number | null; avgPct: number | null; range: string | null }
 
 export interface QuantScannerData {
@@ -46,43 +29,12 @@ export interface QuantScannerData {
 }
 
 function loadInputs(): QsInputs {
-  const combined = rowsOf(readJson('combined'));
-  const base = combined.flatMap(r => {
-    const ticker = str(r.ticker);
-    if (!ticker) return [];
-    return [{ ticker, price: num(r.price), stage: str(r.stage), rs: num(r.rs_score), isFund: r.Is_Fund === true || isFundTicker(ticker) }];
-  });
-  const adtv: Record<string, number> = {};
-  for (const r of rowsOf(readJson('market_stage'))) {
-    const t = str(r.Ticker);
-    const v = num(r['ADTV(MB)']);
-    if (t && v != null) adtv[t] = v;
-  }
-  const subsector: Record<string, string> = {};
-  for (const b of base) {
-    const s = tickerToSector[b.ticker]?.subsector;
-    if (s) subsector[b.ticker] = s;
-  }
-  const sepa = rowsOf(readJson('sepa')).flatMap(r => {
-    const Ticker = str(r.Ticker);
-    return Ticker ? [{
-      Ticker, VCP_Pivot: r.VCP_Pivot, VCP_ToPivot: r.VCP_ToPivot, VCP_T: r.VCP_T, VCP_Contracting: r.VCP_Contracting,
-      RS_Rating: r.RS_Rating, '%_From_High': r['%_From_High'],
-    }] : [];
-  });
-  const rs7 = parseRs7(readJson('rs7'))?.stocks.map(s => ({
-    ticker: s.ticker, patterns: s.patterns.map(p => ({ id: p.id, status: p.status })), pivot: s.pivot, to_pivot: s.to_pivot,
-  })) ?? [];
-  const breakout = rowsOf(readJson('breakout')).flatMap(r => {
-    const Ticker = str(r.Ticker);
-    return Ticker ? [{ Ticker, boxHigh: num(r['Box_High(Break)']), toBreak: num(r.To_Break), boxWidth: num(r.Box_Width) }] : [];
-  });
-  return {
-    base, adtv, subsector, sepa, rs7, breakout,
-    kell: tickers(readJson('oliver_kell')).map(Ticker => ({ Ticker })),
-    lekkung: tickers(readJson('lekkung')),
-    ppbp: tickers(readJson('ppbp')),
-  };
+  const rs7 = readJson('rs7');
+  return inputsFromRaw({
+    combined: readJson('combined'), marketStage: readJson('market_stage'), sepa: readJson('sepa'),
+    kell: readJson('oliver_kell'), rs7Stocks: isObj(rs7) ? rs7.stocks : null, breakout: readJson('breakout'),
+    lekkung: readJson('lekkung'), ppbp: readJson('ppbp'),
+  }, { isFund: isFundTicker, subsectorOf: t => tickerToSector[t]?.subsector || null });
 }
 
 const RC_KEY: Partial<Record<StrategyKey, string>> = { sepa: 'sepa', kell: 'kell', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp' };

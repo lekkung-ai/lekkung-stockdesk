@@ -1,94 +1,16 @@
 // การ์ดใหม่ 3 ใบของหน้า /stock/[ticker] (mockups/stock-detail-v3.html)
-//   ① จุดเข้า & แผนเทรด   ② ประวัติในสแกน   ③ แรงเงิน & กลุ่ม
+//   ① แผนตามกลยุทธ์   ② ประวัติในสแกน   ③ แรงเงิน & กลุ่ม
 // ไฟล์นี้ = ฟังก์ชันล้วน (ไม่มี fs): ตัดข้อมูลของหุ้นตัวเดียวออกจากไฟล์ใน data/scans/ + กฎประโยคสรุปตายตัว (ไม่ใช้ AI)
 // ตัวโหลดไฟล์ฝั่ง server อยู่ใน lib/stockInsightsData.ts — browser ได้เฉพาะ object เล็ก ๆ ของหุ้นตัวนี้
 
+import type { QsChip } from './quantScanner';
+
 export type Tone = 'good' | 'bad' | 'neutral';
 
-const r1 = (n: number) => Math.round(n * 10) / 10;
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const signed = (n: number, digits = 1) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(digits)}`;
 
-// ── ① จุดเข้า & แผนเทรด (sepa.json) ─────────────────────────────────────────
-
-export interface EntryPlan {
-  footprint: string | null;
-  weeks: number | null;
-  contractions: number | null;
-  maxDepth: number | null;
-  finalDepth: number | null;
-  contracting: boolean | null;
-  volRatio: number | null;
-  pivot: number | null;
-  /** ราคาปิด ณ วันสแกน (SL/TP คำนวณจากราคานี้) */
-  scanPrice: number;
-  sl: number;
-  tp: number;
-}
-
-/** แถว sepa.json ของหุ้นนี้ → EntryPlan (ไม่อยู่ในไฟล์ / ข้อมูล SL-TP ไม่ครบ → null) */
-export function entryPlanFromSepaRow(row: Record<string, unknown> | null | undefined): EntryPlan | null {
-  if (!row) return null;
-  const scanPrice = num(row.Price);
-  const sl = num(row['SL(-8%)']);
-  const tp = num(row['TP(+16%)']);
-  if (scanPrice == null || sl == null || tp == null) return null;
-  const fp = typeof row.VCP_Footprint === 'string' ? row.VCP_Footprint.trim() : '';
-  const pivot = num(row.VCP_Pivot);
-  return {
-    footprint: fp && fp.toLowerCase() !== 'no base' ? fp : null,
-    weeks: num(row.VCP_Weeks),
-    contractions: num(row.VCP_T),
-    maxDepth: num(row.VCP_MaxDepth),
-    finalDepth: num(row.VCP_FinalDepth),
-    contracting: typeof row.VCP_Contracting === 'boolean' ? row.VCP_Contracting : null,
-    volRatio: num(row.VCP_VolRatio),
-    pivot: pivot != null && pivot > 0 ? pivot : null,
-    scanPrice,
-    sl,
-    tp,
-  };
-}
-
-/** มีฐาน VCP ให้โชว์ไหม (มี footprint + pivot) */
-export function hasVcpBase(p: EntryPlan): boolean {
-  return p.footprint != null && p.pivot != null;
-}
-
-export const BUY_ZONE_PCT = 5;
-
-export interface EntryNumbers { riskPct: number | null; rewardPct: number | null; rr: number | null; toPivotPct: number | null }
-
-export function entryNumbers(p: EntryPlan, price: number): EntryNumbers {
-  const riskPct = price > p.sl ? ((price - p.sl) / price) * 100 : null;
-  const rewardPct = p.tp > price ? ((p.tp - price) / price) * 100 : null;
-  const rr = riskPct != null && rewardPct != null && riskPct > 0 ? r1(rewardPct / riskPct) : null;
-  const toPivotPct = p.pivot != null ? ((p.pivot - price) / price) * 100 : null;
-  return { riskPct, rewardPct, rr, toPivotPct };
-}
-
-/** ประโยคสรุปการ์ด ① — ต่อกันด้วย " · " */
-export function entrySummary(p: EntryPlan, price: number): string {
-  const parts: string[] = [];
-  const n = entryNumbers(p, price);
-  if (!hasVcpBase(p)) {
-    parts.push('ยังไม่มีฐาน VCP');
-  } else {
-    const pivot = p.pivot as number;
-    if (price < pivot) parts.push(`ยังไม่เบรก Pivot ${fmtPrice(pivot)} (อีก +${(n.toPivotPct as number).toFixed(1)}%)`);
-    else if (price <= pivot * (1 + BUY_ZONE_PCT / 100)) parts.push('เบรก Pivot แล้ว อยู่ในระยะซื้อ');
-    else parts.push(`เลยระยะซื้อแล้ว (เกิน ${BUY_ZONE_PCT}% จาก Pivot)`);
-    if (p.volRatio != null) parts.push(p.volRatio < 1 ? 'วอลุ่มแห้ง' : 'วอลุ่มยังไม่แห้ง');
-  }
-  if (n.riskPct != null && n.rewardPct != null && n.rr != null) {
-    parts.push(`ซื้อที่ ${fmtPrice(price)} เสี่ยง ${n.riskPct.toFixed(1)}% ได้ ${n.rewardPct.toFixed(1)}% (R:R 1:${n.rr.toFixed(1)})`);
-  } else if (price <= p.sl) {
-    parts.push(`ราคาต่ำกว่าจุดตัดขาดทุน ${fmtPrice(p.sl)} แล้ว`);
-  } else if (price >= p.tp) {
-    parts.push(`ราคาถึงเป้า ${fmtPrice(p.tp)} แล้ว`);
-  }
-  return parts.join(' · ');
-}
+// ── ① แผนตามกลยุทธ์ — กฎอยู่ใน lib/quantScanner (ชุดเดียวกับ /scanner) · ตัวโหลด lib/stockStrategyPlanData.ts ──
 
 export function fmtPrice(v: number): string {
   if (v >= 100) return Number.isInteger(v) ? v.toFixed(0) : v.toFixed(2);
@@ -378,7 +300,8 @@ export function fmtMillion(baht: number, signedOut = true): string {
 
 /** ทั้งหมดที่หน้า /stock ต้องใช้ — object เล็ก ๆ ของหุ้นตัวเดียว */
 export interface StockInsights {
-  entryPlan: EntryPlan | null;
+  /** ป้ายต่อกลยุทธ์ของหุ้นนี้ (lib/quantScanner) · null = ไม่มีไฟล์สรุป · [] = ยังไม่ผ่านกลยุทธ์ใด */
+  strategyPlan: QsChip[] | null;
   history: ScanHistoryCard | null;
   moneyFlow: MoneyFlowCard | null;
 }

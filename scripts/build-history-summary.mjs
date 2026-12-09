@@ -20,6 +20,7 @@
 //   sec_r59.json, sec_r246.json every dated snapshot + the list of date folders (/api/sec/r59, r246)
 //   history_index.json          copy of data/history/index.json (/api/history)
 //   sepa_tickers.json           SEPA tickers of every dated snapshot (lib/newSepaTickers.ts, home page)
+//   stock_strategy_inputs.json  per-ticker rows of 8 scan files (lib/stockStrategyPlanData.ts, /stock/[ticker])
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -153,6 +154,44 @@ for (const fname of ['r59.json', 'r246.json']) {
       .filter(t => typeof t === 'string' && t !== '');
   }
   write('sepa_tickers.json', { generated_at: generatedAt, days });
+}
+
+// ── /stock "แผนตามกลยุทธ์": แถวของแต่ละหุ้นจากไฟล์สแกน 8 ไฟล์ (เลือกฟิลด์อย่างเดียว ไม่มีกฎ) ──
+// lib/stockStrategyPlanData.ts อ่านแค่ tickers[ticker] แล้วส่งเข้า lib/quantScannerInputs + lib/quantScanner
+// (กฎชุดเดียวกับ /scanner) · ทำให้ function /stock ไม่ต้อง trace ไฟล์สแกนเต็ม ๆ เพิ่ม
+{
+  const SCANS = path.join(ROOT, 'data', 'scans');
+  const rows = x => (Array.isArray(x) ? x : x && Array.isArray(x.data) ? x.data : []).filter(r => r && typeof r === 'object');
+  const pick = (r, keys) => Object.fromEntries(keys.filter(k => k in r).map(k => [k, r[k]]));
+  const byTicker = (x, key, keys) => {
+    const m = new Map();
+    for (const r of rows(x)) if (typeof r[key] === 'string') m.set(r[key], pick(r, keys));
+    return m;
+  };
+  const scan = name => readJson(path.join(SCANS, `${name}.json`));
+  const combined = byTicker(scan('combined'), 'ticker', ['ticker', 'price', 'stage', 'rs_score', 'Is_Fund']);
+  const marketStage = byTicker(scan('market_stage'), 'Ticker', ['Ticker', 'ADTV(MB)']);
+  const sepa = byTicker(scan('sepa'), 'Ticker', ['Ticker', 'VCP_Pivot', 'VCP_ToPivot', 'VCP_T', 'VCP_Contracting', 'RS_Rating', '%_From_High']);
+  const kell = byTicker(scan('oliver_kell'), 'Ticker', ['Ticker']);
+  const rs7Raw = scan('rs7');
+  const rs7 = byTicker(rs7Raw && Array.isArray(rs7Raw.stocks) ? rs7Raw.stocks : [], 'ticker', ['ticker', 'patterns', 'pivot', 'to_pivot']);
+  const breakout = byTicker(scan('breakout'), 'Ticker', ['Ticker', 'Box_High(Break)', 'To_Break', 'Box_Width']);
+  const lekkung = byTicker(scan('lekkung'), 'Ticker', ['Ticker']);
+  const ppbp = byTicker(scan('ppbp'), 'Ticker', ['Ticker']);
+  const tickers = {};
+  for (const [t, c] of combined) {
+    const one = (m, k) => (m.has(t) ? { [k]: m.get(t) } : {});
+    tickers[t] = {
+      combined: c, ...one(marketStage, 'marketStage'), ...one(sepa, 'sepa'), ...one(kell, 'kell'),
+      ...one(rs7, 'rs7'), ...one(breakout, 'breakout'), ...one(lekkung, 'lekkung'), ...one(ppbp, 'ppbp'),
+    };
+  }
+  const gen = scan('generated_at');
+  write('stock_strategy_inputs.json', {
+    generated_at: generatedAt,
+    scan_generated_at: gen && typeof gen === 'object' && typeof gen.sepa === 'string' ? gen.sepa : null,
+    tickers,
+  });
 }
 
 console.log(`history summary → data/generated (${dataDirs.length} data dates, ${publicDirs.length} public dates): ${sizes.join(' · ')}`);

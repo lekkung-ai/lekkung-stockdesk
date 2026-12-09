@@ -5,7 +5,7 @@ import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { QuantScannerData, QsReportCard } from '@/lib/quantScannerData';
 import {
-  filterRows, tabCounts, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_ORDER, STRATEGY_LABEL, STRATEGY_HREF, REFACTOR_NOTE,
+  filterRows, tabCounts, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_ORDER, STRATEGY_LABEL, STRATEGY_HREF,
   type ChipColor, type QsChip, type QsTab, type StrategyKey,
 } from '@/lib/quantScanner';
 import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
@@ -15,6 +15,7 @@ import { formatThaiDate } from '@/lib/utils';
 import StaleDataBanner from '@/components/StaleDataBanner';
 import TrendSparkline from '@/components/TrendSparkline';
 import ReportCardButton from '@/components/ReportCardButton';
+import StrategyPlanTable, { CHIP_CLS, StrategyChip } from '@/components/StrategyPlanTable';
 import { AddMyStockButton, ExportCSVButton, rsColor, stageCls } from '@/components/StrategyTable';
 
 const ADTV_OPTS = [0, 2, DEFAULT_MIN_ADTV_MB, 10].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
@@ -26,12 +27,6 @@ const TABS: { key: QsTab | 'all'; label: string; title: string }[] = [
   { key: 'all', label: 'ทั้งหมด', title: 'ทุกตัวที่ผ่านตัวกรอง' },
 ];
 
-const CHIP_CLS: Record<ChipColor, string> = {
-  green: 'bg-[#00a888]/20 text-[#5eead4] border-[#00a888]/50',
-  yellow: 'bg-[#e9b93a]/15 text-[#f6d57a] border-[#e9b93a]/45',
-  gray: 'bg-white/[0.05] text-white/60 border-white/10',
-  blue: 'bg-[#338ced]/20 text-[#9cc8f7] border-[#338ced]/50',
-};
 const COLOR_RANK: Record<ChipColor, number> = { green: 0, yellow: 1, gray: 2, blue: 2 };
 const LIGHT_CLS: Record<string, string> = { red: 'bg-[#e5484d]', yellow: 'bg-[#e9b93a]', green: 'bg-[#00a888]' };
 const LIGHT_BORDER: Record<string, string> = { red: 'border-l-[#e5484d]', yellow: 'border-l-[#e9b93a]', green: 'border-l-[#00a888]' };
@@ -39,13 +34,6 @@ const LIGHT_BORDER: Record<string, string> = { red: 'border-l-[#e5484d]', yellow
 const fmt = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? '—' : v.toFixed(d));
 const sgn = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
 
-function Chip({ c }: { c: QsChip }) {
-  return (
-    <span title={`${STRATEGY_LABEL[c.key]} · ${c.status}`} className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[12px] font-semibold ${CHIP_CLS[c.color]}`}>
-      {STRATEGY_LABEL[c.key]}
-    </span>
-  );
-}
 
 function rcText(rc: QsReportCard | undefined) {
   if (!rc) return <span className="text-white/30">—</span>;
@@ -62,25 +50,9 @@ function PlanRow({ chips, rc }: { chips: QsChip[]; rc: QuantScannerData['reportC
   return (
     <div className="space-y-2">
       <div className="text-[13px] font-semibold text-white">แผนตามกลยุทธ์ <span className="font-normal text-white/45">— ตัวเลขมาจากไฟล์สแกนของกลยุทธ์นั้น · ไม่มีข้อมูล = —</span></div>
-      <div className="divide-y divide-white/[0.05]">
-        {chips.map(c => (
-          <div key={c.key} className="grid gap-x-4 gap-y-1 py-2 text-[13px] md:grid-cols-[130px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)]">
-            <div className="flex items-center gap-2"><Chip c={c} /></div>
-            <div className="text-white/80"><span className="text-white/40 md:hidden">สถานะ: </span>{c.status}</div>
-            <div>
-              <span className="text-white/40">จุดเข้า </span>
-              {c.entry != null ? (
-                <><span className="font-semibold tabular-nums text-white">{fmt(c.entry)}</span>{' '}
-                  <span className="text-[12px] text-white/40">{c.entryField}{c.toEntryPct != null && ` · ห่าง ${sgn(c.toEntryPct)}%`}</span></>
-              ) : <span className="text-white/30">—</span>}
-            </div>
-            <div><span className="text-white/40">คัท </span><span className="text-white/30">—</span>
-              <div className="text-[12px] text-[#e76624]/90">{REFACTOR_NOTE[c.key]}</div></div>
-            <div className="text-[12px]">{rcText(rc[c.key])}{' '}
-              <Link href={STRATEGY_HREF[c.key]} className="whitespace-nowrap text-[#338ced] hover:underline">ดูหน้ากลยุทธ์ →</Link></div>
-          </div>
-        ))}
-      </div>
+      <StrategyPlanTable chips={chips} extra={k => (
+        <>{rcText(rc[k])}{' '}<Link href={STRATEGY_HREF[k]} className="whitespace-nowrap text-[#338ced] hover:underline">ดูหน้ากลยุทธ์ →</Link></>
+      )} />
     </div>
   );
 }
@@ -229,7 +201,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
                   </div>
                 </div>
                 <div className="mt-1.5 flex flex-wrap gap-1">
-                  {[...r.chips].sort((a, b) => COLOR_RANK[a.color] - COLOR_RANK[b.color]).map(c => <Chip key={c.key} c={c} />)}
+                  {[...r.chips].sort((a, b) => COLOR_RANK[a.color] - COLOR_RANK[b.color]).map(c => <StrategyChip key={c.key} c={c} />)}
                 </div>
                 <div className="mt-1 text-[12px] text-white/35">ADTV {fmt(r.adtv, 1)} ลบ.</div>
               </button>
@@ -281,7 +253,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
                     <td className="px-2 py-2 text-right align-middle text-[13px] tabular-nums text-white/60">{fmt(r.adtv, 1)}</td>
                     <td className="px-2 py-2 align-middle">
                       <div className="flex flex-wrap gap-1">
-                        {[...r.chips].sort((a, b) => COLOR_RANK[a.color] - COLOR_RANK[b.color]).map(c => <Chip key={c.key} c={c} />)}
+                        {[...r.chips].sort((a, b) => COLOR_RANK[a.color] - COLOR_RANK[b.color]).map(c => <StrategyChip key={c.key} c={c} />)}
                       </div>
                     </td>
                     <td className="hidden px-2 py-2 align-middle min-[1201px]:table-cell"><TrendSparkline data={r.spark ?? undefined} width={72} height={20} /></td>

@@ -7,7 +7,6 @@ import path from 'path';
 import {
   STRIP_SCANS,
   buildScanHistoryCard,
-  entryPlanFromSepaRow,
   groupRs,
   nvdrForTicker,
   type MoneyFlowCard,
@@ -15,6 +14,7 @@ import {
   type RawSectorRsHistory,
   type StockInsights,
 } from '@/lib/stockInsights';
+import { strategyPlanFor } from '@/lib/stockStrategyPlanData';
 
 const DIR = path.join(process.cwd(), 'data', 'scans');
 
@@ -56,7 +56,6 @@ function indexList(list: unknown, key: string): ByTicker {
   return m;
 }
 
-const sepaRows = () => loadFile('sepa.json', raw => indexList(raw, 'Ticker'));
 const historyRows = (file: string) => loadFile(file, raw => indexList((raw as { tickers?: unknown })?.tickers, 'ticker'));
 const stageTransitions = () => loadFile('market_stage_transitions.json', raw => {
   const r = raw as { dates?: unknown; tickers?: unknown };
@@ -94,8 +93,8 @@ export interface InsightsGroup { market: string | null; sector: string | null; s
 export function stockInsightsFor(ticker: string, group: InsightsGroup, opts: { isFund: boolean }): StockInsights {
   const t = ticker.toUpperCase();
 
-  // ① จุดเข้า & แผนเทรด — กองทุน/REIT ไม่มีการ์ดนี้
-  const entryPlan = opts.isFund ? null : entryPlanFromSepaRow(sepaRows()?.get(t));
+  // ① แผนตามกลยุทธ์ — กองทุน/REIT ไม่มีการ์ดนี้ · กฎชุดเดียวกับ /scanner
+  const strategyPlan = opts.isFund ? null : strategyPlanFor(t);
 
   // ② ประวัติในสแกน
   const st = stageTransitions();
@@ -120,5 +119,5 @@ export function stockInsightsFor(ticker: string, group: InsightsGroup, opts: { i
   const rs = opts.isFund ? null : groupRs(sectorRs(), group.market, group.sector, group.subsector);
   const moneyFlow: MoneyFlowCard | null = flow.today || flow.d5 || rs ? { ...flow, rs } : null;
 
-  return { entryPlan, history, moneyFlow };
+  return { strategyPlan, history, moneyFlow };
 }

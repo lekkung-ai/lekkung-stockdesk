@@ -112,7 +112,8 @@ function parsePhase(p: unknown): Rs7Phase | null {
   };
 }
 
-function parseStock(r: unknown): Rs7Stock | null {
+/** แถวหุ้น 1 แถวของ rs7.json stocks[] → Rs7Stock (รูปผิด / ไม่มีรูปแบบ → null) · ใช้ร่วมกับไฟล์สรุปต่อหุ้นของ /stock */
+export function parseStock(r: unknown): Rs7Stock | null {
   if (!isObj(r) || typeof r.ticker !== 'string' || !Array.isArray(r.patterns)) return null;
   const patterns: Rs7Pattern[] = [];
   for (const p of r.patterns) {

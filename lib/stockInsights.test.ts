@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildScanHistoryCard,
-  entryNumbers,
-  entryPlanFromSepaRow,
-  entrySummary,
   fmtMillion,
   groupRs,
   hitsOnDates,
@@ -16,61 +13,8 @@ import {
   stageByDates,
   statForSetup,
   statsSummary,
-  type EntryPlan,
   type StatRow,
 } from './stockInsights';
-
-const KBANK_SEPA = {
-  Ticker: 'KBANK', Price: 250.0, 'SL(-8%)': 230.0, 'TP(+16%)': 290.0,
-  VCP_Weeks: 8.0, VCP_T: 3, VCP_MaxDepth: 13.4, VCP_FinalDepth: 3.5, VCP_Contracting: true,
-  VCP_VolRatio: 1.09, VCP_Pivot: 258.0, VCP_ToPivot: 3.1, VCP_Footprint: '8W 13/3 3T',
-};
-
-describe('entry plan (card 1)', () => {
-  const plan = entryPlanFromSepaRow(KBANK_SEPA) as EntryPlan;
-
-  it('parses a sepa.json row', () => {
-    expect(plan).toMatchObject({ footprint: '8W 13/3 3T', pivot: 258, sl: 230, tp: 290, scanPrice: 250, volRatio: 1.09, contracting: true });
-  });
-
-  it('returns null when the stock is not in sepa.json or SL/TP is missing', () => {
-    expect(entryPlanFromSepaRow(undefined)).toBeNull();
-    expect(entryPlanFromSepaRow({ Ticker: 'X', Price: 10 })).toBeNull();
-  });
-
-  it('treats "no base" as no VCP base', () => {
-    const p = entryPlanFromSepaRow({ ...KBANK_SEPA, VCP_Footprint: 'no base', VCP_Pivot: null }) as EntryPlan;
-    expect(p.footprint).toBeNull();
-    expect(p.pivot).toBeNull();
-    expect(entrySummary(p, 250)).toBe('ยังไม่มีฐาน VCP · ซื้อที่ 250 เสี่ยง 8.0% ได้ 16.0% (R:R 1:2.0)');
-  });
-
-  it('below pivot + volume not dry', () => {
-    expect(entrySummary(plan, 250)).toBe('ยังไม่เบรก Pivot 258 (อีก +3.2%) · วอลุ่มยังไม่แห้ง · ซื้อที่ 250 เสี่ยง 8.0% ได้ 16.0% (R:R 1:2.0)');
-  });
-
-  it('inside the 5% buy zone above pivot (boundary inclusive) + dry volume', () => {
-    const dry = { ...plan, volRatio: 0.8 };
-    expect(entrySummary(dry, 258)).toMatch(/^เบรก Pivot แล้ว อยู่ในระยะซื้อ · วอลุ่มแห้ง · /);
-    expect(entrySummary(dry, 258 * 1.05)).toMatch(/^เบรก Pivot แล้ว อยู่ในระยะซื้อ/);
-  });
-
-  it('past the buy zone', () => {
-    expect(entrySummary(plan, 272)).toMatch(/^เลยระยะซื้อแล้ว \(เกิน 5% จาก Pivot\)/);
-  });
-
-  it('R:R rounds to 1 decimal from the live price', () => {
-    const n = entryNumbers(plan, 240);
-    expect(n.riskPct).toBeCloseTo(4.17, 2);
-    expect(n.rewardPct).toBeCloseTo(20.83, 2);
-    expect(n.rr).toBe(5);
-  });
-
-  it('price below SL / above TP has no R:R', () => {
-    expect(entrySummary(plan, 225)).toMatch(/ราคาต่ำกว่าจุดตัดขาดทุน 230 แล้ว$/);
-    expect(entrySummary(plan, 295)).toMatch(/ราคาถึงเป้า 290 แล้ว$/);
-  });
-});
 
 describe('scan history (card 2)', () => {
   const dates = Array.from({ length: 35 }, (_, i) => `2026-10-${String(i + 1).padStart(2, '0')}`).slice(0, 31);

@@ -31,7 +31,7 @@ import { kellStatusLabel, KELL_LEADER_TITLE } from '@/lib/kellLeader';
 import { kellChecklistItems, type KellChecklistRow } from '@/lib/kellChecklist';
 import { macroCommoditiesForTicker } from '@/lib/macroData';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
-import { EntryPlanCard, ScanHistoryCard, MoneyFlowCard } from './StockInsightCards';
+import { StrategyPlanCard, ScanHistoryCard, MoneyFlowCard } from './StockInsightCards';
 import type { StockInsights } from '@/lib/stockInsights';
 import { techSummary, fundSummary, VALUE_BAND_PCT, type SummaryLine } from '@/lib/stockSummary';
 
@@ -944,7 +944,7 @@ export default function StockDetailPage({
           </div>
           {insights && (
             <>
-              <EntryPlanCard plan={insights.entryPlan} livePrice={quote?.price ?? null} isFund={isFund} />
+              <StrategyPlanCard chips={insights.strategyPlan} livePrice={quote?.price ?? null} isFund={isFund} />
               <ScanHistoryCard data={insights.history} />
             </>
           )}
