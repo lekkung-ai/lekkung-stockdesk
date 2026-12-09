@@ -16,6 +16,7 @@ import { useLivePrices } from '@/lib/useLivePrices';
 import { livePriceTitle } from '@/lib/priceSource';
 import { formatThaiDate } from '@/lib/utils';
 import StaleDataBanner from '@/components/StaleDataBanner';
+import MarketLightBar from '@/components/MarketLightBar';
 import TrendSparkline from '@/components/TrendSparkline';
 import ReportCardButton from '@/components/ReportCardButton';
 import { fmtRcRange, isSmallN, RS7_MEASURE_NOTE } from '@/lib/reportCardMeta';
@@ -32,8 +33,6 @@ const TABS: { key: QsTab | 'all'; label: string; title: string }[] = [
 ];
 
 const COLOR_RANK: Record<ChipColor, number> = { green: 0, yellow: 1, gray: 2, blue: 2 };
-const LIGHT_CLS: Record<string, string> = { red: 'bg-[#e5484d]', yellow: 'bg-[#e9b93a]', green: 'bg-[#00a888]' };
-const LIGHT_BORDER: Record<string, string> = { red: 'border-l-[#e5484d]', yellow: 'border-l-[#e9b93a]', green: 'border-l-[#00a888]' };
 
 const fmt = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? '—' : v.toFixed(d));
 const sgn = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
@@ -63,30 +62,6 @@ function PlanRow({ chips, rc }: { chips: QsChip[]; rc: QuantScannerData['reportC
       <StrategyPlanTable chips={chips} extra={k => (
         <>{rcText(rc[k])}{' '}<Link href={STRATEGY_HREF[k]} className="whitespace-nowrap text-[#338ced] hover:underline">ดูหน้ากลยุทธ์ →</Link></>
       )} />
-    </div>
-  );
-}
-
-function Banner({ data }: { data: QuantScannerData }) {
-  const L = data.light;
-  if (!L) return null;
-  return (
-    <div className={`rounded-xl border border-white/[0.07] border-l-4 bg-[#13161e] px-4 py-3 ${LIGHT_BORDER[L.color] ?? ''}`} data-testid="qs-market">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px]">
-        <span className={`inline-block h-3 w-3 shrink-0 rounded-full ${LIGHT_CLS[L.color] ?? 'bg-white/30'}`} />
-        <span className="font-semibold text-white">สภาพตลาด</span>
-        {L.sizeLabel && <span className="text-white/70">ใช้เงิน <b className="tabular-nums text-white">{L.sizeLabel}</b></span>}
-        {L.nPass != null && <span className="text-white/70">ผ่าน <b className="tabular-nums text-white">{L.nPass}/{L.checks.length}</b></span>}
-        {L.sentence && <span className="text-white/55">{L.sentence}</span>}
-      </div>
-      <div className="mt-1.5 flex flex-wrap gap-1.5">
-        {L.checks.map(c => c.hint && (
-          <span key={c.key} className="rounded-full border border-white/[0.07] bg-white/[0.03] px-2 text-[12px] text-white/55">
-            <span className={c.pass ? 'text-[#00a888]' : 'text-[#e5484d]'}>{c.pass ? '✓' : '✕'}</span> {c.hint}
-          </span>
-        ))}
-      </div>
-      <div className="mt-1 text-[12px] text-white/35">overview.json{data.overviewAsOf ? ` · ${data.overviewAsOf}` : ''} · สภาวะตลาดไม่ตัดหุ้นออกจากลิสต์</div>
     </div>
   );
 }
@@ -155,7 +130,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
         </div>
       </div>
       <StaleDataBanner generatedAt={data.generatedAt} />
-      <Banner data={data} />
+      <MarketLightBar light={data.light} asOf={data.overviewAsOf} />
 
       {need.length > 0 && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#338ced]/40 bg-[#338ced]/10 px-3 py-2 text-[14px] text-white" data-testid="qs-need-banner">

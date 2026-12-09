@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import FullWidthPage from '@/components/FullWidthPage';
-import { PHASE_NOTE_NOT_MINERVINI, STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, isBuyStatus, patternHref, patternName as patternTh, statusLabel, statusTip } from '@/lib/rcNames';
+import { PHASE_NAME, PHASE_NOTE_NOT_MINERVINI, STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, isBuyStatus, patternHref, patternName as patternTh, statusLabel, statusTip } from '@/lib/rcNames';
 import { breadthConfig } from '@/lib/breadthData';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
@@ -129,6 +129,9 @@ function PhaseCard({ data }: { data: Rs7Data }) {
       <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
         <div>
           <div className="text-[14px] font-semibold text-white/80">ตอนนี้ดัชนีอยู่ช่วง</div>
+          <div className="mt-0.5 text-[13px] text-[#e76624]" data-testid="rs7-phase-scope">
+            ช่วงดัชนีของ RS-7 · คนละเกณฑ์กับสภาพตลาดหลัก (ช่วง A {PHASE_NAME.A} · B {PHASE_NAME.B} · C {PHASE_NAME.C})
+          </div>
           <div className="mt-1 flex flex-wrap items-center gap-2.5">
             <span
               className={`rounded-full px-3 py-0.5 text-[14px] font-bold ${note ? NOTE_PILL : PHASE_PILL[key]}`}
