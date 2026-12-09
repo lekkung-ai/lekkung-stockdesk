@@ -7,6 +7,7 @@ import path from 'path';
 import { inputsFromRaw, isObj } from './quantScannerInputs';
 import { strategyChips, type QsChip } from './quantScanner';
 import { isFundTicker, tickerToSector } from './sectorData';
+import { vcpBaseFromSepaRow, type VcpBase } from './stockInsights';
 
 const FILE = path.join(process.cwd(), 'data', 'generated', 'stock_strategy_inputs.json');
 
@@ -44,4 +45,10 @@ export function strategyPlanFor(ticker: string): QsChip[] | null {
   if (!tickers) return null;
   const t = ticker.toUpperCase();
   return chipsFromTickerRow(t, tickers[t]);
+}
+
+/** ฐาน VCP ของหุ้นนี้ (แถว sepa ในไฟล์สรุปเดียวกัน) · ไม่มี → null */
+export function vcpBaseFor(ticker: string): VcpBase | null {
+  const row = tickersFile()?.[ticker.toUpperCase()];
+  return isObj(row) && isObj(row.sepa) ? vcpBaseFromSepaRow(row.sepa) : null;
 }

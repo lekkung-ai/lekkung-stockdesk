@@ -12,6 +12,34 @@ const signed = (n: number, digits = 1) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${
 
 // ── ① แผนตามกลยุทธ์ — กฎอยู่ใน lib/quantScanner (ชุดเดียวกับ /scanner) · ตัวโหลด lib/stockStrategyPlanData.ts ──
 
+/** ช่องฐาน VCP 3 ช่องใต้แถว SEPA (ฟิลด์เดิมจาก sepa.json) */
+export interface VcpBase {
+  footprint: string;
+  weeks: number | null;
+  contractions: number | null;
+  contracting: boolean | null;
+  maxDepth: number | null;
+  finalDepth: number | null;
+  volRatio: number | null;
+}
+
+/** แถว sepa ของหุ้นนี้ → VcpBase · ไม่มีฐาน (footprint ว่าง / "no base" / ไม่มี pivot) → null (ไม่แสดงบรรทัดนี้) */
+export function vcpBaseFromSepaRow(row: Record<string, unknown> | null | undefined): VcpBase | null {
+  if (!row) return null;
+  const fp = typeof row.VCP_Footprint === 'string' ? row.VCP_Footprint.trim() : '';
+  const pivot = num(row.VCP_Pivot);
+  if (!fp || fp.toLowerCase() === 'no base' || pivot == null || pivot <= 0) return null;
+  return {
+    footprint: fp,
+    weeks: num(row.VCP_Weeks),
+    contractions: num(row.VCP_T),
+    contracting: typeof row.VCP_Contracting === 'boolean' ? row.VCP_Contracting : null,
+    maxDepth: num(row.VCP_MaxDepth),
+    finalDepth: num(row.VCP_FinalDepth),
+    volRatio: num(row.VCP_VolRatio),
+  };
+}
+
 export function fmtPrice(v: number): string {
   if (v >= 100) return Number.isInteger(v) ? v.toFixed(0) : v.toFixed(2);
   return v.toFixed(2);
@@ -302,6 +330,8 @@ export function fmtMillion(baht: number, signedOut = true): string {
 export interface StockInsights {
   /** ป้ายต่อกลยุทธ์ของหุ้นนี้ (lib/quantScanner) · null = ไม่มีไฟล์สรุป · [] = ยังไม่ผ่านกลยุทธ์ใด */
   strategyPlan: QsChip[] | null;
+  /** ฐาน VCP จากสแกน SEPA (null = ไม่มีฐาน / ไม่อยู่ใน SEPA) */
+  vcpBase: VcpBase | null;
   history: ScanHistoryCard | null;
   moneyFlow: MoneyFlowCard | null;
 }

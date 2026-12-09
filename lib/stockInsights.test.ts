@@ -13,8 +13,23 @@ import {
   stageByDates,
   statForSetup,
   statsSummary,
+  vcpBaseFromSepaRow,
   type StatRow,
 } from './stockInsights';
+
+describe('ฐาน VCP ใต้แถว SEPA (card 1)', () => {
+  it('RJH 8 ธ.ค.: มีฐาน → 3 ช่องจากฟิลด์เดิม', () => {
+    expect(vcpBaseFromSepaRow({
+      Ticker: 'RJH', VCP_Weeks: 3.0, VCP_T: 0, VCP_MaxDepth: 0.0, VCP_FinalDepth: 0.0, VCP_Contracting: false,
+      VCP_VolRatio: 2.62, VCP_Pivot: 19.35, VCP_Footprint: '3W 0/0 0T',
+    })).toEqual({ footprint: '3W 0/0 0T', weeks: 3, contractions: 0, contracting: false, maxDepth: 0, finalDepth: 0, volRatio: 2.62 });
+  });
+  it('OSP 8 ธ.ค.: no base / ไม่มี pivot / ไม่มีแถว → null (ไม่แสดงบรรทัด)', () => {
+    expect(vcpBaseFromSepaRow({ Ticker: 'OSP', VCP_T: 0, VCP_Pivot: null, VCP_Footprint: 'no base' })).toBeNull();
+    expect(vcpBaseFromSepaRow({ Ticker: 'X', VCP_Footprint: '5W 10/4 2T', VCP_Pivot: null })).toBeNull();
+    expect(vcpBaseFromSepaRow(undefined)).toBeNull();
+  });
+});
 
 describe('scan history (card 2)', () => {
   const dates = Array.from({ length: 35 }, (_, i) => `2026-10-${String(i + 1).padStart(2, '0')}`).slice(0, 31);

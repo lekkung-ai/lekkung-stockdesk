@@ -14,7 +14,7 @@ import {
   type RawSectorRsHistory,
   type StockInsights,
 } from '@/lib/stockInsights';
-import { strategyPlanFor } from '@/lib/stockStrategyPlanData';
+import { strategyPlanFor, vcpBaseFor } from '@/lib/stockStrategyPlanData';
 
 const DIR = path.join(process.cwd(), 'data', 'scans');
 
@@ -95,6 +95,7 @@ export function stockInsightsFor(ticker: string, group: InsightsGroup, opts: { i
 
   // ① แผนตามกลยุทธ์ — กองทุน/REIT ไม่มีการ์ดนี้ · กฎชุดเดียวกับ /scanner
   const strategyPlan = opts.isFund ? null : strategyPlanFor(t);
+  const vcpBase = opts.isFund ? null : vcpBaseFor(t);
 
   // ② ประวัติในสแกน
   const st = stageTransitions();
@@ -119,5 +120,5 @@ export function stockInsightsFor(ticker: string, group: InsightsGroup, opts: { i
   const rs = opts.isFund ? null : groupRs(sectorRs(), group.market, group.sector, group.subsector);
   const moneyFlow: MoneyFlowCard | null = flow.today || flow.d5 || rs ? { ...flow, rs } : null;
 
-  return { strategyPlan, history, moneyFlow };
+  return { strategyPlan, vcpBase, history, moneyFlow };
 }

@@ -15,6 +15,7 @@ import {
   moneyFlowSummary,
   statsSummary,
   type MoneyFlowCard as MoneyFlowData,
+  type VcpBase,
   type ScanHistoryCard as ScanHistoryData,
 } from '@/lib/stockInsights';
 import { STAGE_COLORS } from '@/lib/peadExtras';
@@ -147,7 +148,35 @@ function PriceLevels({ markers }: { markers: Marker[] }) {
 }
 
 /** การ์ด "แผนตามกลยุทธ์" — ตารางเดียวกับแถวกางของ /scanner (กฎใน lib/quantScanner) · คัท = "—" ทุกตัว */
-export function StrategyPlanCard({ chips, livePrice, isFund }: { chips: QsChip[] | null; livePrice: number | null; isFund: boolean }) {
+/** ช่องฐาน VCP 3 ช่อง (ค่า + ฟิลด์เดิมก่อน 073a0c0) — ใต้แถว SEPA */
+function VcpTiles({ vcp }: { vcp: VcpBase }) {
+  const dry = vcp.volRatio == null ? null : vcp.volRatio < 1;
+  return (
+    <div className="grid grid-cols-2 @md:grid-cols-3 gap-2 mt-2" data-testid="entry-vcp" title={`ฐาน VCP · ${vcp.footprint}`}>
+      <MiniTile
+        testId="entry-base"
+        label="ฐานราคา"
+        value={vcp.weeks != null ? `${vcp.weeks % 1 === 0 ? vcp.weeks.toFixed(0) : vcp.weeks.toFixed(1)} สัปดาห์` : '—'}
+        sub={`ย่อ ${vcp.contractions ?? '—'} ครั้ง · แคบลง ${vcp.contracting == null ? '—' : vcp.contracting ? '✓' : '✗'}`}
+      />
+      <MiniTile
+        testId="entry-depth"
+        label="ความลึก"
+        value={vcp.maxDepth != null && vcp.finalDepth != null ? `${vcp.maxDepth.toFixed(1)}% → ${vcp.finalDepth.toFixed(1)}%` : '—'}
+        sub="ย่อครั้งแรก → ล่าสุด"
+      />
+      <MiniTile
+        testId="entry-vol"
+        label="วอลุ่มช่วงย่อ"
+        value={vcp.volRatio != null ? `${vcp.volRatio.toFixed(2)}×` : '—'}
+        valueCls={dry == null ? INK : dry ? UP_TXT : WARN_TXT}
+        sub={dry == null ? undefined : dry ? 'แห้ง (ดี < 1)' : 'ยังไม่แห้ง (ดี < 1)'}
+      />
+    </div>
+  );
+}
+
+export function StrategyPlanCard({ chips, vcp, livePrice, isFund }: { chips: QsChip[] | null; vcp: VcpBase | null; livePrice: number | null; isFund: boolean }) {
   if (isFund) return null;
   const head = (
     <CardHead
@@ -178,7 +207,7 @@ export function StrategyPlanCard({ chips, livePrice, isFund }: { chips: QsChip[]
     <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state="plan">
       {head}
       {markers.length >= 2 && <PriceLevels markers={markers} />}
-      <StrategyPlanTable chips={chips} />
+      <StrategyPlanTable chips={chips} below={k => (k === 'sepa' && vcp ? <VcpTiles vcp={vcp} /> : null)} />
       <p className={`text-[13px] ${META} mt-2`}>
         ป้าย / จุดเข้า มาจากไฟล์สแกนรอบล่าสุด (กฎเดียวกับหน้า Quant Scanner) · จุดคัทยังไม่มี (รอ refactor)
       </p>

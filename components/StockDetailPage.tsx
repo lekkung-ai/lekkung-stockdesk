@@ -944,7 +944,7 @@ export default function StockDetailPage({
           </div>
           {insights && (
             <>
-              <StrategyPlanCard chips={insights.strategyPlan} livePrice={quote?.price ?? null} isFund={isFund} />
+              <StrategyPlanCard chips={insights.strategyPlan} vcp={insights.vcpBase} livePrice={quote?.price ?? null} isFund={isFund} />
               <ScanHistoryCard data={insights.history} />
             </>
           )}

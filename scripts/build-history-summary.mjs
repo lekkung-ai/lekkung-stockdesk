@@ -171,7 +171,11 @@ for (const fname of ['r59.json', 'r246.json']) {
   const scan = name => readJson(path.join(SCANS, `${name}.json`));
   const combined = byTicker(scan('combined'), 'ticker', ['ticker', 'price', 'stage', 'rs_score', 'Is_Fund']);
   const marketStage = byTicker(scan('market_stage'), 'Ticker', ['Ticker', 'ADTV(MB)']);
-  const sepa = byTicker(scan('sepa'), 'Ticker', ['Ticker', 'VCP_Pivot', 'VCP_ToPivot', 'VCP_T', 'VCP_Contracting', 'RS_Rating', '%_From_High']);
+  const sepa = byTicker(scan('sepa'), 'Ticker', [
+    'Ticker', 'VCP_Pivot', 'VCP_ToPivot', 'VCP_T', 'VCP_Contracting', 'RS_Rating', '%_From_High',
+    // ช่องฐาน VCP ใต้แถว SEPA ในหน้า /stock
+    'VCP_Footprint', 'VCP_Weeks', 'VCP_MaxDepth', 'VCP_FinalDepth', 'VCP_VolRatio',
+  ]);
   const kell = byTicker(scan('oliver_kell'), 'Ticker', ['Ticker']);
   const rs7Raw = scan('rs7');
   const rs7 = byTicker(rs7Raw && Array.isArray(rs7Raw.stocks) ? rs7Raw.stocks : [], 'ticker', ['ticker', 'patterns', 'pivot', 'to_pivot']);
