@@ -14,6 +14,7 @@ import MarketSummaryBar from '@/components/MarketSummaryBar';
 import StrengthWeaknessCard from '@/components/StrengthWeaknessCard';
 import { readOverview, thaiShortDate, volumeRatioText, type ScannerKey } from '@/lib/overviewData';
 import IndexImpactSection from '@/components/IndexImpactSection';
+import OverviewTabs from '@/components/OverviewTabs';
 import { getNewSepaTickers } from '@/lib/newSepaTickers';
 import { bangkokDateKey } from '@/lib/utils';
 
@@ -126,7 +127,7 @@ export default function OverviewPage() {
     { key: 'sepa' as ScannerKey, label: 'SEPA Pass',      count: sepaCount,     href: '/sepa',         color: '#1D9E75', bg: 'bg-[#1D9E75]/[0.08] border-[#1D9E75]/20 hover:border-[#1D9E75]/40', newCount: newSepaCount },
     { key: 'kell' as ScannerKey, label: 'Oliver Kell',    count: kellCount,     href: '/kell',         color: '#378ADD', bg: 'bg-[#378ADD]/[0.08] border-[#378ADD]/20 hover:border-[#378ADD]/40', newCount: 0 },
     { key: 'breakout' as ScannerKey, label: 'Breakout Setup', count: breakoutCount, href: '/breakout',     color: '#EF9F27', bg: 'bg-[#EF9F27]/[0.08] border-[#EF9F27]/20 hover:border-[#EF9F27]/40', newCount: 0 },
-    { key: 'dual' as ScannerKey, label: 'Dual Pass',      count: dualPass,      href: '/scanner',      color: '#7F77DD', bg: 'bg-[#7F77DD]/[0.08] border-[#7F77DD]/20 hover:border-[#7F77DD]/40', newCount: 0 },
+    { key: 'dual' as ScannerKey, label: 'Dual Pass',      count: dualPass,      href: '/scanner?tab=all', color: '#7F77DD', bg: 'bg-[#7F77DD]/[0.08] border-[#7F77DD]/20 hover:border-[#7F77DD]/40', newCount: 0 },
     { key: 'stage2' as ScannerKey, label: 'Stage 2 (Bull)', count: stage2Count,   href: '/market-stage', color: '#27AE60', bg: 'bg-[#27AE60]/[0.08] border-[#27AE60]/20 hover:border-[#27AE60]/40', newCount: 0 },
   ];
 
@@ -137,6 +138,8 @@ export default function OverviewPage() {
         <p className="text-[12px] text-white/35 mt-0.5">SET · Universe: {total} stocks</p>
       </div>
 
+      <OverviewTabs
+        main={<>
       {/* ── 0. สรุปตลาด (ไฟสัญญาณ · overview.json) — แทนการ์ด "สภาพตลาด" เดิม ── */}
       <MarketSummaryBar light={OV.light} asOfLabel={OV_AS_OF} />
 
@@ -151,16 +154,7 @@ export default function OverviewPage() {
             <SetIndexCard label="SET50" symbol="^SET50.BK" href="/set-index/set50" />
             <SetIndexCard label="SET100" symbol="^SET100.BK" href="/set-index/set100" />
           </div>
-          <CapitalEventsCard prices={capitalPrices} />
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
-        {/* ── 2. Index Impact (รวม tab รายหุ้น/รายกลุ่ม) ── */}
-        <IndexImpactSection />
-
-        {/* ── 3. แรงซื้อ-ขาย ── */}
-        <InvestorTypeSection />
       </div>
 
       {/* ── 4. Strength / Weakness / ผู้นำ (ปิดตลาด · overview.json) — แทน "Sector วันนี้" (แบบสดอยู่ที่ Sector Map) ── */}
@@ -233,6 +227,9 @@ export default function OverviewPage() {
       <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-white/25 mb-3">
           Scanner Signals
+          <Link href="/scanner?tab=today" className="ml-3 normal-case tracking-normal font-normal text-[12px] text-[#338ced] hover:underline" data-testid="home-signals-scanner-link">
+            ดูหุ้นเข้าวันนี้ใน Scanner →
+          </Link>
           {Object.values(OV.scannerDelta).some(v => v != null) && (
             <span className="normal-case tracking-normal font-normal text-[12px] text-white/35"> · เทียบสแกนวันทำการก่อนหน้า</span>
           )}
@@ -267,7 +264,19 @@ export default function OverviewPage() {
           ))}
         </div>
       </div>
+        </>}
+        daily={<>
+      {/* ── รายวัน: Index Impact · แรงซื้อ-ขาย · เหตุการณ์ทุน (ย้ายมาทั้งก้อน) ── */}
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
+        {/* ── 2. Index Impact (รวม tab รายหุ้น/รายกลุ่ม) ── */}
+        <IndexImpactSection />
 
+        {/* ── 3. แรงซื้อ-ขาย ── */}
+        <InvestorTypeSection />
+      </div>
+      <CapitalEventsCard prices={capitalPrices} />
+        </>}
+      />
     </div>
   );
 }

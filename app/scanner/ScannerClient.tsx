@@ -3,6 +3,8 @@
 // /scanner (Quant Scanner) — รวมผล 6 กลยุทธ์ · กติกาทั้งหมดอยู่ใน lib/quantScanner (หน้านี้แค่แสดง + ตัวกรอง)
 import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { tabFromParam } from '@/lib/tabParam';
 import type { QuantScannerData, QsReportCard } from '@/lib/quantScannerData';
 import {
   filterRows, tabCounts, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_ORDER, STRATEGY_LABEL, STRATEGY_HREF,
@@ -95,7 +97,16 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
   const [stages, setStages] = useState<Set<string>>(() => new Set(QS_DEFAULT_STAGES));
   const [strategies, setStrategies] = useState<Set<StrategyKey>>(() => new Set());
   const [subsector, setSubsector] = useState<string | null>(null);
-  const [tab, setTab] = useState<QsTab | 'all'>('today');
+  const sp = useSearchParams();
+  const router = useRouter();
+  // แท็บจำผ่าน URL (?tab=today|near|watch|all) · ค่าที่ไม่รู้จัก → "เข้าวันนี้"
+  const tab = tabFromParam<QsTab | 'all'>(sp.get('tab'), ['today', 'near', 'watch', 'all'], 'today');
+  const setTab = (t: QsTab | 'all') => {
+    const params = new URLSearchParams(sp.toString());
+    if (t === 'today') params.delete('tab'); else params.set('tab', t);
+    const qs = params.toString();
+    router.replace(qs ? `/scanner?${qs}` : '/scanner', { scroll: false });
+  };
   const [open, setOpen] = useState<string | null>(null);
 
   const subsectors = useMemo(
