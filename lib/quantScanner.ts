@@ -1,0 +1,211 @@
+// /scanner (Quant Scanner) — รวมผลของ 6 กลยุทธ์มาแสดงในที่เดียว · ฟังก์ชันล้วน ไม่มี I/O
+// หลัก: ใช้กติกาที่หน้ากลยุทธ์นั้นมีอยู่แล้วเท่านั้น (import จาก lib ของกลยุทธ์) · ไม่มีข้อมูล = null ("—")
+// ห้ามคิดเกณฑ์ / จุดคัทใหม่ที่นี่ · สภาวะตลาดไม่ตัดหุ้นออก · Stage อย่างเดียวไม่นับเป็นกลยุทธ์
+// ตัวโหลดไฟล์ (server) อยู่ที่ lib/quantScannerData.ts
+
+import { tierOf, toNum, type SepaTierFields } from './sepaTier';
+import { isKellLeaderReady } from './kellLeader';
+import { isBuyStatus, patternName, statusTh } from './rcNames';
+import { statusGroup, GROUP_RANK } from './rs7';
+import { inBreakoutDefaultView, isBreakoutBroke } from './breakoutRules';
+
+export type ChipColor = 'green' | 'yellow' | 'gray' | 'blue';
+export type StrategyKey = 'sepa' | 'kell' | 'rs7' | 'breakout' | 'lekkung' | 'ppbp';
+export type QsTab = 'today' | 'near' | 'watch';
+
+export const STRATEGY_ORDER: StrategyKey[] = ['sepa', 'kell', 'rs7', 'breakout', 'lekkung', 'ppbp'];
+export const STRATEGY_LABEL: Record<StrategyKey, string> = {
+  sepa: 'SEPA', kell: 'Kell', rs7: 'RS-7', breakout: 'Breakout', lekkung: 'Lekkung Growth', ppbp: 'PPBP',
+};
+export const STRATEGY_HREF: Record<StrategyKey, string> = {
+  sepa: '/sepa', kell: '/kell', rs7: '/rs-leaders', breakout: '/breakout', lekkung: '/lekkung', ppbp: '/report-card/ppbp',
+};
+/** กลยุทธ์ที่ทำให้หุ้นขึ้นลิสต์ได้ด้วยตัวเอง (PPBP ต้องมีตัวอื่นร่วม) */
+const CORE: ReadonlySet<StrategyKey> = new Set(['sepa', 'kell', 'rs7', 'breakout', 'lekkung']);
+
+/** ราคาขั้นต่ำของหุ้นที่ขึ้นลิสต์ (บาท) */
+export const QS_MIN_PRICE = 2;
+/** Stage ที่กรองเป็นค่าเริ่มต้น (ผู้ใช้ปิดได้) */
+export const QS_DEFAULT_STAGES = ['S.Bull', 'Bull', 'Accumulation'] as const;
+
+export interface QsChip {
+  key: StrategyKey;
+  color: ChipColor;
+  /** สถานะตามหน้ากลยุทธ์ (ภาษาไทย) */
+  status: string;
+  /** จุดเข้าจากไฟล์สแกนของกลยุทธ์นั้น · ไม่มี = null */
+  entry: number | null;
+  /** ชื่อฟิลด์ของจุดเข้า */
+  entryField: string | null;
+  /** ระยะราคาถึงจุดเข้า (%) จากฟิลด์ของกลยุทธ์นั้น · + = ยังต่ำกว่าจุดเข้า · − = เลยจุดเข้าแล้ว · ไม่มี = null */
+  toEntryPct: number | null;
+}
+
+export interface QsRow {
+  ticker: string;
+  price: number | null;
+  stage: string | null;
+  rs: number | null;
+  adtv: number | null;
+  subsector: string | null;
+  chips: QsChip[];
+  tab: QsTab;
+  /** |ระยะถึงจุดเข้า| ที่ใกล้ที่สุดในทุกกลยุทธ์ · ไม่มีจุดเข้าเลย = null */
+  nearestPct: number | null;
+}
+
+// ── อินพุต (ตัวโหลดอ่าน JSON ทีละฟิลด์แล้วส่งเข้ามา) ─────────────────────────────
+export interface QsBase { ticker: string; price: number | null; stage: string | null; rs: number | null; isFund: boolean }
+export interface QsSepaIn extends SepaTierFields { Ticker: string; VCP_Pivot?: unknown }
+export interface QsKellIn { Ticker: string }
+export interface QsRs7In { ticker: string; patterns: { id: number; status: string }[]; pivot: number | null; to_pivot: number | null }
+export interface QsBreakoutIn { Ticker: string; boxHigh: number | null; toBreak: number | null; boxWidth: number | null }
+export interface QsInputs {
+  base: QsBase[];
+  adtv: Record<string, number>;
+  subsector: Record<string, string>;
+  sepa: QsSepaIn[];
+  kell: QsKellIn[];
+  rs7: QsRs7In[];
+  breakout: QsBreakoutIn[];
+  lekkung: string[];
+  ppbp: string[];
+}
+
+const fin = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+// ── ป้ายต่อกลยุทธ์ ─────────────────────────────────────────────────────────
+
+/** SEPA: อยู่ใน sepa.json = ผ่าน · ชั้น 🎯 พร้อมยิงของหน้า SEPA (lib/sepaTier) = เหลือง · อื่น = เทา "รอฐาน" */
+export function sepaChip(r: QsSepaIn): QsChip {
+  const ready = tierOf(r) === 'ready';
+  const pivot = toNum(r.VCP_Pivot);
+  return {
+    key: 'sepa', color: ready ? 'yellow' : 'gray', status: ready ? '🎯 พร้อมยิง' : 'รอฐาน',
+    entry: pivot != null && pivot > 0 ? pivot : null, entryField: 'VCP_Pivot', toEntryPct: toNum(r.VCP_ToPivot),
+  };
+}
+
+/** Kell: นับเฉพาะ Kell Leader (lib/kellLeader: 7/7 + RS ≥ 90 · ไม่ใช้ Status ในไฟล์) · เทาเสมอ */
+export function kellChip(rs: number | null): QsChip | null {
+  if (!isKellLeaderReady(true, rs)) return null;
+  return { key: 'kell', color: 'gray', status: 'ผ่าน · ยังไม่มีจุดเข้า', entry: null, entryField: null, toEntryPct: null };
+}
+
+/** RS-7: ⭐ (isBuyStatus) = เขียว · ฐานพร้อม (SETUP) = เหลือง · อื่น = เทา · ชื่อไทยจาก lib/rcNames */
+export function rs7Chip(s: QsRs7In): QsChip | null {
+  if (!s.patterns.length) return null;
+  const pats = [...s.patterns].sort((a, b) => GROUP_RANK[statusGroup(a.status)] - GROUP_RANK[statusGroup(b.status)] || a.id - b.id);
+  const color: ChipColor = pats.some(p => isBuyStatus(p.status)) ? 'green' : pats.some(p => p.status === 'SETUP') ? 'yellow' : 'gray';
+  const status = pats.map(p => `${isBuyStatus(p.status) ? '⭐ ' : ''}${statusTh(p.status)} (แบบ ${p.id} ${patternName(p.id)})`).join(' · ');
+  // to_pivot = (ราคา − pivot) / pivot → กลับเครื่องหมายให้ + = ยังต่ำกว่าจุดเข้า เหมือนกลยุทธ์อื่น
+  const tp = fin(s.to_pivot);
+  return { key: 'rs7', color, status, entry: fin(s.pivot), entryField: 'pivot', toEntryPct: tp == null ? null : -tp * 100 };
+}
+
+/** Breakout: ผ่านตัวกรองเริ่มต้นของหน้า /breakout เท่านั้น · BROKE = เขียว · อื่น = เทา */
+export function breakoutChip(b: QsBreakoutIn): QsChip | null {
+  if (!inBreakoutDefaultView(b.toBreak, b.boxWidth)) return null;
+  const broke = isBreakoutBroke(b.toBreak);
+  return {
+    key: 'breakout', color: broke ? 'green' : 'gray', status: broke ? 'BROKE' : 'ยังไม่เบรกกรอบ',
+    entry: fin(b.boxHigh), entryField: 'Box_High(Break)', toEntryPct: fin(b.toBreak),
+  };
+}
+
+const LEKKUNG_CHIP: QsChip = { key: 'lekkung', color: 'blue', status: 'คุณภาพ ✓', entry: null, entryField: null, toEntryPct: null };
+const PPBP_CHIP: QsChip = { key: 'ppbp', color: 'green', status: 'สัญญาณวันนี้', entry: null, entryField: null, toEntryPct: null };
+
+export function tabOf(chips: QsChip[]): QsTab {
+  if (chips.some(c => c.color === 'green')) return 'today';
+  if (chips.some(c => c.color === 'yellow')) return 'near';
+  return 'watch';
+}
+
+export function nearestEntryPct(chips: QsChip[]): number | null {
+  let best: number | null = null;
+  for (const c of chips) {
+    if (c.toEntryPct == null) continue;
+    const d = Math.abs(c.toEntryPct);
+    if (best == null || d < best) best = d;
+  }
+  return best;
+}
+
+/** ระยะถึงจุดเข้าใกล้สุด → จำนวนกลยุทธ์ที่ผ่าน → RS (ค่าว่างไว้ท้าย) */
+export function compareRows(a: QsRow, b: QsRow): number {
+  if (a.nearestPct !== b.nearestPct) {
+    if (a.nearestPct == null) return 1;
+    if (b.nearestPct == null) return -1;
+    return a.nearestPct - b.nearestPct;
+  }
+  if (a.chips.length !== b.chips.length) return b.chips.length - a.chips.length;
+  return (b.rs ?? -1) - (a.rs ?? -1);
+}
+
+/** หุ้นสามัญ ราคา ≥ 2 ที่ผ่าน ≥ 1 กลยุทธ์ (PPBP นับเมื่อผ่านตัวอื่นด้วย) — ยังไม่กรอง ADTV / Stage (ผู้ใช้ปรับในหน้า) */
+export function buildRows(inp: QsInputs): QsRow[] {
+  const chips = new Map<string, QsChip[]>();
+  const add = (t: string, c: QsChip | null) => {
+    if (!c) return;
+    const list = chips.get(t) ?? [];
+    if (!list.some(x => x.key === c.key)) list.push(c);
+    chips.set(t, list);
+  };
+  const rsOf = new Map(inp.base.map(b => [b.ticker, b.rs]));
+  for (const s of inp.sepa) add(s.Ticker, sepaChip(s));
+  for (const k of inp.kell) add(k.Ticker, kellChip(rsOf.get(k.Ticker) ?? null));
+  for (const s of inp.rs7) add(s.ticker, rs7Chip(s));
+  for (const b of inp.breakout) add(b.Ticker, breakoutChip(b));
+  for (const t of inp.lekkung) add(t, LEKKUNG_CHIP);
+  const ppbp = new Set(inp.ppbp);
+
+  const rows: QsRow[] = [];
+  for (const b of inp.base) {
+    if (b.isFund || b.price == null || b.price < QS_MIN_PRICE) continue;
+    const list = (chips.get(b.ticker) ?? []).filter(c => CORE.has(c.key));
+    if (!list.length) continue;
+    if (ppbp.has(b.ticker)) list.push(PPBP_CHIP);
+    list.sort((x, y) => STRATEGY_ORDER.indexOf(x.key) - STRATEGY_ORDER.indexOf(y.key));
+    rows.push({
+      ticker: b.ticker, price: b.price, stage: b.stage, rs: b.rs,
+      adtv: fin(inp.adtv[b.ticker]), subsector: inp.subsector[b.ticker] ?? null,
+      chips: list, tab: tabOf(list), nearestPct: nearestEntryPct(list),
+    });
+  }
+  return rows.sort(compareRows);
+}
+
+export interface QsFilter {
+  minAdtv: number;
+  /** ว่าง = ทุก Stage */
+  stages: ReadonlySet<string>;
+  /** ว่าง = ทุกกลยุทธ์ · มีค่า = ผ่านอย่างน้อย 1 ตัวที่เลือก */
+  strategies: ReadonlySet<StrategyKey>;
+  /** null = ทุก subsector */
+  subsector: string | null;
+}
+
+export function filterRows<T extends QsRow>(rows: T[], f: QsFilter): T[] {
+  return rows.filter(r =>
+    (r.adtv ?? 0) >= f.minAdtv
+    && (f.stages.size === 0 || (r.stage != null && f.stages.has(r.stage)))
+    && (f.strategies.size === 0 || r.chips.some(c => f.strategies.has(c.key)))
+    && (f.subsector == null || r.subsector === f.subsector));
+}
+
+export function tabCounts(rows: QsRow[]): Record<QsTab | 'all', number> {
+  const c = { today: 0, near: 0, watch: 0, all: rows.length };
+  for (const r of rows) c[r.tab]++;
+  return c;
+}
+
+/** สิ่งที่ยังไม่มีข้อมูลในไฟล์สแกน (แสดงใต้แผนตามกลยุทธ์) */
+export const REFACTOR_NOTE: Record<StrategyKey, string> = {
+  sepa: 'คัทจาก pivot ยังไม่มีในไฟล์ · รอ refactor',
+  kell: 'ยังไม่มีจุดเข้า / คัท · รอ refactor',
+  rs7: 'ยังไม่มีจุดคัท · รอ refactor',
+  breakout: 'ยังไม่มีจุดคัท · รอ refactor',
+  lekkung: 'กลยุทธ์คุณภาพ ไม่มีจุดเข้า / คัท',
+  ppbp: 'ยังไม่มีจุดเข้า / คัท · รอ refactor',
+};

@@ -14,7 +14,6 @@ import { lekkungDaytradeData } from '@/lib/lekkungDaytradeData';
 import { fundTickers } from '@/lib/sectorData';
 
 const COUNTS = {
-  all: scanData.length,
   sepa: scanData.filter(s => s.sepa).length,
   kell: scanData.filter(s => s.kell).length,
   uptrend: scanData.filter(s => s.stage === 'Bull' || s.stage === 'S.Bull').length,
@@ -73,7 +72,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     section: 'Scanner',
     items: [
-      { label: 'Quant Scanner', href: '/scanner', icon: ScanLine, count: COUNTS.all },
+      { label: 'Quant Scanner', href: '/scanner', icon: ScanLine },
       { label: 'Lekkung Growth', href: '/lekkung', icon: Activity, indent: true, count: COUNTS.lekkung },
       { label: 'Lekkung Daytrade Scan', href: '/lekkung-daytrade', icon: Flame, indent: true, count: COUNTS.lekkungDaytrade },
       { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy, indent: true },

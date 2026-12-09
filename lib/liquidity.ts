@@ -3,6 +3,8 @@
 // หุ้นที่ไม่มีค่า ADTV อยู่ในชุด "ทั้งหมด" เท่านั้น · ADTV ของแต่ละตัวแสดงเป็นตัวเลขใต้ชื่อ (AdtvCaption)
 export const LIQ_HIGH_MB = 6;
 export const LIQ_MID_MB = 3;
+/** ADTV ขั้นต่ำเริ่มต้น (ลบ./วัน) ของหน้าที่รวมผลหลายกลยุทธ์ (/scanner) — ค่าคงที่ที่เดียว ผู้ใช้ปรับในหน้าได้ */
+export const DEFAULT_MIN_ADTV_MB = 5;
 export type LiqSet = 'all' | 'high' | 'mid' | 'low';
 export const LIQ_SETS: LiqSet[] = ['all', 'high', 'mid', 'low'];
 export const LIQ_DEFAULT: LiqSet = 'high';

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, Suspense } from 'react';
+import { BREAKOUT_BOX_WIDTH_MAX_DEFAULT, BREAKOUT_TO_BREAK_MAX_DEFAULT, isBreakoutBroke } from '@/lib/breakoutRules';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { LIQ_DEFAULT, LIQ_LABELS, LIQ_SETS, inLiqSet, parseLiq, type LiqSet } from '@/lib/liquidity';
 import { breakoutData } from '@/lib/strategyData';
@@ -57,8 +58,8 @@ function BreakoutContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const liq: LiqSet = parseLiq(searchParams.get('liq'));
-  const [toBreakMax, setToBreakMax] = useState(10);
-  const [boxWidthMax, setBoxWidthMax] = useState(20);
+  const [toBreakMax, setToBreakMax] = useState(BREAKOUT_TO_BREAK_MAX_DEFAULT);
+  const [boxWidthMax, setBoxWidthMax] = useState(BREAKOUT_BOX_WIDTH_MAX_DEFAULT);
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
   const [sortConfig, setSortConfig] = useState<SortConfig>(null);
   const [mode, setMode] = useState<'today' | 'history'>('today');
@@ -248,7 +249,7 @@ function BreakoutContent() {
           {displayRows.map((s, idx) => {
             const globalIndex = isMobile ? idx : (safePage - 1) * pageSize + idx;
             const toBrk = s['To_Break'];
-            const broke = toBrk <= 0;
+            const broke = isBreakoutBroke(toBrk);
             const isActive = activeTicker === s.Ticker;
             return (
               <React.Fragment key={s.Ticker}>
