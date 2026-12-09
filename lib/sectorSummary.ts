@@ -13,9 +13,13 @@ export type SectorMarket = 'SET' | 'MAI';
 
 export interface SectorEntryInput {
   sector: string;
+  subsector?: string;
   market: string;
   tickers: string[];
 }
+
+/** 'sector' (default) groups by sector; 'subsector' uses the same rules per sub-sector (SET only — MAI has no sub-sectors). */
+export type SummaryLevel = 'sector' | 'subsector';
 
 export interface QuoteInput {
   chg: number | null;
@@ -81,14 +85,15 @@ function stageBucket(stage: string | null | undefined): keyof StageSplit {
   }
 }
 
-export function computeSectorSummary(market: SectorMarket, inputs: SectorSummaryInputs): SectorSummaryRow[] {
+export function computeSectorSummary(market: SectorMarket, inputs: SectorSummaryInputs, level: SummaryLevel = 'sector'): SectorSummaryRow[] {
   const byTicker = new Map(inputs.stages.map(s => [s.Ticker, s]));
   const flowStatus = new Map((inputs.flow ?? []).map(f => [f.sector, f.status ?? null]));
 
   const grouped = new Map<string, string[]>();
   for (const e of inputs.sectors) {
     if (e.market !== market) continue;
-    grouped.set(e.sector, [...(grouped.get(e.sector) ?? []), ...e.tickers]);
+    const key = level === 'subsector' ? e.subsector ?? e.sector : e.sector;
+    grouped.set(key, [...(grouped.get(key) ?? []), ...e.tickers]);
   }
 
   return [...grouped.entries()].map(([name, tickers]) => {
@@ -111,7 +116,7 @@ export function computeSectorSummary(market: SectorMarket, inputs: SectorSummary
       }
     }
     const pct = (k: number, d: number) => (d > 0 ? (k / d) * 100 : null);
-    const rsScore = inputs.rs?.[market]?.[name]?.rsScore;
+    const rsScore = level === 'sector' ? inputs.rs?.[market]?.[name]?.rsScore : undefined;
 
     return {
       name,
@@ -119,7 +124,7 @@ export function computeSectorSummary(market: SectorMarket, inputs: SectorSummary
       n: change ? change.n : null,
       chg: change && finite(change.pct) ? change.pct : null,
       rs: finite(rsScore) ? rsScore : null,
-      status: market === 'SET' ? flowStatus.get(name) ?? null : null,
+      status: market === 'SET' && level === 'sector' ? flowStatus.get(name) ?? null : null,
       stage2Pct: pct(counts.bull, withStage),
       emaPct: pct(emaAbove, emaDenom),
       emaAbove,

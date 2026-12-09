@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest';
+import { buildSectorRank, isRanked, normGroupKey, rankGroups, seriesChange, type RankGroup, type RankInputs } from './sectorRank';
+
+const series = (n: number, f: (i: number) => number) => Array.from({ length: n }, (_, i) => f(i));
+const none = () => ({ median: null, n: 0 });
+
+function inputs(over: Partial<RankInputs> = {}): RankInputs {
+  return {
+    history: {
+      dates: Array.from({ length: 30 }, (_, i) => `d${i}`),
+      sectors: {
+        SET: { Services: { rs_series: series(30, i => 50 + i * 0.5), subsectors: {
+          Health: { rs_series: series(30, i => 40 + i), count: 6 },
+          Tiny: { rs_series: series(30, () => 60), count: 3 },
+          Media: { rs_series: series(30, i => 60 - i), count: 6 } } } },
+        MAI: { Services: { rs_series: series(30, i => 30 + i), count: 4 } },
+      },
+    },
+    sectorRs: { sectors: { SET: { Services: { rsScore: 57 } }, MAI: { Services: { rsScore: 33 } } } },
+    overview: {
+      groups: { filter: { min_members: 5 }, rows: [{ g: 'Health', n: 6 }, { g: 'mai \u00b7 Services', n: 5 }], skipped: [{ g: 'Tiny', n: 3 }] },
+      leaders: { rows: [{ t: 'AAA', grp: 'Health' }, { t: 'BBB', grp: 'Health' }, { t: 'MAI1', grp: 'mai \u00b7 Services' }] },
+    },
+    rsRanking: [{ Ticker: 'AAA', RS_Rating: 90 }, { Ticker: 'BBB', RS_Rating: 80 }],
+    stages: [{ Ticker: 'AAA', Stage: 'Bull', Price: 10, EMA50: 9 }, { Ticker: 'BBB', Stage: 'Bear', Price: 8, EMA50: 9 }],
+    sectors: [
+      { sector: 'Services', subsector: 'Health', market: 'SET', tickers: ['AAA', 'BBB', 'C1', 'C2', 'C3', 'C4'] },
+      { sector: 'Services', subsector: 'Tiny', market: 'SET', tickers: ['T1', 'T2', 'T3'] },
+      { sector: 'Services', subsector: 'Media', market: 'SET', tickers: ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'] },
+      { sector: 'Services', subsector: 'Services', market: 'MAI', tickers: ['MAI1', 'MAI2', 'MAI3', 'MAI4'] },
+    ],
+    pe: none, pbv: none,
+    ...over,
+  };
+}
+
+describe('seriesChange', () => {
+  it('latest minus k days before; short / null → null', () => {
+    expect(seriesChange([1, 2, 3, 4, 5, 6], 5)).toBe(5);
+    expect(seriesChange([1, 2, 3], 5)).toBeNull();
+    expect(seriesChange([null, 2, 3, 4, 5, 6], 5)).toBeNull();
+    expect(seriesChange([50, 51.5, 52, 52.5, 53, 53.25], 5)).toBe(3.3);
+  });
+});
+
+describe('buildSectorRank', () => {
+  const d = buildSectorRank(inputs());
+  it('RS change 5 / 20 days from rs_series, as-of dates from history', () => {
+    const h = d.markets.SET.groups.find(g => g.key === 'Health')!;
+    expect(h.rs).toBe(69);
+    expect(h.d5).toBe(5);
+    expect(h.d20).toBe(20);
+    expect([d.asOf, d.d5Date, d.d20Date]).toEqual(['d29', 'd24', 'd9']);
+  });
+  it('groups with < 5 liquid stocks are not ranked (overview count, not sector_map total)', () => {
+    const by = Object.fromEntries(d.markets.SET.groups.map(g => [g.key, g.ranked]));
+    expect(by).toEqual({ Health: true, Tiny: false, Media: false }); // Media: not in overview → 0 liquid
+    expect(isRanked(null, 6)).toBe(true);
+    expect(isRanked(null, 4)).toBe(false);
+  });
+  it('leaders counted by grp; MAI keyed as "mai · sector"', () => {
+    expect(d.markets.SET.groups.find(g => g.key === 'Health')!.leaders).toBe(2);
+    expect(d.markets.MAI.groups[0]).toMatchObject({ key: 'mai · Services', leaders: 1, ranked: true });
+    expect(normGroupKey('mai ? Services')).toBe('mai · Services');
+  });
+  it('SET and MAI are separate lists; sector head keeps the card numbers (RS from sector_rs.json)', () => {
+    expect(d.markets.SET.groups.every(g => g.market === 'SET')).toBe(true);
+    expect(d.markets.MAI.groups.every(g => g.market === 'MAI')).toBe(true);
+    expect(d.markets.SET.heads[0]).toMatchObject({ sector: 'Services', rs: 57, total: 15, groupKeys: ['Health', 'Tiny', 'Media'] });
+  });
+  it('EMA50 per group: Price > EMA50 over stocks with both', () => {
+    const h = d.markets.SET.groups.find(g => g.key === 'Health')!;
+    expect([h.emaAbove, h.emaDenom, h.emaPct]).toEqual([1, 2, 50]);
+  });
+  it('members sorted by RS desc with leader flag + above-EMA50', () => {
+    const m = d.markets.SET.groups.find(g => g.key === 'Health')!.members;
+    expect(m.slice(0, 2)).toEqual([
+      { t: 'AAA', rs: 90, stage: 'Bull', above: true, leader: true },
+      { t: 'BBB', rs: 80, stage: 'Bear', above: false, leader: true },
+    ]);
+  });
+  it('no overview.json → liquid unknown, rank by total members ≥ 5; missing files do not throw', () => {
+    const x = buildSectorRank(inputs({ overview: null }));
+    expect(x.liquidKnown).toBe(false);
+    expect(x.markets.SET.groups.map(g => g.ranked)).toEqual([true, false, true]);
+    expect(() => buildSectorRank(inputs({ history: null, sectorRs: null, rsRanking: null, overview: null }))).not.toThrow();
+  });
+});
+
+describe('rankGroups', () => {
+  const g = (name: string, d20: number | null, ranked = true): RankGroup =>
+    ({ key: name, name, market: 'SET', sector: 's', total: 9, liquid: 9, ranked, rs: 50, d5: 0, d20, emaPct: 10, emaAbove: 1, emaDenom: 10, leaders: 0, members: [] });
+  it('default RS change 20d desc · null last · unranked after ranked, no rank number', () => {
+    const r = rankGroups([g('a', 1), g('b', 9), g('c', null), g('d', 99, false), g('e', 5)], 'rs20', 'desc');
+    expect(r.map(x => [x.g.name, x.rank])).toEqual([['b', 1], ['e', 2], ['a', 3], ['c', 4], ['d', null]]);
+  });
+  it('asc + name sort', () => {
+    expect(rankGroups([g('b', 1), g('a', 2)], 'name', 'asc').map(x => x.g.name)).toEqual(['a', 'b']);
+    expect(rankGroups([g('x', 3), g('y', 1)], 'rs20', 'asc').map(x => x.g.name)).toEqual(['y', 'x']);
+  });
+});
