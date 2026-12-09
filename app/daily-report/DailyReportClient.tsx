@@ -13,7 +13,7 @@ import {
   shortDate, longDate, hhmm, fmtNum, fmtShares,
   calendarFor, calendarText, calendarScans, splitCalendar, latestScanDate,
 } from '@/lib/dailyReport';
-import { LIQ_DEFAULT } from '@/lib/liquidity';
+import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
 import { rankSepa } from '@/lib/dailyReportTabs';
 import { TS } from '@/lib/typeScale';
 import {
@@ -30,7 +30,7 @@ const LATEST_SCAN = latestScanDate(rawGeneratedAt as Record<string, unknown>);
 const TAB_COUNT: Record<string, number | null> = {
   daytrade: REPORT.daytrade?.counts.total ?? null,
   growth: REPORT.growth?.counts.total ?? null,
-  sepa: REPORT.sepa ? rankSepa(REPORT.sepa.rows, LIQ_DEFAULT).length : null,
+  sepa: REPORT.sepa ? rankSepa(REPORT.sepa.rows, DEFAULT_MIN_ADTV_MB).length : null,
   stage: REPORT.market_stage?.total_stock ?? null,
 };
 

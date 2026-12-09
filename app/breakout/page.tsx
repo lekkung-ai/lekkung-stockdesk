@@ -3,7 +3,8 @@
 import React, { useState, useMemo, Suspense } from 'react';
 import { BREAKOUT_BOX_WIDTH_MAX_DEFAULT, BREAKOUT_TO_BREAK_MAX_DEFAULT, isBreakoutBroke } from '@/lib/breakoutRules';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { LIQ_DEFAULT, LIQ_LABELS, LIQ_SETS, inLiqSet, parseLiq, type LiqSet } from '@/lib/liquidity';
+import { DEFAULT_MIN_ADTV_MB, adtvCounts, inMinAdtv, parseAdtv } from '@/lib/liquidity';
+import AdtvFilter from '@/components/AdtvFilter';
 import { breakoutData } from '@/lib/strategyData';
 import { daysInScan } from '@/lib/scanDays';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
@@ -45,7 +46,7 @@ function AdtvCaption({ adtvMb }: { adtvMb: number | null | undefined }) {
   );
 }
 
-// useSearchParams (?liq=) ต้องอยู่ใน Suspense ตอน prerender — แบบเดียวกับ /kell
+// useSearchParams (?adtv=) ต้องอยู่ใน Suspense ตอน prerender — แบบเดียวกับ /kell
 export default function BreakoutPage() {
   return (
     <Suspense fallback={null}>
@@ -57,7 +58,7 @@ export default function BreakoutPage() {
 function BreakoutContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const liq: LiqSet = parseLiq(searchParams.get('liq'));
+  const minAdtv = parseAdtv(searchParams.get('adtv'), DEFAULT_MIN_ADTV_MB);
   const [toBreakMax, setToBreakMax] = useState(BREAKOUT_TO_BREAK_MAX_DEFAULT);
   const [boxWidthMax, setBoxWidthMax] = useState(BREAKOUT_BOX_WIDTH_MAX_DEFAULT);
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
@@ -84,12 +85,12 @@ function BreakoutContent() {
     setBoxWidthMax(val);
   };
 
-  // ?liq= ใน URL ให้ refresh / แชร์ลิงก์แล้วได้ชุดเดิม · ค่าเริ่มต้น (high) ไม่ใส่ใน URL
-  const handleLiqChange = (val: LiqSet) => {
+  // ?adtv= ใน URL ให้ refresh / แชร์ลิงก์แล้วได้ค่าเดิม · ค่าเริ่มต้น (DEFAULT_MIN_ADTV_MB) ไม่ใส่ใน URL
+  const handleAdtvChange = (val: number) => {
     setCurrentPage(1);
     const params = new URLSearchParams(searchParams.toString());
-    if (val === LIQ_DEFAULT) params.delete('liq');
-    else params.set('liq', val);
+    if (val === DEFAULT_MIN_ADTV_MB) params.delete('adtv');
+    else params.set('adtv', String(val));
     const qs = params.toString();
     router.replace(qs ? `/breakout?${qs}` : '/breakout', { scroll: false });
   };
@@ -99,7 +100,7 @@ function BreakoutContent() {
     setDiffFilter(val);
   };
 
-  // ตัวกรองอื่นก่อนชุดสภาพคล่อง — จำนวนบนปุ่มแต่ละชุดนับจากตรงนี้
+  // ตัวกรองอื่นก่อนตัวเลือก ADTV — จำนวนบนปุ่มแต่ละค่านับจากตรงนี้
   const preLiq = useMemo(
     () => breakoutData
       .filter(s => s['To_Break'] <= toBreakMax)
@@ -108,13 +109,11 @@ function BreakoutContent() {
     [toBreakMax, boxWidthMax, diffFilter, newSet],
   );
   const liqCounts = useMemo(() => {
-    const c: Record<LiqSet, number> = { all: 0, high: 0, mid: 0, low: 0 };
-    for (const s of preLiq) for (const k of LIQ_SETS) if (inLiqSet(s['ADTV(MB)'], k)) c[k]++;
-    return c;
+    return adtvCounts(preLiq.map(s => s['ADTV(MB)']));
   }, [preLiq]);
 
   const filtered = useMemo(() => {
-    let result = preLiq.filter(s => inLiqSet(s['ADTV(MB)'], liq));
+    let result = preLiq.filter(s => inMinAdtv(s['ADTV(MB)'], minAdtv));
 
     if (sortConfig) {
       result = result.sort((a, b) => {
@@ -134,11 +133,11 @@ function BreakoutContent() {
       result = result.sort((a, b) => a['To_Break'] - b['To_Break']);
     }
     return result;
-  }, [preLiq, liq, sortConfig]);
+  }, [preLiq, minAdtv, sortConfig]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [toBreakMax, boxWidthMax, liq, sortConfig, diffFilter, newSet]
+    [toBreakMax, boxWidthMax, minAdtv, sortConfig, diffFilter, newSet]
   );
 
   const totalPages = Math.ceil(filtered.length / pageSize) || 1;
@@ -202,21 +201,7 @@ function BreakoutContent() {
           dir="lte"
         />
         <Divider />
-        <div className="flex items-center gap-1.5 flex-wrap" title="ชุดสภาพคล่องตาม ADTV (ลบ./วัน เฉลี่ย 50 วัน) · หุ้นที่ไม่มีค่า ADTV อยู่ในชุด ทั้งหมด เท่านั้น">
-          {LIQ_SETS.map(k => (
-            <button
-              key={k}
-              onClick={() => handleLiqChange(k)}
-              className={`px-2.5 py-1 rounded-lg text-label font-medium transition-all border ${
-                liq === k
-                  ? 'bg-[#7F77DD]/15 text-[#7F77DD] border-[#7F77DD]/30'
-                  : 'bg-white/[0.04] text-white/35 border-white/[0.06] hover:text-white/60'
-              }`}
-            >
-              {LIQ_LABELS[k]} ({liqCounts[k]})
-            </button>
-          ))}
-        </div>
+        <AdtvFilter value={minAdtv} counts={liqCounts} onChange={handleAdtvChange} windowDays={50} />
         <span className="text-label text-white/25 ml-auto">
           ค่าติดลบ = broke แล้ว
         </span>

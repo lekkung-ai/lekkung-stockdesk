@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import { LIQ_DEFAULT, LIQ_LABELS } from '@/lib/liquidity';
+import { DEFAULT_MIN_ADTV_MB, adtvLabel } from '@/lib/liquidity';
 import { toNum, vcpFootprint } from '@/lib/sepaTier';
 import { shortDate, fmtNum, type DailyReport } from '@/lib/dailyReport';
 import { type SepaSection, rankSepa, sepaReadyList, sepaHeadline, sepaWatch, fplusLabel } from '@/lib/dailyReportTabs';
@@ -12,9 +12,9 @@ import {
 import s from './DailyReport.module.css';
 
 export default function SepaTab({ sp, market }: { sp: SepaSection | null; market: DailyReport['market'] }) {
-  // มุมมองเริ่มต้นแบบหน้า /sepa (ชุดสภาพคล่องค่าเริ่มต้น)
-  const ranked = useMemo(() => (sp ? rankSepa(sp.rows, LIQ_DEFAULT) : []), [sp]);
-  const prevRanked = useMemo(() => (sp ? rankSepa(sp.prev_rows, LIQ_DEFAULT) : []), [sp]);
+  // มุมมองเริ่มต้นแบบหน้า /sepa (ADTV ขั้นต่ำค่าเริ่มต้น)
+  const ranked = useMemo(() => (sp ? rankSepa(sp.rows, DEFAULT_MIN_ADTV_MB) : []), [sp]);
+  const prevRanked = useMemo(() => (sp ? rankSepa(sp.prev_rows, DEFAULT_MIN_ADTV_MB) : []), [sp]);
   const ready = useMemo(() => sepaReadyList(ranked), [ranked]);
   if (!sp) return <NoData />;
 
@@ -36,7 +36,7 @@ export default function SepaTab({ sp, market }: { sp: SepaSection | null; market
       ]} />
       {market?.condition && (
         <p className={s.tabHead} data-testid="sepa-market-ref">
-          สภาพตลาด {market.condition.label} (ดูแถบตลาดด้านบน) · มุมมอง: สภาพคล่อง {LIQ_LABELS[LIQ_DEFAULT]} เหมือนค่าเริ่มต้นของหน้า /sepa
+          สภาพตลาด {market.condition.label} (ดูแถบตลาดด้านบน) · มุมมอง: สภาพคล่อง {adtvLabel(DEFAULT_MIN_ADTV_MB)} เหมือนค่าเริ่มต้นของหน้า /sepa
         </p>
       )}
 

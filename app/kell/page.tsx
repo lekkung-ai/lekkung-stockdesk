@@ -2,7 +2,8 @@
 
 import { kellStatusLabel, KELL_LEADER_TITLE } from '@/lib/kellLeader';
 import React, { useState, useMemo, Suspense } from 'react';
-import { LIQ_DEFAULT, LIQ_LABELS, LIQ_SETS, inLiqSet, type LiqSet } from '@/lib/liquidity';
+import { DEFAULT_MIN_ADTV_MB, adtvCounts, inMinAdtv, parseAdtv } from '@/lib/liquidity';
+import AdtvFilter from '@/components/AdtvFilter';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { kellData } from '@/lib/strategyData';
 import { daysInScan } from '@/lib/scanDays';
@@ -42,7 +43,7 @@ function distColor(dist: number): string {
 }
 
 // ADTV ของหุ้นเป็นตัวเลขจางใต้ชื่อ แทนป้าย "ADTV ต่ำ" (floor 10 ลบ./วัน ของ pipeline) — ป้ายนั้น
-// ขัดกับชุดสภาพคล่องของหน้านี้ (หุ้น 6–10 MB อยู่ชุด "สูง" แต่ติดป้าย "ต่ำ") · ไม่มีค่า → ไม่แสดง
+// ขัดกับตัวเลือก ADTV ของหน้านี้ · ไม่มีค่า → ไม่แสดง
 // Kell คำนวณ ADTV เฉลี่ย 5 วัน (scan_oliver_kell.py) ต่างจาก SEPA ที่ใช้ 50 วัน
 function AdtvCaption({ adtvMb }: { adtvMb: number | null | undefined }) {
   if (adtvMb == null) return null;
@@ -58,7 +59,7 @@ function AdtvCaption({ adtvMb }: { adtvMb: number | null | undefined }) {
 const RS_BY_TICKER = new Map(scanData.map(s => [s.ticker, s.rs_score]));
 const rsOf = (ticker: string): number | null => RS_BY_TICKER.get(ticker) ?? null;
 
-// ชุดสภาพคล่อง (สูง / กลาง / ต่ำ ตาม ADTV) — ค่าคงที่ร่วมกับ /kell /sepa /breakout ใน lib/liquidity
+// ตัวเลือก ADTV ขั้นต่ำ (?adtv=) — ค่าคงที่ร่วมกับ /scanner /kell /sepa /breakout ใน lib/liquidity
 
 // Kell ไม่มีเกณฑ์ RS ในสแกน (RS ของหุ้นใน Kell มีตั้งแต่ 30 กว่าถึง 99 และเปลี่ยนทุกวัน) — ค่าต่ำสุด
 // ของ slider = ค่าเริ่มต้น = RS ต่ำสุดในข้อมูลวันนี้ (ปัดลง) → เปิดหน้ามาไม่ซ่อนหุ้นตัวไหน · ไม่มี RS เลย → 0
@@ -83,8 +84,7 @@ export default function KellPage() {
 function KellContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const rawLiq = searchParams.get('liq');
-  const liq: LiqSet = rawLiq && (LIQ_SETS as string[]).includes(rawLiq) ? (rawLiq as LiqSet) : LIQ_DEFAULT;
+  const minAdtv = parseAdtv(searchParams.get('adtv'), DEFAULT_MIN_ADTV_MB);
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
   const [sortConfig, setSortConfig] = useState<SortConfig>(null);
   const [mode, setMode] = useState<'today' | 'history'>('today');
@@ -111,12 +111,12 @@ function KellContent() {
     setRsMin(val);
   };
 
-  // ?liq= ใน URL ให้ refresh / แชร์ลิงก์แล้วได้ชุดเดิม · ค่าเริ่มต้น (high) ไม่ใส่ใน URL
-  const handleLiqChange = (val: LiqSet) => {
+  // ?adtv= ใน URL ให้ refresh / แชร์ลิงก์แล้วได้ค่าเดิม · ค่าเริ่มต้น (DEFAULT_MIN_ADTV_MB) ไม่ใส่ใน URL
+  const handleAdtvChange = (val: number) => {
     setCurrentPage(1);
     const params = new URLSearchParams(searchParams.toString());
-    if (val === LIQ_DEFAULT) params.delete('liq');
-    else params.set('liq', val);
+    if (val === DEFAULT_MIN_ADTV_MB) params.delete('adtv');
+    else params.set('adtv', String(val));
     const qs = params.toString();
     router.replace(qs ? `/kell?${qs}` : '/kell', { scroll: false });
   };
@@ -144,19 +144,17 @@ function KellContent() {
   );
   const hiddenByRs = kellData.length - controlled.length;
 
-  // ตัวกรองอื่น (RS / เข้าใหม่) ก่อน → นับ n ของแต่ละชุดสภาพคล่องจากตรงนี้ → แล้วค่อยกรองชุดที่เลือก
+  // ตัวกรองอื่น (RS / เข้าใหม่) ก่อน → นับ n ของแต่ละตัวเลือก ADTV จากตรงนี้ → แล้วค่อยกรองค่าที่เลือก
   const preLiq = useMemo(
     () => controlled.filter(s => diffFilter !== 'new' || newSet.has(s.Ticker)),
     [controlled, diffFilter, newSet]
   );
   const liqCounts = useMemo(() => {
-    const c: Record<LiqSet, number> = { all: 0, high: 0, mid: 0, low: 0 };
-    for (const s of preLiq) for (const k of LIQ_SETS) if (inLiqSet(s['ADTV(MB)'], k)) c[k]++;
-    return c;
+    return adtvCounts(preLiq.map(s => s['ADTV(MB)']));
   }, [preLiq]);
 
   const filtered = useMemo(() => {
-    let result = preLiq.filter(s => inLiqSet(s['ADTV(MB)'], liq));
+    let result = preLiq.filter(s => inMinAdtv(s['ADTV(MB)'], minAdtv));
 
     if (sortConfig) {
       result = result.sort((a, b) => {
@@ -192,11 +190,11 @@ function KellContent() {
       });
     }
     return result;
-  }, [preLiq, liq, sortConfig, sortMode]);
+  }, [preLiq, minAdtv, sortConfig, sortMode]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [sortConfig, sortMode, diffFilter, newSet, rsMin, liq]
+    [sortConfig, sortMode, diffFilter, newSet, rsMin, minAdtv]
   );
 
   const totalPages = Math.ceil(filtered.length / pageSize) || 1;
@@ -258,21 +256,7 @@ function KellContent() {
         <Divider />
         <ScanDiffChips scanName="kell" filter={diffFilter} onChange={handleDiffFilterChange} />
         <Divider />
-        <div className="flex items-center gap-1.5 flex-wrap" title="ชุดสภาพคล่องตาม ADTV (ลบ./วัน เฉลี่ย 5 วัน) · หุ้นที่ไม่มีค่า ADTV อยู่ในชุด ทั้งหมด เท่านั้น">
-          {LIQ_SETS.map(k => (
-            <button
-              key={k}
-              onClick={() => handleLiqChange(k)}
-              className={`px-2.5 py-1 rounded-lg text-label font-medium transition-all border ${
-                liq === k
-                  ? 'bg-[#7F77DD]/15 text-[#7F77DD] border-[#7F77DD]/30'
-                  : 'bg-white/[0.04] text-white/35 border-white/[0.06] hover:text-white/60'
-              }`}
-            >
-              {LIQ_LABELS[k]} ({liqCounts[k]})
-            </button>
-          ))}
-        </div>
+        <AdtvFilter value={minAdtv} counts={liqCounts} onChange={handleAdtvChange} windowDays={5} />
         {hiddenByRs > 0 && (
           <div className="basis-full flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-white/35">
             <span className="text-amber-400/90">

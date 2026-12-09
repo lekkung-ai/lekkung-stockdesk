@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useMemo, Suspense } from 'react';
-import { LIQ_DEFAULT, LIQ_LABELS, LIQ_SETS, inLiqSet, type LiqSet } from '@/lib/liquidity';
+import { DEFAULT_MIN_ADTV_MB, adtvCounts, inMinAdtv, parseAdtv } from '@/lib/liquidity';
+import AdtvFilter from '@/components/AdtvFilter';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Check, X } from 'lucide-react';
@@ -105,7 +106,7 @@ function FundamentalBadge({ pass }: { pass: boolean | null | undefined }) {
 }
 
 // ADTV ของหุ้นเป็นตัวเลขจางใต้ชื่อ แทนป้าย "ADTV ต่ำ" (floor 10 ลบ./วัน ของ pipeline) — ป้ายนั้น
-// ขัดกับชุดสภาพคล่องของหน้านี้ (หุ้น 6–10 MB อยู่ชุด "สูง" แต่ติดป้าย "ต่ำ") · ไม่มีค่า → ไม่แสดง
+// ขัดกับตัวเลือก ADTV ของหน้านี้ · ไม่มีค่า → ไม่แสดง
 function AdtvCaption({ adtvMb }: { adtvMb: number | null | undefined }) {
   if (adtvMb == null) return null;
   return (
@@ -118,7 +119,7 @@ function AdtvCaption({ adtvMb }: { adtvMb: number | null | undefined }) {
 // Composite score คำนวณครั้งเดียวต่อ row (sepaData คงที่ตลอด session) — ไม่ persist ลง JSON
 const SCORES = new Map(sepaData.map(s => [s.Ticker, sepaCompositeScore(s)]));
 
-// ชุดสภาพคล่อง (สูง / กลาง / ต่ำ ตาม ADTV) — ค่าคงที่ร่วมกับ /kell /sepa /breakout ใน lib/liquidity
+// ตัวเลือก ADTV ขั้นต่ำ (?adtv=) — ค่าคงที่ร่วมกับ /scanner /kell /sepa /breakout ใน lib/liquidity
 const FUND_PASS_COUNT = sepaData.filter(s => s.Fundamental_Pass === true).length;
 
 // ชั้น Shortlist (lib/sepaTier) — ผูกกับ ?tier= · ค่าเริ่มต้น all ไม่ใส่ใน URL · เกณฑ์อยู่ใน lib/sepaTier
@@ -227,8 +228,7 @@ const BEAR = readBearLeaders(rawBearLeaders as unknown);
 function SepaContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const rawLiq = searchParams.get('liq');
-  const liq: LiqSet = rawLiq && (LIQ_SETS as string[]).includes(rawLiq) ? (rawLiq as LiqSet) : LIQ_DEFAULT;
+  const minAdtv = parseAdtv(searchParams.get('adtv'), DEFAULT_MIN_ADTV_MB);
   const tier: TierFilter = parseTierFilter(searchParams.get('tier'));
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
   const [sortConfig, setSortConfig] = useState<SortConfig>(null);
@@ -251,17 +251,17 @@ function SepaContent() {
     setDiffFilter(val);
   };
 
-  // ?liq= ใน URL ให้ refresh / แชร์ลิงก์แล้วได้ชุดเดิม · ค่าเริ่มต้น (high) ไม่ใส่ใน URL
-  const handleLiqChange = (val: LiqSet) => {
+  // ?adtv= ใน URL ให้ refresh / แชร์ลิงก์แล้วได้ค่าเดิม · ค่าเริ่มต้น (DEFAULT_MIN_ADTV_MB) ไม่ใส่ใน URL
+  const handleAdtvChange = (val: number) => {
     setCurrentPage(1);
     const params = new URLSearchParams(searchParams.toString());
-    if (val === LIQ_DEFAULT) params.delete('liq');
-    else params.set('liq', val);
+    if (val === DEFAULT_MIN_ADTV_MB) params.delete('adtv');
+    else params.set('adtv', String(val));
     const qs = params.toString();
     router.replace(qs ? `/sepa?${qs}` : '/sepa', { scroll: false });
   };
 
-  // ?tier= เหมือน ?liq= · ค่าเริ่มต้น (all) ไม่ใส่ใน URL
+  // ?tier= เหมือน ?adtv= · ค่าเริ่มต้น (all) ไม่ใส่ใน URL
   const handleTierChange = (val: TierFilter) => {
     setCurrentPage(1);
     const params = new URLSearchParams(searchParams.toString());
@@ -282,7 +282,7 @@ function SepaContent() {
     setSortMode(val);
   };
 
-  // ตัวกรองอื่น (F+ / เข้าใหม่) ก่อน → n ของชุดสภาพคล่องนับหลังกรองชั้นแล้ว · n ของชั้นนับหลังกรองชุดสภาพคล่องแล้ว
+  // ตัวกรองอื่น (F+ / เข้าใหม่) ก่อน → n ของตัวเลือก ADTV นับหลังกรองชั้นแล้ว · n ของชั้นนับหลังกรอง ADTV แล้ว
   // → แล้วค่อยกรองทั้งชุดและชั้นที่เลือก
   const preLiq = useMemo(
     () =>
@@ -292,24 +292,19 @@ function SepaContent() {
     [fundOnly, diffFilter, newSet]
   );
   const liqCounts = useMemo(() => {
-    const c: Record<LiqSet, number> = { all: 0, high: 0, mid: 0, low: 0 };
-    for (const s of preLiq) {
-      if (!inTier(vcp(s), tier)) continue;
-      for (const k of LIQ_SETS) if (inLiqSet(s['ADTV(MB)'], k)) c[k]++;
-    }
-    return c;
+    return adtvCounts(preLiq.filter(s => inTier(vcp(s), tier)).map(s => s['ADTV(MB)']));
   }, [preLiq, tier]);
   const tierCounts = useMemo(() => {
     const c: Record<TierFilter, number> = { all: 0, ready: 0, watch: 0 };
     for (const s of preLiq) {
-      if (!inLiqSet(s['ADTV(MB)'], liq)) continue;
+      if (!inMinAdtv(s['ADTV(MB)'], minAdtv)) continue;
       for (const k of TIER_FILTERS) if (inTier(vcp(s), k)) c[k]++;
     }
     return c;
-  }, [preLiq, liq]);
+  }, [preLiq, minAdtv]);
 
   const filtered = useMemo(() => {
-    let result = preLiq.filter(s => inLiqSet(s['ADTV(MB)'], liq) && inTier(vcp(s), tier));
+    let result = preLiq.filter(s => inMinAdtv(s['ADTV(MB)'], minAdtv) && inTier(vcp(s), tier));
 
     if (sortConfig) {
       result = result.sort((a, b) => {
@@ -351,11 +346,11 @@ function SepaContent() {
       if (sortMode === 'composite') sortBadgeFirst(result, BEAR, r => r.Ticker);
     }
     return result;
-  }, [preLiq, liq, tier, sortConfig, sortMode]);
+  }, [preLiq, minAdtv, tier, sortConfig, sortMode]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [sortConfig, sortMode, diffFilter, newSet, liq, fundOnly, tier]
+    [sortConfig, sortMode, diffFilter, newSet, minAdtv, fundOnly, tier]
   );
 
   const totalPages = Math.ceil(filtered.length / pageSize) || 1;
@@ -428,21 +423,7 @@ function SepaContent() {
         <Divider />
         <ScanDiffChips scanName="sepa" filter={diffFilter} onChange={handleDiffFilterChange} />
         <Divider />
-        <div className="flex items-center gap-1.5 flex-wrap" title="ชุดสภาพคล่องตาม ADTV (ลบ./วัน เฉลี่ย 50 วัน) · หุ้นที่ไม่มีค่า ADTV อยู่ในชุด ทั้งหมด เท่านั้น">
-          {LIQ_SETS.map(k => (
-            <button
-              key={k}
-              onClick={() => handleLiqChange(k)}
-              className={`px-2.5 py-1 rounded-lg text-label font-medium transition-all border ${
-                liq === k
-                  ? 'bg-[#7F77DD]/15 text-[#7F77DD] border-[#7F77DD]/30'
-                  : 'bg-white/[0.04] text-white/35 border-white/[0.06] hover:text-white/60'
-              }`}
-            >
-              {LIQ_LABELS[k]} ({liqCounts[k]})
-            </button>
-          ))}
-        </div>
+        <AdtvFilter value={minAdtv} counts={liqCounts} onChange={handleAdtvChange} windowDays={50} />
         <div className="flex items-center gap-1.5 flex-wrap" data-testid="sepa-tier">
           {TIER_FILTERS.map(k => (
             <button

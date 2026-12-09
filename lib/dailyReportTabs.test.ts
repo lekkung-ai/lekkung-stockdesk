@@ -11,13 +11,13 @@ const raw = (Ticker: string, RS_Rating: number, fromHigh: string, adtv: number |
 describe('rankSepa (same formula as /sepa)', () => {
   const rows = [raw('A', 80, '-10%', 20, true), raw('B', 95, '-2%', 7), raw('C', 99, '-1%', 2), raw('D', 95, '-2%', 9)];
 
-  it('filters by liquidity set and sorts score desc then RS desc, stable on ties', () => {
-    const r = rankSepa(rows, 'high');
+  it('filters by min ADTV and sorts score desc then RS desc, stable on ties', () => {
+    const r = rankSepa(rows, 6);
     expect(r.map(x => x.row.Ticker)).toEqual(['B', 'D', 'A']); // C ตกชุด (ADTV < 6) · B/D เสมอกัน → ลำดับไฟล์
     expect(r.map(x => x.rank)).toEqual([1, 2, 3]);
     const sB = sepaCompositeScore({ RS_Rating: 95, Fundamental_Pass: null, '%_From_High': -2 }).total;
     expect(r[0].score).toBeCloseTo(sB);
-    expect(rankSepa(rows, 'all')[0].row.Ticker).toBe('C');
+    expect(rankSepa(rows, 0)[0].row.Ticker).toBe('C');
   });
 });
 
@@ -55,7 +55,7 @@ describe('sepa filter counts', () => {
       { ...raw('B', 85, '-5%', 10), status: 'new' },
       { ...raw('C', 70, '-20%', 10), status: 'stay' },
     ] as unknown as SepaRow[];
-    const ranked = rankSepa(rows, 'all');
+    const ranked = rankSepa(rows, 0);
     const c = sepaFilterCounts(ranked);
     for (const f of SEPA_FILTERS) expect(c[f]).toBe(ranked.filter(x => matchSepa(x, f)).length);
     expect(c.near_high).toBe(1);
@@ -70,7 +70,7 @@ describe('SEPA sentences (rule-based)', () => {
     row(t, { RS_Rating: rs, VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: toPivot, VCP_Pivot: 20, VCP_Footprint: '9W 13/4 2T' });
 
   it('headline: ready count · nearest pivot among ready · rank 1 with score', () => {
-    const ranked = rankSepa([readyRow('AAA', 3.2, 99), readyRow('BBB', 1.5, 80), row('CCC', {})], 'all');
+    const ranked = rankSepa([readyRow('AAA', 3.2, 99), readyRow('BBB', 1.5, 80), row('CCC', {})], 0);
     const h = sepaHeadline(ranked);
     expect(h.startsWith('พร้อมยิง 2 ตัว · BBB ห่าง Pivot แค่ 1.5% · อันดับ 1 ')).toBe(true);
     expect(h).toContain(`Score ${Math.round(ranked[0].score)}`);
@@ -78,22 +78,22 @@ describe('SEPA sentences (rule-based)', () => {
   });
 
   it('headline when nothing is ready / empty view', () => {
-    const ranked = rankSepa([row('CCC', {})], 'all');
+    const ranked = rankSepa([row('CCC', {})], 0);
     expect(sepaHeadline(ranked).startsWith('ยังไม่มีตัวพร้อมยิง · อันดับ 1 CCC')).toBe(true);
     expect(sepaHeadline([])).toBe('วันนี้ไม่มีหุ้นผ่าน SEPA ในมุมมองนี้');
   });
 
   it('watch lines by priority (≤ 2)', () => {
-    const [r] = rankSepa([readyRow('A', 2.5)], 'all');
+    const [r] = rankSepa([readyRow('A', 2.5)], 0);
     expect(sepaWatch(r)[0]).toBe('ห่าง Pivot 20.00 อีก 2.5% — เบรคพร้อมวอลุ่ม = จุดซื้อ');
-    const [at] = rankSepa([readyRow('Z', 0)], 'all');
+    const [at] = rankSepa([readyRow('Z', 0)], 0);
     expect(sepaWatch(at)[0]).toBe('อยู่ที่ Pivot 20.00 พอดี — เบรคพร้อมวอลุ่ม = จุดซื้อ');
     expect(sepaHeadline([at])).toContain('Z อยู่ที่ Pivot พอดี');
-    const [p] = rankSepa([row('B', { VCP_ToPivot: -4, VCP_Pivot: 10, VCP_Footprint: '6W 10/3 2T' })], 'all');
+    const [p] = rankSepa([row('B', { VCP_ToPivot: -4, VCP_Pivot: 10, VCP_Footprint: '6W 10/3 2T' })], 0);
     expect(sepaWatch(p)[0]).toBe('ผ่าน Pivot ไปแล้ว 4.0% — ไม่ไล่ รอฐานใหม่');
-    const [n] = rankSepa([row('C', { VCP_Footprint: 'no base', '%_From_High': '-1%' })], 'all');
+    const [n] = rankSepa([row('C', { VCP_Footprint: 'no base', '%_From_High': '-1%' })], 0);
     expect(sepaWatch(n)).toEqual(['ยังไม่มีฐาน — เฝ้าดู', 'ชิด High รอบปี']);
-    const [st] = rankSepa([row('D', { price_stale: true, VCP_Footprint: 'no base', '%_From_High': '-1%' })], 'all');
+    const [st] = rankSepa([row('D', { price_stale: true, VCP_Footprint: 'no base', '%_From_High': '-1%' })], 0);
     expect(sepaWatch(st)).toEqual(['⚠️ ราคาค้าง', 'ยังไม่มีฐาน — เฝ้าดู']);
   });
 });
@@ -125,7 +125,7 @@ describe('tomorrow watchlist rules', () => {
       raw('P', 90, '-5%', 10), raw('Q', 90, '-5%', 10), raw('R', 90, '-5%', 10), raw('S', 90, '-5%', 10),
     ].map((r, i) => ({ ...r, status: 'stay', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: [4, 1, -2, 2][i] }) as unknown as SepaRow);
     rows[3] = { ...rows[3], VCP_Contracting: false } as SepaRow; // S ไม่พร้อมยิง
-    const ranked = rankSepa(rows, 'all');
+    const ranked = rankSepa(rows, 0);
     expect(sepaReadyList(ranked).map(x => x.row.Ticker)).toEqual(['Q', 'P']); // R ติดลบไม่ใช่ ready (ต้อง 0–5%)
     expect(sepaReadyList([])).toEqual([]);
   });

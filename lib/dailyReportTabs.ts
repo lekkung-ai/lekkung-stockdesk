@@ -3,7 +3,7 @@
 
 import { sepaCompositeScore } from './compositeScore';
 import { tierOf, toNum, type Tier } from './sepaTier';
-import { inLiqSet, type LiqSet } from './liquidity';
+import { inMinAdtv } from './liquidity';
 import type { NewsFlag, ChangeNotes } from './dailyReport';
 import { vcpFootprint } from './sepaTier';
 
@@ -171,12 +171,12 @@ export interface RankedSepa<T extends SepaRawRow> {
 }
 
 /**
- * อันดับแบบหน้า /sepa (โหมดเริ่มต้น "composite"): กรองชุดสภาพคล่อง → เรียง score มาก→น้อย แล้ว RS มาก→น้อย
+ * อันดับแบบหน้า /sepa (โหมดเริ่มต้น "composite"): กรอง ADTV ขั้นต่ำ → เรียง score มาก→น้อย แล้ว RS มาก→น้อย
  * (Array.sort เป็น stable → เสมอกันคงลำดับไฟล์ เหมือน /sepa) · score = sepaCompositeScore ตัวเดียวกัน
  */
-export function rankSepa<T extends SepaRawRow>(rows: T[], liq: LiqSet): RankedSepa<T>[] {
+export function rankSepa<T extends SepaRawRow>(rows: T[], minAdtv: number): RankedSepa<T>[] {
   const scored = rows
-    .filter(r => inLiqSet(r['ADTV(MB)'], liq))
+    .filter(r => inMinAdtv(r['ADTV(MB)'], minAdtv))
     .map(r => {
       const fromHigh = toNum(r['%_From_High']);
       const score = sepaCompositeScore({
