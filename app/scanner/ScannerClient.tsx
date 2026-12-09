@@ -5,6 +5,7 @@ import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { tabFromParam } from '@/lib/tabParam';
+import { parseAdtv, parseNeed, parseStages } from '@/lib/scannerQuery';
 import type { QuantScannerData, QsReportCard } from '@/lib/quantScannerData';
 import {
   filterRows, tabCounts, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_ORDER, STRATEGY_LABEL, STRATEGY_HREF,
@@ -93,14 +94,25 @@ function Banner({ data }: { data: QuantScannerData }) {
 const btn = (on: boolean) => `px-2.5 py-1 text-[12px] font-semibold transition-colors ${on ? 'bg-[#338ced]/25 text-white' : 'text-white/45 hover:text-white/75'}`;
 
 export default function ScannerClient({ data }: { data: QuantScannerData }) {
-  const [minAdtv, setMinAdtv] = useState(DEFAULT_MIN_ADTV_MB);
-  const [stages, setStages] = useState<Set<string>>(() => new Set(QS_DEFAULT_STAGES));
+  const sp0 = useSearchParams();
+  // ค่าเริ่มต้นของตัวกรองรับจาก URL: ?adtv=0|2|5|10 · ?stage=all (ปุ่มในหน้ายังกดเปลี่ยนต่อได้)
+  const [minAdtv, setMinAdtv] = useState(() => parseAdtv(sp0.get('adtv'), DEFAULT_MIN_ADTV_MB, ADTV_OPTS));
+  const [stages, setStages] = useState<Set<string>>(() => parseStages(sp0.get('stage')));
   const [strategies, setStrategies] = useState<Set<StrategyKey>>(() => new Set());
   const [subsector, setSubsector] = useState<string | null>(null);
   const sp = useSearchParams();
   const router = useRouter();
   // แท็บจำผ่าน URL (?tab=today|near|watch|all) · ค่าที่ไม่รู้จัก → "เข้าวันนี้"
   const tab = tabFromParam<QsTab | 'all'>(sp.get('tab'), ['today', 'near', 'watch', 'all'], 'today');
+  // ?need=sepa,kell → แสดงเฉพาะหุ้นที่ผ่านทุกกลยุทธ์ที่ระบุ (AND) · ปุ่ม "ล้าง" ลบ need ออกจาก URL
+  const needRaw = sp.get('need');
+  const need = useMemo(() => parseNeed(needRaw), [needRaw]);
+  const clearNeed = () => {
+    const params = new URLSearchParams(sp.toString());
+    params.delete('need');
+    const qs = params.toString();
+    router.replace(qs ? `/scanner?${qs}` : '/scanner', { scroll: false });
+  };
   const setTab = (t: QsTab | 'all') => {
     const params = new URLSearchParams(sp.toString());
     if (t === 'today') params.delete('tab'); else params.set('tab', t);
@@ -114,8 +126,8 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
     [data.rows],
   );
   const filtered = useMemo(
-    () => filterRows(data.rows, { minAdtv, stages, strategies, subsector }),
-    [data.rows, minAdtv, stages, strategies, subsector],
+    () => filterRows(data.rows, { minAdtv, stages, strategies, need: new Set(need), subsector }),
+    [data.rows, minAdtv, stages, strategies, need, subsector],
   );
   const counts = tabCounts(filtered);
   const shown = tab === 'all' ? filtered : filtered.filter(r => r.tab === tab);
@@ -144,6 +156,13 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
       </div>
       <StaleDataBanner generatedAt={data.generatedAt} />
       <Banner data={data} />
+
+      {need.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#338ced]/40 bg-[#338ced]/10 px-3 py-2 text-[14px] text-white" data-testid="qs-need-banner">
+          <span>กำลังกรอง: เฉพาะหุ้นที่ผ่านทั้ง <b>{need.map(k => STRATEGY_LABEL[k]).join(' + ')}</b></span>
+          <button onClick={clearNeed} className="rounded-md border border-white/20 px-2 py-0.5 text-[13px] font-semibold text-white/85 hover:bg-white/10" data-testid="qs-need-clear">ล้าง</button>
+        </div>
+      )}
 
       {/* ตัวกรอง */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">

@@ -222,6 +222,8 @@ export interface QsFilter {
   stages: ReadonlySet<string>;
   /** ว่าง = ทุกกลยุทธ์ · มีค่า = ผ่านอย่างน้อย 1 ตัวที่เลือก */
   strategies: ReadonlySet<StrategyKey>;
+  /** ต้องผ่าน "ทุก" กลยุทธ์ที่ระบุ (AND · มาจาก ?need=) · ว่าง/ไม่ใส่ = ไม่กรอง */
+  need?: ReadonlySet<StrategyKey>;
   /** null = ทุก subsector */
   subsector: string | null;
 }
@@ -231,6 +233,7 @@ export function filterRows<T extends QsRow>(rows: T[], f: QsFilter): T[] {
     (r.adtv ?? 0) >= f.minAdtv
     && (f.stages.size === 0 || (r.stage != null && f.stages.has(r.stage)))
     && (f.strategies.size === 0 || r.chips.some(c => f.strategies.has(c.key)))
+    && (!f.need || [...f.need].every(k => r.chips.some(c => c.key === k)))
     && (f.subsector == null || r.subsector === f.subsector));
 }
 
