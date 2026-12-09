@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:11:26.750182+07:00",
+  "generatedAt": "2026-12-09T18:12:42.721573+07:00",
   "windowDays": 45,
   "universeSize": 910,
   "buckets": {
@@ -136,7 +136,7 @@
       "gap_pct": -0.58,
       "drift_d1_pct": 0.0,
       "drift_d2_pct": 0.0,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 0.0,
       "price_path": {
         "pre": [
           0.0,
@@ -150,7 +150,8 @@
           0.0,
           0.0,
           0.29,
-          0.29
+          0.29,
+          0.0
         ]
       }
     },
