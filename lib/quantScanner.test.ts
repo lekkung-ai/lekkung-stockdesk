@@ -23,11 +23,10 @@ describe('chip colours', () => {
   it('SEPA ไม่มี pivot → entry null', () => {
     expect(sepaChip({ Ticker: 'A', VCP_Pivot: null }).entry).toBeNull();
   });
-  it('Kell: นับเฉพาะ RS ≥ 90 · เทาเสมอ · ไม่มีจุดเข้า', () => {
-    expect(kellChip(89)).toBeNull();
-    expect(kellChip(null)).toBeNull();
-    const c = kellChip(90)!;
+  it('Kell: ผ่าน = มีแถวใน oliver_kell.json · เทาเสมอ · ไม่มีจุดเข้า · ไม่มีป้าย 🔥', () => {
+    const c = kellChip();
     expect(c.color).toBe('gray');
+    expect(c.status).toBe('ผ่าน · ยังไม่มีจุดเข้า');
     expect(c.entry).toBeNull();
   });
   it('RS-7: ⭐ = เขียว · SETUP = เหลือง · อื่น = เทา', () => {
@@ -67,11 +66,24 @@ describe('buildRows', () => {
     expect(rows[0].tab).toBe('today');
     expect(rows[0].chips.map(c => c.key)).toEqual(['lekkung', 'ppbp']);
   });
-  it('Kell ที่ RS < 90 อย่างเดียว ไม่ขึ้นลิสต์', () => {
+  it('Kell RS < 90 (หรือไม่มี RS) ขึ้นลิสต์เป็นชิปเทา · แท็บเฝ้าดู', () => {
     const inp = empty();
-    inp.base = [base('K', { rs: 80 })];
-    inp.kell = [{ Ticker: 'K' }];
-    expect(buildRows(inp)).toEqual([]);
+    inp.base = [base('LOW', { rs: 80 }), base('NORS', { rs: null }), base('TOP', { rs: 95 })];
+    inp.kell = [{ Ticker: 'LOW' }, { Ticker: 'NORS' }, { Ticker: 'TOP' }];
+    const rows = buildRows(inp);
+    expect(rows.map(r => r.ticker).sort()).toEqual(['LOW', 'NORS', 'TOP']);
+    for (const r of rows) {
+      expect(r.chips).toHaveLength(1);
+      expect(r.chips[0]).toMatchObject({ key: 'kell', color: 'gray', status: 'ผ่าน · ยังไม่มีจุดเข้า' });
+      expect(r.tab).toBe('watch');
+    }
+  });
+  it('SEPA + Kell: หุ้น Kell RS < 90 ที่ผ่าน SEPA ด้วย มีชิปทั้งสอง', () => {
+    const inp = empty();
+    inp.base = [base('SCB', { rs: 70 })];
+    inp.sepa = [{ Ticker: 'SCB' } as never];
+    inp.kell = [{ Ticker: 'SCB' }];
+    expect(buildRows(inp)[0].chips.map(c => c.key)).toEqual(['sepa', 'kell']);
   });
   it('ตัดกองทุน และราคา < 2 บาท', () => {
     const inp = empty();

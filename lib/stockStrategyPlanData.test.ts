@@ -45,9 +45,9 @@ describe('/stock แผนตามกลยุทธ์ — แถวจริ�
     expect(sepa.entry).toBe(19.35);
     expect(nextStepText(sepa)).toBe('รอฐาน');
   });
-  it('CPALL: RS-7 ฐานพร้อม เหลือง · Kell RS 79 < 90 ไม่นับ · Breakout กรอบ 21.3% ไม่นับ', () => {
-    expect(summary('CPALL')).toEqual(['rs7:yellow']);
-    expect(nextStepText(chipsFromTickerRow('CPALL', ROWS.CPALL)[0])).toBe('ใกล้ pivot');
+  it('CPALL: Kell เทา (อยู่ใน oliver_kell.json แม้ RS 79 < 90) + RS-7 ฐานพร้อม เหลือง · Breakout กรอบ 21.3% ไม่นับ', () => {
+    expect(summary('CPALL')).toEqual(['kell:gray', 'rs7:yellow']);
+    expect(nextStepText(chipsFromTickerRow('CPALL', ROWS.CPALL)[1])).toBe('ใกล้ pivot');
   });
   it('CPAXT: Breakout BROKE เขียว จุดเข้า Box_High', () => {
     const [c] = chipsFromTickerRow('CPAXT', ROWS.CPAXT);

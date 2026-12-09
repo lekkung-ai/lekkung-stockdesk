@@ -4,7 +4,6 @@
 // ตัวโหลดไฟล์ (server) อยู่ที่ lib/quantScannerData.ts
 
 import { tierOf, toNum, type SepaTierFields } from './sepaTier';
-import { isKellLeaderReady } from './kellLeader';
 import { isBuyStatus, patternName, statusTh } from './rcNames';
 import { statusGroup, GROUP_RANK } from './rs7';
 import { inBreakoutDefaultView, isBreakoutBroke } from './breakoutRules';
@@ -88,9 +87,9 @@ export function sepaChip(r: QsSepaIn): QsChip {
   };
 }
 
-/** Kell: นับเฉพาะ Kell Leader (lib/kellLeader: 7/7 + RS ≥ 90 · ไม่ใช้ Status ในไฟล์) · เทาเสมอ */
-export function kellChip(rs: number | null): QsChip | null {
-  if (!isKellLeaderReady(true, rs)) return null;
+/** Kell: ผ่าน = มีแถวใน oliver_kell.json (7/7 · รายชื่อเดียวกับหน้า /kell) · เทาเสมอ · ไม่ใช้ RS ตัดออก
+ *  (🔥 Leader Ready = ป้ายเพิ่มของหน้า /kell และ /stock ไม่ใช่เกณฑ์ผ่าน — lib/kellLeader) */
+export function kellChip(): QsChip {
   return { key: 'kell', color: 'gray', status: 'ผ่าน · ยังไม่มีจุดเข้า', entry: null, entryField: null, toEntryPct: null };
 }
 
@@ -154,9 +153,8 @@ export function chipMap(inp: QsInputs): Map<string, QsChip[]> {
     if (!list.some(x => x.key === c.key)) list.push(c);
     chips.set(t, list);
   };
-  const rsOf = new Map(inp.base.map(b => [b.ticker, b.rs]));
   for (const s of inp.sepa) add(s.Ticker, sepaChip(s));
-  for (const k of inp.kell) add(k.Ticker, kellChip(rsOf.get(k.Ticker) ?? null));
+  for (const k of inp.kell) add(k.Ticker, kellChip());
   for (const s of inp.rs7) add(s.ticker, rs7Chip(s));
   for (const b of inp.breakout) add(b.Ticker, breakoutChip(b));
   for (const t of inp.lekkung) add(t, LEKKUNG_CHIP);
