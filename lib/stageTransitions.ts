@@ -113,6 +113,26 @@ export function recentChanges(tickers: { ticker: string; runs: unknown }[], date
   return out.sort((a, b) => a.daysAgo - b.daysAgo || a.ticker.localeCompare(b.ticker));
 }
 
+// ── "สลับบ่อย": เปลี่ยน Stage ยืนยัน (confirmedRuns) ≥ 2 ครั้งใน 5 วันทำการล่าสุด (นับทุกการเปลี่ยน) ──
+export const FLICKER_DAYS = 5;
+export const FLICKER_MIN_CHANGES = 2;
+
+/** จำนวนครั้งที่เปลี่ยน Stage ใน N วันทำการล่าสุดของ runs นี้ (ส่ง confirmedRuns เข้ามาเท่านั้น) */
+export function changesInWindow(runs: unknown, dates: string[], days: number): number {
+  if (!Array.isArray(runs) || !dates.length) return 0;
+  const windowStart = Math.max(0, dates.length - days);
+  let n = 0;
+  for (let i = 1; i < runs.length; i++) {
+    const r = runs[i];
+    if (!Array.isArray(r) || typeof r[1] !== 'string') continue;
+    const idx = dateIndex(dates, r[1]);
+    if (idx >= 0 && idx >= windowStart) n++;
+  }
+  return n;
+}
+
+export const isFlicker = (changes: number) => changes >= FLICKER_MIN_CHANGES;
+
 export type KindFilter = 'updown' | 'up' | 'down' | 'all';
 
 /** ตัวกรองของแท็บ "เพิ่งเปลี่ยน": อยู่ในลิสต์วันนี้ · หุ้น/กองทุน · ADTV ขั้นต่ำ (ไม่มีข้อมูล ADTV = ไม่ผ่านเมื่อกำหนดขั้นต่ำ) · ชนิดการเปลี่ยน */

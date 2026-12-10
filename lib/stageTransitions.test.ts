@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterRecent, recentChangeOf, recentChanges, type StageRun } from './stageTransitions';
+import { changesInWindow, isFlicker, filterRecent, recentChangeOf, recentChanges, type StageRun } from './stageTransitions';
 
 // วันทำการ (ข้ามเสาร์-อาทิตย์ + วันหยุด 7 ธ.ค.) — นับวันจาก dates ไม่ใช่ปฏิทิน
 const DATES = ['2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-08'];
@@ -64,5 +64,20 @@ describe('filterRecent', () => {
     expect(tick({ ...base, kind: 'up', minAdtv: 5 })).toEqual(['UP1']);
     expect(tick({ ...base, kind: 'down', minAdtv: 5 })).toEqual(['DN1']);
     expect(tick({ ...base, kind: 'all', minAdtv: 5 })).toEqual(['DN1', 'OTH', 'UP1']);
+  });
+});
+
+describe('สลับบ่อย (confirmedRuns ≥ 2 ครั้งใน 5 วันทำการ)', () => {
+  const dates = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09'];
+  it('นับการเปลี่ยนของ runs ใน 5 วันทำการล่าสุดเท่านั้น', () => {
+    const runs = [['Bull', '2026-11-20', '2026-12-01'], ['Warning', '2026-12-02', '2026-12-03'], ['Bull', '2026-12-04', '2026-12-07'], ['Warning', '2026-12-08', '2026-12-09']];
+    // 5 วันล่าสุด = 12-03 … 12-09 → เปลี่ยนเมื่อ 12-04 และ 12-08 = 2 ครั้ง (12-02 อยู่นอกช่วง)
+    expect(changesInWindow(runs, dates, 5)).toBe(2);
+    expect(isFlicker(changesInWindow(runs, dates, 5))).toBe(true);
+    expect(isFlicker(changesInWindow(runs.slice(0, 2), dates, 5))).toBe(false);
+  });
+  it('ไม่มี runs → 0 (ไม่มีป้าย)', () => {
+    expect(changesInWindow(undefined, dates, 5)).toBe(0);
+    expect(changesInWindow([], dates, 5)).toBe(0);
   });
 });

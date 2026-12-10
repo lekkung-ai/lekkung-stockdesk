@@ -6,13 +6,14 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
 import { countByAssetType, type AssetType } from '@/lib/fundFilter';
 import { tickerToSector } from '@/lib/sectorData';
 import { sparklineMap } from '@/lib/sparklineData';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
-  DEFAULT_RECENT_DAYS, RECENT_DAY_OPTIONS, filterRecent, recentChanges, type ChangeKind, type KindFilter, type RecentChange,
+  DEFAULT_RECENT_DAYS, FLICKER_DAYS, RECENT_DAY_OPTIONS, changesInWindow, isFlicker, filterRecent, recentChanges, type ChangeKind, type KindFilter, type RecentChange,
 } from '@/lib/stageTransitions';
 import type { MarketStageRecentData } from '@/lib/marketStageRecentData';
 import type { StagePending } from '@/lib/stageConfirm';
@@ -49,7 +50,31 @@ export default function StageRecentView({
   const [assetType, setAssetType] = useState<AssetType>('stock');
   const [minAdtv, setMinAdtv] = useState<number>(DEFAULT_MIN_ADTV_MB);
 
-  const changes = useMemo(() => recentChanges(data.tickers, data.dates, days), [data, days]);
+  // สลับบ่อย = เปลี่ยน Stage ยืนยัน ≥ 2 ครั้งใน 5 วันทำการ · ไม่มี confirmedRuns → ไม่มีป้าย ไม่มีตัวเลือก (ไม่นับจากค่าดิบ)
+  const router = useRouter();
+  const pathname = usePathname();
+  const sp = useSearchParams();
+  const hideFlicker = data.hasConfirmed && sp.get('hideflip') === '1';
+  const setHideFlicker = (on: boolean) => {
+    const p = new URLSearchParams(sp.toString());
+    if (on) p.set('hideflip', '1'); else p.delete('hideflip');
+    const qs = p.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+  const flickerOf = useMemo(() => {
+    const m = new Map<string, number>();
+    if (!data.hasConfirmed) return m;
+    for (const t of data.tickers) {
+      if (!t.confirmed) continue;
+      const n = changesInWindow(t.runs, data.dates, FLICKER_DAYS);
+      if (isFlicker(n)) m.set(t.ticker, n);
+    }
+    return m;
+  }, [data]);
+  const changes = useMemo(() => {
+    const all = recentChanges(data.tickers, data.dates, days);
+    return hideFlicker ? all.filter(r => !flickerOf.has(r.ticker)) : all;
+  }, [data, days, hideFlicker, flickerOf]);
   const base = useMemo(() => {
     const listed = (t: string) => stageOf(t) != null;
     const adtvOf = (t: string) => stageOf(t)?.adtv ?? null;
@@ -116,10 +141,16 @@ export default function StageRecentView({
           ))}
           <span className="ml-auto"><AssetTypeToggle value={assetType} counts={typeCounts} onChange={setAssetType} /></span>
         </div>
+        {data.hasConfirmed && (
+          <label className="flex cursor-pointer items-center gap-2 text-[12px] text-white/60" data-testid="ms-hide-flicker">
+            <input type="checkbox" checked={hideFlicker} onChange={e => setHideFlicker(e.target.checked)} className="h-3.5 w-3.5 accent-[#338ced]" />
+            ซ่อนหุ้นสลับบ่อย (เปลี่ยน Stage ยืนยัน ≥ 2 ครั้งใน {FLICKER_DAYS} วันทำการ)
+            <span className="tabular-nums text-white/40">· {flickerOf.size} ตัว</span>
+          </label>
+        )}
         <p className="text-[12px] text-white/40">
           Bull ↔ S.Bull และ Warning ↔ Distribution ไม่นับเป็นการเข้าใหม่ · หุ้นที่เปลี่ยนหลายครั้งแสดงแถวเดียว (ครั้งล่าสุด)
           · เปลี่ยนไปกลับ (≥ 2 ครั้งใน {days} วัน) <b className="text-white/70 tabular-nums" data-testid="ms-flip">{flip}</b> ตัว
-          — ยังไม่ใช้กติกา &quot;ต้องติดกัน 3 วัน&quot; (รอ pipeline)
         </p>
       </div>
 
@@ -157,7 +188,10 @@ export default function StageRecentView({
                   </div>
                   <div className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[12px]">
                     <span className={KIND_CLS[r.kind]}>{KIND_LABEL[r.kind]}</span>
-                    {r.changes > 1 && (
+                    {flickerOf.has(r.ticker) ? (
+                      <span className="rounded border border-[#e76624]/50 bg-[#e76624]/15 px-1.5 text-[#f4a261]" data-flicker={flickerOf.get(r.ticker)}
+                        title={`เปลี่ยน Stage ยืนยัน ${flickerOf.get(r.ticker)} ครั้งใน ${FLICKER_DAYS} วันทำการ`}>สลับบ่อย · {flickerOf.get(r.ticker)} ครั้ง</span>
+                    ) : r.changes > 1 && (
                       <span className="rounded border border-white/10 bg-white/[0.04] px-1.5 text-white/55" data-changes={r.changes}>เปลี่ยน {r.changes} ครั้ง</span>
                     )}
                   </div>
