@@ -244,7 +244,7 @@ function HorizonTable({ data }: { data: ScanReport }) {
   return (
     <div className={`${CARD} p-5`}>
       <SectionTitle kind="dn">ถ้าถือตายตัว D+5 / D+10 / D+20</SectionTitle>
-      <p className={`${TS.body} text-white/45 mt-0.5`}>อีกวิธีวัด: นับทุกครั้งที่ติดสแกน ถือครบ N วันทำการแล้วขาย ใช้ตัวเลขชุดเดียวกับหน้าแรก</p>
+      <p className={`${TS.body} text-white/45 mt-0.5`}>อีกวิธีวัด: นับทุกครั้งที่ติดสแกน ถือครบ N วันทำการแล้วขาย ใช้ตัวเลขชุดเดียวกับหน้าแรก · D+10 = ผล 10 วันทำการหลังติดสแกน</p>
       <div className="overflow-x-auto mt-3">
         <table className="w-full max-w-[720px] text-left">
           <thead>
@@ -522,6 +522,7 @@ function SetupTables({ setups }: { setups: SetupEntry[] }) {
           <h3 className={`${TS.sectionTitle} text-white`}>{title} ({fmtInt(list.length)})</h3>
           <span className={`${TS.caption} text-white/40`}>หน้า {cur} / {total}</span>
         </div>
+        <p className={`${TS.body} px-1 text-white/45`} data-testid="rc-setup-measure">วัดจากวันซื้อ (ปิดวันถัดจากติดสแกน) ถึงวันหลุดสแกน (ขายที่ราคาปิดวันที่หลุดสแกนครบเกณฑ์)</p>
         <TableWrap>
           {head(exitLabel)}
           <tbody>

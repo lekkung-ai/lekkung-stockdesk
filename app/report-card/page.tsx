@@ -265,7 +265,7 @@ export default function ReportCardPage() {
         <div className="divide-y divide-white/[0.06]">
           {HORIZONS.map(h => (
             <div key={h} className="p-4">
-              <p className={`${TS.body} font-bold text-white/40 mb-2 px-1`}>D+{h} วันทำการ</p>
+              <p className={`${TS.body} font-bold text-white/40 mb-2 px-1`}>D+{h} = ผล {h} วันทำการหลังติดสแกน <span className="font-normal text-white/35">(ซื้อราคาปิดวันถัดไป · ขายราคาปิดวันที่ {h} นับจากวันติดสแกน)</span></p>
               <ComparisonTable horizon={h} />
             </div>
           ))}
