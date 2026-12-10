@@ -43,7 +43,8 @@ describe('/stock แผนตามกลยุทธ์ — แถวจริ�
     expect(summary('RJH')).toEqual(['sepa:gray', 'kell:gray', 'lekkung:blue', 'ppbp:green']);
     const sepa = chipsFromTickerRow('RJH', ROWS.RJH)[0];
     expect(sepa.entry).toBe(19.35);
-    expect(nextStepText(sepa)).toBe('รอฐาน');
+    expect(nextStepText(sepa)).toBe('รอทะลุ pivot 19.35');   // ราคาปิด 18.95 ยังต่ำกว่า pivot
+    expect(sepa.stop ?? null).toBeNull();                       // ไฟล์ 8 ธ.ค. ยังไม่มี VCP_Stop
   });
   it('CPALL: Kell เทา (อยู่ใน oliver_kell.json แม้ RS 79 < 90) + RS-7 ฐานพร้อม เหลือง · Breakout กรอบ 21.3% ไม่นับ', () => {
     expect(summary('CPALL')).toEqual(['kell:gray', 'rs7:yellow']);

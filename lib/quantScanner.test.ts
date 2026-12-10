@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildRows, filterRows, tabCounts, sepaChip, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
+  buildRows, filterRows, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
   QS_DEFAULT_STAGES, type QsInputs, type QsRow,
 } from './quantScanner';
 
@@ -17,11 +17,34 @@ describe('chip colours', () => {
   });
   it('SEPA อื่น = เทา "รอฐาน" (เกิน 5%, ไม่หดตัว, ผ่าน pivot แล้ว)', () => {
     expect(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 3, VCP_ToPivot: 5.5 }).color).toBe('gray');
-    expect(sepaChip({ Ticker: 'A', VCP_Contracting: false, VCP_T: 3, VCP_ToPivot: 1 }).status).toBe('รอฐาน');
+    expect(sepaChip({ Ticker: 'A', VCP_Contracting: false, VCP_T: 3, VCP_ToPivot: 1, VCP_Pivot: 11 }).status).toBe('รอฐาน');
     expect(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 3, VCP_ToPivot: -1 }).color).toBe('gray');
   });
   it('SEPA ไม่มี pivot → entry null', () => {
     expect(sepaChip({ Ticker: 'A', VCP_Pivot: null }).entry).toBeNull();
+  });
+  it('SEPA คัท = VCP_Stop จากไฟล์ · ไม่มีฟิลด์ / null = ไม่มีคัท (เว็บไม่คิดเอง)', () => {
+    const withStop = sepaChip({ Ticker: 'A', VCP_Pivot: 19.69, VCP_ToPivot: 3.8, VCP_Stop: 18.3 });
+    expect(withStop.stop).toBe(18.3);
+    expect(cutNote(withStop)).toBe('pivot × 0.93 (ปัดตาม tick)');
+    const noField = sepaChip({ Ticker: 'A', VCP_Pivot: 19.69, VCP_ToPivot: 3.8 });
+    expect(noField.stop).toBeNull();
+    expect(cutNote(noField)).toBe('คัทจาก pivot · รอสแกนรอบถัดไป');
+    expect(sepaChip({ Ticker: 'A', VCP_Pivot: 19.69, VCP_Stop: 'x' }).stop).toBeNull();
+  });
+  it('SEPA ทำอะไรต่อ: ไม่มีฐาน / ต่ำกว่า pivot / ถึง-เลย pivot', () => {
+    const none = sepaChip({ Ticker: 'A', VCP_Pivot: null, VCP_Stop: null });
+    expect(none.status).toBe(SEPA_NO_BASE);
+    expect(nextStepText(none)).toBe('ยังไม่มีฐาน');
+    expect(cutNote(none)).toBe('ไม่มี pivot · ยังไม่มีคัท');
+    const below = sepaChip({ Ticker: 'A', VCP_Pivot: 19.69, VCP_ToPivot: 3.8, VCP_Stop: 18.3 });
+    expect(below.status).toBe('รอฐาน');
+    expect(nextStepText(below)).toBe('รอทะลุ pivot 19.69');
+    const readyBelow = sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 2, VCP_Pivot: 150, VCP_Stop: 139.5 });
+    expect(readyBelow.color).toBe('yellow');                        // ป้ายสีไม่เปลี่ยน
+    expect(nextStepText(readyBelow)).toBe('รอทะลุ pivot 150');
+    expect(nextStepText(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 0, VCP_Pivot: 11 }))).toBe('ใกล้ pivot');
+    expect(nextStepText(sepaChip({ Ticker: 'A', VCP_ToPivot: -3, VCP_Pivot: 11 }))).toBe('เลยจุดเข้า · อย่าไล่');
   });
   it('Kell: ผ่าน = มีแถวใน oliver_kell.json · เทาเสมอ · ไม่มีจุดเข้า · ไม่มีป้าย 🔥', () => {
     const c = kellChip();

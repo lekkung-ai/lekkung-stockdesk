@@ -1,8 +1,9 @@
 // ตาราง "แผนตามกลยุทธ์" — ใช้ร่วมกันที่แถวกางของ /scanner และการ์ดในหน้า /stock/[ticker]
-// แสดงอย่างเดียว: ป้าย / จุดเข้า / ทำอะไรต่อ มาจาก lib/quantScanner (กฎชุดเดียว) · คัท = "—" ทุกตัว (รอ refactor)
+// แสดงอย่างเดียว: ป้าย / จุดเข้า / คัท / ทำอะไรต่อ มาจาก lib/quantScanner (กฎชุดเดียว)
+// คัท: SEPA = VCP_Stop จาก sepa.json (pipeline คิด) · กลยุทธ์อื่น "—" (รอ refactor)
 import type { ReactNode } from 'react';
 import {
-  STRATEGY_LABEL, REFACTOR_NOTE, nextStepText, type ChipColor, type QsChip, type StrategyKey,
+  STRATEGY_LABEL, cutNote, nextStepText, type ChipColor, type QsChip, type StrategyKey,
 } from '@/lib/quantScanner';
 
 export const CHIP_CLS: Record<ChipColor, string> = {
@@ -50,8 +51,11 @@ export default function StrategyPlanTable({ chips, extra, below }: {
               ) : <span className="text-white/30">—</span>}
             </div>
             <div>
-              <span className="text-white/40 @2xl:hidden">คัท </span><span className="text-white/30">—</span>
-              <div className="text-[12px] text-[#e76624]/90">{REFACTOR_NOTE[c.key]}</div>
+              <span className="text-white/40 @2xl:hidden">คัท </span>
+              {c.stop != null
+                ? <span className="font-semibold tabular-nums text-[#f09595]" data-testid="plan-stop">{fmt(c.stop)}</span>
+                : <span className="text-white/30">—</span>}
+              <div className={`text-[12px] ${c.stop != null ? 'text-white/40' : 'text-[#e76624]/90'}`}>{cutNote(c)}</div>
             </div>
             <div className="text-white/85"><span className="text-white/40 @2xl:hidden">ทำอะไรต่อ: </span>{nextStepText(c)}</div>
             {extra && <div className="text-[12px]">{extra(c.key)}</div>}

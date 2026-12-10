@@ -40,6 +40,8 @@ export interface QsChip {
   toEntryPct: number | null;
   /** RS-7: รหัสสถานะของทุกแบบที่ติด (ใช้สร้างข้อความ "ทำอะไรต่อ") */
   codes?: string[];
+  /** จุดคัทจากไฟล์สแกน (SEPA = VCP_Stop · pipeline คิด pivot × 0.93 ปัดตาม tick) · ไม่มี = null / ไม่มี key */
+  stop?: number | null;
 }
 
 export interface QsRow {
@@ -57,7 +59,7 @@ export interface QsRow {
 
 // ── อินพุต (ตัวโหลดอ่าน JSON ทีละฟิลด์แล้วส่งเข้ามา) ─────────────────────────────
 export interface QsBase { ticker: string; price: number | null; stage: string | null; rs: number | null; isFund: boolean }
-export interface QsSepaIn extends SepaTierFields { Ticker: string; VCP_Pivot?: unknown }
+export interface QsSepaIn extends SepaTierFields { Ticker: string; VCP_Pivot?: unknown; VCP_Stop?: unknown }
 export interface QsKellIn { Ticker: string }
 export interface QsRs7In { ticker: string; patterns: { id: number; status: string }[]; pivot: number | null; to_pivot: number | null }
 export interface QsBreakoutIn { Ticker: string; boxHigh: number | null; toBreak: number | null; boxWidth: number | null }
@@ -77,15 +79,23 @@ const fin = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
 
 // ── ป้ายต่อกลยุทธ์ ─────────────────────────────────────────────────────────
 
-/** SEPA: อยู่ใน sepa.json = ผ่าน · ชั้น 🎯 พร้อมยิงของหน้า SEPA (lib/sepaTier) = เหลือง · อื่น = เทา "รอฐาน" */
+/** SEPA: อยู่ใน sepa.json = ผ่าน · ชั้น 🎯 พร้อมยิงของหน้า SEPA (lib/sepaTier) = เหลือง · อื่น = เทา
+ *  สถานะ: 🎯 พร้อมยิง · ไม่มี pivot = "ยังไม่มีฐาน" · อื่น = "รอฐาน" · คัท = VCP_Stop จากไฟล์ (เว็บไม่คิดเอง) */
 export function sepaChip(r: QsSepaIn): QsChip {
   const ready = tierOf(r) === 'ready';
-  const pivot = toNum(r.VCP_Pivot);
+  const p = toNum(r.VCP_Pivot);
+  const pivot = p != null && p > 0 ? p : null;
+  const s = toNum(r.VCP_Stop);
   return {
-    key: 'sepa', color: ready ? 'yellow' : 'gray', status: ready ? '🎯 พร้อมยิง' : 'รอฐาน',
-    entry: pivot != null && pivot > 0 ? pivot : null, entryField: 'VCP_Pivot', toEntryPct: toNum(r.VCP_ToPivot),
+    key: 'sepa', color: ready ? 'yellow' : 'gray',
+    status: ready ? '🎯 พร้อมยิง' : pivot == null ? SEPA_NO_BASE : 'รอฐาน',
+    entry: pivot, entryField: 'VCP_Pivot', toEntryPct: toNum(r.VCP_ToPivot),
+    stop: s != null && s > 0 ? s : null,
   };
 }
+
+export const SEPA_NO_BASE = 'ยังไม่มีฐาน';
+const fmtPx = (v: number) => (v >= 100 && Number.isInteger(v) ? v.toFixed(0) : v.toFixed(2));
 
 /** Kell: ผ่าน = มีแถวใน oliver_kell.json (7/7 · รายชื่อเดียวกับหน้า /kell) · เทาเสมอ · ไม่ใช้ RS ตัดออก
  *  (🔥 Leader Ready = ป้ายเพิ่มของหน้า /kell และ /stock ไม่ใช่เกณฑ์ผ่าน — lib/kellLeader) */
@@ -197,6 +207,9 @@ export function nextStepText(c: QsChip): string {
   const passed = c.toEntryPct != null && c.toEntryPct < 0;
   switch (c.key) {
     case 'sepa':
+      // ไม่มี pivot → ยังไม่มีฐาน · ราคาปิดสแกนต่ำกว่า pivot (VCP_ToPivot > 0) → รอทะลุ · ถึง / เลย pivot → สถานะเดิมของหน้า SEPA
+      if (c.entry == null) return SEPA_NO_BASE;
+      if (c.toEntryPct != null && c.toEntryPct > 0) return `รอทะลุ pivot ${fmtPx(c.entry)}`;
       if (c.color === 'yellow') return 'ใกล้ pivot';
       return passed ? 'เลยจุดเข้า · อย่าไล่' : 'รอฐาน';
     case 'kell':
@@ -243,9 +256,16 @@ export function tabCounts(rows: QsRow[]): Record<QsTab | 'all', number> {
   return c;
 }
 
-/** สิ่งที่ยังไม่มีข้อมูลในไฟล์สแกน (แสดงใต้แผนตามกลยุทธ์) */
+/** บรรทัดเล็กใต้ช่องคัท: SEPA = ที่มาของคัท / เหตุที่ยังไม่มี · กลยุทธ์อื่น = REFACTOR_NOTE */
+export function cutNote(c: QsChip): string {
+  if (c.key !== 'sepa') return REFACTOR_NOTE[c.key];
+  if (c.stop != null) return 'pivot × 0.93 (ปัดตาม tick)';
+  return c.entry == null ? 'ไม่มี pivot · ยังไม่มีคัท' : 'คัทจาก pivot · รอสแกนรอบถัดไป';
+}
+
+/** สิ่งที่ยังไม่มีข้อมูลในไฟล์สแกน (แสดงใต้แผนตามกลยุทธ์) · SEPA ใช้ cutNote แทน */
 export const REFACTOR_NOTE: Record<StrategyKey, string> = {
-  sepa: 'คัทจาก pivot ยังไม่มีในไฟล์ · รอ refactor',
+  sepa: 'คัท = VCP_Stop จากไฟล์สแกน',
   kell: 'ยังไม่มีจุดเข้า / คัท · รอ refactor',
   rs7: 'ยังไม่มีจุดคัท · รอ refactor',
   breakout: 'ยังไม่มีจุดคัท · รอ refactor',

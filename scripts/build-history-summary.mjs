@@ -172,7 +172,7 @@ for (const fname of ['r59.json', 'r246.json']) {
   const combined = byTicker(scan('combined'), 'ticker', ['ticker', 'price', 'stage', 'rs_score', 'Is_Fund']);
   const marketStage = byTicker(scan('market_stage'), 'Ticker', ['Ticker', 'ADTV(MB)', 'Stage_Confirmed']); // Stage_Confirmed → Stage ที่ /stock กรอง / แสดง (แบบ D)
   const sepa = byTicker(scan('sepa'), 'Ticker', [
-    'Ticker', 'VCP_Pivot', 'VCP_ToPivot', 'VCP_T', 'VCP_Contracting', 'RS_Rating', '%_From_High',
+    'Ticker', 'VCP_Pivot', 'VCP_ToPivot', 'VCP_T', 'VCP_Contracting', 'VCP_Stop', 'RS_Rating', '%_From_High',
     // ช่องฐาน VCP ใต้แถว SEPA ในหน้า /stock
     'VCP_Footprint', 'VCP_Weeks', 'VCP_MaxDepth', 'VCP_FinalDepth', 'VCP_VolRatio',
   ]);

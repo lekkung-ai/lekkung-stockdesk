@@ -63,7 +63,7 @@ export function inputsFromRaw(
   const sepa = rowsOf(raw.sepa).flatMap(r => {
     const Ticker = str(r.Ticker);
     return Ticker ? [{
-      Ticker, VCP_Pivot: r.VCP_Pivot, VCP_ToPivot: r.VCP_ToPivot, VCP_T: r.VCP_T, VCP_Contracting: r.VCP_Contracting,
+      Ticker, VCP_Pivot: r.VCP_Pivot, VCP_ToPivot: r.VCP_ToPivot, VCP_T: r.VCP_T, VCP_Contracting: r.VCP_Contracting, VCP_Stop: r.VCP_Stop,
       RS_Rating: r.RS_Rating, '%_From_High': r['%_From_High'],
     }] : [];
   });
@@ -90,6 +90,7 @@ export interface QsReportCard {
   from: string | null; to: string | null; kind: 'scan' | 'event';
 }
 
+// Report Card SEPA ยังวัดจากวันแรกที่ติดสแกน (ไม่ใช่จุดซื้อที่ pivot · มัธยฐานต่ำกว่า pivot 4.6%) → รอ refactor: วัด SEPA จากวันทะลุ pivot
 const RC_KEY: Partial<Record<StrategyKey, string>> = { sepa: 'sepa', kell: 'kell', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp' };
 
 /**
