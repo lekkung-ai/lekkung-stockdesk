@@ -299,7 +299,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
         <div>
           <span className={`mr-1 rounded border px-1.5 font-semibold ${CHIP_CLS.gray}`}>เทา</span> ผ่าน แต่เลยจุด / ยังไม่มีจุดเข้า
           {' '}<span className={`mx-1 rounded border px-1.5 font-semibold ${CHIP_CLS.blue}`}>น้ำเงิน</span> Lekkung Growth คุณภาพ ✓
-          {' '}· ตลาดผ่าน 0/3 → ป้ายเขียวต่อท้าย "ไม้ทดลอง" · เรียง: ระยะถึงจุดเข้า → จำนวนกลยุทธ์ → RS · กดแถวเพื่อดูแผน
+          {' '}· ตลาดผ่าน 0/3 → ป้ายเขียวต่อท้าย &ldquo;ไม้ทดลอง&rdquo; · เรียง: ระยะถึงจุดเข้า → จำนวนกลยุทธ์ → RS · กดแถวเพื่อดูแผน
         </div>
       </div>
     </div>
