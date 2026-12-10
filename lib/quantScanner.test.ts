@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildRows, filterRows, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
+  buildRows, filterRows, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
   QS_DEFAULT_STAGES, type QsInputs, type QsRow,
 } from './quantScanner';
 
@@ -88,6 +88,24 @@ describe('buildRows', () => {
     expect(rows.map(r => r.ticker)).toEqual(['BOTH']);
     expect(rows[0].tab).toBe('today');
     expect(rows[0].chips.map(c => c.key)).toEqual(['lekkung', 'ppbp']);
+  });
+  it('PPBP: สัญญาณวันนี้ + ผ่าน Lekkung = เขียว · ไม่ผ่าน = เหลือง · ข้อความ "ทำอะไรต่อ" ตามสี', () => {
+    const inp = empty();
+    inp.base = [base('Q'), base('NQ')];
+    inp.sepa = [{ Ticker: 'Q' } as never, { Ticker: 'NQ' } as never];
+    inp.lekkung = ['Q'];
+    inp.ppbp = ['Q', 'NQ'];
+    const rows = buildRows(inp);
+    const ppbp = (t: string) => rows.find(r => r.ticker === t)!.chips.find(c => c.key === 'ppbp')!;
+    expect(ppbp('Q').color).toBe('green');
+    expect(ppbp('NQ').color).toBe('yellow');
+    expect(nextStepText(ppbp('Q'))).toBe(PPBP_PASS);
+    expect(nextStepText(ppbp('NQ'))).toBe(PPBP_NOT_PASS);
+    expect(ppbpChip(true).status).toBe('สัญญาณวันนี้ · คุณภาพผ่าน');
+    expect(ppbpChip(false).status).toBe('สัญญาณวันนี้ · ยังไม่ผ่านคุณภาพ');
+    // ไม่มีแถวใน ppbp.json = ไม่มีป้าย PPBP
+    const none = empty(); none.base = [base('Q')]; none.sepa = [{ Ticker: 'Q' } as never]; none.lekkung = ['Q'];
+    expect(buildRows(none)[0].chips.some(c => c.key === 'ppbp')).toBe(false);
   });
   it('Kell RS < 90 (หรือไม่มี RS) ขึ้นลิสต์เป็นชิปเทา · แท็บเฝ้าดู', () => {
     const inp = empty();

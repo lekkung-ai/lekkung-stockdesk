@@ -125,7 +125,13 @@ export function breakoutChip(b: QsBreakoutIn): QsChip | null {
 }
 
 const LEKKUNG_CHIP: QsChip = { key: 'lekkung', color: 'blue', status: 'คุณภาพ ✓', entry: null, entryField: null, toEntryPct: null };
-const PPBP_CHIP: QsChip = { key: 'ppbp', color: 'green', status: 'สัญญาณวันนี้', entry: null, entryField: null, toEntryPct: null };
+/** PPBP: อยู่ใน ppbp.json = สัญญาณวันนี้ · ผ่าน Lekkung Growth ด้วย = เขียว · ไม่ผ่าน = เหลือง
+ *  (ไม่มีสัญญาณวันนี้ = ไม่มีแถวใน ppbp.json = ไม่มีป้าย) */
+export const PPBP_PASS = 'สัญญาณวันนี้ · คุณภาพผ่าน';
+export const PPBP_NOT_PASS = 'สัญญาณวันนี้ · ยังไม่ผ่านคุณภาพ';
+export function ppbpChip(passLekkung: boolean): QsChip {
+  return { key: 'ppbp', color: passLekkung ? 'green' : 'yellow', status: passLekkung ? PPBP_PASS : PPBP_NOT_PASS, entry: null, entryField: null, toEntryPct: null };
+}
 
 export function tabOf(chips: QsChip[]): QsTab {
   if (chips.some(c => c.color === 'green')) return 'today';
@@ -169,11 +175,12 @@ export function chipMap(inp: QsInputs): Map<string, QsChip[]> {
   for (const b of inp.breakout) add(b.Ticker, breakoutChip(b));
   for (const t of inp.lekkung) add(t, LEKKUNG_CHIP);
   const ppbp = new Set(inp.ppbp);
+  const lekkung = new Set(inp.lekkung);
   const out = new Map<string, QsChip[]>();
   for (const [t, list] of chips) {
     const core = list.filter(c => CORE.has(c.key));
     if (!core.length) continue;
-    if (ppbp.has(t)) core.push(PPBP_CHIP);
+    if (ppbp.has(t)) core.push(ppbpChip(lekkung.has(t)));
     core.sort((x, y) => STRATEGY_ORDER.indexOf(x.key) - STRATEGY_ORDER.indexOf(y.key));
     out.set(t, core);
   }
@@ -223,7 +230,7 @@ export function nextStepText(c: QsChip): string {
     case 'breakout':
       return c.color === 'green' ? 'เบรกกรอบวันนี้' : 'รอเบรกกรอบ';
     case 'ppbp':
-      return 'สัญญาณวันนี้';
+      return c.color === 'green' ? PPBP_PASS : PPBP_NOT_PASS;
     case 'lekkung':
       return 'คุณภาพ · ไม่มีจุดเข้า';
   }

@@ -56,8 +56,8 @@ describe('/stock แผนตามกลยุทธ์ — แถวจริ�
     expect(c.entry).toBe(16.45);
     expect(nextStepText(c)).toBe('เบรกกรอบวันนี้');
   });
-  it('OSP: SEPA เทา + RS-7 เทา + PPBP เขียว', () => {
-    expect(summary('OSP')).toEqual(['sepa:gray', 'rs7:gray', 'ppbp:green']);
+  it('OSP: SEPA เทา + RS-7 เทา + PPBP เหลือง (สัญญาณวันนี้ แต่ไม่ผ่าน Lekkung)', () => {
+    expect(summary('OSP')).toEqual(['sepa:gray', 'rs7:gray', 'ppbp:yellow']);
   });
   it('PTT: ไม่ผ่านกลยุทธ์ใด → [] · แถวหาย / ผิดรูป → []', () => {
     expect(chipsFromTickerRow('PTT', ROWS.PTT)).toEqual([]);
