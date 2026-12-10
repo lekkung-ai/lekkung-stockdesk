@@ -38,13 +38,15 @@ const ROWS: Record<string, Record<string, unknown>> = {
 
 const summary = (t: string) => chipsFromTickerRow(t, ROWS[t]).map(c => `${c.key}:${c.color}`);
 
-describe('/stock Kell — ฟิลด์ Status / EMA10 / Dist_EMA10_% จากแถว oliver_kell.json', () => {
+describe('/stock Kell — ฟิลด์ Signal / EMA10 / Dist_EMA10_% จากแถว oliver_kell.json', () => {
   const row = (kell: Record<string, unknown>) => ({ ...ROWS.CPALL, kell: { Ticker: 'CPALL', ...kell } });
-  it('Status ชิด EMA = เขียว จุดเข้า EMA10 · Leader Ready = เทา', () => {
-    const g = chipsFromTickerRow('CPALL', row({ Status: 'ชิด EMA', EMA10: 51.1, 'Dist_EMA10_%': 0.3 })).find(c => c.key === 'kell')!;
-    expect(g).toMatchObject({ color: 'green', entry: 51.1, toEntryPct: -0.3 });
-    const y = chipsFromTickerRow('CPALL', row({ Status: '🔥 Leader Ready', EMA10: 51.1, 'Dist_EMA10_%': 0.3 })).find(c => c.key === 'kell')!;
-    expect(y.color).toBe('gray');
+  it('Signal EMAC Buy = เขียว จุดเข้า EMA10 · Trend Riding = เหลือง · Status 🔥 ไม่มีผล', () => {
+    const g = chipsFromTickerRow('CPALL', row({ Signal: 'EMAC Buy', Status: '🔥 Leader Ready', EMA10: 51.1, 'Dist_EMA10_%': 0.3 })).find(c => c.key === 'kell')!;
+    expect(g).toMatchObject({ color: 'green', entry: 51.1, distNote: 'ห่าง EMA ใกล้สุด 0.30%' });
+    const y = chipsFromTickerRow('CPALL', row({ Signal: 'Trend Riding', Status: '🔥 Leader Ready', EMA10: 51.1, 'Dist_EMA10_%': 0.3 })).find(c => c.key === 'kell')!;
+    expect(y.color).toBe('yellow');
+    const n = chipsFromTickerRow('CPALL', row({ Status: '🔥 Leader Ready', EMA10: 51.1 })).find(c => c.key === 'kell')!;
+    expect(n.color).toBe('gray');
   });
 });
 

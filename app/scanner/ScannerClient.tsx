@@ -293,8 +293,8 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
 
       <div className="grid gap-2 text-[12px] text-white/50 md:grid-cols-2">
         <div>
-          <span className={`mr-1 rounded border px-1.5 font-semibold ${CHIP_CLS.green}`}>เขียว</span> เข้าได้วันนี้ (Breakout BROKE · RS-7 ⭐ · Kell ชิด EMA · PPBP ที่ผ่านคุณภาพ)
-          {' '}<span className={`mx-1 rounded border px-1.5 font-semibold ${CHIP_CLS.yellow}`}>เหลือง</span> ใกล้ (SEPA 🎯 พร้อมยิง · RS-7 ฐานพร้อม · PPBP ที่ยังไม่ผ่านคุณภาพ)
+          <span className={`mr-1 rounded border px-1.5 font-semibold ${CHIP_CLS.green}`}>เขียว</span> เข้าได้วันนี้ (Breakout BROKE · RS-7 ⭐ · Kell EMAC Buy · PPBP ที่ผ่านคุณภาพ)
+          {' '}<span className={`mx-1 rounded border px-1.5 font-semibold ${CHIP_CLS.yellow}`}>เหลือง</span> ใกล้ (SEPA 🎯 พร้อมยิง · RS-7 ฐานพร้อม · Kell Trend Riding · PPBP ที่ยังไม่ผ่านคุณภาพ)
         </div>
         <div>
           <span className={`mr-1 rounded border px-1.5 font-semibold ${CHIP_CLS.gray}`}>เทา</span> ผ่าน แต่เลยจุด / ยังไม่มีจุดเข้า

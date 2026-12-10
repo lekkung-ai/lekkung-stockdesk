@@ -46,24 +46,30 @@ describe('chip colours', () => {
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 0, VCP_Pivot: 11 }))).toBe('ใกล้ pivot');
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_ToPivot: -3, VCP_Pivot: 11 }))).toBe('เลยจุดเข้า · อย่าไล่');
   });
-  it('Kell: เขียวเฉพาะ Status "ชิด EMA" · 🔥 Leader Ready / อื่น = เทา · จุดเข้า = EMA10 จากไฟล์', () => {
-    const tight = kellChip({ Ticker: 'A', Status: 'ชิด EMA', EMA10: 50.5, Dist_EMA10_Pct: 0.4 });
-    expect(tight).toMatchObject({ color: 'green', status: 'ชิด EMA', entry: 50.5, entryField: 'EMA10', toEntryPct: -0.4 });
-    expect(nextStepText(tight)).toBe('ชิด EMA10 · ใกล้จุดเข้า');
-    for (const status of ['🔥 Leader Ready', 'Trend OK', 'ผ่าน 7/7']) {
-      const c = kellChip({ Ticker: 'A', Status: status, EMA10: 50.5, Dist_EMA10_Pct: 0.4 });
+  it('Kell: Signal EMAC Buy = เขียว · Trend Riding = เหลือง · ไม่มี / อื่น = เทา · 🔥 ไม่ใช้ตัดสินสี', () => {
+    const g = kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 50.5, Dist_EMA10_Pct: 0.4 });
+    expect(g).toMatchObject({ color: 'green', status: 'EMAC Buy', entry: 50.5, entryField: 'EMA10', distNote: 'ห่าง EMA ใกล้สุด 0.40%' });
+    expect(nextStepText(g)).toBe('EMA10 เพิ่งตัดขึ้น EMA20');
+    const y = kellChip({ Ticker: 'A', Signal: 'Trend Riding', EMA10: 50.5, Dist_EMA10_Pct: 1.2 });
+    expect(y).toMatchObject({ color: 'yellow', status: 'Trend Riding', distNote: 'ห่าง EMA ใกล้สุด 1.20%' });
+    expect(nextStepText(y)).toBe('วิ่งในเทรนด์ · แนบเส้น');
+    for (const k of [{ Ticker: 'A', EMA10: 50.5 }, { Ticker: 'A', Signal: 'อื่น', EMA10: 50.5 }]) {
+      const c = kellChip(k);
       expect(c.color).toBe('gray');
-      expect(c.entry).toBe(50.5);
-      expect(nextStepText(c)).toBe('รอย่อเข้า EMA10');
+      expect(nextStepText(c)).toBe('ยังไม่มีจุดเข้า');
     }
+    expect(kellChip().color).toBe('gray');
   });
-  it('Kell: ไม่มีฟิลด์ EMA10 → จุดเข้า "—" (ไม่คิดจาก Dist_EMA10_%) · ไม่มีระยะ', () => {
-    const c = kellChip({ Ticker: 'A', Status: 'Trend OK', Dist_EMA10_Pct: 1.2 });
+  it('Kell: ไม่มี EMA10 → จุดเข้า "—" · ไม่มี Dist → ไม่มีป้ายระยะ · คอลัมน์ใกล้จุดเข้าใช้ป้ายระยะ', () => {
+    const c = kellChip({ Ticker: 'A', Signal: 'Trend Riding', Dist_EMA10_Pct: 1.2 });
     expect(c.entry).toBeNull();
     expect(c.toEntryPct).toBeNull();
-    expect(c.status).toBe('ผ่าน · ยังไม่มีจุดเข้า');
-    expect(nextStepText(c)).toBe('ยังไม่มีจุดเข้า');
-    expect(kellChip().color).toBe('gray');
+    expect(kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9 }).distNote).toBeUndefined();
+    expect(nearestText([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9, Dist_EMA10_Pct: 0.5 })])).toBe('Kell ห่าง EMA ใกล้สุด 0.50%');
+  });
+  it('Kell เขียว + ตลาดผ่าน 0/3 → ไม้ทดลอง · เหลืองไม่ต่อท้าย', () => {
+    const out = applyExperimental([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9 }), kellChip({ Ticker: 'B', Signal: 'Trend Riding', EMA10: 9 })], 0);
+    expect(out.map(c => c.status)).toEqual(['EMAC Buy · ไม้ทดลอง', 'Trend Riding']);
   });
   it('RS-7: ⭐ = เขียว · SETUP = เหลือง · อื่น = เทา', () => {
     const mk = (status: string) => rs7Chip({ ticker: 'A', patterns: [{ id: 1, status }], pivot: 10, to_pivot: -0.02 })!;

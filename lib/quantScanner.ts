@@ -42,6 +42,8 @@ export interface QsChip {
   codes?: string[];
   /** จุดคัทจากไฟล์สแกน (SEPA = VCP_Stop · pipeline คิด pivot × 0.93 ปัดตาม tick) · ไม่มี = null / ไม่มี key */
   stop?: number | null;
+  /** ข้อความระยะแทน "ห่าง ±x%" เมื่อระยะของไฟล์ไม่มีทิศ (Kell: "ห่าง EMA ใกล้สุด x%" จาก Dist_EMA10_%) */
+  distNote?: string;
 }
 
 export interface QsRow {
@@ -60,8 +62,8 @@ export interface QsRow {
 // ── อินพุต (ตัวโหลดอ่าน JSON ทีละฟิลด์แล้วส่งเข้ามา) ─────────────────────────────
 export interface QsBase { ticker: string; price: number | null; stage: string | null; rs: number | null; isFund: boolean }
 export interface QsSepaIn extends SepaTierFields { Ticker: string; VCP_Pivot?: unknown; VCP_Stop?: unknown }
-/** Status / EMA10 / Dist_EMA10_% = ฟิลด์ของ oliver_kell.json (ไม่มี = ไม่มีค่า) */
-export interface QsKellIn { Ticker: string; Status?: unknown; EMA10?: unknown; Dist_EMA10_Pct?: unknown }
+/** Signal / EMA10 / Dist_EMA10_% = ฟิลด์ของ oliver_kell.json (ไม่มี = ไม่มีค่า) */
+export interface QsKellIn { Ticker: string; Signal?: unknown; EMA10?: unknown; Dist_EMA10_Pct?: unknown }
 export interface QsRs7In { ticker: string; patterns: { id: number; status: string }[]; pivot: number | null; to_pivot: number | null }
 export interface QsBreakoutIn { Ticker: string; boxHigh: number | null; toBreak: number | null; boxWidth: number | null }
 export interface QsInputs {
@@ -98,21 +100,25 @@ export function sepaChip(r: QsSepaIn): QsChip {
 export const SEPA_NO_BASE = 'ยังไม่มีฐาน';
 const fmtPx = (v: number) => (v >= 100 && Number.isInteger(v) ? v.toFixed(0) : v.toFixed(2));
 
-/** สถานะของหน้า /kell ที่นับเป็น "ชิด EMA" (app/kell/page.tsx เทียบ s.Status === 'ชิด EMA' · สีเขียวของหน้านั้น) */
-export const KELL_TIGHT_STATUS = 'ชิด EMA';
+export const KELL_EMAC = 'EMAC Buy';
+export const KELL_TREND = 'Trend Riding';
 
-/** Kell: ผ่าน = มีแถวใน oliver_kell.json (7/7 · รายชื่อเดียวกับหน้า /kell)
- *  เขียว = Status 'ชิด EMA' ตามกติกาเดิมของหน้า /kell · อื่น = เทา (🔥 Leader Ready ไม่ใช้ตัดสินสี — lib/kellLeader)
- *  จุดเข้า = ราคา EMA10 จากไฟล์ · ไม่มีฟิลด์ = null · ระยะ = Dist_EMA10_% ของไฟล์ (ราคาอยู่เหนือ EMA10 → เป็นลบ) */
+/** Kell: ผ่าน = มีแถวใน oliver_kell.json (7/7 · รายชื่อเดียวกับหน้า /kell · ทุกแถวแนบ EMA10/EMA20 ≤ 3.5% อยู่แล้ว)
+ *  สีจากฟิลด์ Signal: "EMAC Buy" (EMA10 เพิ่งตัดขึ้น EMA20) = เขียว · "Trend Riding" = เหลือง · อื่น / ไม่มี = เทา
+ *  (Status 🔥 Leader Ready ใส่ทุกแถวตายตัวใน scan_oliver_kell.py → ไม่ใช้ตัดสินสี)
+ *  จุดเข้า = ราคา EMA10 จากไฟล์ · ระยะ = Dist_EMA10_% ของไฟล์ = ระยะถึง EMA10 หรือ EMA20 ที่ใกล้กว่า (ไม่มีทิศ)
+ *  → แสดง "ห่าง EMA ใกล้สุด x%" · toEntryPct = −x ใช้เรียงเท่านั้น (ราคาอยู่เหนือเส้น) */
 export function kellChip(k: QsKellIn = { Ticker: '' }): QsChip {
-  const tight = k.Status === KELL_TIGHT_STATUS;
+  const color: ChipColor = k.Signal === KELL_EMAC ? 'green' : k.Signal === KELL_TREND ? 'yellow' : 'gray';
   const e = toNum(k.EMA10);
   const entry = e != null && e > 0 ? e : null;
   const d = toNum(k.Dist_EMA10_Pct);
+  const dist = d == null ? null : Math.abs(d);
   return {
-    key: 'kell', color: tight ? 'green' : 'gray',
-    status: tight ? KELL_TIGHT_STATUS : entry == null ? 'ผ่าน · ยังไม่มีจุดเข้า' : 'ผ่าน 7/7',
-    entry, entryField: entry == null ? null : 'EMA10', toEntryPct: entry == null || d == null ? null : -Math.abs(d),
+    key: 'kell', color,
+    status: color === 'green' ? KELL_EMAC : color === 'yellow' ? KELL_TREND : entry == null ? 'ผ่าน · ยังไม่มีจุดเข้า' : 'ผ่าน 7/7',
+    entry, entryField: entry == null ? null : 'EMA10', toEntryPct: entry == null || dist == null ? null : -dist,
+    ...(dist != null ? { distNote: `ห่าง EMA ใกล้สุด ${dist.toFixed(2)}%` } : {}),
   };
 }
 
@@ -163,11 +169,11 @@ export function nearestEntryPct(chips: QsChip[]): number | null {
 }
 
 /** กลยุทธ์ที่ไม่ใช่เทา / น้ำเงิน และใกล้จุดเข้าที่สุด (|ระยะ| เล็กสุด · ค่าเดียวกับที่ใช้เรียง) · ไม่มี = null */
-export function nearestStrategy(chips: QsChip[]): { key: StrategyKey; pct: number } | null {
-  let best: { key: StrategyKey; pct: number } | null = null;
+export function nearestStrategy(chips: QsChip[]): { key: StrategyKey; pct: number; distNote?: string } | null {
+  let best: { key: StrategyKey; pct: number; distNote?: string } | null = null;
   for (const c of chips) {
     if ((c.color !== 'green' && c.color !== 'yellow') || c.toEntryPct == null) continue;
-    if (best == null || Math.abs(c.toEntryPct) < Math.abs(best.pct)) best = { key: c.key, pct: c.toEntryPct };
+    if (best == null || Math.abs(c.toEntryPct) < Math.abs(best.pct)) best = { key: c.key, pct: c.toEntryPct, distNote: c.distNote };
   }
   return best;
 }
@@ -178,7 +184,7 @@ export const NEAREST_PASSED = 'เลยจุดเข้า · รอฐาน
  *  มีป้ายเขียว / เหลืองแต่ไม่มีระยะจากไฟล์ → "—" */
 export function nearestText(chips: QsChip[]): string {
   const n = nearestStrategy(chips);
-  if (n) return `${STRATEGY_LABEL[n.key]} ${n.pct > 0 ? '+' : ''}${n.pct.toFixed(2)}%`;
+  if (n) return n.distNote ? `${STRATEGY_LABEL[n.key]} ${n.distNote}` : `${STRATEGY_LABEL[n.key]} ${n.pct > 0 ? '+' : ''}${n.pct.toFixed(2)}%`;
   return chips.some(c => c.color === 'green' || c.color === 'yellow') ? '—' : NEAREST_PASSED;
 }
 
@@ -260,8 +266,9 @@ export function nextStepText(c: QsChip): string {
       if (c.color === 'yellow') return 'ใกล้ pivot';
       return passed ? 'เลยจุดเข้า · อย่าไล่' : 'รอฐาน';
     case 'kell':
-      if (c.entry == null) return 'ยังไม่มีจุดเข้า';
-      return c.color === 'green' ? 'ชิด EMA10 · ใกล้จุดเข้า' : 'รอย่อเข้า EMA10';
+      if (c.color === 'green') return 'EMA10 เพิ่งตัดขึ้น EMA20';
+      if (c.color === 'yellow') return 'วิ่งในเทรนด์ · แนบเส้น';
+      return 'ยังไม่มีจุดเข้า';
     case 'rs7': {
       if (c.color === 'green') return 'จุดซื้อวันนี้';
       if (c.color === 'yellow') return 'ใกล้ pivot';

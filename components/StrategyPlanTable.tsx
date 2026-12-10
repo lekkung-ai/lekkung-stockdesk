@@ -47,7 +47,7 @@ export default function StrategyPlanTable({ chips, extra, below }: {
               <span className="text-white/40 @2xl:hidden">จุดเข้า </span>
               {c.entry != null ? (
                 <><span className="font-semibold tabular-nums text-white">{fmt(c.entry)}</span>{' '}
-                  <span className="text-[12px] text-white/40">{c.entryField}{c.toEntryPct != null && ` · ห่าง ${sgn(c.toEntryPct)}%`}</span></>
+                  <span className="text-[12px] text-white/40">{c.entryField}{c.distNote ? ` · ${c.distNote}` : c.toEntryPct != null && ` · ห่าง ${sgn(c.toEntryPct)}%`}</span></>
               ) : <span className="text-white/30">—</span>}
             </div>
             <div>
