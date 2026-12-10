@@ -5,7 +5,7 @@ import path from 'path';
 import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
 import { isObj, num, str, reportCardsFromRaw, type QsReportCard } from '@/lib/quantScannerInputs';
 import { readOverview, type OvLight } from '@/lib/overviewData';
-import { buildRows, type QsRow, type StrategyKey } from '@/lib/quantScanner';
+import { applyExperimental, buildRows, type QsRow, type StrategyKey } from '@/lib/quantScanner';
 
 export type { QsReportCard };
 
@@ -28,7 +28,7 @@ export function loadQuantScanner(): QuantScannerData {
     rows: rows.map(r => {
       const s = spData[r.ticker];
       const arr = Array.isArray(s) ? s.map(num).filter((v): v is number => v != null) : null;
-      return { ...r, spark: arr && arr.length > 1 ? arr : null };
+      return { ...r, chips: applyExperimental(r.chips, ov.light?.nPass), spark: arr && arr.length > 1 ? arr : null };
     }),
     light: ov.light,
     overviewAsOf: ov.asOf,

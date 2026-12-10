@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildRows, filterRows, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
+  buildRows, filterRows, applyExperimental, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
   QS_DEFAULT_STAGES, type QsInputs, type QsRow,
 } from './quantScanner';
 
@@ -101,6 +101,20 @@ describe('ใกล้จุดเข้าที่สุด', () => {
   });
   it('ทุกตัวเทา / น้ำเงิน → เลยจุดเข้า · รอฐานใหม่', () => {
     expect(nearestText([chip('kell', 'gray', 0.1), chip('sepa', 'blue', 1)])).toBe('เลยจุดเข้า · รอฐานใหม่');
+  });
+});
+
+describe('ไม้ทดลอง', () => {
+  const chips = [
+    { key: 'breakout', color: 'green', status: 'BROKE', entry: 1, entryField: null, toEntryPct: 0 },
+    { key: 'sepa', color: 'gray', status: 'รอฐาน', entry: null, entryField: null, toEntryPct: null },
+  ] as never[];
+  it('ผ่าน 0/3 → ป้ายเขียวต่อท้าย · ป้ายอื่นไม่เปลี่ยน · ไม่ลบป้าย', () => {
+    const out = applyExperimental(chips, 0) as { status: string }[];
+    expect(out.map(c => c.status)).toEqual(['BROKE · ไม้ทดลอง', 'รอฐาน']);
+  });
+  it('ผ่าน ≥ 1 หรือไม่มี overview → ไม่ต่อท้าย', () => {
+    for (const n of [1, 2, 3, null, undefined]) expect((applyExperimental(chips, n) as { status: string }[])[0].status).toBe('BROKE');
   });
 });
 

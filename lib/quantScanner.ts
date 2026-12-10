@@ -220,6 +220,13 @@ export function chipMap(inp: QsInputs): Map<string, QsChip[]> {
   return out;
 }
 
+/** ไฟสภาวะตลาดผ่าน 0/3 → ป้ายเขียวทุกอันต่อท้าย " · ไม้ทดลอง" (ไม่ซ่อนหุ้น ไม่ลบสัญญาณ) · ไม่มีข้อมูล overview = ไม่ต่อท้าย */
+export const EXPERIMENT_SUFFIX = ' · ไม้ทดลอง';
+export function applyExperimental<T extends QsChip>(chips: T[], nPass: number | null | undefined): T[] {
+  if (nPass !== 0) return chips;
+  return chips.map(c => (c.color === 'green' ? { ...c, status: c.status + EXPERIMENT_SUFFIX } : c));
+}
+
 /** ป้ายของหุ้นตัวเดียว (หน้า /stock) — กฎชุดเดียวกับ /scanner · ไม่ติดกลยุทธ์ไหน = [] · ไม่กรองราคา / กองทุน (เป็นเกณฑ์ขึ้นลิสต์ของ /scanner) */
 export function strategyChips(inp: QsInputs, ticker: string): QsChip[] {
   return chipMap(inp).get(ticker) ?? [];

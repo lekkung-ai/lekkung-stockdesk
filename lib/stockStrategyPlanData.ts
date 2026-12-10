@@ -5,7 +5,8 @@
 import fs from 'fs';
 import path from 'path';
 import { inputsFromRaw, isObj } from './quantScannerInputs';
-import { strategyChips, type QsChip } from './quantScanner';
+import { applyExperimental, strategyChips, type QsChip } from './quantScanner';
+import { readOverview } from './overviewData';
 import { isFundTicker, tickerToSector } from './sectorData';
 import { vcpBaseFromSepaRow, type VcpBase } from './stockInsights';
 
@@ -39,12 +40,22 @@ export function chipsFromTickerRow(ticker: string, row: unknown): QsChip[] {
   return strategyChips(inputs, ticker);
 }
 
+/** ไฟล์ overview.json ไม่มี / อ่านไม่ได้ = null (ไม่ต่อท้าย "ไม้ทดลอง") */
+function overviewNPass(): number | null {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'scans', 'overview.json'), 'utf-8')) as unknown;
+    return readOverview(raw).light?.nPass ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** null = ไม่มีไฟล์สรุป · [] = มีข้อมูลแต่ยังไม่ผ่านกลยุทธ์ใด */
 export function strategyPlanFor(ticker: string): QsChip[] | null {
   const tickers = tickersFile();
   if (!tickers) return null;
   const t = ticker.toUpperCase();
-  return chipsFromTickerRow(t, tickers[t]);
+  return applyExperimental(chipsFromTickerRow(t, tickers[t]), overviewNPass());
 }
 
 /** ฐาน VCP ของหุ้นนี้ (แถว sepa ในไฟล์สรุปเดียวกัน) · ไม่มี → null */
