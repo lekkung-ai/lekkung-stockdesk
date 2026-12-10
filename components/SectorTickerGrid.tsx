@@ -6,6 +6,7 @@ import NewListingBadge from '@/components/NewListingBadge';
 import type { ScanEntry } from '@/lib/scanData';
 import rsRaw from '@/data/scans/rs_ranking.json';
 import stageRaw from '@/data/scans/stage_all.json';
+import { shownStageMap } from '@/lib/stageConfirm';
 import { tvPriceNote } from '@/lib/priceSource';
 
 type LivePrice = { price: number; changePercent: number };
@@ -18,6 +19,8 @@ const rsMap = new Map<string, number>(
 const stageAllMap = new Map<string, string>(
   (stageRaw as { Ticker: string; Stage: string }[]).map(r => [r.Ticker, r.Stage])
 );
+// Stage ยืนยัน (stage_all.json Stage_Confirmed · แบบ D) มาก่อน · ไม่มีฟิลด์ = combined.stage / stage_all ดิบเหมือนเดิม
+const stageAllConfirmed = shownStageMap(stageRaw, { confirmedOnly: true });
 
 interface Bar { time: string; open: number; high: number; low: number; close: number; }
 
@@ -260,7 +263,7 @@ export default function SectorTickerGrid({
               sub.tickers.map(({ ticker, scan }) => {
                 const live = priceMap[ticker];
                 const rs = scan?.rs_score ?? rsMap.get(ticker) ?? null;
-                const stage = scan?.stage ?? stageAllMap.get(ticker) ?? null;
+                const stage = stageAllConfirmed.get(ticker) ?? scan?.stage ?? stageAllMap.get(ticker) ?? null;
                 const isLeader = rs !== null && rs >= 80 && (stage === 'S.Bull' || stage === 'Bull');
 
                 return (

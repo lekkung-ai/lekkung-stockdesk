@@ -15,6 +15,8 @@ import {
   DEFAULT_RECENT_DAYS, RECENT_DAY_OPTIONS, filterRecent, recentChanges, type ChangeKind, type KindFilter, type RecentChange,
 } from '@/lib/stageTransitions';
 import type { MarketStageRecentData } from '@/lib/marketStageRecentData';
+import type { StagePending } from '@/lib/stageConfirm';
+import { StagePendingBadge } from '@/components/StagePendingBadge';
 import { StrategyChip } from '@/components/StrategyPlanTable';
 import { AddMyStockButton, rsColor, stageCls, Td, Th, TableWrap } from '@/components/StrategyTable';
 import AssetTypeToggle from '@/components/AssetTypeToggle';
@@ -39,8 +41,8 @@ export default function StageRecentView({
   data, stageOf,
 }: {
   data: MarketStageRecentData;
-  /** แถว market_stage ของวันนี้: วันใน Stage ปัจจุบัน (Bar_Count) + ADTV */
-  stageOf: (ticker: string) => { days: number | null; adtv: number | null } | null;
+  /** แถว market_stage ของวันนี้: วันใน Stage ปัจจุบัน (ค่ายืนยัน · ไม่มี = Bar_Count) + ADTV + Stage ที่รอยืนยัน */
+  stageOf: (ticker: string) => { days: number | null; adtv: number | null; pending?: StagePending | null } | null;
 }) {
   const [days, setDays] = useState<number>(DEFAULT_RECENT_DAYS);
   const [kind, setKind] = useState<KindFilter>('updown');
@@ -151,6 +153,7 @@ export default function StageRecentView({
                 <Td>
                   <div className="flex items-center gap-1.5 whitespace-nowrap">
                     <Badge stage={r.from} /><span className="text-white/35">→</span><Badge stage={r.to} />
+                    <StagePendingBadge pending={st?.pending ?? null} />
                   </div>
                   <div className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[12px]">
                     <span className={KIND_CLS[r.kind]}>{KIND_LABEL[r.kind]}</span>

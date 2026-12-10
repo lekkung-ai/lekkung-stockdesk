@@ -389,6 +389,49 @@ class TestStageOrderAndTotals(unittest.TestCase):
             self.assertEqual(card_sum + extra, ms["total_stock"])
 
 
+class TestStageConfirmed(unittest.TestCase):
+    """market_stage.json มี Stage_Confirmed (แบบ D) → รายชื่อ / จำนวน / วันใน stage ใช้ค่ายืนยัน · ป้ายรอยืนยัน"""
+
+    def _rows(self, with_field):
+        rows = [
+            {"Ticker": "S2", "Stage": "Bull", "Price": 5, "EMA200": 4, "ADTV(MB)": 9, "Bar_Count": 1},
+            {"Ticker": "AAA", "Stage": "S.Bull", "Price": 10, "EMA200": 8, "ADTV(MB)": 5, "Bar_Count": 12},
+        ]
+        if with_field:
+            rows[0].update({"Stage_Confirmed": "Warning", "Stage_Pending": "Bull", "Stage_Pending_Days": 1,
+                            "Bar_Count_Confirmed": 6})
+            rows[1].update({"Stage_Confirmed": "S.Bull", "Stage_Pending": None, "Stage_Pending_Days": None,
+                            "Bar_Count_Confirmed": 12})
+        return rows
+
+    def _write(self, root, day, rows):
+        with open(os.path.join(root, "data", "history", day, "market_stage.json"), "w", encoding="utf-8") as f:
+            json.dump(rows, f)
+
+    def test_today_uses_confirmed_and_pending(self):
+        with tempfile.TemporaryDirectory() as root:
+            fx = Fixture(root)
+            for d in fx.days:
+                self._write(root, d, self._rows(True))
+            ms = m.build(root)["market_stage"]
+            self.assertEqual(ms["transitions_total"], 0)                  # ยืนยันทั้งสองวัน → ไม่เปลี่ยน
+            self.assertEqual(ms["counts"]["stock"]["Warning"], 1)
+            self.assertEqual(ms["counts"]["stock"]["Bull"], 0)
+            w = ms["lists"]["Warning"]["rows"][0]
+            self.assertEqual((w["ticker"], w["days_in_stage"], w["stage_pending"], w["stage_pending_days"]),
+                             ("S2", 6, "Bull", 1))
+
+    def test_previous_day_without_field_compares_raw(self):
+        with tempfile.TemporaryDirectory() as root:
+            fx = Fixture(root)
+            for d in fx.days:
+                self._write(root, d, self._rows(d == fx.day))
+            ms = m.build(root)["market_stage"]
+            self.assertEqual(ms["transitions_total"], 0)                  # ดิบ Bull = ดิบ Bull (ไม่ปนกับยืนยัน)
+            self.assertEqual({x["ticker"]: x["flips_5d"] for v in ms["lists"].values() for x in v["rows"]}["S2"], 0)
+            self.assertEqual(ms["counts"]["stock"]["Warning"], 1)         # วันนี้ = ค่ายืนยัน
+
+
 def dt_row(t, status="stay", rv="lo", rel=0.5, trig=10.5, stop=9.5, stale=False, close=10.0, last_seen=None):
     return {"ticker": t, "status": status, "rv_tier": rv, "rel_vol": rel, "trigger": trig, "stop": stop,
             "price_stale": stale, "close": close, "min_vol_1030": 1_500_000, "last_seen": last_seen}

@@ -5,6 +5,7 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import type { ScanEntry } from '@/lib/scanData';
 import rsRaw from '@/data/scans/rs_ranking.json';
 import stageRaw from '@/data/scans/stage_all.json';
+import { shownStageMap } from '@/lib/stageConfirm';
 import SectorTickerGrid from './SectorTickerGrid';
 import SectorTickerTable from './SectorTickerTable';
 import SectorValuationScatter from './SectorValuationScatter';
@@ -30,6 +31,8 @@ const rsMap = new Map<string, number>(
 const stageAllMap = new Map<string, string>(
   (stageRaw as { Ticker: string; Stage: string }[]).map(r => [r.Ticker, r.Stage])
 );
+// Stage ยืนยัน (stage_all.json Stage_Confirmed · แบบ D) มาก่อน · ไม่มีฟิลด์ = combined.stage / stage_all ดิบเหมือนเดิม
+const stageAllConfirmed = shownStageMap(stageRaw, { confirmedOnly: true });
 
 export default function SectorViewToggle({ subsectors }: { subsectors: SubsectorData[] }) {
   const router = useRouter();
@@ -106,7 +109,7 @@ export default function SectorViewToggle({ subsectors }: { subsectors: Subsector
     return subsectors.map(sub => {
       // 1. Filter (AND condition)
       const filtered = sub.tickers.filter(t => {
-        const stage = t.scan?.stage ?? stageAllMap.get(t.ticker) ?? null;
+        const stage = stageAllConfirmed.get(t.ticker) ?? t.scan?.stage ?? stageAllMap.get(t.ticker) ?? null;
         const rs = t.scan?.rs_score ?? rsMap.get(t.ticker) ?? null;
 
         if (filterStage2 && !(stage === 'S.Bull' || stage === 'Bull')) {
@@ -175,7 +178,7 @@ export default function SectorViewToggle({ subsectors }: { subsectors: Subsector
             chg: quotes[t.ticker].chg,
             price: quotes[t.ticker].price,
             rs: t.scan?.rs_score ?? rsMap.get(t.ticker) ?? null,
-            stage: t.scan?.stage ?? stageAllMap.get(t.ticker) ?? null,
+            stage: stageAllConfirmed.get(t.ticker) ?? t.scan?.stage ?? stageAllMap.get(t.ticker) ?? null,
           })),
       })),
     [filteredSubsectors, quotes],

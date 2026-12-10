@@ -45,6 +45,26 @@ LOOKBACK_DAYS = 10          # reentry / new window (วันสแกนก่�
 CAL_AHEAD_DAYS = 10         # ปฏิทิน XD/XR ล่วงหน้า (วันปฏิทิน)
 # Market Stage นับเป็น "อยู่ในสแกน" เฉพาะ 4 stage นี้ (ใช้กับ in_scans ของปฏิทิน)
 STAGE_IN_SCAN = ("Accumulation", "Recovery", "Bull", "S.Bull")
+
+
+# Stage ยืนยัน (แบบ D · data_engine stage_core) — market_stage.json มี Stage_Confirmed / Bar_Count_Confirmed /
+# Stage_Pending / Stage_Pending_Days ตั้งแต่สแกน 2026-12-11 · ไฟล์ก่อนหน้าไม่มี → ใช้ค่าดิบ
+# การเทียบ 2 วัน (เปลี่ยน stage / เหวี่ยง / นับเทียบวันก่อน) ใช้ค่ายืนยันเมื่อ "ทั้งสองวัน" มีฟิลด์ ไม่งั้นค่าดิบทั้งคู่
+def has_confirmed(rows) -> bool:
+    vals = rows.values() if isinstance(rows, dict) else rows
+    return any(isinstance(r, dict) and isinstance(r.get("Stage_Confirmed"), str) for r in vals)
+
+
+def stage_of(r, confirmed: bool):
+    if confirmed and isinstance(r.get("Stage_Confirmed"), str):
+        return r["Stage_Confirmed"]
+    return r.get("Stage")
+
+
+def days_of(r, confirmed: bool):
+    if confirmed and isinstance(r.get("Stage_Confirmed"), str):
+        return r.get("Bar_Count_Confirmed")
+    return r.get("Bar_Count")
 THIN_VALUE_MB = 10.0
 MIN_VOL_1030_RATIO = 0.30
 FUND_SUBSECTOR = "Property Fund & REITs"  # same constant as lib/sectorData.ts FUND_SUBSECTOR
@@ -347,7 +367,9 @@ def scan_membership(ctx, day):
         "daytrade": tickers_of(load_json(ctx.hist_path(day, "lekkung_daytrade"))),
     }
     ms = rows_of(load_json(ctx.hist_path(day, "market_stage")))
-    mem["market_stage"] = {r["Ticker"]: r["Stage"] for r in ms if r.get("Ticker") and r.get("Stage") in STAGE_IN_SCAN}
+    conf = has_confirmed(ms)
+    mem["market_stage"] = {r["Ticker"]: stage_of(r, conf) for r in ms
+                           if r.get("Ticker") and stage_of(r, conf) in STAGE_IN_SCAN}
     return mem
 
 
@@ -728,24 +750,28 @@ def build_market_stage(ctx, day):
 
     # เหวี่ยงใน 5 วัน: จำนวนครั้งที่ stage เปลี่ยนระหว่างวันสแกนติดกัน ใน 5 วันล่าสุด (ถึง day)
     span = cal[max(0, i - FLIP_DAYS):i + 1]
-    stage_by_day = {d: {r.get("Ticker"): r.get("Stage") for r in rows_of(load_json(ctx.hist_path(d, fname)))}
-                    for d in span}
+    rows_by_day = {d: {r.get("Ticker"): r for r in rows_of(load_json(ctx.hist_path(d, fname)))} for d in span}
     flips = {}
     for a, b in zip(span, span[1:]):
-        for t, s_b in stage_by_day[b].items():
-            s_a = stage_by_day[a].get(t)
-            if s_a is not None and s_a != s_b:
+        pair_conf = has_confirmed(rows_by_day[a]) and has_confirmed(rows_by_day[b])
+        for t, r_b in rows_by_day[b].items():
+            r_a = rows_by_day[a].get(t)
+            s_a = stage_of(r_a, pair_conf) if r_a else None
+            if s_a is not None and s_a != stage_of(r_b, pair_conf):
                 flips[t] = flips.get(t, 0) + 1
+    conf_today = has_confirmed(rows)
+    conf_pair = conf_today and bool(prev_rows) and has_confirmed(prev_rows)
 
-    def counts_of(rs):
+    def counts_of(rs, conf):
         c = {"stock": {s: 0 for s in STAGE_ORDER}, "fund": {s: 0 for s in STAGE_ORDER}}
         for t, r in rs.items():
             side = "fund" if ctx.is_fund(t) else "stock"
-            st = r.get("Stage")
+            st = stage_of(r, conf)
             c[side][st] = c[side].get(st, 0) + 1
         return c
 
-    cnt, cnt_prev = counts_of(rows), counts_of(prev_rows) if prev_rows else None
+    # จำนวนต่อ stage วันนี้ = ค่ายืนยัน (ตรงกับรายชื่อด้านล่าง) · วันก่อนที่ยังไม่มีฟิลด์ = ค่าดิบของวันนั้น
+    cnt, cnt_prev = counts_of(rows, conf_today), counts_of(prev_rows, conf_today) if prev_rows else None
     stale = []
 
     def detail(t, r):
@@ -760,16 +786,19 @@ def build_market_stage(ctx, day):
                 "vs_ema200_pct": rnd((price / ema200 - 1) * 100, 2) if price is not None and ema200 else None,
                 "adtv_mb": num(r.get("ADTV(MB)")), "pe": rnd(r.get("PE_Ratio"), 2),
                 "roe_pct": rnd(roe * 100, 2) if roe is not None else None,
-                "days_in_stage": r.get("Bar_Count"), "flips_5d": flips.get(t, 0)}
+                "days_in_stage": days_of(r, conf_today), "flips_5d": flips.get(t, 0),
+                # เพิ่ม: Stage ที่รอยืนยัน (แบบ D) · ไม่มี = null
+                "stage_pending": r.get("Stage_Pending") if conf_today else None,
+                "stage_pending_days": r.get("Stage_Pending_Days") if conf_today else None}
 
     focus, others = [], {}
     total_moves = 0
     for t, r in rows.items():
         pr = prev_rows.get(t)
-        if not pr or pr.get("Stage") == r.get("Stage"):
+        if not pr or stage_of(pr, conf_pair) == stage_of(r, conf_pair):
             continue
         total_moves += 1
-        frm, to = pr.get("Stage"), r.get("Stage")
+        frm, to = stage_of(pr, conf_pair), stage_of(r, conf_pair)
         if frm in FOCUS_STAGES or to in FOCUS_STAGES:
             d = detail(t, r)
             d.update({"from": frm, "to": to, "to_bear": to == "Bear",
@@ -785,10 +814,10 @@ def build_market_stage(ctx, day):
 
     lists = {}
     for st in STAGE_ORDER:
-        members = [(t, r) for t, r in rows.items() if r.get("Stage") == st and not ctx.is_fund(t)]
+        members = [(t, r) for t, r in rows.items() if stage_of(r, conf_today) == st and not ctx.is_fund(t)]
         # ลำดับเดียวกับค่าเริ่มต้นของหน้า /market-stage (app/market-stage/page.tsx: b.Bar_Count - a.Bar_Count)
         # วันใน stage มาก → น้อย · เสมอกันคงลำดับไฟล์ (Array.sort ของ JS stable เหมือน Python)
-        members.sort(key=lambda x: -(x[1].get("Bar_Count") or 0))
+        members.sort(key=lambda x: -(days_of(x[1], conf_today) or 0))
         out = []
         for t, r in members[:STAGE_LIST_N]:
             d = detail(t, r)

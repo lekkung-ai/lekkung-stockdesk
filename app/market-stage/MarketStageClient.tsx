@@ -3,6 +3,8 @@
 import { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { stageData, weinsteinData, type StageEntry } from '@/lib/strategyData';
+import { pendingOf, shownDays, shownStage } from '@/lib/stageConfirm';
+import { StagePendingBadge } from '@/components/StagePendingBadge';
 import { getScanGeneratedAt, hasScanKey } from '@/lib/scanGeneratedAt';
 import StaleDataBanner from '@/components/StaleDataBanner';
 import { formatThaiDate } from '@/lib/utils';
@@ -138,10 +140,14 @@ function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
   const [mode, setMode] = useState<MsMode>('recent');
   const { priceMap, fetchDone, fetchedAt: pricesAt } = useLivePrices(stageData.map(s => s.Ticker));
+  // Stage ที่แสดง / กรอง / เรียง = ค่ายืนยัน (แบบ D) · ไม่มีฟิลด์ = ค่าดิบ · Stage_Raw เก็บค่าดิบไว้ใน CSV
+  const msRows = useMemo(() => stageData.map(s => ({
+    ...s, Stage: shownStage(s) ?? s.Stage, Bar_Count: shownDays(s) ?? s.Bar_Count, Stage_Raw: s.Stage,
+  })), []);
   const stageByTicker = useMemo(() => new Map(stageData.map(s => [s.Ticker, s])), []);
   const stageOf = useCallback((t: string) => {
     const s = stageByTicker.get(t);
-    return s ? { days: s.Bar_Count ?? null, adtv: s['ADTV(MB)'] ?? null } : null;
+    return s ? { days: shownDays(s), adtv: s['ADTV(MB)'] ?? null, pending: pendingOf(s) } : null;
   }, [stageByTicker]);
   const tableTopRef = useRef<HTMLDivElement>(null);
 
@@ -183,7 +189,7 @@ function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
   const handleStage = (s: string) => setParams({ stage: s, page: 1 });
   const handleAssetType = (t: AssetType) => setParams({ type: t, page: 1 });
 
-  const diffRows = stageData;
+  const diffRows = msRows;
   // หุ้น / กองทุน & REIT / ทั้งหมด: counts after the new/dropped + stage filters;
   // stage counts after new/dropped + type, so both dropdowns match what they'd show.
   const typeRows = useMemo(() => diffRows.filter(s => matchesAssetType(s.Ticker, assetType)), [diffRows, assetType]);
@@ -352,6 +358,7 @@ function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
                 <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${stageCls(s.Stage)}`}>
                   {s.Stage}
                 </span>
+                <StagePendingBadge pending={pendingOf(s)} className="ml-1" />
               </Td>
               <Td right mono>
                 <span className="text-white/60">{s.Bar_Count != null ? s.Bar_Count : '-'} วัน</span>

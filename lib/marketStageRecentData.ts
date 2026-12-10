@@ -7,6 +7,7 @@ import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
 import { chipMap, type QsChip } from '@/lib/quantScanner';
 import { isObj } from '@/lib/quantScannerInputs';
 import { RECENT_DAY_OPTIONS, type StageRun } from '@/lib/stageTransitions';
+import { shownRuns } from '@/lib/stageConfirm';
 
 export const RECENT_MAX_DAYS = Math.max(...RECENT_DAY_OPTIONS);
 
@@ -31,7 +32,9 @@ export function loadMarketStageRecent(): MarketStageRecentData {
   const tickers: MarketStageRecentData['tickers'] = [];
   for (const t of raw.tickers) {
     if (!isObj(t) || typeof t.ticker !== 'string' || !Array.isArray(t.runs)) continue;
-    const runs = t.runs.filter((r): r is StageRun =>
+    // Stage ยืนยัน (confirmedRuns · แบบ D) ถ้ามี · ไฟล์เก่าที่ยังไม่มี = runs ดิบ
+    const src = shownRuns(t as { runs?: unknown[]; confirmedRuns?: unknown });
+    const runs = (Array.isArray(src) ? src : t.runs).filter((r): r is StageRun =>
       Array.isArray(r) && r.length >= 3 && typeof r[0] === 'string' && typeof r[1] === 'string' && typeof r[2] === 'string')
       .map(r => [r[0], r[1], r[2]] as StageRun);
     // run แรกที่เริ่มในช่วง → เก็บตั้งแต่ run ก่อนหน้า (ไว้บอก "จาก")

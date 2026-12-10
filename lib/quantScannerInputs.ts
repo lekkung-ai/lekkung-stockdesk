@@ -6,6 +6,7 @@ import { parseStock } from './rs7';
 import { parseRs7Events } from './rcEvents';
 import { measuredSpan } from './reportCardMeta';
 import type { QsInputs, StrategyKey } from './quantScanner';
+import { shownStageMap } from './stageConfirm';
 
 type Obj = Record<string, unknown>;
 export const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -28,7 +29,7 @@ const tickers = (x: unknown): string[] => rowsOf(x).map(r => str(r.Ticker)).filt
 /** แถวดิบของแต่ละไฟล์ (ชื่อฟิลด์เหมือนในไฟล์สแกน) */
 export interface QsRawFiles {
   combined: unknown;      // combined.json  (ticker, price, stage, rs_score, Is_Fund)
-  marketStage: unknown;   // market_stage.json (Ticker, ADTV(MB))
+  marketStage: unknown;   // market_stage.json (Ticker, ADTV(MB), Stage_Confirmed)
   sepa: unknown;          // sepa.json
   kell: unknown;          // oliver_kell.json (Ticker)
   rs7Stocks: unknown;     // rs7.json stocks[]
@@ -41,10 +42,12 @@ export function inputsFromRaw(
   raw: QsRawFiles,
   meta: { isFund: (ticker: string) => boolean; subsectorOf: (ticker: string) => string | null },
 ): QsInputs {
+  // Stage ที่ /scanner กรอง / แสดง = ค่ายืนยัน (market_stage.json Stage_Confirmed · แบบ D) · ไม่มีฟิลด์ = combined.stage (ดิบ)
+  const confirmed = shownStageMap(raw.marketStage, { confirmedOnly: true });
   const base = rowsOf(raw.combined).flatMap(r => {
     const ticker = str(r.ticker);
     if (!ticker) return [];
-    return [{ ticker, price: num(r.price), stage: str(r.stage), rs: num(r.rs_score), isFund: r.Is_Fund === true || meta.isFund(ticker) }];
+    return [{ ticker, price: num(r.price), stage: confirmed.get(ticker) ?? str(r.stage), rs: num(r.rs_score), isFund: r.Is_Fund === true || meta.isFund(ticker) }];
   });
   const adtv: Record<string, number> = {};
   for (const r of rowsOf(raw.marketStage)) {

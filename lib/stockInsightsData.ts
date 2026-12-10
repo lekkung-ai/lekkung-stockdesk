@@ -15,6 +15,7 @@ import {
   type StockInsights,
 } from '@/lib/stockInsights';
 import { strategyPlanFor, vcpBaseFor } from '@/lib/stockStrategyPlanData';
+import { shownRuns } from './stageConfirm';
 
 const DIR = path.join(process.cwd(), 'data', 'scans');
 
@@ -109,7 +110,8 @@ export function stockInsightsFor(ticker: string, group: InsightsGroup, opts: { i
   const history = buildScanHistoryCard({
     ticker: t,
     dates: st?.dates,
-    stageRuns: st?.byTicker.get(t)?.runs,
+    // Stage ยืนยัน (confirmedRuns · แบบ D) ถ้ามี · ไฟล์เก่า = runs ดิบ
+    stageRuns: (() => { const r = st?.byTicker.get(t) as { runs?: unknown; confirmedRuns?: unknown } | undefined; return r ? shownRuns(r) : undefined; })(),
     hitDates,
     scanDays: scanDays(),
     reportCard: rc ? rcForTicker : null,

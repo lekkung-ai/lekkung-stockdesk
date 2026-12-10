@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import rawStage from '@/data/scans/market_stage.json';
+import { pendingOf, shownDays, shownStage, type StageConfirmFields } from '@/lib/stageConfirm';
 import rawSepa from '@/data/scans/sepa.json';
 import rawKell from '@/data/scans/oliver_kell.json';
 import rawBreakout from '@/data/scans/breakout.json';
@@ -50,9 +51,14 @@ export default async function StockPage({
   const { ticker } = await params;
   const t = ticker.toUpperCase();
 
-  const stageEntry =
-    (rawStage as { Ticker: string; Stage: string; Price: number; EMA50: number | null; EMA200: number | null; Bar_Count: number; 'ADTV(MB)': number | null }[])
+  const stageRow =
+    (rawStage as ({ Ticker: string; Stage: string; Price: number; EMA50: number | null; EMA200: number | null; Bar_Count: number; 'ADTV(MB)': number | null } & StageConfirmFields)[])
       .find(s => s.Ticker === t) ?? null;
+  // Stage ที่แสดง = ค่ายืนยัน (แบบ D) + วันนับจากวันที่ Stage ดิบนั้นเริ่ม · ไม่มีฟิลด์ = ค่าดิบ · pending → ป้าย "รอยืนยัน"
+  const stageEntry = stageRow ? {
+    Ticker: stageRow.Ticker, Price: stageRow.Price, EMA50: stageRow.EMA50, EMA200: stageRow.EMA200, 'ADTV(MB)': stageRow['ADTV(MB)'],
+    Stage: shownStage(stageRow) ?? stageRow.Stage, Bar_Count: shownDays(stageRow) ?? stageRow.Bar_Count, pending: pendingOf(stageRow),
+  } : null;
 
   const sepaEntry = (() => {
     const raw = (rawSepa as { Ticker: string; Price: number; RS_Rating: number; SMA_50: number; SMA_200: number; '52W_High': number; '%_From_High': string | number }[])

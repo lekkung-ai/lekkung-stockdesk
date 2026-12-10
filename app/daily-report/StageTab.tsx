@@ -5,6 +5,7 @@ import { shortDate, fmtNum } from '@/lib/dailyReport';
 import { type StageSection, type StageMove, stageWatchLists, shareOf } from '@/lib/dailyReportTabs';
 import { N, Pct, StaleTag, NoData, Verdict, CountLine, CompactCard, WatchGrid, FullListLink, Fold } from './shared';
 import s from './DailyReport.module.css';
+import { PENDING_TITLE, pendingLabel } from '@/lib/stageConfirm';
 
 const STAGE_COLOR: Record<string, string> = {
   Accumulation: '#7fb5e3', Recovery: '#9fd3f5', Bull: '#3d9e63', 'S.Bull': '#5fd08a',
@@ -17,7 +18,10 @@ function MoveCards({ rows, testid }: { rows: StageMove[]; testid: string }) {
       {rows.map(m => (
         <CompactCard
           key={m.ticker} testid={`${testid}-card`} ticker={m.ticker} close={m.price} chg={m.chg_pct}
-          tags={<>{m.is_fund && <span className={s.tag}>กองทุน/REIT</span>}<StaleTag stale={m.price_stale} barDate={m.bar_date} /></>}
+          tags={<>{m.is_fund && <span className={s.tag}>กองทุน/REIT</span>}<StaleTag stale={m.price_stale} barDate={m.bar_date} />
+            {m.stage_pending && m.stage_pending_days != null && (
+              <span className={s.tag} title={PENDING_TITLE} data-testid="stage-pending">{pendingLabel({ stage: m.stage_pending, days: m.stage_pending_days })}</span>
+            )}</>}
           sub={<><span style={{ color: STAGE_COLOR[m.from] }}>{m.from}</span> → <b style={{ color: STAGE_COLOR[m.to] }}>{m.to}</b></>}
           facts={[
             ['EMA200', <>{fmtNum(m.ema200)} (<Pct v={m.vs_ema200_pct} />)</>],

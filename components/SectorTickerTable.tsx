@@ -6,6 +6,7 @@ import NewListingBadge from '@/components/NewListingBadge';
 import type { ScanEntry } from '@/lib/scanData';
 import rsRaw from '@/data/scans/rs_ranking.json';
 import stageRaw from '@/data/scans/stage_all.json';
+import { shownStageMap } from '@/lib/stageConfirm';
 import { livePriceTitle } from '@/lib/priceSource';
 import {
   TableWrap,
@@ -34,6 +35,8 @@ const rsMap = new Map<string, number>(
 const stageAllMap = new Map<string, string>(
   (stageRaw as { Ticker: string; Stage: string }[]).map(r => [r.Ticker, r.Stage])
 );
+// Stage ยืนยัน (stage_all.json Stage_Confirmed · แบบ D) มาก่อน · ไม่มีฟิลด์ = combined.stage / stage_all ดิบเหมือนเดิม
+const stageAllConfirmed = shownStageMap(stageRaw, { confirmedOnly: true });
 
 const STAGE_ORDER: Record<string, number> = {
   'S.Bull': 0, 'Bull': 1, 'Accumulation': 2, 'Recovery': 3,
@@ -87,7 +90,7 @@ export default function SectorTickerTable({ subsectors }: { subsectors: Subsecto
             if (key === 'price') return live?.price ?? item.scan?.price ?? null;
             if (key === 'chg') return live?.changePercent ?? null;
             if (key === 'stage') {
-              const st = item.scan?.stage ?? stageAllMap.get(item.ticker) ?? null;
+              const st = stageAllConfirmed.get(item.ticker) ?? item.scan?.stage ?? stageAllMap.get(item.ticker) ?? null;
               return st != null ? (STAGE_ORDER[st] ?? 99) : null;
             }
             if (key === 'rs') return item.scan?.rs_score ?? rsMap.get(item.ticker) ?? null;
@@ -156,7 +159,7 @@ export default function SectorTickerTable({ subsectors }: { subsectors: Subsecto
                   const live = priceMap[t.ticker];
                   const price = live?.price ?? t.scan?.price ?? null;
                   const chg = live?.changePercent ?? null;
-                  const stage = t.scan?.stage ?? stageAllMap.get(t.ticker) ?? null;
+                  const stage = stageAllConfirmed.get(t.ticker) ?? t.scan?.stage ?? stageAllMap.get(t.ticker) ?? null;
                   const rs = t.scan?.rs_score ?? rsMap.get(t.ticker) ?? null;
 
                   return (

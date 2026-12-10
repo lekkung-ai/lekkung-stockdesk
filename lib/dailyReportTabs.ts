@@ -246,6 +246,9 @@ export interface StageDetail {
   days_in_stage: number | null;
   flips_5d: number;
   pct_from_52w_high?: number | null;
+  /** Stage ที่รอยืนยัน (แบบ D) — มีตั้งแต่สแกนที่ market_stage.json มี Stage_Confirmed · ไม่มี = null / ไม่มี key */
+  stage_pending?: string | null;
+  stage_pending_days?: number | null;
 }
 
 export interface StageMove extends StageDetail {

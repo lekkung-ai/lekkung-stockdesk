@@ -34,6 +34,8 @@ import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { StrategyPlanCard, ScanHistoryCard, MoneyFlowCard } from './StockInsightCards';
 import type { StockInsights } from '@/lib/stockInsights';
 import { techSummary, fundSummary, VALUE_BAND_PCT, type SummaryLine } from '@/lib/stockSummary';
+import { pendingLabel, type StagePending } from '@/lib/stageConfirm';
+import { StagePendingBadge } from '@/components/StagePendingBadge';
 
 // ── Prop types (all from server component) ─────────────────────────────────
 interface StageEntry {
@@ -44,6 +46,8 @@ interface StageEntry {
   EMA200: number | null;
   Bar_Count: number;
   'ADTV(MB)': number | null;
+  /** Stage ที่รอยืนยัน (แบบ D) · Stage / Bar_Count ข้างบนเป็นค่ายืนยันแล้ว */
+  pending?: StagePending | null;
 }
 interface SepaEntry {
   Ticker: string;
@@ -755,7 +759,8 @@ export default function StockDetailPage({
                   label="Stage"
                   value={stage ?? '—'}
                   valueCls={stageTextCls(stage)}
-                  sub={stageEntry ? (stageEntry.Stage === 'IPO' ? 'ข้อมูลยังไม่พอคำนวณ' : `มา ${stageEntry.Bar_Count} วัน`) : undefined}
+                  sub={stageEntry ? (stageEntry.Stage === 'IPO' ? 'ข้อมูลยังไม่พอคำนวณ'
+                    : stageEntry.pending ? `มา ${stageEntry.Bar_Count} วัน · ${pendingLabel(stageEntry.pending)}` : `มา ${stageEntry.Bar_Count} วัน`) : undefined}
                   testId="sum-stage"
                 />
                 <Tile
@@ -900,6 +905,7 @@ export default function StockDetailPage({
                       {stageEntry.Stage === 'IPO'
                         ? 'หุ้นจดทะเบียนใหม่ — ข้อมูลราคายังไม่พอคำนวณ stage (ต้องมี EMA200)'
                         : <>อยู่ใน {stageEntry.Stage} มา <span className={`${INK2} font-medium`}>{stageEntry.Bar_Count}</span> วัน</>}
+                      <StagePendingBadge pending={stageEntry.pending ?? null} className="ml-2 align-middle" />
                     </p>
                     <div className="grid grid-cols-3 gap-2">
                       {/* ADTV อยู่ที่นี่ที่เดียว - Kell คิด ADTV 5 วันของตัวเองซึ่งเป็นคนละตัวเลข
