@@ -22,10 +22,11 @@
 //   sepa_tickers.json           SEPA tickers of every dated snapshot (lib/newSepaTickers.ts, home page)
 //   stock_strategy_inputs.json  per-ticker rows of 8 scan files (lib/stockStrategyPlanData.ts, /stock/[ticker])
 // + public/generated/rs-line/<TICKER>.json (gitignored · static asset, not in any function)
-//   แยก data/scans/rs_line.json (data_engine build_rs_line.py) ทีละหุ้น → components/RsLineChart โหลดเฉพาะตัวที่เปิด
+//   แยก data/scans/rs_line.json (data_engine build_rs_line.py · format 2 จำนวนเต็ม × 10^-e หรือแบบเดิม) ทีละหุ้น (scripts/rs-line-split.mjs) → components/RsLineChart โหลดเฉพาะตัวที่เปิด
 //   ไม่มีไฟล์ / อ่านไม่ได้ → ไม่มีไฟล์ต่อหุ้น → กราฟแสดง "ยังไม่มีข้อมูล RS line" · ทบทวนตอน refactor: RS line
 import fs from 'node:fs';
 import path from 'node:path';
+import { splitRsLine } from './rs-line-split.mjs';
 
 const ROOT = process.cwd();
 const DATA_HISTORY = path.join(ROOT, 'data', 'history');
@@ -205,25 +206,10 @@ for (const fname of ['r59.json', 'r246.json']) {
 {
   const dir = path.join(ROOT, 'public', 'generated', 'rs-line');
   fs.rmSync(dir, { recursive: true, force: true });
-  const raw = readJson(path.join(ROOT, 'data', 'scans', 'rs_line.json'));
-  const dates = raw && Array.isArray(raw.dates) ? raw.dates : null;
-  const tk = raw && raw.tickers && typeof raw.tickers === 'object' ? raw.tickers : null;
-  let n = 0;
-  if (dates && tk) {
-    fs.mkdirSync(dir, { recursive: true });
-    const fin = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
-    for (const [t, s] of Object.entries(tk)) {
-      if (!/^[A-Z0-9&.\-]+$/i.test(t) || !s || !Array.isArray(s.rs)) continue;
-      const ma = Array.isArray(s.ma) ? s.ma : [];
-      const points = [];
-      dates.forEach((d, i) => { const r = fin(s.rs[i]); if (r != null) points.push([d, r, fin(ma[i])]); });
-      if (!points.length) continue;
-      fs.writeFileSync(path.join(dir, `${t.toUpperCase()}.json`), JSON.stringify({
-        generated_at: raw.generated_at ?? null, as_of: raw.as_of ?? null, ma_window: raw.ma_window ?? null, points,
-      }));
-      n++;
-    }
-  }
+  const files = splitRsLine(readJson(path.join(ROOT, 'data', 'scans', 'rs_line.json')));
+  if (files.size) fs.mkdirSync(dir, { recursive: true });
+  for (const [t, body] of files) fs.writeFileSync(path.join(dir, `${t}.json`), JSON.stringify(body));
+  const n = files.size;
   sizes.push(`rs-line ${n} files`);
 }
 
