@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildRows, filterRows, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
+  buildRows, filterRows, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
   QS_DEFAULT_STAGES, type QsInputs, type QsRow,
 } from './quantScanner';
 
@@ -88,6 +88,19 @@ describe('chip colours', () => {
     expect(tabOf([c('gray'), c('green')])).toBe('today');
     expect(tabOf([c('gray'), c('yellow')])).toBe('near');
     expect(tabOf([c('gray'), c('blue')])).toBe('watch');
+  });
+});
+
+describe('ใกล้จุดเข้าที่สุด', () => {
+  const chip = (key: 'sepa' | 'rs7' | 'kell', color: 'green' | 'yellow' | 'gray' | 'blue', pct: number | null) =>
+    ({ key, color, status: '', entry: 1, entryField: null, toEntryPct: pct });
+  it('เลือกกลยุทธ์ที่ไม่ใช่เทา และ |ระยะ| เล็กสุด', () => {
+    const cs = [chip('kell', 'gray', 0.1), chip('sepa', 'yellow', 3.7), chip('rs7', 'green', -0.5)];
+    expect(nearestStrategy(cs)).toEqual({ key: 'rs7', pct: -0.5 });
+    expect(nearestText(cs)).toBe('RS-7 -0.50%');
+  });
+  it('ทุกตัวเทา / น้ำเงิน → เลยจุดเข้า · รอฐานใหม่', () => {
+    expect(nearestText([chip('kell', 'gray', 0.1), chip('sepa', 'blue', 1)])).toBe('เลยจุดเข้า · รอฐานใหม่');
   });
 });
 

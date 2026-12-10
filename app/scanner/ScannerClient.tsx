@@ -8,7 +8,7 @@ import { tabFromParam } from '@/lib/tabParam';
 import { parseAdtv, parseNeed, parseStages } from '@/lib/scannerQuery';
 import type { QuantScannerData, QsReportCard } from '@/lib/quantScannerData';
 import {
-  filterRows, tabCounts, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_ORDER, STRATEGY_LABEL, STRATEGY_HREF,
+  filterRows, tabCounts, nearestText, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_ORDER, STRATEGY_LABEL, STRATEGY_HREF,
   type ChipColor, type QsChip, type QsTab, type StrategyKey,
 } from '@/lib/quantScanner';
 import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
@@ -215,7 +215,10 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {[...r.chips].sort((a, b) => COLOR_RANK[a.color] - COLOR_RANK[b.color]).map(c => <StrategyChip key={c.key} c={c} />)}
                 </div>
-                <div className="mt-1 text-[12px] text-white/35">ADTV {fmt(r.adtv, 1)} ลบ.</div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 text-[12px] text-white/35">
+                  <span>ADTV {fmt(r.adtv, 1)} ลบ.</span>
+                  <span data-testid="qs-nearest-card" className="text-white/60">ใกล้จุดเข้า: {nearestText(r.chips)}</span>
+                </div>
               </button>
               {isOpen && (
                 <div className="border-t border-white/[0.06] px-3 py-2.5">
@@ -238,6 +241,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
               <th className="px-2 py-2 text-right">RS</th>
               <th className="px-2 py-2 text-right">ADTV</th>
               <th className="px-2 py-2">กลยุทธ์ที่ผ่าน</th>
+              <th className="px-2 py-2" title="กลยุทธ์สีเขียว / เหลืองที่ใกล้จุดเข้าที่สุด · + = ราคายังต่ำกว่าจุดเข้า · − = เลยจุดเข้าแล้ว">ใกล้จุดเข้าที่สุด</th>
               <th className="hidden px-2 py-2 min-[1201px]:table-cell">Trend</th>
               <th className="px-2 py-2" />
             </tr>
@@ -268,19 +272,20 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
                         {[...r.chips].sort((a, b) => COLOR_RANK[a.color] - COLOR_RANK[b.color]).map(c => <StrategyChip key={c.key} c={c} />)}
                       </div>
                     </td>
+                    <td className="px-2 py-2 align-middle text-[13px] tabular-nums text-white/70" data-testid="qs-nearest">{nearestText(r.chips)}</td>
                     <td className="hidden px-2 py-2 align-middle min-[1201px]:table-cell"><TrendSparkline data={r.spark ?? undefined} width={72} height={20} /></td>
                     <td className="px-2 py-2 text-center align-middle text-[12px] text-white/35">{isOpen ? '▲' : '▼'}</td>
                   </tr>
                   {isOpen && (
                     <tr className="border-b border-white/[0.04] bg-black/25" data-plan={r.ticker}>
-                      <td colSpan={7} className="px-3 py-3"><PlanRow chips={r.chips} rc={data.reportCard} /></td>
+                      <td colSpan={8} className="px-3 py-3"><PlanRow chips={r.chips} rc={data.reportCard} /></td>
                     </tr>
                   )}
                 </Fragment>
               );
             })}
             {shown.length === 0 && (
-              <tr><td colSpan={7} className="py-10 text-center text-[13px] text-white/35">ไม่มีหุ้นในแท็บนี้ตามตัวกรองปัจจุบัน</td></tr>
+              <tr><td colSpan={8} className="py-10 text-center text-[13px] text-white/35">ไม่มีหุ้นในแท็บนี้ตามตัวกรองปัจจุบัน</td></tr>
             )}
           </tbody>
         </table>

@@ -162,6 +162,26 @@ export function nearestEntryPct(chips: QsChip[]): number | null {
   return best;
 }
 
+/** กลยุทธ์ที่ไม่ใช่เทา / น้ำเงิน และใกล้จุดเข้าที่สุด (|ระยะ| เล็กสุด · ค่าเดียวกับที่ใช้เรียง) · ไม่มี = null */
+export function nearestStrategy(chips: QsChip[]): { key: StrategyKey; pct: number } | null {
+  let best: { key: StrategyKey; pct: number } | null = null;
+  for (const c of chips) {
+    if ((c.color !== 'green' && c.color !== 'yellow') || c.toEntryPct == null) continue;
+    if (best == null || Math.abs(c.toEntryPct) < Math.abs(best.pct)) best = { key: c.key, pct: c.toEntryPct };
+  }
+  return best;
+}
+
+export const NEAREST_PASSED = 'เลยจุดเข้า · รอฐานใหม่';
+
+/** ข้อความคอลัมน์ "ใกล้จุดเข้าที่สุด": ชื่อกลยุทธ์ + ระยะ % · ทุกกลยุทธ์เทา / น้ำเงิน → "เลยจุดเข้า · รอฐานใหม่"
+ *  มีป้ายเขียว / เหลืองแต่ไม่มีระยะจากไฟล์ → "—" */
+export function nearestText(chips: QsChip[]): string {
+  const n = nearestStrategy(chips);
+  if (n) return `${STRATEGY_LABEL[n.key]} ${n.pct > 0 ? '+' : ''}${n.pct.toFixed(2)}%`;
+  return chips.some(c => c.color === 'green' || c.color === 'yellow') ? '—' : NEAREST_PASSED;
+}
+
 /** ระยะถึงจุดเข้าใกล้สุด → จำนวนกลยุทธ์ที่ผ่าน → RS (ค่าว่างไว้ท้าย) */
 export function compareRows(a: QsRow, b: QsRow): number {
   if (a.nearestPct !== b.nearestPct) {
