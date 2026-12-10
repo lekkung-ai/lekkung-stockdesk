@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildRows, filterRows, applyExperimental, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf, compareRows,
+  buildRows, filterRows, applyExperimental, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, KELL_NEXT, rs7Chip, breakoutChip, tabOf, compareRows,
   QS_DEFAULT_STAGES, type QsInputs, type QsRow,
 } from './quantScanner';
 
@@ -46,30 +46,30 @@ describe('chip colours', () => {
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 0, VCP_Pivot: 11 }))).toBe('ใกล้ pivot');
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_ToPivot: -3, VCP_Pivot: 11 }))).toBe('เลยจุดเข้า · อย่าไล่');
   });
-  it('Kell: Signal EMAC Buy = เขียว · Trend Riding = เหลือง · ไม่มี / อื่น = เทา · 🔥 ไม่ใช้ตัดสินสี', () => {
+  it('Kell: เทาทุกกรณี (EMAC Buy / Trend Riding / ไม่มี / อื่น) · ชื่อ Signal อยู่ในสถานะ · ทำอะไรต่อข้อความเดียว', () => {
     const g = kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 50.5, Dist_EMA10_Pct: 0.4 });
-    expect(g).toMatchObject({ color: 'green', status: 'EMAC Buy', entry: 50.5, entryField: 'EMA10', distNote: 'ห่าง EMA ใกล้สุด 0.40%' });
-    expect(nextStepText(g)).toBe('EMA10 เพิ่งตัดขึ้น EMA20');
+    expect(g).toMatchObject({ color: 'gray', status: 'EMAC Buy', entry: 50.5, entryField: 'EMA10', distNote: 'ห่าง EMA ใกล้สุด 0.40%' });
     const y = kellChip({ Ticker: 'A', Signal: 'Trend Riding', EMA10: 50.5, Dist_EMA10_Pct: 1.2 });
-    expect(y).toMatchObject({ color: 'yellow', status: 'Trend Riding', distNote: 'ห่าง EMA ใกล้สุด 1.20%' });
-    expect(nextStepText(y)).toBe('วิ่งในเทรนด์ · แนบเส้น');
-    for (const k of [{ Ticker: 'A', EMA10: 50.5 }, { Ticker: 'A', Signal: 'อื่น', EMA10: 50.5 }]) {
-      const c = kellChip(k);
-      expect(c.color).toBe('gray');
-      expect(nextStepText(c)).toBe('ยังไม่มีจุดเข้า');
-    }
+    expect(y).toMatchObject({ color: 'gray', status: 'Trend Riding', distNote: 'ห่าง EMA ใกล้สุด 1.20%' });
+    expect(kellChip({ Ticker: 'A', EMA10: 50.5 })).toMatchObject({ color: 'gray', status: 'ผ่าน 7/7' });
+    expect(kellChip({ Ticker: 'A', Signal: 'อื่น', EMA10: 50.5 }).status).toBe('ผ่าน 7/7');
     expect(kellChip().color).toBe('gray');
+    for (const c of [g, y, kellChip({ Ticker: 'A' })]) {
+      expect(nextStepText(c)).toBe(KELL_NEXT);
+      expect(tabOf([c])).toBe('watch');
+    }
+    expect(KELL_NEXT).toBe('ผ่าน · ยังไม่มีจุดเข้าที่ทดสอบแล้ว');
   });
-  it('Kell: ไม่มี EMA10 → จุดเข้า "—" · ไม่มี Dist → ไม่มีป้ายระยะ · คอลัมน์ใกล้จุดเข้าใช้ป้ายระยะ', () => {
+  it('Kell: ไม่มี EMA10 → จุดเข้า "—" · ไม่มี Dist → ไม่มีป้ายระยะ · เทาจึงไม่เข้าคอลัมน์ใกล้จุดเข้า', () => {
     const c = kellChip({ Ticker: 'A', Signal: 'Trend Riding', Dist_EMA10_Pct: 1.2 });
     expect(c.entry).toBeNull();
     expect(c.toEntryPct).toBeNull();
     expect(kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9 }).distNote).toBeUndefined();
-    expect(nearestText([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9, Dist_EMA10_Pct: 0.5 })])).toBe('Kell ห่าง EMA ใกล้สุด 0.50%');
+    expect(nearestText([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9, Dist_EMA10_Pct: 0.5 })])).toBe('เลยจุดเข้า · รอฐานใหม่');
   });
-  it('Kell เขียว + ตลาดผ่าน 0/3 → ไม้ทดลอง · เหลืองไม่ต่อท้าย', () => {
+  it('Kell ไม่เคยได้ ไม้ทดลอง (ไม่มีเขียว)', () => {
     const out = applyExperimental([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9 }), kellChip({ Ticker: 'B', Signal: 'Trend Riding', EMA10: 9 })], 0);
-    expect(out.map(c => c.status)).toEqual(['EMAC Buy · ไม้ทดลอง', 'Trend Riding']);
+    expect(out.map(c => c.status)).toEqual(['EMAC Buy', 'Trend Riding']);
   });
   it('RS-7: ⭐ = เขียว · SETUP = เหลือง · อื่น = เทา', () => {
     const mk = (status: string) => rs7Chip({ ticker: 'A', patterns: [{ id: 1, status }], pivot: 10, to_pivot: -0.02 })!;

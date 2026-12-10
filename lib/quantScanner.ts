@@ -102,21 +102,25 @@ const fmtPx = (v: number) => (v >= 100 && Number.isInteger(v) ? v.toFixed(0) : v
 
 export const KELL_EMAC = 'EMAC Buy';
 export const KELL_TREND = 'Trend Riding';
+export const KELL_NEXT = 'ผ่าน · ยังไม่มีจุดเข้าที่ทดสอบแล้ว';
 
 /** Kell: ผ่าน = มีแถวใน oliver_kell.json (7/7 · รายชื่อเดียวกับหน้า /kell · ทุกแถวแนบ EMA10/EMA20 ≤ 3.5% อยู่แล้ว)
- *  สีจากฟิลด์ Signal: "EMAC Buy" (EMA10 เพิ่งตัดขึ้น EMA20) = เขียว · "Trend Riding" = เหลือง · อื่น / ไม่มี = เทา
- *  (Status 🔥 Leader Ready ใส่ทุกแถวตายตัวใน scan_oliver_kell.py → ไม่ใช้ตัดสินสี)
+ *  สี = เทาทุกกรณี: ผลย้อนหลังแยกตาม Signal (scratch/kell-signal_2026-12-10) ไม่มีความได้เปรียบชัด
+ *  (EMAC Buy D+10 ชนะ 30% แย่กว่า Trend Riding) → ยังไม่มีจุดเข้าที่ทดสอบแล้ว · Signal / 🔥 ไม่ใช้ตัดสินสี
+ *  ชื่อ Signal แสดงเป็นข้อมูลในช่องสถานะ (ไม่มีสี)
+ *  รอ refactor Report Card: ทดสอบจุดเข้า Kell (EMAC Buy / Trend Riding) แยกตามสภาวะตลาด
  *  จุดเข้า = ราคา EMA10 จากไฟล์ · ระยะ = Dist_EMA10_% ของไฟล์ = ระยะถึง EMA10 หรือ EMA20 ที่ใกล้กว่า (ไม่มีทิศ)
  *  → แสดง "ห่าง EMA ใกล้สุด x%" · toEntryPct = −x ใช้เรียงเท่านั้น (ราคาอยู่เหนือเส้น) */
 export function kellChip(k: QsKellIn = { Ticker: '' }): QsChip {
-  const color: ChipColor = k.Signal === KELL_EMAC ? 'green' : k.Signal === KELL_TREND ? 'yellow' : 'gray';
+  const color: ChipColor = 'gray';
+  const signal = k.Signal === KELL_EMAC || k.Signal === KELL_TREND ? k.Signal : null;
   const e = toNum(k.EMA10);
   const entry = e != null && e > 0 ? e : null;
   const d = toNum(k.Dist_EMA10_Pct);
   const dist = d == null ? null : Math.abs(d);
   return {
     key: 'kell', color,
-    status: color === 'green' ? KELL_EMAC : color === 'yellow' ? KELL_TREND : entry == null ? 'ผ่าน · ยังไม่มีจุดเข้า' : 'ผ่าน 7/7',
+    status: signal ?? (entry == null ? 'ผ่าน · ยังไม่มีจุดเข้า' : 'ผ่าน 7/7'),
     entry, entryField: entry == null ? null : 'EMA10', toEntryPct: entry == null || dist == null ? null : -dist,
     ...(dist != null ? { distNote: `ห่าง EMA ใกล้สุด ${dist.toFixed(2)}%` } : {}),
   };
@@ -266,9 +270,7 @@ export function nextStepText(c: QsChip): string {
       if (c.color === 'yellow') return 'ใกล้ pivot';
       return passed ? 'เลยจุดเข้า · อย่าไล่' : 'รอฐาน';
     case 'kell':
-      if (c.color === 'green') return 'EMA10 เพิ่งตัดขึ้น EMA20';
-      if (c.color === 'yellow') return 'วิ่งในเทรนด์ · แนบเส้น';
-      return 'ยังไม่มีจุดเข้า';
+      return KELL_NEXT;
     case 'rs7': {
       if (c.color === 'green') return 'จุดซื้อวันนี้';
       if (c.color === 'yellow') return 'ใกล้ pivot';
