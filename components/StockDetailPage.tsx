@@ -853,7 +853,7 @@ export default function StockDetailPage({
 
       {/* ── ③ Chart ── */}
       <StockChart ticker={ticker} height={chartHeight} isPpbp={isPpbp} soft />
-      <RsLineChart ticker={ticker} />
+      <RsLineChart key={ticker} ticker={ticker} />
 
       {/* ── ④ รายละเอียด เทคนิค | พื้นฐาน ── */}
       <div className="grid grid-cols-1 @4xl:grid-cols-2 gap-4 items-start">

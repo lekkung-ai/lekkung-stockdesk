@@ -24,9 +24,8 @@ export default function RsLineChart({ ticker, height = 160 }: { ticker: string; 
   const [status, setStatus] = useState<'loading' | 'ready' | 'empty'>('loading');
 
   useEffect(() => {
+    // เปลี่ยนหุ้น = mount ใหม่ (หน้าใส่ key={ticker}) → ไม่ต้องรีเซ็ต state ใน effect
     let cancelled = false;
-    setStatus('loading');
-    setData(null);
     fetch(RS_LINE_URL(ticker))
       .then(r => (r.ok ? r.json() : null))
       .then(j => {
