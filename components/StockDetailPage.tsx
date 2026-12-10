@@ -11,6 +11,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, AlertTriangle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { bangkokDateKey, peColor, roeColor } from '@/lib/utils';
 import StockChart from './StockChart';
+import RsLineChart from './RsLineChart';
 import AiAssistant from './AiAssistant';
 import PeerComparisonTable from './PeerComparisonTable';
 import FairValueCompare, { useFairValue } from './FairValueCompare';
@@ -852,6 +853,7 @@ export default function StockDetailPage({
 
       {/* ── ③ Chart ── */}
       <StockChart ticker={ticker} height={chartHeight} isPpbp={isPpbp} soft />
+      <RsLineChart ticker={ticker} />
 
       {/* ── ④ รายละเอียด เทคนิค | พื้นฐาน ── */}
       <div className="grid grid-cols-1 @4xl:grid-cols-2 gap-4 items-start">

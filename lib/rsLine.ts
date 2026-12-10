@@ -1,0 +1,29 @@
+// RS line ของหน้าหุ้น — อ่านไฟล์ต่อหุ้น public/generated/rs-line/<T>.json (scripts/build-history-summary.mjs แยกจาก
+// data/scans/rs_line.json ของ data_engine build_rs_line.py) · สูตรอยู่ที่ pipeline (tools/core/rs_line.py) เว็บอ่านไปวาดอย่างเดียว
+// RS = ราคาปิดหุ้น ÷ SET วันเดียวกัน · ma = ค่าเฉลี่ย RS 30 วัน · ไม่มี Blue Dot · ทบทวนตอน refactor: RS line
+
+export interface RsLinePoint { time: string; rs: number; ma: number | null }
+export interface RsLineData { asOf: string | null; maWindow: number | null; points: RsLinePoint[] }
+
+export const RS_LINE_URL = (ticker: string) => `/generated/rs-line/${encodeURIComponent(ticker.toUpperCase())}.json`;
+export const RS_LINE_EMPTY = 'ยังไม่มีข้อมูล RS line';
+
+const fin = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** ไฟล์ต่อหุ้น → จุดของกราฟ · รูปแบบผิด / ไม่มีจุด = null (หน้าแสดง RS_LINE_EMPTY) */
+export function parseRsLine(raw: unknown): RsLineData | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const o = raw as Record<string, unknown>;
+  if (!Array.isArray(o.points)) return null;
+  const points: RsLinePoint[] = [];
+  for (const p of o.points) {
+    if (!Array.isArray(p) || typeof p[0] !== 'string' || !DATE.test(p[0])) continue;
+    const rs = fin(p[1]);
+    if (rs == null || rs <= 0) continue;
+    points.push({ time: p[0], rs, ma: fin(p[2]) });
+  }
+  if (!points.length) return null;
+  points.sort((a, b) => a.time.localeCompare(b.time));
+  return { asOf: typeof o.as_of === 'string' ? o.as_of : null, maWindow: fin(o.ma_window), points };
+}
