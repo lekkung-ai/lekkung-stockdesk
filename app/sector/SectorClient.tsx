@@ -144,6 +144,9 @@ export default function SectorClient({ rank, generatedAt }: { rank: SectorRankDa
     router.replace(qs ? `/sector?${qs}` : '/sector', { scroll: false });
   };
   const selectMarket = (m: Market) => setParams(p => (m === 'SET' ? p.delete('market') : p.set('market', m.toLowerCase())));
+  // อันดับ SET: ค่าเริ่มต้น = เรียงรวมทุกกลุ่ม · ?view=sector = จัดตาม sector
+  const flat = sp.get('view') !== 'sector';
+  const setFlat = (f: boolean) => setParams(p => (f ? p.delete('view') : p.set('view', 'sector')));
   const selectTab = (t: Tab) => setParams(p => (t === 'rank' ? p.delete('tab') : p.set('tab', t)));
 
   const sectors = isWarrantTab ? [] : getSectorsGrouped(market);
@@ -255,7 +258,7 @@ export default function SectorClient({ rank, generatedAt }: { rank: SectorRankDa
           </div>
 
           {tab === 'rank' ? (
-            <RankTable rank={rank} generatedAt={generatedAt} market={rankMarket} sectorToday={quotesOk ? sectorToday : null} />
+            <RankTable rank={rank} generatedAt={generatedAt} market={rankMarket} flat={flat} onFlat={setFlat} sectorToday={quotesOk ? sectorToday : null} />
           ) : (
 <div className="bg-[#13161e] border border-white/[0.08] rounded-2xl p-4 space-y-3">
           <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -295,16 +298,18 @@ function SortTh({ k, children, sub, left, sortKey, dir, onSort }: {
   );
 }
 
-function RankTable({ rank, generatedAt, market, sectorToday }: {
+function RankTable({ rank, generatedAt, market, flat: flatSet, onFlat, sectorToday }: {
   rank: SectorRankData;
   generatedAt: string | null;
   market: 'SET' | 'MAI';
+  flat: boolean;
+  onFlat: (f: boolean) => void;
   sectorToday: Record<string, { pct: number | null; n: number; total: number }> | null;
 }) {
   const data = rank.markets[market];
   const [sortKey, setSortKey] = useState<RankSortKey>('rs20');
   const [dir, setDir] = useState<'asc' | 'desc'>('desc');
-  const [flat, setFlat] = useState(false);
+  const flat = market === 'SET' && flatSet;   // mai ไม่มีปุ่มสลับ → จัดตาม sector เหมือนเดิม
   const [folded, setFolded] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<Set<string>>(new Set());
 
@@ -388,7 +393,7 @@ function RankTable({ rank, generatedAt, market, sectorToday }: {
           {market === 'SET' && (
             <div className="flex gap-1" data-testid="rank-view">
               {([false, true] as const).map(f => (
-                <button key={String(f)} onClick={() => setFlat(f)} aria-pressed={flat === f}
+                <button key={String(f)} onClick={() => onFlat(f)} aria-pressed={flat === f}
                   className={`px-3 py-1 rounded-lg text-[13px] border ${flat === f ? 'bg-[#338ced]/15 text-[#338ced] border-[#338ced]/40' : 'bg-white/[0.04] text-white/40 border-white/[0.06] hover:text-white/70'}`}>
                   {f ? 'เรียงรวมทุกกลุ่ม' : 'จัดตาม sector'}
                 </button>
