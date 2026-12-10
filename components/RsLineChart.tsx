@@ -20,21 +20,20 @@ function sixMonthsAgo(): string {
 
 export default function RsLineChart({ ticker, height = 160 }: { ticker: string; height?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [data, setData] = useState<RsLineData | null>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'empty'>('loading');
+  // ผลโหลดผูกกับ ticker: เปลี่ยนหุ้น → ผลเดิมไม่ตรง ticker = กำลังโหลด (ไม่ต้อง setState รีเซ็ตใน effect)
+  const [loaded, setLoaded] = useState<{ ticker: string; data: RsLineData | null } | null>(null);
+  const data = loaded?.ticker === ticker ? loaded.data : null;
+  const status: 'loading' | 'ready' | 'empty' = loaded?.ticker !== ticker ? 'loading' : data ? 'ready' : 'empty';
 
   useEffect(() => {
-    // เปลี่ยนหุ้น = mount ใหม่ (หน้าใส่ key={ticker}) → ไม่ต้องรีเซ็ต state ใน effect
     let cancelled = false;
     fetch(RS_LINE_URL(ticker))
       .then(r => (r.ok ? r.json() : null))
       .then(j => {
         if (cancelled) return;
-        const d = parseRsLine(j);
-        setData(d);
-        setStatus(d ? 'ready' : 'empty');
+        setLoaded({ ticker, data: parseRsLine(j) });
       })
-      .catch(() => { if (!cancelled) setStatus('empty'); });
+      .catch(() => { if (!cancelled) setLoaded({ ticker, data: null }); });
     return () => { cancelled = true; };
   }, [ticker]);
 

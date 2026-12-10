@@ -65,6 +65,10 @@ const nextConfig: NextConfig = {
     '/*': [
       './data/history/**',
       './public/data/history/**',
+      // RS line ทั้ง universe (data_engine build_rs_line.py · หลาย MB) — ไม่มี function อ่าน: build แยกเป็น
+      // public/generated/rs-line/<T>.json ให้ browser โหลดเป็นไฟล์ static · ตัวที่ trace data/scans ทั้งโฟลเดอร์ (/stock) ต้องไม่พาไป
+      './data/scans/rs_line.json',
+      './public/generated/**',
     ],
   },
 };
