@@ -46,11 +46,24 @@ describe('chip colours', () => {
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 0, VCP_Pivot: 11 }))).toBe('ใกล้ pivot');
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_ToPivot: -3, VCP_Pivot: 11 }))).toBe('เลยจุดเข้า · อย่าไล่');
   });
-  it('Kell: ผ่าน = มีแถวใน oliver_kell.json · เทาเสมอ · ไม่มีจุดเข้า · ไม่มีป้าย 🔥', () => {
-    const c = kellChip();
-    expect(c.color).toBe('gray');
-    expect(c.status).toBe('ผ่าน · ยังไม่มีจุดเข้า');
+  it('Kell: เขียวเฉพาะ Status "ชิด EMA" · 🔥 Leader Ready / อื่น = เทา · จุดเข้า = EMA10 จากไฟล์', () => {
+    const tight = kellChip({ Ticker: 'A', Status: 'ชิด EMA', EMA10: 50.5, Dist_EMA10_Pct: 0.4 });
+    expect(tight).toMatchObject({ color: 'green', status: 'ชิด EMA', entry: 50.5, entryField: 'EMA10', toEntryPct: -0.4 });
+    expect(nextStepText(tight)).toBe('ชิด EMA10 · ใกล้จุดเข้า');
+    for (const status of ['🔥 Leader Ready', 'Trend OK', 'ผ่าน 7/7']) {
+      const c = kellChip({ Ticker: 'A', Status: status, EMA10: 50.5, Dist_EMA10_Pct: 0.4 });
+      expect(c.color).toBe('gray');
+      expect(c.entry).toBe(50.5);
+      expect(nextStepText(c)).toBe('รอย่อเข้า EMA10');
+    }
+  });
+  it('Kell: ไม่มีฟิลด์ EMA10 → จุดเข้า "—" (ไม่คิดจาก Dist_EMA10_%) · ไม่มีระยะ', () => {
+    const c = kellChip({ Ticker: 'A', Status: 'Trend OK', Dist_EMA10_Pct: 1.2 });
     expect(c.entry).toBeNull();
+    expect(c.toEntryPct).toBeNull();
+    expect(c.status).toBe('ผ่าน · ยังไม่มีจุดเข้า');
+    expect(nextStepText(c)).toBe('ยังไม่มีจุดเข้า');
+    expect(kellChip().color).toBe('gray');
   });
   it('RS-7: ⭐ = เขียว · SETUP = เหลือง · อื่น = เทา', () => {
     const mk = (status: string) => rs7Chip({ ticker: 'A', patterns: [{ id: 1, status }], pivot: 10, to_pivot: -0.02 })!;
@@ -115,7 +128,7 @@ describe('buildRows', () => {
     expect(rows.map(r => r.ticker).sort()).toEqual(['LOW', 'NORS', 'TOP']);
     for (const r of rows) {
       expect(r.chips).toHaveLength(1);
-      expect(r.chips[0]).toMatchObject({ key: 'kell', color: 'gray', status: 'ผ่าน · ยังไม่มีจุดเข้า' });
+      expect(r.chips[0]).toMatchObject({ key: 'kell', color: 'gray', status: 'ผ่าน · ยังไม่มีจุดเข้า' });  // อินพุตไม่มี EMA10
       expect(r.tab).toBe('watch');
     }
   });

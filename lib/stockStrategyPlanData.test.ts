@@ -38,6 +38,16 @@ const ROWS: Record<string, Record<string, unknown>> = {
 
 const summary = (t: string) => chipsFromTickerRow(t, ROWS[t]).map(c => `${c.key}:${c.color}`);
 
+describe('/stock Kell — ฟิลด์ Status / EMA10 / Dist_EMA10_% จากแถว oliver_kell.json', () => {
+  const row = (kell: Record<string, unknown>) => ({ ...ROWS.CPALL, kell: { Ticker: 'CPALL', ...kell } });
+  it('Status ชิด EMA = เขียว จุดเข้า EMA10 · Leader Ready = เทา', () => {
+    const g = chipsFromTickerRow('CPALL', row({ Status: 'ชิด EMA', EMA10: 51.1, 'Dist_EMA10_%': 0.3 })).find(c => c.key === 'kell')!;
+    expect(g).toMatchObject({ color: 'green', entry: 51.1, toEntryPct: -0.3 });
+    const y = chipsFromTickerRow('CPALL', row({ Status: '🔥 Leader Ready', EMA10: 51.1, 'Dist_EMA10_%': 0.3 })).find(c => c.key === 'kell')!;
+    expect(y.color).toBe('gray');
+  });
+});
+
 describe('/stock แผนตามกลยุทธ์ — แถวจริง 8 ธ.ค.', () => {
   it('RJH: PPBP เขียว + SEPA รอฐาน + Kell เทา + Lekkung น้ำเงิน', () => {
     expect(summary('RJH')).toEqual(['sepa:gray', 'kell:gray', 'lekkung:blue', 'ppbp:green']);

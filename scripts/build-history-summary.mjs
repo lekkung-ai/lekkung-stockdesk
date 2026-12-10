@@ -176,7 +176,7 @@ for (const fname of ['r59.json', 'r246.json']) {
     // ช่องฐาน VCP ใต้แถว SEPA ในหน้า /stock
     'VCP_Footprint', 'VCP_Weeks', 'VCP_MaxDepth', 'VCP_FinalDepth', 'VCP_VolRatio',
   ]);
-  const kell = byTicker(scan('oliver_kell'), 'Ticker', ['Ticker']);
+  const kell = byTicker(scan('oliver_kell'), 'Ticker', ['Ticker', 'Status', 'EMA10', 'Dist_EMA10_%']);
   const rs7Raw = scan('rs7');
   const rs7 = byTicker(rs7Raw && Array.isArray(rs7Raw.stocks) ? rs7Raw.stocks : [], 'ticker', ['ticker', 'patterns', 'pivot', 'to_pivot']);
   const breakout = byTicker(scan('breakout'), 'Ticker', ['Ticker', 'Box_High(Break)', 'To_Break', 'Box_Width']);

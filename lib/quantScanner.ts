@@ -60,7 +60,8 @@ export interface QsRow {
 // ── อินพุต (ตัวโหลดอ่าน JSON ทีละฟิลด์แล้วส่งเข้ามา) ─────────────────────────────
 export interface QsBase { ticker: string; price: number | null; stage: string | null; rs: number | null; isFund: boolean }
 export interface QsSepaIn extends SepaTierFields { Ticker: string; VCP_Pivot?: unknown; VCP_Stop?: unknown }
-export interface QsKellIn { Ticker: string }
+/** Status / EMA10 / Dist_EMA10_% = ฟิลด์ของ oliver_kell.json (ไม่มี = ไม่มีค่า) */
+export interface QsKellIn { Ticker: string; Status?: unknown; EMA10?: unknown; Dist_EMA10_Pct?: unknown }
 export interface QsRs7In { ticker: string; patterns: { id: number; status: string }[]; pivot: number | null; to_pivot: number | null }
 export interface QsBreakoutIn { Ticker: string; boxHigh: number | null; toBreak: number | null; boxWidth: number | null }
 export interface QsInputs {
@@ -97,10 +98,22 @@ export function sepaChip(r: QsSepaIn): QsChip {
 export const SEPA_NO_BASE = 'ยังไม่มีฐาน';
 const fmtPx = (v: number) => (v >= 100 && Number.isInteger(v) ? v.toFixed(0) : v.toFixed(2));
 
-/** Kell: ผ่าน = มีแถวใน oliver_kell.json (7/7 · รายชื่อเดียวกับหน้า /kell) · เทาเสมอ · ไม่ใช้ RS ตัดออก
- *  (🔥 Leader Ready = ป้ายเพิ่มของหน้า /kell และ /stock ไม่ใช่เกณฑ์ผ่าน — lib/kellLeader) */
-export function kellChip(): QsChip {
-  return { key: 'kell', color: 'gray', status: 'ผ่าน · ยังไม่มีจุดเข้า', entry: null, entryField: null, toEntryPct: null };
+/** สถานะของหน้า /kell ที่นับเป็น "ชิด EMA" (app/kell/page.tsx เทียบ s.Status === 'ชิด EMA' · สีเขียวของหน้านั้น) */
+export const KELL_TIGHT_STATUS = 'ชิด EMA';
+
+/** Kell: ผ่าน = มีแถวใน oliver_kell.json (7/7 · รายชื่อเดียวกับหน้า /kell)
+ *  เขียว = Status 'ชิด EMA' ตามกติกาเดิมของหน้า /kell · อื่น = เทา (🔥 Leader Ready ไม่ใช้ตัดสินสี — lib/kellLeader)
+ *  จุดเข้า = ราคา EMA10 จากไฟล์ · ไม่มีฟิลด์ = null · ระยะ = Dist_EMA10_% ของไฟล์ (ราคาอยู่เหนือ EMA10 → เป็นลบ) */
+export function kellChip(k: QsKellIn = { Ticker: '' }): QsChip {
+  const tight = k.Status === KELL_TIGHT_STATUS;
+  const e = toNum(k.EMA10);
+  const entry = e != null && e > 0 ? e : null;
+  const d = toNum(k.Dist_EMA10_Pct);
+  return {
+    key: 'kell', color: tight ? 'green' : 'gray',
+    status: tight ? KELL_TIGHT_STATUS : entry == null ? 'ผ่าน · ยังไม่มีจุดเข้า' : 'ผ่าน 7/7',
+    entry, entryField: entry == null ? null : 'EMA10', toEntryPct: entry == null || d == null ? null : -Math.abs(d),
+  };
 }
 
 /** RS-7: ⭐ (isBuyStatus) = เขียว · ฐานพร้อม (SETUP) = เหลือง · อื่น = เทา · ชื่อไทยจาก lib/rcNames */
@@ -170,7 +183,7 @@ export function chipMap(inp: QsInputs): Map<string, QsChip[]> {
     chips.set(t, list);
   };
   for (const s of inp.sepa) add(s.Ticker, sepaChip(s));
-  for (const k of inp.kell) add(k.Ticker, kellChip());
+  for (const k of inp.kell) add(k.Ticker, kellChip(k));
   for (const s of inp.rs7) add(s.ticker, rs7Chip(s));
   for (const b of inp.breakout) add(b.Ticker, breakoutChip(b));
   for (const t of inp.lekkung) add(t, LEKKUNG_CHIP);
@@ -220,7 +233,8 @@ export function nextStepText(c: QsChip): string {
       if (c.color === 'yellow') return 'ใกล้ pivot';
       return passed ? 'เลยจุดเข้า · อย่าไล่' : 'รอฐาน';
     case 'kell':
-      return 'ยังไม่มีจุดเข้า';
+      if (c.entry == null) return 'ยังไม่มีจุดเข้า';
+      return c.color === 'green' ? 'ชิด EMA10 · ใกล้จุดเข้า' : 'รอย่อเข้า EMA10';
     case 'rs7': {
       if (c.color === 'green') return 'จุดซื้อวันนี้';
       if (c.color === 'yellow') return 'ใกล้ pivot';
@@ -273,7 +287,7 @@ export function cutNote(c: QsChip): string {
 /** สิ่งที่ยังไม่มีข้อมูลในไฟล์สแกน (แสดงใต้แผนตามกลยุทธ์) · SEPA ใช้ cutNote แทน */
 export const REFACTOR_NOTE: Record<StrategyKey, string> = {
   sepa: 'คัท = VCP_Stop จากไฟล์สแกน',
-  kell: 'ยังไม่มีจุดเข้า / คัท · รอ refactor',
+  kell: 'ยังไม่มีจุดคัท · รอ refactor',
   rs7: 'ยังไม่มีจุดคัท · รอ refactor',
   breakout: 'ยังไม่มีจุดคัท · รอ refactor',
   lekkung: 'กลยุทธ์คุณภาพ ไม่มีจุดเข้า / คัท',

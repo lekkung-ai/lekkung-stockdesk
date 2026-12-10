@@ -31,7 +31,7 @@ export interface QsRawFiles {
   combined: unknown;      // combined.json  (ticker, price, stage, rs_score, Is_Fund)
   marketStage: unknown;   // market_stage.json (Ticker, ADTV(MB), Stage_Confirmed)
   sepa: unknown;          // sepa.json
-  kell: unknown;          // oliver_kell.json (Ticker)
+  kell: unknown;          // oliver_kell.json (Ticker, Status, EMA10, Dist_EMA10_%)
   rs7Stocks: unknown;     // rs7.json stocks[]
   breakout: unknown;      // breakout.json
   lekkung: unknown;       // lekkung.json (Ticker)
@@ -77,7 +77,10 @@ export function inputsFromRaw(
   });
   return {
     base, adtv, subsector, sepa, rs7, breakout,
-    kell: tickers(raw.kell).map(Ticker => ({ Ticker })),
+    kell: rowsOf(raw.kell).flatMap(r => {
+      const Ticker = str(r.Ticker);
+      return Ticker ? [{ Ticker, Status: r.Status, EMA10: r.EMA10, Dist_EMA10_Pct: r['Dist_EMA10_%'] }] : [];
+    }),
     lekkung: tickers(raw.lekkung),
     ppbp: tickers(raw.ppbp),
   };
