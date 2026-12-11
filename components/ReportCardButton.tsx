@@ -3,8 +3,9 @@ import { BarChart3 } from 'lucide-react';
 
 const DETAIL_PAGE_KEYS = ['sepa', 'kell', 'breakout', 'lekkung_growth', 'ppbp', 'oneil'];
 
-export default function ReportCardButton({ scanKey }: { scanKey: string }) {
-  const href = DETAIL_PAGE_KEYS.includes(scanKey) ? `/report-card/${scanKey}` : '/report-card';
+/** href = ลิงก์ที่กำหนดเอง (เช่น /scanner → หน้ารวม /report-card) · ไม่ส่ง = หน้าละเอียดของ scanKey ถ้ามี */
+export default function ReportCardButton({ scanKey, href: hrefOverride }: { scanKey: string; href?: string }) {
+  const href = hrefOverride ?? (DETAIL_PAGE_KEYS.includes(scanKey) ? `/report-card/${scanKey}` : '/report-card');
   return (
     <Link
       href={href}

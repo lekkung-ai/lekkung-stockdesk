@@ -162,9 +162,12 @@ export function tabOf(chips: QsChip[]): QsTab {
   return 'watch';
 }
 
+/** ระยะ |%| ถึงจุดเข้าใกล้สุดที่ใช้เรียงแถว: มีชิปเขียว / เหลือง ≥ 1 → คิดเฉพาะชิปเขียว / เหลือง (ตรงกับคอลัมน์ "ใกล้จุดเข้าที่สุด" · ไม่มีระยะ = null)
+ *  ไม่มีเขียว / เหลืองเลย (แท็บเฝ้าดู · ชิปเทา / น้ำเงิน) → ใช้ระยะของชิปเทาได้ */
 export function nearestEntryPct(chips: QsChip[]): number | null {
   let best: number | null = null;
-  for (const c of chips) {
+  const strong = chips.filter(c => c.color === 'green' || c.color === 'yellow');
+  for (const c of strong.length ? strong : chips) {
     if (c.toEntryPct == null) continue;
     const d = Math.abs(c.toEntryPct);
     if (best == null || d < best) best = d;
@@ -172,7 +175,8 @@ export function nearestEntryPct(chips: QsChip[]): number | null {
   return best;
 }
 
-/** กลยุทธ์ที่ไม่ใช่เทา / น้ำเงิน และใกล้จุดเข้าที่สุด (|ระยะ| เล็กสุด · ค่าเดียวกับที่ใช้เรียง) · ไม่มี = null */
+/** กลยุทธ์ที่ไม่ใช่เทา / น้ำเงิน และใกล้จุดเข้าที่สุด (|ระยะ| เล็กสุด) · ไม่มี = null
+ *  ตรงกับค่าที่ใช้เรียง (nearestEntryPct) เฉพาะหุ้นที่มีชิปเขียว / เหลือง · หุ้นที่มีแต่ชิปเทาเรียงด้วยระยะของชิปเทา แต่คอลัมน์ไม่แสดงระยะนั้น */
 export function nearestStrategy(chips: QsChip[]): { key: StrategyKey; pct: number; distNote?: string } | null {
   let best: { key: StrategyKey; pct: number; distNote?: string } | null = null;
   for (const c of chips) {
@@ -193,7 +197,7 @@ export function nearestText(chips: QsChip[]): string {
   return noDist ? `${STRATEGY_LABEL[noDist.key]} · ${noDist.status}` : NEAREST_PASSED;
 }
 
-/** ระยะถึงจุดเข้าใกล้สุด → จำนวนกลยุทธ์ที่ผ่าน → RS (ค่าว่างไว้ท้าย) */
+/** ระยะถึงจุดเข้าใกล้สุด → จำนวนกลยุทธ์ที่ผ่าน → RS (ค่าว่างไว้ท้าย) → ชื่อหุ้น (ลำดับคงที่เมื่อเท่ากันทุกอย่าง) */
 export function compareRows(a: QsRow, b: QsRow): number {
   if (a.nearestPct !== b.nearestPct) {
     if (a.nearestPct == null) return 1;
@@ -201,7 +205,8 @@ export function compareRows(a: QsRow, b: QsRow): number {
     return a.nearestPct - b.nearestPct;
   }
   if (a.chips.length !== b.chips.length) return b.chips.length - a.chips.length;
-  return (b.rs ?? -1) - (a.rs ?? -1);
+  const rs = (b.rs ?? -1) - (a.rs ?? -1);
+  return rs || a.ticker.localeCompare(b.ticker);
 }
 
 /** ป้ายของทุกหุ้น: เฉพาะหุ้นที่ผ่าน ≥ 1 กลยุทธ์หลัก · PPBP ต่อท้ายเมื่อผ่านตัวอื่นด้วย · เรียงตาม STRATEGY_ORDER */

@@ -125,7 +125,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <ReportCardButton scanKey="ppbp" />
+          <ReportCardButton scanKey="scanner" href="/report-card" />
           <ExportCSVButton data={csv} filename="quant_scanner.csv" />
         </div>
       </div>

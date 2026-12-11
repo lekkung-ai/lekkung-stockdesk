@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildRows, chipLabel, filterRows, applyExperimental, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, KELL_NEXT, rs7Chip, breakoutChip, tabOf, compareRows,
+  buildRows, chipLabel, filterRows, applyExperimental, nearestEntryPct, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, KELL_NEXT, rs7Chip, breakoutChip, tabOf, compareRows,
   QS_DEFAULT_STAGES, type QsInputs, type QsRow,
 } from './quantScanner';
 
@@ -239,5 +239,35 @@ describe('buildRows', () => {
     });
     const sorted = [r('NONE', null, 5, 99), r('FAR', 4, 1, 99), r('NEAR1', 1, 1, 50), r('NEAR2', 1, 2, 10), r('NEAR3', 1, 2, 60)].sort(compareRows);
     expect(sorted.map(x => x.ticker)).toEqual(['NEAR3', 'NEAR2', 'NEAR1', 'FAR', 'NONE']);
+  });
+  it('เท่ากันทุกอย่าง → เรียงตามชื่อหุ้น (ลำดับคงที่)', () => {
+    const r = (ticker: string): QsRow => ({
+      ticker, price: 10, stage: 'Bull', rs: 50, adtv: 10, subsector: null, tab: 'watch', nearestPct: 2,
+      chips: [{ key: 'sepa', color: 'gray', status: '', entry: null, entryField: null, toEntryPct: 2 }],
+    });
+    expect([r('CCC'), r('AAA'), r('BBB')].sort(compareRows).map(x => x.ticker)).toEqual(['AAA', 'BBB', 'CCC']);
+    expect([r('BBB'), r('CCC'), r('AAA')].sort(compareRows).map(x => x.ticker)).toEqual(['AAA', 'BBB', 'CCC']);
+  });
+  describe('nearestEntryPct (ค่าที่ใช้เรียง)', () => {
+    const c = (key: 'sepa' | 'kell' | 'breakout' | 'lekkung', color: 'green' | 'yellow' | 'gray' | 'blue', pct: number | null) =>
+      ({ key, color, status: '', entry: 1, entryField: null, toEntryPct: pct });
+    it('มีเขียว / เหลือง → คิดเฉพาะเขียว / เหลือง (ชิปเทาที่ใกล้กว่าไม่นับ)', () => {
+      expect(nearestEntryPct([c('sepa', 'gray', 0.5), c('kell', 'green', 4)])).toBe(4);
+      expect(nearestEntryPct([c('sepa', 'gray', 0.5), c('kell', 'yellow', -3), c('breakout', 'green', 6)])).toBe(3);
+    });
+    it('มีเขียว / เหลืองแต่ไม่มีระยะ → null (ไม่ถอยไปใช้ระยะชิปเทา)', () => {
+      expect(nearestEntryPct([c('sepa', 'gray', 0.5), c('kell', 'green', null)])).toBeNull();
+    });
+    it('มีแต่ชิปเทา / น้ำเงิน → ใช้ระยะชิปเทาได้', () => {
+      expect(nearestEntryPct([c('sepa', 'gray', -2), c('breakout', 'gray', 5), c('lekkung', 'blue', null)])).toBe(2);
+      expect(nearestEntryPct([c('lekkung', 'blue', null)])).toBeNull();
+    });
+    it('เรียง: หุ้นเขียว (ระยะ 4) มาก่อนหุ้นเขียว + เทาใกล้ (ระยะเขียว 8) ตามระยะเขียว ไม่ใช่ระยะเทา', () => {
+      const row = (ticker: string, chips: ReturnType<typeof c>[]): QsRow => ({
+        ticker, price: 10, stage: 'Bull', rs: 50, adtv: 10, subsector: null, tab: 'today', nearestPct: nearestEntryPct(chips), chips,
+      });
+      const sorted = [row('GRAYNEAR', [c('sepa', 'gray', 0.1), c('kell', 'green', 8)]), row('GREEN4', [c('kell', 'green', 4)])].sort(compareRows);
+      expect(sorted.map(x => x.ticker)).toEqual(['GREEN4', 'GRAYNEAR']);
+    });
   });
 });
