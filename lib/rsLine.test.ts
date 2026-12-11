@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fmtRsLine, parseRsLine, RS_LINE_FORMULA, RS_LINE_URL, rsLineShown } from './rsLine';
+import { fmtRsLine, parseRsLine, RS_LINE_FORMULA, RS_LINE_URL, rsLineMinMove, rsLineShown } from './rsLine';
 
 describe('RS line แสดง × 100', () => {
   it('ค่าดิบ × 100 ไม่มีเศษทศนิยมลอย · ตัวเลขบนแกนทศนิยม 2 ตำแหน่ง', () => {
@@ -7,8 +7,29 @@ describe('RS line แสดง × 100', () => {
     expect(rsLineShown(0.012986)).toBe(1.2986);
     expect(rsLineShown(0.1685)).toBe(16.85);
     expect(fmtRsLine(rsLineShown(0.1727))).toBe('17.27');
-    expect(fmtRsLine(rsLineShown(0.012986))).toBe('1.30');
     expect(fmtRsLine(rsLineShown(0.1))).toBe('10.00');
+  });
+  it('ทศนิยมปรับตามขนาด: 17.27 → 17.27 · 1.234 → 1.234 · 0.0832 → 0.0832', () => {
+    expect(fmtRsLine(17.27)).toBe('17.27');
+    expect(fmtRsLine(1.234)).toBe('1.234');
+    expect(fmtRsLine(0.0832)).toBe('0.0832');
+    // ผ่านค่าดิบ × 100 เหมือนที่กราฟทำจริง
+    expect(fmtRsLine(rsLineShown(0.01234))).toBe('1.234');
+    expect(fmtRsLine(rsLineShown(0.000832))).toBe('0.0832');
+    expect(fmtRsLine(rsLineShown(0.1727))).toBe('17.27');
+  });
+  it('ขอบ: ศูนย์ / ค่าเล็กมาก / ไม่ใช่ตัวเลข / ค่าติดลบ', () => {
+    expect(fmtRsLine(0)).toBe('0.00');
+    expect(fmtRsLine(0.5)).toBe('0.500');
+    expect(fmtRsLine(0.0004)).toBe('0.000400');
+    expect(fmtRsLine(NaN)).toBe('—');
+    expect(fmtRsLine(-0.0832)).toBe('-0.0832');
+  });
+  it('ก้าวเล็กสุดของแกนตามค่าที่เล็กที่สุดในกราฟ', () => {
+    expect(rsLineMinMove([17.2, 16.5, 18])).toBeCloseTo(0.01);
+    expect(rsLineMinMove([1.5, 1.234])).toBeCloseTo(0.001);
+    expect(rsLineMinMove([0.0832, 0.09, 0.0766])).toBeCloseTo(0.0001);
+    expect(rsLineMinMove([])).toBeCloseTo(0.01);
   });
   it('คำอธิบายสูตรบอก × 100', () => {
     expect(RS_LINE_FORMULA).toBe('ราคาปิด ÷ SET × 100');

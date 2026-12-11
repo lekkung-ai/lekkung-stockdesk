@@ -10,8 +10,22 @@ export const RS_LINE_DISPLAY_SCALE = 100;
 export const RS_LINE_FORMULA = 'ราคาปิด ÷ SET × 100';
 /** ค่า RS (ดิบ) → ค่าแสดง: × 100 · ตัดเศษทศนิยมลอย (0.1727 × 100 = 17.27 ไม่ใช่ 17.270000000000003) */
 export const rsLineShown = (v: number): number => Number((v * RS_LINE_DISPLAY_SCALE).toPrecision(8));
-/** ตัวเลขบนแกน / ป้ายราคา / crosshair: ทศนิยม 2 ตำแหน่ง */
-export const fmtRsLine = (v: number): string => v.toFixed(2);
+/** ทศนิยมที่ใช้แสดงค่า RS (× 100 แล้ว) — ปรับตามขนาดให้เห็นอย่างน้อย 3 หลักที่มีความหมาย:
+ *  ≥ 10 → 2 ตำแหน่ง (17.27) · 1–10 → 3 ตำแหน่ง (1.234) · < 1 → 3 หลักนัยสำคัญ (0.0832) · สูงสุด 8 ตำแหน่ง */
+export function rsLineDecimals(v: number): number {
+  const a = Math.abs(v);
+  if (!Number.isFinite(a) || a === 0) return 2;
+  if (a >= 10) return 2;
+  if (a >= 1) return 3;
+  return Math.min(8, 2 - Math.floor(Math.log10(a)));
+}
+/** ตัวเลขบนแกน / ป้ายราคา / crosshair — ฟังก์ชันจัดรูปแบบที่เดียว */
+export const fmtRsLine = (v: number): string => (Number.isFinite(v) ? v.toFixed(rsLineDecimals(v)) : '—');
+/** ก้าวเล็กสุดของแกน = ตำแหน่งทศนิยมของค่าที่เล็กที่สุดในกราฟ (กันแกนหยาบเมื่อ RS ต่ำกว่า 1) */
+export const rsLineMinMove = (values: number[]): number => {
+  const small = values.filter(v => Number.isFinite(v) && v !== 0).map(Math.abs);
+  return 10 ** -(small.length ? rsLineDecimals(Math.min(...small)) : 2);
+};
 
 export const RS_LINE_URL = (ticker: string) => `/generated/rs-line/${encodeURIComponent(ticker.toUpperCase())}.json`;
 export const RS_LINE_EMPTY = 'ยังไม่มีข้อมูล RS line';

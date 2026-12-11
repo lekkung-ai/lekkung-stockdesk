@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createChart, LineSeries, ColorType } from 'lightweight-charts';
 import type { Time } from 'lightweight-charts';
-import { fmtRsLine, parseRsLine, RS_LINE_EMPTY, RS_LINE_FORMULA, RS_LINE_URL, rsLineShown, type RsLineData } from '@/lib/rsLine';
+import { fmtRsLine, parseRsLine, RS_LINE_EMPTY, RS_LINE_FORMULA, RS_LINE_URL, rsLineMinMove, rsLineShown, type RsLineData } from '@/lib/rsLine';
 
 const RS_COLOR = '#338ced';
 const MA_COLOR = '#e76624';
@@ -50,11 +50,11 @@ export default function RsLineChart({ ticker, height = 160, hasFile = null }: { 
       timeScale: { borderColor: 'rgba(255,255,255,0.08)' },
       localization: { priceFormatter: fmtRsLine },
     });
-    // แสดง × 100 ทศนิยม 2 ตำแหน่ง (แกน · ป้ายราคา · crosshair) · ค่าในไฟล์ยังเป็นอัตราส่วนดิบ
-    const priceFormat = { type: 'custom' as const, formatter: fmtRsLine, minMove: 0.01 };
-    chart.addSeries(LineSeries, { color: RS_COLOR, lineWidth: 2, priceLineVisible: false, priceFormat })
-      .setData(data.points.map(p => ({ time: p.time as Time, value: rsLineShown(p.rs) })));
+    // แสดง × 100 ทศนิยมปรับตามขนาด (แกน · ป้ายราคา · crosshair · fmtRsLine ที่เดียว) · ค่าในไฟล์ยังเป็นอัตราส่วนดิบ
+    const rsShown = data.points.map(p => ({ time: p.time as Time, value: rsLineShown(p.rs) }));
     const ma = data.points.filter(p => p.ma != null).map(p => ({ time: p.time as Time, value: rsLineShown(p.ma as number) }));
+    const priceFormat = { type: 'custom' as const, formatter: fmtRsLine, minMove: rsLineMinMove([...rsShown, ...ma].map(x => x.value)) };
+    chart.addSeries(LineSeries, { color: RS_COLOR, lineWidth: 2, priceLineVisible: false, priceFormat }).setData(rsShown);
     if (ma.length) {
       chart.addSeries(LineSeries, { color: MA_COLOR, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, priceFormat }).setData(ma);
     }
