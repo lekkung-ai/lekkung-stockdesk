@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-09T18:12:42.721573+07:00",
+  "generatedAt": "2026-12-11T18:11:41.450572+07:00",
   "windowDays": 45,
-  "universeSize": 910,
+  "universeSize": 909,
   "buckets": {
     "profit_growth": {
       "label": "กำไรโต",
-      "count": 354,
+      "count": 350,
       "top3": [
         {
           "ticker": "RPC",
@@ -100,6 +100,61 @@
     }
   },
   "announcements": [
+    {
+      "ticker": "TNH",
+      "sector": "Services",
+      "subsector": "",
+      "market": "MAI",
+      "announceDate": "2026-12-11T17:47:08+07:00",
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 ตุลาคม 2569",
+      "netProfit": 109505000.0,
+      "netProfitPrior": 96186000.0,
+      "netProfitYoY": 13.847129519888549,
+      "netProfitPriorQ": 59889000.0,
+      "netProfitQoQ": 82.84659954248693,
+      "priorQuarter": "ไตรมาส 3/2569",
+      "netProfitPriorQPrior": 87602000.0,
+      "netProfitPriorQYoY": null,
+      "profitAcceleration": "stable",
+      "profitHistory": [
+        {
+          "q": "Q1/68",
+          "np": 96186000.0
+        },
+        {
+          "q": "Q2/68",
+          "np": 103539000.0
+        },
+        {
+          "q": "Q3/68",
+          "np": 87602000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 91527810.0
+        },
+        {
+          "q": "Q1/69",
+          "np": 109505000.0
+        }
+      ],
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "eps": 0.60836,
+      "epsPrior": 0.53437,
+      "epsYoY": 13.846211426539664,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "isCorrection": false,
+      "bucket": "profit_growth",
+      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108461401&symbol=TNH",
+      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17969454644901&symbol=TNH",
+      "mdaUrl": null,
+      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 1 (F45) (สอบทานแล้ว)",
+      "reason": "",
+      "reason_source": "none"
+    },
     {
       "ticker": "GVREIT",
       "sector": "Property",
@@ -10778,7 +10833,28 @@
       "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107958801&symbol=TIPAK",
       "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (สอบทานแล้ว)",
       "reason": "",
-      "reason_source": "none"
+      "reason_source": "none",
+      "gap_pct": -0.64,
+      "drift_d1_pct": -6.41,
+      "drift_d2_pct": -10.26,
+      "drift_d5_pct": -11.54,
+      "price_path": {
+        "pre": [
+          0.64,
+          1.92,
+          1.28,
+          0.64,
+          0.0
+        ],
+        "post": [
+          -0.64,
+          -6.41,
+          -10.26,
+          -9.62,
+          -12.18,
+          -11.54
+        ]
+      }
     },
     {
       "ticker": "EMC",
@@ -18349,6 +18425,40 @@
       }
     },
     {
+      "ticker": "CLV",
+      "sector": "Services",
+      "subsector": "",
+      "market": "MAI",
+      "announceDate": "2026-11-13T17:30:00+07:00",
+      "quarter": "ไตรมาส 3/2569",
+      "periodEnd": "30 กันยายน 2569",
+      "netProfit": 7446000.0,
+      "netProfitPrior": 6282000.0,
+      "netProfitYoY": 18.529130850047757,
+      "netProfitPriorQ": null,
+      "netProfitQoQ": null,
+      "priorQuarter": null,
+      "netProfitPriorQPrior": null,
+      "netProfitPriorQYoY": null,
+      "profitAcceleration": null,
+      "profitHistory": null,
+      "cumMonths": 9,
+      "netProfitCum": 34782000.0,
+      "netProfitCumPrior": 35728000.0,
+      "eps": 0.00331,
+      "epsPrior": 0.00267,
+      "epsYoY": 23.97003745318352,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "isCorrection": false,
+      "bucket": "profit_growth",
+      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107920201&symbol=CLV",
+      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17945213291971&symbol=CLV",
+      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107924501&symbol=CLV",
+      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (สอบทานแล้ว)",
+      "reason": "",
+      "reason_source": "none"
+    },
+    {
       "ticker": "PB",
       "sector": "Agro",
       "subsector": "Food & Beverage",
@@ -21542,6 +21652,82 @@
           -1.1,
           -1.1,
           -1.66
+        ]
+      }
+    },
+    {
+      "ticker": "QUICK",
+      "sector": "Technology",
+      "subsector": "",
+      "market": "MAI",
+      "announceDate": "2026-11-13T17:03:00+07:00",
+      "quarter": "ไตรมาส 3/2569",
+      "periodEnd": "30 กันยายน 2569",
+      "netProfit": 21601000.0,
+      "netProfitPrior": 23358000.0,
+      "netProfitYoY": -7.522048120558267,
+      "netProfitPriorQ": 14135050.0,
+      "netProfitQoQ": 52.818702445339774,
+      "priorQuarter": "ไตรมาส 2/2569",
+      "netProfitPriorQPrior": 6579160.0,
+      "netProfitPriorQYoY": 114.84581618322096,
+      "profitAcceleration": "stable",
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": 23358000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 11923590.0
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": 14135050.0
+        },
+        {
+          "q": "Q3/69",
+          "np": 21601000.0
+        }
+      ],
+      "cumMonths": 9,
+      "netProfitCum": 55821000.0,
+      "netProfitCumPrior": 40043000.0,
+      "eps": 0.31,
+      "epsPrior": 0.58,
+      "epsYoY": -46.55172413793103,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "isCorrection": false,
+      "bucket": "profit_shrink",
+      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107897501&symbol=QUICK",
+      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17945213271011&symbol=QUICK",
+      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107897601&symbol=QUICK",
+      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (สอบทานแล้ว)",
+      "reason": "ประกอบด้วยรายได้จากการขาย (License และอุปกรณ์) และ รายได้จากการให้บริการ (บริการติดตั้งและปรับแต่งระบบ บริการบำรุงรักษาระบบ และบริการอบรม) | 7 ผลการดำเนินงาน รายการ สำหรับงวดสามเดือน สิ้นสุดวันที่ 30 กันยายน เพิ่มขึ้น (ลดลง)",
+      "reason_source": "mda_extract",
+      "gap_pct": -2.75,
+      "drift_d1_pct": -8.24,
+      "drift_d2_pct": -7.84,
+      "drift_d5_pct": -10.2,
+      "price_path": {
+        "pre": [
+          -1.96,
+          1.96,
+          0.98,
+          0.98,
+          0.0
+        ],
+        "post": [
+          -2.75,
+          -8.24,
+          -7.84,
+          -5.88,
+          -8.63,
+          -10.2
         ]
       }
     },
@@ -69250,538 +69436,6 @@
           -12.59
         ]
       }
-    },
-    {
-      "ticker": "GLOBAL",
-      "sector": "Services",
-      "subsector": "Commerce",
-      "market": "SET",
-      "announceDate": "2026-10-27T18:06:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 551098000.0,
-      "netProfitPrior": 392161000.0,
-      "netProfitYoY": 40.528507424246676,
-      "netProfitPriorQ": 955484000.0,
-      "netProfitQoQ": -42.322634392621964,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 520401000.0,
-      "netProfitPriorQYoY": 83.60533511657357,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 392161000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 429491000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 802569000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 955484000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 551098000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 2309151000.0,
-      "netProfitCumPrior": 1534457000.0,
-      "eps": 0.0984,
-      "epsPrior": 0.07,
-      "epsYoY": 40.571428571428555,
-      "auditorOpinion": "ไม่มีเงื่อนไข",
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107215101&symbol=GLOBAL",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17930582124681&symbol=GLOBAL",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107218701&symbol=GLOBAL",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (สอบทานแล้ว)",
-      "reason": "มีปัจจัยหลักมาจากการปรับตัวดีขึ้นของอัตรากำไรขั้นต้น อันเป็นผลจากการเพิ่มสัดส่วนยอดขายสินค้า House Brand ร่วมกับการบริหารจัดการต้นทุนและควบคุมค่าใช้จ่ายในการดำเนินงานอย่างมีประสิทธิภาพ แม้ว่าภาวะเศรษฐกิจโดยรวมและกำลังซื้อ",
-      "reason_source": "mda_extract",
-      "gap_pct": 1.44,
-      "drift_d1_pct": 3.6,
-      "drift_d2_pct": 2.88,
-      "drift_d5_pct": 5.04,
-      "price_path": {
-        "pre": [
-          -2.16,
-          -3.6,
-          -2.16,
-          -1.44,
-          0.0
-        ],
-        "post": [
-          1.44,
-          3.6,
-          2.88,
-          3.6,
-          2.88,
-          5.04
-        ]
-      }
-    },
-    {
-      "ticker": "DELTA",
-      "sector": "Technology",
-      "subsector": "Electronic Components",
-      "market": "SET",
-      "announceDate": "2026-10-27T17:15:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 7757407000.0,
-      "netProfitPrior": 7441375000.0,
-      "netProfitYoY": 4.246957047588651,
-      "netProfitPriorQ": 6074598000.0,
-      "netProfitQoQ": 27.702392816775696,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 4629056000.0,
-      "netProfitPriorQYoY": 31.227576421628946,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 7441375000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": -17558555010.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 9081176000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 6074598000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 7757407000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 22913181000.0,
-      "netProfitCumPrior": 17558557000.0,
-      "eps": 0.62,
-      "epsPrior": 0.6,
-      "epsYoY": 3.3333333333333366,
-      "auditorOpinion": "ไม่มีเงื่อนไข",
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107215801&symbol=DELTA",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17930582121431&symbol=DELTA",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107217201&symbol=DELTA",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (สอบทานแล้ว)",
-      "reason": "รายได้จากการขาย 75,801 100.0 53,231 100.0 65,191 100.0 42.4 16.3 กำไรขั้นต้น 20,697 27.3 15,083 28.3 17,469 26.8 37.2 18.5 กำไรสุทธิจากการดำเนินงาน 7,851 10.4 7,499 14.1 6,114 9.4 4.7 28.4 กำไรสุทธิ 7,757 10.2 7,437 14.0",
-      "reason_source": "mda_extract",
-      "gap_pct": -2.13,
-      "drift_d1_pct": -5.96,
-      "drift_d2_pct": -13.62,
-      "drift_d5_pct": -17.02,
-      "price_path": {
-        "pre": [
-          4.26,
-          1.7,
-          -0.43,
-          2.55,
-          0.0
-        ],
-        "post": [
-          -2.13,
-          -5.96,
-          -13.62,
-          -15.11,
-          -18.3,
-          -17.02
-        ]
-      }
-    },
-    {
-      "ticker": "STANLY",
-      "sector": "Industrials",
-      "subsector": "Automotive",
-      "market": "SET",
-      "announceDate": "2026-10-27T17:10:00+07:00",
-      "quarter": "ไตรมาส 2/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 567715000.0,
-      "netProfitPrior": 616558000.0,
-      "netProfitYoY": -7.921882450637248,
-      "netProfitPriorQ": 361651000.0,
-      "netProfitQoQ": 56.97868939944863,
-      "priorQuarter": "ไตรมาส 1/2569",
-      "netProfitPriorQPrior": 369624000.0,
-      "netProfitPriorQYoY": -2.15705690106703,
-      "profitAcceleration": "stable",
-      "profitHistory": [
-        {
-          "q": "Q2/68",
-          "np": 616558000.0
-        },
-        {
-          "q": "Q3/68",
-          "np": 490497000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": -88726000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 361651000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 567715000.0
-        }
-      ],
-      "cumMonths": 6,
-      "netProfitCum": 929366000.0,
-      "netProfitCumPrior": 986182000.0,
-      "eps": 7.41,
-      "epsPrior": 8.05,
-      "epsYoY": -7.950310559006217,
-      "auditorOpinion": "ไม่มีเงื่อนไข",
-      "isCorrection": false,
-      "bucket": "profit_shrink",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107216101&symbol=STANLY",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17930582121781&symbol=STANLY",
-      "mdaUrl": null,
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 2 (F45) (สอบทานแล้ว)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 0.43,
-      "drift_d1_pct": 4.35,
-      "drift_d2_pct": 3.91,
-      "drift_d5_pct": 4.78,
-      "price_path": {
-        "pre": [
-          -0.43,
-          0.0,
-          -0.87,
-          0.0,
-          0.0
-        ],
-        "post": [
-          0.43,
-          4.35,
-          3.91,
-          4.78,
-          4.35,
-          4.78
-        ]
-      }
-    },
-    {
-      "ticker": "SCGP",
-      "sector": "Industrials",
-      "subsector": "Packaging",
-      "market": "SET",
-      "announceDate": "2026-10-27T12:46:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 2025861000.0,
-      "netProfitPrior": 953229000.0,
-      "netProfitYoY": 112.52616107986644,
-      "netProfitPriorQ": 2303796000.0,
-      "netProfitQoQ": -12.064219227744124,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 1009793000.0,
-      "netProfitPriorQYoY": 128.1453723683963,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 953229000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 1206601000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 1566168000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 2303796000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 2025861000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 5895825000.0,
-      "netProfitCumPrior": 2862894000.0,
-      "eps": 0.47,
-      "epsPrior": 0.22,
-      "epsYoY": 113.63636363636363,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107210501&symbol=SCGP",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17930582113811&symbol=SCGP",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107212801&symbol=SCGP",
-      "headline": "สรุปผลการดำเนินงานของไตรมาสที่ 3/2569(F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": -0.85,
-      "drift_d1_pct": -4.24,
-      "drift_d2_pct": -7.63,
-      "drift_d5_pct": -9.32,
-      "price_path": {
-        "pre": [
-          0.85,
-          -2.54,
-          -1.69,
-          -2.54,
-          0.0
-        ],
-        "post": [
-          -0.85,
-          -4.24,
-          -7.63,
-          -10.17,
-          -10.17,
-          -9.32
-        ]
-      }
-    },
-    {
-      "ticker": "HMPRO",
-      "sector": "Services",
-      "subsector": "Commerce",
-      "market": "SET",
-      "announceDate": "2026-10-27T07:30:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 1321432000.0,
-      "netProfitPrior": 1303567000.0,
-      "netProfitYoY": 1.3704704092693356,
-      "netProfitPriorQ": 1594181000.0,
-      "netProfitQoQ": -17.109035925029843,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 1398554000.0,
-      "netProfitPriorQYoY": 13.987804546696086,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 1303567000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 1601894000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 1403971000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 1594181000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 1321432000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 4319584000.0,
-      "netProfitCumPrior": 4409497000.0,
-      "eps": 0.1,
-      "epsPrior": 0.1,
-      "epsYoY": 0.0,
-      "auditorOpinion": "ไม่มีเงื่อนไข",
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107202101&symbol=HMPRO",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17930582105901&symbol=HMPRO",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107204601&symbol=HMPRO",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (สอบทานแล้ว)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 0.0,
-      "drift_d1_pct": -1.55,
-      "drift_d2_pct": -0.78,
-      "drift_d5_pct": -0.78,
-      "price_path": {
-        "pre": [
-          -1.55,
-          -2.33,
-          -1.55,
-          -1.55,
-          0.0
-        ],
-        "post": [
-          0.0,
-          -1.55,
-          -0.78,
-          -2.33,
-          -2.33,
-          -0.78
-        ]
-      }
-    },
-    {
-      "ticker": "MST",
-      "sector": "Financials",
-      "subsector": "Finance & Securities",
-      "market": "SET",
-      "announceDate": "2026-10-26T17:34:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 118869000.0,
-      "netProfitPrior": 64116000.0,
-      "netProfitYoY": 85.39678083473704,
-      "netProfitPriorQ": 82968000.0,
-      "netProfitQoQ": 43.2708996239514,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 2188000.0,
-      "netProfitPriorQYoY": 3691.956124314442,
-      "profitAcceleration": "decelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 64116000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 22513000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 175730000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": 82968000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 118869000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 377566000.0,
-      "netProfitCumPrior": 197996000.0,
-      "eps": 0.21,
-      "epsPrior": 0.11,
-      "epsYoY": 90.9090909090909,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107199101&symbol=MST",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17929717853261&symbol=MST",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107202501&symbol=MST",
-      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 3 (F45) (ก่อนสอบทาน)",
-      "reason": "รายได้ค่านายหน้าเพิѷมขึѸน 94.07 ล้านบาท จาก 253.75 ล้านบาท เป็น 347.81 ล้านบาท หรือเพิѷมขึѸนร้อยละ 37.07 เนืѷองจาก 1.1 รายได้ค่านายหน้าจากการซืѸอขายหลักทรัพย์เพิѷมขึѸน 101.77 ล้านบาท จาก 223.53 ล้านบาท เป็น 325.31 ล้านบาท หรือเพิѷมขึѸนร้อยละ 45.53 อันเป็นผลจากมูลค่าการซืѸอขายเฉลีѷยของตลาดหลักทรัพย์เพิѷมขึѸนจาก 45,278.88 ล้านบาท/วัน เป็น 77,454.79",
-      "reason_source": "mda_extract",
-      "gap_pct": 2.63,
-      "drift_d1_pct": -1.32,
-      "drift_d2_pct": -1.97,
-      "drift_d5_pct": -1.32,
-      "price_path": {
-        "pre": [
-          0.0,
-          -1.32,
-          0.0,
-          0.0,
-          0.0
-        ],
-        "post": [
-          2.63,
-          -1.32,
-          -1.97,
-          -1.32,
-          -0.66,
-          -1.32
-        ]
-      }
-    },
-    {
-      "ticker": "SCGD",
-      "sector": "Property",
-      "subsector": "Construction Materials",
-      "market": "SET",
-      "announceDate": "2026-10-26T17:07:00+07:00",
-      "quarter": "ไตรมาส 3/2569",
-      "periodEnd": "30 กันยายน 2569",
-      "netProfit": 314116000.0,
-      "netProfitPrior": 304447000.0,
-      "netProfitYoY": 3.1759222459081546,
-      "netProfitPriorQ": -281297000.0,
-      "netProfitQoQ": 211.66702808775065,
-      "priorQuarter": "ไตรมาส 2/2569",
-      "netProfitPriorQPrior": 222560000.0,
-      "netProfitPriorQYoY": -226.39153486700218,
-      "profitAcceleration": "accelerating",
-      "profitHistory": [
-        {
-          "q": "Q3/68",
-          "np": 304447000.0
-        },
-        {
-          "q": "Q4/68",
-          "np": 188117000.0
-        },
-        {
-          "q": "Q1/69",
-          "np": 246344000.0
-        },
-        {
-          "q": "Q2/69",
-          "np": -281297000.0
-        },
-        {
-          "q": "Q3/69",
-          "np": 314116000.0
-        }
-      ],
-      "cumMonths": 9,
-      "netProfitCum": 279163000.0,
-      "netProfitCumPrior": 743675000.0,
-      "eps": 0.19,
-      "epsPrior": 0.18,
-      "epsYoY": 5.555555555555561,
-      "auditorOpinion": null,
-      "isCorrection": false,
-      "bucket": "profit_growth",
-      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107197801&symbol=SCGD",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17929717849871&symbol=SCGD",
-      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107197901&symbol=SCGD",
-      "headline": "สรุปผลการดำเนินงานไตรมาสที่ 3/2569 (F45) (ก่อนสอบทาน)",
-      "reason": "",
-      "reason_source": "none",
-      "gap_pct": 4.55,
-      "drift_d1_pct": 7.27,
-      "drift_d2_pct": 4.55,
-      "drift_d5_pct": 4.55,
-      "price_path": {
-        "pre": [
-          -0.91,
-          -1.82,
-          -1.82,
-          -1.82,
-          0.0
-        ],
-        "post": [
-          4.55,
-          7.27,
-          4.55,
-          2.73,
-          7.27,
-          4.55
-        ]
-      }
     }
   ],
   "calendar": [
@@ -73672,6 +73326,12 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
+      "ticker": "QUICK",
+      "date": "2026-11-13T17:03:00+07:00",
+      "status": "confirmed",
+      "quarter": "ไตรมาส 3/2569"
+    },
+    {
       "ticker": "DEMCO",
       "date": "2026-11-13T17:04:00+07:00",
       "status": "confirmed",
@@ -73926,6 +73586,12 @@
     },
     {
       "ticker": "NDR",
+      "date": "2026-11-13T17:30:00+07:00",
+      "status": "confirmed",
+      "quarter": "ไตรมาส 3/2569"
+    },
+    {
+      "ticker": "CLV",
       "date": "2026-11-13T17:30:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
@@ -75358,18 +75024,17 @@
       "quarter": "ประจำปี 2569"
     },
     {
+      "ticker": "TNH",
+      "date": "2026-12-11T17:47:08+07:00",
+      "status": "confirmed",
+      "quarter": "ไตรมาส 1/2569"
+    },
+    {
       "ticker": "CITY",
       "date": "2026-12-12T08:04:00+07:00",
       "status": "predicted",
       "quarter": null,
       "basedOnLastYear": "2025-12-12T08:04:00+07:00"
-    },
-    {
-      "ticker": "TNH",
-      "date": "2026-12-15T18:04:00+07:00",
-      "status": "predicted",
-      "quarter": null,
-      "basedOnLastYear": "2025-12-15T18:04:00+07:00"
     },
     {
       "ticker": "INGRS",
@@ -119746,6 +119411,36 @@
       "netProfitCumPrior": 2045325000.0,
       "filed": "2026-10-19"
     },
+    "107148301": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": 51966590.0,
+      "netProfitPrior": 42709420.0,
+      "netProfitYoY": 21.67477338722933,
+      "eps": 1.16,
+      "epsPrior": 1.14,
+      "epsYoY": 1.7543859649122824,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-10-20"
+    },
+    "107148601": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": 14135050.0,
+      "netProfitPrior": 6579160.0,
+      "netProfitYoY": 114.84581618322096,
+      "eps": 0.2,
+      "epsPrior": 0.16,
+      "epsYoY": 25.000000000000007,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 6,
+      "netProfitCum": 34219780.0,
+      "netProfitCumPrior": 16684830.000000002,
+      "filed": "2026-10-20"
+    },
     "107149701": {
       "quarter": "ไตรมาส 3/2569",
       "periodEnd": "30 กันยายน 2569",
@@ -130861,6 +130556,21 @@
       "netProfitCumPrior": 25114000.0,
       "filed": "2026-11-13"
     },
+    "107897501": {
+      "quarter": "ไตรมาส 3/2569",
+      "periodEnd": "30 กันยายน 2569",
+      "netProfit": 21601000.0,
+      "netProfitPrior": 23358000.0,
+      "netProfitYoY": -7.522048120558267,
+      "eps": 0.31,
+      "epsPrior": 0.58,
+      "epsYoY": -46.55172413793103,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": 55821000.0,
+      "netProfitCumPrior": 40043000.0,
+      "filed": "2026-11-13"
+    },
     "107898701": {
       "quarter": null,
       "filed": "2026-11-13"
@@ -134513,6 +134223,21 @@
       "netProfitCum": null,
       "netProfitCumPrior": null,
       "filed": "2026-12-01"
+    },
+    "108461401": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 ตุลาคม 2569",
+      "netProfit": 109505000.0,
+      "netProfitPrior": 96186000.0,
+      "netProfitYoY": 13.847129519888549,
+      "eps": 0.60836,
+      "epsPrior": 0.53437,
+      "epsYoY": 13.846211426539664,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-12-11"
     },
     "98154601": {
       "quarter": "ไตรมาส 2/2568",
