@@ -35,6 +35,8 @@ export function rcMetaText(opts: { horizon: string; from?: string | null; to?: s
 
 /** วิธีวัดของ RS-7 ต่างจากกลยุทธ์อื่น (เหตุการณ์ ไม่ใช่นับจากวันแรกที่ติดสแกน) */
 export const RS7_MEASURE_NOTE = 'นับเฉพาะวัน ⭐ (วัดคนละแบบกับกลยุทธ์อื่น)';
+/** วิธีวัดของตารางสถิติในหน้าหุ้น (setup_summary ของ calculate_report_card.py · เฉพาะไม้ที่ปิดแล้ว) */
+export const SETUP_MEASURE_NOTE = 'วัดจากวันเข้า (ซื้อราคาปิดวันถัดจากติดสแกน) ถึงวันหลุดสแกน (ขายราคาปิดวันที่หลุดครบ 5 วันทำการ) · นับเฉพาะไม้ที่ปิดแล้ว';
 export const SCAN_MEASURE_NOTE = 'นับจากวันแรกที่ติดสแกน (ติดต่อเนื่องนับครั้งเดียว)';
 
 /** report_card_events.json sources.rs7 / sources.luk → วันแรก (backfill.from) – วันสุดท้าย (live.to หรือ backfill.to) · ไม่มี → null */

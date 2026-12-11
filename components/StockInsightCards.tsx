@@ -19,7 +19,7 @@ import {
   type ScanHistoryCard as ScanHistoryData,
 } from '@/lib/stockInsights';
 import { STAGE_COLORS } from '@/lib/peadExtras';
-import { fmtRcRange, isSmallN } from '@/lib/reportCardMeta';
+import { fmtRcRange, isSmallN, SETUP_MEASURE_NOTE } from '@/lib/reportCardMeta';
 import { STRATEGY_LABEL, type QsChip } from '@/lib/quantScanner';
 import StrategyPlanTable from '@/components/StrategyPlanTable';
 
@@ -342,6 +342,7 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
             <h4 className={`text-[12px] font-semibold ${INK}`}>สถิติ Report Card (ทุกหุ้น)</h4>
             <Link href="/report-card" className="text-[12px] text-[#8b9cff] hover:text-[#b4bfff]">Report Card →</Link>
           </div>
+          <p className={`text-[13px] ${META} mb-2`} data-testid="stat-measure-note">{SETUP_MEASURE_NOTE}</p>
           <div className="overflow-x-auto -mx-1 px-1">
             <table className="w-full border-collapse text-[12px]" data-testid="stat-table">
               <thead>
