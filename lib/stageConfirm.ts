@@ -63,6 +63,7 @@ export function shownStageMap(rows: unknown, opts: { confirmedOnly?: boolean } =
 }
 
 /** ระดับของ Stage (ที่เดียว) — S.Bull / Bull = 4 · Accumulation = 3 · Recovery = 2 · Warning / Distribution / Bear = 1
+ *  ต้องตรงกับ STAGE_LEVEL ใน data_engine tools/scanner/stage_core.py (ตารางเดียวกัน · แก้ที่หนึ่งต้องแก้อีกที่)
  *  ใช้นับ "สลับบ่อย": เปลี่ยนระดับเท่านั้นถึงนับ (Bull ↔ S.Bull และ Warning ↔ Distribution ↔ Bear ไม่นับ) · Stage นอกตาราง (IPO) ไม่มีระดับ */
 export const STAGE_LEVEL: Record<string, number> = {
   'S.Bull': 4, Bull: 4, Accumulation: 3, Recovery: 2, Warning: 1, Distribution: 1, Bear: 1,
