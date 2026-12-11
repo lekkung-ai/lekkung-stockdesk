@@ -21,7 +21,7 @@ import {
 import { STAGE_COLORS } from '@/lib/peadExtras';
 import { fmtRcRange, isSmallCell, isSmallN, RC_SMALL_N, SETUP_MEASURE_NOTE } from '@/lib/reportCardMeta';
 import { LIGHT_DOT, LIGHT_NAME, STOCK_LIGHT_NOTE, lightKeyOf, signedPctText, toneOf } from '@/lib/reportCardLight';
-import { STRATEGY_LABEL, type QsChip } from '@/lib/quantScanner';
+import { CUT_AVAILABILITY_NOTE, STRATEGY_LABEL, type QsChip } from '@/lib/quantScanner';
 import StrategyPlanTable from '@/components/StrategyPlanTable';
 
 const META = 'text-[#a3aabb]'; // 2026-11-20: สว่างขึ้นจาก #848ca0 — ใช้เฉพาะไฟล์นี้
@@ -211,7 +211,7 @@ export function StrategyPlanCard({ chips, vcp, livePrice, isFund }: { chips: QsC
       {markers.length >= 2 && <PriceLevels markers={markers} />}
       <StrategyPlanTable chips={chips} below={k => (k === 'sepa' && vcp ? <VcpTiles vcp={vcp} /> : null)} />
       <p className={`text-[13px] ${META} mt-2`}>
-        ป้าย / จุดเข้า มาจากไฟล์สแกนรอบล่าสุด (กฎเดียวกับหน้า Quant Scanner) · จุดคัทยังไม่มี (รอ refactor)
+        ป้าย / จุดเข้า มาจากไฟล์สแกนรอบล่าสุด (กฎเดียวกับหน้า Quant Scanner) · {CUT_AVAILABILITY_NOTE}
       </p>
     </div>
   );

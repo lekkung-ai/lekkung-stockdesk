@@ -330,6 +330,9 @@ export function cutNote(c: QsChip): string {
   return c.entry == null ? 'ไม่มี pivot · ยังไม่มีคัท' : 'คัทจาก pivot · รอสแกนรอบถัดไป';
 }
 
+/** ข้อความสรุปว่าจุดคัทมีที่ไหนบ้าง (หน้า /stock ใต้แผนตามกลยุทธ์) — เก็บที่เดียว · ต้องตรงกับ cutNote / REFACTOR_NOTE ข้างล่าง */
+export const CUT_AVAILABILITY_NOTE = 'จุดคัทมีเฉพาะ SEPA (pivot × 0.93) · กลยุทธ์อื่นรอ refactor';
+
 /** สิ่งที่ยังไม่มีข้อมูลในไฟล์สแกน (แสดงใต้แผนตามกลยุทธ์) · SEPA ใช้ cutNote แทน */
 export const REFACTOR_NOTE: Record<StrategyKey, string> = {
   sepa: 'คัท = VCP_Stop จากไฟล์สแกน',
