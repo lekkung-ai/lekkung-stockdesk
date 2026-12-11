@@ -19,7 +19,8 @@ import {
   type ScanHistoryCard as ScanHistoryData,
 } from '@/lib/stockInsights';
 import { STAGE_COLORS } from '@/lib/peadExtras';
-import { fmtRcRange, isSmallN, SETUP_MEASURE_NOTE } from '@/lib/reportCardMeta';
+import { fmtRcRange, isSmallCell, isSmallN, SETUP_MEASURE_NOTE } from '@/lib/reportCardMeta';
+import { LIGHT_DOT, LIGHT_NAME, STOCK_LIGHT_NOTE, lightKeyOf, signedPctText, toneOf } from '@/lib/reportCardLight';
 import { STRATEGY_LABEL, type QsChip } from '@/lib/quantScanner';
 import StrategyPlanTable from '@/components/StrategyPlanTable';
 
@@ -279,6 +280,7 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
 
   const stagesShown = [...new Set(stage.filter((s): s is string => s != null))];
   const summary = statsSummary(stats);
+  const lightStats = data.lightStats ?? null;
 
   return (
     <div className={`${CARD} p-4 mt-4`} data-testid="card-history" data-state="full">
@@ -342,7 +344,8 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
             <h4 className={`text-[12px] font-semibold ${INK}`}>สถิติ Report Card (ทุกหุ้น)</h4>
             <Link href="/report-card" className="text-[12px] text-[#8b9cff] hover:text-[#b4bfff]">Report Card →</Link>
           </div>
-          <p className={`text-[13px] ${META} mb-2`} data-testid="stat-measure-note">{SETUP_MEASURE_NOTE}</p>
+          <p className={`text-[13px] ${META} mb-2`} data-testid="stat-measure-note">{lightStats ? STOCK_LIGHT_NOTE : SETUP_MEASURE_NOTE}</p>
+          {lightStats ? <LightStatTable ls={lightStats} /> : (
           <div className="overflow-x-auto -mx-1 px-1">
             <table className="w-full border-collapse text-[12px]" data-testid="stat-table">
               <thead>
@@ -377,9 +380,53 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
               </tbody>
             </table>
           </div>
+          )}
         </>
       )}
-      {summary && <Hint text={summary.text} testId="history-summary" />}
+      {summary && !lightStats && <Hint text={summary.text} testId="history-summary" />}
+    </div>
+  );
+}
+
+/** ผลถือ 10 วัน (D+10) ของสแกนที่หุ้นติด ณ ไฟวันนี้ — report_card.json by_light · แสดงอย่างเดียว */
+function LightStatTable({ ls }: { ls: NonNullable<ScanHistoryData['lightStats']> }) {
+  const k = lightKeyOf(ls.nPass);
+  return (
+    <div className="overflow-x-auto -mx-1 px-1">
+      {k && (
+        <p className={`mb-1.5 text-[13px] ${INK2}`} data-testid="stat-light-today">
+          ไฟวันนี้ <i className="mx-1 inline-block h-[10px] w-[10px] rounded-full align-[-1px]" style={{ background: LIGHT_DOT[k] }} /><b>ไฟ {k} {LIGHT_NAME[k]}</b> · ผลถือ 10 วันของวันที่ไฟเป็นแบบนี้
+        </p>
+      )}
+      <table className="w-full border-collapse text-[12px]" data-testid="stat-table" data-mode="light">
+        <thead>
+          <tr className="border-b border-white/[0.06]">
+            <th className={`pb-2 pr-1.5 text-left font-medium ${META}`}>สแกน</th>
+            {['เฉลี่ย', 'ชนะ', 'n · วัน', '±SE'].map(h => (
+              <th key={h} className={`pb-2 px-1.5 text-right font-medium ${META} whitespace-nowrap`}>{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-white/[0.04]">
+          {ls.rows.map(r => {
+            const c = r.cell && r.cell.n > 0 ? r.cell : null;
+            return (
+              <tr key={r.scan} data-scan={r.scan}>
+                <td className={`py-1.5 pr-1.5 text-left ${INK}`}>
+                  <Link href={`/report-card/${r.scan}`} className="hover:text-[#b4bfff]">{r.label}</Link>
+                </td>
+                <td className={`py-1.5 px-1.5 text-right whitespace-nowrap font-semibold ${c ? (toneOf(c.avg) === 'pos' ? 'text-[#00a888]' : toneOf(c.avg) === 'neg' ? 'text-[#e76624]' : INK) : INK}`}>{c ? signedPctText(c.avg) : '—'}</td>
+                <td className={`py-1.5 px-1.5 text-right whitespace-nowrap ${INK}`}>{c?.winPct != null ? `${c.winPct.toFixed(1)}%` : '—'}</td>
+                <td className={`py-1.5 px-1.5 text-right whitespace-nowrap ${META}`}>
+                  {c ? `${c.n.toLocaleString('en-US')}${c.nDays != null ? ` · ${c.nDays.toLocaleString('en-US')} วัน` : ''}` : '—'}
+                  {c && isSmallCell(c.n, c.nDays) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[12px] text-[#EF9F27]" data-testid="stat-small">ตัวอย่างน้อย</span>}
+                </td>
+                <td className={`py-1.5 pl-1.5 text-right whitespace-nowrap ${META}`}>{c?.se != null ? `±${c.se.toFixed(2)}` : '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
     </div>
   );
 }

@@ -41,7 +41,7 @@ export function chipsFromTickerRow(ticker: string, row: unknown): QsChip[] {
 }
 
 /** ไฟล์ overview.json ไม่มี / อ่านไม่ได้ = null (ไม่ต่อท้าย "ไม้ทดลอง") */
-function overviewNPass(): number | null {
+export function overviewNPass(): number | null {
   try {
     const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'scans', 'overview.json'), 'utf-8')) as unknown;
     return readOverview(raw).light?.nPass ?? null;

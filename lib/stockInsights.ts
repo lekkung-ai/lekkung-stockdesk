@@ -3,6 +3,7 @@
 // ไฟล์นี้ = ฟังก์ชันล้วน (ไม่มี fs): ตัดข้อมูลของหุ้นตัวเดียวออกจากไฟล์ใน data/scans/ + กฎประโยคสรุปตายตัว (ไม่ใช้ AI)
 // ตัวโหลดไฟล์ฝั่ง server อยู่ใน lib/stockInsightsData.ts — browser ได้เฉพาะ object เล็ก ๆ ของหุ้นตัวนี้
 
+import type { LightStats } from '@/lib/reportCardLight';
 import type { QsChip } from './quantScanner';
 
 export type Tone = 'good' | 'bad' | 'neutral';
@@ -83,6 +84,8 @@ export interface StatRow {
   from: string | null; to: string | null;
 }
 export interface ScanHistoryCard {
+  /** ผลถือ 10 วันตามไฟวันนี้ (report_card.json by_light) · null = ไม่มีข้อมูล → ใช้ stats ตามเดิม */
+  lightStats?: LightStats | null;
   dates: string[];
   stage: (string | null)[];
   rows: StripRow[];
