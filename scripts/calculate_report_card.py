@@ -871,6 +871,74 @@ DROP_GUARD_MAX_SHARE = 0.30
 SETUP_FORMULA_VERSION = 4
 
 
+# ── ผลแยกตามไฟสัญญาณตลาด 0–3 (Overview · data_engine build_market_regime_history.py) ────────────────
+# ไฟของไม้ = ไฟของวันติดสแกน (วัน D) · ใช้แถวชุดเดียวกับ horizons (ตัด outlier แล้ว) · แสดงอย่างเดียว ไม่กรองหุ้น
+# ไม่มีไฟล์ / อ่านไม่ได้ → ไม่มี by_light / days_by_light ทั้งหมด (ฟิลด์เดิมไม่เปลี่ยน)
+REGIME_FILE = os.path.join(SCANS_DIR, "market_regime_history.json")
+LIGHT_KEYS = ("0", "1", "2", "3")
+LIGHT_HORIZONS = (10, 20)
+# "ทุกกลยุทธ์รวม" = 5 กลยุทธ์หลักของ /scanner (ชุดเดียวกับผลสืบ report-card-v2 · ไม่รวม oneil)
+LIGHT_ALL_SCANS = ("sepa", "kell", "breakout", "lekkung_growth", "ppbp")
+
+
+def load_regime(path=None):
+    """market_regime_history.json → (ไฟล์, {วันที่: (n_pass, flagged)}) · ไม่มี / อ่านไม่ได้ / ไม่มีวัน → (None, None)"""
+    data = load_json(path or REGIME_FILE)
+    days = data.get("days") if isinstance(data, dict) else None
+    if not isinstance(days, list):
+        return None, None
+    out = {}
+    for x in days:
+        if isinstance(x, dict) and isinstance(x.get("date"), str) and x.get("n_pass") in (0, 1, 2, 3):
+            out[x["date"]] = (x["n_pass"], bool(x.get("flag")))
+    return (data, out) if out else (None, None)
+
+
+def light_cell(rows):
+    """rows = [(ผล %, วัน D, flagged)] → avg · win_pct · n · n_days · se (จับกลุ่มตามวัน D: SD ของค่าเฉลี่ยรายวัน ÷ √วัน)
+    · n_flagged · ว่าง → n = 0 ค่าอื่น null"""
+    n = len(rows)
+    if n == 0:
+        return {"avg": None, "win_pct": None, "n": 0, "n_days": 0, "se": None, "n_flagged": 0}
+    rets = [r for r, _, _ in rows]
+    by_day = {}
+    for r, d, _ in rows:
+        by_day.setdefault(d, []).append(r)
+    means = [sum(v) / len(v) for v in by_day.values()]
+    se = None
+    if len(means) > 1:
+        m = sum(means) / len(means)
+        se = math.sqrt(sum((x - m) ** 2 for x in means) / (len(means) - 1)) / math.sqrt(len(means))
+    wins, _, _ = win_flat_loss(rets)
+    return {"avg": _r2(sum(rets) / n), "win_pct": _r2(wins / n * 100), "n": n, "n_days": len(means),
+            "se": _r2(se), "n_flagged": sum(1 for _, _, f in rows if f)}
+
+
+def by_light_of(horizon_rows, regime):
+    """{"0".."3": {"d10": cell, "d20": cell}} · ไม้ที่วัน D ไม่มีในไฟล์ไฟ → ไม่นับ (คืนจำนวนแยก)"""
+    out = {k: {} for k in LIGHT_KEYS}
+    no_light = {}
+    for h in LIGHT_HORIZONS:
+        groups = {k: [] for k in LIGHT_KEYS}
+        miss = 0
+        for r in horizon_rows.get(h, []):
+            g = regime.get(r["entry_date"])
+            if g is None:
+                miss += 1
+                continue
+            groups[str(g[0])].append((r["return_pct"], r["entry_date"], g[1]))
+        for k in LIGHT_KEYS:
+            out[k][f"d{h}"] = light_cell(groups[k])
+        no_light[f"d{h}"] = miss
+    return out, no_light
+
+
+def days_by_light_of(regime, first, last):
+    """จำนวนวันทำการแต่ละไฟในช่วงข้อมูล Report Card (first..last รวมปลาย)"""
+    days = [v for d, v in regime.items() if first and last and first <= d <= last]
+    return {k: sum(1 for n, _ in days if str(n) == k) for k in LIGHT_KEYS}, sum(1 for _, f in days if f)
+
+
 def total_setups(report):
     if not isinstance(report, dict):
         return 0
@@ -1007,6 +1075,12 @@ def main(argv=None):
     if not set_series:
         print("[report-card] WARNING: no SET Index series found in breadth.json - excess return will be null.")
 
+    regime_file, regime = load_regime()
+    if regime is None:
+        print("[report-card] market_regime_history.json not found/unreadable - by_light skipped")
+    all_rows = {h: [] for h in HORIZONS}
+    no_light_by_scan = {}
+
     result_scans = {}
     total_missing_price_file = 0
     total_excluded_outliers = 0
@@ -1077,6 +1151,11 @@ def main(argv=None):
             "what_if": what_if,
             **closed_highlights(counted, cal[-1] if cal else None),
         }
+        if regime is not None:
+            result_scans[scan_key]["by_light"], no_light_by_scan[scan_key] = by_light_of(horizon_rows, regime)
+            if scan_key in LIGHT_ALL_SCANS:
+                for h in HORIZONS:
+                    all_rows[h] += horizon_rows[h]
         n5 = result_scans[scan_key]["horizons"]["5"]["n"]
         n_closed = result_scans[scan_key]["setup_summary"]["n_closed"]
         n_open = result_scans[scan_key]["setup_summary"]["n_open"]
@@ -1129,6 +1208,26 @@ def main(argv=None):
         "non_trading_dates": sorted(holidays),
         "scans": result_scans,
     }
+    if regime is not None:
+        rng = output["scan_range"]
+        counts, n_flag = days_by_light_of(regime, rng["first_date"], rng["last_date"])
+        all_light, all_missing = by_light_of(all_rows, regime)
+        output["by_light"] = {
+            "all": all_light,
+            "all_scans": list(LIGHT_ALL_SCANS),
+            "n_no_light": {"all": all_missing, **no_light_by_scan},
+            "source": {"file": "market_regime_history.json", "generated_at": regime_file.get("generated_at"),
+                       "as_of": regime_file.get("as_of"), "criteria": regime_file.get("criteria")},
+            "note": ("ไฟของไม้ = ไฟสัญญาณตลาด (Overview n_pass 0–3) ของวันติดสแกน (D) · แถวชุดเดียวกับ horizons · "
+                     "se = จับกลุ่มตามวัน D (SD ของค่าเฉลี่ยรายวัน ÷ √n_days) · n_flagged = ไม้ที่วัน D ติดธง breadth_volume_zero "
+                     "(ไฟคำนวณใหม่แล้ว นับรวม) · แสดงอย่างเดียว ไม่ใช้กรองหุ้น"),
+        }
+        output["days_by_light"] = {**counts, "n_flagged": n_flag,
+                                   "first_date": rng["first_date"], "last_date": rng["last_date"]}
+        a20 = all_light
+        print("[report-card] by_light all D+20: " + " · ".join(
+            f"{k}: {a20[k]['d20']['avg']} (n {a20[k]['d20']['n']})" for k in LIGHT_KEYS)
+            + f" · days {counts} · no light {all_missing}")
 
     total_computable_n = sum(
         result_scans[s]["horizons"][str(h)]["n"]

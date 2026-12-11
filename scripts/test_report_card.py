@@ -15,6 +15,11 @@ import json  # noqa: E402
 import tempfile  # noqa: E402
 
 from calculate_report_card import (  # noqa: E402
+    LIGHT_KEYS,
+    by_light_of,
+    days_by_light_of,
+    light_cell,
+    load_regime,
     HIST_LABELS,
     STAGE_NO_DATA,
     STAGE_ORDER,
@@ -577,6 +582,54 @@ class OutlierGuardTest(unittest.TestCase):
         b = outlier_brief({"ticker": "INGRS", "entry_date": "2026-10-01", "exit_date": "2026-10-09", "return_pct": -75.0})
         self.assertEqual((b["ticker"], b["return_pct"]), ("INGRS", -75.0))
         self.assertIn("40%", b["reason"])
+
+
+class ByLightTest(unittest.TestCase):
+    """ผลแยกตามไฟสัญญาณตลาด 0–3 (market_regime_history.json)"""
+
+    def regime_file(self, days):
+        f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+        json.dump({"generated_at": "x", "format": 1, "days": days}, f)
+        f.close()
+        self.addCleanup(os.unlink, f.name)
+        return f.name
+
+    def test_missing_or_bad_file_skips(self):
+        self.assertEqual(load_regime("/nope/market_regime_history.json"), (None, None))
+        self.assertEqual(load_regime(self.regime_file([])), (None, None))
+        self.assertEqual(load_regime(self.regime_file([{"date": "2026-01-02", "n_pass": 7}])), (None, None))
+
+    def test_load_regime_flag(self):
+        data, reg = load_regime(self.regime_file([{"date": "2026-01-02", "n_pass": 0},
+                                                  {"date": "2026-01-05", "n_pass": 3, "flag": "breadth_volume_zero"}]))
+        self.assertEqual(reg, {"2026-01-02": (0, False), "2026-01-05": (3, True)})
+        self.assertEqual(data["format"], 1)
+
+    def test_light_cell_day_clustered_se(self):
+        # วัน A: +2, +4 (เฉลี่ย 3) · วัน B: -1 (เฉลี่ย -1) → SE = SD([3, -1]) / √2 = 2.828.../1.414... = 2.0
+        c = light_cell([(2.0, "A", False), (4.0, "A", True), (-1.0, "B", False)])
+        self.assertEqual(c, {"avg": 1.67, "win_pct": 66.67, "n": 3, "n_days": 2, "se": 2.0, "n_flagged": 1})
+        self.assertIsNone(light_cell([(1.0, "A", False)])["se"])        # วันเดียว → ไม่มี SE
+        self.assertEqual(light_cell([])["n"], 0)
+
+    def test_light_of_signal_day_d_and_unmatched(self):
+        reg = {"2026-01-02": (0, False), "2026-01-05": (3, True)}
+        rows = {10: [{"entry_date": "2026-01-02", "return_pct": -2.0}, {"entry_date": "2026-01-05", "return_pct": 4.0},
+                     {"entry_date": "2026-01-09", "return_pct": 9.0}],
+                20: [{"entry_date": "2026-01-05", "return_pct": 6.0}]}
+        out, miss = by_light_of(rows, reg)
+        self.assertEqual(list(out), list(LIGHT_KEYS))
+        self.assertEqual((out["0"]["d10"]["avg"], out["0"]["d10"]["n"]), (-2.0, 1))
+        self.assertEqual((out["3"]["d10"]["avg"], out["3"]["d10"]["n_flagged"]), (4.0, 1))
+        self.assertEqual(out["3"]["d20"]["n"], 1)
+        self.assertEqual(out["1"]["d10"]["n"], 0)
+        self.assertEqual(miss, {"d10": 1, "d20": 0})                    # 2026-01-09 ไม่มีไฟ → ไม่นับ
+
+    def test_days_by_light_in_range(self):
+        reg = {"2026-01-01": (3, False), "2026-01-02": (0, True), "2026-01-05": (0, False), "2026-01-06": (2, False)}
+        counts, n_flag = days_by_light_of(reg, "2026-01-02", "2026-01-05")
+        self.assertEqual(counts, {"0": 2, "1": 0, "2": 0, "3": 0})
+        self.assertEqual(n_flag, 1)
 
 
 if __name__ == "__main__":
