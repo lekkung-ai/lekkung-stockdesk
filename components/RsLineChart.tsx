@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createChart, LineSeries, ColorType } from 'lightweight-charts';
 import type { Time } from 'lightweight-charts';
-import { parseRsLine, RS_LINE_EMPTY, RS_LINE_URL, type RsLineData } from '@/lib/rsLine';
+import { fmtRsLine, parseRsLine, RS_LINE_EMPTY, RS_LINE_FORMULA, RS_LINE_URL, rsLineShown, type RsLineData } from '@/lib/rsLine';
 
 const RS_COLOR = '#338ced';
 const MA_COLOR = '#e76624';
@@ -48,13 +48,15 @@ export default function RsLineChart({ ticker, height = 160, hasFile = null }: { 
       height,
       rightPriceScale: { borderColor: 'rgba(255,255,255,0.08)' },
       timeScale: { borderColor: 'rgba(255,255,255,0.08)' },
-      localization: { priceFormatter: (v: number) => v.toPrecision(4) },
+      localization: { priceFormatter: fmtRsLine },
     });
-    chart.addSeries(LineSeries, { color: RS_COLOR, lineWidth: 2, priceLineVisible: false })
-      .setData(data.points.map(p => ({ time: p.time as Time, value: p.rs })));
-    const ma = data.points.filter(p => p.ma != null).map(p => ({ time: p.time as Time, value: p.ma as number }));
+    // แสดง × 100 ทศนิยม 2 ตำแหน่ง (แกน · ป้ายราคา · crosshair) · ค่าในไฟล์ยังเป็นอัตราส่วนดิบ
+    const priceFormat = { type: 'custom' as const, formatter: fmtRsLine, minMove: 0.01 };
+    chart.addSeries(LineSeries, { color: RS_COLOR, lineWidth: 2, priceLineVisible: false, priceFormat })
+      .setData(data.points.map(p => ({ time: p.time as Time, value: rsLineShown(p.rs) })));
+    const ma = data.points.filter(p => p.ma != null).map(p => ({ time: p.time as Time, value: rsLineShown(p.ma as number) }));
     if (ma.length) {
-      chart.addSeries(LineSeries, { color: MA_COLOR, lineWidth: 1, priceLineVisible: false, lastValueVisible: false }).setData(ma);
+      chart.addSeries(LineSeries, { color: MA_COLOR, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, priceFormat }).setData(ma);
     }
     const last = data.points[data.points.length - 1].time;
     const from = sixMonthsAgo();
@@ -68,7 +70,7 @@ export default function RsLineChart({ ticker, height = 160, hasFile = null }: { 
     <div className="bg-[#13161e] border border-white/[0.07] rounded-xl overflow-hidden" data-testid="rs-line">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 border-b border-white/[0.06] text-[12px] text-white/50">
         <span className="text-[14px] font-semibold text-white/85">RS line</span>
-        <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 rounded-full" style={{ background: RS_COLOR }} />RS = ราคาปิด ÷ SET</span>
+        <span className="flex items-center gap-1.5" title={`RS = ${RS_LINE_FORMULA} (แสดงเป็นเปอร์เซ็นต์ของอัตราส่วน · ค่าในไฟล์ข้อมูลเป็นอัตราส่วนดิบ)`}><span className="h-0.5 w-3 rounded-full" style={{ background: RS_COLOR }} />RS = {RS_LINE_FORMULA}</span>
         <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 rounded-full" style={{ background: MA_COLOR }} />เฉลี่ย {data?.maWindow ?? 30} วัน</span>
         <span>เส้นขึ้น = ชนะตลาด (แม้ราคาจะลง)</span>
         {data?.asOf && <span className="ml-auto tabular-nums text-white/35">ถึง {data.asOf}</span>}

@@ -5,6 +5,14 @@
 export interface RsLinePoint { time: string; rs: number; ma: number | null }
 export interface RsLineData { asOf: string | null; maWindow: number | null; points: RsLinePoint[] }
 
+/** เว็บแสดง RS line × 100 (ตามอินดิเคเตอร์ Pine) · ไฟล์ข้อมูล / pipeline เก็บอัตราส่วนดิบ ไม่แตะ */
+export const RS_LINE_DISPLAY_SCALE = 100;
+export const RS_LINE_FORMULA = 'ราคาปิด ÷ SET × 100';
+/** ค่า RS (ดิบ) → ค่าแสดง: × 100 · ตัดเศษทศนิยมลอย (0.1727 × 100 = 17.27 ไม่ใช่ 17.270000000000003) */
+export const rsLineShown = (v: number): number => Number((v * RS_LINE_DISPLAY_SCALE).toPrecision(8));
+/** ตัวเลขบนแกน / ป้ายราคา / crosshair: ทศนิยม 2 ตำแหน่ง */
+export const fmtRsLine = (v: number): string => v.toFixed(2);
+
 export const RS_LINE_URL = (ticker: string) => `/generated/rs-line/${encodeURIComponent(ticker.toUpperCase())}.json`;
 export const RS_LINE_EMPTY = 'ยังไม่มีข้อมูล RS line';
 

@@ -1,5 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { parseRsLine, RS_LINE_URL } from './rsLine';
+import { fmtRsLine, parseRsLine, RS_LINE_FORMULA, RS_LINE_URL, rsLineShown } from './rsLine';
+
+describe('RS line แสดง × 100', () => {
+  it('ค่าดิบ × 100 ไม่มีเศษทศนิยมลอย · ตัวเลขบนแกนทศนิยม 2 ตำแหน่ง', () => {
+    expect(rsLineShown(0.1727)).toBe(17.27);
+    expect(rsLineShown(0.012986)).toBe(1.2986);
+    expect(rsLineShown(0.1685)).toBe(16.85);
+    expect(fmtRsLine(rsLineShown(0.1727))).toBe('17.27');
+    expect(fmtRsLine(rsLineShown(0.012986))).toBe('1.30');
+    expect(fmtRsLine(rsLineShown(0.1))).toBe('10.00');
+  });
+  it('คำอธิบายสูตรบอก × 100', () => {
+    expect(RS_LINE_FORMULA).toBe('ราคาปิด ÷ SET × 100');
+  });
+  it('parseRsLine ยังคืนค่าดิบ (ไฟล์ข้อมูลไม่เปลี่ยน)', () => {
+    expect(parseRsLine({ points: [['2026-12-11', 0.1727, 0.1685]] })?.points[0]).toEqual({ time: '2026-12-11', rs: 0.1727, ma: 0.1685 });
+  });
+});
 
 describe('parseRsLine', () => {
   it('มีข้อมูล → จุดเรียงตามวัน · ma ว่างได้ · ตัดแถวเสีย', () => {
