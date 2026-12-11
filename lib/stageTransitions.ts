@@ -57,10 +57,7 @@ export interface RecentChange {
   to: string;
   date: string;
   daysAgo: number;
-  /** จำนวนครั้งที่เปลี่ยน Stage ภายใน N วัน (นับทุกการเปลี่ยน รวม Bull ↔ S.Bull) */
-  changes: number;
-  /** เปลี่ยนไปกลับ: ≥ 2 ครั้งใน N วัน ไม่นับการสลับในกลุ่มเดียวกัน */
-  flipFlop: boolean;
+  // "สลับบ่อย" มีนิยามเดียว = changesInWindow / isFlicker ข้างล่าง (เปลี่ยนระดับ Stage ยืนยัน) — ไม่มีตัวนับอื่นในแถว
 }
 
 const family = (s: string) => (UP_STAGES.includes(s) ? 'UP' : WEAK_STAGES.includes(s) ? 'WEAK' : s);
@@ -91,7 +88,6 @@ export function recentChangeOf(ticker: string, runs: unknown, dates: string[], d
   }
   if (!changes.length) return null;
   const familyChanges = changes.filter(c => family(c.from) !== family(c.to));
-  const flipFlop = familyChanges.length >= 2;
   const latest = changes[changes.length - 1];
   const cur = rs[rs.length - 1][0];
   const curFam = family(cur);
@@ -99,9 +95,9 @@ export function recentChangeOf(ticker: string, runs: unknown, dates: string[], d
   const entry = [...familyChanges].reverse().find(c => family(c.to) === curFam);
   const entryIsLatestFamily = entry != null && familyChanges[familyChanges.length - 1] === entry;
   if ((curFam === 'UP' || curFam === 'WEAK') && entry && entryIsLatestFamily) {
-    return { ticker, kind: curFam === 'UP' ? 'up' : 'down', from: entry.from, to: cur, date: entry.date, daysAgo: entry.daysAgo, changes: changes.length, flipFlop };
+    return { ticker, kind: curFam === 'UP' ? 'up' : 'down', from: entry.from, to: cur, date: entry.date, daysAgo: entry.daysAgo };
   }
-  return { ticker, kind: 'other', from: latest.from, to: latest.to, date: latest.date, daysAgo: latest.daysAgo, changes: changes.length, flipFlop };
+  return { ticker, kind: 'other', from: latest.from, to: latest.to, date: latest.date, daysAgo: latest.daysAgo };
 }
 
 /** การเปลี่ยนล่าสุดของทุกหุ้น (แถวเดียวต่อหุ้น) · เรียงใหม่สุดก่อน แล้วตามชื่อ */
@@ -135,6 +131,22 @@ export function changesInWindow(runs: unknown, dates: string[], days: number): n
 }
 
 export const isFlicker = (changes: number) => changes >= FLICKER_MIN_CHANGES;
+
+/** หุ้นที่สลับบ่อยทั้งตลาด (ช่องติ๊ก "ซ่อนหุ้นสลับบ่อย" · ป้ายในแถว · บรรทัดสรุป ใช้ Map นี้ก้อนเดียว) → ticker → จำนวนครั้งที่เปลี่ยนระดับ
+ *  นับเฉพาะหุ้นที่ runs มาจาก confirmedRuns (confirmed) · ไม่มีหุ้นแบบนั้นเลย = Map ว่าง (ไม่มีป้าย / ตัวเลือก / บรรทัดสรุป) */
+export function flickerMap(tickers: { ticker: string; runs: unknown; confirmed: boolean }[], dates: string[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const t of tickers) {
+    if (!t.confirmed) continue;
+    const n = changesInWindow(t.runs, dates, FLICKER_DAYS);
+    if (isFlicker(n)) m.set(t.ticker, n);
+  }
+  return m;
+}
+
+/** บรรทัดสรุป "สลับบ่อยในรายการนี้ X ตัว": จำนวนแถวที่แสดงอยู่ซึ่งอยู่ใน flickerMap (X ≤ flickerMap.size) */
+export const flickerInRows = (rows: { ticker: string }[], flicker: Map<string, number>): number =>
+  rows.reduce((n, r) => n + (flicker.has(r.ticker) ? 1 : 0), 0);
 
 export type KindFilter = 'updown' | 'up' | 'down' | 'all';
 
