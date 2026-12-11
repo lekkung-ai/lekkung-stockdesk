@@ -1,58 +1,26 @@
 {
- "generated_at": "2026-12-10T21:02:08+07:00",
- "as_of": "2026-12-10",
+ "generated_at": "2026-12-11T09:02:08+07:00",
+ "as_of": "2026-12-11",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 34,
+   "headlines": 32,
    "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 5
+  "requests": 4
  },
  "counts": {
-  "listing": 13,
   "board": 14,
+  "listing": 11,
   "XW": 2,
   "XR": 2
  },
  "warnings": [],
  "events": [
-  {
-   "id": "LIST:ITTHI:2026-11-11:107469001",
-   "kind": "listing",
-   "ticker": "ITTHI",
-   "announce_date": "2026-11-10",
-   "date": "2026-11-11",
-   "source_type": "W",
-   "shares": {
-    "old": 270200000,
-    "new": 344000,
-    "total": 270544000,
-    "basis": "actual"
-   },
-   "price": 0.5,
-   "prices": null,
-   "ratio": {
-    "a": 1.0,
-    "b": 1.0
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-10-29"
-   ],
-   "par": 0.5,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "107469001",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107469001&symbol=ITTHI",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/8000NWS101120260800032190T.pdf"
-   }
-  },
   {
    "id": "BOARD:KGEN:107559201",
    "kind": "board",
@@ -66,38 +34,6 @@
     "source": "set-news",
     "news_id": "107559201",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107559201&symbol=KGEN"
-   }
-  },
-  {
-   "id": "LIST:PROEN:2026-11-11:107468901",
-   "kind": "listing",
-   "ticker": "PROEN",
-   "announce_date": "2026-11-10",
-   "date": "2026-11-11",
-   "source_type": "W",
-   "shares": {
-    "old": 392568069,
-    "new": 13358,
-    "total": 392581427,
-    "basis": "actual"
-   },
-   "price": 1.0,
-   "prices": null,
-   "ratio": {
-    "a": 1.0,
-    "b": 1.0
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-10-14"
-   ],
-   "par": 0.5,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "107468901",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107468901&symbol=PROEN",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/1622NWS101120260800023590T.pdf"
    }
   },
   {
@@ -1207,37 +1143,6 @@
     "take_up_pct": 38.23
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/1622NWS061120261746551440T.pdf"
-  },
-  "107347201": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "ROH",
-   "date": "2026-11-05",
-   "data": {
-    "ticker": "ROH",
-    "date": "2026-11-06",
-    "source_type": "RO",
-    "shares": {
-     "old": 938917233,
-     "new": 280000000,
-     "total": 1218917233,
-     "basis": "actual"
-    },
-    "price": 0.6,
-    "prices": null,
-    "ratio": {
-     "a": 3.3533,
-     "b": 1.0
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-20",
-     "2026-10-27"
-    ],
-    "par": 1.0,
-    "note": "เนื่องจาก ROH ยังไม่นำส่งงบการเงินไตรมาสที่ 2 ปี 2569 ตลาดหลักทรัพย์ฯ จึงยังคงสั่งห้ามการซื้อหรือขายหุ้นเพิ่มทุนและหุ้นเดิมของ ROH ต่อไป จนกว่าบริษัทจะนำส่งงบการเงินดังกล่าว ทั้งนี้ ROH ยังคงเป็นบริษัทจดทะเบียนที่เข้าข่ายอาจถูกเพิกถอน โดยอยู่ระหว่างดำเนินการแก้ไขเหตุแห่งการเพิกถอนให้หมดไป"
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS051120260841059990T.pdf"
   },
   "108306601": {
    "status": "ok",
