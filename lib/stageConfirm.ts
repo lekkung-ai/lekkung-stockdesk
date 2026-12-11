@@ -62,6 +62,18 @@ export function shownStageMap(rows: unknown, opts: { confirmedOnly?: boolean } =
   return out;
 }
 
+/** ระดับของ Stage (ที่เดียว) — S.Bull / Bull = 4 · Accumulation = 3 · Recovery = 2 · Warning / Distribution / Bear = 1
+ *  ใช้นับ "สลับบ่อย": เปลี่ยนระดับเท่านั้นถึงนับ (Bull ↔ S.Bull และ Warning ↔ Distribution ↔ Bear ไม่นับ) · Stage นอกตาราง (IPO) ไม่มีระดับ */
+export const STAGE_LEVEL: Record<string, number> = {
+  'S.Bull': 4, Bull: 4, Accumulation: 3, Recovery: 2, Warning: 1, Distribution: 1, Bear: 1,
+};
+
+/** การเปลี่ยน from → to เป็นการเปลี่ยนระดับไหม · Stage ที่ไม่มีระดับ = เทียบชื่อ Stage ตรง ๆ */
+export function isLevelChange(from: string, to: string): boolean {
+  const a = STAGE_LEVEL[from], b = STAGE_LEVEL[to];
+  return a != null && b != null ? a !== b : from !== to;
+}
+
 /** runs ของหุ้นใน market_stage_transitions.json ที่ใช้แสดง: confirmedRuns ถ้ามี · ไม่มี = runs ดิบ */
 export function shownRuns<T>(t: { runs?: T; confirmedRuns?: unknown }): T | undefined {
   return Array.isArray(t.confirmedRuns) && t.confirmedRuns.length ? (t.confirmedRuns as T) : t.runs;

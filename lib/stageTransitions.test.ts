@@ -76,6 +76,17 @@ describe('สลับบ่อย (confirmedRuns ≥ 2 ครั้งใน 5 
     expect(isFlicker(changesInWindow(runs, dates, 5))).toBe(true);
     expect(isFlicker(changesInWindow(runs.slice(0, 2), dates, 5))).toBe(false);
   });
+  it('Bull ↔ S.Bull และ Warning ↔ Distribution ↔ Bear ไม่นับ · ข้ามระดับนับ', () => {
+    const bullFlip = [['Bull', '2026-11-20', '2026-12-01'], ['S.Bull', '2026-12-02', '2026-12-03'], ['Bull', '2026-12-04', '2026-12-07'], ['S.Bull', '2026-12-08', '2026-12-09']];
+    expect(changesInWindow(bullFlip, dates, 5)).toBe(0);
+    expect(isFlicker(changesInWindow(bullFlip, dates, 5))).toBe(false);
+    const weakFlip = [['Warning', '2026-11-20', '2026-12-02'], ['Distribution', '2026-12-03', '2026-12-04'], ['Bear', '2026-12-07', '2026-12-08'], ['Warning', '2026-12-09', '2026-12-09']];
+    expect(changesInWindow(weakFlip, dates, 5)).toBe(0);
+    // ปนกัน: Bull→S.Bull (ไม่นับ) → Warning (นับ) → Distribution (ไม่นับ) → Bull (นับ) = 2
+    const mixed = [['Bull', '2026-11-20', '2026-12-02'], ['S.Bull', '2026-12-03', '2026-12-03'], ['Warning', '2026-12-04', '2026-12-04'], ['Distribution', '2026-12-07', '2026-12-08'], ['Bull', '2026-12-09', '2026-12-09']];
+    expect(changesInWindow(mixed, dates, 5)).toBe(2);
+    expect(isFlicker(changesInWindow(mixed, dates, 5))).toBe(true);
+  });
   it('ไม่มี runs → 0 (ไม่มีป้าย)', () => {
     expect(changesInWindow(undefined, dates, 5)).toBe(0);
     expect(changesInWindow([], dates, 5)).toBe(0);

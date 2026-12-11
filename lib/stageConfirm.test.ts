@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pendingLabel, pendingOf, shownDays, shownRuns, shownStage, shownStageMap } from './stageConfirm';
+import { isLevelChange, pendingLabel, pendingOf, shownDays, shownRuns, shownStage, shownStageMap, STAGE_LEVEL } from './stageConfirm';
 
 const raw = { Ticker: 'AAA', Stage: 'Bull', Bar_Count: 1 };
 const conf = { ...raw, Stage_Confirmed: 'Warning', Bar_Count_Confirmed: 6, Stage_Pending: 'Bull', Stage_Pending_Days: 2 };
@@ -31,5 +31,15 @@ describe('stageConfirm', () => {
     expect(shownRuns({ runs: [1], confirmedRuns: [2] })).toEqual([2]);
     expect(shownRuns({ runs: [1] })).toEqual([1]);
     expect(shownRuns({ runs: [1], confirmedRuns: [] })).toEqual([1]);
+  });
+  it('ระดับ Stage: 4 / 3 / 2 / 1 · เปลี่ยนในระดับเดียวกันไม่นับ', () => {
+    expect(STAGE_LEVEL).toEqual({ 'S.Bull': 4, Bull: 4, Accumulation: 3, Recovery: 2, Warning: 1, Distribution: 1, Bear: 1 });
+    expect(isLevelChange('Bull', 'S.Bull')).toBe(false);
+    expect(isLevelChange('Warning', 'Bear')).toBe(false);
+    expect(isLevelChange('Distribution', 'Warning')).toBe(false);
+    expect(isLevelChange('Bull', 'Accumulation')).toBe(true);
+    expect(isLevelChange('Recovery', 'Warning')).toBe(true);
+    expect(isLevelChange('IPO', 'Bull')).toBe(true); // ไม่มีระดับ → เทียบชื่อ
+    expect(isLevelChange('IPO', 'IPO')).toBe(false);
   });
 });

@@ -36,7 +36,9 @@ const Badge = ({ stage }: { stage: string }) => (
   <span className={`inline-flex items-center whitespace-nowrap rounded px-1.5 py-0.5 text-[12px] font-semibold ${stageCls(stage)}`}>{stage}</span>
 );
 
-const whenText = (r: RecentChange) => (r.daysAgo === 0 ? 'วันล่าสุด' : `${r.daysAgo} วันทำการก่อน`);
+const FLICKER_NOTE = 'นับเฉพาะการเปลี่ยนระดับ: S.Bull/Bull → Accumulation → Recovery → Warning/Distribution/Bear · Bull ↔ S.Bull และ Warning ↔ Distribution ↔ Bear ไม่นับ';
+
+const whenText =(r: RecentChange) => (r.daysAgo === 0 ? 'วันล่าสุด' : `${r.daysAgo} วันทำการก่อน`);
 
 export default function StageRecentView({
   data, stageOf,
@@ -50,7 +52,7 @@ export default function StageRecentView({
   const [assetType, setAssetType] = useState<AssetType>('stock');
   const [minAdtv, setMinAdtv] = useState<number>(DEFAULT_MIN_ADTV_MB);
 
-  // สลับบ่อย = เปลี่ยน Stage ยืนยัน ≥ 2 ครั้งใน 5 วันทำการ · ไม่มี confirmedRuns → ไม่มีป้าย ไม่มีตัวเลือก (ไม่นับจากค่าดิบ)
+  // สลับบ่อย = เปลี่ยนระดับ Stage ยืนยัน (STAGE_LEVEL) ≥ 2 ครั้งใน 5 วันทำการ · ไม่มี confirmedRuns → ไม่มีป้าย ไม่มีตัวเลือก (ไม่นับจากค่าดิบ)
   const router = useRouter();
   const pathname = usePathname();
   const sp = useSearchParams();
@@ -144,7 +146,7 @@ export default function StageRecentView({
         {data.hasConfirmed && (
           <label className="flex cursor-pointer items-center gap-2 text-[12px] text-white/60" data-testid="ms-hide-flicker">
             <input type="checkbox" checked={hideFlicker} onChange={e => setHideFlicker(e.target.checked)} className="h-3.5 w-3.5 accent-[#338ced]" />
-            ซ่อนหุ้นสลับบ่อย (เปลี่ยน Stage ยืนยัน ≥ 2 ครั้งใน {FLICKER_DAYS} วันทำการ)
+            <span title={FLICKER_NOTE}>ซ่อนหุ้นสลับบ่อย (เปลี่ยนระดับ Stage ยืนยัน ≥ 2 ครั้งใน {FLICKER_DAYS} วันทำการ)</span>
             <span className="tabular-nums text-white/40">· {flickerOf.size} ตัว</span>
           </label>
         )}
@@ -190,7 +192,7 @@ export default function StageRecentView({
                     <span className={KIND_CLS[r.kind]}>{KIND_LABEL[r.kind]}</span>
                     {flickerOf.has(r.ticker) ? (
                       <span className="rounded border border-[#e76624]/50 bg-[#e76624]/15 px-1.5 text-[#f4a261]" data-flicker={flickerOf.get(r.ticker)}
-                        title={`เปลี่ยน Stage ยืนยัน ${flickerOf.get(r.ticker)} ครั้งใน ${FLICKER_DAYS} วันทำการ`}>สลับบ่อย · {flickerOf.get(r.ticker)} ครั้ง</span>
+                        title={`เปลี่ยนระดับ Stage ยืนยัน ${flickerOf.get(r.ticker)} ครั้งใน ${FLICKER_DAYS} วันทำการ · ${FLICKER_NOTE}`}>สลับบ่อย · {flickerOf.get(r.ticker)} ครั้ง</span>
                     ) : r.changes > 1 && (
                       <span className="rounded border border-white/10 bg-white/[0.04] px-1.5 text-white/55" data-changes={r.changes}>เปลี่ยน {r.changes} ครั้ง</span>
                     )}
