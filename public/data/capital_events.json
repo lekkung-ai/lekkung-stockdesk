@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-11T09:02:08+07:00",
+ "generated_at": "2026-12-11T11:01:55+07:00",
  "as_of": "2026-12-11",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 32,
-   "fetched_now": 0,
+   "headlines": 33,
+   "fetched_now": 1,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 5
  },
  "counts": {
   "board": 14,
-  "listing": 11,
+  "listing": 12,
   "XW": 2,
   "XR": 2
  },
@@ -626,6 +626,38 @@
    }
   },
   {
+   "id": "LIST:TURBO:2026-12-14:108446701",
+   "kind": "listing",
+   "ticker": "TURBO",
+   "announce_date": "2026-12-11",
+   "date": "2026-12-14",
+   "source_type": "W",
+   "shares": {
+    "old": 2670000000,
+    "new": 320400,
+    "total": 2670320400,
+    "basis": "actual"
+   },
+   "price": 0.0,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 1.0
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-11-30"
+   ],
+   "par": 0.5,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108446701",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108446701&symbol=TURBO",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/1890NWS111220260906181460T.pdf"
+   }
+  },
+  {
    "id": "XW:KGEN:2026-12-15",
    "kind": "XW",
    "ticker": "KGEN",
@@ -1203,6 +1235,36 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS021220260800025790T.pdf"
+  },
+  "108446701": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "TURBO",
+   "date": "2026-12-11",
+   "data": {
+    "ticker": "TURBO",
+    "date": "2026-12-14",
+    "source_type": "W",
+    "shares": {
+     "old": 2670000000,
+     "new": 320400,
+     "total": 2670320400,
+     "basis": "actual"
+    },
+    "price": 0.0,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 1.0
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-11-30"
+    ],
+    "par": 0.5,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/1890NWS111220260906181460T.pdf"
   }
  }
 }
