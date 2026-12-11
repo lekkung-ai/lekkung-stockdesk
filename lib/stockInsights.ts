@@ -5,6 +5,7 @@
 
 import type { LightStats } from '@/lib/reportCardLight';
 import type { QsChip } from './quantScanner';
+import { RC_SMALL_N } from './reportCardMeta';
 
 export type Tone = 'good' | 'bad' | 'neutral';
 
@@ -63,7 +64,8 @@ export const RC_SCAN_LABEL: Record<string, string> = {
 };
 const RC_ORDER = ['sepa', 'kell', 'breakout', 'lekkung_growth', 'oneil', 'ppbp'];
 
-export const STAT_MIN_N = 30;
+/** n ต่ำกว่านี้ = "ตัวอย่างน้อย" / ใช้ภาพรวมของสแกนแทน by_stage — ค่าเดียวกับทั้งเว็บ (RC_SMALL_N) */
+export const STAT_MIN_N = RC_SMALL_N;
 export const STRIP_DAYS = 30;
 
 export interface StripRow { key: string; label: string; hits: boolean[]; days: number | null }

@@ -19,7 +19,7 @@ import {
   type ScanHistoryCard as ScanHistoryData,
 } from '@/lib/stockInsights';
 import { STAGE_COLORS } from '@/lib/peadExtras';
-import { fmtRcRange, isSmallCell, isSmallN, SETUP_MEASURE_NOTE } from '@/lib/reportCardMeta';
+import { fmtRcRange, isSmallCell, isSmallN, RC_SMALL_N, SETUP_MEASURE_NOTE } from '@/lib/reportCardMeta';
 import { LIGHT_DOT, LIGHT_NAME, STOCK_LIGHT_NOTE, lightKeyOf, signedPctText, toneOf } from '@/lib/reportCardLight';
 import { STRATEGY_LABEL, type QsChip } from '@/lib/quantScanner';
 import StrategyPlanTable from '@/components/StrategyPlanTable';
@@ -362,7 +362,7 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
                     <td className={`py-1.5 pr-1.5 text-left ${INK}`}>
                       <Link href={`/report-card/${s.scan}`} className="hover:text-[#b4bfff]">{s.label}</Link>
                       <span className={META}>
-                        {s.stage ? ` · เข้าตอน ${s.stage}` : ` · ภาพรวม${s.entryStage && s.entryStage !== 'ไม่มีข้อมูล' ? ` (${s.entryStage} n < 30)` : ''}`}
+                        {s.stage ? ` · เข้าตอน ${s.stage}` : ` · ภาพรวม${s.entryStage && s.entryStage !== 'ไม่มีข้อมูล' ? ` (${s.entryStage} n < ${RC_SMALL_N})` : ''}`}
                       </span>
                       <span className={`block text-[12px] ${META}`} data-testid="stat-range">
                         ช่วงที่วัด {fmtRcRange(s.from, s.to) ?? '—'}

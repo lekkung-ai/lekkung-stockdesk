@@ -2,7 +2,7 @@
 // ข้อมูลมาจาก report_card.json: by_light (ทุกกลยุทธ์รวม) · scans.<สแกน>.by_light · days_by_light (data_engine/stockdesk 53be0883)
 // + market_regime_history.json (ช่วงวันที่ติดธง / จำนวนรอบขาขึ้น — อ่านตอน build เท่านั้น)
 // อ่านทีละฟิลด์ ไม่เชื่อ shape: ไม่มีฟิลด์ = null แล้วหน้าซ่อนส่วนใหม่ · ห้ามพิมพ์ตัวเลขลงข้อความ — ทุกตัวเลขมาจากไฟล์
-import { fmtRcRange, isSmallCell } from './reportCardMeta';
+import { fmtRcRange, isSmallCell, RC_SMALL_DAYS, RC_SMALL_N } from './reportCardMeta';
 
 export const LIGHT_KEYS = ['0', '1', '2', '3'] as const;
 export type LightKey = (typeof LIGHT_KEYS)[number];
@@ -191,7 +191,7 @@ export function lightWarnings(days: DaysByLight | null, extras: RegimeExtras | n
 /** ประโยคคะแนน SEPA (หน้า /report-card/sepa) — ผลสืบ 11 ธ.ค. ไม่อยู่ใน pipeline จึงเป็นข้อความอย่างเดียว */
 export const SEPA_SCORE_NOTE = 'คะแนน SEPA: ยังไม่เห็นว่าคะแนนสูงได้ผลดีกว่า (ผลสืบ 11 ธ.ค.)';
 /** คำอธิบายใต้ตารางไฟ */
-export const LIGHT_TABLE_NOTE = 'ไฟของไม้ = ไฟของวันที่หุ้นติดสแกน · ซื้อราคาปิดวันถัดไป · ถือ 10 / 20 วันทำการ นับจากวันติดสแกน · ±SE จับกลุ่มตามวัน (ไม้วันเดียวกันขึ้นลงพร้อมกัน) · "ตัวอย่างน้อย" = n < 30 หรือมาจากไม่ถึง 10 วัน';
+export const LIGHT_TABLE_NOTE = `ไฟของไม้ = ไฟของวันที่หุ้นติดสแกน · ซื้อราคาปิดวันถัดไป · ถือ 10 / 20 วันทำการ นับจากวันติดสแกน · ±SE จับกลุ่มตามวัน (ไม้วันเดียวกันขึ้นลงพร้อมกัน) · "ตัวอย่างน้อย" = n < ${RC_SMALL_N} หรือมาจากไม่ถึง ${RC_SMALL_DAYS} วัน`;
 /** หัวคำอธิบายของกล่อง "สถิติ Report Card" ใน /stock เมื่อมี by_light */
 export const STOCK_LIGHT_NOTE = 'ผลถือ 10 วันทำการหลังติดสแกน (ซื้อปิดวันถัดไป) · แยกตามไฟของวันที่ติดสแกน';
 

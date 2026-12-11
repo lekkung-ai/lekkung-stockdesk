@@ -3,7 +3,7 @@
 // เดสก์ท็อป = ตาราง · มือถือ (< md) = การ์ดต่อไฟ 2 คอลัมน์ (D+10 | D+20) / การ์ดต่อกลยุทธ์
 import type { ReactNode } from 'react';
 import { TS, READABLE } from '@/lib/typeScale';
-import { isSmallCell } from '@/lib/reportCardMeta';
+import { isSmallCell, RC_SMALL_DAYS, RC_SMALL_N } from '@/lib/reportCardMeta';
 import { SCAN_LABELS, SCAN_ORDER } from '@/lib/reportCard';
 import {
   HORIZON_LABEL, LIGHT_DOT, LIGHT_KEYS, LIGHT_NAME, LIGHT_NEG, LIGHT_POS, LIGHT_TABLE_NOTE, SEPA_SCORE_NOTE,
@@ -198,7 +198,7 @@ function StrategyByLight({ data }: { data: ByLight }) {
           </div>
         ))}
       </div>
-      <p className={`mt-2 ${TS.body} text-white/55 ${READABLE}`}>กลยุทธ์ไหนมีไม่ถึง 10 วันสัญญาณหรือ n ไม่ถึง 30 จะติดป้าย &ldquo;ตัวอย่างน้อย&rdquo; · ไฟ 3 มีวันน้อย จึงอ่านเป็นภาพคร่าวๆ เท่านั้น</p>
+      <p className={`mt-2 ${TS.body} text-white/55 ${READABLE}`}>กลยุทธ์ไหนมีไม่ถึง {RC_SMALL_DAYS} วันสัญญาณหรือ n ไม่ถึง {RC_SMALL_N} จะติดป้าย &ldquo;ตัวอย่างน้อย&rdquo; · ไฟ 3 มีวันน้อย จึงอ่านเป็นภาพคร่าวๆ เท่านั้น</p>
     </SectionCard>
   );
 }

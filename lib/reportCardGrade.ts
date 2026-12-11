@@ -2,6 +2,7 @@
 // "ถ้าเปลี่ยนวิธีขาย" rows. Every threshold lives in GRADE_RULES (the page's "วิธีวัด" box
 // reads the same constants), so changing a rule is one edit here.
 import { ScanReport, WhatIfKey, WhatIfRow, fmtPct, isNum } from './reportCard';
+import { RC_SMALL_N } from './reportCardMeta';
 
 export type Grade = 'g' | 'm' | 'b';
 export const GRADE_LABEL: Record<Grade, string> = { g: 'ดี', m: 'พอใช้', b: 'ต้องแก้' };
@@ -13,14 +14,14 @@ export const GRADE_RULES = {
   profitWinSlack: 5,
   /** card 3: kept at least this share of the average best gain (MFE) when selling */
   exitCaptureGood: 0.4,
-  /** fewer closed setups than this -> "ตัวอย่างน้อย" */
-  smallSample: 30,
+  /** fewer closed setups than this -> "ตัวอย่างน้อย" (one value for the whole site: RC_SMALL_N in reportCardMeta) */
+  smallSample: RC_SMALL_N,
   /** monthly bars with fewer setups than this are drawn faded */
   monthFaintN: 10,
   /** a what-if row must beat the current rule (on the same setups) by at least this many points to be marked "ดีสุด" */
   whatIfBestMin: 0.2,
   /** ...and have at least this many setups; fewer -> faded numbers + "ตัวอย่างน้อย", never ดีสุด */
-  whatIfMinN: 30,
+  whatIfMinN: RC_SMALL_N,
 } as const;
 
 export interface ScanGrade {
