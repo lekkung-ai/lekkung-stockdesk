@@ -25,7 +25,6 @@ import ScanDiffChips, { DiffFilter } from '@/components/ScanDiffChips';
 import DroppedTickersList from '@/components/DroppedTickersList';
 import NewBadge from '@/components/NewBadge';
 import { getScanDiff } from '@/lib/scanDiff';
-import ReportCardBar from '@/components/ReportCardBar';
 import AssetTypeToggle from '@/components/AssetTypeToggle';
 import { parseAssetType, matchesAssetType, countByAssetType, DEFAULT_ASSET_TYPE, type AssetType } from '@/lib/fundFilter';
 import { compareNullLast } from '@/lib/sepaTier';
@@ -136,7 +135,6 @@ function StageAnalysisContent() {
         </div>
       </div>
       <StaleDataBanner generatedAt={getScanGeneratedAt('weinstein')} missing={!hasScanKey('weinstein')} />
-      <ReportCardBar scanKey="stage-analysis" />
 
       {mode === 'history' ? (
         <StageAnalysisHistoryView />

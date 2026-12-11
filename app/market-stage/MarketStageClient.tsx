@@ -27,7 +27,6 @@ import { sparklineMap } from '@/lib/sparklineData';
 import NewListingBadge from '@/components/NewListingBadge';
 import StageRecentView from '@/components/StageRecentView';
 import type { MarketStageRecentData } from '@/lib/marketStageRecentData';
-import ReportCardBar from '@/components/ReportCardBar';
 import AssetTypeToggle from '@/components/AssetTypeToggle';
 import { compareNullLast } from '@/lib/sepaTier';
 import { parseAssetType, matchesAssetType, countByAssetType, DEFAULT_ASSET_TYPE, type AssetType } from '@/lib/fundFilter';
@@ -284,7 +283,6 @@ function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
         </div>
       </div>
       <StaleDataBanner generatedAt={getScanGeneratedAt('market_stage')} missing={!hasScanKey('market_stage')} />
-      <ReportCardBar scanKey="market-stage" />
 
       {mode === 'history' ? (
         <MarketStageHistoryView />
