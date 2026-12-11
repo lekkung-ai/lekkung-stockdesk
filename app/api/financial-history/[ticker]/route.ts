@@ -90,11 +90,15 @@ export interface YearlyFinancials {
 }
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   context: { params: Promise<{ ticker: string }> }
 ) {
   const { ticker } = await context.params;
   const symbol = `${ticker.toUpperCase()}.BK`;
+  // ?soft=1 (stock page): "no data" is a normal answer (funds / renamed tickers), not a 404 the browser logs as a console error.
+  const soft = req.nextUrl.searchParams.get('soft') === '1';
+  const noData = (status: number, error: string) =>
+    soft && status === 404 ? Response.json({ years: [], noData: true }) : Response.json({ error, years: [] }, { status });
 
   try {
     const auth = await getYahooCrumb(symbol);
@@ -110,12 +114,12 @@ export async function GET(
     const res = await fetch(url.toString(), {
       headers: { 'User-Agent': YF_UA, Accept: 'application/json', Cookie: auth.cookie },
     });
-    if (!res.ok) return Response.json({ error: `upstream_${res.status}`, years: [] }, { status: res.status });
+    if (!res.ok) return noData(res.status, `upstream_${res.status}`);
 
     const json = await res.json();
     const results: TSResult[] = json?.timeseries?.result ?? [];
     if (!Array.isArray(results) || results.length === 0) {
-      return Response.json({ error: 'no_data', years: [] }, { status: 404 });
+      return noData(404, 'no_data');
     }
 
     const revenue = seriesOf(results, 'annualTotalRevenue');

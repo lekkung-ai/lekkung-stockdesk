@@ -11,21 +11,23 @@ import { parseRsLine, RS_LINE_EMPTY, RS_LINE_URL, type RsLineData } from '@/lib/
 const RS_COLOR = '#338ced';
 const MA_COLOR = '#e76624';
 
-/** ช่วงที่เห็นตอนเปิด = 6 เดือน (ค่าเริ่มต้นเดียวกับกราฟราคา) · เลื่อน / ซูมดูได้ถึง 2 ปี */
+/** ช่วงที่เห็นตอนเปิด = 6 เดือน (ค่าเริ่มต้นเดียวกับกราฟราคา) · เลื่อน / ซูมดูได้ถึง 1 ปี (ข้อมูลจาก pipeline 1 ปี) */
 function sixMonthsAgo(): string {
   const d = new Date();
   d.setMonth(d.getMonth() - 6);
   return d.toISOString().slice(0, 10);
 }
 
-export default function RsLineChart({ ticker, height = 160 }: { ticker: string; height?: number }) {
+/** hasFile = server รู้ว่าหุ้นนี้มีไฟล์ RS line ไหม (lib/rsLineManifest) · false = ไม่ขอไฟล์ (กันเกิด 404) · null / ไม่ส่ง = ไม่รู้ → ขอไฟล์ */
+export default function RsLineChart({ ticker, height = 160, hasFile = null }: { ticker: string; height?: number; hasFile?: boolean | null }) {
   const ref = useRef<HTMLDivElement>(null);
   // ผลโหลดผูกกับ ticker: เปลี่ยนหุ้น → ผลเดิมไม่ตรง ticker = กำลังโหลด (ไม่ต้อง setState รีเซ็ตใน effect)
   const [loaded, setLoaded] = useState<{ ticker: string; data: RsLineData | null } | null>(null);
   const data = loaded?.ticker === ticker ? loaded.data : null;
-  const status: 'loading' | 'ready' | 'empty' = loaded?.ticker !== ticker ? 'loading' : data ? 'ready' : 'empty';
+  const status: 'loading' | 'ready' | 'empty' = hasFile === false ? 'empty' : loaded?.ticker !== ticker ? 'loading' : data ? 'ready' : 'empty';
 
   useEffect(() => {
+    if (hasFile === false) return;
     let cancelled = false;
     fetch(RS_LINE_URL(ticker))
       .then(r => (r.ok ? r.json() : null))
@@ -35,7 +37,7 @@ export default function RsLineChart({ ticker, height = 160 }: { ticker: string; 
       })
       .catch(() => { if (!cancelled) setLoaded({ ticker, data: null }); });
     return () => { cancelled = true; };
-  }, [ticker]);
+  }, [ticker, hasFile]);
 
   useEffect(() => {
     if (status !== 'ready' || !data || !ref.current) return;

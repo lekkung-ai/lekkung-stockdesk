@@ -153,6 +153,8 @@ interface Props {
   rsRank?: { rank: number; n: number; group: string } | null;
   /** การ์ด จุดเข้า / ประวัติในสแกน / แรงเงิน & กลุ่ม (ตัดเฉพาะหุ้นนี้ฝั่ง server · ไม่ส่ง → ไม่โชว์การ์ด) */
   insights?: StockInsights | null;
+  /** server รู้ว่าหุ้นนี้มีไฟล์ RS line ไหม (lib/rsLineManifest) · false = กราฟไม่ขอไฟล์ · ไม่ส่ง = ขอไฟล์เหมือนเดิม */
+  hasRsLine?: boolean | null;
 }
 
 // ── type scale / colors (หน้านี้เท่านั้น) ─────────────────────────────────────
@@ -442,6 +444,7 @@ export default function StockDetailPage({
   isFund = false,
   rsRank = null,
   insights = null,
+  hasRsLine = null,
 }: Props) {
   const router = useRouter();
 
@@ -540,7 +543,8 @@ export default function StockDetailPage({
   }, [ticker]);
 
   useEffect(() => {
-    fetch(`/api/financial-history/${encodeURIComponent(ticker)}`)
+    // ?soft=1: "ไม่มีข้อมูล" เป็นคำตอบปกติ (กองทุน / หุ้นเปลี่ยนชื่อ) ไม่ใช่ 404 ที่ browser ฟ้อง console — เหมือน endpoint อื่นของหน้านี้
+    fetch(`/api/financial-history/${encodeURIComponent(ticker)}?soft=1`)
       .then(r => r.ok ? r.json() : null)
       .then(data => setFinancials(Array.isArray(data?.years) ? data.years : null))
       .catch(() => setFinancials(null));
@@ -853,7 +857,7 @@ export default function StockDetailPage({
 
       {/* ── ③ Chart ── */}
       <StockChart ticker={ticker} height={chartHeight} isPpbp={isPpbp} soft />
-      <RsLineChart ticker={ticker} />
+      <RsLineChart ticker={ticker} hasFile={hasRsLine} />
 
       {/* ── ④ รายละเอียด เทคนิค | พื้นฐาน ── */}
       <div className="grid grid-cols-1 @4xl:grid-cols-2 gap-4 items-start">
@@ -907,7 +911,8 @@ export default function StockDetailPage({
                       {stageEntry.Stage === 'IPO'
                         ? 'หุ้นจดทะเบียนใหม่ — ข้อมูลราคายังไม่พอคำนวณ stage (ต้องมี EMA200)'
                         : <>อยู่ใน {stageEntry.Stage} มา <span className={`${INK2} font-medium`}>{stageEntry.Bar_Count}</span> วัน</>}
-                      <StagePendingBadge pending={stageEntry.pending ?? null} className="ml-2 align-middle" />
+                      {stageEntry.Stage !== 'IPO' && stageEntry.pending && <span className="align-middle text-white/30"> · </span>}
+                      <StagePendingBadge pending={stageEntry.pending ?? null} className="align-middle" />
                     </p>
                     <div className="grid grid-cols-3 gap-2">
                       {/* ADTV อยู่ที่นี่ที่เดียว - Kell คิด ADTV 5 วันของตัวเองซึ่งเป็นคนละตัวเลข

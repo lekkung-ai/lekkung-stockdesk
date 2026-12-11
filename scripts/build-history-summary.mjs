@@ -24,6 +24,7 @@
 // + public/generated/rs-line/<TICKER>.json (gitignored · static asset, not in any function)
 //   แยก data/scans/rs_line.json (data_engine build_rs_line.py · format 2 จำนวนเต็ม × 10^-e หรือแบบเดิม) ทีละหุ้น (scripts/rs-line-split.mjs) → components/RsLineChart โหลดเฉพาะตัวที่เปิด
 //   ไม่มีไฟล์ / อ่านไม่ได้ → ไม่มีไฟล์ต่อหุ้น → กราฟแสดง "ยังไม่มีข้อมูล RS line" · ทบทวนตอน refactor: RS line
+//   rs_line_tickers.json   รายชื่อหุ้นที่มีไฟล์ข้างบน (lib/rsLineManifest.ts, /stock/[ticker] → กราฟไม่ขอไฟล์ที่ไม่มี)
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitRsLine } from './rs-line-split.mjs';
@@ -211,6 +212,8 @@ for (const fname of ['r59.json', 'r246.json']) {
   for (const [t, body] of files) fs.writeFileSync(path.join(dir, `${t}.json`), JSON.stringify(body));
   const n = files.size;
   sizes.push(`rs-line ${n} files`);
+  // รายชื่อหุ้นที่มีไฟล์ (lib/rsLineManifest.ts → หน้า /stock ไม่ยิงขอไฟล์ของหุ้นที่ไม่มี) · เขียนทุกครั้งที่สคริปต์รัน (ว่าง = ไม่มีไฟล์ใดเลย)
+  write('rs_line_tickers.json', { tickers: [...files.keys()].sort() });
 }
 
 console.log(`history summary → data/generated (${dataDirs.length} data dates, ${publicDirs.length} public dates): ${sizes.join(' · ')}`);

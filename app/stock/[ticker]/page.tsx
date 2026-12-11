@@ -14,6 +14,7 @@ import { kellChecklistFor } from '@/lib/kellChecklistData';
 import { isFundTicker } from '@/lib/sectorData';
 import { rsRankInGroup } from '@/lib/stockSummary';
 import { stockInsightsFor } from '@/lib/stockInsightsData';
+import { hasRsLineFile } from '@/lib/rsLineManifest';
 
 interface SectorMap {
   sectors: { sector: string; subsector: string; market: string; tickers: string[] }[];
@@ -130,6 +131,7 @@ export default async function StockPage({
       isFund={fund}
       rsRank={rsRank}
       insights={insights}
+      hasRsLine={hasRsLineFile(t)}
     />
   );
 }

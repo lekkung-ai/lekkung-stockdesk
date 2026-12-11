@@ -95,9 +95,11 @@ export interface InsightsGroup { market: string | null; sector: string | null; s
 
 export function stockInsightsFor(ticker: string, group: InsightsGroup, opts: { isFund: boolean }): StockInsights {
   const t = ticker.toUpperCase();
+  // ไฟวันนี้ อ่านครั้งเดียวต่อ request แล้วส่งต่อให้ทั้งการ์ดแผนกลยุทธ์ (ไม้ทดลอง) และตารางผลตามไฟ
+  const nPass = overviewNPass();
 
   // ① แผนตามกลยุทธ์ — กองทุน/REIT ไม่มีการ์ดนี้ · กฎชุดเดียวกับ /scanner
-  const strategyPlan = opts.isFund ? null : strategyPlanFor(t);
+  const strategyPlan = opts.isFund ? null : strategyPlanFor(t, nPass);
   const vcpBase = opts.isFund ? null : vcpBaseFor(t);
 
   // ② ประวัติในสแกน
@@ -122,7 +124,7 @@ export function stockInsightsFor(ticker: string, group: InsightsGroup, opts: { i
   if (history && rc) {
     const tables: Record<string, LightTable | null> = {};
     for (const [k, v] of Object.entries(rc)) tables[k] = v.byLight;
-    history.lightStats = buildLightStats(overviewNPass(), tables, history.stats.map(s => ({ scan: s.scan, label: s.label })));
+    history.lightStats = buildLightStats(nPass, tables, history.stats.map(s => ({ scan: s.scan, label: s.label })));
   }
 
   // ③ แรงเงิน & กลุ่ม — กองทุนไม่อยู่ในตัวเลขกลุ่ม → ไม่ใช้ RS กลุ่ม

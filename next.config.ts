@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
       './data/scans/report_card.json',
       './data/scans/nvdr.json',
       './data/scans/sector_rs_history.json',
+      // lib/stockStrategyPlanData.ts overviewNPass(): ไฟวันนี้ (n_pass) ของ "ไม้ทดลอง" + ตารางผลตามไฟ
+      './data/scans/overview.json',
+      // lib/rsLineManifest.ts: รายชื่อหุ้นที่มีไฟล์ RS line (หน้าไม่ยิงขอไฟล์ของหุ้นที่ไม่มี → ไม่มี 404 ใน console)
+      './data/generated/rs_line_tickers.json',
     ],
     // lib/listingStatusData.ts (same summary as /stock/*)
     '/api/listing-status': ['./data/generated/listing_status_inputs.json'],

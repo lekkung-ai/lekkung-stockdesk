@@ -40,7 +40,8 @@ export function chipsFromTickerRow(ticker: string, row: unknown): QsChip[] {
   return strategyChips(inputs, ticker);
 }
 
-/** ไฟล์ overview.json ไม่มี / อ่านไม่ได้ = null (ไม่ต่อท้าย "ไม้ทดลอง") */
+/** ไฟวันนี้ (n_pass) จาก overview.json · ไฟล์ไม่มี / อ่านไม่ได้ = null (ไม่ต่อท้าย "ไม้ทดลอง")
+ *  ไฟล์อยู่ใน outputFileTracingIncludes ของ /stock/* (next.config.ts) · เรียกครั้งเดียวต่อ request (stockInsightsFor) */
 export function overviewNPass(): number | null {
   try {
     const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'scans', 'overview.json'), 'utf-8')) as unknown;
@@ -50,12 +51,13 @@ export function overviewNPass(): number | null {
   }
 }
 
-/** null = ไม่มีไฟล์สรุป · [] = มีข้อมูลแต่ยังไม่ผ่านกลยุทธ์ใด */
-export function strategyPlanFor(ticker: string): QsChip[] | null {
+/** null = ไม่มีไฟล์สรุป · [] = มีข้อมูลแต่ยังไม่ผ่านกลยุทธ์ใด
+ *  nPass = ไฟวันนี้ (overviewNPass()) — ผู้เรียกอ่านครั้งเดียวต่อ request แล้วส่งต่อ ไม่อ่านซ้ำที่นี่ */
+export function strategyPlanFor(ticker: string, nPass: number | null): QsChip[] | null {
   const tickers = tickersFile();
   if (!tickers) return null;
   const t = ticker.toUpperCase();
-  return applyExperimental(chipsFromTickerRow(t, tickers[t]), overviewNPass());
+  return applyExperimental(chipsFromTickerRow(t, tickers[t]), nPass);
 }
 
 /** ฐาน VCP ของหุ้นนี้ (แถว sepa ในไฟล์สรุปเดียวกัน) · ไม่มี → null */
