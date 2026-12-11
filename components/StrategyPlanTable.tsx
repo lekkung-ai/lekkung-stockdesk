@@ -3,7 +3,7 @@
 // คัท: SEPA = VCP_Stop จาก sepa.json (pipeline คิด) · กลยุทธ์อื่น "—" (รอ refactor)
 import type { ReactNode } from 'react';
 import {
-  STRATEGY_LABEL, cutNote, nextStepText, type ChipColor, type QsChip, type StrategyKey,
+  STRATEGY_LABEL, chipLabel, cutNote, nextStepText, type ChipColor, type QsChip, type StrategyKey,
 } from '@/lib/quantScanner';
 
 export const CHIP_CLS: Record<ChipColor, string> = {
@@ -17,7 +17,7 @@ export function StrategyChip({ c }: { c: QsChip }) {
   return (
     <span title={`${STRATEGY_LABEL[c.key]} · ${c.status}`} data-color={c.color}
       className={`inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[12px] font-semibold ${CHIP_CLS[c.color]}`}>
-      {STRATEGY_LABEL[c.key]}
+      {chipLabel(c)}
     </span>
   );
 }

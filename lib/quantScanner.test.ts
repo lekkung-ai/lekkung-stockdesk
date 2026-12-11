@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildRows, filterRows, applyExperimental, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, KELL_NEXT, rs7Chip, breakoutChip, tabOf, compareRows,
+  buildRows, chipLabel, filterRows, applyExperimental, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, KELL_NEXT, rs7Chip, breakoutChip, tabOf, compareRows,
   QS_DEFAULT_STAGES, type QsInputs, type QsRow,
 } from './quantScanner';
 
@@ -97,6 +97,21 @@ describe('chip colours', () => {
   });
 });
 
+describe('chipLabel · ไม้ทดลอง', () => {
+  const ch = (color: 'green' | 'yellow' | 'gray', status: string) => ({ key: 'breakout' as const, color, status });
+  it('ตลาดผ่าน 0/3 → ชิปเขียวต่อท้าย "· ไม้ทดลอง" บนตัวชิป', () => {
+    const [c] = applyExperimental([{ ...ch('green', 'BROKE'), entry: null, entryField: null, toEntryPct: null }], 0);
+    expect(chipLabel(c)).toBe('Breakout · ไม้ทดลอง');
+  });
+  it('ชิปสีอื่น / ตลาดไม่ใช่ 0/3 / ไม่มี overview → ไม่ต่อท้าย', () => {
+    const base = { entry: null, entryField: null, toEntryPct: null };
+    expect(chipLabel(applyExperimental([{ ...ch('yellow', 'x'), ...base }], 0)[0])).toBe('Breakout');
+    expect(chipLabel(applyExperimental([{ ...ch('gray', 'x'), ...base }], 0)[0])).toBe('Breakout');
+    expect(chipLabel(applyExperimental([{ ...ch('green', 'BROKE'), ...base }], 1)[0])).toBe('Breakout');
+    expect(chipLabel(applyExperimental([{ ...ch('green', 'BROKE'), ...base }], null)[0])).toBe('Breakout');
+  });
+});
+
 describe('ใกล้จุดเข้าที่สุด', () => {
   const chip = (key: 'sepa' | 'rs7' | 'kell', color: 'green' | 'yellow' | 'gray' | 'blue', pct: number | null) =>
     ({ key, color, status: '', entry: 1, entryField: null, toEntryPct: pct });
@@ -107,6 +122,17 @@ describe('ใกล้จุดเข้าที่สุด', () => {
   });
   it('ทุกตัวเทา / น้ำเงิน → เลยจุดเข้า · รอฐานใหม่', () => {
     expect(nearestText([chip('kell', 'gray', 0.1), chip('sepa', 'blue', 1)])).toBe('เลยจุดเข้า · รอฐานใหม่');
+  });
+  it('PPBP เหลืองอย่างเดียว (ไม่มีระยะ) → ชื่อกลยุทธ์ + status เดิม', () => {
+    expect(nearestText([ppbpChip(false)])).toBe('PPBP · สัญญาณวันนี้ · ยังไม่ผ่านคุณภาพ');
+  });
+  it('ชิดเขียว/เหลืองไม่มีระยะหลายตัว → ตัวแรกตาม STRATEGY_ORDER', () => {
+    const ppbp = ppbpChip(true);
+    const noDist = { key: 'kell' as const, color: 'yellow' as const, status: 'x', entry: null, entryField: null, toEntryPct: null };
+    expect(nearestText([ppbp, noDist])).toBe('Kell · x');
+  });
+  it('มีกลยุทธ์ที่มีระยะ + PPBP → ยังเป็นระยะของกลยุทธ์นั้น', () => {
+    expect(nearestText([ppbpChip(false), chip('sepa', 'yellow', 3.7)])).toBe('SEPA +3.70%');
   });
 });
 

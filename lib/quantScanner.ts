@@ -185,11 +185,12 @@ export function nearestStrategy(chips: QsChip[]): { key: StrategyKey; pct: numbe
 export const NEAREST_PASSED = 'เลยจุดเข้า · รอฐานใหม่';
 
 /** ข้อความคอลัมน์ "ใกล้จุดเข้าที่สุด": ชื่อกลยุทธ์ + ระยะ % · ทุกกลยุทธ์เทา / น้ำเงิน → "เลยจุดเข้า · รอฐานใหม่"
- *  มีป้ายเขียว / เหลืองแต่ไม่มีระยะจากไฟล์ → "—" */
+ *  มีป้ายเขียว / เหลืองแต่ไม่มีระยะจากไฟล์ → "<ชื่อกลยุทธ์> · <status ของชิป>" (ตัวแรกตาม STRATEGY_ORDER) */
 export function nearestText(chips: QsChip[]): string {
   const n = nearestStrategy(chips);
   if (n) return n.distNote ? `${STRATEGY_LABEL[n.key]} ${n.distNote}` : `${STRATEGY_LABEL[n.key]} ${n.pct > 0 ? '+' : ''}${n.pct.toFixed(2)}%`;
-  return chips.some(c => c.color === 'green' || c.color === 'yellow') ? '—' : NEAREST_PASSED;
+  const noDist = STRATEGY_ORDER.map(k => chips.find(c => c.key === k && (c.color === 'green' || c.color === 'yellow'))).find(Boolean);
+  return noDist ? `${STRATEGY_LABEL[noDist.key]} · ${noDist.status}` : NEAREST_PASSED;
 }
 
 /** ระยะถึงจุดเข้าใกล้สุด → จำนวนกลยุทธ์ที่ผ่าน → RS (ค่าว่างไว้ท้าย) */
@@ -232,6 +233,10 @@ export function chipMap(inp: QsInputs): Map<string, QsChip[]> {
 
 /** ไฟสภาวะตลาดผ่าน 0/3 → ป้ายเขียวทุกอันต่อท้าย " · ไม้ทดลอง" (ไม่ซ่อนหุ้น ไม่ลบสัญญาณ) · ไม่มีข้อมูล overview = ไม่ต่อท้าย */
 export const EXPERIMENT_SUFFIX = ' · ไม้ทดลอง';
+/** ข้อความบนตัวชิป: ชื่อกลยุทธ์ · ชิปเขียวที่ติด "ไม้ทดลอง" ต่อท้ายด้วยคำเดียวกัน (ชิปสีอื่นไม่เปลี่ยน) */
+export function chipLabel(c: Pick<QsChip, 'key' | 'color' | 'status'>): string {
+  return c.color === 'green' && c.status.endsWith(EXPERIMENT_SUFFIX) ? STRATEGY_LABEL[c.key] + EXPERIMENT_SUFFIX : STRATEGY_LABEL[c.key];
+}
 export function applyExperimental<T extends QsChip>(chips: T[], nPass: number | null | undefined): T[] {
   if (nPass !== 0) return chips;
   return chips.map(c => (c.color === 'green' ? { ...c, status: c.status + EXPERIMENT_SUFFIX } : c));
