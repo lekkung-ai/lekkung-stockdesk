@@ -5,7 +5,7 @@ import rawSepaDefault from '@/data/scans/sepa.json';
 import rawKellDefault from '@/data/scans/oliver_kell.json';
 import rawBreakoutDefault from '@/data/scans/breakout.json';
 import rawBreadth from '@/data/scans/breadth.json';
-import rawOverview from '@/data/scans/overview.json';
+import path from 'path';
 import SetIndexCard from '@/components/SetIndexCard';
 import CapitalEventsCard from '@/components/CapitalEventsCard';
 import VolumeCard from '@/components/VolumeCard';
@@ -17,6 +17,7 @@ import IndexImpactSection from '@/components/IndexImpactSection';
 import OverviewTabs from '@/components/OverviewTabs';
 import { getNewSepaTickers } from '@/lib/newSepaTickers';
 import { bangkokDateKey } from '@/lib/utils';
+import { readJsonFile } from '@/lib/quantScannerFiles';
 
 interface StageEntry {
   Ticker: string;
@@ -40,13 +41,8 @@ interface ScanEntry {
   breakout: boolean;
 }
 // Overview v2: ไฟสัญญาณ / Strength-Weakness / ผู้นำ / volume ratio / scanner Δ (overview.json จาก data_engine
-// build_overview.py) · อ่านแบบไม่เชื่อ shape — ส่วนไหนเป็น null หน้าแสดง "ยังไม่มีข้อมูล…" (lib/overviewData.ts)
-const OV = readOverview(rawOverview as unknown);
-const OV_AS_OF = thaiShortDate(OV.asOf);
-const OV_VOLUME_LINE = (() => {
-  const t = volumeRatioText(OV.volume?.ratio ?? null);
-  return t ? `${t} · คิดจากหุ้นที่ติดตาม${OV_AS_OF ? ` · ณ ปิด ${OV_AS_OF}` : ''}` : null;
-})();
+// build_overview.py) · อ่านตอน build ด้วย readJsonFile (path literal · เหมือน MarketLightBarServer) — ไฟล์หาย = ทุกส่วนเป็น null
+// หน้าแสดง "ยังไม่มีข้อมูล…" ไม่ทำ build ล้ม · อ่านแบบไม่เชื่อ shape (lib/overviewData.ts)
 
 // % หุ้นเหนือ SMA 50/200: แถวล่าสุดของ breadth.json (สูตรและตัวหารเดียวกับหน้า /breadth)
 interface BreadthMaRow {
@@ -72,6 +68,12 @@ const STAGE_COLORS: Record<string, string> = {
 };
 
 export default function OverviewPage() {
+  const OV = readOverview(readJsonFile(path.join(process.cwd(), 'data', 'scans', 'overview.json')));
+  const OV_AS_OF = thaiShortDate(OV.asOf);
+  const OV_VOLUME_LINE = (() => {
+    const t = volumeRatioText(OV.volume?.ratio ?? null);
+    return t ? `${t} · คิดจากหุ้นที่ติดตาม${OV_AS_OF ? ` · ณ ปิด ${OV_AS_OF}` : ''}` : null;
+  })();
   const rawStage = rawStageDefault;
   const rawCombined = rawCombinedDefault;
   const rawSepa = rawSepaDefault as { Ticker?: string }[];
