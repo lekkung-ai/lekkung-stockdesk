@@ -2,9 +2,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import rawReportCard from '@/data/scans/report_card.json';
 import ReportCardDetailClient from './ReportCardDetailClient';
+import { loadReportCardLight } from '@/lib/reportCardLightData';
+import { ReportCardLightB } from '@/components/reportCard/LightSection';
 import { ReportCardFile, SCAN_COLORS, SCAN_DESC, SCAN_LABELS, SCAN_ORDER } from '@/lib/reportCard';
 
 const data = rawReportCard as unknown as ReportCardFile;
+// แยกตามไฟสัญญาณตลาด (ขั้น 3) — ไม่มี by_light = null → หน้าเหมือนเดิม
+const light = loadReportCardLight(rawReportCard);
 
 export async function generateStaticParams() {
   return SCAN_ORDER.map(scan => ({ scan }));
@@ -33,6 +37,7 @@ export default async function ScanDetailPage({
 
   return (
     <ReportCardDetailClient
+      lightSlot={light ? <ReportCardLightB scanKey={scan} data={light.byLight} nPass={light.nPass} extras={light.extras} /> : null}
       scanKey={scan}
       scanLabel={SCAN_LABELS[scan]}
       scanColor={SCAN_COLORS[scan] ?? '#7F77DD'}

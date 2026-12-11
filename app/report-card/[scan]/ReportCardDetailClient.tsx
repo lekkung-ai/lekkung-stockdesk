@@ -591,6 +591,7 @@ export default function ReportCardDetailClient({
   scanDesc,
   scanData,
   meta,
+  lightSlot,
 }: {
   scanKey: string;
   scanLabel: string;
@@ -598,6 +599,8 @@ export default function ReportCardDetailClient({
   scanDesc?: string;
   scanData: ScanReport;
   meta: ReportMeta;
+  /** ส่วน "แยกตามไฟสัญญาณตลาด" (server component) — วางใต้หัวหน้า · ไม่มี = ไม่แสดง */
+  lightSlot?: React.ReactNode;
 }) {
   const setups = scanData.setups ?? [];
   const sum: SetupSummary = scanData.setup_summary ?? {
@@ -643,6 +646,8 @@ export default function ReportCardDetailClient({
       </div>
 
       {/* 2-6. สรุปผล · 3 คำถาม · ถืออะไรอยู่ / ปิดแล้ว · ถ้าเปลี่ยนวิธีขาย · วิธีวัด */}
+      {lightSlot}
+
       <ReportCardTop scan={scanData} sum={sum} setups={setups} color={scanColor} />
 
       {/* 7. สรุป 4 กลุ่ม (MFE vs ผลตอนขาย) + การกระจาย */}

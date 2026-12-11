@@ -6,6 +6,8 @@ import { TS, READABLE } from '@/lib/typeScale';
 import HorizonSpark from '@/components/reportCard/HorizonSpark';
 import EventScanCards from '@/components/reportCard/EventScanCards';
 import { loadRcEvents } from '@/lib/rcEventsData';
+import { loadReportCardLight } from '@/lib/reportCardLightData';
+import { ReportCardLightA } from '@/components/reportCard/LightSection';
 import {
   NEUTRAL,
   ReportCardFile,
@@ -20,6 +22,8 @@ import {
 } from '@/lib/reportCard';
 
 const data = rawReportCard as unknown as ReportCardFile;
+// แยกตามไฟสัญญาณตลาด (ขั้น 3) — report_card.json ที่ยังไม่มี by_light = null → หน้าเหมือนเดิม
+const light = loadReportCardLight(rawReportCard);
 
 const HORIZONS = ['5', '10', '20'];
 
@@ -223,6 +227,8 @@ export default function ReportCardPage() {
           </span>
         </div>
       )}
+
+      {light && <ReportCardLightA data={light.byLight} nPass={light.nPass} extras={light.extras} />}
 
       {/* ── Scan cards (ตามไม้) ── */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
