@@ -38,6 +38,12 @@ export function toNum(v: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+/** ตัวเลขในตาราง SEPA: toFixed(digits) + suffix · null / undefined / NaN / ข้อความที่ไม่ใช่ตัวเลข → "—" (ไม่ throw) */
+export function fmtOrDash(v: unknown, digits = 2, suffix = ''): string {
+  const n = toNum(v);
+  return n == null ? '—' : `${n.toFixed(digits)}${suffix}`;
+}
+
 export function isReady(r: SepaTierFields): boolean {
   const t = toNum(r.VCP_T);
   const toPivot = toNum(r.VCP_ToPivot);

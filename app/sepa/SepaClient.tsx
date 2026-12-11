@@ -35,12 +35,10 @@ import { markersFromSetupStarts } from '@/lib/scanMarkers';
 import ReportCardBar from '@/components/ReportCardBar';
 import ReportCardButton from '@/components/ReportCardButton';
 import { sepaCompositeScore } from '@/lib/compositeScore';
-import rawBreadth from '@/data/scans/breadth.json';
-import rawBearLeaders from '@/data/scans/rs7_bear_leaders.json';
 import { badgeNote, badgeText, badgeTitle, readBearLeaders, sortBadgeFirst } from '@/lib/rs7BearLeaders';
 import NewsFlagBadges from '@/components/NewsFlagBadges';
 import {
-  tierOf, inTier, parseTierFilter, vcpFootprint, vcpTooltip, isVolumeDry, toNum, compareNullLast, readMarketStage,
+  tierOf, inTier, parseTierFilter, vcpFootprint, vcpTooltip, isVolumeDry, toNum, compareNullLast, fmtOrDash,
   TIER_FILTERS, READY_MIN_T, READY_MAX_TO_PIVOT, WATCH_MIN_RS, WATCH_MAX_FROM_HIGH,
   type Tier, type TierFilter, type SepaTierFields,
 } from '@/lib/sepaTier';
@@ -160,19 +158,7 @@ function ToPivotCell({ value }: { value: unknown }) {
   );
 }
 
-// แถบสภาพตลาดจาก breadth.json · ไม่มี market_stage → ไม่แสดง
-const MARKET = readMarketStage(rawBreadth);
-
-function MarketStageStrip() {
-  if (!MARKET) return null;
-  return (
-    <div className={`text-[11.5px] px-1 ${MARKET.caution ? 'text-[#EF9F27]' : 'text-white/45'}`} data-testid="sepa-market-stage">
-      สภาพตลาด: <span className="font-semibold">{MARKET.stage}</span>
-      {MARKET.ddCount != null && <> · DD 25 วัน: <span className="tabular-nums font-semibold">{MARKET.ddCount}</span></>}
-      {MARKET.caution && <> · ช่วงนี้ควรซื้อน้อยลงและใช้ position เล็กลง</>}
-    </div>
-  );
-}
+// แถบสภาพตลาดของหน้านี้ = MarketLightBarServer ใน app/sepa/layout.tsx (overview.json) แหล่งเดียว — ไม่มีแถบจาก breadth.json แล้ว
 
 // Export CSV: คอลัมน์เดิมทั้งหมด แล้วต่อท้ายด้วย Tier, VCP_Footprint, VCP_ToPivot (null → ช่องว่าง)
 function withTierColumns(rows: SepaEntry[]) {
@@ -183,9 +169,12 @@ function withTierColumns(rows: SepaEntry[]) {
 }
 
 type SortMode = 'composite' | 'rs' | 'adtv' | 'proximity';
+// เรียงเริ่มต้น = RS Rating · Composite ให้หุ้นไม่มีงบ (ตัด Fundamental แล้วเกลี่ยน้ำหนัก) ได้คะแนนสูงกว่าหุ้นมีงบแต่ไม่ผ่าน — รอ refactor
+// ยังเลือกเรียงตาม Composite ได้ (ลำดับ: ผู้นำตอนตลาดลงขึ้นก่อน)
+const DEFAULT_SORT: SortMode = 'rs';
 const SORT_LABELS: Record<SortMode, string> = {
-  composite: 'Composite Score',
   rs: 'RS Rating',
+  composite: 'Composite Score',
   adtv: 'ADTV (สภาพคล่อง)',
   proximity: 'ใกล้ 52W High',
 };
@@ -214,18 +203,17 @@ function ScoreCell({ ticker }: { ticker: string }) {
   );
 }
 
-export default function SepaPage() {
+export default function SepaClient({ bearRaw }: { bearRaw: unknown }) {
   return (
     <Suspense fallback={null}>
-      <SepaContent />
+      <SepaContent bearRaw={bearRaw} />
     </Suspense>
   );
 }
 
-// ป้าย "ผู้นำตอนตลาดลง" (rs7_bear_leaders.json · อ่านแบบตรวจทีละฟิลด์ — window = null / ไม่มีไฟล์ = ไม่มีป้าย)
-const BEAR = readBearLeaders(rawBearLeaders as unknown);
-
-function SepaContent() {
+function SepaContent({ bearRaw }: { bearRaw: unknown }) {
+  // ป้าย "ผู้นำตอนตลาดลง" (rs7_bear_leaders.json จาก server · อ่านแบบตรวจทีละฟิลด์ — window = null / ไม่มีไฟล์ = ไม่มีป้าย)
+  const BEAR = useMemo(() => readBearLeaders(bearRaw), [bearRaw]);
   const router = useRouter();
   const searchParams = useSearchParams();
   const minAdtv = parseAdtv(searchParams.get('adtv'), DEFAULT_MIN_ADTV_MB);
@@ -235,7 +223,7 @@ function SepaContent() {
   const [mode, setMode] = useState<'today' | 'history'>('today');
   const [diffFilter, setDiffFilter] = useState<DiffFilter>('all');
   const [fundOnly, setFundOnly] = useState(false);
-  const [sortMode, setSortMode] = useState<SortMode>('composite');
+  const [sortMode, setSortMode] = useState<SortMode>(DEFAULT_SORT);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const pageSize = 10;
   const { priceMap, fetchDone, fetchedAt: pricesAt } = useLivePrices(sepaData.map(s => s.Ticker));
@@ -342,11 +330,11 @@ function SepaContent() {
             return total(b.Ticker) - total(a.Ticker) || b.RS_Rating - a.RS_Rating;
         }
       });
-      // ลำดับเริ่มต้น (composite): ผู้นำตอนตลาดลงขึ้นก่อน (days มาก→น้อย) แล้วคงลำดับเดิม · เลือกโหมดอื่น/กดหัวคอลัมน์ = ไม่แตะ
+      // โหมด composite: ผู้นำตอนตลาดลงขึ้นก่อน (days มาก→น้อย) แล้วคงลำดับเดิม · เลือกโหมดอื่น/กดหัวคอลัมน์ = ไม่แตะ
       if (sortMode === 'composite') sortBadgeFirst(result, BEAR, r => r.Ticker);
     }
     return result;
-  }, [preLiq, minAdtv, tier, sortConfig, sortMode]);
+  }, [preLiq, minAdtv, tier, sortConfig, sortMode, BEAR]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
@@ -451,7 +439,6 @@ function SepaContent() {
         <DroppedTickersList scanName="sepa" />
       ) : (
       <div className="space-y-4">
-      <MarketStageStrip />
       {BEAR && sepaData.some(s => BEAR.badges.has(s.Ticker.toUpperCase())) && (
         <p className="text-[13px] text-white/55" data-testid="sepa-bear-note">{badgeNote(BEAR)}</p>
       )}
@@ -480,6 +467,9 @@ function SepaContent() {
           {displayRows.map((s, idx) => {
             const globalIndex = isMobile ? idx : (safePage - 1) * pageSize + idx;
             const isActive = activeTicker === s.Ticker;
+            // ค่าว่าง / NaN → "—" (ไม่ throw · ไม่โชว์ NaN) · สีเทาเมื่อไม่มีค่า
+            const sma50 = toNum(s.SMA_50), sma200 = toNum(s.SMA_200), fromHigh = toNum(s['%_From_High']);
+            const maCls = (ma: number | null) => (ma == null ? 'text-white/25' : s.Price > ma ? 'text-[#1D9E75]' : 'text-[#E24B4A]');
             return (
               <React.Fragment key={s.Ticker}>
               <tr
@@ -524,19 +514,15 @@ function SepaContent() {
                 <span className="text-white/60">{daysInScan('sepa', s.Ticker) ?? 1}</span>
               </Td>
               <Td right mono className="hidden min-[1201px]:table-cell">
-                <span className={s.Price > s.SMA_50 ? 'text-[#1D9E75]' : 'text-[#E24B4A]'}>
-                  {s.SMA_50.toFixed(2)}
-                </span>
+                <span className={maCls(sma50)}>{fmtOrDash(s.SMA_50)}</span>
               </Td>
               <Td right mono className="hidden min-[1201px]:table-cell">
-                <span className={s.Price > s.SMA_200 ? 'text-[#1D9E75]' : 'text-[#E24B4A]'}>
-                  {s.SMA_200.toFixed(2)}
-                </span>
+                <span className={maCls(sma200)}>{fmtOrDash(s.SMA_200)}</span>
               </Td>
-              <Td right mono className="hidden min-[1201px]:table-cell">{s['52W_High'].toFixed(2)}</Td>
+              <Td right mono className="hidden min-[1201px]:table-cell">{fmtOrDash(s['52W_High'])}</Td>
               <Td right mono>
-                <span className={s['%_From_High'] >= -5 ? 'text-[#1D9E75]' : s['%_From_High'] >= -10 ? 'text-[#EF9F27]' : 'text-white/50'}>
-                  {s['%_From_High'].toFixed(1)}%
+                <span className={fromHigh == null ? 'text-white/25' : fromHigh >= -5 ? 'text-[#1D9E75]' : fromHigh >= -10 ? 'text-[#EF9F27]' : 'text-white/50'}>
+                  {fmtOrDash(s['%_From_High'], 1, '%')}
                 </span>
               </Td>
               <Td className="hidden min-[1367px]:table-cell"><TrendTemplateChecks entry={s} /></Td>
@@ -574,9 +560,9 @@ function SepaContent() {
                     </div>
                     {/* คอลัมน์รองที่ซ่อน ≤1200 (iPad Air) — โชว์ตรงนี้แทน */}
                     <div className="min-[1201px]:hidden flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] border-b border-white/[0.06] pb-3">
-                      <span className="text-white/40">SMA 50: <span className={`tabular-nums font-semibold ${s.SMA_50 != null && s.Price > s.SMA_50 ? 'text-[#1D9E75]' : 'text-[#E24B4A]'}`}>{s.SMA_50 != null ? s.SMA_50.toFixed(2) : '-'}</span></span>
-                      <span className="text-white/40">SMA 200: <span className={`tabular-nums font-semibold ${s.SMA_200 != null && s.Price > s.SMA_200 ? 'text-[#1D9E75]' : 'text-[#E24B4A]'}`}>{s.SMA_200 != null ? s.SMA_200.toFixed(2) : '-'}</span></span>
-                      <span className="text-white/40">52W High: <span className="tabular-nums font-semibold text-white/80">{s['52W_High'] != null ? s['52W_High'].toFixed(2) : '-'}</span></span>
+                      <span className="text-white/40">SMA 50: <span className={`tabular-nums font-semibold ${maCls(sma50)}`}>{fmtOrDash(s.SMA_50)}</span></span>
+                      <span className="text-white/40">SMA 200: <span className={`tabular-nums font-semibold ${maCls(sma200)}`}>{fmtOrDash(s.SMA_200)}</span></span>
+                      <span className="text-white/40">52W High: <span className="tabular-nums font-semibold text-white/80">{fmtOrDash(s['52W_High'])}</span></span>
                       <span className="text-white/40">RS: <span className="tabular-nums font-semibold" style={{ color: rsColor(s.RS_Rating) }}>{s.RS_Rating}</span></span>
                       <span className="text-white/40 flex items-center gap-1.5">Trend Template: <TrendTemplateChecks entry={s} /></span>
                     </div>

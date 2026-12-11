@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  tierOf, toNum, parseTierFilter, inTier, vcpFootprint, vcpTooltip, isVolumeDry, compareNullLast, readMarketStage,
+  tierOf, toNum, fmtOrDash, parseTierFilter, inTier, vcpFootprint, vcpTooltip, isVolumeDry, compareNullLast, readMarketStage,
   READY_MIN_T, READY_MAX_TO_PIVOT, WATCH_MIN_RS, WATCH_MAX_FROM_HIGH, type SepaTierFields,
 } from './sepaTier';
 
@@ -118,6 +118,19 @@ describe('compareNullLast', () => {
     expect([...vals].sort((a, b) => compareNullLast(a, b, 'desc')).slice(0, 4)).toEqual([5, 3, 0, -1]);
     expect([...vals].sort((a, b) => compareNullLast(a, b, 'asc')).slice(4).every(v => v == null)).toBe(true);
     expect([...vals].sort((a, b) => compareNullLast(a, b, 'desc')).slice(4).every(v => v == null)).toBe(true);
+  });
+});
+
+describe('fmtOrDash (ตารางเดสก์ท็อป /sepa)', () => {
+  it('ค่าปกติ → ทศนิยมตามที่กำหนด + suffix', () => {
+    expect(fmtOrDash(12.3456)).toBe('12.35');
+    expect(fmtOrDash(-6.36, 1, '%')).toBe('-6.4%');
+    expect(fmtOrDash('-6.36%', 1, '%')).toBe('-6.4%');
+    expect(fmtOrDash(0)).toBe('0.00');
+  });
+  it('null / undefined / NaN / ∞ / ข้อความ / ว่าง → "—"', () => {
+    for (const v of [null, undefined, NaN, Infinity, 'abc', '', '  ']) expect(fmtOrDash(v)).toBe('—');
+    expect(fmtOrDash(null, 1, '%')).toBe('—');
   });
 });
 
