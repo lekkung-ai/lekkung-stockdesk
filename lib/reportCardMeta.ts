@@ -8,6 +8,13 @@ export const RC_SMALL_N = 30;
 
 export const isSmallN = (n: number | null | undefined): boolean => n != null && n > 0 && n < RC_SMALL_N;
 
+/** จำนวนวัน (วันที่ติดสแกน) ต่ำกว่านี้ = "ตัวอย่างน้อย" แม้ n เยอะ — หุ้นวันเดียวกันขึ้นลงพร้อมกัน (ตาราง Report Card แยกตามไฟ) */
+export const RC_SMALL_DAYS = 10;
+
+/** ตัวอย่างน้อย = n < RC_SMALL_N หรือ จำนวนวัน < RC_SMALL_DAYS · เกณฑ์ชุดเดียวของทุกตารางแยกตามไฟ */
+export const isSmallCell = (n: number | null | undefined, nDays: number | null | undefined): boolean =>
+  isSmallN(n) || (n != null && n > 0 && nDays != null && nDays < RC_SMALL_DAYS);
+
 const SHORT_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
 
