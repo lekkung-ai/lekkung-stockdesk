@@ -1,8 +1,236 @@
 {
-  "generated_at": "2026-12-11T09:46:05+07:00",
+  "generated_at": "2026-12-11T18:07:53+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "41381fc9-5991-41ac-9438-04af14c1a826",
+      "title": "BUY by KSS | PYLON PUBLIC COMPANY LIMITED (PYLON) | Research as of 11 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130814-buy-kss-pylon",
+      "tickers": [
+        "PYLON"
+      ],
+      "symbolId": "7009",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "PYLON PUBLIC COMPANY LIMITED",
+      "date": "2026-12-11T15:13:04+07:00",
+      "ts": 1796976784000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261211_PYLON_CU(E).pdf"
+    },
+    {
+      "uuid": "c731f228-6076-4d60-885b-7ef7655fd7d7",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130808-lhs-trading-ideas",
+      "tickers": [
+        "BTG",
+        "CPN"
+      ],
+      "symbolId": "2480,1316",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-11T12:56:03+07:00",
+      "ts": 1796968563000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Trading-Ideas_20261211.pdf"
+    },
+    {
+      "uuid": "bef3669a-afb3-46dd-9d97-6da41936d325",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท ทิปโก้แอสฟัลท์ จำกัด (มหาชน) (TASCO) | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130800-buy-maintain-yuanta-tasco",
+      "tickers": [
+        "TASCO"
+      ],
+      "symbolId": "621",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท ทิปโก้แอสฟัลท์ จำกัด (มหาชน)",
+      "date": "2026-12-11T12:14:14+07:00",
+      "ts": 1796966054000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/TASCO_Company_Update_111226.pdf"
+    },
+    {
+      "uuid": "e95f8da6-65e7-4448-8551-088dd1b40736",
+      "title": "Neutral (Maintained) โดย KGI | บริษัท นีโอ คอร์ปอเรท จำกัด (มหาชน) (NEO) | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130792-neutral-maintained-kgi-neo",
+      "tickers": [
+        "NEO"
+      ],
+      "symbolId": "121783",
+      "broker": "KGI",
+      "rating": "Neutral (Maintained)",
+      "companyName": "บริษัท นีโอ คอร์ปอเรท จำกัด (มหาชน)",
+      "date": "2026-12-11T11:50:24+07:00",
+      "ts": 1796964624000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_NEO_2026_12_11_th.pdf"
+    },
+    {
+      "uuid": "f3a6fb79-8e0c-48cc-8bd0-a94d59953edd",
+      "title": "Outperform (Maintained) โดย KGI | บริษัท เซ็นทรัล รีเทล คอร์ปอเรชั่น จำกัด (มหาชน) (CRC) | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130790-outperform-maintained-kgi-crc",
+      "tickers": [
+        "CRC"
+      ],
+      "symbolId": "95745",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "บริษัท เซ็นทรัล รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-12-11T11:43:59+07:00",
+      "ts": 1796964239000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Alert_CRC_2026_12_11_th_THAI.pdf"
+    },
+    {
+      "uuid": "9dc07b61-27b4-48c6-924a-ccf21d70ee3e",
+      "title": "Neutral (Maintained) by KGI | Neo Corporate Public Company Limited (NEO) | Research as of 11 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130791-neutral-maintained-kgi-neo",
+      "tickers": [
+        "NEO"
+      ],
+      "symbolId": "121783",
+      "broker": "KGI",
+      "rating": "Neutral (Maintained)",
+      "companyName": "Neo Corporate Public Company Limited",
+      "date": "2026-12-11T11:43:59+07:00",
+      "ts": 1796964239000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_NEO_2026_12_11_en_th.pdf"
+    },
+    {
+      "uuid": "af7f4bb7-3087-4005-ace9-16d2adab5a12",
+      "title": "Outperform (Maintained) by KGI | CENTRAL RETAIL CORPORATION PUBLIC COMPANY LIMITED (CRC) | Research as of 11 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130789-outperform-maintained-kgi-crc",
+      "tickers": [
+        "CRC"
+      ],
+      "symbolId": "95745",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "CENTRAL RETAIL CORPORATION PUBLIC COMPANY LIMITED",
+      "date": "2026-12-11T11:43:15+07:00",
+      "ts": 1796964195000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Alert_CRC_2026_12_11_en_th.pdf"
+    },
+    {
+      "uuid": "3dd4b5db-a93a-4594-8375-e624dbdb7ac4",
+      "title": "BUY by KSS | KASIKORNBANK PUBLIC COMPANY LIMITED (KBANK) | Research as of 11 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/industry-sector/130782-buy-kss-kbank",
+      "tickers": [
+        "KBANK"
+      ],
+      "symbolId": "41",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "KASIKORNBANK PUBLIC COMPANY LIMITED",
+      "date": "2026-12-11T11:38:29+07:00",
+      "ts": 1796963909000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261211_KBANK_CU-(E).pdf"
+    },
+    {
+      "uuid": "2ea38b32-5b9d-4594-a3ab-4cd6d32bc42a",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130774-trinity-quick-win---moring-stock",
+      "tickers": [
+        "BTG",
+        "KTB"
+      ],
+      "symbolId": "2480,422",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-11T11:32:09+07:00",
+      "ts": 1796963529000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs11DEC26-KTB_BTG.pdf"
+    },
+    {
+      "uuid": "7fd1a9f0-dc7e-41d5-bffb-1102bfd35325",
+      "title": "BUY โดย KSS | บริษัท ไพลอน จำกัด (มหาชน) (PYLON) | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130773-buy-kss-pylon",
+      "tickers": [
+        "PYLON"
+      ],
+      "symbolId": "7009",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท ไพลอน จำกัด (มหาชน)",
+      "date": "2026-12-11T11:14:31+07:00",
+      "ts": 1796962471000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261211_PYLON_CU.pdf"
+    },
+    {
+      "uuid": "4e0485d6-0c3b-48c9-83d4-65cdc7fe2e94",
+      "title": "Top Pick โดย SBITO | บริษัท มิลเลนเนียม กรุ๊ป คอร์ปอเรชั่น (เอเชีย) จำกัด (มหาชน) (MGC) | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130762-top-pick-sbito-mgc",
+      "tickers": [
+        "MGC"
+      ],
+      "symbolId": "115693",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัท มิลเลนเนียม กรุ๊ป คอร์ปอเรชั่น (เอเชีย) จำกัด (มหาชน)",
+      "date": "2026-12-11T10:59:57+07:00",
+      "ts": 1796961597000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-111269---MGC.pdf"
+    },
+    {
+      "uuid": "f1d376e7-40a1-47bd-a5f1-272acecdd79d",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130758-trinity-block-trade--moring-stock",
+      "tickers": [
+        "GLOBAL",
+        "KTC"
+      ],
+      "symbolId": "10459,3182",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-12-11T10:59:50+07:00",
+      "ts": 1796961590000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-11DEC26_KTC_GLOBAL.pdf"
+    },
+    {
+      "uuid": "a6a96b92-0667-4076-8a73-7ed34a56ba77",
+      "title": "BUY โดย KSS | ธนาคารกสิกรไทย จำกัด (มหาชน) (KBANK) | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130755-buy-kss-kbank",
+      "tickers": [
+        "KBANK"
+      ],
+      "symbolId": "41",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "ธนาคารกสิกรไทย จำกัด (มหาชน)",
+      "date": "2026-12-11T10:43:40+07:00",
+      "ts": 1796960620000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261211_KBANK_CU.pdf"
+    },
+    {
+      "uuid": "9f3e79b3-0462-450e-90a8-48803a41e754",
+      "title": "Buy (Maintain recommendation) โดย PST | บริษัท เอพี (ไทยแลนด์) จำกัด (มหาชน) (AP) | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130744-buy-maintain-recommendation-pst-ap",
+      "tickers": [
+        "AP"
+      ],
+      "symbolId": "852",
+      "broker": "PST",
+      "rating": "Buy (Maintain recommendation)",
+      "companyName": "บริษัท เอพี (ไทยแลนด์) จำกัด (มหาชน)",
+      "date": "2026-12-11T10:17:45+07:00",
+      "ts": 1796959065000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/AP121126_t.pdf"
+    },
+    {
+      "uuid": "69b325d9-15fd-4fbe-a17e-b018bbcfbd28",
+      "title": "BUY โดย PI | บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน) (ADVANC) | บทวิเคราะห์ประจำวันที่ 11 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130729-buy-pi-advanc",
+      "tickers": [
+        "ADVANC"
+      ],
+      "symbolId": "743",
+      "broker": "PI",
+      "rating": "BUY",
+      "companyName": "บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน)",
+      "date": "2026-12-11T09:27:23+07:00",
+      "ts": 1796956043000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/ADVANC-261211.pdf"
+    },
     {
       "uuid": "50de2166-9ad3-4694-9fca-733e71f9c6ac",
       "title": "BB+ โดย TRIS | บริษัท ยูนิค เอ็นจิเนียริ่ง แอนด์ คอนสตรัคชั่น จำกัด (มหาชน) (UNIQ) | บทวิเคราะห์ประจำวันที่ 9 ธันวาคม 2569",
