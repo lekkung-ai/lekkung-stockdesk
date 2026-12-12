@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-11T21:01:49+07:00",
- "as_of": "2026-12-11",
+ "generated_at": "2026-12-12T09:02:02+07:00",
+ "as_of": "2026-12-12",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 33,
+   "headlines": 31,
    "fetched_now": 0,
    "pending": 0
   },
@@ -14,28 +14,13 @@
   "requests": 4
  },
  "counts": {
-  "board": 14,
+  "board": 13,
   "listing": 12,
   "XW": 2,
   "XR": 2
  },
  "warnings": [],
  "events": [
-  {
-   "id": "BOARD:KGEN:107559201",
-   "kind": "board",
-   "ticker": "KGEN",
-   "date": "2026-11-11",
-   "tags": [
-    "PP"
-   ],
-   "title": "การจัดสรรหุ้นเพิ่มทุนแบบ General Mandate (แก้ไข)",
-   "origin": {
-    "source": "set-news",
-    "news_id": "107559201",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107559201&symbol=KGEN"
-   }
-  },
   {
    "id": "BOARD:III:107653901",
    "kind": "board",
@@ -1149,32 +1134,6 @@
     "take_up_pct": 16.62
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/0566NWS091120261821050260T.pdf"
-  },
-  "107398901": {
-   "status": "ok",
-   "kind": "ro_result",
-   "ticker": "PROEN",
-   "date": "2026-11-06",
-   "data": {
-    "report_date": "2026-11-06",
-    "security": "หุ้นสามัญ",
-    "offered_to": "ผู้ถือหุ้นสามัญทั้งหมด",
-    "ratio": {
-     "a": 4.0,
-     "b": 1.0
-    },
-    "price": 0.84,
-    "subscription": [
-     "2026-10-19",
-     "2026-10-26"
-    ],
-    "allotted": 98142017,
-    "sold": 37515943,
-    "left": 60626074,
-    "proceeds": 31513392.12,
-    "take_up_pct": 38.23
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/1622NWS061120261746551440T.pdf"
   },
   "108306601": {
    "status": "ok",
