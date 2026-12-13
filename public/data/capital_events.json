@@ -1,56 +1,26 @@
 {
- "generated_at": "2026-12-12T21:01:54+07:00",
- "as_of": "2026-12-12",
+ "generated_at": "2026-12-13T09:02:48+07:00",
+ "as_of": "2026-12-13",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 31,
+   "headlines": 28,
    "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
-   "ok": false
+   "ok": true
   },
-  "requests": 3
+  "requests": 4
  },
  "counts": {
-  "board": 13,
-  "listing": 12
+  "board": 11,
+  "listing": 12,
+  "XW": 2,
+  "XR": 2
  },
- "warnings": [
-  "settrade x-calendar failed: HTTP Error 502: Bad Gateway - XR/XW empty this run"
- ],
+ "warnings": [],
  "events": [
-  {
-   "id": "BOARD:III:107653901",
-   "kind": "board",
-   "ticker": "III",
-   "date": "2026-11-12",
-   "tags": [
-    "PP"
-   ],
-   "title": "แจ้งมติที่ประชุมคณะกรรมการบริษัท ครั้งที่ 5/2569 การจำหน่ายหุ้นที่ซื้อคืน การรวมธุรกิจซึ่งเป็นรายการที่เกี่ยวโยงกัน การเพิ่มทุนจดทะเบียน การออกและเสนอขายหุ้นสามัญเพิ่มทุนให้แก่บุคคลในวงจำกัด และการเรียกประชุมวิสามัญผู้ถือหุ้น ครั้งที่ 1/2569",
-   "origin": {
-    "source": "set-news",
-    "news_id": "107653901",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107653901&symbol=III"
-   }
-  },
-  {
-   "id": "BOARD:JAK:107672801",
-   "kind": "board",
-   "ticker": "JAK",
-   "date": "2026-11-12",
-   "tags": [
-    "W"
-   ],
-   "title": "แจ้งมติที่ประชุมคณะกรรมการบริษัทเกี่ยวกับการออกและเสนอขายใบสำคัญแสดงสิทธิ การเพิ่มทุนจดทะเบียน และการกำหนดวันประชุมและระเบียบวาระการประชุมวิสามัญผู้ถือหุ้น ครั้งที่ 1/2569 (แก้ไข)",
-   "origin": {
-    "source": "set-news",
-    "news_id": "107672801",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107672801&symbol=JAK"
-   }
-  },
   {
    "id": "BOARD:B52:107982001",
    "kind": "board",
@@ -640,6 +610,118 @@
     "news_id": "108446701",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108446701&symbol=TURBO",
     "pdf": "https://weblink.set.or.th/dat/news/202612/1890NWS111220260906181460T.pdf"
+   }
+  },
+  {
+   "id": "XW:KGEN:2026-12-15",
+   "kind": "XW",
+   "ticker": "KGEN",
+   "date": "2026-12-15",
+   "record_date": "2026-12-17",
+   "subscription": {
+    "begin": "2027-01-12",
+    "end": "2027-01-18"
+   },
+   "ratio": {
+    "old": 5.0,
+    "new": 1.0,
+    "text": "5 : 1"
+   },
+   "price": 0.05,
+   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
+   "allot_share": 548316763,
+   "shares": {
+    "old": 2741583815,
+    "new": 548316763,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XR:NOBLE:2026-12-29",
+   "kind": "XR",
+   "ticker": "NOBLE",
+   "date": "2026-12-29",
+   "record_date": "2026-12-30",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": 2.29,
+    "new": 1.0,
+    "text": "2.29 : 1"
+   },
+   "price": null,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 597997245,
+   "shares": {
+    "old": 1369413691,
+    "new": 597997245,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XW:JAK:2027-01-07",
+   "kind": "XW",
+   "ticker": "JAK",
+   "date": "2027-01-07",
+   "record_date": "2027-01-08",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": 3.2,
+    "new": 1.0,
+    "text": "3.2 : 1"
+   },
+   "price": null,
+   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
+   "allot_share": 100000000,
+   "shares": {
+    "old": 320000000,
+    "new": 100000000,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XR:VNG:2027-01-20",
+   "kind": "XR",
+   "ticker": "VNG",
+   "date": "2027-01-20",
+   "record_date": "2027-01-21",
+   "subscription": {
+    "begin": "2027-02-08",
+    "end": "2027-02-12"
+   },
+   "ratio": {
+    "old": 10.0,
+    "new": 1.0,
+    "text": "10 : 1"
+   },
+   "price": 1.69,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 173523748,
+   "shares": {
+    "old": 1735237480,
+    "new": 173523748,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
    }
   }
  ],
