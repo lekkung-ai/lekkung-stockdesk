@@ -1,8 +1,38 @@
 {
-  "generated_at": "2026-12-11T18:07:53+07:00",
+  "generated_at": "2026-12-14T09:46:19+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "3c6fde82-f289-4b8e-8cae-3f73f8ae2e8f",
+      "title": "BUY โดย MST | บริษัท เซ็นทรัล รีเทล คอร์ปอเรชั่น จำกัด (มหาชน) (CRC) | บทวิเคราะห์ประจำวันที่ 14 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130830-buy-mst-crc",
+      "tickers": [
+        "CRC"
+      ],
+      "symbolId": "95745",
+      "broker": "MST",
+      "rating": "BUY",
+      "companyName": "บริษัท เซ็นทรัล รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-12-14T09:26:47+07:00",
+      "ts": 1797215207000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261214_CRC_press.pdf"
+    },
+    {
+      "uuid": "f23da4ea-eb3c-4e81-aac6-1bb41f41b408",
+      "title": "BUY by GLOBLEX | THAI OIL PUBLIC COMPANY LIMITED (TOP) | Research as of 11 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/130826-buy-globlex-top",
+      "tickers": [
+        "TOP"
+      ],
+      "symbolId": "5170",
+      "broker": "GLOBLEX",
+      "rating": "BUY",
+      "companyName": "THAI OIL PUBLIC COMPANY LIMITED",
+      "date": "2026-12-11T18:18:49+07:00",
+      "ts": 1796987929000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/research_36791_1_20261211-TOP_U_EN.pdf"
+    },
     {
       "uuid": "41381fc9-5991-41ac-9438-04af14c1a826",
       "title": "BUY by KSS | PYLON PUBLIC COMPANY LIMITED (PYLON) | Research as of 11 December 2026",
