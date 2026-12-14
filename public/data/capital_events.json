@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-13T21:01:58+07:00",
- "as_of": "2026-12-13",
+ "generated_at": "2026-12-14T09:01:46+07:00",
+ "as_of": "2026-12-14",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 28,
+   "headlines": 22,
    "fetched_now": 0,
    "pending": 0
   },
@@ -14,74 +14,13 @@
   "requests": 4
  },
  "counts": {
-  "board": 11,
   "listing": 12,
+  "board": 7,
   "XW": 2,
   "XR": 2
  },
  "warnings": [],
  "events": [
-  {
-   "id": "BOARD:B52:107982001",
-   "kind": "board",
-   "ticker": "B52",
-   "date": "2026-11-13",
-   "tags": [
-    "RO"
-   ],
-   "title": "การลดทุนจดทะเบียน,การเพิ่มทุนจดทะเบียน, การออกและเสนอขายหุ้นเพิ่มทุนให้แก่ผู้ถือหุ้นเดิมตามสัดส่วนการถือหุ้น (Right Offering) และกำหนดวันประชุมวิสามัญผู้ถือหุ้น  (แก้ไข)",
-   "origin": {
-    "source": "set-news",
-    "news_id": "107982001",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107982001&symbol=B52"
-   }
-  },
-  {
-   "id": "BOARD:B52:107902201",
-   "kind": "board",
-   "ticker": "B52",
-   "date": "2026-11-13",
-   "tags": [
-    "RO"
-   ],
-   "title": "การลดทุนจดทะเบียน,การเพิ่มทุนจดทะเบียนของบริษัท การออกและเสนอขายหุ้นเพิ่มทุนให้แก่ผู้ถือหุ้นเดิมตามสัดส่วนการถือหุ้น (Right Offering) และกำหนดวันประชุมวิสามัญผู้ถือหุ้น",
-   "origin": {
-    "source": "set-news",
-    "news_id": "107902201",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107902201&symbol=B52"
-   }
-  },
-  {
-   "id": "BOARD:NOBLE:107975001",
-   "kind": "board",
-   "ticker": "NOBLE",
-   "date": "2026-11-13",
-   "tags": [
-    "RO"
-   ],
-   "title": "การลดทุนจดทะเบียน การเพิ่มทุนจดทะเบียน การออกหุ้นสามัญเพิ่มทุนให้แก่ผู้ถือหุ้นเดิมของบริษัทฯ ตามสัดส่วนการถือหุ้น โดยไม่จัดสรรให้ผู้ถือหุ้นที่จะทำให้บริษัทมีหน้าที่ตามกฎหมายต่างประเทศ และการกำหนดวันประชุมวิสามัญผู้ถือหุ้น ครั้งที่ 1/2569",
-   "origin": {
-    "source": "set-news",
-    "news_id": "107975001",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107975001&symbol=NOBLE"
-   }
-  },
-  {
-   "id": "BOARD:SOLAR:107848101",
-   "kind": "board",
-   "ticker": "SOLAR",
-   "date": "2026-11-13",
-   "tags": [
-    "PP",
-    "CB"
-   ],
-   "title": "แจ้งมติกรรมการเกี่ยวกับการจัดสรรหุ้นเพิ่มทุนแบบมอบอำนาจทั่วไป การแต่งตั้งกรรมการ การปรับโครงสร้างเป็น Holding Company การจัดตั้งบริษัทย่อยเพื่อรับโอนกิจการ (PBT) การออกหุ้นกู้แปลงสภาพ การเพิ่มทุน การก่อหนี้ และการเรียกประชุม EGM 1/2569 (แก้ไข)",
-   "origin": {
-    "source": "set-news",
-    "news_id": "107848101",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=107848101&symbol=SOLAR"
-   }
-  },
   {
    "id": "LIST:IROYAL:2026-11-17:108017201",
    "kind": "listing",
