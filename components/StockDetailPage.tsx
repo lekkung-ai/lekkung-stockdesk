@@ -35,7 +35,7 @@ import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { StrategyPlanCard, ScanHistoryCard, MoneyFlowCard } from './StockInsightCards';
 import type { StockInsights } from '@/lib/stockInsights';
 import { techSummary, fundSummary, VALUE_BAND_PCT, type SummaryLine } from '@/lib/stockSummary';
-import { pendingLabel, type StagePending } from '@/lib/stageConfirm';
+import { pendingLabel, shownStage, type StagePending } from '@/lib/stageConfirm';
 import { StagePendingBadge } from '@/components/StagePendingBadge';
 
 // ── Prop types (all from server component) ─────────────────────────────────
@@ -600,7 +600,7 @@ export default function StockDetailPage({
   }, [generalNewsList, generalNewsPage]);
 
   const hasAnyScan = !!(stageEntry ?? sepaEntry ?? kellEntry ?? combinedEntry);
-  const stage = stageEntry?.Stage ?? combinedEntry?.stage ?? null;
+  const stage = stageEntry?.Stage ?? shownStage(combinedEntry); // stageEntry = Stage ยืนยันแล้ว (page.tsx)
   const rs = combinedEntry?.rs_score ?? null;
   const combo = combinedEntry?.combo_score ?? null;
   const isFinancials = sectorInfo?.sector === 'Financials';

@@ -2,6 +2,7 @@
 // pipeline (data_engine tools/scanner/stage_core.py) เขียนฟิลด์เพิ่มใน market_stage.json / stage_all.json:
 //   Stage_Confirmed · Stage_Pending · Stage_Pending_Days (+ Bar_Count_Confirmed ใน market_stage.json)
 // และ confirmedRuns ใน market_stage_transitions.json
+// combined.json (convert_to_json.py) มีชุดเดียวกันแบบตัวเล็ก: stage (ดิบ) · stage_confirmed · stage_pending · stage_pending_days
 // กติกา: เข้า Accumulation / Bull / S.Bull (และ Recovery จากขาลง) รอ 3 วันทำการ · ตกเป็น Warning / Distribution / Bear ทันที
 // ข้อมูลที่ยังไม่มีฟิลด์ใหม่ → ใช้ Stage ดิบ (Stage / Bar_Count / runs) เหมือนเดิม
 
@@ -14,6 +15,11 @@ export interface StageConfirmFields {
   Stage_Pending?: unknown;
   Stage_Pending_Days?: unknown;
   Bar_Count_Confirmed?: unknown;
+  // combined.json (ตัวเล็ก)
+  stage?: unknown;
+  stage_confirmed?: unknown;
+  stage_pending?: unknown;
+  stage_pending_days?: unknown;
 }
 
 export interface StagePending { stage: string; days: number }
@@ -22,11 +28,13 @@ const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? 
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
 /** มีฟิลด์ Stage ยืนยันในแถวนี้ไหม (ข้อมูลก่อน pipeline ใหม่ = ไม่มี) */
-export const hasConfirmed = (r: StageConfirmFields | null | undefined): boolean => str(r?.Stage_Confirmed) != null;
+export const hasConfirmed = (r: StageConfirmFields | null | undefined): boolean =>
+  (str(r?.Stage_Confirmed) ?? str(r?.stage_confirmed)) != null;
 
-/** Stage ที่หน้าเว็บแสดง / กรอง: ค่ายืนยัน · ไม่มี = ค่าดิบ */
+/** Stage ที่หน้าเว็บแสดง / กรอง: ค่ายืนยัน · ไม่มี = ค่าดิบ
+ *  ใช้ได้ทั้งแถว market_stage / stage_all (Stage_Confirmed / Stage) และแถว combined.json (stage_confirmed / stage) */
 export function shownStage(r: StageConfirmFields | null | undefined): string | null {
-  return str(r?.Stage_Confirmed) ?? str(r?.Stage);
+  return str(r?.Stage_Confirmed) ?? str(r?.stage_confirmed) ?? str(r?.Stage) ?? str(r?.stage);
 }
 
 /** จำนวนวันใน Stage ที่แสดง: Bar_Count_Confirmed เมื่อใช้ค่ายืนยัน · ไม่งั้น Bar_Count เดิม */
@@ -36,8 +44,8 @@ export function shownDays(r: StageConfirmFields | null | undefined): number | nu
 
 /** Stage ที่กำลังรอยืนยัน + วันที่รอมาแล้ว · ไม่มี = null */
 export function pendingOf(r: StageConfirmFields | null | undefined): StagePending | null {
-  const stage = str(r?.Stage_Pending);
-  const days = num(r?.Stage_Pending_Days);
+  const stage = str(r?.Stage_Pending) ?? str(r?.stage_pending);
+  const days = num(r?.Stage_Pending_Days) ?? num(r?.stage_pending_days);
   return stage && days != null && days > 0 ? { stage, days } : null;
 }
 

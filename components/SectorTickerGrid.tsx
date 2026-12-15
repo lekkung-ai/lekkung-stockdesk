@@ -6,7 +6,7 @@ import NewListingBadge from '@/components/NewListingBadge';
 import type { ScanEntry } from '@/lib/scanData';
 import rsRaw from '@/data/scans/rs_ranking.json';
 import stageRaw from '@/data/scans/stage_all.json';
-import { shownStageMap } from '@/lib/stageConfirm';
+import { shownStage, shownStageMap } from '@/lib/stageConfirm';
 import { tvPriceNote } from '@/lib/priceSource';
 
 type LivePrice = { price: number; changePercent: number };
@@ -263,7 +263,7 @@ export default function SectorTickerGrid({
               sub.tickers.map(({ ticker, scan }) => {
                 const live = priceMap[ticker];
                 const rs = scan?.rs_score ?? rsMap.get(ticker) ?? null;
-                const stage = stageAllConfirmed.get(ticker) ?? scan?.stage ?? stageAllMap.get(ticker) ?? null;
+                const stage = stageAllConfirmed.get(ticker) ?? shownStage(scan) ?? stageAllMap.get(ticker) ?? null;
                 const isLeader = rs !== null && rs >= 80 && (stage === 'S.Bull' || stage === 'Bull');
 
                 return (

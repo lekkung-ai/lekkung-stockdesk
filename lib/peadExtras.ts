@@ -6,6 +6,7 @@
 // ⚡ / PEAD / bucket rules stay in earningsMetrics.ts.
 
 import { PEAD_MIN_ADTV_MB } from './earningsMetrics';
+import { shownStage, type StageConfirmFields } from './stageConfirm';
 
 export interface PeadExtra {
   /** market_stage.json Stage (S.Bull, Bull, ...) */
@@ -68,7 +69,7 @@ export function buildPeadExtras(tickers: string[], src: PeadSources): Record<str
     const e: PeadExtra = {};
     const m = ms.get(t);
     if (m) {
-      const stage = str(m.Stage);
+      const stage = shownStage(m as StageConfirmFields); // Stage ยืนยัน (แบบ D) · ไม่มีฟิลด์ = ดิบ
       const adtv = num(m['ADTV(MB)']);
       if (stage) e.stage = stage;
       if (adtv != null) e.adtv = adtv;

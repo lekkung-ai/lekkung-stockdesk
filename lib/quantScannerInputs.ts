@@ -6,7 +6,7 @@ import { parseStock } from './rs7';
 import { parseRs7Events } from './rcEvents';
 import { measuredSpan } from './reportCardMeta';
 import type { QsInputs, StrategyKey } from './quantScanner';
-import { shownStageMap } from './stageConfirm';
+import { shownStage, shownStageMap } from './stageConfirm';
 
 type Obj = Record<string, unknown>;
 export const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -47,7 +47,7 @@ export function inputsFromRaw(
   const base = rowsOf(raw.combined).flatMap(r => {
     const ticker = str(r.ticker);
     if (!ticker) return [];
-    return [{ ticker, price: num(r.price), stage: confirmed.get(ticker) ?? str(r.stage), rs: num(r.rs_score), isFund: r.Is_Fund === true || meta.isFund(ticker) }];
+    return [{ ticker, price: num(r.price), stage: confirmed.get(ticker) ?? shownStage(r), rs: num(r.rs_score), isFund: r.Is_Fund === true || meta.isFund(ticker) }];
   });
   const adtv: Record<string, number> = {};
   for (const r of rowsOf(raw.marketStage)) {

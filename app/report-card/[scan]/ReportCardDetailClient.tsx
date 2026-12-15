@@ -33,6 +33,8 @@ import {
   SetupEntry,
   SetupSummary,
   beYear,
+  entryStageOf,
+  stageTableOf,
   fmtInt,
   fmtPct,
   fmtShortDate,
@@ -172,13 +174,14 @@ function ExitTag({ s }: { s: SetupEntry }) {
 /* ---------- sections ---------- */
 
 function StageTable({ sum }: { sum: SetupSummary }) {
-  const rows = sum.by_stage;
+  const { rows, confirmed } = stageTableOf(sum);
   if (!rows || rows.length === 0) return null;
   const mx = Math.max(1, ...rows.map(r => Math.abs(r.avg_return_pct ?? 0)));
   return (
     <div className={`${CARD} p-5`}>
       <SectionTitle kind="setup">ผลแยกตาม stage ของหุ้นตอนเข้าซื้อ</SectionTitle>
       <p className={`${TS.body} text-white/45 mt-0.5`}>Market Stage ของหุ้นตัวนั้นในวันเข้าซื้อ เรียงตามลำดับ stage</p>
+      {confirmed && <p className={`${TS.body} text-white/45`} data-testid="rc-stage-confirmed-note">Stage ตอนเข้า = Stage ยืนยัน (ขาขึ้นต้องติดกัน 3 วันทำการ · ตกเปลี่ยนทันที)</p>}
       <div className="overflow-x-auto mt-3">
         <table className="w-full text-left min-w-[460px]">
           <thead>
@@ -406,7 +409,7 @@ function SetupTables({ setups }: { setups: SetupEntry[] }) {
   };
   const onHeaderSort = (key: SortKey) => setSort(nextSort(sort, key));
 
-  const showStage = setups.some(s => s.stage_at_entry != null);
+  const showStage = setups.some(s => entryStageOf(s) != null);
 
   const tickerTotal = useMemo(() => {
     const c: Record<string, number> = {};
@@ -477,8 +480,8 @@ function SetupTables({ setups }: { setups: SetupEntry[] }) {
           <Td right mono className="text-white/55">{fmtPct(s.mae_pct)}</Td>
           {showStage && (
             <Td>
-              {s.stage_at_entry ? (
-                <span className={`px-1.5 py-0.5 rounded ${TS.caption} whitespace-nowrap ${stageCls(s.stage_at_entry === 'ไม่มีข้อมูล' ? null : s.stage_at_entry)}`}>{s.stage_at_entry}</span>
+              {entryStageOf(s) ? (
+                <span className={`px-1.5 py-0.5 rounded ${TS.caption} whitespace-nowrap ${stageCls(entryStageOf(s) === 'ไม่มีข้อมูล' ? null : entryStageOf(s))}`}>{entryStageOf(s)}</span>
               ) : (
                 <span className="text-white/20">—</span>
               )}
@@ -613,7 +616,7 @@ export default function ReportCardDetailClient({
   const hasHist = Array.isArray(sum.hist) && Array.isArray(sum.hist_labels) && sum.hist.length === sum.hist_labels.length && sum.hist.some(c => c > 0);
   const hasScatter = Array.isArray(sum.scatter) && sum.scatter.length > 0;
   const hasMonthly = Array.isArray(sum.monthly) && sum.monthly.length > 0;
-  const hasStage = Array.isArray(sum.by_stage) && sum.by_stage.length > 0;
+  const hasStage = (stageTableOf(sum).rows?.length ?? 0) > 0;
 
   return (
     <div className="p-4 md:p-6 space-y-5">

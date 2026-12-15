@@ -10,6 +10,7 @@ import { heatTextColor } from '@/lib/heatColor';
 import { compareValuesNullLast } from '@/lib/fundFilter';
 import { tvPriceNote } from '@/lib/priceSource';
 import { stageCls, Td, TableWrap, SortableTh, type SortConfig } from '@/components/StrategyTable';
+import { shownStage } from '@/lib/stageConfirm';
 
 // กองทุน & REIT — ทุกตัวใน sector_map subsector "Property Fund & REITs" ที่ TradingView ยังมีราคา
 // (sectorData.listedFundTickers — รายการเดียวกับกลุ่มบน heatmap /sector และลิงก์บน /sector/property)
@@ -93,7 +94,7 @@ function FundsContent() {
       price,
       chg: num(quotes[t]?.chg),
       mcap: mcap != null ? mcap / 1e6 : null,
-      stage: scan?.stage ?? null,
+      stage: shownStage(scan),
       adtv: num(adtvMap.get(t)),
       dy: num(yields[t]),
       fromHigh: price != null && high != null && high > 0 ? ((price - high) / high) * 100 : null,

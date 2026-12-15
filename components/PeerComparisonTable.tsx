@@ -7,6 +7,7 @@ import rawCombined from '@/data/scans/combined.json';
 import rawWeinstein from '@/data/scans/weinstein.json';
 import { useLivePrices } from '@/lib/useLivePrices';
 import { livePriceTitle } from '@/lib/priceSource';
+import { shownStage } from '@/lib/stageConfirm';
 
 // All columns come from data already loaded elsewhere in the app (sector_map,
 // combined, weinstein scan JSONs) plus the same live-price hook used on the
@@ -129,7 +130,7 @@ export default function PeerComparisonTable({
         price,
         change1d: changePctMap[t] ?? null,
         rs: c?.rs_score ?? null,
-        stage: c?.stage ?? null,
+        stage: shownStage(c),
         dist52wh,
         pe: w?.PE_Ratio ?? null,
         roe: w?.ROE != null ? w.ROE * 100 : null,

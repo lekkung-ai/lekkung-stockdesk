@@ -3,7 +3,7 @@
 // Column headers and the "เรียงตาม" dropdown both read/write it (no second state).
 // Old links keep working: sort=latest|best|worst|giveback (dir optional).
 
-import type { SetupEntry } from '@/lib/reportCard';
+import { entryStageOf, type SetupEntry } from './reportCard';
 
 export type SortKey =
   | 'ticker' | 'entry' | 'exit' | 'hold' | 'ret' | 'mfe' | 'mae' | 'stage' | 'reason' | 'giveback';
@@ -95,8 +95,9 @@ function valueOf(s: SetupEntry, key: SortKey): Val {
     case 'giveback':
       return Number.isFinite(s.mfe_pct as number) ? (s.mfe_pct as number) - s.return_pct : null;
     case 'stage': {
-      if (s.stage_at_entry == null) return null;
-      const i = STAGE_ORDER.indexOf(s.stage_at_entry);
+      const st = entryStageOf(s);
+      if (st == null) return null;
+      const i = STAGE_ORDER.indexOf(st);
       return i === -1 ? STAGE_ORDER.length - 1 : i;
     }
     case 'reason': {

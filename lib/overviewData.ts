@@ -99,6 +99,8 @@ export interface OverviewData {
   leaders: OvLeaders | null;
   /** Δ เทียบวันทำการก่อนหน้า · ไม่มีค่า = null */
   scannerDelta: Partial<Record<ScannerKey, number | null>>;
+  /** จำนวนวันนี้ (scanner_delta[key][0]) · stage2 = Stage ยืนยัน (build_overview) · ไม่มีค่า = null */
+  scannerCount: Partial<Record<ScannerKey, number | null>>;
 }
 
 // ── ตัวช่วยอ่านค่าแบบปลอดภัย
@@ -230,12 +232,14 @@ const SCANNER_KEYS: ScannerKey[] = ['sepa', 'kell', 'breakout', 'dual', 'stage2'
 export function readOverview(raw: unknown): OverviewData {
   const o = obj(raw);
   const delta: Partial<Record<ScannerKey, number | null>> = {};
+  const count: Partial<Record<ScannerKey, number | null>> = {};
   const sd = obj(o?.scanner_delta);
   for (const k of SCANNER_KEYS) {
     const v = arr(sd?.[k]);
+    count[k] = num(v[0]);
     delta[k] = num(v[1]);
   }
-  if (!o) return { asOf: null, light: null, volume: null, groups: null, leaders: null, scannerDelta: delta };
+  if (!o) return { asOf: null, light: null, volume: null, groups: null, leaders: null, scannerDelta: delta, scannerCount: count };
   return {
     asOf: str(o.as_of),
     light: readLight(o.light),
@@ -243,6 +247,7 @@ export function readOverview(raw: unknown): OverviewData {
     groups: readGroups(o.groups),
     leaders: readLeaders(o.leaders),
     scannerDelta: delta,
+    scannerCount: count,
   };
 }
 

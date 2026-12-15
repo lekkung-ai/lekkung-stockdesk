@@ -4,13 +4,28 @@
 import fs from 'fs';
 import path from 'path';
 import { parseRs7, type Rs7Data } from '@/lib/rs7';
+import { shownStageMap } from '@/lib/stageConfirm';
 
 const FILE = path.join(process.cwd(), 'data', 'scans', 'rs7.json');
 
-export function loadRs7(): Rs7Data | null {
+/** Stage ที่แสดง = Stage ยืนยันจาก market_stage.json (แบบ D) · ไม่มีไฟล์ / ไม่มีฟิลด์ → ค่าใน rs7.json (ดิบ) เหมือนเดิม */
+function confirmedStages(): Map<string, string> {
   try {
-    return parseRs7(JSON.parse(fs.readFileSync(FILE, 'utf-8')) as unknown);
+    const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'scans', 'market_stage.json'), 'utf-8')) as unknown;
+    return shownStageMap(raw, { confirmedOnly: true });
+  } catch {
+    return new Map();
+  }
+}
+
+export function loadRs7(): Rs7Data | null {
+  let data: Rs7Data | null;
+  try {
+    data = parseRs7(JSON.parse(fs.readFileSync(FILE, 'utf-8')) as unknown);
   } catch {
     return null;
   }
+  if (!data) return null;
+  const conf = confirmedStages();
+  return { ...data, stocks: data.stocks.map(s => ({ ...s, stage: conf.get(s.ticker) ?? s.stage })) };
 }

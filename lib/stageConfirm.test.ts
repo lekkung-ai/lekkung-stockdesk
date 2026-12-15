@@ -21,6 +21,17 @@ describe('stageConfirm', () => {
     expect(pendingLabel(p!)).toBe('รอยืนยัน Bull 2/3');
     expect(pendingOf({ ...conf, Stage_Pending: null, Stage_Pending_Days: null })).toBeNull();
   });
+  it('แถว combined.json (ตัวเล็ก): ยืนยันก่อน · ไม่มีค่ายืนยัน = stage ดิบ', () => {
+    const or = { ticker: 'OR', stage: 'S.Bull', stage_confirmed: 'Warning', stage_pending: 'S.Bull', stage_pending_days: 1 };
+    expect(shownStage(or)).toBe('Warning');
+    expect(pendingOf(or)).toEqual({ stage: 'S.Bull', days: 1 });
+    const old = { ticker: 'OLD', stage: 'Bull' };
+    const nul = { ticker: 'NUL', stage: 'Bull', stage_confirmed: null };
+    const none = { ticker: 'NONE', stage: null };
+    expect(shownStage(old)).toBe('Bull');
+    expect(shownStage(nul)).toBe('Bull');
+    expect(shownStage(none)).toBeNull();
+  });
   it('map: confirmedOnly ข้ามแถวที่ไม่มีฟิลด์', () => {
     const rows = [conf, { Ticker: 'BBB', Stage: 'Bear' }];
     expect([...shownStageMap(rows)]).toEqual([['AAA', 'Warning'], ['BBB', 'Bear']]);

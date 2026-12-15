@@ -144,7 +144,9 @@ export function setupsForTicker(scans: RawReportCardScans | null | undefined, ti
       const row = toSetupRow(scan, s);
       if (!row) continue;
       if (row.status === 'open') {
-        open.push({ ...row, stageAtEntry: typeof s.stage_at_entry === 'string' ? s.stage_at_entry : null });
+        // Stage ยืนยันตอนเข้า (คู่กับ by_stage_confirmed ที่ stockInsightsData ส่งมา) · ไฟล์เก่า = ค่าดิบ
+        const st = typeof s.stage_at_entry_confirmed === 'string' ? s.stage_at_entry_confirmed : s.stage_at_entry;
+        open.push({ ...row, stageAtEntry: typeof st === 'string' ? st : null });
       } else {
         const exit = typeof s.exit_date === 'string' ? s.exit_date : row.entryDate;
         if (!lastClosed || exit > lastClosed.exit) lastClosed = { row, exit };

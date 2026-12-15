@@ -13,15 +13,17 @@ import { scanData } from '@/lib/scanData';
 import { sparklineMap } from '@/lib/sparklineData';
 import marketStageRaw from '@/data/scans/market_stage.json';
 import rawWeinstein from '@/data/scans/weinstein.json';
+import { shownStage } from '@/lib/stageConfirm';
 
 type Market = 'set' | 'mai';
 type VolMode = 'volume' | 'value';
 type RankingType = 'topGainer' | 'topLoser' | 'mostActiveValue' | 'mostActiveVolume';
 
 // market_stage.json uses "Ticker" (capital T) and "Stage" (capital S)
+// Stage ยืนยัน (แบบ D) ก่อน · ไม่มีฟิลด์ = ค่าดิบ (shownStage)
 const stageMap = new Map(
   (marketStageRaw as Array<{ Ticker: string; Stage: string }>)
-    .map(e => [e.Ticker.toUpperCase(), e.Stage])
+    .map(e => [e.Ticker.toUpperCase(), shownStage(e) ?? e.Stage])
 );
 
 // Build combined.json lookup — normalize keys to uppercase to be safe
@@ -107,7 +109,7 @@ const STAGE: Record<string, { color: string; bg: string }> = {
 function SignalBadges({ sym }: { sym: string }) {
   const key = sym.toUpperCase();
   const e = sigMap.get(key);
-  const resolvedStage = (e?.stage) || stageMap.get(key) || '';
+  const resolvedStage = shownStage(e) || stageMap.get(key) || '';
   const stageStyle = resolvedStage ? STAGE[resolvedStage] : null;
 
   if (!e && !resolvedStage) {

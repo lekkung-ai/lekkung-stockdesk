@@ -18,6 +18,7 @@ import OverviewTabs from '@/components/OverviewTabs';
 import { getNewSepaTickers } from '@/lib/newSepaTickers';
 import { bangkokDateKey } from '@/lib/utils';
 import { readJsonFile } from '@/lib/quantScannerFiles';
+import { shownStage } from '@/lib/stageConfirm';
 
 interface StageEntry {
   Ticker: string;
@@ -90,7 +91,8 @@ export default function OverviewPage() {
   const kellCount = rawKell.length;
   const breakoutCount = rawBreakout.length;
   const dualPass = combinedData.filter(s => s.sepa && s.kell).length;
-  const stage2Count = stageData.filter(s => s.Stage === 'S.Bull' || s.Stage === 'Bull').length;
+  // Stage 2 = Stage ยืนยัน (แบบ D) นับใน data_engine build_overview → overview.json · หน้าเว็บไม่นับเอง · ไม่มีค่า = "—"
+  const stage2Count = OV.scannerCount.stage2 ?? null;
 
   // ── NEW badge (Phase 5) — SEPA passers today that weren't in the most
   // recent saved history snapshot. Empty set (no crash) if there's no prior
@@ -111,7 +113,8 @@ export default function OverviewPage() {
   // ── Stage Distribution ────────────────────────────────────────────────
   const stageCounts: Record<string, number> = {};
   for (const s of stageData) {
-    stageCounts[s.Stage] = (stageCounts[s.Stage] ?? 0) + 1;
+    const st = shownStage(s) ?? s.Stage; // Stage ยืนยัน (แบบ D) · ไม่มีฟิลด์ = ดิบ
+    stageCounts[st] = (stageCounts[st] ?? 0) + 1;
   }
   const stageSegments = STAGE_ORDER.filter(st => (stageCounts[st] ?? 0) > 0).map(st => ({
     stage: st,
@@ -244,7 +247,7 @@ export default function OverviewPage() {
             >
               <span className="flex flex-col items-start">
                 <span className="text-[22px] font-bold tabular-nums leading-none" style={{ color: sig.color }}>
-                  {sig.count}
+                  {sig.count ?? '—'}
                 </span>
                 {OV.scannerDelta[sig.key] != null && (
                   <span

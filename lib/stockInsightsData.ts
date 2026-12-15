@@ -83,7 +83,7 @@ const reportCard = () => loadFile('report_card.json', raw => {
     out[k] = {
       byLight: readLightTable(v?.by_light),
       byTicker,
-      summary: sum ? { n_closed: sum.n_closed, win_rate_pct: sum.win_rate_pct, avg_return_pct: sum.avg_return_pct, avg_mfe_pct: sum.avg_mfe_pct, by_stage: sum.by_stage, scan_range: v?.scan_range } : undefined,
+      summary: sum ? { n_closed: sum.n_closed, win_rate_pct: sum.win_rate_pct, avg_return_pct: sum.avg_return_pct, avg_mfe_pct: sum.avg_mfe_pct, by_stage: sum.by_stage_confirmed ?? sum.by_stage, scan_range: v?.scan_range } : undefined,
     };
   }
   return out;

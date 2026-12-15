@@ -12,6 +12,7 @@ import { heatTextColor } from '@/lib/heatColor';
 import { fmtSignedPct, vsFutures, type S50FuturesQuote } from '@/lib/s50Futures';
 import marketStageRaw from '@/data/scans/market_stage.json';
 import { TS } from '@/lib/typeScale';
+import { shownStage } from '@/lib/stageConfirm';
 
 interface Item {
   symbol: string;
@@ -309,7 +310,7 @@ export default function IndexConstituents({ index }: { index: string }) {
           item,
           scan,
           sector: getSectorForTicker(key)?.sector ?? item.sectorCode ?? '',
-          stage: scan?.stage || ms?.Stage || null,
+          stage: shownStage(scan) || shownStage(ms) || null,
           adtv: typeof ms?.['ADTV(MB)'] === 'number' ? ms['ADTV(MB)'] : null,
           vsS50f: vsFutures(tvChg?.[key], s50f?.chg),
         };

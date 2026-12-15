@@ -73,6 +73,8 @@ export interface SetupEntry {
   price_path?: number[];
   status: 'open' | 'closed';
   stage_at_entry?: string | null;
+  /** Stage ยืนยัน (แบบ D · confirmedRuns) ตอนเข้า · เพิ่ม 2026-12-17 · ไฟล์เก่าไม่มี → ใช้ stage_at_entry */
+  stage_at_entry_confirmed?: string | null;
   exit_reason?: ExitReason;
   // added 2026-11-13 (scripts/scan_setups.py: a setup ends after 5 scan days out)
   days_out?: number; // open: scan days since the last hit (0 = in the scan today); closed: 5
@@ -138,6 +140,8 @@ export interface SetupSummary {
   hist?: number[] | null;
   hist_labels?: string[];
   by_stage?: StageRow[] | null;
+  /** by_stage แต่แยกตาม stage_at_entry_confirmed (Stage ยืนยัน) · ไฟล์เก่าไม่มี */
+  by_stage_confirmed?: StageRow[] | null;
   monthly?: MonthRow[] | null;
   scatter?: [number, number][] | null;
   scatter_sampled?: boolean;
@@ -260,4 +264,15 @@ export function formatGenerated(iso: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso);
   if (!m) return iso;
   return `${parseInt(m[3], 10)} ${SHORT_MONTHS[parseInt(m[2], 10) - 1]} ${parseInt(m[1], 10) + 543} ${m[4]}:${m[5]} น.`;
+}
+
+// ── Stage ตอนเข้า: Stage ยืนยัน (แบบ D) ก่อน · ไฟล์ก่อนสแกน 17 ธ.ค. ไม่มีฟิลด์ใหม่ → ค่าดิบเดิม
+export function entryStageOf(s: Pick<SetupEntry, 'stage_at_entry' | 'stage_at_entry_confirmed'>): string | null {
+  return s.stage_at_entry_confirmed ?? s.stage_at_entry ?? null;
+}
+
+/** ตารางผลแยกตาม Stage ตอนเข้า: by_stage_confirmed ถ้ามี (confirmed = true) · ไม่งั้น by_stage ดิบ */
+export function stageTableOf(sum: Pick<SetupSummary, 'by_stage' | 'by_stage_confirmed'>): { rows: StageRow[] | null; confirmed: boolean } {
+  if (Array.isArray(sum.by_stage_confirmed) && sum.by_stage_confirmed.length > 0) return { rows: sum.by_stage_confirmed, confirmed: true };
+  return { rows: Array.isArray(sum.by_stage) ? sum.by_stage : null, confirmed: false };
 }

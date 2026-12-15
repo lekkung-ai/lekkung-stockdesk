@@ -12,11 +12,12 @@ import {
 import { scanData } from '@/lib/scanData';
 import { lekkungDaytradeData } from '@/lib/lekkungDaytradeData';
 import { fundTickers } from '@/lib/sectorData';
+import { shownStage } from '@/lib/stageConfirm';
 
 const COUNTS = {
   sepa: scanData.filter(s => s.sepa).length,
   kell: scanData.filter(s => s.kell).length,
-  uptrend: scanData.filter(s => s.stage === 'Bull' || s.stage === 'S.Bull').length,
+  uptrend: scanData.filter(s => { const st = shownStage(s); return st === 'Bull' || st === 'S.Bull'; }).length,
   breakout: scanData.filter(s => s.breakout).length,
   lekkung: scanData.filter(s => s.lekkung).length,
   oneil: scanData.filter(s => s.oneil).length,
