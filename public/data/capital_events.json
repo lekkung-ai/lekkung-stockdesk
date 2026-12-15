@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-14T21:02:08+07:00",
- "as_of": "2026-12-14",
+ "generated_at": "2026-12-15T09:02:02+07:00",
+ "as_of": "2026-12-15",
  "schema_version": 1,
  "sources": {
   "set_news": {
@@ -1017,32 +1017,6 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/1622NWS101120260800023590T.pdf"
-  },
-  "107434001": {
-   "status": "ok",
-   "kind": "ro_result",
-   "ticker": "STPI",
-   "date": "2026-11-09",
-   "data": {
-    "report_date": "2026-11-09",
-    "security": "หุ้นสามัญ",
-    "offered_to": "ผู้ถือหุ้นสามัญทั้งหมด",
-    "ratio": {
-     "a": 11.0,
-     "b": 1.0
-    },
-    "price": 5.55,
-    "subscription": [
-     "2026-10-29",
-     "2026-11-04"
-    ],
-    "allotted": 164752035,
-    "sold": 27374050,
-    "left": 137377985,
-    "proceeds": 151925977.5,
-    "take_up_pct": 16.62
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/0566NWS091120261821050260T.pdf"
   },
   "108306601": {
    "status": "ok",
