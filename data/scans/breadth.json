@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:05:35+07:00",
+  "generated_at": "2026-12-15T18:05:32+07:00",
   "universe": {
     "count": 887,
     "min_history_days": 252,
@@ -22,26 +22,17 @@
   "market_stage": {
     "stage": "Under Pressure",
     "dd_count_25d": 5,
-    "pct_above_ma50_today": 30.6,
+    "pct_above_ma50_today": 29.66,
     "rule": "stage = 'Correction' ถ้า dd_count_25d >= 6; 'Under Pressure' ถ้า dd_count_25d >= 4 หรือ pct_above_ma50 วันล่าสุด < 35%; มิฉะนั้น 'Uptrend'. เกณฑ์นี้เป็นการตีความของทีมเรา ปรับได้ที่ config.py (MARKET_STAGE_DD_CORRECTION / MARKET_STAGE_DD_PRESSURE / MARKET_STAGE_MA50_PRESSURE_PCT)"
   },
   "set_index": [
-    {
-      "date": "2026-06-18",
-      "open": 1587.83,
-      "high": 1596.44,
-      "low": 1583.24,
-      "close": 1585.06,
-      "volume": 62331961773,
-      "marker": null
-    },
     {
       "date": "2026-06-19",
       "open": 1591.72,
       "high": 1592.34,
       "low": 1570.1,
       "close": 1572.5,
-      "volume": 63785667512,
+      "volume": 63785667562,
       "marker": "DD"
     },
     {
@@ -50,7 +41,7 @@
       "high": 1580.86,
       "low": 1568.05,
       "close": 1574.13,
-      "volume": 62446560619,
+      "volume": 62446560628,
       "marker": null
     },
     {
@@ -59,7 +50,7 @@
       "high": 1569.78,
       "low": 1538.69,
       "close": 1540.9,
-      "volume": 106832880294,
+      "volume": 106832880292,
       "marker": "DD"
     },
     {
@@ -68,7 +59,7 @@
       "high": 1553.35,
       "low": 1536.37,
       "close": 1548.22,
-      "volume": 52650081274,
+      "volume": 52650081300,
       "marker": null
     },
     {
@@ -77,7 +68,7 @@
       "high": 1567.47,
       "low": 1554.51,
       "close": 1558.55,
-      "volume": 77401240236,
+      "volume": 77401240927,
       "marker": null
     },
     {
@@ -86,7 +77,7 @@
       "high": 1549.82,
       "low": 1537.96,
       "close": 1542.34,
-      "volume": 60355512666,
+      "volume": 60355512654,
       "marker": null
     },
     {
@@ -95,7 +86,7 @@
       "high": 1577.81,
       "low": 1550.14,
       "close": 1577.81,
-      "volume": 65276868966,
+      "volume": 65276868997,
       "marker": "FTD"
     },
     {
@@ -104,7 +95,7 @@
       "high": 1595.23,
       "low": 1576.0,
       "close": 1591.24,
-      "volume": 85852729261,
+      "volume": 85852729257,
       "marker": null
     },
     {
@@ -113,7 +104,7 @@
       "high": 1600.98,
       "low": 1587.88,
       "close": 1588.23,
-      "volume": 59347458138,
+      "volume": 59347458083,
       "marker": null
     },
     {
@@ -122,7 +113,7 @@
       "high": 1596.33,
       "low": 1583.28,
       "close": 1593.56,
-      "volume": 83088476030,
+      "volume": 83088476018,
       "marker": null
     },
     {
@@ -131,7 +122,7 @@
       "high": 1621.19,
       "low": 1598.3,
       "close": 1611.28,
-      "volume": 68183194949,
+      "volume": 68183194947,
       "marker": null
     },
     {
@@ -140,7 +131,7 @@
       "high": 1620.47,
       "low": 1605.09,
       "close": 1616.88,
-      "volume": 58226766937,
+      "volume": 58226766933,
       "marker": null
     },
     {
@@ -149,7 +140,7 @@
       "high": 1613.72,
       "low": 1594.69,
       "close": 1604.13,
-      "volume": 74382242262,
+      "volume": 74382242266,
       "marker": "DD"
     },
     {
@@ -167,7 +158,7 @@
       "high": 1609.96,
       "low": 1586.03,
       "close": 1608.3,
-      "volume": 71739973167,
+      "volume": 71739973168,
       "marker": null
     },
     {
@@ -176,7 +167,7 @@
       "high": 1621.55,
       "low": 1612.12,
       "close": 1621.55,
-      "volume": 66650023166,
+      "volume": 66650023279,
       "marker": null
     },
     {
@@ -185,7 +176,7 @@
       "high": 1630.66,
       "low": 1613.6,
       "close": 1627.9,
-      "volume": 64638899642,
+      "volume": 64638899650,
       "marker": null
     },
     {
@@ -194,7 +185,7 @@
       "high": 1629.68,
       "low": 1606.27,
       "close": 1626.03,
-      "volume": 72825412047,
+      "volume": 72825412164,
       "marker": null
     },
     {
@@ -203,7 +194,7 @@
       "high": 1642.14,
       "low": 1627.19,
       "close": 1630.21,
-      "volume": 75290918484,
+      "volume": 75290918582,
       "marker": null
     },
     {
@@ -212,7 +203,7 @@
       "high": 1639.65,
       "low": 1629.34,
       "close": 1635.29,
-      "volume": 66374651306,
+      "volume": 66374651440,
       "marker": null
     },
     {
@@ -221,7 +212,7 @@
       "high": 1639.87,
       "low": 1628.6,
       "close": 1639.04,
-      "volume": 80261942604,
+      "volume": 80261942609,
       "marker": null
     },
     {
@@ -230,7 +221,7 @@
       "high": 1646.0,
       "low": 1630.65,
       "close": 1646.0,
-      "volume": 84721960510,
+      "volume": 84721960487,
       "marker": null
     },
     {
@@ -239,7 +230,7 @@
       "high": 1657.55,
       "low": 1642.28,
       "close": 1652.97,
-      "volume": 84146224785,
+      "volume": 84146224713,
       "marker": null
     },
     {
@@ -248,7 +239,7 @@
       "high": 1655.74,
       "low": 1632.0,
       "close": 1639.34,
-      "volume": 101956528938,
+      "volume": 101956529020,
       "marker": "DD"
     },
     {
@@ -257,7 +248,7 @@
       "high": 1648.63,
       "low": 1634.71,
       "close": 1641.03,
-      "volume": 78761318570,
+      "volume": 78761318476,
       "marker": null
     },
     {
@@ -266,7 +257,7 @@
       "high": 1645.74,
       "low": 1622.59,
       "close": 1644.39,
-      "volume": 78256003867,
+      "volume": 78256003820,
       "marker": null
     },
     {
@@ -275,7 +266,7 @@
       "high": 1635.87,
       "low": 1622.64,
       "close": 1624.47,
-      "volume": 76680729393,
+      "volume": 76680729387,
       "marker": null
     },
     {
@@ -284,7 +275,7 @@
       "high": 1616.06,
       "low": 1587.29,
       "close": 1598.11,
-      "volume": 94188037616,
+      "volume": 94188038154,
       "marker": "DD"
     },
     {
@@ -293,7 +284,7 @@
       "high": 1628.96,
       "low": 1610.59,
       "close": 1623.64,
-      "volume": 80031147023,
+      "volume": 80031147039,
       "marker": null
     },
     {
@@ -302,7 +293,7 @@
       "high": 1628.49,
       "low": 1610.63,
       "close": 1621.9,
-      "volume": 65887964767,
+      "volume": 65887964766,
       "marker": null
     },
     {
@@ -311,7 +302,7 @@
       "high": 1631.58,
       "low": 1616.56,
       "close": 1617.13,
-      "volume": 69442285210,
+      "volume": 69442285380,
       "marker": "DD"
     },
     {
@@ -320,7 +311,7 @@
       "high": 1629.69,
       "low": 1606.44,
       "close": 1609.78,
-      "volume": 76976804907,
+      "volume": 76976804920,
       "marker": "DD"
     },
     {
@@ -329,7 +320,7 @@
       "high": 1627.61,
       "low": 1607.51,
       "close": 1614.64,
-      "volume": 76037039421,
+      "volume": 76037039409,
       "marker": null
     },
     {
@@ -338,7 +329,7 @@
       "high": 1617.77,
       "low": 1607.45,
       "close": 1612.0,
-      "volume": 57589737280,
+      "volume": 57589737332,
       "marker": null
     },
     {
@@ -347,7 +338,7 @@
       "high": 1630.73,
       "low": 1621.18,
       "close": 1624.36,
-      "volume": 55490146525,
+      "volume": 55490146532,
       "marker": null
     },
     {
@@ -356,7 +347,7 @@
       "high": 1628.67,
       "low": 1610.41,
       "close": 1612.62,
-      "volume": 60665320943,
+      "volume": 60665321041,
       "marker": "DD"
     },
     {
@@ -365,7 +356,7 @@
       "high": 1623.63,
       "low": 1611.15,
       "close": 1614.36,
-      "volume": 69983922478,
+      "volume": 69983922460,
       "marker": null
     },
     {
@@ -374,7 +365,7 @@
       "high": 1623.82,
       "low": 1605.13,
       "close": 1609.06,
-      "volume": 70708843038,
+      "volume": 70708843139,
       "marker": "DD"
     },
     {
@@ -392,7 +383,7 @@
       "high": 1630.87,
       "low": 1617.37,
       "close": 1621.62,
-      "volume": 72967384472,
+      "volume": 72967384471,
       "marker": "DD"
     },
     {
@@ -401,7 +392,7 @@
       "high": 1618.08,
       "low": 1609.04,
       "close": 1609.76,
-      "volume": 63211687111,
+      "volume": 63211687129,
       "marker": null
     },
     {
@@ -410,7 +401,7 @@
       "high": 1622.4,
       "low": 1609.36,
       "close": 1609.99,
-      "volume": 76441830868,
+      "volume": 76441830861,
       "marker": null
     },
     {
@@ -428,7 +419,7 @@
       "high": 1613.1,
       "low": 1594.03,
       "close": 1601.05,
-      "volume": 54043779687,
+      "volume": 54043779689,
       "marker": null
     },
     {
@@ -437,7 +428,7 @@
       "high": 1602.81,
       "low": 1592.6,
       "close": 1596.01,
-      "volume": 55260605979,
+      "volume": 55260605983,
       "marker": "DD"
     },
     {
@@ -446,7 +437,7 @@
       "high": 1611.06,
       "low": 1599.58,
       "close": 1601.92,
-      "volume": 67303402615,
+      "volume": 67303402723,
       "marker": null
     },
     {
@@ -1103,25 +1094,20 @@
       "high": 1451.19,
       "low": 1433.62,
       "close": 1450.43,
-      "volume": 40000601574,
+      "volume": 39319019078,
+      "marker": null
+    },
+    {
+      "date": "2026-12-15",
+      "open": 1445.81,
+      "high": 1446.56,
+      "low": 1439.63,
+      "close": 1441.49,
+      "volume": 37027053520,
       "marker": null
     }
   ],
   "breadth": [
-    {
-      "date": "2026-06-18",
-      "pct_above_ma10": 59.89,
-      "denom_ma10": 885,
-      "pct_above_ma20": 57.97,
-      "denom_ma20": 885,
-      "pct_above_ma50": 60.79,
-      "denom_ma50": 885,
-      "pct_above_ma200": 55.61,
-      "denom_ma200": 874,
-      "pct_new_52wh": 6.08,
-      "pct_new_52wl": 4.36,
-      "denom_52w": 872
-    },
     {
       "date": "2026-06-19",
       "pct_above_ma10": 63.09,
@@ -1152,7 +1138,7 @@
     },
     {
       "date": "2026-06-23",
-      "pct_above_ma10": 44.63,
+      "pct_above_ma10": 44.52,
       "denom_ma10": 885,
       "pct_above_ma20": 45.42,
       "denom_ma20": 885,
@@ -1208,7 +1194,7 @@
     },
     {
       "date": "2026-06-29",
-      "pct_above_ma10": 53.95,
+      "pct_above_ma10": 54.06,
       "denom_ma10": 886,
       "pct_above_ma20": 54.97,
       "denom_ma20": 886,
@@ -1222,7 +1208,7 @@
     },
     {
       "date": "2026-06-30",
-      "pct_above_ma10": 55.98,
+      "pct_above_ma10": 55.87,
       "denom_ma10": 886,
       "pct_above_ma20": 58.8,
       "denom_ma20": 886,
@@ -1236,7 +1222,7 @@
     },
     {
       "date": "2026-07-01",
-      "pct_above_ma10": 56.61,
+      "pct_above_ma10": 56.72,
       "denom_ma10": 885,
       "pct_above_ma20": 60.0,
       "denom_ma20": 885,
@@ -1348,7 +1334,7 @@
     },
     {
       "date": "2026-07-13",
-      "pct_above_ma10": 71.22,
+      "pct_above_ma10": 71.33,
       "denom_ma10": 886,
       "pct_above_ma20": 73.48,
       "denom_ma20": 886,
@@ -1446,7 +1432,7 @@
     },
     {
       "date": "2026-07-22",
-      "pct_above_ma10": 49.1,
+      "pct_above_ma10": 48.98,
       "denom_ma10": 886,
       "pct_above_ma20": 65.12,
       "denom_ma20": 886,
@@ -1516,7 +1502,7 @@
     },
     {
       "date": "2026-07-31",
-      "pct_above_ma10": 45.36,
+      "pct_above_ma10": 45.25,
       "denom_ma10": 884,
       "pct_above_ma20": 58.14,
       "denom_ma20": 884,
@@ -1544,7 +1530,7 @@
     },
     {
       "date": "2026-08-04",
-      "pct_above_ma10": 50.4,
+      "pct_above_ma10": 50.17,
       "denom_ma10": 883,
       "pct_above_ma20": 57.42,
       "denom_ma20": 883,
@@ -1558,7 +1544,7 @@
     },
     {
       "date": "2026-08-05",
-      "pct_above_ma10": 47.4,
+      "pct_above_ma10": 47.29,
       "denom_ma10": 884,
       "pct_above_ma20": 52.6,
       "denom_ma20": 884,
@@ -1644,7 +1630,7 @@
       "date": "2026-08-14",
       "pct_above_ma10": 37.9,
       "denom_ma10": 884,
-      "pct_above_ma20": 39.59,
+      "pct_above_ma20": 39.71,
       "denom_ma20": 884,
       "pct_above_ma50": 57.92,
       "denom_ma50": 884,
@@ -1726,7 +1712,7 @@
     },
     {
       "date": "2026-08-24",
-      "pct_above_ma10": 47.28,
+      "pct_above_ma10": 47.17,
       "denom_ma10": 882,
       "pct_above_ma20": 48.19,
       "denom_ma20": 882,
@@ -1782,7 +1768,7 @@
     },
     {
       "date": "2026-08-28",
-      "pct_above_ma10": 47.96,
+      "pct_above_ma10": 48.07,
       "denom_ma10": 882,
       "pct_above_ma20": 48.87,
       "denom_ma20": 882,
@@ -2776,17 +2762,31 @@
     },
     {
       "date": "2026-12-14",
-      "pct_above_ma10": 51.65,
-      "denom_ma10": 817,
-      "pct_above_ma20": 46.88,
-      "denom_ma20": 817,
-      "pct_above_ma50": 30.6,
-      "denom_ma50": 817,
-      "pct_above_ma200": 44.8,
-      "denom_ma200": 817,
-      "pct_new_52wh": 1.96,
-      "pct_new_52wl": 5.88,
-      "denom_52w": 817
+      "pct_above_ma10": 50.87,
+      "denom_ma10": 859,
+      "pct_above_ma20": 46.33,
+      "denom_ma20": 859,
+      "pct_above_ma50": 31.08,
+      "denom_ma50": 859,
+      "pct_above_ma200": 43.89,
+      "denom_ma200": 859,
+      "pct_new_52wh": 1.86,
+      "pct_new_52wl": 6.05,
+      "denom_52w": 859
+    },
+    {
+      "date": "2026-12-15",
+      "pct_above_ma10": 47.18,
+      "denom_ma10": 816,
+      "pct_above_ma20": 47.55,
+      "denom_ma20": 816,
+      "pct_above_ma50": 29.66,
+      "denom_ma50": 816,
+      "pct_above_ma200": 43.75,
+      "denom_ma200": 816,
+      "pct_new_52wh": 1.84,
+      "pct_new_52wl": 5.15,
+      "denom_52w": 816
     }
   ]
 }
