@@ -43,6 +43,7 @@ from calculate_report_card import (  # noqa: E402
     non_trading_dates,
     setup_extras,
     stage_on,
+    stage_on_confirmed,
     summarize_horizon,
     summarize_setups,
     win_flat_loss,
@@ -171,6 +172,38 @@ class StageLookupTest(unittest.TestCase):
         ex = setup_extras([setup(1.0, stage=None), setup(-1.0, stage=None)], stage_available=False)
         self.assertIsNone(ex["by_stage"])
         self.assertEqual(ex["n_win"] + ex["n_flat"] + ex["n_loss"], 2)
+
+
+class ConfirmedStageTest(unittest.TestCase):
+    """stage_at_entry_confirmed = confirmedRuns (rule D) · ticker without confirmedRuns = raw runs"""
+    def test_confirmed_lookup_with_raw_fallback(self):
+        f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
+        json.dump({"tickers": [
+            {"ticker": "OR", "runs": [["Warning", "2026-12-01", "2026-12-10"], ["S.Bull", "2026-12-11", "2026-12-14"]],
+             "confirmedRuns": [["Warning", "2026-12-01", "2026-12-14"]]},
+            {"ticker": "OLD", "runs": [["Bull", "2026-12-01", "2026-12-14"]]}]}, f)
+        f.close()
+        self.addCleanup(os.unlink, f.name)
+        raw = load_stage_lookup(f.name)
+        conf = load_stage_lookup(f.name, key="confirmedRuns")
+        self.assertEqual(set(conf), {"OR"})
+        self.assertEqual(stage_on(raw, "OR", "2026-12-11"), "S.Bull")                       # raw unchanged
+        self.assertEqual(stage_on_confirmed(conf, raw, "OR", "2026-12-11"), "Warning")
+        self.assertEqual(stage_on_confirmed(conf, raw, "OLD", "2026-12-05"), "Bull")         # no confirmedRuns -> raw
+        self.assertEqual(stage_on_confirmed(None, raw, "OR", "2026-12-11"), "S.Bull")        # no confirmed at all -> raw
+        self.assertEqual(stage_on_confirmed(conf, raw, "OR", "2026-11-01"), STAGE_NO_DATA)
+        self.assertIsNone(stage_on_confirmed(None, None, "OR", "2026-12-11"))               # no stage file
+
+    def test_by_stage_confirmed_groups_on_new_field_and_by_stage_stays_raw(self):
+        rows = [dict(setup(1.0, stage="S.Bull"), stage_at_entry_confirmed="Warning"),
+                dict(setup(-1.0, stage="Bull"), stage_at_entry_confirmed="Bull"),
+                setup(2.0, stage="Bear")]                                 # older row without the field
+        ex = setup_extras(rows)
+        self.assertEqual([r["stage"] for r in ex["by_stage"]], ["S.Bull", "Bull", "Bear"])
+        self.assertEqual([(r["stage"], r["n"]) for r in ex["by_stage_confirmed"]],
+                         [("Bull", 1), ("Warning", 1), (STAGE_NO_DATA, 1)])
+        self.assertIsNone(setup_extras(rows, stage_available=False)["by_stage_confirmed"])
+        self.assertIsNone(setup_extras([setup(1.0, status="open")])["by_stage_confirmed"])
 
 
 class ExitReasonTest(unittest.TestCase):

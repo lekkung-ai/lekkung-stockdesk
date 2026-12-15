@@ -682,16 +682,18 @@ SCATTER_MAX_POINTS = 600
 SCATTER_SEED = 20261105    # fixed -> same sample every run for the same setups
 
 
-def load_stage_lookup(path=STAGE_FILE):
+def load_stage_lookup(path=STAGE_FILE, key="runs"):
     """ticker -> [(stage, first_date, last_date), ...] from market_stage_transitions.json,
-    or None when the file is missing/unreadable (the caller then writes stage = null)."""
+    or None when the file is missing/unreadable (the caller then writes stage = null).
+    key="runs" = raw Stage · key="confirmedRuns" = confirmed Stage (rule D, data_engine stage_confirm_history.py);
+    tickers without that key are left out (the caller falls back to the raw lookup)."""
     data = load_json(path)
     if not isinstance(data, dict) or not isinstance(data.get("tickers"), list):
         return None
     lookup = {}
     for rec in data["tickers"]:
         t = rec.get("ticker") if isinstance(rec, dict) else None
-        runs = rec.get("runs") if t else None
+        runs = rec.get(key) if t else None
         if not isinstance(runs, list):
             continue
         clean = [(r[0], r[1], r[2]) for r in runs if isinstance(r, (list, tuple)) and len(r) >= 3]
@@ -710,6 +712,14 @@ def stage_on(lookup, ticker, day):
         if first <= day <= last:
             return stage if stage in STAGE_ORDER else STAGE_NO_DATA
     return STAGE_NO_DATA
+
+
+def stage_on_confirmed(confirmed, raw, ticker, day):
+    """Confirmed Stage (confirmedRuns) on `day` · ticker without confirmedRuns (or no confirmed lookup at all)
+    -> the raw Stage (stage_on with the raw lookup), so stage_at_entry_confirmed is never emptier than stage_at_entry."""
+    if confirmed and ticker in confirmed:
+        return stage_on(confirmed, ticker, day)
+    return stage_on(raw, ticker, day)
 
 
 def is_single_day(setup):
@@ -771,7 +781,7 @@ def setup_extras(all_setups, stage_available=True):
             "n_win": 0, "n_flat": 0, "n_loss": 0, "n_single_day": 0,
             "median_return_pct": None, "avg_win_pct": None, "avg_loss_pct": None,
             "payoff_ratio": None, "giveback_n": 0, "giveback_mfe_pct": GIVEBACK_MFE_PCT,
-            "hist": None, "hist_labels": HIST_LABELS, "by_stage": None, "monthly": None,
+            "hist": None, "hist_labels": HIST_LABELS, "by_stage": None, "by_stage_confirmed": None, "monthly": None,
             "scatter": None, "scatter_sampled": False,
         }
 
@@ -803,19 +813,23 @@ def setup_extras(all_setups, stage_available=True):
             "win_rate_pct": _r2(_win_rate(rets)),
         }
 
-    by_stage = None
-    if stage_available:
+    def stage_table(field):
         groups = {}
         for s in closed:
-            groups.setdefault(s.get("stage_at_entry") or STAGE_NO_DATA, []).append(s)
-        by_stage = []
+            groups.setdefault(s.get(field) or STAGE_NO_DATA, []).append(s)
+        rows = []
         for stage in STAGE_ORDER:
             g = groups.get(stage)
             if not g:
                 continue
             row = {"stage": stage, **group_stats(g)}
             row["avg_mfe_pct"] = _r2(_mean([s.get("mfe_pct") for s in g]))
-            by_stage.append(row)
+            rows.append(row)
+        return rows
+
+    # by_stage = raw Stage at entry (unchanged) · by_stage_confirmed = confirmed Stage at entry (rule D) — the web shows this one
+    by_stage = stage_table("stage_at_entry") if stage_available else None
+    by_stage_confirmed = stage_table("stage_at_entry_confirmed") if stage_available else None
 
     months = {}
     for s in closed:
@@ -849,6 +863,7 @@ def setup_extras(all_setups, stage_available=True):
         "hist": hist,
         "hist_labels": HIST_LABELS,
         "by_stage": by_stage,
+        "by_stage_confirmed": by_stage_confirmed,
         "monthly": monthly,
         "scatter": points,
         "scatter_sampled": sampled,
@@ -1065,10 +1080,12 @@ def main(argv=None):
         return price_cache.get(ticker, ([], {}))
 
     stage_lookup = load_stage_lookup(args.stage_file)
+    confirmed_lookup = load_stage_lookup(args.stage_file, key="confirmedRuns") if stage_lookup is not None else None
     if stage_lookup is None:
         print(f"[report-card] WARNING: stage file not found/unreadable ({args.stage_file}) - stage_at_entry = null, by_stage = null.")
     else:
-        print(f"[report-card] Stage history loaded for {len(stage_lookup)} tickers ({args.stage_file})")
+        print(f"[report-card] Stage history loaded for {len(stage_lookup)} tickers ({args.stage_file})"
+              f" · confirmed (confirmedRuns) {len(confirmed_lookup or {})} tickers")
 
     set_series = drop_dates(load_set_index_series(), holidays)
     set_index = build_date_index(set_series)
@@ -1125,6 +1142,8 @@ def main(argv=None):
             drop_returns += exit_on_drop_returns(hit_dates, series, cal)
             for st in t_setups:
                 st["stage_at_entry"] = stage_on(stage_lookup, ticker, st["entry_date"])
+                st["stage_at_entry_confirmed"] = stage_on_confirmed(confirmed_lookup, stage_lookup, ticker,
+                                                                    st["entry_date"])
                 st["exit_reason"] = exit_reason(st)
                 scan_setups.append({"ticker": ticker, **st})
 
