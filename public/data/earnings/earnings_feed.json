@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T18:12:42.805622+07:00",
+  "generatedAt": "2026-12-15T18:12:38.543840+07:00",
   "windowDays": 45,
   "universeSize": 909,
   "buckets": {
@@ -23,7 +23,7 @@
     },
     "turnaround": {
       "label": "พลิกกำไร",
-      "count": 75,
+      "count": 76,
       "top3": [
         {
           "ticker": "PTTGC",
@@ -59,7 +59,7 @@
     },
     "loss_shrink": {
       "label": "ขาดทุนลดลง",
-      "count": 78,
+      "count": 79,
       "top3": [
         {
           "ticker": "TVDH",
@@ -100,6 +100,116 @@
     }
   },
   "announcements": [
+    {
+      "ticker": "CITY",
+      "sector": "Industrials",
+      "subsector": "Steel",
+      "market": "SET",
+      "announceDate": "2026-12-15T08:42:39+07:00",
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 ตุลาคม 2569",
+      "netProfit": -1395000.0,
+      "netProfitPrior": -2387000.0,
+      "netProfitYoY": 41.55844155844156,
+      "netProfitPriorQ": -1395000.0,
+      "netProfitQoQ": 0.0,
+      "priorQuarter": "ไตรมาส 1/2569",
+      "netProfitPriorQPrior": -2387000.0,
+      "netProfitPriorQYoY": null,
+      "profitAcceleration": "stable",
+      "profitHistory": [
+        {
+          "q": "Q1/68",
+          "np": -2387000.0
+        },
+        {
+          "q": "Q2/68",
+          "np": -5118000.0
+        },
+        {
+          "q": "Q3/68",
+          "np": -8993000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": -11324210.0
+        },
+        {
+          "q": "Q1/69",
+          "np": -1395000.0
+        }
+      ],
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "eps": -0.00465,
+      "epsPrior": -0.00796,
+      "epsYoY": 41.582914572864325,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "isCorrection": true,
+      "bucket": "loss_shrink",
+      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108486601&symbol=CITY",
+      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17972917796891&symbol=CITY",
+      "mdaUrl": null,
+      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 1 (F45) (สอบทานแล้ว) (แก้ไข)",
+      "reason": "",
+      "reason_source": "none"
+    },
+    {
+      "ticker": "INGRS",
+      "sector": "Industrials",
+      "subsector": "Automotive",
+      "market": "SET",
+      "announceDate": "2026-12-15T08:25:42+07:00",
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "30 เมษายน 2569",
+      "netProfit": 19200000.0,
+      "netProfitPrior": -64091000.0,
+      "netProfitYoY": 129.95740431573856,
+      "netProfitPriorQ": -253162000.0,
+      "netProfitQoQ": 107.58407659917366,
+      "priorQuarter": "ไตรมาส 3/2568",
+      "netProfitPriorQPrior": 26283000.0,
+      "netProfitPriorQYoY": null,
+      "profitAcceleration": "double_turnaround",
+      "profitHistory": [
+        {
+          "q": "Q1/68",
+          "np": -64091000.0
+        },
+        {
+          "q": "Q2/68",
+          "np": null
+        },
+        {
+          "q": "Q3/68",
+          "np": -253162000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 266445000.0
+        },
+        {
+          "q": "Q1/69",
+          "np": 19200000.0
+        }
+      ],
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "eps": 0.0133,
+      "epsPrior": -0.0443,
+      "epsYoY": 130.02257336343115,
+      "auditorOpinion": "ไม่แสดงความเชื่อมั่นและมีข้อสังเกต/เรื่องอื่น",
+      "isCorrection": false,
+      "bucket": "turnaround",
+      "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108473001&symbol=INGRS",
+      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108486901&symbol=INGRS",
+      "mdaUrl": null,
+      "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 1 (F45) (สอบทานแล้ว)",
+      "reason": "",
+      "reason_source": "none"
+    },
     {
       "ticker": "TNH",
       "sector": "Services",
@@ -155,7 +265,7 @@
       "reason": "",
       "reason_source": "none",
       "gap_pct": 1.88,
-      "drift_d1_pct": null,
+      "drift_d1_pct": -0.75,
       "drift_d2_pct": null,
       "drift_d5_pct": null,
       "price_path": {
@@ -167,7 +277,8 @@
           0.0
         ],
         "post": [
-          1.88
+          1.88,
+          -0.75
         ]
       }
     },
@@ -184,11 +295,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 3/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        },
+        {
+          "q": "Q4/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -467,11 +599,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 3/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        },
+        {
+          "q": "Q4/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -598,11 +751,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 3/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        },
+        {
+          "q": "Q4/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -4256,11 +4430,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -5050,11 +5245,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -5181,11 +5397,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 1/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q2/68",
+          "np": null
+        },
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -7590,13 +7827,34 @@
       "netProfit": 15630000.0,
       "netProfitPrior": 18794000.0,
       "netProfitYoY": -16.83516015749707,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": null,
-      "netProfitPriorQPrior": null,
-      "netProfitPriorQYoY": null,
+      "netProfitPriorQ": 10374000.0,
+      "netProfitQoQ": 50.665124349334874,
+      "priorQuarter": "ไตรมาส 2/2569",
+      "netProfitPriorQPrior": 10433000.0,
+      "netProfitPriorQYoY": -0.5655132751845107,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": 18794000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 4311000.0
+        },
+        {
+          "q": "Q1/69",
+          "np": 7173000.0
+        },
+        {
+          "q": "Q2/69",
+          "np": 10374000.0
+        },
+        {
+          "q": "Q3/69",
+          "np": 15630000.0
+        }
+      ],
       "cumMonths": 9,
       "netProfitCum": 33176000.0,
       "netProfitCumPrior": 34725000.0,
@@ -8863,11 +9121,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 3/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -10755,11 +11034,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -11756,11 +12056,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -12529,11 +12850,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -14290,11 +14632,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -15768,11 +16131,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -16465,11 +16849,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -18431,13 +18836,34 @@
       "netProfit": 7446000.0,
       "netProfitPrior": 6282000.0,
       "netProfitYoY": 18.529130850047757,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": null,
-      "netProfitPriorQPrior": null,
-      "netProfitPriorQYoY": null,
-      "profitAcceleration": "stable",
-      "profitHistory": null,
+      "netProfitPriorQ": 14943000.0,
+      "netProfitQoQ": -50.170648464163826,
+      "priorQuarter": "ไตรมาส 2/2569",
+      "netProfitPriorQPrior": 1783000.0,
+      "netProfitPriorQYoY": 738.0818844643859,
+      "profitAcceleration": "decelerating",
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": 6282000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 9975000.0
+        },
+        {
+          "q": "Q1/69",
+          "np": 12393000.0
+        },
+        {
+          "q": "Q2/69",
+          "np": 14943000.0
+        },
+        {
+          "q": "Q3/69",
+          "np": 7446000.0
+        }
+      ],
       "cumMonths": 9,
       "netProfitCum": 34782000.0,
       "netProfitCumPrior": 35728000.0,
@@ -19379,11 +19805,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -19966,11 +20413,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 1/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q2/68",
+          "np": null
+        },
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -20629,11 +21097,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -20815,11 +21304,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -23467,11 +23977,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -23674,11 +24205,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -25857,11 +26409,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -35674,11 +36247,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 3/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q1/68",
+          "np": null
+        },
+        {
+          "q": "Q2/68",
+          "np": null
+        },
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -36109,11 +36703,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -38043,11 +38658,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -38402,11 +39038,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -39065,11 +39722,32 @@
       "netProfitYoY": null,
       "netProfitPriorQ": null,
       "netProfitQoQ": null,
-      "priorQuarter": null,
+      "priorQuarter": "ไตรมาส 2/2569",
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": null
+        },
+        {
+          "q": "Q4/68",
+          "np": null
+        },
+        {
+          "q": "Q1/69",
+          "np": null
+        },
+        {
+          "q": "Q2/69",
+          "np": null
+        },
+        {
+          "q": "Q3/69",
+          "np": null
+        }
+      ],
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -58647,13 +59325,34 @@
       "netProfit": 32939000.0,
       "netProfitPrior": 158312000.0,
       "netProfitYoY": -79.1936176663803,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": null,
-      "netProfitPriorQPrior": null,
+      "netProfitPriorQ": 39621000.0,
+      "netProfitQoQ": -16.86479392241488,
+      "priorQuarter": "ไตรมาส 3/2569",
+      "netProfitPriorQPrior": 159562000.0,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": 158312000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 61412090.0
+        },
+        {
+          "q": "Q1/69",
+          "np": 114404000.0
+        },
+        {
+          "q": "Q2/69",
+          "np": 135308000.0
+        },
+        {
+          "q": "Q3/69",
+          "np": 32939000.0
+        }
+      ],
       "cumMonths": 9,
       "netProfitCum": 282651000.0,
       "netProfitCumPrior": 353195000.0,
@@ -59310,13 +60009,34 @@
       "netProfit": -10241000.0,
       "netProfitPrior": 1227000.0,
       "netProfitYoY": -934.6373268133659,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": null,
-      "netProfitPriorQPrior": null,
+      "netProfitPriorQ": -10241000.0,
+      "netProfitQoQ": 0.0,
+      "priorQuarter": "ไตรมาส 3/2569",
+      "netProfitPriorQPrior": 1227000.0,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": 1227000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 14891610.0
+        },
+        {
+          "q": "Q1/69",
+          "np": 6630000.0
+        },
+        {
+          "q": "Q2/69",
+          "np": -3166000.0
+        },
+        {
+          "q": "Q3/69",
+          "np": -10241000.0
+        }
+      ],
       "cumMonths": 9,
       "netProfitCum": -6777000.0,
       "netProfitCumPrior": -22878000.0,
@@ -59973,13 +60693,34 @@
       "netProfit": 3255000.0,
       "netProfitPrior": 8498000.0,
       "netProfitYoY": -61.696869851729815,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": null,
-      "netProfitPriorQPrior": null,
-      "netProfitPriorQYoY": null,
+      "netProfitPriorQ": 8662000.0,
+      "netProfitQoQ": -62.42207342415147,
+      "priorQuarter": "ไตรมาส 2/2569",
+      "netProfitPriorQPrior": 13010000.0,
+      "netProfitPriorQYoY": -33.42044581091468,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": 8498000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 46368000.0
+        },
+        {
+          "q": "Q1/69",
+          "np": -1304000.0
+        },
+        {
+          "q": "Q2/69",
+          "np": 8662000.0
+        },
+        {
+          "q": "Q3/69",
+          "np": 3255000.0
+        }
+      ],
       "cumMonths": 9,
       "netProfitCum": 10614000.0,
       "netProfitCumPrior": 13851000.0,
@@ -60104,13 +60845,34 @@
       "netProfit": -29911000.0,
       "netProfitPrior": -35251000.0,
       "netProfitYoY": 15.148506425349636,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": null,
-      "netProfitPriorQPrior": null,
-      "netProfitPriorQYoY": null,
+      "netProfitPriorQ": 22422000.0,
+      "netProfitQoQ": -233.40023191508342,
+      "priorQuarter": "ไตรมาส 2/2569",
+      "netProfitPriorQPrior": 37653000.0,
+      "netProfitPriorQYoY": -40.450960082861926,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": -35251000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": -26437000.0
+        },
+        {
+          "q": "Q1/69",
+          "np": -4149000.0
+        },
+        {
+          "q": "Q2/69",
+          "np": 22422000.0
+        },
+        {
+          "q": "Q3/69",
+          "np": -29911000.0
+        }
+      ],
       "cumMonths": 9,
       "netProfitCum": -11638000.0,
       "netProfitCumPrior": -6592000.0,
@@ -60615,13 +61377,34 @@
       "netProfit": 25049000.0,
       "netProfitPrior": 25366000.0,
       "netProfitYoY": -1.2497043286288734,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": null,
-      "netProfitPriorQPrior": null,
-      "netProfitPriorQYoY": null,
+      "netProfitPriorQ": 23379000.0,
+      "netProfitQoQ": 7.143162667351041,
+      "priorQuarter": "ไตรมาส 2/2569",
+      "netProfitPriorQPrior": 23538000.0,
+      "netProfitPriorQYoY": -0.6755034412439459,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": 25366000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 24673000.0
+        },
+        {
+          "q": "Q1/69",
+          "np": 25693000.0
+        },
+        {
+          "q": "Q2/69",
+          "np": 23379000.0
+        },
+        {
+          "q": "Q3/69",
+          "np": 25049000.0
+        }
+      ],
       "cumMonths": 9,
       "netProfitCum": 74121000.0,
       "netProfitCumPrior": 72949000.0,
@@ -60670,13 +61453,34 @@
       "netProfit": 68132000.0,
       "netProfitPrior": 87090000.0,
       "netProfitYoY": -21.76828568147893,
-      "netProfitPriorQ": null,
-      "netProfitQoQ": null,
-      "priorQuarter": null,
-      "netProfitPriorQPrior": null,
+      "netProfitPriorQ": 32412000.0,
+      "netProfitQoQ": 110.20609650746638,
+      "priorQuarter": "ไตรมาส 2/2569",
+      "netProfitPriorQPrior": -40892000.0,
       "netProfitPriorQYoY": null,
       "profitAcceleration": "stable",
-      "profitHistory": null,
+      "profitHistory": [
+        {
+          "q": "Q3/68",
+          "np": 87090000.0
+        },
+        {
+          "q": "Q4/68",
+          "np": 34897000.0
+        },
+        {
+          "q": "Q1/69",
+          "np": 201573000.0
+        },
+        {
+          "q": "Q2/69",
+          "np": 32412000.0
+        },
+        {
+          "q": "Q3/69",
+          "np": 68132000.0
+        }
+      ],
       "cumMonths": 9,
       "netProfitCum": 302117000.0,
       "netProfitCumPrior": 206015000.0,
@@ -74488,18 +75292,16 @@
       "quarter": "ไตรมาส 1/2569"
     },
     {
-      "ticker": "CITY",
-      "date": "2026-12-12T08:04:00+07:00",
-      "status": "predicted",
-      "quarter": null,
-      "basedOnLastYear": "2025-12-12T08:04:00+07:00"
+      "ticker": "INGRS",
+      "date": "2026-12-15T08:25:42+07:00",
+      "status": "confirmed",
+      "quarter": "ไตรมาส 1/2569"
     },
     {
-      "ticker": "INGRS",
-      "date": "2026-12-15T20:12:00+07:00",
-      "status": "predicted",
-      "quarter": null,
-      "basedOnLastYear": "2025-12-15T20:12:00+07:00"
+      "ticker": "CITY",
+      "date": "2026-12-15T08:42:39+07:00",
+      "status": "confirmed",
+      "quarter": "ไตรมาส 1/2569"
     },
     {
       "ticker": "KSL",
@@ -74716,6 +75518,21 @@
       "cumMonths": 9,
       "netProfitCum": -473000.0,
       "netProfitCumPrior": 104759000.0,
+      "filed": "2025-11-14"
+    },
+    "100013701": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-14"
     },
     "100015001": {
@@ -76777,6 +77594,36 @@
       "netProfitCumPrior": null,
       "filed": "2025-11-24"
     },
+    "100259001": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-26"
+    },
+    "100267901": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-26"
+    },
     "100281001": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "30 กันยายน 2568",
@@ -77106,6 +77953,21 @@
       "netProfitCum": null,
       "netProfitCumPrior": null,
       "filed": "2026-02-19"
+    },
+    "101014701": {
+      "quarter": "ไตรมาส 1/2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-12"
     },
     "101022201": {
       "quarter": "ไตรมาส 3/2568",
@@ -77497,6 +78359,21 @@
       "netProfitCumPrior": 77928000.0,
       "filed": "2026-02-11"
     },
+    "101089901": {
+      "quarter": "ไตรมาส 2/2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-11"
+    },
     "101090701": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -77717,6 +78594,21 @@
       "epsPrior": null,
       "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-12"
+    },
+    "101110401": {
+      "quarter": "ไตรมาส 1/2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -78067,6 +78959,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-12"
     },
+    "101137201": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-13"
+    },
     "101143901": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -78076,6 +78983,21 @@
       "eps": 0.25,
       "epsPrior": 0.12,
       "epsYoY": 108.33333333333334,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-13"
+    },
+    "101144401": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -78107,6 +79029,36 @@
       "epsPrior": 1.06,
       "epsYoY": 21.698113207547166,
       "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-13"
+    },
+    "101147601": {
+      "quarter": "ไตรมาส 1/2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-13"
+    },
+    "101152201": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -78232,6 +79184,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-13"
     },
+    "101169601": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-13"
+    },
     "101170301": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -78294,6 +79261,21 @@
     },
     "101176301": {
       "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-16"
+    },
+    "101176701": {
+      "quarter": "ไตรมาส 3/2568",
       "periodEnd": "31 ธันวาคม 2568",
       "netProfit": null,
       "netProfitPrior": null,
@@ -78472,6 +79454,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-16"
     },
+    "101201901": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-17"
+    },
     "101205801": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -78532,6 +79529,36 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-17"
     },
+    "101211801": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-17"
+    },
+    "101214501": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-17"
+    },
     "101215101": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -78572,6 +79599,21 @@
       "epsPrior": -0.25,
       "epsYoY": 31.999999999999996,
       "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-17"
+    },
+    "101220501": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -78622,6 +79664,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-18"
     },
+    "101229701": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-18"
+    },
     "101230301": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -78646,6 +79703,36 @@
       "eps": 0.99,
       "epsPrior": 1.2,
       "epsYoY": -17.5,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-18"
+    },
+    "101231501": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-18"
+    },
+    "101233201": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -78841,6 +79928,21 @@
       "eps": 1.31,
       "epsPrior": -0.26,
       "epsYoY": 603.8461538461538,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-18"
+    },
+    "101252201": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": 97622000.0,
+      "netProfitPrior": 93935000.0,
+      "netProfitYoY": 3.9250545590035664,
+      "eps": 16.27,
+      "epsPrior": 15.66,
+      "epsYoY": 3.895274584929754,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -79687,6 +80789,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-20"
     },
+    "101326401": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-20"
+    },
     "101326801": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -79973,6 +81090,21 @@
       "filed": "2026-02-20"
     },
     "101354001": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-20"
+    },
+    "101354601": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
       "netProfit": null,
@@ -81037,6 +82169,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-23"
     },
+    "101429401": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": 240912000.0,
+      "netProfitPrior": 370956000.0,
+      "netProfitYoY": -35.056448743247174,
+      "eps": 1.85,
+      "epsPrior": 2.85,
+      "epsYoY": -35.08771929824561,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-23"
+    },
     "101430301": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -81076,6 +82223,21 @@
       "eps": 0.51,
       "epsPrior": 0.37,
       "epsYoY": 37.83783783783784,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-23"
+    },
+    "101431801": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": 60219000.0,
+      "netProfitPrior": 45736000.0,
+      "netProfitYoY": 31.66652090257128,
+      "eps": 3.01,
+      "epsPrior": 2.29,
+      "epsYoY": 31.44104803493449,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -81316,6 +82478,21 @@
       "eps": 0.08,
       "epsPrior": 0.09,
       "epsYoY": -11.111111111111107,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-23"
+    },
+    "101447401": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": -7986390.0,
+      "netProfitPrior": -26661850.0,
+      "netProfitYoY": 70.04562699137531,
+      "eps": -0.006,
+      "epsPrior": -0.02,
+      "epsYoY": 70.0,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -83452,6 +84629,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-25"
     },
+    "101583501": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-25"
+    },
     "101583801": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -83497,6 +84689,36 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-25"
     },
+    "101585901": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-25"
+    },
+    "101586501": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-25"
+    },
     "101586701": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -83526,6 +84748,21 @@
       "netProfitCum": null,
       "netProfitCumPrior": null,
       "filed": "2026-02-26"
+    },
+    "101587301": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-25"
     },
     "101587701": {
       "quarter": "ประจำปี 2568",
@@ -85097,6 +86334,21 @@
       "epsPrior": 0.06,
       "epsYoY": -200.0,
       "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-26"
+    },
+    "101698001": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -87952,6 +89204,51 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-27"
     },
+    "101891901": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-27"
+    },
+    "101892201": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-27"
+    },
+    "101892601": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-27"
+    },
     "101896301": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -88591,6 +89888,21 @@
       "eps": 0.3214,
       "epsPrior": 0.365,
       "epsYoY": -11.945205479452047,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-27"
+    },
+    "101947301": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -89497,6 +90809,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-02-27"
     },
+    "102004201": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": 45703000.0,
+      "netProfitPrior": 54316000.0,
+      "netProfitYoY": -15.857205979821783,
+      "eps": 0.02,
+      "epsPrior": 0.023,
+      "epsYoY": -13.043478260869563,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-02-27"
+    },
     "102004601": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -90052,6 +91379,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-03-02"
     },
+    "102030401": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": 39036000.0,
+      "netProfitPrior": 43671000.0,
+      "netProfitYoY": -10.6134505736072,
+      "eps": 3.9,
+      "epsPrior": 4.37,
+      "epsYoY": -10.755148741418768,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-03-02"
+    },
     "102031101": {
       "quarter": "ประจำปี 2568",
       "periodEnd": "31 ธันวาคม 2568",
@@ -90586,6 +91928,21 @@
       "eps": -0.89,
       "epsPrior": 1.04,
       "epsYoY": -185.5769230769231,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-03-02"
+    },
+    "102105501": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "31 ธันวาคม 2568",
+      "netProfit": -33029000.0,
+      "netProfitPrior": -25312000.0,
+      "netProfitYoY": -30.48751580278129,
+      "eps": -0.084,
+      "epsPrior": -0.065,
+      "epsYoY": -29.230769230769234,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -93712,6 +95069,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-11"
     },
+    "104108001": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": 201573000.0,
+      "netProfitPrior": 159817000.0,
+      "netProfitYoY": 26.12738319452874,
+      "eps": 1.55,
+      "epsPrior": 1.23,
+      "epsYoY": 26.01626016260163,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-11"
+    },
     "104108101": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -93982,6 +95354,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-11"
     },
+    "104129801": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": -1304000.0,
+      "netProfitPrior": -7657000.0,
+      "netProfitYoY": 82.96983152670758,
+      "eps": -0.07,
+      "epsPrior": -0.38,
+      "epsYoY": 81.57894736842105,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-11"
+    },
     "104129901": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -94132,6 +95519,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-11"
     },
+    "104139101": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": 6630000.0,
+      "netProfitPrior": -11006000.0,
+      "netProfitYoY": 160.23986916227514,
+      "eps": 0.0049,
+      "epsPrior": -0.0081,
+      "epsYoY": 160.49382716049382,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-11"
+    },
     "104139701": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -94156,6 +95558,21 @@
       "eps": 0.12,
       "epsPrior": 0.11,
       "epsYoY": 9.090909090909086,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-11"
+    },
+    "104140601": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -94312,6 +95729,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-13"
     },
+    "104156701": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
     "104157301": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -94321,6 +95753,21 @@
       "eps": 0.13,
       "epsPrior": 0.13,
       "epsYoY": 0.0,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-12"
+    },
+    "104160901": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -94801,6 +96248,21 @@
       "eps": 0.054,
       "epsPrior": 0.056,
       "epsYoY": -3.5714285714285747,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-12"
+    },
+    "104194801": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -95332,6 +96794,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-12"
     },
+    "104232201": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-12"
+    },
     "104233201": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -95431,6 +96908,21 @@
       "eps": 0.1,
       "epsPrior": 0.19,
       "epsYoY": -47.368421052631575,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-12"
+    },
+    "104238501": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": -4149000.0,
+      "netProfitPrior": -8994000.0,
+      "netProfitYoY": 53.869246164109406,
+      "eps": -0.011,
+      "epsPrior": -0.023,
+      "epsYoY": 52.17391304347826,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -97196,6 +98688,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-13"
     },
+    "104336901": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-13"
+    },
     "104338401": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -97250,6 +98757,36 @@
       "eps": 0.02,
       "epsPrior": 0.01,
       "epsYoY": 100.0,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-13"
+    },
+    "104342301": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-13"
+    },
+    "104343201": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -97725,6 +99262,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-13"
     },
+    "104371001": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-13"
+    },
     "104372801": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -97884,6 +99436,21 @@
       "eps": 0.02,
       "epsPrior": -0.003,
       "epsYoY": 766.6666666666666,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-13"
+    },
+    "104383001": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": 25693000.0,
+      "netProfitPrior": 24045000.0,
+      "netProfitYoY": 6.853815762112705,
+      "eps": 4.28,
+      "epsPrior": 4.01,
+      "epsYoY": 6.733167082294276,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -98460,6 +100027,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-14"
     },
+    "104410301": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
     "104411101": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -98550,6 +100132,36 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-14"
     },
+    "104419001": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
+    "104419201": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
     "104419601": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -98610,6 +100222,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-14"
     },
+    "104424401": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
     "104424801": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -98634,6 +100261,21 @@
       "eps": 0.29,
       "epsPrior": 0.27,
       "epsYoY": 7.407407407407393,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
+    "104427101": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -98785,6 +100427,21 @@
       "epsPrior": -0.028,
       "epsYoY": -496.42857142857144,
       "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
+    "104438901": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -99765,6 +101422,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-14"
     },
+    "104488901": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
     "104489001": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -100125,6 +101797,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-14"
     },
+    "104511801": {
+      "quarter": "ไตรมาส 3/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
     "104512601": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -100230,6 +101917,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-14"
     },
+    "104516601": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
     "104518401": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -100314,6 +102016,21 @@
       "eps": 0.12,
       "epsPrior": 0.1,
       "epsYoY": 19.99999999999999,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
+    "104524901": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -100485,6 +102202,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-14"
     },
+    "104533201": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
     "104533601": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -100619,6 +102351,36 @@
       "netProfitCum": null,
       "netProfitCumPrior": null,
       "filed": "2026-05-15"
+    },
+    "104538901": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
+    },
+    "104540401": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
     },
     "104541601": {
       "quarter": "ไตรมาส 1/2569",
@@ -101099,6 +102861,21 @@
       "netProfitCum": null,
       "netProfitCumPrior": null,
       "filed": "2026-05-15"
+    },
+    "104569201": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-14"
     },
     "104570401": {
       "quarter": "ไตรมาส 1/2569",
@@ -102024,6 +103801,21 @@
       "eps": 0.1265,
       "epsPrior": 0.0988,
       "epsYoY": 28.036437246963565,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-15"
+    },
+    "104614001": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": 7173000.0,
+      "netProfitPrior": 5498000.0,
+      "netProfitYoY": 30.46562386322299,
+      "eps": 0.72,
+      "epsPrior": 0.55,
+      "epsYoY": 30.909090909090892,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -103125,6 +104917,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-15"
     },
+    "104684601": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": 12393000.0,
+      "netProfitPrior": 27663000.0,
+      "netProfitYoY": -55.200086758486066,
+      "eps": 0.005,
+      "epsPrior": 0.012,
+      "epsYoY": -58.333333333333336,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-15"
+    },
     "104685101": {
       "quarter": "ไตรมาส 1/2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -103179,6 +104986,21 @@
       "eps": 0.03,
       "epsPrior": -0.02,
       "epsYoY": 250.0,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-15"
+    },
+    "104692801": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
@@ -104490,6 +106312,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-05-21"
     },
+    "104835201": {
+      "quarter": "ประจำปี 2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-21"
+    },
     "104859201": {
       "quarter": "ประจำปี 2569",
       "periodEnd": "31 มีนาคม 2569",
@@ -104590,6 +106427,21 @@
       "epsPrior": 0.038,
       "epsYoY": 0.0,
       "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-05-28"
+    },
+    "104922701": {
+      "quarter": "ประจำปี 2569",
+      "periodEnd": "31 มีนาคม 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -106110,6 +107962,21 @@
       "netProfitCumPrior": 167752000.0,
       "filed": "2026-08-07"
     },
+    "105701101": {
+      "quarter": "ไตรมาส 3/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-07"
+    },
     "105702401": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -107100,6 +108967,21 @@
       "netProfitCumPrior": 66181000.0,
       "filed": "2026-08-10"
     },
+    "105755601": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": 23379000.0,
+      "netProfitPrior": 23538000.0,
+      "netProfitYoY": -0.6755034412439459,
+      "eps": 3.9,
+      "epsPrior": 3.92,
+      "epsYoY": -0.5102040816326535,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 6,
+      "netProfitCum": 49072000.0,
+      "netProfitCumPrior": 47583000.0,
+      "filed": "2026-08-10"
+    },
     "105755901": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -107625,6 +109507,36 @@
       "netProfitCumPrior": 493000.0,
       "filed": "2026-08-10"
     },
+    "105788701": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-10"
+    },
+    "105789101": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": -3166000.0,
+      "netProfitPrior": -12521000.0,
+      "netProfitYoY": 74.71447967414743,
+      "eps": -0.00233,
+      "epsPrior": -0.00921,
+      "epsYoY": 74.70141150922909,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 6,
+      "netProfitCum": 3464000.0,
+      "netProfitCumPrior": -24105000.0,
+      "filed": "2026-08-10"
+    },
     "105789901": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -107685,6 +109597,21 @@
       "netProfitCumPrior": 135039000.0,
       "filed": "2026-08-10"
     },
+    "105792901": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": 32412000.0,
+      "netProfitPrior": -40892000.0,
+      "netProfitYoY": 179.26244742247871,
+      "eps": 0.25,
+      "epsPrior": -0.31,
+      "epsYoY": 180.6451612903226,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 6,
+      "netProfitCum": 233985000.0,
+      "netProfitCumPrior": 118925000.0,
+      "filed": "2026-08-10"
+    },
     "105794701": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -107713,6 +109640,21 @@
       "cumMonths": 6,
       "netProfitCum": 3027000.0,
       "netProfitCumPrior": 6101000.0,
+      "filed": "2026-08-10"
+    },
+    "105796101": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": 22422000.0,
+      "netProfitPrior": 37653000.0,
+      "netProfitYoY": -40.450960082861926,
+      "eps": 0.057,
+      "epsPrior": 0.096,
+      "epsYoY": -40.625,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 6,
+      "netProfitCum": 18273000.0,
+      "netProfitCumPrior": 28659000.0,
       "filed": "2026-08-10"
     },
     "105796601": {
@@ -107923,6 +109865,21 @@
       "cumMonths": 6,
       "netProfitCum": 132394010.00000001,
       "netProfitCumPrior": 155695130.0,
+      "filed": "2026-08-10"
+    },
+    "105808701": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": 8662000.0,
+      "netProfitPrior": 13010000.0,
+      "netProfitYoY": -33.42044581091468,
+      "eps": 0.43,
+      "epsPrior": 0.65,
+      "epsYoY": -33.84615384615385,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 6,
+      "netProfitCum": 7359000.0,
+      "netProfitCumPrior": 5353000.0,
       "filed": "2026-08-10"
     },
     "105809101": {
@@ -108683,6 +110640,21 @@
       "netProfitCumPrior": 31422000.0,
       "filed": "2026-08-13"
     },
+    "105854501": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-11"
+    },
     "105855801": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -108786,6 +110758,21 @@
       "cumMonths": 6,
       "netProfitCum": 585831000.0,
       "netProfitCumPrior": 1213661000.0,
+      "filed": "2026-08-13"
+    },
+    "105858601": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-13"
     },
     "105859801": {
@@ -109419,6 +111406,21 @@
       "filed": "2026-08-11"
     },
     "105885801": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-11"
+    },
+    "105886001": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
       "netProfit": null,
@@ -110198,6 +112200,21 @@
       "netProfitCumPrior": 3405535000.0,
       "filed": "2026-08-11"
     },
+    "105925001": {
+      "quarter": "ไตรมาส 3/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
     "105925601": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -110768,6 +112785,21 @@
       "netProfitCumPrior": 228686000.0,
       "filed": "2026-08-13"
     },
+    "105950701": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
     "105951401": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -110916,6 +112948,21 @@
       "cumMonths": 6,
       "netProfitCum": 212210000.0,
       "netProfitCumPrior": 228686000.0,
+      "filed": "2026-08-13"
+    },
+    "105960801": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-13"
     },
     "105961101": {
@@ -111233,6 +113280,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-08-13"
     },
+    "105983501": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
     "105983601": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -111248,6 +113310,21 @@
       "netProfitCumPrior": 9542000.0,
       "filed": "2026-08-13"
     },
+    "105985001": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
     "105985901": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -111261,6 +113338,21 @@
       "cumMonths": 6,
       "netProfitCum": -20792520.0,
       "netProfitCumPrior": 32720570.0,
+      "filed": "2026-08-13"
+    },
+    "105986201": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-13"
     },
     "105987201": {
@@ -111368,6 +113460,21 @@
       "netProfitCumPrior": 851489000.0,
       "filed": "2026-08-14"
     },
+    "105991401": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
     "105993401": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -111384,6 +113491,21 @@
       "filed": "2026-08-14"
     },
     "105994601": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
+    "105994801": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
       "netProfit": null,
@@ -111441,6 +113563,21 @@
       "cumMonths": 6,
       "netProfitCum": -69538000.0,
       "netProfitCumPrior": -240651000.0,
+      "filed": "2026-08-13"
+    },
+    "105997401": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-13"
     },
     "105997701": {
@@ -112000,6 +114137,21 @@
     },
     "106019701": {
       "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
+    "106020501": {
+      "quarter": "ไตรมาส 3/2569",
       "periodEnd": "30 มิถุนายน 2569",
       "netProfit": null,
       "netProfitPrior": null,
@@ -112722,6 +114874,21 @@
       "netProfitCumPrior": -4455000.0,
       "filed": "2026-08-13"
     },
+    "106054801": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
     "106055001": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -112750,6 +114917,21 @@
       "cumMonths": 6,
       "netProfitCum": -30621000.0,
       "netProfitCumPrior": -1594000.0,
+      "filed": "2026-08-13"
+    },
+    "106056101": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": 14943000.0,
+      "netProfitPrior": 1783000.0,
+      "netProfitYoY": 738.0818844643859,
+      "eps": 0.007,
+      "epsPrior": 0.001,
+      "epsYoY": 600.0,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 6,
+      "netProfitCum": 27336000.0,
+      "netProfitCumPrior": 29446000.0,
       "filed": "2026-08-13"
     },
     "106057001": {
@@ -113022,6 +115204,21 @@
       "netProfitCumPrior": 387397000.0,
       "filed": "2026-08-13"
     },
+    "106067201": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
     "106067301": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -113065,6 +115262,21 @@
       "cumMonths": 6,
       "netProfitCum": 202731000.0,
       "netProfitCumPrior": 125719680.0,
+      "filed": "2026-08-13"
+    },
+    "106074401": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-13"
     },
     "106075001": {
@@ -113590,6 +115802,21 @@
       "cumMonths": 6,
       "netProfitCum": 79784000.0,
       "netProfitCumPrior": 77754000.0,
+      "filed": "2026-08-13"
+    },
+    "106101901": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-13"
     },
     "106103201": {
@@ -114327,6 +116554,21 @@
       "netProfitCumPrior": -4455000.0,
       "filed": "2026-08-13"
     },
+    "106138501": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-13"
+    },
     "106139501": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -114732,6 +116974,21 @@
       "netProfitCumPrior": 37262890.0,
       "filed": "2026-08-14"
     },
+    "106156901": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": 10374000.0,
+      "netProfitPrior": 10433000.0,
+      "netProfitYoY": -0.5655132751845107,
+      "eps": 1.04,
+      "epsPrior": 1.04,
+      "epsYoY": 0.0,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 6,
+      "netProfitCum": 17546000.0,
+      "netProfitCumPrior": 15931000.0,
+      "filed": "2026-08-14"
+    },
     "106157101": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -114820,6 +117077,21 @@
       "cumMonths": 6,
       "netProfitCum": 53798000.0,
       "netProfitCumPrior": 25345000.0,
+      "filed": "2026-08-14"
+    },
+    "106160401": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-14"
     },
     "106161201": {
@@ -115002,6 +117274,21 @@
       "netProfitCumPrior": 44880000.0,
       "filed": "2026-08-14"
     },
+    "106173501": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-14"
+    },
     "106174301": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -115015,6 +117302,21 @@
       "cumMonths": 6,
       "netProfitCum": 226841000.0,
       "netProfitCumPrior": 323437000.0,
+      "filed": "2026-08-14"
+    },
+    "106174901": {
+      "quarter": "ไตรมาส 3/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-14"
     },
     "106177101": {
@@ -115122,6 +117424,21 @@
       "netProfitCumPrior": 1859000.0,
       "filed": "2026-08-14"
     },
+    "106186401": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-14"
+    },
     "106186901": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -115165,6 +117482,21 @@
       "cumMonths": 6,
       "netProfitCum": 1825930000.0,
       "netProfitCumPrior": 1919077000.0,
+      "filed": "2026-08-14"
+    },
+    "106188801": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-14"
     },
     "106189501": {
@@ -116187,6 +118519,21 @@
       "netProfitCumPrior": 6062980.0,
       "filed": "2026-08-14"
     },
+    "106244701": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-14"
+    },
     "106245501": {
       "quarter": "ไตรมาส 2/2569",
       "periodEnd": "30 มิถุนายน 2569",
@@ -116290,6 +118637,21 @@
       "cumMonths": 6,
       "netProfitCum": -333520000.0,
       "netProfitCumPrior": -287589000.0,
+      "filed": "2026-08-14"
+    },
+    "106255301": {
+      "quarter": "ไตรมาส 2/2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2026-08-14"
     },
     "106256901": {
@@ -118271,6 +120633,21 @@
       "netProfitCum": 9849000.0,
       "netProfitCumPrior": 4136000.0,
       "filed": "2026-08-17"
+    },
+    "106427101": {
+      "quarter": "ประจำปี 2569",
+      "periodEnd": "30 มิถุนายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-08-18"
     },
     "106434701": {
       "quarter": "ประจำปี 2568",
@@ -121199,6 +123576,21 @@
       "cumMonths": 9,
       "netProfitCum": 396991310.0,
       "netProfitCumPrior": 85123910.0,
+      "filed": "2026-11-09"
+    },
+    "107448301": {
+      "quarter": "ไตรมาส 3/2569",
+      "periodEnd": "30 กันยายน 2569",
+      "netProfit": -10241000.0,
+      "netProfitPrior": 1227000.0,
+      "netProfitYoY": -934.6373268133659,
+      "eps": -0.0075,
+      "epsPrior": 0.0009,
+      "epsYoY": -933.3333333333333,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": -10293000.0,
+      "netProfitCumPrior": 1454000.0,
       "filed": "2026-11-09"
     },
     "107448701": {
@@ -133674,6 +136066,21 @@
       "netProfitCumPrior": null,
       "filed": "2026-11-26"
     },
+    "108337801": {
+      "quarter": "ประจำปี 2569",
+      "periodEnd": "30 กันยายน 2569",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-11-30"
+    },
     "108340501": {
       "quarter": "ประจำปี 2569",
       "periodEnd": "30 กันยายน 2569",
@@ -133703,6 +136110,51 @@
       "netProfitCum": null,
       "netProfitCumPrior": null,
       "filed": "2026-12-11"
+    },
+    "108473001": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "30 เมษายน 2569",
+      "netProfit": 19200000.0,
+      "netProfitPrior": -64091000.0,
+      "netProfitYoY": 129.95740431573856,
+      "eps": 0.0133,
+      "epsPrior": -0.0443,
+      "epsYoY": 130.02257336343115,
+      "auditorOpinion": "ไม่แสดงความเชื่อมั่นและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-12-15"
+    },
+    "108480501": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 ตุลาคม 2569",
+      "netProfit": -1395000.0,
+      "netProfitPrior": -2387000.0,
+      "netProfitYoY": 41.55844155844156,
+      "eps": -0.00465,
+      "epsPrior": -0.00796,
+      "epsYoY": 41.582914572864325,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-12-15"
+    },
+    "108486601": {
+      "quarter": "ไตรมาส 1/2569",
+      "periodEnd": "31 ตุลาคม 2569",
+      "netProfit": -1395000.0,
+      "netProfitPrior": -2387000.0,
+      "netProfitYoY": 41.55844155844156,
+      "eps": -0.00465,
+      "epsPrior": -0.00796,
+      "epsYoY": 41.582914572864325,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2026-12-15"
     },
     "98154601": {
       "quarter": "ไตรมาส 2/2568",
@@ -134623,6 +137075,21 @@
       "netProfitCumPrior": -32091000.0,
       "filed": "2025-11-04"
     },
+    "99370201": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": 25366000.0,
+      "netProfitPrior": 20948000.0,
+      "netProfitYoY": 21.09031888485774,
+      "eps": 4.23,
+      "epsPrior": 3.49,
+      "epsYoY": 21.20343839541548,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": 72949000.0,
+      "netProfitCumPrior": 69216000.0,
+      "filed": "2025-11-04"
+    },
     "99373901": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -135421,6 +137888,21 @@
       "netProfitCum": 199890000.0,
       "netProfitCumPrior": 273427000.0,
       "filed": "2025-11-10"
+    },
+    "99440901": {
+      "quarter": "ประจำปี 2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-13"
     },
     "99442701": {
       "quarter": "ไตรมาส 3/2568",
@@ -136562,6 +139044,21 @@
       "netProfitCumPrior": 7417000.0,
       "filed": "2025-11-10"
     },
+    "99511101": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": 1227000.0,
+      "netProfitPrior": -22338000.0,
+      "netProfitYoY": 105.49288208434058,
+      "eps": 0.0009,
+      "epsPrior": -0.0164,
+      "epsYoY": 105.48780487804879,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": -22878000.0,
+      "netProfitCumPrior": -20199000.0,
+      "filed": "2025-11-10"
+    },
     "99511301": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -136832,6 +139329,21 @@
       "netProfitCumPrior": 93778000.0,
       "filed": "2025-11-10"
     },
+    "99529501": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": 87090000.0,
+      "netProfitPrior": 34715000.0,
+      "netProfitYoY": 150.87138124729944,
+      "eps": 0.67,
+      "epsPrior": 0.27,
+      "epsYoY": 148.14814814814815,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": 206015000.0,
+      "netProfitCumPrior": 348625000.0,
+      "filed": "2025-11-10"
+    },
     "99530001": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -136846,6 +139358,21 @@
       "netProfitCum": 211002000.0,
       "netProfitCumPrior": 152610000.0,
       "filed": "2025-11-13"
+    },
+    "99530601": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": 8498000.0,
+      "netProfitPrior": 8207000.0,
+      "netProfitYoY": 3.5457536249543073,
+      "eps": 0.42,
+      "epsPrior": 0.41,
+      "epsYoY": 2.4390243902439046,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": 13851000.0,
+      "netProfitCumPrior": 11869000.0,
+      "filed": "2025-11-10"
     },
     "99531501": {
       "quarter": "ไตรมาส 3/2568",
@@ -137145,6 +139672,21 @@
       "cumMonths": 9,
       "netProfitCum": 170043000.0,
       "netProfitCumPrior": 210219000.0,
+      "filed": "2025-11-10"
+    },
+    "99548001": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": 158311000.0,
+      "netProfitPrior": 77415000.0,
+      "netProfitYoY": 104.49654459730027,
+      "eps": 0.52,
+      "epsPrior": 0.25,
+      "epsYoY": 108.0,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": 353194000.0,
+      "netProfitCumPrior": 333693000.0,
       "filed": "2025-11-10"
     },
     "99549601": {
@@ -137925,6 +140467,21 @@
       "cumMonths": 9,
       "netProfitCum": 29133000.0,
       "netProfitCumPrior": -3073000.0,
+      "filed": "2025-11-11"
+    },
+    "99587901": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": -35251000.0,
+      "netProfitPrior": -24658000.0,
+      "netProfitYoY": -42.959688539216486,
+      "eps": -0.09,
+      "epsPrior": -0.063,
+      "epsYoY": -42.85714285714285,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": -6592000.0,
+      "netProfitCumPrior": 5699000.0,
       "filed": "2025-11-11"
     },
     "99588201": {
@@ -140042,6 +142599,21 @@
       "netProfitCumPrior": 10341000.0,
       "filed": "2025-11-12"
     },
+    "99699201": {
+      "quarter": "ไตรมาส 1/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-12"
+    },
     "99701101": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -140085,6 +142657,36 @@
       "cumMonths": 9,
       "netProfitCum": 411017000.0,
       "netProfitCumPrior": 262091000.0,
+      "filed": "2025-11-12"
+    },
+    "99702601": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-12"
+    },
+    "99704201": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-12"
     },
     "99705401": {
@@ -141167,6 +143769,21 @@
       "netProfitCumPrior": 288724000.0,
       "filed": "2025-11-12"
     },
+    "99762001": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-12"
+    },
     "99762301": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -141377,6 +143994,21 @@
       "netProfitCumPrior": 55441000.0,
       "filed": "2025-11-13"
     },
+    "99771701": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-13"
+    },
     "99773701": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -141482,6 +144114,21 @@
       "netProfitCumPrior": -15413760.0,
       "filed": "2025-11-13"
     },
+    "99780101": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-13"
+    },
     "99781501": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -141495,6 +144142,36 @@
       "cumMonths": 9,
       "netProfitCum": 568784000.0,
       "netProfitCumPrior": 547455000.0,
+      "filed": "2025-11-13"
+    },
+    "99781901": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-13"
+    },
+    "99783001": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-13"
     },
     "99783501": {
@@ -141872,6 +144549,21 @@
       "netProfitCumPrior": 114702000.0,
       "filed": "2025-11-13"
     },
+    "99810801": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-13"
+    },
     "99811801": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -142082,6 +144774,21 @@
       "netProfitCumPrior": 769446000.0,
       "filed": "2025-11-13"
     },
+    "99819101": {
+      "quarter": "ไตรมาส 2/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-13"
+    },
     "99820401": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -142277,6 +144984,21 @@
       "netProfitCumPrior": 23958000.0,
       "filed": "2025-11-13"
     },
+    "99827501": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-13"
+    },
     "99828901": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -142380,6 +145102,21 @@
       "cumMonths": 9,
       "netProfitCum": 21894000.0,
       "netProfitCumPrior": -75889000.0,
+      "filed": "2025-11-13"
+    },
+    "99833601": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-13"
     },
     "99834801": {
@@ -142680,6 +145417,21 @@
       "cumMonths": 9,
       "netProfitCum": 139127000.0,
       "netProfitCumPrior": 7976000.0,
+      "filed": "2025-11-13"
+    },
+    "99844501": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-13"
     },
     "99845801": {
@@ -143462,6 +146214,21 @@
       "netProfitCumPrior": 6545000.0,
       "filed": "2025-11-13"
     },
+    "99890301": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-13"
+    },
     "99890701": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -143520,6 +146287,21 @@
       "cumMonths": 9,
       "netProfitCum": 2072619000.0,
       "netProfitCumPrior": 1468921000.0,
+      "filed": "2025-11-13"
+    },
+    "99892601": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-13"
     },
     "99894701": {
@@ -143610,6 +146392,21 @@
       "cumMonths": 9,
       "netProfitCum": -5590000.0,
       "netProfitCumPrior": -807000.0,
+      "filed": "2025-11-13"
+    },
+    "99899701": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": 6282000.0,
+      "netProfitPrior": 4544000.0,
+      "netProfitYoY": 38.24823943661972,
+      "eps": 0.003,
+      "epsPrior": 0.002,
+      "epsYoY": 50.0,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": 35728000.0,
+      "netProfitCumPrior": 54259000.0,
       "filed": "2025-11-13"
     },
     "99899801": {
@@ -143745,6 +146542,21 @@
       "cumMonths": 9,
       "netProfitCum": 1580000.0,
       "netProfitCumPrior": -479429000.0,
+      "filed": "2025-11-13"
+    },
+    "99904301": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-13"
     },
     "99905301": {
@@ -144602,6 +147414,21 @@
       "netProfitCumPrior": 68422000.0,
       "filed": "2025-11-14"
     },
+    "99950201": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": 18794000.0,
+      "netProfitPrior": 16555000.0,
+      "netProfitYoY": 13.524614919963756,
+      "eps": 1.88,
+      "epsPrior": 1.66,
+      "epsYoY": 13.253012048192769,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": 9,
+      "netProfitCum": 34725000.0,
+      "netProfitCumPrior": 34531000.0,
+      "filed": "2025-11-14"
+    },
     "99950501": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -144675,6 +147502,21 @@
       "cumMonths": 9,
       "netProfitCum": 45968000.0,
       "netProfitCumPrior": 10365000.0,
+      "filed": "2025-11-14"
+    },
+    "99955501": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-14"
     },
     "99956101": {
@@ -144887,6 +147729,21 @@
       "netProfitCumPrior": 74503000.0,
       "filed": "2025-11-14"
     },
+    "99971501": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-14"
+    },
     "99972601": {
       "quarter": "ไตรมาส 3/2568",
       "periodEnd": "30 กันยายน 2568",
@@ -144912,6 +147769,21 @@
       "epsPrior": null,
       "epsYoY": null,
       "auditorOpinion": "ไม่มีเงื่อนไขและมีข้อสังเกต/เรื่องอื่น",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
+      "filed": "2025-11-14"
+    },
+    "99973801": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
       "cumMonths": null,
       "netProfitCum": null,
       "netProfitCumPrior": null,
@@ -145005,6 +147877,21 @@
       "cumMonths": 9,
       "netProfitCum": 44751000.0,
       "netProfitCumPrior": -549687000.0,
+      "filed": "2025-11-14"
+    },
+    "99981701": {
+      "quarter": "ไตรมาส 3/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-14"
     },
     "99984101": {
@@ -145215,6 +148102,21 @@
       "cumMonths": 9,
       "netProfitCum": 2067020000.0,
       "netProfitCumPrior": 2596825000.0,
+      "filed": "2025-11-14"
+    },
+    "99995201": {
+      "quarter": "ไตรมาส 2/2568",
+      "periodEnd": "30 กันยายน 2568",
+      "netProfit": null,
+      "netProfitPrior": null,
+      "netProfitYoY": null,
+      "eps": null,
+      "epsPrior": null,
+      "epsYoY": null,
+      "auditorOpinion": "ไม่มีเงื่อนไข",
+      "cumMonths": null,
+      "netProfitCum": null,
+      "netProfitCumPrior": null,
       "filed": "2025-11-14"
     },
     "99997701": {
