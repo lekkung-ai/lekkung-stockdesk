@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T21:02:32+07:00",
- "as_of": "2026-12-15",
+ "generated_at": "2026-12-16T09:01:49+07:00",
+ "as_of": "2026-12-16",
  "schema_version": 1,
  "sources": {
   "set_news": {
@@ -957,66 +957,6 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/8000NWS161120260800026590T.pdf"
-  },
-  "107469001": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "ITTHI",
-   "date": "2026-11-10",
-   "data": {
-    "ticker": "ITTHI",
-    "date": "2026-11-11",
-    "source_type": "W",
-    "shares": {
-     "old": 270200000,
-     "new": 344000,
-     "total": 270544000,
-     "basis": "actual"
-    },
-    "price": 0.5,
-    "prices": null,
-    "ratio": {
-     "a": 1.0,
-     "b": 1.0
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-29"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/8000NWS101120260800032190T.pdf"
-  },
-  "107468901": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "PROEN",
-   "date": "2026-11-10",
-   "data": {
-    "ticker": "PROEN",
-    "date": "2026-11-11",
-    "source_type": "W",
-    "shares": {
-     "old": 392568069,
-     "new": 13358,
-     "total": 392581427,
-     "basis": "actual"
-    },
-    "price": 1.0,
-    "prices": null,
-    "ratio": {
-     "a": 1.0,
-     "b": 1.0
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-14"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/1622NWS101120260800023590T.pdf"
   },
   "108306601": {
    "status": "ok",
