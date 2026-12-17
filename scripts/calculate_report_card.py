@@ -714,12 +714,48 @@ def stage_on(lookup, ticker, day):
     return STAGE_NO_DATA
 
 
-def stage_on_confirmed(confirmed, raw, ticker, day):
-    """Confirmed Stage (confirmedRuns) on `day` · ticker without confirmedRuns (or no confirmed lookup at all)
-    -> the raw Stage (stage_on with the raw lookup), so stage_at_entry_confirmed is never emptier than stage_at_entry."""
-    if confirmed and ticker in confirmed:
-        return stage_on(confirmed, ticker, day)
-    return stage_on(raw, ticker, day)
+def load_confirmed_from(path=STAGE_FILE):
+    """ticker -> first day its confirmed Stage is real · or None when the file has no confirmedRuns at all.
+    confirm_sequence seeds a ticker's first tracked day with the raw Stage (no history before it), so the
+    confirmed value only means "confirmed" from the ticker's upDays-th tracked day (rule D waits upDays days to
+    go up; going down is immediate) — earlier entries get stage_at_entry_confirmed = null."""
+    data = load_json(path)
+    if not isinstance(data, dict) or not isinstance(data.get("tickers"), list):
+        return None
+    if not any(isinstance(r, dict) and isinstance(r.get("confirmedRuns"), list) for r in data["tickers"]):
+        return None
+    conf = data.get("confirmed") if isinstance(data.get("confirmed"), dict) else {}
+    up_days = conf.get("upDays") if isinstance(conf.get("upDays"), int) and conf.get("upDays") > 0 else 3
+    dates = sorted(d for d in data.get("dates", []) if isinstance(d, str))
+    out = {}
+    for rec in data["tickers"]:
+        t = rec.get("ticker") if isinstance(rec, dict) else None
+        if not t or not isinstance(rec.get("confirmedRuns"), list):
+            continue
+        runs = [r for r in rec.get("runs") or [] if isinstance(r, (list, tuple)) and len(r) >= 3]
+        tracked = [d for d in dates if any(r[1] <= d <= r[2] for r in runs)]
+        if len(tracked) >= up_days:
+            out[t] = tracked[up_days - 1]
+    return out
+
+
+def stage_on_confirmed(confirmed, confirmed_from, ticker, day):
+    """Confirmed Stage (confirmedRuns) on `day` · None when it is not a real confirmed value:
+    no confirmedRuns in the file / for this ticker, or `day` is before the ticker's confirmed_from
+    (seeded first days). Never falls back to the raw Stage (that one stays in stage_at_entry)."""
+    if not confirmed or not confirmed_from or ticker not in confirmed or ticker not in confirmed_from:
+        return None
+    if day < confirmed_from[ticker]:
+        return None
+    return stage_on(confirmed, ticker, day)
+
+
+def stage_confirmed_range_of(confirmed_from):
+    """{first_date, typical_first_date, n_tickers} ของวันแรกที่มีค่ายืนยันจริง · ไม่มี confirmedRuns = None"""
+    if not confirmed_from:
+        return None
+    days = sorted(confirmed_from.values())
+    return {"first_date": days[0], "typical_first_date": days[len(days) // 2], "n_tickers": len(days)}
 
 
 def is_single_day(setup):
@@ -781,7 +817,7 @@ def setup_extras(all_setups, stage_available=True):
             "n_win": 0, "n_flat": 0, "n_loss": 0, "n_single_day": 0,
             "median_return_pct": None, "avg_win_pct": None, "avg_loss_pct": None,
             "payoff_ratio": None, "giveback_n": 0, "giveback_mfe_pct": GIVEBACK_MFE_PCT,
-            "hist": None, "hist_labels": HIST_LABELS, "by_stage": None, "by_stage_confirmed": None, "monthly": None,
+            "hist": None, "hist_labels": HIST_LABELS, "by_stage": None, "by_stage_confirmed": None, "n_no_confirmed": None, "monthly": None,
             "scatter": None, "scatter_sampled": False,
         }
 
@@ -813,9 +849,11 @@ def setup_extras(all_setups, stage_available=True):
             "win_rate_pct": _r2(_win_rate(rets)),
         }
 
-    def stage_table(field):
+    def stage_table(field, skip_null=False):
         groups = {}
         for s in closed:
+            if skip_null and s.get(field) is None:
+                continue
             groups.setdefault(s.get(field) or STAGE_NO_DATA, []).append(s)
         rows = []
         for stage in STAGE_ORDER:
@@ -829,7 +867,9 @@ def setup_extras(all_setups, stage_available=True):
 
     # by_stage = raw Stage at entry (unchanged) · by_stage_confirmed = confirmed Stage at entry (rule D) — the web shows this one
     by_stage = stage_table("stage_at_entry") if stage_available else None
-    by_stage_confirmed = stage_table("stage_at_entry_confirmed") if stage_available else None
+    # ไม้ที่ไม่มีค่ายืนยันจริง (ก่อนหุ้นตัวนั้นมี Stage ยืนยัน) ไม่อยู่ใน by_stage_confirmed · นับแยก n_no_confirmed
+    by_stage_confirmed = stage_table("stage_at_entry_confirmed", skip_null=True) if stage_available else None
+    n_no_confirmed = sum(1 for s in closed if s.get("stage_at_entry_confirmed") is None) if stage_available else None
 
     months = {}
     for s in closed:
@@ -864,6 +904,7 @@ def setup_extras(all_setups, stage_available=True):
         "hist_labels": HIST_LABELS,
         "by_stage": by_stage,
         "by_stage_confirmed": by_stage_confirmed,
+        "n_no_confirmed": n_no_confirmed,
         "monthly": monthly,
         "scatter": points,
         "scatter_sampled": sampled,
@@ -1081,6 +1122,7 @@ def main(argv=None):
 
     stage_lookup = load_stage_lookup(args.stage_file)
     confirmed_lookup = load_stage_lookup(args.stage_file, key="confirmedRuns") if stage_lookup is not None else None
+    confirmed_from = load_confirmed_from(args.stage_file) if confirmed_lookup else None
     if stage_lookup is None:
         print(f"[report-card] WARNING: stage file not found/unreadable ({args.stage_file}) - stage_at_entry = null, by_stage = null.")
     else:
@@ -1142,7 +1184,7 @@ def main(argv=None):
             drop_returns += exit_on_drop_returns(hit_dates, series, cal)
             for st in t_setups:
                 st["stage_at_entry"] = stage_on(stage_lookup, ticker, st["entry_date"])
-                st["stage_at_entry_confirmed"] = stage_on_confirmed(confirmed_lookup, stage_lookup, ticker,
+                st["stage_at_entry_confirmed"] = stage_on_confirmed(confirmed_lookup, confirmed_from, ticker,
                                                                     st["entry_date"])
                 st["exit_reason"] = exit_reason(st)
                 scan_setups.append({"ticker": ticker, **st})
@@ -1226,6 +1268,8 @@ def main(argv=None):
         "price_range": {"first_date": price_start, "first_signal_date": first_signal},
         "non_trading_dates": sorted(holidays),
         "scans": result_scans,
+        # ช่วงที่มี Stage ยืนยันจริง (stage_at_entry_confirmed) · ก่อน from ของแต่ละหุ้น = null (นับใน n_no_confirmed)
+        "stage_confirmed_range": stage_confirmed_range_of(confirmed_from),
     }
     if regime is not None:
         rng = output["scan_range"]

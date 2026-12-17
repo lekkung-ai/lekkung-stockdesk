@@ -44,6 +44,8 @@ from calculate_report_card import (  # noqa: E402
     setup_extras,
     stage_on,
     stage_on_confirmed,
+    load_confirmed_from,
+    stage_confirmed_range_of,
     summarize_horizon,
     summarize_setups,
     win_flat_loss,
@@ -175,34 +177,52 @@ class StageLookupTest(unittest.TestCase):
 
 
 class ConfirmedStageTest(unittest.TestCase):
-    """stage_at_entry_confirmed = confirmedRuns (rule D) · ticker without confirmedRuns = raw runs"""
-    def test_confirmed_lookup_with_raw_fallback(self):
+    """stage_at_entry_confirmed = confirmedRuns (rule D) only from the ticker's upDays-th tracked day · else null"""
+    def _file(self, data):
         f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8")
-        json.dump({"tickers": [
-            {"ticker": "OR", "runs": [["Warning", "2026-12-01", "2026-12-10"], ["S.Bull", "2026-12-11", "2026-12-14"]],
-             "confirmedRuns": [["Warning", "2026-12-01", "2026-12-14"]]},
-            {"ticker": "OLD", "runs": [["Bull", "2026-12-01", "2026-12-14"]]}]}, f)
+        json.dump(data, f)
         f.close()
         self.addCleanup(os.unlink, f.name)
-        raw = load_stage_lookup(f.name)
-        conf = load_stage_lookup(f.name, key="confirmedRuns")
-        self.assertEqual(set(conf), {"OR"})
-        self.assertEqual(stage_on(raw, "OR", "2026-12-11"), "S.Bull")                       # raw unchanged
-        self.assertEqual(stage_on_confirmed(conf, raw, "OR", "2026-12-11"), "Warning")
-        self.assertEqual(stage_on_confirmed(conf, raw, "OLD", "2026-12-05"), "Bull")         # no confirmedRuns -> raw
-        self.assertEqual(stage_on_confirmed(None, raw, "OR", "2026-12-11"), "S.Bull")        # no confirmed at all -> raw
-        self.assertEqual(stage_on_confirmed(conf, raw, "OR", "2026-11-01"), STAGE_NO_DATA)
-        self.assertIsNone(stage_on_confirmed(None, None, "OR", "2026-12-11"))               # no stage file
+        return f.name
 
-    def test_by_stage_confirmed_groups_on_new_field_and_by_stage_stays_raw(self):
+    def test_confirmed_only_after_seeded_days_and_never_raw_fallback(self):
+        dates = ["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08"]
+        path = self._file({"dates": dates, "confirmed": {"upDays": 3}, "tickers": [
+            {"ticker": "OR", "runs": [["Warning", "2026-12-01", "2026-12-04"], ["S.Bull", "2026-12-07", "2026-12-08"]],
+             "confirmedRuns": [["Warning", "2026-12-01", "2026-12-08"]]},
+            {"ticker": "NEWB", "runs": [["Bull", "2026-12-04", "2026-12-08"]],
+             "confirmedRuns": [["Bull", "2026-12-04", "2026-12-08"]]},
+            {"ticker": "OLD", "runs": [["Bull", "2026-12-01", "2026-12-08"]]}]})
+        raw = load_stage_lookup(path)
+        conf = load_stage_lookup(path, key="confirmedRuns")
+        cfrom = load_confirmed_from(path)
+        self.assertEqual(cfrom, {"OR": "2026-12-03", "NEWB": "2026-12-08"})        # 3rd tracked day
+        self.assertEqual(stage_on(raw, "OR", "2026-12-07"), "S.Bull")              # raw unchanged
+        self.assertEqual(stage_on_confirmed(conf, cfrom, "OR", "2026-12-07"), "Warning")
+        self.assertIsNone(stage_on_confirmed(conf, cfrom, "OR", "2026-12-02"))     # seeded days: not confirmed
+        self.assertIsNone(stage_on_confirmed(conf, cfrom, "NEWB", "2026-12-07"))
+        self.assertEqual(stage_on_confirmed(conf, cfrom, "NEWB", "2026-12-08"), "Bull")
+        self.assertIsNone(stage_on_confirmed(conf, cfrom, "OLD", "2026-12-07"))    # no confirmedRuns: no raw fallback
+        self.assertIsNone(stage_on_confirmed(None, None, "OR", "2026-12-07"))
+        self.assertEqual(stage_confirmed_range_of(cfrom),
+                         {"first_date": "2026-12-03", "typical_first_date": "2026-12-08", "n_tickers": 2})
+        self.assertIsNone(stage_confirmed_range_of(None))
+
+    def test_file_without_confirmed_runs_gives_no_range(self):
+        path = self._file({"dates": ["2026-12-01"], "tickers": [{"ticker": "A", "runs": [["Bull", "2026-12-01", "2026-12-01"]]}]})
+        self.assertIsNone(load_confirmed_from(path))
+
+    def test_by_stage_confirmed_skips_null_and_counts_them(self):
         rows = [dict(setup(1.0, stage="S.Bull"), stage_at_entry_confirmed="Warning"),
                 dict(setup(-1.0, stage="Bull"), stage_at_entry_confirmed="Bull"),
-                setup(2.0, stage="Bear")]                                 # older row without the field
+                dict(setup(3.0, stage="Bull"), stage_at_entry_confirmed=None),   # before confirmed range
+                setup(2.0, stage="Bear")]                                         # older row without the field
         ex = setup_extras(rows)
         self.assertEqual([r["stage"] for r in ex["by_stage"]], ["S.Bull", "Bull", "Bear"])
-        self.assertEqual([(r["stage"], r["n"]) for r in ex["by_stage_confirmed"]],
-                         [("Bull", 1), ("Warning", 1), (STAGE_NO_DATA, 1)])
+        self.assertEqual([(r["stage"], r["n"]) for r in ex["by_stage_confirmed"]], [("Bull", 1), ("Warning", 1)])
+        self.assertEqual(ex["n_no_confirmed"], 2)
         self.assertIsNone(setup_extras(rows, stage_available=False)["by_stage_confirmed"])
+        self.assertIsNone(setup_extras(rows, stage_available=False)["n_no_confirmed"])
         self.assertIsNone(setup_extras([setup(1.0, status="open")])["by_stage_confirmed"])
 
 
