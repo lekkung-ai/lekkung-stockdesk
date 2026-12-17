@@ -1,22 +1,23 @@
 {
- "generated_at": "2026-12-17T17:02:13+07:00",
+ "generated_at": "2026-12-17T21:02:08+07:00",
  "as_of": "2026-12-17",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 20,
-   "fetched_now": 0,
+   "headlines": 21,
+   "fetched_now": 1,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 5
  },
  "counts": {
   "listing": 10,
   "board": 7,
   "XW": 2,
+  "ro_result": 1,
   "XR": 2
  },
  "warnings": [],
@@ -513,6 +514,35 @@
    }
   },
   {
+   "id": "RORES:SCM:108512101",
+   "kind": "ro_result",
+   "ticker": "SCM",
+   "date": "2026-12-17",
+   "news_id": "108512101",
+   "report_date": "2026-12-17",
+   "security": "หุ้นสามัญ",
+   "offered_to": "ผู้ถือหุ้นสามัญทั้งหมด",
+   "ratio": {
+    "a": 1.0,
+    "b": 3.0
+   },
+   "price": 0.15,
+   "subscription": [
+    "2026-11-30",
+    "2026-12-11"
+   ],
+   "allotted": 2691523456,
+   "sold": 100001412,
+   "left": 2591522044,
+   "proceeds": 15000211.8,
+   "take_up_pct": 3.72,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108512101",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108512101&symbol=SCM"
+   }
+  },
+  {
    "id": "XR:NOBLE:2026-12-29",
    "kind": "XR",
    "ticker": "NOBLE",
@@ -980,6 +1010,32 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202612/1890NWS111220260906181460T.pdf"
+  },
+  "108512101": {
+   "status": "ok",
+   "kind": "ro_result",
+   "ticker": "SCM",
+   "date": "2026-12-17",
+   "data": {
+    "report_date": "2026-12-17",
+    "security": "หุ้นสามัญ",
+    "offered_to": "ผู้ถือหุ้นสามัญทั้งหมด",
+    "ratio": {
+     "a": 1.0,
+     "b": 3.0
+    },
+    "price": 0.15,
+    "subscription": [
+     "2026-11-30",
+     "2026-12-11"
+    ],
+    "allotted": 2691523456,
+    "sold": 100001412,
+    "left": 2591522044,
+    "proceeds": 15000211.8,
+    "take_up_pct": 3.72
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/1519NWS171220261703297000T.pdf"
   }
  }
 }
