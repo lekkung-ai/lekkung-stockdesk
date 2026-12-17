@@ -1,8 +1,40 @@
 {
-  "generated_at": "2026-12-15T18:08:38+07:00",
+  "generated_at": "2026-12-17T09:46:18+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "285b9a8e-f684-4797-bcf5-ac047ab43d4b",
+      "title": "ttb wealth | Trade Code | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/market/131037-ttb-wealth-trade-code",
+      "tickers": [
+        "BA",
+        "GPSC",
+        "TRUE"
+      ],
+      "symbolId": "22222,51704,115875",
+      "broker": "ttb wealth",
+      "rating": null,
+      "companyName": "Trade Code",
+      "date": "2026-12-17T09:14:04+07:00",
+      "ts": 1797473644000,
+      "fileUrl": null
+    },
+    {
+      "uuid": "36ff0eca-9cc7-41c8-8503-3167103f1992",
+      "title": "BUY by GLOBLEX | Millennium Group Corporation (Asia) Public Company Limited (MGC) | Research as of 15 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131032-buy-globlex-mgc",
+      "tickers": [
+        "MGC"
+      ],
+      "symbolId": "115693",
+      "broker": "GLOBLEX",
+      "rating": "BUY",
+      "companyName": "Millennium Group Corporation (Asia) Public Company Limited",
+      "date": "2026-12-15T18:15:29+07:00",
+      "ts": 1797333329000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/research_36806_1_20261215-MGC_U_EN.pdf"
+    },
     {
       "uuid": "dbe934a5-53b2-49ad-83c6-854f18eac42c",
       "title": "BBB+ by TRIS | UNIVENTURES PUBLIC COMPANY LIMITED (UV) | Research as of 15 December 2026",
