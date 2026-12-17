@@ -48,6 +48,7 @@ export default async function ScanDetailPage({
         assumptions: data.assumptions ?? {},
         history_range: data.history_range,
         price_range: data.price_range,
+        stage_confirmed_range: data.stage_confirmed_range ?? null,
       }}
     />
   );

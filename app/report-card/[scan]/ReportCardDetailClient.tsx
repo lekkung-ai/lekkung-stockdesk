@@ -33,6 +33,8 @@ import {
   SetupEntry,
   SetupSummary,
   beYear,
+  confirmedRangeText,
+  entryStageInfo,
   entryStageOf,
   stageTableOf,
   fmtInt,
@@ -173,15 +175,23 @@ function ExitTag({ s }: { s: SetupEntry }) {
 
 /* ---------- sections ---------- */
 
-function StageTable({ sum }: { sum: SetupSummary }) {
+function StageTable({ sum, meta }: { sum: SetupSummary; meta: ReportMeta }) {
   const { rows, confirmed } = stageTableOf(sum);
+  const range = confirmedRangeText(meta.stage_confirmed_range);
+  const nNo = typeof sum.n_no_confirmed === 'number' ? sum.n_no_confirmed : 0;
   if (!rows || rows.length === 0) return null;
   const mx = Math.max(1, ...rows.map(r => Math.abs(r.avg_return_pct ?? 0)));
   return (
     <div className={`${CARD} p-5`}>
       <SectionTitle kind="setup">ผลแยกตาม stage ของหุ้นตอนเข้าซื้อ</SectionTitle>
       <p className={`${TS.body} text-white/45 mt-0.5`}>Market Stage ของหุ้นตัวนั้นในวันเข้าซื้อ เรียงตามลำดับ stage</p>
-      {confirmed && <p className={`${TS.body} text-white/45`} data-testid="rc-stage-confirmed-note">Stage ตอนเข้า = Stage ยืนยัน (ขาขึ้นต้องติดกัน 3 วันทำการ · ตกเปลี่ยนทันที)</p>}
+      {confirmed && (
+        <p className={`${TS.body} text-white/45`} data-testid="rc-stage-confirmed-note">
+          Stage ตอนเข้า = Stage ยืนยัน (ขาขึ้นต้องติดกัน 3 วันทำการ · ตกเปลี่ยนทันที)
+          {range && <> · {range}</>}
+          {nNo > 0 && <> · ไม้ที่เข้าก่อนหุ้นตัวนั้นมี Stage ยืนยัน {nNo.toLocaleString()} ไม้ ไม่นับในตารางนี้</>}
+        </p>
+      )}
       <div className="overflow-x-auto mt-3">
         <table className="w-full text-left min-w-[460px]">
           <thead>
@@ -410,6 +420,9 @@ function SetupTables({ setups }: { setups: SetupEntry[] }) {
   const onHeaderSort = (key: SortKey) => setSort(nextSort(sort, key));
 
   const showStage = setups.some(s => entryStageOf(s) != null);
+  // ไฟล์มี Stage ยืนยันแล้ว → ไม้ที่ไม่มีค่ายืนยัน (เข้าก่อนช่วงที่มี) แสดงค่าดิบพร้อมป้าย "ดิบ"
+  const stageConfirmedScan = setups.some(s => typeof s.stage_at_entry_confirmed === 'string');
+  const rawMark = (s: SetupEntry) => stageConfirmedScan && !entryStageInfo(s).confirmed && entryStageOf(s) !== 'ไม่มีข้อมูล';
 
   const tickerTotal = useMemo(() => {
     const c: Record<string, number> = {};
@@ -481,7 +494,12 @@ function SetupTables({ setups }: { setups: SetupEntry[] }) {
           {showStage && (
             <Td>
               {entryStageOf(s) ? (
-                <span className={`px-1.5 py-0.5 rounded ${TS.caption} whitespace-nowrap ${stageCls(entryStageOf(s) === 'ไม่มีข้อมูล' ? null : entryStageOf(s))}`}>{entryStageOf(s)}</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded ${TS.caption} whitespace-nowrap ${stageCls(entryStageOf(s) === 'ไม่มีข้อมูล' ? null : entryStageOf(s))}`}
+                  title={rawMark(s) ? 'ค่าดิบ — วันเข้าอยู่ก่อนหุ้นตัวนี้มี Stage ยืนยัน' : undefined}
+                >
+                  {entryStageOf(s)}{rawMark(s) && <span className="opacity-60"> · ดิบ</span>}
+                </span>
               ) : (
                 <span className="text-white/20">—</span>
               )}
@@ -676,7 +694,7 @@ export default function ReportCardDetailClient({
       {/* 8. stage + รายเดือน */}
       {(hasStage || hasMonthly) && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          {hasStage && <StageTable sum={sum} />}
+          {hasStage && <StageTable sum={sum} meta={meta} />}
           {hasMonthly && (
             <div className={`${CARD} p-5 min-w-0`}>
               <SectionTitle kind="setup">ผลรายเดือน</SectionTitle>

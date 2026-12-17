@@ -142,6 +142,8 @@ export interface SetupSummary {
   by_stage?: StageRow[] | null;
   /** by_stage แต่แยกตาม stage_at_entry_confirmed (Stage ยืนยัน) · ไฟล์เก่าไม่มี */
   by_stage_confirmed?: StageRow[] | null;
+  /** ไม้ปิดที่ไม่มี Stage ยืนยันจริง (เข้าก่อนหุ้นตัวนั้นมีค่ายืนยัน) · ไม่อยู่ใน by_stage_confirmed */
+  n_no_confirmed?: number | null;
   monthly?: MonthRow[] | null;
   scatter?: [number, number][] | null;
   scatter_sampled?: boolean;
@@ -216,7 +218,11 @@ export interface ReportMeta {
   price_range?: { first_date: string; first_signal_date: string };
   scan_range?: DateRange;
   setup_formula_version?: number;
+  /** ช่วงที่มี Stage ยืนยันจริง: first_date = หุ้นตัวแรก · typical_first_date = หุ้นส่วนใหญ่ (มัธยฐาน) */
+  stage_confirmed_range?: StageConfirmedRange | null;
 }
+
+export interface StageConfirmedRange { first_date: string; typical_first_date: string; n_tickers: number }
 
 export interface ReportCardFile extends ReportMeta {
   scans: Record<string, ScanReport>;
@@ -266,9 +272,23 @@ export function formatGenerated(iso: string): string {
   return `${parseInt(m[3], 10)} ${SHORT_MONTHS[parseInt(m[2], 10) - 1]} ${parseInt(m[1], 10) + 543} ${m[4]}:${m[5]} น.`;
 }
 
-// ── Stage ตอนเข้า: Stage ยืนยัน (แบบ D) ก่อน · ไฟล์ก่อนสแกน 17 ธ.ค. ไม่มีฟิลด์ใหม่ → ค่าดิบเดิม
+// ── Stage ตอนเข้า: Stage ยืนยัน (แบบ D) ก่อน · stage_at_entry_confirmed = null (เข้าก่อนหุ้นตัวนั้นมีค่ายืนยัน)
+//    หรือไฟล์ก่อนสแกน 17 ธ.ค. (ไม่มีฟิลด์) → ค่าดิบ แต่ confirmed = false (ห้ามแปะว่ายืนยัน)
+export function entryStageInfo(s: Pick<SetupEntry, 'stage_at_entry' | 'stage_at_entry_confirmed'>): { stage: string | null; confirmed: boolean } {
+  if (typeof s.stage_at_entry_confirmed === 'string') return { stage: s.stage_at_entry_confirmed, confirmed: true };
+  return { stage: s.stage_at_entry ?? null, confirmed: false };
+}
+
 export function entryStageOf(s: Pick<SetupEntry, 'stage_at_entry' | 'stage_at_entry_confirmed'>): string | null {
-  return s.stage_at_entry_confirmed ?? s.stage_at_entry ?? null;
+  return entryStageInfo(s).stage;
+}
+
+/** ข้อความช่วงที่มีค่ายืนยัน: "มี Stage ยืนยันตั้งแต่ 26 มิ.ย. (หุ้นส่วนใหญ่ 6 ก.ค.)" · ไม่มีช่วง = null */
+export function confirmedRangeText(r: StageConfirmedRange | null | undefined): string | null {
+  if (!r || typeof r.first_date !== 'string') return null;
+  const first = fmtShortDate(r.first_date);
+  const typical = typeof r.typical_first_date === 'string' && r.typical_first_date !== r.first_date ? ` (หุ้นส่วนใหญ่ ${fmtShortDate(r.typical_first_date)})` : '';
+  return `มี Stage ยืนยันตั้งแต่ ${first}${typical}`;
 }
 
 /** ตารางผลแยกตาม Stage ตอนเข้า: by_stage_confirmed ถ้ามี (confirmed = true) · ไม่งั้น by_stage ดิบ */

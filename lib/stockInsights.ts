@@ -144,8 +144,9 @@ export function setupsForTicker(scans: RawReportCardScans | null | undefined, ti
       const row = toSetupRow(scan, s);
       if (!row) continue;
       if (row.status === 'open') {
-        // Stage ยืนยันตอนเข้า (คู่กับ by_stage_confirmed ที่ stockInsightsData ส่งมา) · ไฟล์เก่า = ค่าดิบ
-        const st = typeof s.stage_at_entry_confirmed === 'string' ? s.stage_at_entry_confirmed : s.stage_at_entry;
+        // Stage ยืนยันตอนเข้า (คู่กับ by_stage_confirmed ที่ stockInsightsData ส่งมา) · ไฟล์เก่า (ไม่มีฟิลด์) = ค่าดิบคู่ by_stage
+        // มีฟิลด์แต่ null = เข้าก่อนหุ้นตัวนี้มีค่ายืนยัน → ไม่มี Stage (ไม่จับคู่กับตาราง Stage ยืนยัน)
+        const st = 'stage_at_entry_confirmed' in s ? s.stage_at_entry_confirmed : s.stage_at_entry;
         open.push({ ...row, stageAtEntry: typeof st === 'string' ? st : null });
       } else {
         const exit = typeof s.exit_date === 'string' ? s.exit_date : row.entryDate;
