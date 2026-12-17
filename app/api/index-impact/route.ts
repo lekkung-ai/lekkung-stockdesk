@@ -1,6 +1,6 @@
 // /api/index-impact — สดระหว่างวัน · ดึง + สูตรอยู่ที่ lib/indexImpact.ts (ชุดเดียวกับ snapshot หลังตลาดปิด)
 import {
-  computeIndexImpact, fetchSET100, fetchSETIndexWithTime, fetchSupplementalStocks, mergeStocks,
+  computeIndexImpact, fetchSET100, fetchSETIndexWithTime, fetchSetTotalMarketCapCached, fetchSupplementalStocks, mergeStocks,
 } from '@/lib/indexImpact';
 
 export interface StockImpact {
@@ -36,7 +36,10 @@ export async function GET() {
     );
   }
 
-  const { set100MarketCap, totalSETMarketCap, rows, sectorImpacts } = computeIndexImpact(stocks, setIndex);
+  // มูลค่าตลาดรวมจริง (8 กลุ่ม · จำใน memory 1 ชม.) · ไม่ครบ → สูตรเดิม ÷ 0.82 (source ขึ้นต้น estimate)
+  const realTotal = await fetchSetTotalMarketCapCached(set100?.cookie);
+  const { set100MarketCap, totalSETMarketCap, totalSETMarketCapSource, rows, sectorImpacts } =
+    computeIndexImpact(stocks, setIndex, realTotal);
   const impacts: StockImpact[] = rows.map(r => ({
     ticker: r.ticker, company: r.company, price: r.price, priceChange: r.priceChange, pctChange: r.pctChange, impact: r.impact,
   }));
@@ -45,7 +48,7 @@ export async function GET() {
   const losers  = impacts.filter(x => x.impact < 0).reverse().slice(0, 10);
 
   return Response.json(
-    { setIndex, set100MarketCap, totalSETMarketCap, gainers, losers, sectorImpacts },
+    { setIndex, set100MarketCap, totalSETMarketCap, totalSETMarketCapSource, gainers, losers, sectorImpacts },
     { headers: { 'Cache-Control': 'public, max-age=120, stale-while-revalidate=60' } }
   );
 }
