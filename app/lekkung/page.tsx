@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { lekkungData } from '@/lib/strategyData';
 import { daysInScan } from '@/lib/scanDays';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
@@ -28,11 +28,22 @@ import ReportCardButton from '@/components/ReportCardButton';
 import { getScanDiff } from '@/lib/scanDiff';
 import { lekkungHistory } from '@/lib/scanHistoryData/lekkung';
 import { markersFromSetupStarts } from '@/lib/scanMarkers';
+import {
+  firstDayOfCurrentSetup, pctFromFirstDay, displayedPrice, shortThaiDate, compareFirstDayPct, type FirstDay,
+} from '@/lib/firstDay';
 import { quarterShort, fyShort } from '@/lib/growthPeriod';
 import rawIncomplete from '@/data/scans/lekkung_incomplete.json';
 import React from 'react';
 
 const incompleteItems = Array.isArray(rawIncomplete) ? rawIncomplete : [];
+
+// ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history ที่หน้านี้โหลดอยู่แล้ว) — คิดครั้งเดียว
+const firstDayByTicker = new Map<string, FirstDay | null>(
+  lekkungHistory.tickers.map(t => [t.ticker, firstDayOfCurrentSetup(t)]),
+);
+
+const FIRST_DAY_TIP =
+  'เทียบราคาปิดวันแรกที่ติดสแกนในไม้นี้ · Report Card วัดจากราคาปิดวันถัดไป (ซื้อได้จริงหลังเห็นสแกน) ตัวเลขจึงต่างกันเล็กน้อย';
 
 export default function LekkungPage() {
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
@@ -52,6 +63,12 @@ export default function LekkungPage() {
     setSortConfig(prev => prev?.key === key ? { key, dir: prev.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'desc' });
   };
 
+  // % จากราคาปิดวันแรกของไม้ · ใช้ราคาตัวเดียวกับที่คอลัมน์ Price แสดง (สดถ้ามี)
+  const firstDayPct = useCallback((s: { Ticker: string; Close: number }) => pctFromFirstDay(
+    displayedPrice(s.Close, priceMap[s.Ticker], fetchDone),
+    firstDayByTicker.get(s.Ticker) ?? null,
+  ), [priceMap, fetchDone]);
+
   const filtered = useMemo(() => {
     let result = lekkungData
       .filter(s => diffFilter !== 'new' || newSet.has(s.Ticker));
@@ -62,6 +79,9 @@ export default function LekkungPage() {
           const aVal = daysInScan('lekkung', a.Ticker) ?? -1;
           const bVal = daysInScan('lekkung', b.Ticker) ?? -1;
           return sortConfig.dir === 'asc' ? aVal - bVal : bVal - aVal;
+        }
+        if (sortConfig.key === '__firstday') {
+          return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);
         }
         if (sortConfig.key === '__ema10diff') {
           const aVal = (a.Close != null && a.EMA_10 != null) ? (a.Close - a.EMA_10) : -Infinity;
@@ -79,11 +99,11 @@ export default function LekkungPage() {
       result = result.sort((a, b) => (b.NetProfit_Growth_QoQY ?? -Infinity) - (a.NetProfit_Growth_QoQY ?? -Infinity));
     }
     return result;
-  }, [sortConfig, diffFilter, newSet]);
+  }, [sortConfig, diffFilter, newSet, firstDayPct]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [sortConfig, diffFilter, newSet]
+    [sortConfig, diffFilter, newSet, firstDayPct]
   );
   const displayRows = isMobile ? visibleRows : filtered;
   // No chart until a row is clicked — the top chart used to default to the
@@ -142,6 +162,7 @@ export default function LekkungPage() {
             <SortableTh sortKey="Ticker" currentSort={sortConfig} onSort={handleSort}>Symbol</SortableTh>
             <SortableTh right sortKey="Close" currentSort={sortConfig} onSort={handleSort} title={livePriceTitle(pricesAt)}>Price</SortableTh>
             <SortableTh right sortKey="__days" currentSort={sortConfig} onSort={handleSort} title="วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ">Days</SortableTh>
+            <SortableTh right sortKey="__firstday" currentSort={sortConfig} onSort={handleSort} title={FIRST_DAY_TIP}>จากวันแรก</SortableTh>
             <SortableTh right sortKey="PE_Ratio" currentSort={sortConfig} onSort={handleSort}>P/E</SortableTh>
             <SortableTh right sortKey="ROE" currentSort={sortConfig} onSort={handleSort}>ROE</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="Revenue_Growth_YoY" currentSort={sortConfig} onSort={handleSort}>Rev Gr (YoY)</SortableTh>
@@ -187,6 +208,9 @@ export default function LekkungPage() {
                   >
                     {daysInScan('lekkung', s.Ticker) ?? '—'}
                   </span>
+                </Td>
+                <Td right mono>
+                  <FirstDayCell first={firstDayByTicker.get(s.Ticker) ?? null} pct={firstDayPct(s)} />
                 </Td>
                 <Td right mono>{formatPE(s.PE_Ratio)}</Td>
                 <Td right mono>
@@ -237,7 +261,7 @@ export default function LekkungPage() {
               </tr>
               {activeTicker === s.Ticker && (
                 <tr key={`${s.Ticker}-chart`} className="bg-black/20 border-b border-white/[0.04]">
-                  <td colSpan={12} className="p-4">
+                  <td colSpan={13} className="p-4">
                     <div className="bg-[#13161e] border border-emerald-500/25 rounded-xl p-4 shadow-xl space-y-3">
                       <div className="flex items-center justify-between gap-3 flex-wrap border-b border-white/[0.06] pb-3">
                         <div className="flex items-center gap-3 flex-wrap">
@@ -287,14 +311,14 @@ export default function LekkungPage() {
           })}
           {isMobile && visibleCount < totalCount && (
             <tr ref={sentinelRef}>
-              <td colSpan={12} className="py-3 text-center text-[11px] text-white/25">
+              <td colSpan={13} className="py-3 text-center text-[11px] text-white/25">
                 กำลังโหลดเพิ่ม…
               </td>
             </tr>
           )}
           {filtered.length === 0 && (
             <tr>
-              <td colSpan={12} className="py-12 text-center text-[13px] text-white/25">
+              <td colSpan={13} className="py-12 text-center text-[13px] text-white/25">
                 ไม่พบหุ้นที่ตรงกับ filter
               </td>
             </tr>
@@ -306,6 +330,19 @@ export default function LekkungPage() {
       </>
       )}
       <ScrollToTopButton />
+    </div>
+  );
+}
+
+function FirstDayCell({ first, pct }: { first: FirstDay | null; pct: number | null }) {
+  if (first == null || pct == null) {
+    return <span className="text-white/30" title="ไม้นี้เริ่มก่อนช่วงข้อมูลย้อนหลัง 90 วัน หรือไม่มีราคาวันแรก">—</span>;
+  }
+  const color = pct > 0 ? 'text-[#00a888]' : pct < 0 ? 'text-[#e76624]' : 'text-white/60';
+  return (
+    <div className="flex flex-col items-end leading-tight">
+      <span className={`font-semibold ${color}`}>{(pct > 0 ? '+' : '') + pct.toFixed(1) + '%'}</span>
+      <span className="text-label text-white/40">เจอ {shortThaiDate(first.date)} · {first.price.toFixed(2)}</span>
     </div>
   );
 }
