@@ -1,8 +1,341 @@
 {
-  "generated_at": "2026-12-17T09:46:18+07:00",
+  "generated_at": "2026-12-17T18:09:30+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "460d8a14-31c2-4e23-a6c1-fdd773297022",
+      "title": "BBB+ โดย TRIS | บริษัท สเตคอน กรุ๊ป จำกัด (มหาชน) (STECON) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131146-bbb-tris-stecon",
+      "tickers": [
+        "STECON"
+      ],
+      "symbolId": "124457",
+      "broker": "TRIS",
+      "rating": "BBB+",
+      "companyName": "บริษัท สเตคอน กรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-17T17:05:12+07:00",
+      "ts": 1797501912000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/STECON17Dec26-t.pdf"
+    },
+    {
+      "uuid": "530dc7e7-b3f9-4d91-a1f2-918af09379af",
+      "title": "BBB+ by TRIS | STECON GROUP PUBLIC COMPANY LIMITED (STECON) | Research as of 17 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131145-bbb-tris-stecon",
+      "tickers": [
+        "STECON"
+      ],
+      "symbolId": "124457",
+      "broker": "TRIS",
+      "rating": "BBB+",
+      "companyName": "STECON GROUP PUBLIC COMPANY LIMITED",
+      "date": "2026-12-17T17:00:26+07:00",
+      "ts": 1797501626000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/STECON17Dec26-e.pdf"
+    },
+    {
+      "uuid": "6e798317-2ecb-45c1-b7fd-094dea13238e",
+      "title": "BUY by ASP | ADVANCED INFO SERVICE PUBLIC COMPANY LIMITED (ADVANC) | Research as of 17 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131137-buy-asp-advanc",
+      "tickers": [
+        "ADVANC"
+      ],
+      "symbolId": "743",
+      "broker": "ASP",
+      "rating": "BUY",
+      "companyName": "ADVANCED INFO SERVICE PUBLIC COMPANY LIMITED",
+      "date": "2026-12-17T14:09:55+07:00",
+      "ts": 1797491395000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/ADVANC261217.pdf"
+    },
+    {
+      "uuid": "1ccb9912-6925-4d10-9489-1bf4dbe3cfc1",
+      "title": "TRINITY | QUICK WIN AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131135-trinity-quick-win-afternoon-stock",
+      "tickers": [
+        "MBK"
+      ],
+      "symbolId": "1478",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN AFTERNOON Stock",
+      "date": "2026-12-17T13:57:00+07:00",
+      "ts": 1797490620000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/AFTERNOON-STOCK17DEC26-MBK.pdf"
+    },
+    {
+      "uuid": "28fb9d64-0cde-48c2-bb43-eab5aaee2500",
+      "title": "TRINITY | Block Trade AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131136-trinity-block-trade-afternoon-stock-",
+      "tickers": [
+        "IVL"
+      ],
+      "symbolId": "12722",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade AFTERNOON Stock",
+      "date": "2026-12-17T13:53:51+07:00",
+      "ts": 1797490431000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Afternoon-17DEC26-IVL.pdf"
+    },
+    {
+      "uuid": "23cc265c-7a07-48fc-a87f-c84599195e6a",
+      "title": "BUY โดย ASL | บริษัท ศุภาลัย จำกัด (มหาชน) (SPALI) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131131-buy-asl-spali",
+      "tickers": [
+        "SPALI"
+      ],
+      "symbolId": "1012",
+      "broker": "ASL",
+      "rating": "BUY",
+      "companyName": "บริษัท ศุภาลัย จำกัด (มหาชน)",
+      "date": "2026-12-17T13:48:15+07:00",
+      "ts": 1797490095000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/SPALI-Initial-Report-17122026.pdf"
+    },
+    {
+      "uuid": "5d5b5b45-4e46-4d93-80ac-d3db15284d60",
+      "title": "Reduce by KSS | TISCO FINANCIAL GROUP PUBLIC COMPANY LIMITED (TISCO) | Research as of 17 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131128-reduce-kss-tisco",
+      "tickers": [
+        "TISCO"
+      ],
+      "symbolId": "10978",
+      "broker": "KSS",
+      "rating": "Reduce",
+      "companyName": "TISCO FINANCIAL GROUP PUBLIC COMPANY LIMITED",
+      "date": "2026-12-17T13:21:32+07:00",
+      "ts": 1797488492000,
+      "fileUrl": null
+    },
+    {
+      "uuid": "df64d6f2-3cec-4e53-aac2-88fb068441a3",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131124-lhs-trading-ideas",
+      "tickers": [
+        "BDMS",
+        "BTG"
+      ],
+      "symbolId": "731,2480",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-17T13:21:29+07:00",
+      "ts": 1797488489000,
+      "fileUrl": null
+    },
+    {
+      "uuid": "4207c95f-a526-4d4c-898f-510900951a81",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท ซีพี ออลล์ จำกัด (มหาชน) (CPALL) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131120-buy-maintain-yuanta-cpall",
+      "tickers": [
+        "CPALL"
+      ],
+      "symbolId": "4086",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท ซีพี ออลล์ จำกัด (มหาชน)",
+      "date": "2026-12-17T11:39:11+07:00",
+      "ts": 1797482351000,
+      "fileUrl": null
+    },
+    {
+      "uuid": "21c0d21a-f3a0-4c88-bd07-5b28e881c4ce",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท เมเจอร์ ซีนีเพล็กซ์ กรุ้ป จำกัด (มหาชน) (MAJOR) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131121-buy-maintain-yuanta-major",
+      "tickers": [
+        "MAJOR"
+      ],
+      "symbolId": "2627",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท เมเจอร์ ซีนีเพล็กซ์ กรุ้ป จำกัด (มหาชน)",
+      "date": "2026-12-17T11:39:11+07:00",
+      "ts": 1797482351000,
+      "fileUrl": null
+    },
+    {
+      "uuid": "73b47055-6665-4920-bf20-b8389c68a006",
+      "title": "TRADING (Maintain) โดย YUANTA | บริษัท ทิสโก้ไฟแนนเชียลกรุ๊ป จำกัด (มหาชน) (TISCO) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131122-trading-maintain-yuanta-tisco",
+      "tickers": [
+        "TISCO"
+      ],
+      "symbolId": "10978",
+      "broker": "YUANTA",
+      "rating": "TRADING (Maintain)",
+      "companyName": "บริษัท ทิสโก้ไฟแนนเชียลกรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-17T11:39:11+07:00",
+      "ts": 1797482351000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/TISCO-Company-Update-17122026.pdf"
+    },
+    {
+      "uuid": "b8d686ff-fcc9-4378-806d-05435620e3cb",
+      "title": "Outperform (Upgraded) by KGI | INDORAMA VENTURES PUBLIC COMPANY LIMITED (IVL) | Research as of 17 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131109-outperform-upgraded-kgi-ivl",
+      "tickers": [
+        "IVL"
+      ],
+      "symbolId": "12722",
+      "broker": "KGI",
+      "rating": "Outperform (Upgraded)",
+      "companyName": "INDORAMA VENTURES PUBLIC COMPANY LIMITED",
+      "date": "2026-12-17T11:21:57+07:00",
+      "ts": 1797481317000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_IVL_2026_12_17_e_th.pdf"
+    },
+    {
+      "uuid": "0648ff39-bde7-47d8-9af2-66957f9566ea",
+      "title": "Outperform (Upgraded) โดย KGI | บริษัท อินโดรามา เวนเจอร์ส จำกัด (มหาชน) (IVL) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131110-outperform-upgraded-kgi-ivl",
+      "tickers": [
+        "IVL"
+      ],
+      "symbolId": "12722",
+      "broker": "KGI",
+      "rating": "Outperform (Upgraded)",
+      "companyName": "บริษัท อินโดรามา เวนเจอร์ส จำกัด (มหาชน)",
+      "date": "2026-12-17T11:21:57+07:00",
+      "ts": 1797481317000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_IVL_2026_12_17_th.pdf"
+    },
+    {
+      "uuid": "f13527a5-2dc4-4035-9f37-b39d1f7e8cf2",
+      "title": "Outperform (Maintained) โดย KGI | บริษัท คาราบาวกรุ๊ป จำกัด (มหาชน) (CBG) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131107-outperform-maintained-kgi-cbg",
+      "tickers": [
+        "CBG"
+      ],
+      "symbolId": "21988",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "บริษัท คาราบาวกรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-17T11:21:14+07:00",
+      "ts": 1797481274000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_CBG_2026_12_17_th.pdf"
+    },
+    {
+      "uuid": "740269eb-546a-46ad-ac75-d505bfc02372",
+      "title": "Outperform (Maintained) by KGI | CARABAO GROUP PUBLIC COMPANY LIMITED (CBG) | Research as of 17 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131108-outperform-maintained-kgi-cbg",
+      "tickers": [
+        "CBG"
+      ],
+      "symbolId": "21988",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "CARABAO GROUP PUBLIC COMPANY LIMITED",
+      "date": "2026-12-17T11:21:14+07:00",
+      "ts": 1797481274000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_CBG_2026_12_17_e_th.pdf"
+    },
+    {
+      "uuid": "00fe1cf2-ff60-4b16-b528-a6a4648ec678",
+      "title": "Top Pick โดย SBITO | บริษัท กันกุลเอ็นจิเนียริ่ง จำกัด (มหาชน) (GUNKUL) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131089-top-pick-sbito-gunkul",
+      "tickers": [
+        "GUNKUL"
+      ],
+      "symbolId": "13590",
+      "broker": "GUNKUL",
+      "rating": "Top Pick",
+      "companyName": "บริษัท กันกุลเอ็นจิเนียริ่ง จำกัด (มหาชน)",
+      "date": "2026-12-17T10:50:20+07:00",
+      "ts": 1797479420000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-171269--GUNKUL.pdf"
+    },
+    {
+      "uuid": "f956acaf-64a8-4b06-93c5-213492ac3324",
+      "title": "Reduce โดย KSS | บริษัท ทิสโก้ไฟแนนเชียลกรุ๊ป จำกัด (มหาชน) (TISCO) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131082-reduce-kss-tisco",
+      "tickers": [
+        "TISCO"
+      ],
+      "symbolId": "10978",
+      "broker": "KSS",
+      "rating": "Reduce",
+      "companyName": "บริษัท ทิสโก้ไฟแนนเชียลกรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-17T10:34:33+07:00",
+      "ts": 1797478473000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261217_TISCO_EP.pdf"
+    },
+    {
+      "uuid": "77bc159a-0b49-45de-97ee-d8e42b792d5e",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131065-trinity-quick-win---moring-stock",
+      "tickers": [
+        "CPALL",
+        "KCE"
+      ],
+      "symbolId": "4086,330",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-17T10:02:49+07:00",
+      "ts": 1797476569000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs17DEC26-CPALL;KCE.pdf"
+    },
+    {
+      "uuid": "3b84f540-ab7c-4de6-8dc6-01d9434a2831",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131064-trinity-block-trade--moring-stock",
+      "tickers": [
+        "BCP",
+        "CBG"
+      ],
+      "symbolId": "1176,21988",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-12-17T10:02:48+07:00",
+      "ts": 1797476568000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-17DEC26;CBG,BCP.pdf"
+    },
+    {
+      "uuid": "19fe7390-a087-4699-b69a-6acbaa8a7bab",
+      "title": "BUY โดย PST | บริษัท สยามเวลเนสกรุ๊ป จำกัด (มหาชน) (SPA) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131056-buy-pst-spa",
+      "tickers": [
+        "SPA"
+      ],
+      "symbolId": "22269",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท สยามเวลเนสกรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-17T09:46:09+07:00",
+      "ts": 1797475569000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/SPA121726_t.pdf"
+    },
+    {
+      "uuid": "a9dd07ed-ff21-4fa0-9702-2b60b23e10a4",
+      "title": "BUY โดย PST | บริษัท ทางด่วนและรถไฟฟ้ากรุงเทพ จำกัด (มหาชน) (BEM) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131055-buy-pst-bem",
+      "tickers": [
+        "BEM"
+      ],
+      "symbolId": "77582",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท ทางด่วนและรถไฟฟ้ากรุงเทพ จำกัด (มหาชน)",
+      "date": "2026-12-17T09:46:08+07:00",
+      "ts": 1797475568000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/bem121726_t.pdf"
+    },
+    {
+      "uuid": "4d1b2daf-1e97-4ffd-88da-895fd9c158d3",
+      "title": "BUY โดย PI | ธนาคารกรุงไทย จำกัด (มหาชน) (KTB) | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131052-buy-pi-ktb",
+      "tickers": [
+        "KTB"
+      ],
+      "symbolId": "422",
+      "broker": "PI",
+      "rating": "BUY",
+      "companyName": "ธนาคารกรุงไทย จำกัด (มหาชน)",
+      "date": "2026-12-17T09:27:58+07:00",
+      "ts": 1797474478000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/KTB-261217.pdf"
+    },
     {
       "uuid": "285b9a8e-f684-4797-bcf5-ac047ab43d4b",
       "title": "ttb wealth | Trade Code | บทวิเคราะห์ประจำวันที่ 17 ธันวาคม 2569",
