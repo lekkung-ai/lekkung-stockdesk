@@ -71,7 +71,7 @@ export function impactDate(rawComposition, yahooMarketTime) {
 
 /** สร้าง snapshot (ไม่เขียนไฟล์) · now = Date · nonTrading = ธงจาก pipeline */
 export async function buildSnapshot({ now = new Date(), setIndexCsv = null, nonTrading = false } = {}) {
-  const { computeIndexImpact, fetchSET100, fetchSETIndexWithTime, fetchSupplementalStocks, mergeStocks, IMPACT_FORMULA, SUPPLEMENTAL } =
+  const { computeIndexImpact, fetchSET100, fetchSETIndexWithTime, fetchSupplementalStocks, mergeStocks, IMPACT_FORMULA, SUPPLEMENTAL, SET100_SHARE_OF_SET } =
     await lib('indexImpact.ts');
   const { fetchInvestorTypeSummary, parseInvestorTypeSummary, INVESTOR_LABEL_TH } = await lib('investorType.ts');
   const { isSetTradingDay } = await lib('setHolidays.ts');
@@ -127,12 +127,15 @@ export async function buildSnapshot({ now = new Date(), setIndexCsv = null, nonT
       set_close_check: { set_index_csv_close: csvClose, match },
       set100_mcap_thb: r(res.set100MarketCap, 2),
       total_set_mcap_thb: r(res.totalSETMarketCap, 2),
+      // เพิ่มเติม (format ยัง 1): total_set_mcap เป็นค่าประมาณ SET100 mcap ÷ 0.82 ไม่ใช่มูลค่าตลาดรวมจริง
+      total_set_mcap_source: `estimate_set100_div_${SET100_SHARE_OF_SET}`,
       n_stocks: res.rows.length,
       // เพิ่มเติม (นอก schema · เพิ่มอย่างเดียว): จำนวนที่อยู่ใน SET100 จริง + หุ้นเสริมที่รวมใน stocks / net
       n_set100: res.rows.filter(x => set100Syms.has(x.ticker)).length,
       supplemental: res.rows.filter(x => !set100Syms.has(x.ticker) && SUPPLEMENTAL.includes(x.ticker)).map(x => x.ticker),
       net_impact_set100: r(net, 4),
       residual_pts: r(setIndex.change - net, 4),
+      residual_note: `residual_pts รวมผลของค่าประมาณ ${SET100_SHARE_OF_SET} ไม่ใช่เฉพาะหุ้นนอก SET100`,
       stocks: res.rows.map(x => ({
         ticker: x.ticker, sector: x.sector, close: x.price, prev_close: x.prior,
         chg: r(x.priceChange, 4), pct: r(x.pctChange, 4), impact_pts: x.impact,
