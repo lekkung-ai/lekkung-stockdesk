@@ -14,8 +14,16 @@ const YAHOO_HEADERS = {
   Referer: 'https://finance.yahoo.com',
 };
 
-/** SET100 ≈ 82% ของมูลค่าตลาด SET ทั้งหมด → ประมาณ total SET mcap = SET100 mcap ÷ 0.82 */
+/** fallback เท่านั้น: ใช้เมื่อดึงมูลค่าตลาดรวมจริง (8 กลุ่มอุตสาหกรรม) ไม่ครบ → total ≈ SET100 mcap ÷ 0.82
+ *  (ข้อมูลจริง 17 ธ.ค. 2026: SET100 ≈ 75% ของ SET ทั้งตลาด → ÷ 0.82 ทำให้ impact สูงเกินราว 9%) */
 export const SET100_SHARE_OF_SET = 0.82;
+
+/** 8 กลุ่มอุตสาหกรรมของตลาด SET (ไม่รวม mai) · รวมกันครบ = หุ้นทุกตัวในตลาด SET (รวมกองทุนอสังหาฯ/REIT/IFF —
+ *  ด่านตรวจ 17 ธ.ค.: รวมทุกตัว Σimpact −1.680 vs SET −1.69 · ตัดกองทุนออก −1.494 → ดัชนี SET นับกองทุนด้วย) */
+export const SET_INDUSTRY_GROUPS = ['AGRO', 'CONSUMP', 'FINCIAL', 'INDUS', 'PROPCON', 'RESOURC', 'SERVICE', 'TECH'];
+
+export const TOTAL_MCAP_SOURCE_REAL = 'settrade_sector_composition_sum';
+export const TOTAL_MCAP_SOURCE_ESTIMATE = `estimate_set100_div_${SET100_SHARE_OF_SET}`;
 
 /** หุ้นนอก SET100 ที่ดันดัชนีมาก (THAI ~28B หุ้นหลังฟื้นฟูกิจการ · Settrade ไม่นับใน SET100 แต่อยู่ใน SET) */
 export const SUPPLEMENTAL = ['THAI'];
@@ -74,26 +82,32 @@ export function parseSet100Composition(json: unknown): SettradeStock[] | null {
   }));
 }
 
-/** SET100 composition จาก Settrade (ลอง 3 ครั้ง) · raw = JSON ดิบของครั้งที่สำเร็จ (ไว้บันทึกวันที่ของข้อมูล) */
-export async function fetchSET100(): Promise<{ stocks: SettradeStock[]; raw: unknown } | null> {
+function settradeApiHeaders(index: string, cookie: string): Record<string, string> {
+  const headers: Record<string, string> = {
+    'User-Agent': UA,
+    Accept: '*/*',
+    'Accept-Language': 'th-TH,th;q=0.9,en-US;q=0.8',
+    'Content-Type': 'application/json',
+    Referer: `https://www.settrade.com/th/equities/quote/${index}/composition`,
+    Origin: 'https://www.settrade.com',
+  };
+  if (cookie) headers['Cookie'] = cookie;
+  return headers;
+}
+
+/** SET100 composition จาก Settrade (ลอง 3 ครั้ง) · raw = JSON ดิบของครั้งที่สำเร็จ (ไว้บันทึกวันที่ของข้อมูล)
+ *  · cookie = cookie ของครั้งที่สำเร็จ (ให้ fetchSetTotalMarketCap ใช้ต่อ ไม่ต้องขอใหม่) */
+export async function fetchSET100(): Promise<{ stocks: SettradeStock[]; raw: unknown; cookie: string } | null> {
   const url = 'https://www.settrade.com/api/set/index/SET100/composition';
   for (let attempt = 1; attempt <= 3; attempt++) {
     const cookie = await getSettradeCookie();
-    const headers: Record<string, string> = {
-      'User-Agent': UA,
-      Accept: '*/*',
-      'Accept-Language': 'th-TH,th;q=0.9,en-US;q=0.8',
-      'Content-Type': 'application/json',
-      Referer: 'https://www.settrade.com/th/equities/quote/SET100/composition',
-      Origin: 'https://www.settrade.com',
-    };
-    if (cookie) headers['Cookie'] = cookie;
+    const headers = settradeApiHeaders('SET100', cookie);
     try {
       const res = await fetch(url, { headers, next: { revalidate: 3600 } });
       if (res.ok) {
         const json = await res.json();
         const stocks = parseSet100Composition(json);
-        if (stocks) return { stocks, raw: json };
+        if (stocks) return { stocks, raw: json, cookie };
       }
       if (attempt < 3) await new Promise(r => setTimeout(r, 600 * attempt));
     } catch {
@@ -101,6 +115,90 @@ export async function fetchSET100(): Promise<{ stocks: SettradeStock[]; raw: unk
     }
   }
   return null;
+}
+
+// ── มูลค่าตลาดรวม SET จริง (ผลรวม 8 กลุ่มอุตสาหกรรม) ─────────────────────────
+
+export interface SetTotalMarketCap {
+  value: number;    // Σ prior × listedShare (มูลค่าตลาดของวันก่อน · ชุดเดียวกับ SET100 mcap ในสูตร)
+  nStocks: number;  // จำนวนหุ้นที่รวม (ไม่ซ้ำ)
+}
+
+/** หุ้นใน composition ของกลุ่มอุตสาหกรรม (อยู่ใต้ subIndices[].stockInfos · บางกลุ่มอาจมี stockInfos ตรงๆ) · ไม่ใช่ list = null */
+export function parseIndustryComposition(json: unknown): { symbol: string; prior: number; listedShare: number }[] | null {
+  const comp = (json as { composition?: { stockInfos?: unknown; subIndices?: unknown } } | null)?.composition;
+  if (!comp || typeof comp !== 'object') return null;
+  const lists: unknown[] = [];
+  if (Array.isArray(comp.stockInfos)) lists.push(...comp.stockInfos);
+  if (Array.isArray(comp.subIndices)) {
+    for (const sub of comp.subIndices as { stockInfos?: unknown }[]) {
+      if (Array.isArray(sub?.stockInfos)) lists.push(...sub.stockInfos);
+    }
+  }
+  if (lists.length === 0) return null;
+  return lists.map(x => {
+    const s = x as Record<string, unknown>;
+    return { symbol: String(s.symbol ?? ''), prior: Number(s.prior ?? 0), listedShare: Number(s.listedShare ?? 0) };
+  });
+}
+
+/** รวม composition ของทุกกลุ่ม → มูลค่าตลาดรวม · กลุ่มใดหาย/ว่าง → null (ห้ามรวมแบบขาดกลุ่ม) · หุ้นซ้ำข้ามกลุ่มนับครั้งเดียว */
+export function sumIndustryMarketCap(byGroup: Record<string, unknown>, groups: string[] = SET_INDUSTRY_GROUPS): SetTotalMarketCap | null {
+  const seen = new Set<string>();
+  let value = 0;
+  for (const g of groups) {
+    const rows = parseIndustryComposition(byGroup[g]);
+    if (!rows) return null;
+    for (const r of rows) {
+      if (!r.symbol || seen.has(r.symbol)) continue;
+      if (!(r.prior > 0) || !(r.listedShare > 0)) continue; // ไม่มีราคาก่อนหน้า / จำนวนหุ้น = คิดมูลค่าไม่ได้
+      seen.add(r.symbol);
+      value += r.prior * r.listedShare;
+    }
+  }
+  return value > 0 ? { value, nStocks: seen.size } : null;
+}
+
+/** ดึง composition 8 กลุ่ม ทีละกลุ่ม · คำขอ Settrade รวมไม่เกิน maxRequests (9 = 8 กลุ่ม + retry 1 ·
+ *  ถ้าไม่ส่ง cookie มา การขอ cookie นับเป็น 1 คำขอ) · ไม่ครบทุกกลุ่ม = null → ผู้เรียกใช้ fallback ÷ 0.82 */
+export async function fetchSetTotalMarketCap(cookie?: string, maxRequests = 9): Promise<SetTotalMarketCap | null> {
+  let used = 0;
+  let ck = cookie ?? '';
+  if (cookie === undefined) { ck = await getSettradeCookie(); used++; }
+  const byGroup: Record<string, unknown> = {};
+  for (const g of SET_INDUSTRY_GROUPS) {
+    let ok = false;
+    while (!ok && used < maxRequests) {
+      used++;
+      try {
+        const res = await fetch(`https://www.settrade.com/api/set/index/${g}/composition`, {
+          headers: settradeApiHeaders(g, ck), next: { revalidate: 3600 },
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (parseIndustryComposition(json)) { byGroup[g] = json; ok = true; }
+        }
+      } catch { /* ลองใหม่ถ้ายังเหลือโควตา */ }
+    }
+    if (!ok) return null;
+  }
+  return sumIndustryMarketCap(byGroup);
+}
+
+// หน้าเว็บ (/api/index-impact) เรียกทุกคำขอ → จำผลไว้ใน memory ของ instance (สำเร็จ 1 ชม. · ล้ม 10 นาที)
+// มูลค่ารวมเป็นของวันก่อน (prior × listedShare) จึงไม่เปลี่ยนระหว่างวัน · snapshot หลังปิดตลาดไม่ใช้ cache นี้
+const TOTAL_CACHE_OK_MS = 60 * 60 * 1000;
+const TOTAL_CACHE_FAIL_MS = 10 * 60 * 1000;
+let totalCache: { at: number; value: SetTotalMarketCap | null } | null = null;
+
+export async function fetchSetTotalMarketCapCached(cookie?: string, now: number = Date.now()): Promise<SetTotalMarketCap | null> {
+  if (totalCache) {
+    const ttl = totalCache.value ? TOTAL_CACHE_OK_MS : TOTAL_CACHE_FAIL_MS;
+    if (now - totalCache.at < ttl) return totalCache.value;
+  }
+  const value = await fetchSetTotalMarketCap(cookie);
+  totalCache = { at: now, value };
+  return value;
 }
 
 // ── Supplemental stocks not in SET100 but with high SET-index impact ─────────
@@ -209,6 +307,10 @@ export interface SectorImpactRow { sector: string; impact: number; stockCount: n
 export interface IndexImpactResult {
   set100MarketCap: number;
   totalSETMarketCap: number;
+  /** TOTAL_MCAP_SOURCE_REAL (ผลรวม 8 กลุ่ม) หรือ TOTAL_MCAP_SOURCE_ESTIMATE (÷ 0.82) */
+  totalSETMarketCapSource: string;
+  /** จำนวนหุ้นที่รวมเป็นมูลค่าตลาด (ทางประมาณ = จำนวนหุ้นที่ใช้คิด SET100 mcap) */
+  totalSETNStocks: number;
   /** ทุกตัวที่คิดได้ เรียง impact มาก → น้อย */
   rows: ImpactRow[];
   sectorImpacts: SectorImpactRow[];
@@ -216,12 +318,17 @@ export interface IndexImpactResult {
 
 const r4 = (x: number): number => Math.round(x * 10000) / 10000;
 
-/** Impact = (Last − Prior) × ListedShares × SET ปัจจุบัน ÷ Total SET MarketCap (Total ≈ SET100 mcap ÷ 0.82) */
-export function computeIndexImpact(stocks: SettradeStock[], setIndex: SETIndexData): IndexImpactResult {
-  // Total SET100 market cap (prior × listedShare per stock)
+/** Impact = (Last − Prior) × ListedShares × SET ปัจจุบัน ÷ Total SET MarketCap
+ *  Total = มูลค่าตลาดรวมจริงจาก 8 กลุ่ม (realTotal) · ไม่มี → fallback SET100 mcap ÷ 0.82 */
+export function computeIndexImpact(
+  stocks: SettradeStock[], setIndex: SETIndexData, realTotal: SetTotalMarketCap | null = null,
+): IndexImpactResult {
+  // Total SET100 market cap (marketCap per stock from Settrade)
   const set100MarketCap = stocks.reduce((sum, s) => sum + s.marketCap, 0);
-  // Estimate full-SET total market cap: SET100 ≈ 82% of full SET by market cap
-  const totalSETMarketCap = set100MarketCap / SET100_SHARE_OF_SET;
+  const useReal = realTotal != null && realTotal.value > 0;
+  const totalSETMarketCap = useReal ? realTotal.value : set100MarketCap / SET100_SHARE_OF_SET;
+  const totalSETMarketCapSource = useReal ? TOTAL_MCAP_SOURCE_REAL : TOTAL_MCAP_SOURCE_ESTIMATE;
+  const totalSETNStocks = useReal ? realTotal.nStocks : stocks.length;
 
   // Sector accumulator — computed in one pass alongside stock impacts
   const sectorAcc: Record<string, { impact: number; count: number }> = {};
@@ -265,5 +372,5 @@ export function computeIndexImpact(stocks: SettradeStock[], setIndex: SETIndexDa
     }))
     .sort((a, b) => b.impact - a.impact);
 
-  return { set100MarketCap, totalSETMarketCap, rows, sectorImpacts };
+  return { set100MarketCap, totalSETMarketCap, totalSETMarketCapSource, totalSETNStocks, rows, sectorImpacts };
 }
