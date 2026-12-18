@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T21:02:08+07:00",
- "as_of": "2026-12-17",
+ "generated_at": "2026-12-18T09:02:12+07:00",
+ "as_of": "2026-12-18",
  "schema_version": 1,
  "sources": {
   "set_news": {
@@ -14,54 +14,14 @@
   "requests": 5
  },
  "counts": {
-  "listing": 10,
   "board": 7,
+  "listing": 10,
   "XW": 2,
   "ro_result": 1,
   "XR": 2
  },
  "warnings": [],
  "events": [
-  {
-   "id": "LIST:PROEN:2026-11-18:108118801",
-   "kind": "listing",
-   "ticker": "PROEN",
-   "announce_date": "2026-11-17",
-   "date": "2026-11-18",
-   "source_type": "RO",
-   "shares": {
-    "old": 392581427,
-    "new": 37515943,
-    "total": 430097370,
-    "basis": "actual"
-   },
-   "price": 0.84,
-   "prices": null,
-   "ratio": {
-    "a": 4.0,
-    "b": 1.0
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-10-19",
-    "2026-10-26"
-   ],
-   "par": 0.5,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "108118801",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108118801&symbol=PROEN",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/1622NWS171120260800025040T.pdf"
-   },
-   "result": {
-    "news_id": null,
-    "allotted": 98145357,
-    "sold": 37515943,
-    "take_up_pct": 38.22,
-    "from": "listing÷ratio"
-   }
-  },
   {
    "id": "BOARD:SOLAR:108196601",
    "kind": "board",
@@ -540,6 +500,38 @@
     "source": "set-news",
     "news_id": "108512101",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108512101&symbol=SCM"
+   }
+  },
+  {
+   "id": "LIST:TFG:2026-12-21:108530301",
+   "kind": "listing",
+   "ticker": "TFG",
+   "announce_date": "2026-12-18",
+   "date": "2026-12-21",
+   "source_type": "W",
+   "shares": {
+    "old": 5936785269,
+    "new": 10998784,
+    "total": 5947784053,
+    "basis": "actual"
+   },
+   "price": 3.8,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 1.0
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-11-30"
+   ],
+   "par": 1.0,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108530301",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108530301&symbol=TFG",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/1202NWS181220260800025030T.pdf"
    }
   },
   {
@@ -1036,6 +1028,36 @@
     "take_up_pct": 3.72
    },
    "pdf": "https://weblink.set.or.th/dat/news/202612/1519NWS171220261703297000T.pdf"
+  },
+  "108530301": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "TFG",
+   "date": "2026-12-18",
+   "data": {
+    "ticker": "TFG",
+    "date": "2026-12-21",
+    "source_type": "W",
+    "shares": {
+     "old": 5936785269,
+     "new": 10998784,
+     "total": 5947784053,
+     "basis": "actual"
+    },
+    "price": 3.8,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 1.0
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-11-30"
+    ],
+    "par": 1.0,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/1202NWS181220260800025030T.pdf"
   }
  }
 }
