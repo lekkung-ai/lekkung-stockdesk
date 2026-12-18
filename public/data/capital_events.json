@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-18T13:01:58+07:00",
+ "generated_at": "2026-12-18T15:01:58+07:00",
  "as_of": "2026-12-18",
  "schema_version": 1,
  "sources": {
   "set_news": {
    "headlines": 22,
-   "fetched_now": 1,
+   "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 5
+  "requests": 4
  },
  "counts": {
   "board": 7,
@@ -20,9 +20,7 @@
   "ro_result": 1,
   "XR": 2
  },
- "warnings": [
-  "FORTH 108534301: dropped - not a rights offering of common shares (หุ้นสามัญ / จำนวนหุ้นที่จัดสรร (หุ้น))"
- ],
+ "warnings": [],
  "events": [
   {
    "id": "BOARD:SOLAR:108196601",
