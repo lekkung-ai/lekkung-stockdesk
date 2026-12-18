@@ -1,44 +1,10 @@
 {
-  "generated_at": "2026-12-17T18:05:27.380300+07:00",
+  "generated_at": "2026-12-18T18:05:23.515151+07:00",
   "method": "median_stock_rs",
   "sectors": {
-    "MAI": {
-      "Property": {
-        "rsScore": 26,
-        "count": 36
-      },
-      "Consumer": {
-        "rsScore": 26,
-        "count": 20
-      },
-      "Services": {
-        "rsScore": 29,
-        "count": 61
-      },
-      "Industrials": {
-        "rsScore": 59,
-        "count": 46
-      },
-      "Resources": {
-        "rsScore": 39,
-        "count": 11
-      },
-      "Agro": {
-        "rsScore": 51,
-        "count": 13
-      },
-      "Technology": {
-        "rsScore": 43,
-        "count": 24
-      },
-      "Financials": {
-        "rsScore": 40,
-        "count": 10
-      }
-    },
     "SET": {
       "Technology": {
-        "rsScore": 45,
+        "rsScore": 48,
         "count": 44
       },
       "Resources": {
@@ -46,28 +12,62 @@
         "count": 54
       },
       "Agro": {
-        "rsScore": 49,
+        "rsScore": 46,
         "count": 71
       },
       "Financials": {
-        "rsScore": 58,
+        "rsScore": 59,
         "count": 67
       },
       "Services": {
-        "rsScore": 60,
+        "rsScore": 58,
         "count": 128
-      },
-      "Property": {
-        "rsScore": 44,
-        "count": 110
       },
       "Industrials": {
         "rsScore": 59,
         "count": 93
       },
+      "Property": {
+        "rsScore": 44,
+        "count": 110
+      },
       "Consump": {
-        "rsScore": 50,
+        "rsScore": 52,
         "count": 47
+      }
+    },
+    "MAI": {
+      "Services": {
+        "rsScore": 32,
+        "count": 61
+      },
+      "Consumer": {
+        "rsScore": 23,
+        "count": 20
+      },
+      "Industrials": {
+        "rsScore": 62,
+        "count": 46
+      },
+      "Property": {
+        "rsScore": 32,
+        "count": 36
+      },
+      "Resources": {
+        "rsScore": 62,
+        "count": 11
+      },
+      "Agro": {
+        "rsScore": 51,
+        "count": 13
+      },
+      "Technology": {
+        "rsScore": 37,
+        "count": 24
+      },
+      "Financials": {
+        "rsScore": 32,
+        "count": 10
       }
     }
   }
