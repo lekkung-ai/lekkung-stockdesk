@@ -94,9 +94,20 @@ describe('buildSectorRank', () => {
   it('members sorted by RS desc with leader flag + above-EMA50', () => {
     const m = d.markets.SET.groups.find(g => g.key === 'Health')!.members;
     expect(m.slice(0, 2)).toEqual([
-      { t: 'AAA', rs: 90, stage: 'Bull', above: true, leader: true },
-      { t: 'BBB', rs: 80, stage: 'Bear', above: false, leader: true },
+      { t: 'AAA', rs: 90, stage: 'Bull', above: true, leader: true, pe: null, pbv: null, roe: null, adtv: 50 },
+      { t: 'BBB', rs: 80, stage: 'Bear', above: false, leader: true, pe: null, pbv: null, roe: null, adtv: 50 },
     ]);
+  });
+  it('members carry PE / PBV / ROE(%) / ADTV from the stage row; group median comes from the injected pe / pbv', () => {
+    const x = buildSectorRank(inputs({
+      stages: [{ Ticker: 'AAA', Stage: 'Bull', Price: 10, EMA50: 9, 'ADTV(MB)': 50.123, PE_Ratio: 7.456, PBV: 0.5555, ROE: 0.0967 }],
+      pe: t => ({ median: 7.5, n: t.length }), pbv: () => ({ median: 0.55, n: 1 }),
+    }));
+    const h = x.markets.SET.groups.find(g => g.key === 'Health')!;
+    expect(h.members.find(m => m.t === 'AAA')).toMatchObject({ pe: 7.46, pbv: 0.56, roe: 9.67, adtv: 50.12 });
+    expect(h.members.find(m => m.t === 'C1')).toMatchObject({ pe: null, pbv: null, roe: null, adtv: null });
+    expect([h.pe, h.pbv]).toEqual([{ median: 7.5, n: 6 }, { median: 0.55, n: 1 }]);
+    expect(x.markets.MAI.groups[0].pe.n).toBe(4);
   });
   it('no overview.json → liquid unknown, rank by total members ≥ 5; missing files do not throw', () => {
     const x = buildSectorRank(inputs({ overview: null }));
@@ -108,7 +119,7 @@ describe('buildSectorRank', () => {
 
 describe('rankGroups', () => {
   const g = (name: string, d20: number | null, ranked = true): RankGroup =>
-    ({ key: name, name, market: 'SET', sector: 's', total: 9, liquid: 9, ranked, rs: 50, d5: 0, d20, emaPct: 10, emaAbove: 1, emaDenom: 10, leaders: 0, members: [] });
+    ({ key: name, name, market: 'SET', sector: 's', total: 9, liquid: 9, ranked, rs: 50, d5: 0, d20, emaPct: 10, emaAbove: 1, emaDenom: 10, leaders: 0, members: [], pe: { median: null, n: 0 }, pbv: { median: null, n: 0 } });
   it('default RS change 20d desc · null last · unranked after ranked, no rank number', () => {
     const r = rankGroups([g('a', 1), g('b', 9), g('c', null), g('d', 99, false), g('e', 5)], 'rs20', 'desc');
     expect(r.map(x => [x.g.name, x.rank])).toEqual([['b', 1], ['e', 2], ['a', 3], ['c', 4], ['d', null]]);

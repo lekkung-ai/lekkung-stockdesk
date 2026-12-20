@@ -27,6 +27,11 @@ export interface RankMember {
   stage: string | null;
   above: boolean | null; // ราคาปิดเหนือ EMA50 (null = ไม่มีข้อมูล)
   leader: boolean;
+  // ตารางรายชื่อในกลุ่ม (components/SectorMembersTable) — อ่านจากแถว market_stage ตรงๆ · ไม่มีค่า = null
+  pe: number | null;
+  pbv: number | null;
+  roe: number | null; // % (market_stage เก็บเป็นสัดส่วน → ×100)
+  adtv: number | null; // ADTV(MB) ล้านบาท/วัน
 }
 
 export interface RankGroup {
@@ -45,6 +50,8 @@ export interface RankGroup {
   emaDenom: number;
   leaders: number;
   members: RankMember[];
+  pe: { median: number | null; n: number }; // ค่ากลาง PE ของทั้งกลุ่ม (lib/valuation medianPE · ไม่ขึ้นกับตัวกรองในตาราง)
+  pbv: { median: number | null; n: number };
 }
 
 export interface RankSectorHead {
@@ -78,6 +85,8 @@ const arr = (x: unknown): unknown[] => (Array.isArray(x) ? x : []);
 const num = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null);
 const str = (x: unknown): string | null => (typeof x === 'string' && x ? x : null);
 const round1 = (v: number) => Math.round(v * 10) / 10;
+const round2 = (v: number) => Math.round(v * 100) / 100;
+const numOrNull = (x: unknown, f: (v: number) => number = round2): number | null => { const v = num(x); return v == null ? null : f(v); };
 
 /** ผลต่างของ rs_series ย้อน k วันทำการ (ล่าสุด − k วันก่อน) · ข้อมูลไม่พอ / null → null */
 export function seriesChange(series: unknown, k: number): number | null {
@@ -128,12 +137,19 @@ export function rankGroups<T extends RankGroup>(groups: T[], key: RankSortKey, d
   return [...ranked.map((g, i) => ({ g, rank: i + 1 as number | null })), ...rest.map(g => ({ g, rank: null as number | null }))];
 }
 
+/** แถว market_stage ที่ buildSectorRank อ่าน: ฟิลด์ Stage / ราคา เหมือนเดิม + ฟิลด์ที่ตารางรายชื่อใช้ */
+export interface RankStageInput extends StageInput {
+  PE_Ratio?: number | null;
+  PBV?: number | null;
+  ROE?: number | null;
+}
+
 export interface RankInputs {
   history: unknown; // sector_rs_history.json
   sectorRs: unknown; // sector_rs.json
   overview: unknown; // overview.json
   rsRanking: unknown; // rs_ranking.json (array of {Ticker, RS_Rating})
-  stages: StageInput[]; // market_stage.json rows (ต้องมี 'ADTV(MB)' ถึงจะนับสภาพคล่องของ mai)
+  stages: RankStageInput[]; // market_stage.json rows (ต้องมี 'ADTV(MB)' ถึงจะนับสภาพคล่องของ mai)
   sectors: SectorEntryInput[]; // stockSectorEntries (ไม่รวมกองทุน/REIT)
   pe: (tickers: string[]) => { median: number | null; n: number };
   pbv: (tickers: string[]) => { median: number | null; n: number };
@@ -186,7 +202,10 @@ export function buildSectorRank(inp: RankInputs): SectorRankData {
       .map(t => {
         const s = stageOf.get(t);
         const above = s && typeof s.Price === 'number' && typeof s.EMA50 === 'number' ? s.Price > s.EMA50 : null;
-        return { t, rs: rsOf.get(t) ?? null, stage: s?.Stage ?? null, above, leader: allLeaders.has(t) };
+        return {
+          t, rs: rsOf.get(t) ?? null, stage: s?.Stage ?? null, above, leader: allLeaders.has(t),
+          pe: numOrNull(s?.PE_Ratio), pbv: numOrNull(s?.PBV), roe: numOrNull(s?.ROE, v => round2(v * 100)), adtv: numOrNull(s?.['ADTV(MB)']),
+        };
       })
       .sort((a, b) => (b.rs ?? -1) - (a.rs ?? -1) || a.t.localeCompare(b.t));
 
@@ -221,6 +240,7 @@ export function buildSectorRank(inp: RankInputs): SectorRankData {
             rs: seriesLast(sn?.rs_series), d5: seriesChange(sn?.rs_series, 5), d20: seriesChange(sn?.rs_series, 20),
             emaPct: r?.emaPct ?? null, emaAbove: r?.emaAbove ?? 0, emaDenom: r?.emaDenom ?? 0,
             leaders: leaderSets.get(sub)?.size ?? 0, members: members(e.tickers),
+            pe: inp.pe(e.tickers), pbv: inp.pbv(e.tickers),
           });
         }
       } else {
@@ -233,6 +253,7 @@ export function buildSectorRank(inp: RankInputs): SectorRankData {
           rs: seriesLast(node?.rs_series), d5: seriesChange(node?.rs_series, 5), d20: seriesChange(node?.rs_series, 20),
           emaPct: srow?.emaPct ?? null, emaAbove: srow?.emaAbove ?? 0, emaDenom: srow?.emaDenom ?? 0,
           leaders: leaderSets.get(key)?.size ?? 0, members: members(tickers),
+          pe: inp.pe(tickers), pbv: inp.pbv(tickers),
         });
       }
 

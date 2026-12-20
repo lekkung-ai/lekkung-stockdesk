@@ -1,5 +1,6 @@
 ﻿import rawMarketStage from '@/data/scans/market_stage.json';
 import { stockSectorEntries, tickerToSector, isFundTicker, fundTickers, FUND_GROUP_LABEL } from '@/lib/sectorData';
+import { PBV_MEDIAN_MAX, PE_MEDIAN_MAX } from '@/lib/valuationRange';
 
 export interface MarketStageItem {
   Ticker: string;
@@ -24,7 +25,7 @@ export function medianPE(tickers: string[]): { median: number | null; n: number 
   const peList: number[] = [];
   for (const ticker of tickers) {
     const pe = peMap.get(ticker);
-    if (typeof pe === 'number' && !isNaN(pe) && pe > 0 && pe <= 100) {
+    if (typeof pe === 'number' && !isNaN(pe) && pe > 0 && pe <= PE_MEDIAN_MAX) {
       peList.push(pe);
     }
   }
@@ -43,7 +44,7 @@ export function medianPBV(tickers: string[]): { median: number | null; n: number
   const pbList: number[] = [];
   for (const ticker of tickers) {
     const pb = pbMap.get(ticker);
-    if (typeof pb === 'number' && !isNaN(pb) && pb > 0 && pb <= 20) {
+    if (typeof pb === 'number' && !isNaN(pb) && pb > 0 && pb <= PBV_MEDIAN_MAX) {
       pbList.push(pb);
     }
   }
