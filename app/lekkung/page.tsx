@@ -28,9 +28,8 @@ import ReportCardButton from '@/components/ReportCardButton';
 import { getScanDiff } from '@/lib/scanDiff';
 import { lekkungHistory } from '@/lib/scanHistoryData/lekkung';
 import { markersFromSetupStarts } from '@/lib/scanMarkers';
-import {
-  firstDayOfCurrentSetup, pctFromFirstDay, displayedPrice, shortThaiDate, compareFirstDayPct, type FirstDay,
-} from '@/lib/firstDay';
+import { pctFromFirstDay, displayedPrice, compareFirstDayPct } from '@/lib/firstDay';
+import FirstDayCell, { FIRST_DAY_TIP, buildFirstDayMap } from '@/components/FirstDayCell';
 import { quarterShort, fyShort } from '@/lib/growthPeriod';
 import rawIncomplete from '@/data/scans/lekkung_incomplete.json';
 import React from 'react';
@@ -38,12 +37,7 @@ import React from 'react';
 const incompleteItems = Array.isArray(rawIncomplete) ? rawIncomplete : [];
 
 // ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history ที่หน้านี้โหลดอยู่แล้ว) — คิดครั้งเดียว
-const firstDayByTicker = new Map<string, FirstDay | null>(
-  lekkungHistory.tickers.map(t => [t.ticker, firstDayOfCurrentSetup(t)]),
-);
-
-const FIRST_DAY_TIP =
-  'เทียบราคาปิดวันแรกที่ติดสแกนในไม้นี้ · Report Card วัดจากราคาปิดวันถัดไป (ซื้อได้จริงหลังเห็นสแกน) ตัวเลขจึงต่างกันเล็กน้อย';
+const firstDayByTicker = buildFirstDayMap(lekkungHistory);
 
 export default function LekkungPage() {
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
@@ -330,19 +324,6 @@ export default function LekkungPage() {
       </>
       )}
       <ScrollToTopButton />
-    </div>
-  );
-}
-
-function FirstDayCell({ first, pct }: { first: FirstDay | null; pct: number | null }) {
-  if (first == null || pct == null) {
-    return <span className="text-white/30" title="ไม้นี้เริ่มก่อนช่วงข้อมูลย้อนหลัง 90 วัน หรือไม่มีราคาวันแรก">—</span>;
-  }
-  const color = pct > 0 ? 'text-[#00a888]' : pct < 0 ? 'text-[#e76624]' : 'text-white/60';
-  return (
-    <div className="flex flex-col items-end leading-tight">
-      <span className={`font-semibold ${color}`}>{(pct > 0 ? '+' : '') + pct.toFixed(1) + '%'}</span>
-      <span className="text-label text-white/40">เจอ {shortThaiDate(first.date)} · {first.price.toFixed(2)}</span>
     </div>
   );
 }
