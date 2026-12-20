@@ -32,6 +32,9 @@ export interface RankMember {
   pbv: number | null;
   roe: number | null; // % (market_stage เก็บเป็นสัดส่วน → ×100)
   adtv: number | null; // ADTV(MB) ล้านบาท/วัน
+  dy: number | null; // Div_Yield (%) · 0 = ไม่จ่าย · ไฟล์เก่าไม่มีฟิลด์ = null
+  payout: number | null; // Payout_Ratio (%) ปีงบล่าสุด · > 100 = จ่ายมากกว่ากำไร
+  dyTv: boolean; // true = yield มาจาก TradingView (Settrade ไม่มี) · ไม่มีฟิลด์ / settrade = false
 }
 
 export interface RankGroup {
@@ -142,6 +145,9 @@ export interface RankStageInput extends StageInput {
   PE_Ratio?: number | null;
   PBV?: number | null;
   ROE?: number | null;
+  Div_Yield?: number | null;
+  Payout_Ratio?: number | null;
+  Div_Yield_Source?: string | null;
 }
 
 export interface RankInputs {
@@ -205,6 +211,7 @@ export function buildSectorRank(inp: RankInputs): SectorRankData {
         return {
           t, rs: rsOf.get(t) ?? null, stage: s?.Stage ?? null, above, leader: allLeaders.has(t),
           pe: numOrNull(s?.PE_Ratio), pbv: numOrNull(s?.PBV), roe: numOrNull(s?.ROE, v => round2(v * 100)), adtv: numOrNull(s?.['ADTV(MB)']),
+          dy: numOrNull(s?.Div_Yield), payout: numOrNull(s?.Payout_Ratio), dyTv: s?.Div_Yield_Source === 'tradingview',
         };
       })
       .sort((a, b) => (b.rs ?? -1) - (a.rs ?? -1) || a.t.localeCompare(b.t));

@@ -8,7 +8,7 @@ import Link from 'next/link';
 import TipTh from './TipTh';
 import type { RankGroup, RankMember } from '@/lib/sectorRank';
 import {
-  DEFAULT_MEMBER_SORT, MEMBER_MIN_ADTV_MB, MEMBER_PAGE, ROE_GOOD_PCT, filterMembers, nextSort, sortMembers,
+  DEFAULT_MEMBER_SORT, MEMBER_MIN_ADTV_MB, MEMBER_PAGE, PAYOUT_HIGH_PCT, ROE_GOOD_PCT, filterMembers, nextSort, sortMembers,
   type MemberFilters, type MemberSort, type MemberSortKey,
 } from '@/lib/sectorMembers';
 import { PBV_MEDIAN_MAX, PE_MEDIAN_MAX } from '@/lib/valuationRange';
@@ -51,12 +51,14 @@ const COL_TIP: Record<MemberSortKey, string> = {
   ema: 'ราคาปิดเหนือเส้น EMA50 หรือไม่ (✓ = เหนือ · – = ไม่เหนือ)',
   pe: `PE น้อย = ถูกกว่า · กดครั้งแรกเรียงน้อย→มาก · ค่า ≤ 0 และ "—" อยู่ท้าย · ค่ากลางของกลุ่มคิดเฉพาะ PE ที่ 0–${PE_MEDIAN_MAX}`,
   pbv: `PBV น้อย = ถูกกว่า · กดครั้งแรกเรียงน้อย→มาก · ค่า ≤ 0 และ "—" อยู่ท้าย · ค่ากลางของกลุ่มคิดเฉพาะ PBV ที่ 0–${PBV_MEDIAN_MAX}`,
+  dy: 'ปันผลย้อนหลัง 12 เดือน ÷ ราคา (Settrade · ไม่มีใช้ TradingView) · มาก = ผลตอบแทนปันผลสูง · กดครั้งแรกเรียงมาก→น้อย · "—" อยู่ท้าย · TV ตัวยก = ค่าจาก TradingView',
+  payout: `ปันผลที่จ่าย ÷ กำไรปีงบล่าสุด · เกิน ${PAYOUT_HIGH_PCT}% = จ่ายปันผลมากกว่ากำไรปีล่าสุด (ตัวเลขสีจาง) · กดครั้งแรกเรียงน้อย→มาก · 0% (ไม่จ่าย) และ "—" อยู่ท้าย`,
   roe: `ROE เป็น % · สีเขียวเมื่อตั้งแต่ ${ROE_GOOD_PCT}% ขึ้นไป · สีส้มเมื่อติดลบ`,
   adtv: 'มูลค่าซื้อขายเฉลี่ยต่อวัน หน่วยล้านบาท (ลบ.)',
 };
 
-const TH_BASE = 'sticky z-10 bg-[#1a1f2c] px-2.5 py-1.5 align-bottom whitespace-nowrap text-[14px] font-semibold text-white/75 shadow-[0_1px_0_rgba(255,255,255,0.1)] cursor-pointer select-none hover:text-white max-[420px]:px-1';
-const TD = 'px-2.5 py-1.5 text-right text-[16px] max-[560px]:text-[15px] max-[420px]:text-[14px] tabular-nums whitespace-nowrap border-b border-white/[0.04] max-[420px]:px-1';
+const TH_BASE = 'sticky z-10 bg-[#1a1f2c] px-2.5 max-[1150px]:px-1.5 py-1.5 align-bottom whitespace-nowrap text-[14px] font-semibold text-white/75 shadow-[0_1px_0_rgba(255,255,255,0.1)] cursor-pointer select-none hover:text-white max-[420px]:px-1';
+const TD = 'px-2.5 max-[1150px]:px-1.5 py-1.5 text-right text-[16px] max-[560px]:text-[15px] max-[420px]:text-[14px] tabular-nums whitespace-nowrap border-b border-white/[0.04] max-[420px]:px-1';
 
 function Row({ m }: { m: RankMember }) {
   return (
@@ -72,6 +74,12 @@ function Row({ m }: { m: RankMember }) {
       </td>
       <td className={TD}>{m.pe == null ? <Dash /> : <span className={m.pe > PE_MEDIAN_MAX ? 'text-white/35' : undefined} title={m.pe > PE_MEDIAN_MAX ? `PE เกิน ${PE_MEDIAN_MAX} · ไม่ถูกนับในค่ากลางของกลุ่ม` : undefined}>{m.pe.toFixed(1)}</span>}</td>
       <td className={TD}>{m.pbv == null ? <Dash /> : <span className={m.pbv > PBV_MEDIAN_MAX ? 'text-white/35' : undefined} title={m.pbv > PBV_MEDIAN_MAX ? `PBV เกิน ${PBV_MEDIAN_MAX} · ไม่ถูกนับในค่ากลางของกลุ่ม` : undefined}>{m.pbv.toFixed(2)}</span>}</td>
+      <td className={`${TD} max-[640px]:hidden`}>
+        {m.dy == null ? <Dash /> : <>{m.dy.toFixed(2)}%{m.dyTv && <sup className="ml-0.5 text-[12px] font-medium text-white/45" title="ค่านี้มาจาก TradingView (Settrade ไม่มีข้อมูล)">TV</sup>}</>}
+      </td>
+      <td className={`${TD} max-[640px]:hidden max-[1150px]:!hidden`}>
+        {m.payout == null ? <Dash /> : <span className={m.payout > PAYOUT_HIGH_PCT ? 'text-white/35' : undefined} title={m.payout > PAYOUT_HIGH_PCT ? `Payout เกิน ${PAYOUT_HIGH_PCT}% · จ่ายปันผลมากกว่ากำไรปีล่าสุด` : undefined}>{m.payout.toFixed(1)}%</span>}
+      </td>
       <td className={`${TD} max-[640px]:hidden`}>{m.roe == null ? <Dash /> : <span style={{ color: m.roe >= ROE_GOOD_PCT ? ROE_GREEN : m.roe < 0 ? RED : undefined }}>{m.roe < 0 ? '−' : ''}{Math.abs(m.roe).toFixed(1)}%</span>}</td>
       <td className={`${TD} max-[640px]:hidden`}>{m.adtv == null ? <Dash /> : fmtAdtv(m.adtv)}</td>
     </tr>
@@ -132,7 +140,8 @@ export default function SectorMembersTable({ g, asOf }: { g: RankGroup; asOf: st
       </div>
       <p className="mb-2 text-[13px] leading-relaxed text-white/50" data-testid="members-meaning">
         ตัวเลขทุกค่า ณ ปิด {asOf} · RS มาก = แข็ง · PE / PBV น้อย = ถูกกว่า (กดครั้งแรกเรียงน้อย→มาก · ค่า ≤ 0 และ &quot;—&quot; อยู่ท้าย) · ★ ผู้นำ · ✓ ราคาปิดเหนือ EMA50 · Stage = ค่ายืนยัน ·
-        ROE สีเขียว = ตั้งแต่ {ROE_GOOD_PCT}% ขึ้นไป · สีส้ม = ติดลบ
+        ROE สีเขียว = ตั้งแต่ {ROE_GOOD_PCT}% ขึ้นไป · สีส้ม = ติดลบ · Div Yield = ปันผลย้อนหลัง 12 เดือน ÷ ราคา (ตัวยก TV = ใช้ค่าจาก TradingView เพราะ Settrade ไม่มีข้อมูล) ·
+        Payout = ปันผล ÷ กำไรปีล่าสุด (เกิน {PAYOUT_HIGH_PCT}% สีจาง = จ่ายมากกว่ากำไร · 0% และ &quot;—&quot; อยู่ท้าย)
       </p>
 
       <div className="rounded-[10px] border border-white/[0.08] bg-black/20">
@@ -145,13 +154,15 @@ export default function SectorMembersTable({ g, asOf }: { g: RankGroup; asOf: st
               {th('ema', 'EMA50', { cls: 'w-[72px]' })}
               {th('pe', 'PE')}
               {th('pbv', 'PBV')}
+              {th('dy', 'Div Yield', { cls: 'max-[640px]:hidden' })}
+              {th('payout', 'Payout', { cls: 'max-[640px]:hidden max-[1150px]:!hidden' })}
               {th('roe', 'ROE', { cls: 'max-[640px]:hidden' })}
               {th('adtv', 'ADTV', { cls: 'max-[640px]:hidden rounded-tr-[9px]', sub: 'ลบ.' })}
             </tr>
           </thead>
           <tbody>
             {shown.length === 0
-              ? <tr><td colSpan={8} className="py-4 text-center text-[14px] text-white/50">ไม่มีหุ้นที่ผ่านตัวกรอง</td></tr>
+              ? <tr><td colSpan={10} className="py-4 text-center text-[14px] text-white/50">ไม่มีหุ้นที่ผ่านตัวกรอง</td></tr>
               : shown.map(m => <Row key={m.t} m={m} />)}
           </tbody>
           <tfoot>
@@ -165,6 +176,8 @@ export default function SectorMembersTable({ g, asOf }: { g: RankGroup; asOf: st
               <td className="border-t border-white/15 px-2.5 py-1.5 text-right tabular-nums max-[420px]:px-1" data-testid="median-pbv">
                 {g.pbv.median != null ? `${g.pbv.median.toFixed(2)}x` : '—'}<small className="block text-[13px] font-normal text-white/50">n={g.pbv.n}</small>
               </td>
+              <td className="border-t border-white/15 max-[640px]:hidden" />
+              <td className="border-t border-white/15 max-[640px]:hidden max-[1150px]:!hidden" />
               <td className="border-t border-white/15 max-[640px]:hidden" />
               <td className="border-t border-white/15 max-[640px]:hidden" />
             </tr>

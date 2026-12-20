@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { MEMBER_MIN_ADTV_MB, MEMBER_PAGE, filterMembers, firstDir, nextSort, sortMembers, stageRank, DEFAULT_MEMBER_SORT } from './sectorMembers';
+import { MEMBER_MIN_ADTV_MB, MEMBER_PAGE, PAYOUT_HIGH_PCT, filterMembers, firstDir, nextSort, sortMembers, stageRank, DEFAULT_MEMBER_SORT } from './sectorMembers';
 import type { RankMember } from './sectorRank';
 
-const m = (t: string, o: Partial<RankMember> = {}): RankMember => ({ t, rs: 50, stage: 'Bull', above: true, leader: false, pe: 10, pbv: 1, roe: 10, adtv: 10, ...o });
+const m = (t: string, o: Partial<RankMember> = {}): RankMember => ({ t, rs: 50, stage: 'Bull', above: true, leader: false, pe: 10, pbv: 1, roe: 10, adtv: 10, dy: 3, payout: 50, dyTv: false, ...o });
 const names = (l: RankMember[]) => l.map(x => x.t);
 
 describe('sortMembers', () => {
@@ -45,10 +45,28 @@ describe('sortMembers', () => {
   });
 });
 
+describe('Div Yield / Payout sorting', () => {
+  it('Div Yield: first click high→low · 0 (no dividend) after payers · "—" last', () => {
+    const l = [m('NA', { dy: null }), m('ZERO', { dy: 0 }), m('LO', { dy: 1.2 }), m('HI', { dy: 10.39 })];
+    expect(nextSort(DEFAULT_MEMBER_SORT, 'dy')).toEqual({ col: 'dy', dir: 'desc' });
+    expect(names(sortMembers(l, { col: 'dy', dir: 'desc' }))).toEqual(['HI', 'LO', 'ZERO', 'NA']);
+    expect(names(sortMembers(l, { col: 'dy', dir: 'asc' }))).toEqual(['ZERO', 'LO', 'HI', 'NA']);
+  });
+  it('Payout: first click low→high · ≤ 0 (no dividend) after normal values · "—" last in both directions', () => {
+    const l = [m('NA', { payout: null }), m('ZERO', { payout: 0 }), m('OVER', { payout: 115.9 }), m('LO', { payout: 20 }), m('MID', { payout: 66.75 })];
+    expect(nextSort(DEFAULT_MEMBER_SORT, 'payout')).toEqual({ col: 'payout', dir: 'asc' });
+    expect(names(sortMembers(l, { col: 'payout', dir: 'asc' }))).toEqual(['LO', 'MID', 'OVER', 'ZERO', 'NA']);
+    expect(names(sortMembers(l, { col: 'payout', dir: 'desc' }))).toEqual(['OVER', 'MID', 'LO', 'ZERO', 'NA']);
+  });
+  it('payout over 100 flag threshold', () => {
+    expect(PAYOUT_HIGH_PCT).toBe(100);
+  });
+});
+
 describe('nextSort / firstDir', () => {
   it('new column starts asc for ticker / PE / PBV, desc for the rest; same column toggles', () => {
-    expect(['t', 'pe', 'pbv'].map(c => firstDir(c as never))).toEqual(['asc', 'asc', 'asc']);
-    expect(['rs', 'stage', 'ema', 'roe', 'adtv'].map(c => firstDir(c as never))).toEqual(['desc', 'desc', 'desc', 'desc', 'desc']);
+    expect(['t', 'pe', 'pbv', 'payout'].map(c => firstDir(c as never))).toEqual(['asc', 'asc', 'asc', 'asc']);
+    expect(['rs', 'stage', 'ema', 'dy', 'roe', 'adtv'].map(c => firstDir(c as never))).toEqual(['desc', 'desc', 'desc', 'desc', 'desc', 'desc']);
     expect(nextSort({ col: 'rs', dir: 'desc' }, 'pe')).toEqual({ col: 'pe', dir: 'asc' });
     expect(nextSort({ col: 'pe', dir: 'asc' }, 'pe')).toEqual({ col: 'pe', dir: 'desc' });
     expect(nextSort({ col: 'pe', dir: 'desc' }, 'pe')).toEqual({ col: 'pe', dir: 'asc' });

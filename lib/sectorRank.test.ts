@@ -94,8 +94,8 @@ describe('buildSectorRank', () => {
   it('members sorted by RS desc with leader flag + above-EMA50', () => {
     const m = d.markets.SET.groups.find(g => g.key === 'Health')!.members;
     expect(m.slice(0, 2)).toEqual([
-      { t: 'AAA', rs: 90, stage: 'Bull', above: true, leader: true, pe: null, pbv: null, roe: null, adtv: 50 },
-      { t: 'BBB', rs: 80, stage: 'Bear', above: false, leader: true, pe: null, pbv: null, roe: null, adtv: 50 },
+      { t: 'AAA', rs: 90, stage: 'Bull', above: true, leader: true, pe: null, pbv: null, roe: null, adtv: 50, dy: null, payout: null, dyTv: false },
+      { t: 'BBB', rs: 80, stage: 'Bear', above: false, leader: true, pe: null, pbv: null, roe: null, adtv: 50, dy: null, payout: null, dyTv: false },
     ]);
   });
   it('members carry PE / PBV / ROE(%) / ADTV from the stage row; group median comes from the injected pe / pbv', () => {
@@ -108,6 +108,22 @@ describe('buildSectorRank', () => {
     expect(h.members.find(m => m.t === 'C1')).toMatchObject({ pe: null, pbv: null, roe: null, adtv: null });
     expect([h.pe, h.pbv]).toEqual([{ median: 7.5, n: 6 }, { median: 0.55, n: 1 }]);
     expect(x.markets.MAI.groups[0].pe.n).toBe(4);
+  });
+  it('members read Div_Yield / Payout_Ratio / source tolerantly: old file (no fields) → null / false · bad types → null', () => {
+    const x = buildSectorRank(inputs({
+      stages: [
+        { Ticker: 'AAA', Stage: 'Bull', Div_Yield: 6.124, Payout_Ratio: 66.751, Div_Yield_Source: 'settrade' },
+        { Ticker: 'BBB', Stage: 'Bull', Div_Yield: 0, Payout_Ratio: null, Div_Yield_Source: 'tradingview' },
+        { Ticker: 'C2', Stage: 'Bull', Div_Yield: 'x' as never, Payout_Ratio: NaN, Div_Yield_Source: 5 as never },
+        { Ticker: 'C1', Stage: 'Bull' },
+      ],
+    }));
+    const g = x.markets.SET.groups.find(q => q.key === 'Health')!.members;
+    const pick = (t: string) => g.find(m => m.t === t);
+    expect(pick('AAA')).toMatchObject({ dy: 6.12, payout: 66.75, dyTv: false });
+    expect(pick('BBB')).toMatchObject({ dy: 0, payout: null, dyTv: true });
+    expect(pick('C2')).toMatchObject({ dy: null, payout: null, dyTv: false });
+    expect(pick('C1')).toMatchObject({ dy: null, payout: null, dyTv: false });
   });
   it('no overview.json → liquid unknown, rank by total members ≥ 5; missing files do not throw', () => {
     const x = buildSectorRank(inputs({ overview: null }));

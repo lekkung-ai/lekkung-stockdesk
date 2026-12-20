@@ -1,10 +1,12 @@
 // ตารางรายชื่อในกลุ่ม (components/SectorMembersTable · หน้า /sector) — เรียง / กรอง / แบ่งหน้า ล้วนๆ ไม่อ่านไฟล์ · ใช้ฝั่ง client ได้
-// กติกา: ค่าเริ่มต้นเรียง RS มาก→น้อย · PE / PBV กดครั้งแรกน้อย→มาก (ถูกก่อน) · ค่า PE / PBV ≤ 0 ไว้ท้าย · "—" (ไม่มีข้อมูล) ท้ายสุดเสมอไม่ว่าเรียงขึ้นหรือลง
+// กติกา: ค่าเริ่มต้นเรียง RS มาก→น้อย · PE / PBV / Payout กดครั้งแรกน้อย→มาก · Div Yield กดครั้งแรกมาก→น้อย · ค่า PE / PBV / Payout ≤ 0 ไว้ท้าย · "—" (ไม่มีข้อมูล) ท้ายสุดเสมอไม่ว่าเรียงขึ้นหรือลง
+/** Payout (%) เกินนี้ = จ่ายปันผลมากกว่ากำไรปีล่าสุด → ตัวเลขสีจาง */
+export const PAYOUT_HIGH_PCT = 100;
 import { DEFAULT_MIN_ADTV_MB, inMinAdtv } from './liquidity';
 import type { RankMember } from './sectorRank';
 import { STAGE_LEVEL } from './stageConfirm';
 
-export type MemberSortKey = 't' | 'rs' | 'stage' | 'ema' | 'pe' | 'pbv' | 'roe' | 'adtv';
+export type MemberSortKey = 't' | 'rs' | 'stage' | 'ema' | 'pe' | 'pbv' | 'dy' | 'payout' | 'roe' | 'adtv';
 export interface MemberSort { col: MemberSortKey; dir: 'asc' | 'desc' }
 export interface MemberFilters { liquid: boolean; uptrend: boolean }
 
@@ -21,7 +23,7 @@ export const DEFAULT_MEMBER_SORT: MemberSort = { col: 'rs', dir: 'desc' };
 
 /** ทิศทางเมื่อกดคอลัมน์ใหม่ครั้งแรก */
 export function firstDir(col: MemberSortKey): 'asc' | 'desc' {
-  return col === 't' || col === 'pe' || col === 'pbv' ? 'asc' : 'desc';
+  return col === 't' || col === 'pe' || col === 'pbv' || col === 'payout' ? 'asc' : 'desc';
 }
 
 /** กดหัวคอลัมน์: คอลัมน์เดิม = สลับทิศ · คอลัมน์ใหม่ = ทิศแรกของคอลัมน์นั้น */
@@ -44,15 +46,17 @@ function sortValue(m: RankMember, col: MemberSortKey): number | string | null {
     case 'ema': return m.above == null ? null : m.above ? 1 : 0;
     case 'pe': return m.pe;
     case 'pbv': return m.pbv;
+    case 'dy': return m.dy;
+    case 'payout': return m.payout;
     case 'roe': return m.roe;
     case 'adtv': return m.adtv;
   }
 }
 
-/** 1 = ค่าปกติ · 2 = PE / PBV ≤ 0 · 3 = ไม่มีข้อมูล */
+/** 1 = ค่าปกติ · 2 = PE / PBV / Payout ≤ 0 (ขาดทุน / ไม่จ่ายปันผล) · 3 = ไม่มีข้อมูล */
 function bucket(v: number | string | null, col: MemberSortKey): 1 | 2 | 3 {
   if (v == null) return 3;
-  return (col === 'pe' || col === 'pbv') && typeof v === 'number' && v <= 0 ? 2 : 1;
+  return (col === 'pe' || col === 'pbv' || col === 'payout') && typeof v === 'number' && v <= 0 ? 2 : 1;
 }
 
 /** เรียงรายชื่อ (ไม่แก้ array เดิม) · เท่ากัน → RS มากก่อน → ชื่อ */
