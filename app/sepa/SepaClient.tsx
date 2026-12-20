@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, useCallback, Suspense } from 'react';
 import { DEFAULT_MIN_ADTV_MB, adtvCounts, inMinAdtv, parseAdtv } from '@/lib/liquidity';
 import AdtvFilter from '@/components/AdtvFilter';
 import Link from 'next/link';
@@ -31,6 +31,8 @@ import DroppedTickersList from '@/components/DroppedTickersList';
 import NewBadge from '@/components/NewBadge';
 import { getScanDiff } from '@/lib/scanDiff';
 import { sepaHistory } from '@/lib/scanHistoryData/sepa';
+import { pctFromFirstDay, displayedPrice, compareFirstDayPct } from '@/lib/firstDay';
+import FirstDayCell, { FIRST_DAY_TIP, buildFirstDayMap } from '@/components/FirstDayCell';
 import { markersFromSetupStarts } from '@/lib/scanMarkers';
 import ReportCardBar from '@/components/ReportCardBar';
 import ReportCardButton from '@/components/ReportCardButton';
@@ -211,6 +213,9 @@ export default function SepaClient({ bearRaw }: { bearRaw: unknown }) {
   );
 }
 
+// ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history ที่หน้านี้โหลดอยู่แล้ว) — คิดครั้งเดียว
+const firstDayByTicker = buildFirstDayMap(sepaHistory);
+
 function SepaContent({ bearRaw }: { bearRaw: unknown }) {
   // ป้าย "ผู้นำตอนตลาดลง" (rs7_bear_leaders.json จาก server · อ่านแบบตรวจทีละฟิลด์ — window = null / ไม่มีไฟล์ = ไม่มีป้าย)
   const BEAR = useMemo(() => readBearLeaders(bearRaw), [bearRaw]);
@@ -291,11 +296,20 @@ function SepaContent({ bearRaw }: { bearRaw: unknown }) {
     return c;
   }, [preLiq, minAdtv]);
 
+  // % จากราคาปิดวันแรกของไม้ · ใช้ราคาตัวเดียวกับที่คอลัมน์ Price แสดง (สดถ้ามี)
+  const firstDayPct = useCallback((s: { Ticker: string; Price: number | null }) => pctFromFirstDay(
+    displayedPrice(s.Price, priceMap[s.Ticker], fetchDone),
+    firstDayByTicker.get(s.Ticker) ?? null,
+  ), [priceMap, fetchDone]);
+
   const filtered = useMemo(() => {
     let result = preLiq.filter(s => inMinAdtv(s['ADTV(MB)'], minAdtv) && inTier(vcp(s), tier));
 
     if (sortConfig) {
       result = result.sort((a, b) => {
+        if (sortConfig.key === '__firstday') {
+          return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);
+        }
         if (sortConfig.key === '__days') {
           const aVal = daysInScan('sepa', a.Ticker) ?? -1;
           const bVal = daysInScan('sepa', b.Ticker) ?? -1;
@@ -334,11 +348,11 @@ function SepaContent({ bearRaw }: { bearRaw: unknown }) {
       if (sortMode === 'composite') sortBadgeFirst(result, BEAR, r => r.Ticker);
     }
     return result;
-  }, [preLiq, minAdtv, tier, sortConfig, sortMode, BEAR]);
+  }, [preLiq, minAdtv, tier, sortConfig, sortMode, BEAR, firstDayPct]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [sortConfig, sortMode, diffFilter, newSet, minAdtv, fundOnly, tier]
+    [sortConfig, sortMode, diffFilter, newSet, minAdtv, fundOnly, tier, firstDayPct]
   );
 
   const totalPages = Math.ceil(filtered.length / pageSize) || 1;
@@ -453,6 +467,7 @@ function SepaContent({ bearRaw }: { bearRaw: unknown }) {
             <SortableTh right sortKey="Price" currentSort={sortConfig} onSort={handleSort} title={livePriceTitle(pricesAt)}>Price</SortableTh>
             <Th right>Trend</Th>
             <SortableTh right sortKey="__days" currentSort={sortConfig} onSort={handleSort} title="วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ">Days</SortableTh>
+            <SortableTh right sortKey="__firstday" currentSort={sortConfig} onSort={handleSort} title={FIRST_DAY_TIP}>จากวันแรก</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="SMA_50" currentSort={sortConfig} onSort={handleSort}>SMA 50</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="SMA_200" currentSort={sortConfig} onSort={handleSort}>SMA 200</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="52W_High" currentSort={sortConfig} onSort={handleSort}>52W High</SortableTh>
@@ -513,6 +528,9 @@ function SepaContent({ bearRaw }: { bearRaw: unknown }) {
               <Td right mono>
                 <span className="text-white/60">{daysInScan('sepa', s.Ticker) ?? 1}</span>
               </Td>
+              <Td right mono>
+                <FirstDayCell first={firstDayByTicker.get(s.Ticker) ?? null} pct={firstDayPct(s)} />
+              </Td>
               <Td right mono className="hidden min-[1201px]:table-cell">
                 <span className={maCls(sma50)}>{fmtOrDash(s.SMA_50)}</span>
               </Td>
@@ -532,7 +550,7 @@ function SepaContent({ bearRaw }: { bearRaw: unknown }) {
             </tr>
             {activeTicker === s.Ticker && (
               <tr key={`${s.Ticker}-chart`} className="bg-black/20 border-b border-white/[0.04]">
-                <td colSpan={13} className="p-4">
+                <td colSpan={14} className="p-4">
                   <div className="bg-[#13161e] border border-emerald-500/25 rounded-xl p-4 shadow-xl space-y-3">
                     <div className="flex items-center justify-between gap-3 flex-wrap border-b border-white/[0.06] pb-3">
                       <div className="flex items-center gap-3 flex-wrap">
@@ -582,14 +600,14 @@ function SepaContent({ bearRaw }: { bearRaw: unknown }) {
         })}
           {isMobile && visibleCount < totalCount && (
             <tr ref={sentinelRef}>
-              <td colSpan={13} className="py-3 text-center text-[11px] text-white/25">
+              <td colSpan={14} className="py-3 text-center text-[11px] text-white/25">
                 กำลังโหลดเพิ่ม…
               </td>
             </tr>
           )}
           {filtered.length === 0 && (
             <tr>
-              <td colSpan={13} className="py-12 text-center text-[13px] text-white/25">
+              <td colSpan={14} className="py-12 text-center text-[13px] text-white/25">
                 ไม่พบหุ้นที่ตรงกับ filter
               </td>
             </tr>

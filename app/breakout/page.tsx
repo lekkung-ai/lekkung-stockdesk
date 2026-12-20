@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, Suspense } from 'react';
+import React, { useState, useMemo, useCallback, Suspense } from 'react';
 import { BREAKOUT_BOX_WIDTH_MAX_DEFAULT, BREAKOUT_TO_BREAK_MAX_DEFAULT, isBreakoutBroke } from '@/lib/breakoutRules';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { DEFAULT_MIN_ADTV_MB, adtvCounts, inMinAdtv, parseAdtv } from '@/lib/liquidity';
@@ -29,6 +29,8 @@ import DroppedTickersList from '@/components/DroppedTickersList';
 import NewBadge from '@/components/NewBadge';
 import { getScanDiff } from '@/lib/scanDiff';
 import { breakoutHistory } from '@/lib/scanHistoryData/breakout';
+import { pctFromFirstDay, displayedPrice, compareFirstDayPct } from '@/lib/firstDay';
+import FirstDayCell, { FIRST_DAY_TIP, buildFirstDayMap } from '@/components/FirstDayCell';
 import { markersFromSetupStarts } from '@/lib/scanMarkers';
 import StockChart from '@/components/StockChart';
 import ReportCardBar from '@/components/ReportCardBar';
@@ -54,6 +56,9 @@ export default function BreakoutPage() {
     </Suspense>
   );
 }
+
+// ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history ที่หน้านี้โหลดอยู่แล้ว) — คิดครั้งเดียว
+const firstDayByTicker = buildFirstDayMap(breakoutHistory);
 
 function BreakoutContent() {
   const router = useRouter();
@@ -112,11 +117,20 @@ function BreakoutContent() {
     return adtvCounts(preLiq.map(s => s['ADTV(MB)']));
   }, [preLiq]);
 
+  // % จากราคาปิดวันแรกของไม้ · ใช้ราคาตัวเดียวกับที่คอลัมน์ Price แสดง (สดถ้ามี)
+  const firstDayPct = useCallback((s: { Ticker: string; Price: number | null }) => pctFromFirstDay(
+    displayedPrice(s.Price, priceMap[s.Ticker], fetchDone),
+    firstDayByTicker.get(s.Ticker) ?? null,
+  ), [priceMap, fetchDone]);
+
   const filtered = useMemo(() => {
     let result = preLiq.filter(s => inMinAdtv(s['ADTV(MB)'], minAdtv));
 
     if (sortConfig) {
       result = result.sort((a, b) => {
+        if (sortConfig.key === '__firstday') {
+          return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);
+        }
         if (sortConfig.key === '__days') {
           const aVal = daysInScan('breakout', a.Ticker) ?? -1;
           const bVal = daysInScan('breakout', b.Ticker) ?? -1;
@@ -133,11 +147,11 @@ function BreakoutContent() {
       result = result.sort((a, b) => a['To_Break'] - b['To_Break']);
     }
     return result;
-  }, [preLiq, minAdtv, sortConfig]);
+  }, [preLiq, minAdtv, sortConfig, firstDayPct]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [toBreakMax, boxWidthMax, minAdtv, sortConfig, diffFilter, newSet]
+    [toBreakMax, boxWidthMax, minAdtv, sortConfig, diffFilter, newSet, firstDayPct]
   );
 
   const totalPages = Math.ceil(filtered.length / pageSize) || 1;
@@ -223,6 +237,7 @@ function BreakoutContent() {
             <SortableTh right sortKey="Price" currentSort={sortConfig} onSort={handleSort} title={livePriceTitle(pricesAt)}>Price</SortableTh>
             <Th right>Trend</Th>
             <SortableTh right sortKey="__days" currentSort={sortConfig} onSort={handleSort} title="วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ">Days</SortableTh>
+            <SortableTh right sortKey="__firstday" currentSort={sortConfig} onSort={handleSort} title={FIRST_DAY_TIP}>จากวันแรก</SortableTh>
             <SortableTh right sortKey="Box_High(Break)" currentSort={sortConfig} onSort={handleSort}>Break Price</SortableTh>
             <SortableTh right sortKey="To_Break" currentSort={sortConfig} onSort={handleSort}>% To Break</SortableTh>
             <SortableTh right sortKey="Box_Width" currentSort={sortConfig} onSort={handleSort}>Box Width</SortableTh>
@@ -271,6 +286,9 @@ function BreakoutContent() {
                   <span className="text-white/60">{daysInScan('breakout', s.Ticker) ?? 1}</span>
                 </Td>
                 <Td right mono>
+                  <FirstDayCell first={firstDayByTicker.get(s.Ticker) ?? null} pct={firstDayPct(s)} />
+                </Td>
+                <Td right mono>
                   <span className="text-white/50">{s['Box_High(Break)'].toFixed(2)}</span>
                 </Td>
                 <Td right mono>
@@ -293,7 +311,7 @@ function BreakoutContent() {
               </tr>
               {activeTicker === s.Ticker && (
                 <tr key={`${s.Ticker}-chart`} className="bg-black/20 border-b border-white/[0.04]">
-                  <td colSpan={10} className="p-4">
+                  <td colSpan={11} className="p-4">
                     <div className="bg-[#13161e] border border-emerald-500/25 rounded-xl p-4 shadow-xl space-y-3">
                       <div className="flex items-center justify-between gap-3 flex-wrap border-b border-white/[0.06] pb-3">
                         <div className="flex items-center gap-3 flex-wrap">
@@ -340,14 +358,14 @@ function BreakoutContent() {
           })}
           {isMobile && visibleCount < totalCount && (
             <tr ref={sentinelRef}>
-              <td colSpan={10} className="py-3 text-center text-[11px] text-white/25">
+              <td colSpan={11} className="py-3 text-center text-[11px] text-white/25">
                 กำลังโหลดเพิ่ม…
               </td>
             </tr>
           )}
           {filtered.length === 0 && (
             <tr>
-              <td colSpan={10} className="py-12 text-center text-[13px] text-white/25">
+              <td colSpan={11} className="py-12 text-center text-[13px] text-white/25">
                 ไม่พบหุ้นที่ตรงกับ filter
               </td>
             </tr>

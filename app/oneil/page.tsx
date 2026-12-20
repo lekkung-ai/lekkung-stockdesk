@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { oneilData } from '@/lib/strategyData';
 import { daysInScan } from '@/lib/scanDays';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
@@ -26,9 +26,14 @@ import DroppedTickersList from '@/components/DroppedTickersList';
 import NewBadge from '@/components/NewBadge';
 import { getScanDiff } from '@/lib/scanDiff';
 import { oneilHistory } from '@/lib/scanHistoryData/oneil';
+import { pctFromFirstDay, displayedPrice, compareFirstDayPct } from '@/lib/firstDay';
+import FirstDayCell, { FIRST_DAY_TIP, buildFirstDayMap } from '@/components/FirstDayCell';
 import { markersFromSetupStarts } from '@/lib/scanMarkers';
 import ReportCardBar from '@/components/ReportCardBar';
 import ReportCardButton from '@/components/ReportCardButton';
+
+// ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history ที่หน้านี้โหลดอยู่แล้ว) — คิดครั้งเดียว
+const firstDayByTicker = buildFirstDayMap(oneilHistory);
 
 export default function OneilPage() {
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
@@ -42,12 +47,21 @@ export default function OneilPage() {
     setSortConfig(prev => prev?.key === key ? { key, dir: prev.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'desc' });
   };
 
+  // % จากราคาปิดวันแรกของไม้ · ใช้ราคาตัวเดียวกับที่คอลัมน์ Price แสดง (สดถ้ามี)
+  const firstDayPct = useCallback((s: { Ticker: string; Price: number | null }) => pctFromFirstDay(
+    displayedPrice(s.Price, priceMap[s.Ticker], fetchDone),
+    firstDayByTicker.get(s.Ticker) ?? null,
+  ), [priceMap, fetchDone]);
+
   const filtered = useMemo(() => {
     let result = oneilData
       .filter(s => diffFilter !== 'new' || newSet.has(s.Ticker));
 
     if (sortConfig) {
       result = result.sort((a, b) => {
+        if (sortConfig.key === '__firstday') {
+          return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);
+        }
         if (sortConfig.key === '__days') {
           const aVal = daysInScan('oneil', a.Ticker) ?? -1;
           const bVal = daysInScan('oneil', b.Ticker) ?? -1;
@@ -64,11 +78,11 @@ export default function OneilPage() {
       result = result.sort((a, b) => b.RS_Rating - a.RS_Rating);
     }
     return result;
-  }, [sortConfig, diffFilter, newSet]);
+  }, [sortConfig, diffFilter, newSet, firstDayPct]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [sortConfig, diffFilter, newSet]
+    [sortConfig, diffFilter, newSet, firstDayPct]
   );
   const displayRows = isMobile ? visibleRows : filtered;
   // No chart until a row is clicked — the top chart used to default to the
@@ -123,6 +137,7 @@ export default function OneilPage() {
             <SortableTh right sortKey="Price" currentSort={sortConfig} onSort={handleSort} title={livePriceTitle(pricesAt)}>Price</SortableTh>
             <Th right>Trend</Th>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="__days" currentSort={sortConfig} onSort={handleSort} title="วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ">Days</SortableTh>
+            <SortableTh right sortKey="__firstday" currentSort={sortConfig} onSort={handleSort} title={FIRST_DAY_TIP}>จากวันแรก</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="52W_High" currentSort={sortConfig} onSort={handleSort}>52W H/L</SortableTh>
             <SortableTh right sortKey="%_From_52W_High" currentSort={sortConfig} onSort={handleSort}>% From 52W High</SortableTh>
             <SortableTh right sortKey="PE_Ratio" currentSort={sortConfig} onSort={handleSort}>P/E</SortableTh>
@@ -165,6 +180,9 @@ export default function OneilPage() {
               <Td right mono className="hidden min-[1201px]:table-cell">
                 <span className="text-white/60">{daysInScan('oneil', s.Ticker) ?? '—'}</span>
               </Td>
+              <Td right mono>
+                <FirstDayCell first={firstDayByTicker.get(s.Ticker) ?? null} pct={firstDayPct(s)} />
+              </Td>
               <Td right mono className="hidden min-[1201px]:table-cell">
                 <div className="flex flex-col items-end leading-tight text-label">
                   <span className="text-[#E24B4A]">{s['52W_High']?.toFixed(2) || '-'}</span>
@@ -201,7 +219,7 @@ export default function OneilPage() {
             </tr>
             {activeTicker === s.Ticker && (
               <tr key={`${s.Ticker}-chart`} className="bg-black/20 border-b border-white/[0.04]">
-                <td colSpan={13} className="p-4">
+                <td colSpan={14} className="p-4">
                   <div className="bg-[#13161e] border border-emerald-500/25 rounded-xl p-4 shadow-xl space-y-3">
                     <div className="flex items-center justify-between gap-3 flex-wrap border-b border-white/[0.06] pb-3">
                       <div className="flex items-center gap-3 flex-wrap">
@@ -251,14 +269,14 @@ export default function OneilPage() {
         })}
           {isMobile && visibleCount < totalCount && (
             <tr ref={sentinelRef}>
-              <td colSpan={13} className="py-3 text-center text-[11px] text-white/25">
+              <td colSpan={14} className="py-3 text-center text-[11px] text-white/25">
                 กำลังโหลดเพิ่ม…
               </td>
             </tr>
           )}
           {filtered.length === 0 && (
             <tr>
-              <td colSpan={13} className="py-12 text-center text-[13px] text-white/25">
+              <td colSpan={14} className="py-12 text-center text-[13px] text-white/25">
                 ไม่พบหุ้นที่ตรงกับ filter
               </td>
             </tr>
