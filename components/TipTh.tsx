@@ -48,7 +48,7 @@ export default function TipTh({ tip, align = 'right', onClick, children, classNa
       {pos && (
         <span
           role="tooltip"
-          className="pointer-events-none fixed z-50 whitespace-normal rounded-[10px] border border-white/15 bg-[#232838] px-2.5 py-2 text-left text-[12px] font-medium leading-normal text-white/80 shadow-[0_10px_24px_rgba(0,0,0,0.5)]"
+          className="pointer-events-none fixed z-50 whitespace-normal rounded-[10px] border border-white/15 bg-[#232838] px-2.5 py-2 text-left text-[13px] font-medium leading-normal text-white/80 shadow-[0_10px_24px_rgba(0,0,0,0.5)]"
           style={{ left: pos.left, top: pos.top, width: pos.width }}
         >
           {tip}

@@ -78,7 +78,7 @@ function StageBar({ split }: { split: StageSplit | null }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-x-1.5" title={STAGE_TIP} data-testid="stage-bar">
       <span className="text-white/35">Stage</span>
-      <span className="inline-flex h-2 w-24 max-[560px]:w-14 rounded-full overflow-hidden gap-px">
+      <span className="inline-flex h-2.5 w-24 max-[560px]:w-14 rounded-full overflow-hidden gap-px">
         {segs.map(x => <span key={x.key} style={{ width: `${split[x.key]}%`, background: x.color }} title={`${x.label} ${split[x.key].toFixed(0)}%`} />)}
       </span>
       <span className="tabular-nums" style={{ color: '#4caf50' }}>Bull {split.bull.toFixed(0)}%</span>
@@ -93,11 +93,11 @@ function DeltaBar({ v }: { v: number | null }) {
   const color = signColor(v);
   return (
     <span className="inline-flex items-center justify-end gap-2" data-testid="rs20-bar">
-      <span className="relative inline-block h-3.5 w-32 min-[1500px]:w-40 max-[900px]:w-16 max-[560px]:hidden rounded-sm bg-white/[0.05] flex-shrink-0">
+      <span className="relative inline-block h-3.5 w-24 min-[1500px]:w-40 max-[1199px]:w-16 max-[700px]:hidden rounded-sm bg-white/[0.05] flex-shrink-0">
         <span className="absolute -top-0.5 -bottom-0.5 left-1/2 w-px bg-white/25" />
         <span className="absolute top-0.5 bottom-0.5 rounded-sm" style={{ left: `${left}%`, width: `${Math.max(w, v === 0 ? 0.8 : 0)}%`, background: color }} />
       </span>
-      <span className="tabular-nums w-11 max-[560px]:w-auto text-right" style={{ color }}>{fmtSigned(v)}</span>
+      <span className="tabular-nums w-12 max-[700px]:w-auto text-right" style={{ color }}>{fmtSigned(v)}</span>
     </span>
   );
 }
@@ -105,10 +105,10 @@ function DeltaBar({ v }: { v: number | null }) {
 function EmaCell({ pct, above, denom }: { pct: number | null; above: number; denom: number }) {
   return (
     <span className="inline-flex items-center justify-end gap-2" title={`${above}/${denom} หุ้นราคาเหนือ EMA50`}>
-      <span className="relative inline-block h-2.5 w-16 min-[1500px]:w-20 max-[900px]:w-9 max-[560px]:hidden rounded-sm bg-white/[0.06] overflow-hidden flex-shrink-0">
+      <span className="relative inline-block h-2.5 w-12 min-[1500px]:w-20 max-[1199px]:w-9 max-[700px]:hidden rounded-sm bg-white/[0.06] overflow-hidden flex-shrink-0">
         <span className="absolute inset-y-0 left-0" style={{ width: `${pct ?? 0}%`, background: BLUE }} />
       </span>
-      <span className="tabular-nums text-white/80 w-24 max-[560px]:w-auto text-right">{pct == null ? '—' : `${pct.toFixed(0)}%`} <span className="text-white/35 text-[12px]">{above}/{denom}</span></span>
+      <span className="tabular-nums text-white/80 w-24 max-[700px]:w-auto text-right">{pct == null ? '—' : `${pct.toFixed(0)}%`} <span className="text-white/35 text-[13px]">{above}/{denom}</span></span>
     </span>
   );
 }
@@ -272,8 +272,8 @@ export default function SectorClient({ rank, generatedAt, leaderCriteria }: { ra
   );
 }
 
-// หัวตารางกลุ่ม: ติดบน (sticky top-0) · พื้นทึบ + เงาใต้หัว · บรรทัดย่อยใต้ชื่อคอลัมน์แสดงเมื่อจอ ≥1240px (แคบกว่านี้ตารางกว้างเกินจอ · คำอธิบายเดิมอยู่ใน tooltip) · มือถือ (≤560px) ใช้คำย่อ → ไม่เกิน 2 บรรทัด
-const GTH = 'sticky top-0 z-20 bg-[#171b25] px-2 py-2 text-[13px] font-semibold text-white/75 align-bottom cursor-pointer select-none shadow-[0_1px_0_rgba(255,255,255,0.08),0_6px_10px_-6px_rgba(0,0,0,0.6)] max-[560px]:px-1 max-[560px]:align-middle max-[560px]:leading-[1.3]';
+// หัวตารางกลุ่ม: ติดบน (sticky top-0) · พื้นทึบ + เงาใต้หัว · บรรทัดย่อยใต้ชื่อคอลัมน์แสดงเมื่อจอ ≥1536px (แคบกว่านี้ตารางกว้างเกินจอ · คำอธิบายเดิมอยู่ใน tooltip) · มือถือ (≤560px) ใช้คำย่อ → ไม่เกิน 2 บรรทัด
+const GTH = 'sticky top-0 z-20 bg-[#171b25] px-2 py-2 text-[14px] font-semibold text-white/75 align-bottom cursor-pointer select-none shadow-[0_1px_0_rgba(255,255,255,0.08),0_6px_10px_-6px_rgba(0,0,0,0.6)] max-[560px]:px-1 max-[420px]:px-0.5 max-[560px]:align-middle max-[560px]:leading-[1.3]';
 
 function SortTh({ k, children, short, sub, tip, left, hide, sortKey, dir, onSort }: {
   k: RankSortKey; children: React.ReactNode; short?: string; sub: string; tip: string; left?: boolean; hide?: string; sortKey: RankSortKey; dir: 'asc' | 'desc'; onSort: (k: RankSortKey) => void;
@@ -283,10 +283,10 @@ function SortTh({ k, children, short, sub, tip, left, hide, sortKey, dir, onSort
     <TipTh tip={tip} align={left ? 'left' : 'right'} className={`${GTH} ${left ? 'text-left' : 'text-right'} ${hide ?? ''}`} onClick={() => onSort(k)} data-sort={k} aria-sort={active ? (dir === 'desc' ? 'descending' : 'ascending') : 'none'}>
       <span className={active ? 'text-white' : ''}>
         <span className={short ? 'max-[560px]:hidden' : undefined}>{children}</span>
-        {short && <span className="hidden whitespace-nowrap max-[560px]:inline">{short}{active ? (dir === 'desc' ? ' ▼' : ' ▲') : ''}</span>}
+        {short && <span className="hidden min-[380px]:whitespace-nowrap max-[560px]:inline">{short}{active ? (dir === 'desc' ? ' ▼' : ' ▲') : ''}</span>}
         <span className={short ? 'max-[560px]:hidden' : undefined}>{active ? (dir === 'desc' ? ' ▼' : ' ▲') : ''}</span>
       </span>
-      <span className="block whitespace-nowrap text-[12px] font-medium text-white/45 max-[1239px]:hidden">{sub}</span>
+      <span className="block whitespace-nowrap text-[13px] font-medium text-white/45 max-[1535px]:hidden">{sub}</span>
     </TipTh>
   );
 }
@@ -360,14 +360,14 @@ function RankTable({ rank, generatedAt, leaderCriteria, market, flat: flatSet, o
     return (
       <Fragment key={g.key}>
         <tr className={`border-b border-white/[0.04] hover:bg-white/[0.02] cursor-pointer ${dim ? 'opacity-45' : ''}`} onClick={() => toggle(open, g.key, setOpen)} data-testid="group-row" data-group={g.key} data-ranked={g.ranked ? '1' : '0'}>
-          <td className="px-2 py-2 max-[560px]:px-1 text-white/45 tabular-nums w-10 max-[560px]:w-6 max-[560px]:px-1" data-testid="group-rank">{r ?? '—'}</td>
-          <td className="px-2 py-2 max-[560px]:px-1">
+          <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-white/45 tabular-nums w-10 max-[560px]:w-6 max-[560px]:px-1 max-[420px]:px-0.5" data-testid="group-rank">{r ?? '—'}</td>
+          <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5">
             <span className="text-white/90 font-medium" style={ind ? { paddingLeft: 0 } : undefined}>{g.name}</span>
-            <span className="ml-2 text-[12px] text-white/40" title={market === 'MAI' ? `หุ้น ADTV ≥ ${MAI_RANK_MIN_ADTV_MB} ลบ.` : undefined}>{g.total} หุ้น{g.liquid != null ? ` · สภาพคล่อง ${g.liquid}` : ''}</span>
-            {dim && <span className="ml-2 text-[12px] px-1.5 py-0.5 rounded-full border border-white/10 text-white/50">ไม่จัดอันดับ</span>}
-            <span className="ml-2 text-[12px] text-white/30">{isOpen ? '▾' : '▸'}<span className="max-[560px]:hidden">{isOpen ? ' ซ่อนรายชื่อ' : ' ดูรายชื่อ'}</span></span>
+            <span className="ml-2 min-[1100px]:whitespace-nowrap text-[13px] text-white/40" title={market === 'MAI' ? `หุ้น ADTV ≥ ${MAI_RANK_MIN_ADTV_MB} ลบ.` : undefined}>{g.total} หุ้น{g.liquid != null ? ` · สภาพคล่อง ${g.liquid}` : ''}</span>
+            {dim && <span className="ml-2 text-[13px] px-1.5 py-0.5 rounded-full border border-white/10 text-white/50">ไม่จัดอันดับ</span>}
+            <span className="ml-2 whitespace-nowrap text-[13px] text-white/30">{isOpen ? '▾' : '▸'}<span className="max-[1535px]:hidden">{isOpen ? ' ซ่อนรายชื่อ' : ' ดูรายชื่อ'}</span></span>
             {market === 'MAI' && head && (
-              <span className="block text-[12px] text-white/40 mt-0.5 space-x-3">
+              <span className="block text-[13px] text-white/40 mt-0.5 space-x-3">
                 <span>PE {head.pe.median != null ? `${head.pe.median.toFixed(1)}x` : '—'} <span className="text-white/25">n={head.pe.n}</span></span>
                 <span>PBV {head.pbv.median != null ? `${head.pbv.median.toFixed(2)}x` : '—'} <span className="text-white/25">n={head.pbv.n}</span></span>
                 {today && <span>วันนี้ (สด) <span style={{ color: heatTextColor(today.pct) ?? undefined }}>{formatPct(today.pct)}</span> <span className="text-white/25">· {today.n} หุ้น</span></span>}
@@ -375,11 +375,11 @@ function RankTable({ rank, generatedAt, leaderCriteria, market, flat: flatSet, o
               </span>
             )}
           </td>
-          <td className="px-2 py-2 max-[560px]:px-1 text-right tabular-nums text-white/85">{fmtNum(g.rs)}</td>
-          <td className="px-2 py-2 max-[560px]:px-1 text-right tabular-nums max-[900px]:hidden" style={{ color: signColor(g.d5) }}>{fmtSigned(g.d5)}</td>
-          <td className="px-2 py-2 max-[560px]:px-1 text-right"><DeltaBar v={g.d20} /></td>
-          <td className="px-2 py-2 max-[560px]:px-1 text-right"><EmaCell pct={g.emaPct} above={g.emaAbove} denom={g.emaDenom} /></td>
-          <td className="px-2 py-2 max-[560px]:px-1 text-right tabular-nums text-white/85 max-[560px]:hidden">{g.leaders}</td>
+          <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right tabular-nums text-white/85">{fmtNum(g.rs)}</td>
+          <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right tabular-nums max-[1199px]:hidden" style={{ color: signColor(g.d5) }}>{fmtSigned(g.d5)}</td>
+          <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right"><DeltaBar v={g.d20} /></td>
+          <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right"><EmaCell pct={g.emaPct} above={g.emaAbove} denom={g.emaDenom} /></td>
+          <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right tabular-nums text-white/85 max-[560px]:hidden">{g.leaders}</td>
         </tr>
         {isOpen && (
           <tr className="border-b border-white/[0.04] bg-[#338ced]/[0.04]">
@@ -393,7 +393,7 @@ function RankTable({ rank, generatedAt, leaderCriteria, market, flat: flatSet, o
   return (
     <div className="bg-[#13161e] border border-white/[0.08] rounded-2xl p-4 space-y-3" data-testid="rank-panel">
       <div className="flex items-center justify-between gap-3 flex-wrap">
-        <p className="text-[13px] text-white/50">
+        <p className="text-[14px] text-white/50">
           {market === 'SET' ? 'SET' : 'mai (ไม่มีกลุ่มย่อย ใช้ sector เป็นหน่วย)'} · จัดอันดับเฉพาะในตลาดนี้ · เรียงตาม <b className="text-white/80">{SORT_LABEL[sortKey]}</b> · ทุกค่าวัด ณ ปิด {asOf} · กลุ่มที่ไม่ผ่านเกณฑ์ แสดงจาง ไม่จัดอันดับ
         </p>
         <div className="flex items-center gap-3">
@@ -402,7 +402,7 @@ function RankTable({ rank, generatedAt, leaderCriteria, market, flat: flatSet, o
             <div className="flex gap-1" data-testid="rank-view">
               {([false, true] as const).map(f => (
                 <button key={String(f)} onClick={() => onFlat(f)} aria-pressed={flat === f}
-                  className={`px-3 py-1 rounded-lg text-[13px] border ${flat === f ? 'bg-[#338ced]/15 text-[#338ced] border-[#338ced]/40' : 'bg-white/[0.04] text-white/40 border-white/[0.06] hover:text-white/70'}`}>
+                  className={`px-3 py-1 rounded-lg text-[14px] border ${flat === f ? 'bg-[#338ced]/15 text-[#338ced] border-[#338ced]/40' : 'bg-white/[0.04] text-white/40 border-white/[0.06] hover:text-white/70'}`}>
                   {f ? 'เรียงรวมทุกกลุ่ม' : 'จัดตาม sector'}
                 </button>
               ))}
@@ -412,14 +412,14 @@ function RankTable({ rank, generatedAt, leaderCriteria, market, flat: flatSet, o
       </div>
 
       <div>
-        <table ref={tableRef} className="w-full text-[14px]" data-testid="rank-table">
+        <table ref={tableRef} className="w-full text-[16px] max-[560px]:text-[15px] max-[420px]:text-[14px]" data-testid="rank-table">
           <thead ref={theadRef}>
             <tr>
               <TipTh tip={`อันดับของกลุ่มตามคอลัมน์ที่เรียงอยู่ · เฉพาะกลุ่มที่ผ่านเกณฑ์จัดอันดับ · กลุ่มที่ไม่ผ่านแสดงจาง ไม่มีอันดับ`} align="left" className={`${GTH} w-10 text-left !text-white/45 max-[560px]:w-6`}>#</TipTh>
               <SortTh sortKey={sortKey} dir={dir} onSort={onSort} k="name" left short={market === 'SET' ? undefined : 'กลุ่ม'} sub="จำนวนหุ้น · หุ้นสภาพคล่อง" tip={market === 'SET' ? `หุ้นสภาพคล่อง นับแบบการ์ด Strength ใน Overview · กลุ่มต้องมีหุ้นสภาพคล่องอย่างน้อย ${rank.minLiquid} ตัวจึงถูกจัดอันดับ · แถวหัว sector แสดง PE / PBV ค่ากลาง (n = จำนวนหุ้นที่ใช้คิด) และสัดส่วน Stage ของทั้ง sector` : `mai ไม่มีกลุ่มย่อย ใช้ sector เป็นหน่วย · ${maiRuleText()}`}>{market === 'SET' ? 'กลุ่มย่อย' : 'กลุ่ม (sector ของ mai)'}</SortTh>
               <SortTh sortKey={sortKey} dir={dir} onSort={onSort} k="rs" short="RS" sub={`ค่ากลาง ณ ${asOf}`} tip={`ค่ากลางของ RS หุ้น (คะแนน 1–99 จากผลตอบแทน 3–12 เดือนเทียบทั้งตลาด) ของหุ้นในกลุ่ม ณ ${asOf} · แถวหัว sector ใช้ RS แบบการ์ดเดิม`}>RS กลุ่ม</SortTh>
-              <SortTh sortKey={sortKey} dir={dir} onSort={onSort} k="rs5" hide="max-[900px]:hidden" sub={`${fmtDay(rank.d5Date)} → ${asOf}`} tip={`RS กลุ่มล่าสุด ลบ RS กลุ่มเมื่อ 5 วันทำการก่อน (${fmtDay(rank.d5Date)} → ${asOf}) · บวก = กลุ่มแข็งขึ้น`}>RS เปลี่ยน 5 วัน</SortTh>
-              <SortTh sortKey={sortKey} dir={dir} onSort={onSort} k="rs20" short="RS 20ว" sub={`${fmtDay(rank.d20Date)} → ${asOf}`} tip={`RS กลุ่มล่าสุด ลบ RS กลุ่มเมื่อ 20 วันทำการก่อน (${fmtDay(rank.d20Date)} → ${asOf}) · แท่ง: เขียว = ขึ้น · ส้ม = ลง · เทา = ใกล้ 0 · เต็มครึ่งที่ ±${BAR_MAX}`}>RS เปลี่ยน 20 วัน</SortTh>
+              <SortTh sortKey={sortKey} dir={dir} onSort={onSort} k="rs5" hide="max-[1199px]:hidden" sub={`${fmtDay(rank.d5Date)} → ${asOf}`} tip={`RS กลุ่มล่าสุด ลบ RS กลุ่มเมื่อ 5 วันทำการก่อน (${fmtDay(rank.d5Date)} → ${asOf}) · บวก = กลุ่มแข็งขึ้น`}>RS เปลี่ยน 5 วัน</SortTh>
+              <SortTh sortKey={sortKey} dir={dir} onSort={onSort} k="rs20" short={'RS\u00a020ว'} sub={`${fmtDay(rank.d20Date)} → ${asOf}`} tip={`RS กลุ่มล่าสุด ลบ RS กลุ่มเมื่อ 20 วันทำการก่อน (${fmtDay(rank.d20Date)} → ${asOf}) · แท่ง: เขียว = ขึ้น · ส้ม = ลง · เทา = ใกล้ 0 · เต็มครึ่งที่ ±${BAR_MAX}`}>RS เปลี่ยน 20 วัน</SortTh>
               <SortTh sortKey={sortKey} dir={dir} onSort={onSort} k="ema" short="EMA50" sub={`ราคาปิด ${asOf}`} tip="สัดส่วนหุ้นในกลุ่มที่ราคาปิดสูงกว่า EMA50 · ตัวเลขเล็ก = จำนวนหุ้นเหนือ EMA50 / จำนวนหุ้นที่มีข้อมูล">% หุ้นเหนือ EMA50</SortTh>
               <SortTh sortKey={sortKey} dir={dir} onSort={onSort} k="leaders" hide="max-[560px]:hidden" sub="นิยามการ์ด Overview" tip={`ผู้นำ = หุ้นที่ผ่านนิยามผู้นำของการ์ด Overview${leaderCriteria ? `: ${leaderCriteria}` : ''} · คอลัมน์นี้ = จำนวนผู้นำในกลุ่ม · ชื่อผู้นำ (★) ดูได้ในรายชื่อของแต่ละกลุ่ม`}>ผู้นำ</SortTh>
             </tr>
@@ -434,23 +434,23 @@ function RankTable({ rank, generatedAt, leaderCriteria, market, flat: flatSet, o
                   return (
                     <Fragment key={h.sector}>
                       <tr className="bg-white/[0.03] border-y border-white/[0.08] cursor-pointer" onClick={() => toggle(folded, h.sector, setFolded)} data-testid="sector-head" data-sector={h.sector} aria-expanded={!isFolded}>
-                        <td className="px-2 py-2 max-[560px]:px-1 text-white/45">{isFolded ? '▸' : '▾'}</td>
-                        <td className="px-2 py-2 max-[560px]:px-1">
+                        <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-white/45">{isFolded ? '▸' : '▾'}</td>
+                        <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5">
                           <span className="inline-block w-1.5 h-4 rounded-full align-middle mr-2" style={{ background: sectorColor(h.sector) }} />
                           <span className="font-bold text-white">{h.sector}</span>
-                          <span className="ml-2 text-[12px] text-white/40">{h.total} หุ้น · {kids.length} กลุ่มย่อย</span>
-                          <span className="block text-[12px] text-white/40 mt-0.5 space-x-3">
+                          <span className="ml-2 text-[13px] text-white/40">{h.total} หุ้น · {kids.length} กลุ่มย่อย</span>
+                          <span className="block text-[13px] text-white/40 mt-0.5 space-x-3">
                             <span>PE {h.pe.median != null ? `${h.pe.median.toFixed(1)}x` : '—'} <span className="text-white/25">n={h.pe.n}</span></span>
                             <span>PBV {h.pbv.median != null ? `${h.pbv.median.toFixed(2)}x` : '—'} <span className="text-white/25">n={h.pbv.n}</span></span>
                             {today && <span title={`คำนวณจาก ${today.n}/${today.total} หุ้นที่มีราคาและ market cap`}>วันนี้ (สด) <span style={{ color: heatTextColor(today.pct) ?? undefined }}>{formatPct(today.pct)}</span> <span className="text-white/25">· {today.n} หุ้น</span></span>}
                             <StageBar split={h.stageSplit} />
                           </span>
                         </td>
-                        <td className="px-2 py-2 max-[560px]:px-1 text-right tabular-nums font-bold text-white" data-testid="head-rs">{fmtNum(h.rs)}</td>
-                        <td className="px-2 py-2 max-[560px]:px-1 text-right tabular-nums font-semibold max-[900px]:hidden" style={{ color: signColor(h.d5) }}>{fmtSigned(h.d5)}</td>
-                        <td className="px-2 py-2 max-[560px]:px-1 text-right"><DeltaBar v={h.d20} /></td>
-                        <td className="px-2 py-2 max-[560px]:px-1 text-right"><EmaCell pct={h.emaPct} above={h.emaAbove} denom={h.emaDenom} /></td>
-                        <td className="px-2 py-2 max-[560px]:px-1 text-right tabular-nums text-white/85 max-[560px]:hidden">{headLeaders(h)}</td>
+                        <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right tabular-nums font-bold text-white" data-testid="head-rs">{fmtNum(h.rs)}</td>
+                        <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right tabular-nums font-semibold max-[1199px]:hidden" style={{ color: signColor(h.d5) }}>{fmtSigned(h.d5)}</td>
+                        <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right"><DeltaBar v={h.d20} /></td>
+                        <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right"><EmaCell pct={h.emaPct} above={h.emaAbove} denom={h.emaDenom} /></td>
+                        <td className="px-2 py-2.5 max-[560px]:px-1 max-[420px]:px-0.5 text-right tabular-nums text-white/85 max-[560px]:hidden">{headLeaders(h)}</td>
                       </tr>
                       {!isFolded && kids.map(g => groupRow(g, true))}
                     </Fragment>
@@ -459,10 +459,10 @@ function RankTable({ rank, generatedAt, leaderCriteria, market, flat: flatSet, o
           </tbody>
         </table>
       </div>
-      <p className="text-[12px] text-white/50 leading-relaxed" data-testid="rank-rule">
+      <p className="text-[13px] text-white/50 leading-relaxed" data-testid="rank-rule">
         {market === 'MAI' ? maiRuleText() : `SET จัดอันดับตามเกณฑ์การ์ด Strength (หุ้นสภาพคล่องตามการ์ดอย่างน้อย ${rank.minLiquid} ตัว) · mai ใช้เกณฑ์แยก`}
       </p>
-      <p className="text-[12px] text-white/40 leading-relaxed">
+      <p className="text-[13px] text-white/40 leading-relaxed">
         RS หุ้น = คะแนน 1–99 จากผลตอบแทน 3–12 เดือนเทียบทั้งตลาด · RS กลุ่ม = ค่ากลางของหุ้นในกลุ่ม · แถวหัวข้อ sector ใช้ RS แบบการ์ดเดิม · แท่ง RS เปลี่ยน 20 วัน: เขียว = ขึ้น · ส้ม = ลง · เทา = ใกล้ 0 (เต็มครึ่งที่ ±{BAR_MAX}) · “วันนี้ (สด)” = ราคาสดถ่วง market cap ไม่ใช่ช่วงเดียวกับคอลัมน์อื่น
       </p>
     </div>

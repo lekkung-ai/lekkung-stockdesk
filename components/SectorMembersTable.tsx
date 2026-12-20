@@ -35,9 +35,9 @@ function StageChip({ s }: { s: string | null }) {
   if (s == null) return <Dash />;
   const k = CHIP[s] ?? CHIP_NA;
   return (
-    <span className="inline-block min-w-[78px] max-[560px]:min-w-0 rounded-full border px-[9px] max-[560px]:px-[5px] py-px text-center text-[12px] font-semibold" style={{ color: k.c, background: k.bg, borderColor: k.bd }} title={s}>
-      <span className="max-[560px]:hidden">{s}</span>
-      <span className="hidden max-[560px]:inline">{STAGE_SHORT[s] ?? s}</span>
+    <span className="inline-block min-w-[90px] max-[640px]:min-w-0 rounded-full border px-[10px] max-[640px]:px-[5px] py-0.5 text-center text-[13px] font-semibold" style={{ color: k.c, background: k.bg, borderColor: k.bd }} title={s}>
+      <span className="max-[640px]:hidden">{s}</span>
+      <span className="hidden max-[640px]:inline">{STAGE_SHORT[s] ?? s}</span>
     </span>
   );
 }
@@ -55,8 +55,8 @@ const COL_TIP: Record<MemberSortKey, string> = {
   adtv: 'มูลค่าซื้อขายเฉลี่ยต่อวัน หน่วยล้านบาท (ลบ.)',
 };
 
-const TH_BASE = 'sticky z-10 bg-[#1a1f2c] px-2.5 py-1.5 align-bottom text-[13px] font-semibold text-white/75 shadow-[0_1px_0_rgba(255,255,255,0.1)] cursor-pointer select-none hover:text-white max-[420px]:px-1';
-const TD = 'px-2.5 py-1 text-right text-[14px] tabular-nums whitespace-nowrap border-b border-white/[0.04] max-[420px]:px-1 max-[420px]:text-[13px]';
+const TH_BASE = 'sticky z-10 bg-[#1a1f2c] px-2.5 py-1.5 align-bottom whitespace-nowrap text-[14px] font-semibold text-white/75 shadow-[0_1px_0_rgba(255,255,255,0.1)] cursor-pointer select-none hover:text-white max-[420px]:px-1';
+const TD = 'px-2.5 py-1.5 text-right text-[16px] max-[560px]:text-[15px] max-[420px]:text-[14px] tabular-nums whitespace-nowrap border-b border-white/[0.04] max-[420px]:px-1';
 
 function Row({ m }: { m: RankMember }) {
   return (
@@ -67,13 +67,13 @@ function Row({ m }: { m: RankMember }) {
       </td>
       <td className={TD}>{m.rs ?? <Dash />}</td>
       <td className={`${TD} !text-left`}><StageChip s={m.stage} /></td>
-      <td className={`${TD} w-[56px]`}>
+      <td className={`${TD} w-[72px]`}>
         {m.above == null ? <Dash /> : m.above ? <span className="font-bold text-[#00a888]" title="ราคาปิดเหนือ EMA50">✓</span> : <span className="text-white/35" title="ราคาปิดไม่เหนือ EMA50">–</span>}
       </td>
       <td className={TD}>{m.pe == null ? <Dash /> : <span className={m.pe > PE_MEDIAN_MAX ? 'text-white/35' : undefined} title={m.pe > PE_MEDIAN_MAX ? `PE เกิน ${PE_MEDIAN_MAX} · ไม่ถูกนับในค่ากลางของกลุ่ม` : undefined}>{m.pe.toFixed(1)}</span>}</td>
       <td className={TD}>{m.pbv == null ? <Dash /> : <span className={m.pbv > PBV_MEDIAN_MAX ? 'text-white/35' : undefined} title={m.pbv > PBV_MEDIAN_MAX ? `PBV เกิน ${PBV_MEDIAN_MAX} · ไม่ถูกนับในค่ากลางของกลุ่ม` : undefined}>{m.pbv.toFixed(2)}</span>}</td>
-      <td className={`${TD} max-[560px]:hidden`}>{m.roe == null ? <Dash /> : <span style={{ color: m.roe >= ROE_GOOD_PCT ? ROE_GREEN : m.roe < 0 ? RED : undefined }}>{m.roe < 0 ? '−' : ''}{Math.abs(m.roe).toFixed(1)}%</span>}</td>
-      <td className={`${TD} max-[560px]:hidden`}>{m.adtv == null ? <Dash /> : fmtAdtv(m.adtv)}</td>
+      <td className={`${TD} max-[640px]:hidden`}>{m.roe == null ? <Dash /> : <span style={{ color: m.roe >= ROE_GOOD_PCT ? ROE_GREEN : m.roe < 0 ? RED : undefined }}>{m.roe < 0 ? '−' : ''}{Math.abs(m.roe).toFixed(1)}%</span>}</td>
+      <td className={`${TD} max-[640px]:hidden`}>{m.adtv == null ? <Dash /> : fmtAdtv(m.adtv)}</td>
     </tr>
   );
 }
@@ -102,7 +102,7 @@ export default function SectorMembersTable({ g, asOf }: { g: RankGroup; asOf: st
         style={{ top: 'calc(var(--gth, 0px) - 1px)' }}
       >
         <span className={active ? 'text-white' : ''}>{label}{active ? (sort.dir === 'desc' ? ' ▼' : ' ▲') : ''}</span>
-        {o.sub && <span className="block text-[12px] font-medium text-white/45 max-[560px]:hidden">{o.sub}</span>}
+        {o.sub && <span className="block text-[13px] font-medium text-white/45 max-[640px]:hidden">{o.sub}</span>}
       </TipTh>
     );
   };
@@ -114,7 +114,7 @@ export default function SectorMembersTable({ g, asOf }: { g: RankGroup; asOf: st
       aria-pressed={f[k]}
       title={title}
       data-filter={k}
-      className={`rounded-lg border px-3 py-1 text-[13px] ${f[k] ? 'border-[#338ced]/50 bg-[#338ced]/15 text-[#7db9f5]' : 'border-white/10 bg-white/[0.04] text-white/50 hover:bg-white/[0.08] hover:text-white'}`}
+      className={`rounded-lg border px-3 py-1 text-[14px] ${f[k] ? 'border-[#338ced]/50 bg-[#338ced]/15 text-[#7db9f5]' : 'border-white/10 bg-white/[0.04] text-white/50 hover:bg-white/[0.08] hover:text-white'}`}
     >
       {label}
     </button>
@@ -123,14 +123,14 @@ export default function SectorMembersTable({ g, asOf }: { g: RankGroup; asOf: st
   return (
     <div data-testid="group-members">
       <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-        <h3 className="text-[14px] font-semibold text-white">รายชื่อใน {g.name}<span className="ml-1.5 text-[13px] font-normal text-white/50">สมาชิก {g.total} ตัว</span></h3>
+        <h3 className="text-[16px] font-semibold text-white">รายชื่อใน {g.name}<span className="ml-1.5 text-[14px] font-normal text-white/50">สมาชิก {g.total} ตัว</span></h3>
         <div className="flex flex-wrap items-center gap-1.5">
           {btn('liquid', `สภาพคล่องพอ (ADTV ≥ ${MEMBER_MIN_ADTV_MB} ลบ.)`, `แสดงเฉพาะหุ้นที่มูลค่าซื้อขายเฉลี่ยต่อวัน ≥ ${MEMBER_MIN_ADTV_MB} ลบ. (ไม่มีข้อมูล = ไม่ผ่าน) · เกณฑ์เดียวกับตัวกรองสภาพคล่องของหน้าสแกนอื่น`)}
           {btn('uptrend', 'เฉพาะขาขึ้น (S.Bull/Bull/Accumulation)', 'แสดงเฉพาะหุ้นที่ Stage (ค่ายืนยัน) เป็น S.Bull / Bull / Accumulation')}
-          <span className="text-[13px] text-white/50" data-testid="members-count">แสดง <b className="font-semibold text-white/80">{shown.length}</b> จาก <b className="font-semibold text-white/80">{rows.length}</b> ตัว{rows.length !== g.total && <span className="text-white/35"> (ทั้งกลุ่ม {g.total})</span>}</span>
+          <span className="text-[14px] text-white/50" data-testid="members-count">แสดง <b className="font-semibold text-white/80">{shown.length}</b> จาก <b className="font-semibold text-white/80">{rows.length}</b> ตัว{rows.length !== g.total && <span className="text-white/35"> (ทั้งกลุ่ม {g.total})</span>}</span>
         </div>
       </div>
-      <p className="mb-2 text-[12px] leading-relaxed text-white/50" data-testid="members-meaning">
+      <p className="mb-2 text-[13px] leading-relaxed text-white/50" data-testid="members-meaning">
         ตัวเลขทุกค่า ณ ปิด {asOf} · RS มาก = แข็ง · PE / PBV น้อย = ถูกกว่า (กดครั้งแรกเรียงน้อย→มาก · ค่า ≤ 0 และ &quot;—&quot; อยู่ท้าย) · ★ ผู้นำ · ✓ ราคาปิดเหนือ EMA50 · Stage = ค่ายืนยัน ·
         ROE สีเขียว = ตั้งแต่ {ROE_GOOD_PCT}% ขึ้นไป · สีส้ม = ติดลบ
       </p>
@@ -142,31 +142,31 @@ export default function SectorMembersTable({ g, asOf }: { g: RankGroup; asOf: st
               {th('t', 'หุ้น', { left: true, cls: 'rounded-tl-[9px]' })}
               {th('rs', 'RS')}
               {th('stage', 'Stage', { left: true })}
-              {th('ema', 'EMA50', { cls: 'w-[56px]' })}
+              {th('ema', 'EMA50', { cls: 'w-[72px]' })}
               {th('pe', 'PE')}
               {th('pbv', 'PBV')}
-              {th('roe', 'ROE', { cls: 'max-[560px]:hidden' })}
-              {th('adtv', 'ADTV', { cls: 'max-[560px]:hidden rounded-tr-[9px]', sub: 'ลบ.' })}
+              {th('roe', 'ROE', { cls: 'max-[640px]:hidden' })}
+              {th('adtv', 'ADTV', { cls: 'max-[640px]:hidden rounded-tr-[9px]', sub: 'ลบ.' })}
             </tr>
           </thead>
           <tbody>
             {shown.length === 0
-              ? <tr><td colSpan={8} className="py-4 text-center text-[13px] text-white/50">ไม่มีหุ้นที่ผ่านตัวกรอง</td></tr>
+              ? <tr><td colSpan={8} className="py-4 text-center text-[14px] text-white/50">ไม่มีหุ้นที่ผ่านตัวกรอง</td></tr>
               : shown.map(m => <Row key={m.t} m={m} />)}
           </tbody>
           <tfoot>
-            <tr className="bg-white/[0.05] text-[14px] font-semibold">
+            <tr className="bg-white/[0.05] text-[16px] max-[560px]:text-[15px] font-semibold">
               <td colSpan={4} className="border-t border-white/15 px-2.5 py-1.5 text-left leading-snug max-[420px]:px-1">
-                ค่ากลางของกลุ่ม <small className="text-[12px] font-normal text-white/50">(ทั้ง {g.total} ตัว · ไม่ขึ้นกับตัวกรอง)</small>
+                ค่ากลางของกลุ่ม <small className="text-[13px] font-normal text-white/50">(ทั้ง {g.total} ตัว · ไม่ขึ้นกับตัวกรอง)</small>
               </td>
               <td className="border-t border-white/15 px-2.5 py-1.5 text-right tabular-nums max-[420px]:px-1" data-testid="median-pe">
-                {g.pe.median != null ? `${g.pe.median.toFixed(1)}x` : '—'}<small className="block text-[12px] font-normal text-white/50">n={g.pe.n}</small>
+                {g.pe.median != null ? `${g.pe.median.toFixed(1)}x` : '—'}<small className="block text-[13px] font-normal text-white/50">n={g.pe.n}</small>
               </td>
               <td className="border-t border-white/15 px-2.5 py-1.5 text-right tabular-nums max-[420px]:px-1" data-testid="median-pbv">
-                {g.pbv.median != null ? `${g.pbv.median.toFixed(2)}x` : '—'}<small className="block text-[12px] font-normal text-white/50">n={g.pbv.n}</small>
+                {g.pbv.median != null ? `${g.pbv.median.toFixed(2)}x` : '—'}<small className="block text-[13px] font-normal text-white/50">n={g.pbv.n}</small>
               </td>
-              <td className="border-t border-white/15 max-[560px]:hidden" />
-              <td className="border-t border-white/15 max-[560px]:hidden" />
+              <td className="border-t border-white/15 max-[640px]:hidden" />
+              <td className="border-t border-white/15 max-[640px]:hidden" />
             </tr>
           </tfoot>
         </table>
@@ -174,12 +174,12 @@ export default function SectorMembersTable({ g, asOf }: { g: RankGroup; asOf: st
 
       {rows.length > MEMBER_PAGE && (
         <div className="pt-2 text-center">
-          <button type="button" onClick={() => setAll(a => !a)} data-testid="members-more" className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-[13px] text-white/60 hover:bg-white/[0.08] hover:text-white">
+          <button type="button" onClick={() => setAll(a => !a)} data-testid="members-more" className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-[14px] text-white/60 hover:bg-white/[0.08] hover:text-white">
             {all ? `ย่อเหลือ ${MEMBER_PAGE} แถวแรก` : `ดูทั้งหมด ${rows.length} ตัว`}
           </button>
         </div>
       )}
-      <p className="mt-1.5 text-[12px] leading-relaxed text-white/40">
+      <p className="mt-1.5 text-[13px] leading-relaxed text-white/40">
         ค่ากลาง PE นับเฉพาะหุ้นที่ PE อยู่ระหว่าง 0–{PE_MEDIAN_MAX} · ค่ากลาง PBV นับเฉพาะ PBV ระหว่าง 0–{PBV_MEDIAN_MAX} · n = จำนวนหุ้นที่ถูกนับ · วิธีเดียวกับแถวหัว sector · PE / PBV สีจาง = เกินช่วงนี้ จึงไม่ถูกนับ
       </p>
     </div>
