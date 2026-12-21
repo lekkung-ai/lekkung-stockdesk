@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-21T17:02:06+07:00",
+ "generated_at": "2026-12-21T21:01:58+07:00",
  "as_of": "2026-12-21",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 19,
-   "fetched_now": 0,
+   "headlines": 20,
+   "fetched_now": 1,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 5
  },
  "counts": {
   "board": 7,
   "listing": 8,
   "XW": 2,
-  "ro_result": 1,
+  "ro_result": 2,
   "XR": 2
  },
  "warnings": [],
@@ -389,6 +389,35 @@
     "news_id": "108530301",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108530301&symbol=TFG",
     "pdf": "https://weblink.set.or.th/dat/news/202612/1202NWS181220260800025030T.pdf"
+   }
+  },
+  {
+   "id": "RORES:TL:108556001",
+   "kind": "ro_result",
+   "ticker": "TL",
+   "date": "2026-12-21",
+   "news_id": "108556001",
+   "report_date": "2026-12-21",
+   "security": "หุ้นสามัญ",
+   "offered_to": "ผู้ถือหุ้นสามัญทั้งหมด",
+   "ratio": {
+    "a": 9.0,
+    "b": 1.0
+   },
+   "price": 0.5,
+   "subscription": [
+    "2026-12-11",
+    "2026-12-18"
+   ],
+   "allotted": 633250238,
+   "sold": 564062276,
+   "left": 69187962,
+   "proceeds": 282031138.0,
+   "take_up_pct": 89.07,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108556001",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108556001&symbol=TL"
    }
   },
   {
@@ -1072,6 +1101,32 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS211220260800023940T.pdf"
+  },
+  "108556001": {
+   "status": "ok",
+   "kind": "ro_result",
+   "ticker": "TL",
+   "date": "2026-12-21",
+   "data": {
+    "report_date": "2026-12-21",
+    "security": "หุ้นสามัญ",
+    "offered_to": "ผู้ถือหุ้นสามัญทั้งหมด",
+    "ratio": {
+     "a": 9.0,
+     "b": 1.0
+    },
+    "price": 0.5,
+    "subscription": [
+     "2026-12-11",
+     "2026-12-18"
+    ],
+    "allotted": 633250238,
+    "sold": 564062276,
+    "left": 69187962,
+    "proceeds": 282031138.0,
+    "take_up_pct": 89.07
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0282NWS211220261733579780T.pdf"
   }
  }
 }
