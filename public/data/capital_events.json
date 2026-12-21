@@ -1,170 +1,27 @@
 {
- "generated_at": "2026-12-20T21:01:58+07:00",
- "as_of": "2026-12-20",
+ "generated_at": "2026-12-21T09:02:19+07:00",
+ "as_of": "2026-12-21",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 20,
-   "fetched_now": 0,
+   "headlines": 18,
+   "fetched_now": 2,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 6
  },
  "counts": {
-  "listing": 10,
   "board": 6,
+  "listing": 8,
   "XW": 2,
   "ro_result": 1,
   "XR": 2
  },
  "warnings": [],
  "events": [
-  {
-   "id": "LIST:AJA:2026-11-23:108203901",
-   "kind": "listing",
-   "ticker": "AJA",
-   "announce_date": "2026-11-20",
-   "date": "2026-11-23",
-   "source_type": "CB",
-   "shares": {
-    "old": 5743212607,
-    "new": 12626262,
-    "total": 5755838869,
-    "basis": "actual"
-   },
-   "price": 0.099,
-   "prices": null,
-   "ratio": {
-    "a": 1.0,
-    "b": 10101.01
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-11-12"
-   ],
-   "par": 0.1,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "108203901",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108203901&symbol=AJA",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS201120260800040200T.pdf"
-   }
-  },
-  {
-   "id": "LIST:CAZ:2026-11-23:108204001",
-   "kind": "listing",
-   "ticker": "CAZ",
-   "announce_date": "2026-11-20",
-   "date": "2026-11-23",
-   "source_type": "W",
-   "shares": {
-    "old": 309367339,
-    "new": 440000,
-    "total": 309807339,
-    "basis": "actual"
-   },
-   "price": 0.8,
-   "prices": null,
-   "ratio": {
-    "a": 1.0,
-    "b": 1.0
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-11-13"
-   ],
-   "par": 0.5,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "108204001",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108204001&symbol=CAZ",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/8000NWS201120260800048570T.pdf"
-   }
-  },
-  {
-   "id": "LIST:KGEN:2026-11-23:108203801",
-   "kind": "listing",
-   "ticker": "KGEN",
-   "announce_date": "2026-11-20",
-   "date": "2026-11-23",
-   "source_type": "PP",
-   "shares": {
-    "old": 2225726175,
-    "new": 200000000,
-    "total": 2425726175,
-    "basis": "actual"
-   },
-   "price": 1.35,
-   "prices": null,
-   "ratio": null,
-   "allottees": [
-    {
-     "name": "บริษัท ระยองไวร์ อินดัสตรีส์ จำกัด (มหาชน)",
-     "shares": 185185185
-    },
-    {
-     "name": "นาย จินดาสร แสงฤทธิ์",
-     "shares": 14814815
-    }
-   ],
-   "subscription": [
-    "2026-11-09",
-    "2026-11-13"
-   ],
-   "par": 0.5,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "108203801",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108203801&symbol=KGEN",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/8000NWS201120260800031740T.pdf"
-   }
-  },
-  {
-   "id": "LIST:STPI:2026-11-23:108203701",
-   "kind": "listing",
-   "ticker": "STPI",
-   "announce_date": "2026-11-20",
-   "date": "2026-11-23",
-   "source_type": "RO",
-   "shares": {
-    "old": 1812272387,
-    "new": 27374050,
-    "total": 1839646437,
-    "basis": "actual"
-   },
-   "price": 5.55,
-   "prices": null,
-   "ratio": {
-    "a": 11.0,
-    "b": 1.0
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-10-29",
-    "2026-11-04"
-   ],
-   "par": 0.25,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "108203701",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108203701&symbol=STPI",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/0566NWS201120260800018880T.pdf"
-   },
-   "result": {
-    "news_id": null,
-    "allotted": 164752035,
-    "sold": 27374050,
-    "take_up_pct": 16.62,
-    "from": "listing÷ratio"
-   }
-  },
   {
    "id": "BOARD:KGEN:108246001",
    "kind": "board",
@@ -517,6 +374,86 @@
     "news_id": "108530301",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108530301&symbol=TFG",
     "pdf": "https://weblink.set.or.th/dat/news/202612/1202NWS181220260800025030T.pdf"
+   }
+  },
+  {
+   "id": "LIST:PRG:2026-12-22:108550801",
+   "kind": "listing",
+   "ticker": "PRG",
+   "announce_date": "2026-12-21",
+   "date": "2026-12-22",
+   "source_type": "W",
+   "shares": {
+    "old": 764541359,
+    "new": 40530,
+    "total": 764581889,
+    "basis": "actual"
+   },
+   "price": null,
+   "prices": [
+    {
+     "price": 4.8125,
+     "shares": 20492
+    },
+    {
+     "price": 4.9217,
+     "shares": 20038
+    }
+   ],
+   "ratio": {
+    "a": 1.0,
+    "b": 1.0389
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-12-15"
+   ],
+   "par": 1.0,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108550801",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108550801&symbol=PRG",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS211220260800033460T.pdf"
+   }
+  },
+  {
+   "id": "LIST:SCM:2026-12-22:108550701",
+   "kind": "listing",
+   "ticker": "SCM",
+   "announce_date": "2026-12-21",
+   "date": "2026-12-22",
+   "source_type": "RO",
+   "shares": {
+    "old": 886293350,
+    "new": 100001412,
+    "total": 986294762,
+    "basis": "actual"
+   },
+   "price": 0.15,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 3.0
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-11-30",
+    "2026-12-11"
+   ],
+   "par": 0.5,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108550701",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108550701&symbol=SCM",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS211220260800023940T.pdf"
+   },
+   "result": {
+    "news_id": "108512101",
+    "allotted": 2691523456,
+    "sold": 100001412,
+    "take_up_pct": 3.72
    }
   },
   {
@@ -1050,6 +987,76 @@
    "ticker": "FORTH",
    "date": "2026-12-18",
    "reason": "not a rights offering of common shares (หุ้นสามัญ / จำนวนหุ้นที่จัดสรร (หุ้น))"
+  },
+  "108550801": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "PRG",
+   "date": "2026-12-21",
+   "data": {
+    "ticker": "PRG",
+    "date": "2026-12-22",
+    "source_type": "W",
+    "shares": {
+     "old": 764541359,
+     "new": 40530,
+     "total": 764581889,
+     "basis": "actual"
+    },
+    "price": null,
+    "prices": [
+     {
+      "price": 4.8125,
+      "shares": 20492
+     },
+     {
+      "price": 4.9217,
+      "shares": 20038
+     }
+    ],
+    "ratio": {
+     "a": 1.0,
+     "b": 1.0389
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-12-15"
+    ],
+    "par": 1.0,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS211220260800033460T.pdf"
+  },
+  "108550701": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "SCM",
+   "date": "2026-12-21",
+   "data": {
+    "ticker": "SCM",
+    "date": "2026-12-22",
+    "source_type": "RO",
+    "shares": {
+     "old": 886293350,
+     "new": 100001412,
+     "total": 986294762,
+     "basis": "actual"
+    },
+    "price": 0.15,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 3.0
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-11-30",
+     "2026-12-11"
+    ],
+    "par": 0.5,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS211220260800023940T.pdf"
   }
  }
 }
