@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-21T09:02:19+07:00",
+ "generated_at": "2026-12-21T11:01:59+07:00",
  "as_of": "2026-12-21",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 18,
-   "fetched_now": 2,
+   "headlines": 19,
+   "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 6
+  "requests": 4
  },
  "counts": {
-  "board": 6,
+  "board": 7,
   "listing": 8,
   "XW": 2,
   "ro_result": 1,
@@ -342,6 +342,21 @@
     "source": "set-news",
     "news_id": "108512101",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108512101&symbol=SCM"
+   }
+  },
+  {
+   "id": "BOARD:META:108551601",
+   "kind": "board",
+   "ticker": "META",
+   "date": "2026-12-21",
+   "tags": [
+    "RO"
+   ],
+   "title": "แจ้งมติที่ประชุมคณะกรรมการบริษัท ครั้งพิเศษที่ 1/2569 เกี่ยวกับการแก้ไขเปลี่ยนแปลงเงื่อนไขการเสนอขายหุ้นสามัญเพิ่มทุนให้แก่ผู้ถือหุ้นเดิมตามสัดส่วนการถือหุ้น (RO) และการคืนเงินค่าจองซื้อหุ้นสามัญเพิ่มทุน",
+   "origin": {
+    "source": "set-news",
+    "news_id": "108551601",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108551601&symbol=META"
    }
   },
   {
