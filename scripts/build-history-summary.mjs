@@ -20,6 +20,7 @@
 //   sec_r59.json, sec_r246.json every dated snapshot + the list of date folders (/api/sec/r59, r246)
 //   history_index.json          copy of data/history/index.json (/api/history)
 //   sepa_tickers.json           SEPA tickers of every dated snapshot (lib/newSepaTickers.ts, home page)
+//   scan_hits.json              days + close of every VCP / RS-7 / PPBP hit (lib/historySummary/scanHits.ts, /scanner + /scan-desk)
 //   stock_strategy_inputs.json  per-ticker rows of 8 scan files (lib/stockStrategyPlanData.ts, /stock/[ticker])
 // + public/generated/rs-line/<TICKER>.json (gitignored · static asset, not in any function)
 //   แยก data/scans/rs_line.json (data_engine build_rs_line.py · format 2 จำนวนเต็ม × 10^-e หรือแบบเดิม) ทีละหุ้น (scripts/rs-line-split.mjs) → components/RsLineChart โหลดเฉพาะตัวที่เปิด
@@ -159,6 +160,38 @@ for (const fname of ['r59.json', 'r246.json']) {
       .filter(t => typeof t === 'string' && t !== '');
   }
   write('sepa_tickers.json', { generated_at: generatedAt, days });
+}
+
+// ── วันที่ติด VCP / RS-7 / PPBP ต่อหุ้น (สแกนที่ไม่มี *_history.json) — เก็บวันดิบอย่างเดียว แบ่งรอบที่ lib/firstSeen (splitSetups) ──
+// { scans: { vcp: { dates: [...], hits: { <ticker>: [[ลำดับวันใน dates, ราคาปิดในไฟล์สแกน], ...] } }, rs7, ppbp } }
+{
+  // สูตรฐาน VCP เปลี่ยน 2026-12-11 (F1') · ก่อนหน้านั้นเทียบกันไม่ได้
+  const VCP_FROM = '2026-12-11';
+  const price = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  const list = raw => (Array.isArray(raw) ? raw.filter(r => r && typeof r === 'object') : null);
+  // เงื่อนไข VCP = isVcpRow ใน lib/strategyPage.ts (มีเทสต์เทียบกัน)
+  const readers = {
+    vcp: ['sepa.json', raw => list(raw)?.filter(r => typeof r.VCP_T === 'number' && r.VCP_T >= 2 && r.VCP_Contracting === true).map(r => [r.Ticker, price(r.Price)])],
+    ppbp: ['ppbp.json', raw => list(raw)?.map(r => [r.Ticker, price(r.Price)])],
+    rs7: ['rs7_hits.json', raw => {
+      if (!Array.isArray(raw?.fields) || !Array.isArray(raw.rows)) return null;
+      const t = raw.fields.indexOf('ticker'), c = raw.fields.indexOf('close');
+      return t < 0 ? null : raw.rows.filter(Array.isArray).map(r => [r[t], price(r[c])]);
+    }],
+  };
+  const scans = {};
+  for (const [id, [file, read]] of Object.entries(readers)) {
+    const dates = [], hits = {};
+    for (const d of dataDirs) {
+      if (id === 'vcp' && d < VCP_FROM) continue;
+      const day = read(readJson(path.join(DATA_HISTORY, d, file)));
+      if (!day) continue; // ไม่มีไฟล์ = สแกนไม่ได้รัน ไม่ใช่ "หลุด" ([] = รันแล้วไม่มีหุ้น ยังนับเป็นวัน)
+      dates.push(d);
+      for (const [t, p] of day) if (typeof t === 'string' && t) (hits[t] ??= []).push([dates.length - 1, p]);
+    }
+    if (dates.length) scans[id] = { dates, hits };
+  }
+  write('scan_hits.json', { generated_at: generatedAt, scans });
 }
 
 // ── /stock "แผนตามกลยุทธ์": แถวของแต่ละหุ้นจากไฟล์สแกน 8 ไฟล์ (เลือกฟิลด์อย่างเดียว ไม่มีกฎ) ──

@@ -1,7 +1,7 @@
 // /scanner (Quant Scanner) — รวมผลของ 6 กลยุทธ์มาแสดงในที่เดียว · ฟังก์ชันล้วน ไม่มี I/O
 // หลัก: ใช้กติกาที่หน้ากลยุทธ์นั้นมีอยู่แล้วเท่านั้น (import จาก lib ของกลยุทธ์) · ไม่มีข้อมูล = null ("—")
 // ห้ามคิดเกณฑ์ / จุดคัทใหม่ที่นี่ · สภาวะตลาดไม่ตัดหุ้นออก · Stage อย่างเดียวไม่นับเป็นกลยุทธ์
-// ตัวโหลดไฟล์ (server) อยู่ที่ lib/quantScannerData.ts
+// ตัวโหลดไฟล์ (server) อยู่ที่ lib/scanPagesData.ts
 
 import { tierOf, toNum, type SepaTierFields } from './sepaTier';
 import { isBuyStatus, patternName, statusTh } from './rcNames';
@@ -252,7 +252,7 @@ export const EXPERIMENT_SUFFIX = ' · ไม้ทดลอง';
 export function chipLabel(c: Pick<QsChip, 'key' | 'color' | 'status'>): string {
   return c.color === 'green' && c.status.endsWith(EXPERIMENT_SUFFIX) ? STRATEGY_LABEL[c.key] + EXPERIMENT_SUFFIX : STRATEGY_LABEL[c.key];
 }
-export function applyExperimental<T extends QsChip>(chips: T[], nPass: number | null | undefined): T[] {
+export function applyExperimental<T extends Pick<QsChip, 'color' | 'status'>>(chips: T[], nPass: number | null | undefined): T[] {
   if (nPass !== 0) return chips;
   return chips.map(c => (c.color === 'green' ? { ...c, status: c.status + EXPERIMENT_SUFFIX } : c));
 }
@@ -294,7 +294,10 @@ export function nextStepText(c: QsChip): string {
     case 'rs7': {
       if (c.color === 'green') return 'จุดซื้อวันนี้';
       if (c.color === 'yellow') return 'ใกล้ pivot';
-      if (c.codes?.some(x => x === 'RUNNING' || x === 'EXTENDED')) return 'เลยจุดเข้า · อย่าไล่';
+      if (c.codes?.some(x => x === 'RUNNING' || x === 'EXTENDED')) {
+        // ยังต่ำกว่า pivot (toEntryPct > 0) = ไม่ได้ "เลย" จุดเข้า แต่ราคาวิ่งจากฐานไปแล้ว
+        return c.toEntryPct != null && c.toEntryPct > 0 ? 'วิ่งไปแล้ว · อย่าไล่' : 'เลยจุดเข้า · อย่าไล่';
+      }
       return 'รอสัญญาณ';
     }
     case 'breakout':

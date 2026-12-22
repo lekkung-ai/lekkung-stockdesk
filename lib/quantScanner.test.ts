@@ -46,6 +46,10 @@ describe('chip colours', () => {
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 0, VCP_Pivot: 11 }))).toBe('ใกล้ pivot');
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_ToPivot: -3, VCP_Pivot: 11 }))).toBe('เลยจุดเข้า · อย่าไล่');
   });
+  it('RS-7 วิ่งไปแล้ว: ยังต่ำกว่า pivot ห้ามเขียน "เลยจุดเข้า"', () => {
+    const next = (status: string, to_pivot: number | null) => nextStepText(rs7Chip({ ticker: 'A', pivot: 10, to_pivot, patterns: [{ id: 1, status }] } as never)!);
+    for (const s of ['RUNNING', 'EXTENDED']) expect([next(s, -0.05), next(s, 0.05), next(s, null)]).toEqual(['วิ่งไปแล้ว · อย่าไล่', 'เลยจุดเข้า · อย่าไล่', 'เลยจุดเข้า · อย่าไล่']);
+  });
   it('Kell: เทาทุกกรณี (EMAC Buy / Trend Riding / ไม่มี / อื่น) · ชื่อ Signal อยู่ในสถานะ · ทำอะไรต่อข้อความเดียว', () => {
     const g = kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 50.5, Dist_EMA10_Pct: 0.4 });
     expect(g).toMatchObject({ color: 'gray', status: 'EMAC Buy', entry: 50.5, entryField: 'EMA10', distNote: 'ห่าง EMA ใกล้สุด 0.40%' });
