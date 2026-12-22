@@ -186,15 +186,25 @@ export function nearestStrategy(chips: QsChip[]): { key: StrategyKey; pct: numbe
   return best;
 }
 
-export const NEAREST_PASSED = 'เลยจุดเข้า · รอฐานใหม่';
+export const NO_ENTRY = 'ไม่มีจุดเข้า';
+/** กลยุทธ์ที่มีจุดเข้าจากไฟล์สแกน (Kell ยังไม่มีจุดเข้าที่ทดสอบแล้ว · Lekkung Growth = คุณภาพ) */
+const ENTRY_STRATEGIES: ReadonlySet<StrategyKey> = new Set(['sepa', 'rs7', 'breakout']);
 
-/** ข้อความคอลัมน์ "ใกล้จุดเข้าที่สุด": ชื่อกลยุทธ์ + ระยะ % · ทุกกลยุทธ์เทา / น้ำเงิน → "เลยจุดเข้า · รอฐานใหม่"
- *  มีป้ายเขียว / เหลืองแต่ไม่มีระยะจากไฟล์ → "<ชื่อกลยุทธ์> · <status ของชิป>" (ตัวแรกตาม STRATEGY_ORDER) */
+/** ข้อความคอลัมน์ "ใกล้จุดเข้าที่สุด": ชื่อกลยุทธ์ + ระยะ % ของชิปเขียว / เหลืองที่ใกล้สุด
+ *  มีป้ายเขียว / เหลืองแต่ไม่มีระยะจากไฟล์ → "<ชื่อกลยุทธ์> · <status ของชิป>" (ตัวแรกตาม STRATEGY_ORDER)
+ *  ไม่มีเขียว / เหลือง → ชิปเทาของ SEPA / RS-7 / Breakout ที่ |ระยะ| น้อยสุด (ไม่มีระยะ = ตัวแรกตาม STRATEGY_ORDER) แสดงสถานะตามจริง
+ *  Breakout ที่ยังต่ำกว่ากรอบต่อท้ายระยะ · มีแต่ Kell / Lekkung Growth → "ไม่มีจุดเข้า" */
 export function nearestText(chips: QsChip[]): string {
   const n = nearestStrategy(chips);
   if (n) return n.distNote ? `${STRATEGY_LABEL[n.key]} ${n.distNote}` : `${STRATEGY_LABEL[n.key]} ${n.pct > 0 ? '+' : ''}${n.pct.toFixed(2)}%`;
-  const noDist = STRATEGY_ORDER.map(k => chips.find(c => c.key === k && (c.color === 'green' || c.color === 'yellow'))).find(Boolean);
-  return noDist ? `${STRATEGY_LABEL[noDist.key]} · ${noDist.status}` : NEAREST_PASSED;
+  const inOrder = STRATEGY_ORDER.flatMap(k => chips.filter(c => c.key === k));
+  const strong = inOrder.find(c => c.color === 'green' || c.color === 'yellow');
+  if (strong) return `${STRATEGY_LABEL[strong.key]} · ${strong.status}`;
+  const dist = (c: QsChip) => (c.toEntryPct == null ? Infinity : Math.abs(c.toEntryPct));
+  const c = inOrder.filter(x => x.color === 'gray' && ENTRY_STRATEGIES.has(x.key)).sort((a, b) => dist(a) - dist(b))[0];
+  if (!c) return NO_ENTRY;
+  const below = c.key === 'breakout' && c.toEntryPct != null && c.toEntryPct > 0 ? ` +${c.toEntryPct.toFixed(2)}%` : '';
+  return `${STRATEGY_LABEL[c.key]} · ${c.status}${below}`;
 }
 
 /** ระยะถึงจุดเข้าใกล้สุด → จำนวนกลยุทธ์ที่ผ่าน → RS (ค่าว่างไว้ท้าย) → ชื่อหุ้น (ลำดับคงที่เมื่อเท่ากันทุกอย่าง) */

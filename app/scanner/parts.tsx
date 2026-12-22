@@ -1,12 +1,12 @@
 // ชิ้นเล็กที่ใช้ร่วมกันในหน้า /scanner
-import { STRATEGY_LABEL, type ChipColor, type QsChip } from '@/lib/quantScanner';
+import { NO_ENTRY, STRATEGY_LABEL, type ChipColor, type QsChip } from '@/lib/quantScanner';
 import { toggleMyStockSymbol } from '@/lib/myStocks';
 import { extent, linePath, type DeskScan } from '@/lib/scanDesk';
 import { CHIP_CLS, StrategyChip } from '@/components/StrategyPlanTable';
 import { stageCls } from '@/components/StrategyTable';
 
 export const CARD = 'rounded-xl border border-white/[0.07] bg-[#13161e]';
-export const NO_ENTRY = 'ไม่มีจุดเข้า';
+export { NO_ENTRY };
 export const upDown = (v: number | null) => (v == null || v === 0 ? 'text-meta' : v > 0 ? 'text-emerald-400' : 'text-rose-400');
 
 /** ราคาที่แสดง: สด ถ้าดึงได้ · ไม่ได้ = ราคาปิดของสแกน (สีจาง) */

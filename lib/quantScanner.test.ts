@@ -65,7 +65,7 @@ describe('chip colours', () => {
     expect(c.entry).toBeNull();
     expect(c.toEntryPct).toBeNull();
     expect(kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9 }).distNote).toBeUndefined();
-    expect(nearestText([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9, Dist_EMA10_Pct: 0.5 })])).toBe('เลยจุดเข้า · รอฐานใหม่');
+    expect(nearestText([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9, Dist_EMA10_Pct: 0.5 })])).toBe('ไม่มีจุดเข้า');
   });
   it('Kell ไม่เคยได้ ไม้ทดลอง (ไม่มีเขียว)', () => {
     const out = applyExperimental([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9 }), kellChip({ Ticker: 'B', Signal: 'Trend Riding', EMA10: 9 })], 0);
@@ -120,8 +120,16 @@ describe('ใกล้จุดเข้าที่สุด', () => {
     expect(nearestStrategy(cs)).toEqual({ key: 'rs7', pct: -0.5 });
     expect(nearestText(cs)).toBe('RS-7 -0.50%');
   });
-  it('ทุกตัวเทา / น้ำเงิน → เลยจุดเข้า · รอฐานใหม่', () => {
-    expect(nearestText([chip('kell', 'gray', 0.1), chip('sepa', 'blue', 1)])).toBe('เลยจุดเข้า · รอฐานใหม่');
+  it('มีแต่ Kell / Lekkung Growth → ไม่มีจุดเข้า', () => {
+    expect(nearestText([chip('kell', 'gray', 0.1), { ...chip('sepa', 'blue', null), key: 'lekkung' as const }])).toBe('ไม่มีจุดเข้า');
+  });
+  it('เทาที่มีจุดเข้า → ชื่อ + สถานะตามจริง · Breakout ใต้กรอบต่อท้ายระยะ', () => {
+    const bo = breakoutChip({ Ticker: 'A', boxHigh: 10, toBreak: 4.43, boxWidth: 15 })!;
+    expect(nearestText([chip('kell', 'gray', 0.1), bo])).toBe('Breakout · ยังไม่เบรกกรอบ +4.43%');
+    expect(nearestText([sepaChip({ Ticker: 'A' }), kellChip({ Ticker: 'A' })])).toBe('SEPA · ยังไม่มีฐาน');
+    expect(nearestText([sepaChip({ Ticker: 'A', VCP_ToPivot: -8, VCP_Pivot: 11 }), bo])).toBe('Breakout · ยังไม่เบรกกรอบ +4.43%');
+    expect(nearestText([sepaChip({ Ticker: 'A', VCP_ToPivot: -2, VCP_Pivot: 11 }), bo])).toBe('SEPA · รอฐาน');
+    expect(nearestText([sepaChip({ Ticker: 'A' }), { ...bo, toEntryPct: null }])).toBe('SEPA · ยังไม่มีฐาน');
   });
   it('PPBP เหลืองอย่างเดียว (ไม่มีระยะ) → ชื่อกลยุทธ์ + status เดิม', () => {
     expect(nearestText([ppbpChip(false)])).toBe('PPBP · สัญญาณวันนี้ · ยังไม่ผ่านคุณภาพ');

@@ -242,7 +242,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     });
     candles.setData(chartData);
     if (priceLines?.length) {
-      for (const l of priceLines) candles.createPriceLine({ price: l.price, color: l.color, title: l.title, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true });
+      for (const l of priceLines) candles.createPriceLine({ price: l.price, color: l.color, title: '', lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true });
       const levels = priceLines.map(l => l.price);
       candles.applyOptions({
         autoscaleInfoProvider: (base: () => AutoscaleInfo | null) => {
@@ -429,6 +429,13 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
               </span>
             </div>
           )}
+          {/* ชื่อเส้นอยู่ในคำอธิบายด้านบน — ถ้าติดไว้บนเส้นจะทับแท่งราคาล่าสุด */}
+          {priceLines?.map(l => (
+            <div key={l.title} className="flex items-center gap-1.5" data-testid="chart-price-line">
+              <div className="w-3 border-t border-dashed" style={{ borderColor: l.color }} />
+              <span className={legend}>{l.title} <span className="tabular-nums">{l.price.toFixed(2)}</span></span>
+            </div>
+          ))}
           {isPpbp && (
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-sm" style={{ background: 'rgba(127,119,221,0.95)' }} />

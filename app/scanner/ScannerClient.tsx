@@ -135,7 +135,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
   const groups = (
     <div className="space-y-2">
       <div className="relative">
-        <ChipGroup label="กลยุทธ์" hint="มีจุดเข้า" testId="qs-strategy-row" extra={
+        <ChipGroup label="กลยุทธ์" hint="แผนและผลย้อนหลัง" testId="qs-strategy-row" extra={
           <button type="button" aria-expanded={sources} onClick={() => setSources(!sources)} data-testid="qs-sources-open" className="min-h-11 text-left text-label text-[#6fb1f5] hover:underline" title="เลือกทั้ง 2 แถว = ต้องติดทั้งคู่">{sources ? 'ปิดที่มาของเลข' : 'ที่มาของเลข'}</button>
         }>
           <StrategyCards data={data} v={v} saved={saved} onPick={k => update(toggleStrategy(v, k))} />
@@ -164,7 +164,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
             <span data-testid="qs-date">ข้อมูลวันที่ {data.scanDate ? thaiDate(data.scanDate) : '—'}</span>
             {setNow != null && <span>SET <strong className="font-semibold text-ink">{fmt(setNow)}</strong> <span className={upDown(setChg)}>{signed(setChg)}</span></span>}
           </div>
-          <p className="text-label text-meta" data-testid="qs-subtitle">รวมผลทุกสแกน · กลยุทธ์บอกจุดเข้า · สูตรคัดหุ้นบอกรายชื่อน่าดู</p>
+          <p className="text-label text-meta" data-testid="qs-subtitle">รวมผลทุกสแกน · กลยุทธ์บอกแผนและผลย้อนหลัง · สูตรคัดหุ้นบอกรายชื่อน่าดู</p>
         </div>
         <MarketLightBar light={data.light} asOf={data.overviewAsOf} compact />
         <div className="ml-auto hidden gap-2 md:flex">
@@ -437,7 +437,7 @@ function Legend() {
   const tag = (c: keyof typeof CHIP_CLS, text: string) => <span className={`rounded-md border px-1.5 font-semibold ${CHIP_CLS[c]}`}>{text}</span>;
   return (
     <div className={`${CARD} space-y-1.5 px-4 py-3 text-label text-meta`} data-testid="qs-legend">
-      <p>{tag('green', 'เขียว')} เข้าได้วันนี้ (Breakout BROKE · RS-7 ⭐ · PPBP ที่ผ่านคุณภาพ) {tag('yellow', 'เหลือง')} ใกล้จุดเข้า (SEPA 🎯 พร้อมยิง · RS-7 ฐานพร้อม · PPBP ที่ยังไม่ผ่านคุณภาพ) {tag('gray', 'เทา')} ผ่าน แต่เลยจุดหรือยังไม่มีจุดเข้า {tag('blue', 'น้ำเงิน')} Lekkung Growth คุณภาพผ่าน</p>
+      <p>{tag('green', 'เขียว')} เข้าได้วันนี้ (Breakout BROKE · RS-7 ⭐ · PPBP ที่ผ่านคุณภาพ) {tag('yellow', 'เหลือง')} ใกล้จุดเข้า (SEPA 🎯 พร้อมยิง · RS-7 ฐานพร้อม · PPBP ที่ยังไม่ผ่านคุณภาพ) {tag('gray', 'เทา')} ผ่าน แต่ยังไม่ใช่จุดเข้า (ดูสถานะของกลยุทธ์นั้น) {tag('blue', 'น้ำเงิน')} Lekkung Growth คุณภาพผ่าน</p>
       <p>ระยะถึงจุดเข้า: + = ราคายังต่ำกว่าจุดเข้า · − = เลยจุดเข้าแล้ว · เรียงตามระยะถึงจุดเข้า จำนวนกลยุทธ์ แล้ว RS · หุ้นที่ติดเฉพาะสูตรคัดหุ้นอยู่ท้ายแท็บทั้งหมด</p>
       <p>กลยุทธ์นับเฉพาะหุ้นสามัญราคา ≥ {QS_MIN_PRICE} บาท · PPBP นับเมื่อผ่านกลยุทธ์อื่นด้วย · ราคาสด TradingView ช้า 15 นาที ตัวเลขสีจาง = ราคาปิดของสแกน</p>
     </div>

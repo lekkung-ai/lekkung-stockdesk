@@ -50,7 +50,7 @@ export function TableView({ data, list, v, saved, live, empty, onChart }: Props)
             <th className={`${TH} text-right`}>RS</th>
             <th className={`${TH} text-right`} title="มูลค่าซื้อขายเฉลี่ยต่อวัน (ล้านบาท)">ADTV</th>
             <th className={`${TH} w-[34%]`}>กลยุทธ์ที่ผ่าน</th>
-            <th className={TH} title="กลยุทธ์สีเขียว / เหลืองที่ใกล้จุดเข้าที่สุด · + = ราคายังต่ำกว่าจุดเข้า · − = เลยจุดเข้าแล้ว">ใกล้จุดเข้าที่สุด</th>
+            <th className={TH} title="กลยุทธ์สีเขียว / เหลืองที่ใกล้จุดเข้าที่สุด · + = ราคายังต่ำกว่าจุดเข้า · − = เลยจุดเข้าแล้ว · ไม่มีเขียว / เหลือง = สถานะของกลยุทธ์ตามจริง">ใกล้จุดเข้าที่สุด</th>
             <th className={TH}>สูตรที่ติด</th>
             <th className={`${TH} hidden xl:table-cell`}>แนวโน้ม</th>
             <th className={TH}><span className="sr-only">แผน</span></th>
@@ -109,7 +109,7 @@ export function PhoneList({ data, list, v, saved, live, empty, onChart }: Props)
                 </span>
                 {r.chips.length > 0 && <StatusChips chips={r.chips} />}
                 {r.scans.length > 0 && <span className="flex flex-wrap gap-1"><FormulaTags scans={r.scans} all={scans} /></span>}
-                <span className="flex flex-wrap gap-x-3 text-label text-meta"><span className="text-white/80">{r.chips.length > 0 && 'ใกล้จุดเข้า: '}{near(r)}</span><span>RS {r.rs ?? '—'}</span><span>ADTV {fmt(r.adtv, 1)} ลบ.</span></span>
+                <span className="flex flex-wrap gap-x-3 text-label text-meta"><span className="text-white/80">{near(r) !== NO_ENTRY && 'ใกล้จุดเข้า: '}{near(r)}</span><span>RS {r.rs ?? '—'}</span><span>ADTV {fmt(r.adtv, 1)} ลบ.</span></span>
               </button>
               <SaveStar ticker={r.ticker} saved={saved.has(r.ticker)} />
             </div>

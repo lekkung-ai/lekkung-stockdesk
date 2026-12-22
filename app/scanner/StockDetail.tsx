@@ -3,7 +3,7 @@
 // รายละเอียดหุ้น 1 ตัวของ /scanner: หัว + กราฟ + แผนตามกลยุทธ์ + ติดเพราะอะไร + ตัวเลข (จอใหญ่ = ช่องขวา · มือถือ = ทั้งหน้า)
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { nearestText, STRATEGY_HREF, STRATEGY_LABEL, type StrategyKey } from '@/lib/quantScanner';
+import { nearestStrategy, nearestText, STRATEGY_HREF, STRATEGY_LABEL, type StrategyKey } from '@/lib/quantScanner';
 import type { QsReportCard, QuantScannerData } from '@/lib/quantScannerData';
 import { fmtRcRange, isSmallN, RS7_MEASURE_NOTE } from '@/lib/reportCardMeta';
 import { fmt, relativeToSet, signed, type DeskScan } from '@/lib/scanDesk';
@@ -108,7 +108,7 @@ export default function StockDetail({ data, s, v, live, phone = false, actions }
           </div>
           <div className={phone ? 'w-full' : ''}>
             <div className="text-body text-ink">{s.chips.length ? nearestText(s.chips) : NO_ENTRY}</div>
-            {!phone && <div className="text-label text-meta">{s.chips.length ? 'ระยะถึงจุดเข้า' : 'ติดเฉพาะสูตรคัดหุ้น'}</div>}
+            {!phone && <div className="text-label text-meta">{!s.chips.length ? 'ติดเฉพาะสูตรคัดหุ้น' : nearestStrategy(s.chips) ? 'ระยะถึงจุดเข้า' : 'ตามกลยุทธ์ที่ผ่าน'}</div>}
           </div>
           {!phone && <div className="ml-auto flex flex-wrap gap-2">{actions}</div>}
         </div>
