@@ -11,7 +11,7 @@ export const upDown = (v: number | null) => (v == null || v === 0 ? 'text-meta' 
 export interface LivePrice { price: number | null; chg: number | null; faded: boolean; title: string }
 
 export function New() {
-  return <span className="text-label font-semibold text-emerald-400" title="เพิ่งติดสูตรคัดหุ้นวันนี้ ไม่ติดในวันก่อนหน้า">NEW</span>;
+  return <span className="text-label font-semibold text-emerald-400" title="เพิ่งติดวันนี้ ไม่ติดในวันก่อนหน้า">NEW</span>;
 }
 
 export function StageBadge({ stage }: { stage: string | null }) {

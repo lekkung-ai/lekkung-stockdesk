@@ -14,13 +14,13 @@ import { exportToCSV } from '@/components/StrategyTable';
 import { ADTV_URL_VALUES, adtvLabel } from '@/lib/liquidity';
 import { addMyStockSymbol, loadMyStockSymbols, toggleMyStockSymbol } from '@/lib/myStocks';
 import { livePriceTitle } from '@/lib/priceSource';
-import { nearestText, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_LABEL, STRATEGY_ORDER } from '@/lib/quantScanner';
+import { nearestText, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_LABEL } from '@/lib/quantScanner';
 import type { QuantScannerData } from '@/lib/quantScannerData';
 import { extent, fmt, linePath, miniChart, signed } from '@/lib/scanDesk';
 import { ALL_STAGES } from '@/lib/scannerQuery';
 import type { ScannerStock } from '@/lib/scannerStocks';
 import {
-  ANY, clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyCount, toggleFormula, toggleStage, toggleStrategy,
+  ANY, clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, toggleFormula, toggleStage, toggleStrategy,
   viewFromUrl, viewToQuery, type ScannerView, type TabKey,
 } from '@/lib/scannerView';
 import { useLivePrices } from '@/lib/useLivePrices';
@@ -28,6 +28,7 @@ import { formatShortThaiDate } from '@/lib/utils';
 import { CARD, New, NO_ENTRY, StageBadge, StrategyChips, upDown, type LivePrice } from './parts';
 import { EMA_COLOR, PRICE_COLOR } from './PriceChart';
 import StockDetail from './StockDetail';
+import { CardSources, StrategyCards } from './StrategyCards';
 
 const TABS: { key: TabKey; label: string; title: string; num: string }[] = [
   { key: 'today', label: 'เข้าวันนี้', title: 'มีป้ายเขียวอย่างน้อย 1 กลยุทธ์', num: 'text-[#2fd3b3]' },
@@ -81,6 +82,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
     return () => clearTimeout(t);
   }, [written]);
   const [panel, setPanel] = useState(false);
+  const [sources, setSources] = useState(false);
   const update = (next: ScannerView) => {
     const q = viewToQuery(next);
     setV(next);
@@ -107,7 +109,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
   const setChg = setNow && setPrev ? (setNow / setPrev - 1) * 100 : null;
   const failed = (formula?.scans ?? []).filter(s => !s.ok);
   const dateMismatch = formula && data.scanDate && formula.tradeDate !== data.scanDate;
-  const picked = v.strategies.size + (v.formula ? 1 : 0) + (v.mine ? 1 : 0);
+  const picked = (v.strategy ? 1 : 0) + (v.formula ? 1 : 0) + (v.mine ? 1 : 0);
   const formulaOnly = v.tab === 'all' ? list.filter(r => r.tab == null).length : 0;
 
   const csv = () => exportToCSV(list.map(r => ({
@@ -129,51 +131,43 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
   );
 
   const groups = (
-    <div className="space-y-1.5">
-      <ChipGroup label="กลยุทธ์" hint="มีจุดเข้า" testId="qs-strategy">
-        {STRATEGY_ORDER.map(k => {
-          const n = strategyCount(rows, v, k, saved);
-          return (
-            <button key={k} type="button" aria-pressed={v.strategies.has(k)} onClick={() => update(toggleStrategy(v, k))} data-key={k} className={pill(v.strategies.has(k), n === 0)}>
-              {STRATEGY_LABEL[k]} <span className="opacity-70">{n}</span>
-            </button>
-          );
-        })}
-      </ChipGroup>
+    <div className="space-y-2">
+      <div className="relative">
+        <ChipGroup label="กลยุทธ์" hint="มีจุดเข้า" testId="qs-strategy-row" extra={
+          <button type="button" aria-expanded={sources} onClick={() => setSources(!sources)} data-testid="qs-sources-open" className="min-h-11 text-left text-label text-[#6fb1f5] hover:underline" title="เลือกทั้ง 2 แถว = ต้องติดทั้งคู่">{sources ? 'ปิดที่มาของเลข' : 'ที่มาของเลข'}</button>
+        }>
+          <StrategyCards data={data} v={v} saved={saved} onPick={k => update(toggleStrategy(v, k))} />
+        </ChipGroup>
+        {sources && <div className={`${CARD} mt-2 px-4 py-3 shadow-2xl md:absolute md:left-0 md:top-full md:z-20 md:max-w-[760px] md:border-white/20`}><CardSources data={data} v={v} saved={saved} /></div>}
+      </div>
       <ChipGroup label="สูตรคัดหุ้น" hint="รายชื่อน่าดู ไม่มีจุดเข้า" testId="qs-formula">
         {formula ? [{ id: ANY, label: 'ทั้งหมด', ok: true }, ...formula.scans, { id: MULTI, label: 'ติด 2 สูตรขึ้นไป', ok: true }].map(s => {
           const n = s.ok ? formulaCount(rows, v, s.id, saved) : null;
           return (
-            <button key={s.id} type="button" aria-pressed={v.formula === s.id} onClick={() => update(toggleFormula(v, s.id))} disabled={!s.ok && v.formula !== s.id} data-key={s.id} className={pill(v.formula === s.id, n === 0)}>
+            <button key={s.id} type="button" aria-pressed={v.formula === s.id} onClick={() => update(toggleFormula(v, s.id))} disabled={!s.ok && v.formula !== s.id} data-key={s.id} data-n={n ?? undefined} className={pill(v.formula === s.id, n === 0)}>
               {s.label} <span className={s.ok ? 'opacity-70' : 'text-amber-400'}>{n ?? 'ดึงไม่สำเร็จ'}</span>
             </button>
           );
         }) : <span className="flex min-h-11 items-center text-body text-amber-400" data-testid="qs-no-formula">ดึงไม่สำเร็จในรอบนี้ (ไม่ได้แปลว่าไม่มีหุ้นติด)</span>}
       </ChipGroup>
-      <p className="text-label text-meta" data-testid="qs-chip-note">
-        กลยุทธ์เลือกได้หลายปุ่ม · สูตรเลือกได้ทีละปุ่ม · เลือกทั้ง 2 แถว = ต้องติดทั้งคู่
-      </p>
     </div>
   );
 
   return (
     <FullWidthPage className="space-y-2 tabular-nums md:!pt-4">
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <h1 className="text-stat font-bold text-white md:text-stat-lg">Quant Scanner</h1>
-        <div className="text-label leading-snug text-meta">
-          <div data-testid="qs-date">ข้อมูลวันที่ {data.scanDate ? thaiDate(data.scanDate) : '—'}</div>
-          {setNow != null && <div>SET <strong className="font-semibold text-ink">{fmt(setNow)}</strong> <span className={upDown(setChg)}>{signed(setChg)}</span></div>}
+        <div>
+          <div className="flex flex-wrap items-baseline gap-x-3 text-label text-meta">
+            <h1 className="text-stat font-bold text-white md:text-stat-lg">Quant Scanner</h1>
+            <span data-testid="qs-date">ข้อมูลวันที่ {data.scanDate ? thaiDate(data.scanDate) : '—'}</span>
+            {setNow != null && <span>SET <strong className="font-semibold text-ink">{fmt(setNow)}</strong> <span className={upDown(setChg)}>{signed(setChg)}</span></span>}
+          </div>
+          <p className="text-label text-meta" data-testid="qs-subtitle">รวมผลทุกสแกน · กลยุทธ์บอกจุดเข้า · สูตรคัดหุ้นบอกรายชื่อน่าดู</p>
         </div>
         <MarketLightBar light={data.light} asOf={data.overviewAsOf} compact />
         <div className="ml-auto hidden gap-2 md:flex">
           <Link href="/report-card" className={BTN} title="ดูผลย้อนหลังของสแกน">Report Card</Link>
           <button type="button" onClick={csv} className={BTN} title="ดาวน์โหลดรายชื่อที่แสดงเป็นไฟล์ CSV" data-testid="qs-csv">CSV</button>
-          <div className="flex rounded-lg border border-white/[0.12]" role="group" aria-label="มุมมอง">
-            {([['desk', 'ทีละตัว'], ['wall', 'กราฟรวม']] as const).map(([k, label]) => (
-              <button key={k} type="button" aria-pressed={v.view === k} onClick={() => update({ ...v, view: k })} data-testid={`qs-view-${k}`}
-                className={`min-h-11 rounded-lg px-3.5 text-body transition-colors ${v.view === k ? 'bg-white/10 text-white' : 'text-meta hover:text-white'}`}>{label}</button>
-            ))}
-          </div>
         </div>
       </header>
 
@@ -202,11 +196,17 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
           {picked > 0 && <button type="button" onClick={() => update(clearButtons(v))} className={BTN} data-testid="qs-clear">ล้างปุ่ม ({picked})</button>}
           <button type="button" aria-expanded={panel} onClick={() => setPanel(!panel)} className={`${BTN} min-w-0 text-left`} data-testid="qs-filter">
             {panel ? 'ปิดตัวกรอง' : 'ตัวกรอง'}
-            <span className="min-w-0 truncate text-label text-meta">ADTV {adtvLabel(v.minAdtv)}<span className="hidden md:inline"> · {v.stages.size ? ALL_STAGES.filter(s => v.stages.has(s)).join(', ') : 'ทุก Stage'}{v.subsector && ` · ${v.subsector}`}</span></span>
+            <span className="min-w-0 truncate text-label text-meta">ADTV {adtvLabel(v.minAdtv)}<span className="hidden min-[1400px]:inline"> · {v.stages.size ? ALL_STAGES.filter(s => v.stages.has(s)).join(', ') : 'ทุก Stage'}{v.subsector && ` · ${v.subsector}`}</span></span>
           </button>
           <button type="button" aria-pressed={v.mine} onClick={() => update({ ...v, mine: !v.mine })} className={pill(v.mine)} data-testid="qs-mine">
             My Stocks <span className="opacity-70">{filterStocks(rows, { ...v, mine: true }, saved).filter(r => inTab(r, v.tab)).length}</span>
           </button>
+          <div className="hidden rounded-lg border border-white/[0.12] md:flex" role="group" aria-label="มุมมอง">
+            {([['desk', 'ทีละตัว'], ['wall', 'กราฟรวม']] as const).map(([k, label]) => (
+              <button key={k} type="button" aria-pressed={v.view === k} onClick={() => update({ ...v, view: k })} data-testid={`qs-view-${k}`}
+                className={`min-h-11 rounded-lg px-3 text-body transition-colors ${v.view === k ? 'bg-white/10 text-white' : 'text-meta hover:text-white'}`}>{label}</button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -277,13 +277,14 @@ function Notice({ children, testId }: { children: ReactNode; testId: string }) {
   );
 }
 
-function ChipGroup({ label, hint, testId, children }: { label: string; hint?: string; testId: string; children: ReactNode }) {
+function ChipGroup({ label, hint, extra, testId, children }: { label: string; hint?: string; extra?: ReactNode; testId: string; children: ReactNode }) {
   return (
     // คำอธิบายใต้ชื่อแถวต้องไม่ดันความสูง (สองบรรทัดรวมกันไม่เกินปุ่ม 44px) · จอเล็กวางต่อท้ายชื่อ
-    <div className="md:grid md:grid-cols-[152px_minmax(0,1fr)] md:gap-2">
+    <div className="md:grid md:grid-cols-[92px_minmax(0,1fr)] min-[1400px]:grid-cols-[134px_minmax(0,1fr)] md:gap-2">
       <span className="flex min-h-11 flex-wrap items-center gap-x-2 md:flex-col md:items-start md:justify-center">
         <span className="text-body font-semibold leading-5 text-ink">{label}</span>
-        {hint && <span className="whitespace-nowrap text-label leading-[18px] text-meta">{hint}</span>}
+        {hint && <span className="text-label leading-[18px] text-meta">{hint}</span>}
+        {extra}
       </span>
       <div className="flex min-w-0 flex-wrap gap-2" data-testid={testId}>{children}</div>
     </div>
@@ -347,7 +348,7 @@ function StockList({ list, cur, v, saved, live, empty, onPick, head }: ListProps
         <span data-testid="qs-count">{head}</span><span className="hidden @6xl:block">แนวโน้ม</span><span className="text-right">ราคา</span><span className="text-right">RS</span>
       </div>
       <div ref={box} onKeyDown={onKey} className="relative min-h-0 flex-1 overflow-y-auto">
-        {list.map(r => <Row key={r.ticker} r={r} on={r === cur} isNew={isNewFor(r, v.formula)} saved={saved.has(r.ticker)} live={live(r)} onPick={onPick} />)}
+        {list.map(r => <Row key={r.ticker} r={r} on={r === cur} isNew={isNewFor(r, v)} saved={saved.has(r.ticker)} live={live(r)} onPick={onPick} />)}
         {!list.length && <p className="px-4 py-7 text-center text-body text-meta" data-testid="qs-empty">{empty}</p>}
       </div>
     </section>
@@ -409,7 +410,7 @@ function Wall({ list, v, saved, live, empty, onOpen }: ListProps & { onOpen: (t:
                 <button key={r.ticker} type="button" onClick={() => onOpen(r.ticker)} data-card={r.ticker}
                   className={`flex min-w-0 flex-col gap-2 rounded-xl border-2 bg-[#13161e] px-4 py-3 text-left transition-colors ${saved.has(r.ticker) ? 'border-[#8e90ff]' : 'border-transparent hover:border-white/15'}`}>
                   <span className="flex w-full items-baseline justify-between gap-2">
-                    <span className="flex min-w-0 items-baseline gap-2"><strong className="text-section font-bold text-white">{r.ticker}</strong>{isNewFor(r, v.formula) && <New />}</span>
+                    <span className="flex min-w-0 items-baseline gap-2"><strong className="text-section font-bold text-white">{r.ticker}</strong>{isNewFor(r, v) && <New />}</span>
                     <span className="whitespace-nowrap text-body"><b className={l.faded ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}>{fmt(l.price)}</b> <span className={upDown(l.chg)}>{signed(l.chg)}</span></span>
                   </span>
                   <MiniChart r={r} />

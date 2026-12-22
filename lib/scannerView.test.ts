@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildRows, type QsInputs } from './quantScanner';
 import { buildDesk } from './scanDesk';
 import { mergeStocks, type ScannerRaw } from './scannerStocks';
-import { ANY, clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyCount, toggleFormula, toggleStrategy, viewFromUrl, viewToQuery } from './scannerView';
+import { ANY, clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyStocks, toggleFormula, toggleStrategy, viewFromUrl, viewToQuery } from './scannerView';
 
 const DATES = Array.from({ length: 40 }, (_, i) => new Date(Date.UTC(2026, 9, 29 + i)).toISOString().slice(0, 10));
 const DAY = DATES[39];
@@ -34,6 +34,7 @@ const make = (tv: unknown = TV) => mergeStocks(buildRows(inputs), inputs, buildD
 const rows = make(), IDS = ['th_efin_formula', 'th_52w_high'], NO = new Set<string>();
 const open = (q: string, saved = NO, r = rows) => viewFromUrl(new URLSearchParams(q), r, IDS, saved);
 const names = (v: ReturnType<typeof open>, saved = NO) => filterStocks(rows, v, saved).filter(r => inTab(r, v.tab)).map(r => r.ticker);
+const strategyCount = (...a: Parameters<typeof strategyStocks>) => strategyStocks(...a).length;
 const of = (t: string) => rows.find(r => r.ticker === t)!;
 
 describe('mergeStocks', () => {
@@ -82,6 +83,23 @@ describe('ปุ่มสูตรคัดหุ้น', () => {
     expect(formulaCount(rows, open('adtv=0'), ANY, NO)).toBe(4);
     expect(viewToQuery(v)).toContain('filter=any');
   });
+  it('แถวกลยุทธ์ใช้กฎเดียวกัน: ทีละปุ่ม · ค่าก่อนเลือกใช้ร่วมกันทั้ง 2 แถว', () => {
+    const v0 = open('tab=near'), a = toggleStrategy(v0, 'kell'), b = toggleStrategy(a, 'sepa'), c = toggleFormula(b, IDS[0]);
+    expect([a.strategy, a.tab, a.stages.size]).toEqual(['kell', 'all', 0]);
+    expect(names(a)).toEqual(['BEARK', 'GRAY']);
+    expect([b.strategy, names(c)]).toEqual(['sepa', ['NEAR']]);
+    const d = toggleStrategy(c, 'sepa');   // ยังเลือกสูตรอยู่ = ยังไม่คืนค่า
+    expect([d.tab, d.stages.size, d.formula]).toEqual(['all', 0, IDS[0]]);
+    expect(viewToQuery(toggleFormula(d, IDS[0]))).toBe(viewToQuery(v0));
+    expect(viewToQuery(toggleStrategy(toggleFormula(c, IDS[0]), 'sepa'))).toBe(viewToQuery(v0));
+  });
+  it('ปุ่ม "ทั้งหมด" ของแถวกลยุทธ์ = ผ่านอย่างน้อย 1 กลยุทธ์', () => {
+    expect(names(toggleStrategy(open(''), ANY))).toEqual(['NEAR', 'BEARK', 'GRAY']);
+  });
+  it('ลิงก์เก่าที่มีหลายกลยุทธ์ = ใช้ตัวแรกที่รู้จัก · เปิดแท็บทั้งหมด + ทุก Stage', () => {
+    const v = open('strategy=zzz,kell,sepa');
+    expect([v.strategy, v.tab, v.stages.size]).toEqual(['kell', 'all', 0]);
+  });
   it('ลิงก์เก่าที่มีหลายสูตร = ใช้ตัวแรกที่รู้จัก', () => {
     expect(open('filter=zzz,th_52w_high,th_efin_formula').formula).toBe(IDS[1]);
     expect(open('filter=saved,multi').formula).toBe(MULTI);
@@ -93,7 +111,7 @@ describe('ปุ่มสูตรคัดหุ้น', () => {
 describe('แท็บและ URL', () => {
   it('ติดเฉพาะสูตรนับเฉพาะแท็บทั้งหมด', () => {
     expect(countTabs(rows)).toEqual({ today: 0, near: 1, watch: 2, all: 6 });
-    expect(strategyCount(rows, open('tab=watch&stage=all'), 'kell', NO)).toBe(2);
+    expect(strategyCount(rows, open('tab=near'), 'kell', NO)).toBe(2);
   });
   it('ไม่ระบุแท็บ = แท็บแรกที่มีหุ้น · ระบุแล้วใช้ตามนั้นแม้ว่าง', () => {
     expect([open('').tab, open('tab=today').tab, open('tab=zzz').tab]).toEqual(['near', 'today', 'near']);
@@ -113,13 +131,15 @@ describe('แท็บและ URL', () => {
     expect(names(open('filter=saved', new Set(['GRAY'])), new Set(['GRAY']))).toEqual(['GRAY']);
   });
   it('ไป-กลับ URL ได้ค่าเดิม', () => {
-    for (const q of ['tab=near', 'tab=all&view=wall&strategy=sepa,kell&need=rs7&filter=multi,saved&adtv=2&stage=Bull,Bear&sub=Banking&ticker=NEAR', 'tab=watch&stage=all']) expect(viewToQuery(open(q))).toBe(q);
+    for (const q of ['tab=near', 'tab=all&view=wall&strategy=kell&need=rs7&filter=multi,saved&adtv=2&stage=Bull,Bear&sub=Banking&ticker=NEAR', 'tab=watch&stage=all']) expect(viewToQuery(open(q))).toBe(q);
   });
 });
 
-it('ป้าย NEW: กรองสูตรอยู่ = เฉพาะสูตรที่เลือก', () => {
-  const r = { newIn: [IDS[1]] };
-  expect([isNewFor(r, null), isNewFor(r, IDS[1]), isNewFor(r, IDS[0]), isNewFor(r, MULTI), isNewFor(r, ANY)]).toEqual([true, true, false, true, true]);
+it('ป้าย NEW: เลือกสูตร / กลยุทธ์อยู่ = เฉพาะตัวที่เลือก', () => {
+  const r = { newIn: [IDS[1]], newStrategies: ['sepa' as const] };
+  const f = (formula: string | null, strategy: 'sepa' | 'kell' | typeof ANY | null = null) => isNewFor(r, { formula, strategy });
+  expect([f(null), f(IDS[1]), f(IDS[0]), f(MULTI), f(ANY), f(null, 'sepa'), f(null, 'kell'), f(null, ANY), f(IDS[0], 'sepa')])
+    .toEqual([true, true, false, true, true, true, false, true, false]);
 });
 
 describe('receiveQuery', () => {
@@ -134,7 +154,7 @@ describe('receiveQuery', () => {
 });
 
 describe('เลขบนปุ่ม = จำนวนที่เห็นหลังกด', () => {
-  const STRATEGIES = ['sepa', 'kell', 'rs7', 'breakout', 'lekkung', 'ppbp'] as const;
+  const STRATEGIES = [ANY, 'sepa', 'kell', 'rs7', 'breakout', 'lekkung', 'ppbp'] as const;
   const FORMULAS = [ANY, ...IDS, MULTI];
   const SAVED = new Set(['NEAR', 'GRAY', 'PENNY']);
   const starts = ['', 'tab=near', 'tab=watch&adtv=0', 'tab=all&stage=all', 'sub=Banking', 'filter=saved', 'need=sepa&adtv=0'];

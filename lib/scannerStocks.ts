@@ -4,6 +4,7 @@
 import type { DeskData } from './scanDesk';
 import { chipMap, type QsInputs, type QsRow, type QsTab, type StrategyKey } from './quantScanner';
 import { num, rowsOf, str } from './quantScannerInputs';
+import type { NewByStrategy } from './strategyCards';
 import { pendingOf, shownDays, shownStage, type StagePending } from './stageConfirm';
 
 /** full = ราคา 6 เดือน + EMA50 จาก tv_scans.json (ตรงกับ dates) · short = กราฟย่อจาก sparklines.json · none = ไม่มีราคา */
@@ -20,6 +21,8 @@ export interface ScannerStock extends Omit<QsRow, 'tab'> {
   canslim: boolean;
   scans: string[];
   newIn: string[];
+  /** กลยุทธ์ที่เพิ่งติดวันนี้ (จาก *_diff.json ของกลยุทธ์นั้น) */
+  newStrategies: StrategyKey[];
   chg: number | null;
   valueMb: number | null;
   high52: number | null;
@@ -29,7 +32,7 @@ export interface ScannerStock extends Omit<QsRow, 'tab'> {
   ema50: (number | null)[];
 }
 
-export interface ScannerRaw { combined: unknown; marketStage: unknown; sparklines: Record<string, unknown> }
+export interface ScannerRaw { combined: unknown; marketStage: unknown; sparklines: Record<string, unknown>; newBy?: NewByStrategy }
 
 const known = (a: (number | null)[]) => a.filter(v => v != null).length;
 
@@ -51,7 +54,8 @@ export function mergeStocks(rows: QsRow[], inputs: QsInputs, desk: DeskData | nu
       excluded: r.tab == null ? (chips.get(r.ticker) ?? []).map(c => c.key) : [],
       name: d?.name ?? '', stageDays: shownDays(m), pending: pendingOf(m), pe: num(m?.PE_Ratio),
       canslim: combined.get(r.ticker)?.oneil === true,
-      scans: d?.scans ?? [], newIn: d?.newIn ?? [], chg: d?.chg ?? null, valueMb: d?.valueMb ?? null, high52: d?.high52 ?? null,
+      scans: d?.scans ?? [], newIn: d?.newIn ?? [],
+      newStrategies: r.chips.map(c => c.key).filter(k => raw.newBy?.[k]?.has(r.ticker)), chg: d?.chg ?? null, valueMb: d?.valueMb ?? null, high52: d?.high52 ?? null,
       efinDays: d?.efinDays ?? [], chart,
       closes: chart === 'full' ? d!.closes : chart === 'short' ? short : [],
       ema50: chart === 'full' ? d!.ema50 : [],
