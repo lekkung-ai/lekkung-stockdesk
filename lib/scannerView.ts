@@ -1,136 +1,107 @@
-// สถานะของหน้า /scanner (แท็บ / ปุ่ม / ตัวกรอง) ↔ URL และการนับเลขบนปุ่ม — ฟังก์ชันล้วน
-// กลยุทธ์ / ADTV / Stage / Subsector / need กรองด้วย filterRows ของ lib/quantScanner ชุดเดิม · สูตรคัดหุ้นกรองต่อจากนั้น
-import { filterRows, QS_DEFAULT_STAGES, STRATEGY_ORDER, tabCounts, type QsTab, type StrategyKey } from './quantScanner';
-import { DEFAULT_MIN_ADTV_MB, inMinAdtv } from './liquidity';
-import { parseAdtv, parseNeed, parseStages } from './scannerQuery';
-import type { ScannerStock } from './scannerStocks';
+// สถานะของ /scanner และ /scan-desk (ปุ่มที่เลือก / สถานะ / ตัวกรอง) ↔ URL และการนับเลขบนปุ่ม — ฟังก์ชันล้วน ใช้กติกาเดียวกันทั้ง 2 หน้า
+// เลขบนปุ่ม = จำนวนหุ้นที่จะเห็นเมื่อกดปุ่มนั้น · เลือกได้ทีละปุ่ม · กดซ้ำ = กลับไป "ทั้งหมด"
+import type { QsTab } from './quantScanner';
+import { DEFAULT_MIN_ADTV_MB, inMinAdtv, parseAdtv } from './liquidity';
+import { formulaFamilies, type PageId, type ScanStock } from './scanPages';
+import { ALL_STAGES, parseStages } from './scannerQuery';
+import { hasEntry, isPlanKey, planState } from './strategyPage';
 
-export type TabKey = QsTab | 'all';
-export const TAB_KEYS: TabKey[] = ['today', 'near', 'watch', 'all'];
-/** ปุ่ม "ทั้งหมด" ของแต่ละแถว = ติดอย่างน้อย 1 กลยุทธ์ / 1 สูตร · MULTI = ปุ่ม "ติด 2 สูตรขึ้นไป" */
+export type StateKey = QsTab | 'all';
+export const STATE_KEYS: StateKey[] = ['all', 'today', 'near', 'watch'];
+/** ANY = ปุ่ม "ทั้งหมด" · MULTI = "ติด 2 สูตรขึ้นไป" (เฉพาะ /scan-desk) */
 export const ANY = 'any';
 export const MULTI = 'multi';
 
-export interface ScannerView {
-  tab: TabKey;
-  /** desk = ทีละตัว · table = ตาราง (มือถือ = รายชื่อเป็นการ์ด) · wall = กราฟรวม (มือถือแสดงทีละตัว) */
+export interface ScanView {
+  /** ปุ่มที่เลือก: กลยุทธ์ / สูตร / ANY / MULTI */
+  sel: string;
+  /** สถานะ (เฉพาะ /scanner) */
+  state: StateKey;
+  /** desk = ทีละตัว · table = ตาราง (มือถือ = รายชื่อเป็นการ์ด) · wall = กราฟรวม */
   view: 'desk' | 'table' | 'wall';
-  /** ปุ่มแถวกลยุทธ์ที่เลือก (ได้ทีละปุ่ม): กลยุทธ์ / ANY */
-  strategy: StrategyKey | typeof ANY | null;
-  /** ต้องผ่านทุกตัว (มาจาก ?need= ของหน้าอื่น) */
-  need: StrategyKey[];
-  /** ปุ่มแถวสูตรที่เลือก (ได้ทีละปุ่ม): id ของสูตร / ANY / MULTI */
-  formula: string | null;
+  /** ต้องติดทุกตัว (มาจาก ?need= ของหน้าอื่น) */
+  need: string[];
   mine: boolean;
   minAdtv: number;
   /** ว่าง = ทุก Stage */
   stages: ReadonlySet<string>;
   subsector: string | null;
   ticker: string | null;
-  /** แท็บ / Stage ก่อนกดปุ่มแรกของ 2 แถว — คืนค่าเมื่อเลิกเลือกครบทั้ง 2 แถว */
-  before: { tab: TabKey; stages: ReadonlySet<string> } | null;
 }
 
-const NONE: ReadonlySet<never> = new Set();
-const hasStrategy = (r: ScannerStock, k: NonNullable<ScannerView['strategy']>) => (k === ANY ? r.chips.length > 0 : r.chips.some(c => c.key === k));
-const hasFormula = (r: ScannerStock, f: string) => (f === ANY ? r.scans.length > 0 : f === MULTI ? r.scans.length > 1 : r.scans.includes(f));
+type Saved = ReadonlySet<string>;
 
-/** หุ้นที่ผ่านทุกตัวกรอง ยกเว้นแท็บ */
-export function filterStocks(rows: ScannerStock[], v: ScannerView, saved: ReadonlySet<string>): ScannerStock[] {
-  return filterRows(rows, { minAdtv: v.minAdtv, stages: v.stages, strategies: NONE, need: new Set(v.need), subsector: v.subsector })
-    .filter(r => (v.strategy == null || hasStrategy(r, v.strategy)) && (v.formula == null || hasFormula(r, v.formula)) && (!v.mine || saved.has(r.ticker)));
+/** หุ้นที่ผ่านตัวกรองทั่วไป (ไม่รวมปุ่มที่เลือกและสถานะ) */
+export function poolOf(rows: ScanStock[], v: ScanView, saved: Saved): ScanStock[] {
+  return rows.filter(r => inMinAdtv(r.adtv, v.minAdtv)
+    && (v.stages.size === 0 || (r.stage != null && v.stages.has(r.stage)))
+    && (v.subsector == null || r.subsector === v.subsector)
+    && v.need.every(k => r.keys.includes(k) || r.cross.includes(k))
+    && (!v.mine || saved.has(r.ticker)));
 }
 
-export const inTab = (r: ScannerStock, tab: TabKey) => tab === 'all' || r.tab === tab;
+export const hasPick = (r: Pick<ScanStock, 'keys'>, sel: string) => (sel === ANY ? true : sel === MULTI ? formulaFamilies(r.keys) > 1 : r.keys.includes(sel));
 
-/** จำนวนต่อแท็บ · หุ้นที่ติดเฉพาะสูตรนับเฉพาะ "ทั้งหมด" */
-export function countTabs(rows: ScannerStock[]): Record<TabKey, number> {
-  const listed = rows.filter((r): r is ScannerStock & { tab: QsTab } => r.tab != null);
-  return { ...tabCounts(listed), all: rows.length };
+/** สถานะของหุ้นตามกลยุทธ์ที่เลือก ("ทั้งหมด" = ดีที่สุดในทุกกลยุทธ์) */
+export const stateOf = (r: Pick<ScanStock, 'chips'>, sel: string): QsTab => planState(sel === ANY ? r.chips : r.chips.filter(c => c.key === sel));
+
+export function listOf(rows: ScanStock[], v: ScanView, saved: Saved): ScanStock[] {
+  return poolOf(rows, v, saved).filter(r => hasPick(r, v.sel) && (v.state === 'all' || stateOf(r, v.sel) === v.state));
 }
 
-/**
- * หุ้นที่เห็นเมื่อกดปุ่มกลยุทธ์นั้น (เลขบนปุ่ม = จำนวนนี้) · ปุ่มของทั้ง 2 แถวพาไปแท็บ "ทั้งหมด" + ทุก Stage จึงไม่นับตามแท็บ / Stage
- * ปุ่มอื่นในแถวเดียวกันที่กดอยู่ไม่นับรวม · อีกแถวต้องติดด้วย
- */
-export function strategyStocks(rows: ScannerStock[], v: ScannerView, key: NonNullable<ScannerView['strategy']>, saved: ReadonlySet<string>): ScannerStock[] {
-  return filterStocks(rows, { ...v, strategy: key, stages: NONE }, saved);
+export const pickCount = (pool: ScanStock[], sel: string) => pool.filter(r => hasPick(r, sel)).length;
+
+export function stateCounts(pool: ScanStock[], sel: string): Record<StateKey, number> {
+  const c = { all: 0, today: 0, near: 0, watch: 0 };
+  for (const r of pool) if (hasPick(r, sel)) { c.all++; c[stateOf(r, sel)]++; }
+  return c;
 }
 
-export function formulaCount(rows: ScannerStock[], v: ScannerView, id: string, saved: ReadonlySet<string>): number {
-  return filterStocks(rows, { ...v, formula: id, stages: NONE }, saved).length;
-}
+export const choose = (v: ScanView, key: string): ScanView => ({ ...v, sel: v.sel === key ? ANY : key, state: 'all' });
+export const toggleStage = (v: ScanView, s: string): ScanView => {
+  const stages = new Set(v.stages);
+  if (!stages.delete(s)) stages.add(s);
+  return { ...v, stages };
+};
+/** มีสถานะให้เลือกไหม: กลยุทธ์ที่ยังไม่มีจุดเข้า (SEPA / Kell / CAN SLIM) ไม่มี */
+export const hasStates = (page: PageId, sel: string) => page === 'scanner' && (!isPlanKey(sel) || hasEntry(sel));
 
-const toggled = <T,>(s: ReadonlySet<T>, x: T): Set<T> => { const n = new Set(s); if (!n.delete(x)) n.add(x); return n; };
-export const toggleStage = (v: ScannerView, s: string): ScannerView => ({ ...v, stages: toggled(v.stages, s) });
-
-type Picked = Pick<ScannerView, 'strategy' | 'formula'>;
-
-/**
- * กฎเดียวของปุ่ม 2 แถว: เลือกปุ่ม → ไปแท็บ "ทั้งหมด" + ทุก Stage · เลิกเลือกครบทั้ง 2 แถว → คืนแท็บ / Stage ก่อนกดปุ่มแรก
- * (สลับปุ่มกี่ครั้งก็คืนค่าก่อนปุ่มแรก · เปิดจากลิงก์ที่เลือกมาแล้ว = ไม่มีค่าก่อนหน้า → ทั้งหมด + Stage ขาขึ้น)
- */
-function choose(v: ScannerView, next: Partial<Picked>): ScannerView {
-  const n = { ...v, ...next }, had = v.strategy != null || v.formula != null;
-  if (n.strategy == null && n.formula == null) return had ? { ...n, before: null, ...(v.before ?? { tab: 'all', stages: new Set(QS_DEFAULT_STAGES) }) } : n;
-  const before = had ? v.before : { tab: v.tab, stages: v.stages };
-  const picking = next.strategy != null || next.formula != null;
-  return picking ? { ...n, before, tab: 'all', stages: NONE } : { ...n, before };
-}
-
-/** กดปุ่ม = เลือกปุ่มนั้นปุ่มเดียวในแถว · กดปุ่มเดิมซ้ำ = เลิกเลือก */
-export const toggleStrategy = (v: ScannerView, k: NonNullable<ScannerView['strategy']>): ScannerView => choose(v, { strategy: v.strategy === k ? null : k });
-export const toggleFormula = (v: ScannerView, id: string): ScannerView => choose(v, { formula: v.formula === id ? null : id });
-export const clearButtons = (v: ScannerView): ScannerView => ({ ...choose(v, { strategy: null, formula: null }), mine: false });
-
-/** แท็บแรกที่มีหุ้น (เข้าวันนี้ → ใกล้ → เฝ้าดู → ทั้งหมด) */
-export function firstTab(rows: ScannerStock[]): TabKey {
-  const c = countTabs(rows);
-  return TAB_KEYS.find(t => c[t] > 0) ?? 'today';
-}
+/** ป้าย NEW: เลือกปุ่มใดอยู่ = เพิ่งติดตัวนั้น · "ทั้งหมด" / "ติด 2 สูตรขึ้นไป" = เพิ่งติดตัวใดก็ได้ของหน้านี้ */
+export const isNewFor = (r: Pick<ScanStock, 'fresh'>, sel: string) => (sel === ANY || sel === MULTI ? r.fresh.length > 0 : r.fresh.includes(sel));
 
 type Params = { get(name: string): string | null };
+/** ชื่อของปุ่มที่เลือกใน URL: /scanner?strategy= · /scan-desk?filter= (?filter=saved = My Stocks ทั้ง 2 หน้า) */
+const SEL_PARAM: Record<PageId, string> = { scanner: 'strategy', desk: 'filter' };
 
-export function viewFromUrl(sp: Params, rows: ScannerStock[], formulaIds: string[], saved: ReadonlySet<string>): ScannerView {
-  const list = (name: string) => (sp.get(name) ?? '').split(',');
-  const filter = list('filter');   // ?filter= ใช้ชื่อเดียวกับ /scan-desk เดิม: id สูตร · any · multi · saved
-  const known = [...formulaIds, ANY, MULTI];
-  const formula = filter.find(f => known.includes(f)) ?? null;   // ลิงก์เก่าที่มีหลายสูตร = ใช้ตัวแรก
-  const strategy = list('strategy').map(k => (k === ANY ? ANY : STRATEGY_ORDER.find(s => s === k))).find(k => k != null) ?? null;
-  const stageRaw = sp.get('stage'), tabRaw = TAB_KEYS.find(t => t === sp.get('tab'));
-  const ticker = sp.get('ticker')?.toUpperCase() ?? null;
-  const sub = sp.get('sub');
-  const v: ScannerView = {
-    tab: tabRaw ?? 'all', view: (['table', 'wall'] as const).find(x => x === sp.get('view')) ?? 'desk',
-    strategy, need: parseNeed(sp.get('need')),
-    formula, mine: filter.includes('saved'),
-    minAdtv: parseAdtv(sp.get('adtv'), DEFAULT_MIN_ADTV_MB),
-    stages: stageRaw == null && (strategy || formula) ? NONE : parseStages(stageRaw),
-    subsector: sub && rows.some(r => r.subsector === sub) ? sub : null, ticker, before: null,
+/** keys = ปุ่มของหน้านี้ · allKeys = กลยุทธ์และสูตรของทั้ง 2 หน้า (ใช้กับ ?need=) */
+export function viewFromUrl(page: PageId, sp: Params, rows: ScanStock[], keys: string[], allKeys: string[] = keys): ScanView {
+  const list = (name: string) => (sp.get(name) ?? '').split(',').map(s => s.trim()).filter(Boolean);
+  const known = [...keys, ANY, ...(page === 'desk' ? [MULTI] : [])];
+  const sel = list(SEL_PARAM[page]).find(k => known.includes(k)) ?? ANY;   // ลิงก์เก่าที่มีหลายปุ่ม = ใช้ตัวแรกที่รู้จัก
+  const stage = sp.get('stage'), sub = sp.get('sub'), ticker = sp.get('ticker')?.toUpperCase() ?? null;
+  const v: ScanView = {
+    sel, state: hasStates(page, sel) ? STATE_KEYS.find(t => t === sp.get('tab')) ?? 'all' : 'all',
+    view: (['table', 'wall'] as const).find(x => x === sp.get('view')) ?? 'desk',
+    need: [...new Set(list('need').map(k => k.toLowerCase()))].filter(k => allKeys.includes(k)), mine: list('filter').includes('saved'),
+    minAdtv: parseAdtv(sp.get('adtv'), DEFAULT_MIN_ADTV_MB), stages: stage == null ? new Set() : parseStages(stage),
+    subsector: sub && rows.some(r => r.subsector === sub) ? sub : null, ticker,
   };
-  if (tabRaw) return v;
-  const shown = filterStocks(rows, v, saved);
-  // ลิงก์ที่ระบุหุ้น: เปิดแท็บที่มีหุ้นตัวนั้น · โดนตัวกรองเริ่มต้นตัดออก → เปิดกว้างให้เห็น
+  // ลิงก์ที่ระบุหุ้น: โดนสภาพคล่องเริ่มต้นตัดออก → เปิดกว้างให้เห็น
   const target = ticker ? rows.find(r => r.ticker === ticker) : undefined;
-  if (target && !shown.includes(target)) {
-    const wide: ScannerView = { ...v, stages: stageRaw == null ? NONE : v.stages, minAdtv: sp.get('adtv') == null && !inMinAdtv(target.adtv, v.minAdtv) ? 0 : v.minAdtv };
-    if (filterStocks(rows, wide, saved).includes(target)) return wide;
-  }
-  if (strategy || formula) return v;
-  return { ...v, tab: target && shown.includes(target) ? target.tab ?? 'all' : firstTab(shown) };
+  return target && sp.get('adtv') == null && !inMinAdtv(target.adtv, v.minAdtv) ? { ...v, minAdtv: 0 } : v;
 }
 
-export function viewToQuery(v: ScannerView): string {
+/** ค่าเริ่มต้นทั้งหมด = '' (URL สะอาด) */
+export function viewToQuery(page: PageId, v: ScanView): string {
   const q = new URLSearchParams();
-  q.set('tab', v.tab);
+  if (v.state !== 'all') q.set('tab', v.state);
   if (v.view !== 'desk') q.set('view', v.view);
-  if (v.strategy) q.set('strategy', v.strategy);
+  if (page === 'scanner' && v.sel !== ANY) q.set('strategy', v.sel);
   if (v.need.length) q.set('need', v.need.join(','));
-  const filter = [...(v.formula ? [v.formula] : []), ...(v.mine ? ['saved'] : [])];
+  const filter = [...(page === 'desk' && v.sel !== ANY ? [v.sel] : []), ...(v.mine ? ['saved'] : [])];
   if (filter.length) q.set('filter', filter.join(','));
   if (v.minAdtv !== DEFAULT_MIN_ADTV_MB) q.set('adtv', String(v.minAdtv));
-  const isDefault = v.stages.size === QS_DEFAULT_STAGES.length && QS_DEFAULT_STAGES.every(s => v.stages.has(s));
-  if (!isDefault) q.set('stage', v.stages.size ? [...v.stages].join(',') : 'all');
+  if (v.stages.size) q.set('stage', ALL_STAGES.filter(s => v.stages.has(s)).join(','));
   if (v.subsector) q.set('sub', v.subsector);
   if (v.ticker) q.set('ticker', v.ticker);
   return q.toString().replace(/%2C/g, ',');
@@ -143,11 +114,4 @@ export function viewToQuery(v: ScannerView): string {
 export function receiveQuery(written: string[], query: string): { navigated: boolean; written: string[] } {
   const i = written.lastIndexOf(query);
   return { navigated: i < 0, written: i < 0 ? [] : written.slice(i + 1) };
-}
-
-/** ป้าย NEW ของแถว: เลือกสูตร (หรือกลยุทธ์) ใดอยู่ = ดูเฉพาะตัวนั้น · นอกนั้น = เพิ่งติดสูตรคัดหุ้นใดก็ได้ */
-export function isNewFor(r: Pick<ScannerStock, 'newIn' | 'newStrategies'>, v: Picked): boolean {
-  if (v.formula && v.formula !== ANY && v.formula !== MULTI) return r.newIn.includes(v.formula);
-  if (!v.formula && v.strategy && v.strategy !== ANY) return r.newStrategies.includes(v.strategy);
-  return r.newIn.length > 0;
 }

@@ -1,31 +1,33 @@
-// "เจอครั้งแรก" ของหุ้นในหน้า /scanner: รอบที่ติดอยู่ตอนนี้เริ่มวันไหน ราคาเท่าไร ติดมากี่วัน — ฟังก์ชันล้วน
-// กลยุทธ์ (sepa / kell / breakout / lekkung / oneil): วันเริ่มรอบมาจาก setupStarts ที่ Python ตัดสินแล้ว (lib/firstDay)
-// Lekkung Daytrade: กฎเดิมของหน้านั้น (computeScanMarkers) · สูตร TradingView: splitSetups กฎเดียวกับ scripts/scan_setups.py
+// "เจอครั้งแรก / เจอใหม่" ของหุ้นในหน้า /scanner และ /scan-desk: ทุกรอบที่ติดแต่ละสแกน เริ่มวันไหน ราคาเท่าไร — ฟังก์ชันล้วน
+// sepa / kell / breakout / lekkung / oneil: วันเริ่มรอบมาจาก setupStarts ที่ Python ตัดสินแล้ว (*_history.json)
+// Lekkung Daytrade: กฎเดิมของหน้านั้น (computeScanMarkers) · สูตร TradingView, VCP, RS-7, PPBP: splitSetups กฎเดียวกับ scripts/scan_setups.py
 // ส่งลงหน้าเว็บเฉพาะผลต่อหุ้น ไม่ส่งไฟล์ history
-import { firstDayOfCurrentSetup } from './firstDay';
-import { STRATEGY_LABEL, STRATEGY_ORDER } from './quantScanner';
+import type { ScanHits } from './historySummary/scanHits';
 import { isObj, num, rowsOf, str } from './quantScannerInputs';
 import { LEKKUNG_ID, type DeskData } from './scanDesk';
 import { computeScanMarkers, markersFromSetupStarts } from './scanMarkers';
-import { ANY, MULTI, type ScannerView } from './scannerView';
 
-export const CANSLIM_ID = 'oneil';
 /** หลุดครบเท่านี้วันสแกนติดกัน = จบรอบ (ค่าเดียวกับ SETUP_GAP_DAYS ใน scripts/scan_setups.py) */
 export const SETUP_GAP_DAYS = 5;
 
-export interface SeenInfo {
-  /** วันเริ่มรอบปัจจุบัน */
+export interface SeenRound {
+  /** วันเริ่มรอบ */
   date: string;
   /** ราคาปิดวันนั้น · ไม่มี = null */
   price: number | null;
   /** จำนวนวันที่ติดในรอบนี้ */
   days: number;
-  /** first = เจอครั้งแรก · again = เจอใหม่ (รอบเก่าจบแล้ว) · since = ติดตั้งแต่วันแรกที่เริ่มเก็บข้อมูล (ไม่รู้วันแรกจริง) */
-  kind: 'first' | 'again' | 'since';
-  /** รอบเริ่มก่อนช่วงที่ไฟล์เก็บวันที่ติดไว้ → days เป็นขั้นต่ำ */
+}
+export interface SeenInfo {
+  /** เก่า → ใหม่ · ตัวสุดท้าย = รอบที่ติดอยู่ตอนนี้ */
+  rounds: SeenRound[];
+  /** รอบแรกติดตั้งแต่วันแรกที่เริ่มเก็บข้อมูล (ไม่รู้วันเจอครั้งแรกจริง) */
+  since?: true;
+  /** รอบปัจจุบันเริ่มก่อนช่วงที่ไฟล์เก็บวันที่ติดไว้ → จำนวนวันเป็นขั้นต่ำ */
   atLeast?: true;
 }
 export type SeenBySource = Record<string, Map<string, SeenInfo>>;
+export const currentRound = (s: SeenInfo): SeenRound => s.rounds[s.rounds.length - 1];
 
 /** พอร์ตของ split_setups: แบ่งวันที่ติดเป็นรอบ · calendar = วันที่สแกนนั้นมีข้อมูลจริง (เก่า → ใหม่) */
 export function splitSetups(hitDates: string[], calendar: string[], gap = SETUP_GAP_DAYS): { start: string; hits: number }[] {
@@ -41,27 +43,33 @@ export function splitSetups(hitDates: string[], calendar: string[], gap = SETUP_
 
 const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
 
+const roundsFrom = (starts: string[], hits: string[], price: (d: string) => number | null): SeenRound[] =>
+  starts.map((date, i) => ({ date, price: price(date), days: hits.filter(d => d >= date && (i === starts.length - 1 || d < starts[i + 1])).length }));
+
 /** *_history.json ของหน้ากลยุทธ์ · firstDay = วันแรกที่มีข้อมูลสแกนนี้ · ใช้เฉพาะหุ้นที่ไฟล์บอกว่ายังติดในวันสแกน */
 function fromHistory(raw: unknown, scanDate: string | null, firstDay: string | null, daytrade = false): Map<string, SeenInfo> {
   const out = new Map<string, SeenInfo>();
   const recs = isObj(raw) && Array.isArray(raw.tickers) ? rowsOf(raw.tickers) : [];
   const dataStart = daytrade ? recs.flatMap(r => strs(r.hitDates)).sort()[0] ?? null : firstDay;
   for (const r of recs) {
-    const ticker = str(r.ticker), hitDates = strs(r.hitDates);
+    const ticker = str(r.ticker), hitDates = strs(r.hitDates), closes = isObj(r.closeByDate) ? r.closeByDate : {};
     if (!ticker || !scanDate || hitDates.at(-1) !== scanDate) continue;
-    const closeByDate = Object.fromEntries(Object.entries(isObj(r.closeByDate) ? r.closeByDate : {}).flatMap(([d, v]) => { const n = num(v); return n == null ? [] : [[d, n]]; }));
-    const setupStarts = strs(r.setupStarts);
-    const m = daytrade ? computeScanMarkers(hitDates) : markersFromSetupStarts({ setupStarts, hitDates });
-    const date = m.reentries.at(-1) ?? m.firstSeen;
-    if (!date) continue;
+    const m = daytrade ? computeScanMarkers(hitDates) : markersFromSetupStarts({ setupStarts: strs(r.setupStarts), hitDates });
+    if (!m.firstSeen) continue;
+    const starts = [m.firstSeen, ...m.reentries];
     out.set(ticker, {
-      date, price: firstDayOfCurrentSetup({ setupStarts: [date], closeByDate })?.price ?? null,
-      days: hitDates.filter(d => d >= date).length,
-      kind: date === dataStart ? 'since' : m.reentries.length ? 'again' : 'first',
-      ...(date < hitDates[0] ? { atLeast: true as const } : {}),
+      rounds: roundsFrom(starts, hitDates, d => num(closes[d])),
+      ...(m.firstSeen === dataStart ? { since: true as const } : {}),
+      ...(starts[starts.length - 1] < hitDates[0] ? { atLeast: true as const } : {}),
     });
   }
   return out;
+}
+
+/** วันที่ติดดิบ → รอบ ด้วย splitSetups · calendar = วันที่สแกนนี้มีผล */
+function fromDays(hits: string[], calendar: string[], price: (d: string) => number | null): SeenInfo {
+  const starts = splitSetups(hits, calendar).map(r => r.start);
+  return { rounds: roundsFrom(starts, hits, price), ...(starts[0] === calendar[0] ? { since: true as const } : {}) };
 }
 
 /** สูตรใน tv_scans_history.json + ผลวันนี้ของ tv_scans.json · ราคาวันแรกจาก closes ใน tv_scans.json */
@@ -76,21 +84,34 @@ function fromFormulas(raw: unknown, desk: DeskData): SeenBySource {
     const now = desk.stocks.filter(x => x.scans.includes(s.id));
     byDay.set(desk.tradeDate, new Set(now.map(x => x.ticker)));
     const calendar = [...byDay.keys()].sort();
-    out[s.id] = new Map(now.map(x => {
-      const rounds = splitSetups(calendar.filter(d => byDay.get(d)!.has(x.ticker)), calendar), cur = rounds[rounds.length - 1];
-      const i = at.get(cur.start);
-      return [x.ticker, {
-        date: cur.start, price: (i != null ? x.closes[i] : null) ?? null, days: cur.hits,
-        kind: cur.start === calendar[0] ? 'since' : rounds.length > 1 ? 'again' : 'first',
-      }];
-    }));
+    out[s.id] = new Map(now.map(x => [x.ticker, fromDays(calendar.filter(d => byDay.get(d)!.has(x.ticker)), calendar, d => x.closes[at.get(d) ?? -1] ?? null)]));
   }
   return out;
 }
 
+/** หุ้นที่ติดวันนี้ (ticker → ราคาปิด) ของสแกนที่เก็บวันดิบไว้ใน scan_hits.json */
+export type HitsToday = Record<string, Map<string, number | null>>;
+
+const before = (h: ScanHits, day: string) => h.dates.filter(d => d < day);
+
+function fromHits(h: ScanHits, today: Map<string, number | null>, scanDate: string): Map<string, SeenInfo> {
+  const calendar = [...before(h, scanDate), scanDate];
+  return new Map([...today].map(([t, close]) => {
+    const rows = (h.hits.get(t) ?? []).filter(x => x.date < scanDate), price = new Map([...rows.map(x => [x.date, x.price] as const), [scanDate, close] as const]);
+    return [t, fromDays([...rows.map(x => x.date), scanDate], calendar, d => price.get(d) ?? null)];
+  }));
+}
+
+/** ติดวันนี้แต่ไม่ติดในวันทำการก่อนหน้าที่สแกนนี้มีผล · ไม่มีวันให้เทียบ = null */
+export function newFromHits(h: ScanHits | undefined, today: Map<string, number | null>, scanDate: string | null): Set<string> | null {
+  const prev = h && scanDate ? before(h, scanDate).at(-1) : null;
+  return h && prev ? new Set([...today.keys()].filter(t => !h.hits.get(t)?.some(x => x.date === prev))) : null;
+}
+
 export interface SeenRaw { sepa: unknown; kell: unknown; breakout: unknown; lekkung: unknown; oneil: unknown; daytrade: unknown; formulas: unknown; reportCard: unknown }
 
-export function buildSeen(raw: SeenRaw, desk: DeskData | null, scanDate: string | null): SeenBySource {
+/** สแกนที่ไม่มีข้อมูลวันที่เจอเลย (ไฟล์หาย) = ไม่มี key → หน้าบอกว่ายังไม่มีข้อมูล */
+export function buildSeen(raw: SeenRaw, desk: DeskData | null, scanDate: string | null, hits: Record<string, ScanHits> = {}, today: HitsToday = {}): SeenBySource {
   // วันแรกที่มีข้อมูลของแต่ละสแกน = scan_range.first_date ใน report_card.json
   const scans = isObj(raw.reportCard) && isObj(raw.reportCard.scans) ? raw.reportCard.scans : {};
   const start = (k: string) => { const s = scans[k]; return isObj(s) && isObj(s.scan_range) ? str(s.scan_range.first_date) : null; };
@@ -99,22 +120,16 @@ export function buildSeen(raw: SeenRaw, desk: DeskData | null, scanDate: string 
     kell: fromHistory(raw.kell, scanDate, start('kell')),
     breakout: fromHistory(raw.breakout, scanDate, start('breakout')),
     lekkung: fromHistory(raw.lekkung, scanDate, start('lekkung_growth')),
-    [CANSLIM_ID]: fromHistory(raw.oneil, scanDate, start('oneil')),
+    oneil: fromHistory(raw.oneil, scanDate, start('oneil')),
     [LEKKUNG_ID]: fromHistory(raw.daytrade, desk?.tradeDate ?? null, null, true),
     ...(desk ? fromFormulas(raw.formulas, desk) : {}),
+    ...Object.fromEntries(Object.entries(today).flatMap(([id, t]) => (scanDate && hits[id] ? [[id, fromHits(hits[id], t, scanDate)]] : []))),
   };
 }
 
-export interface SeenPick { label: string; info: SeenInfo | null }
-
-/**
- * จุดเจอครั้งแรกที่จะแสดง: เลือกสูตร → สูตรนั้น · ไม่เลือกสูตรแต่เลือกกลยุทธ์ → กลยุทธ์นั้น
- * ไม่เลือก / "ทั้งหมด" / "ติด 2 สูตรขึ้นไป" → รายการที่ติดมานานสุดและยังติดอยู่ · RS-7 / PPBP ไม่มีประวัติวันเริ่ม = info null
- */
-export function pickSeen(seen: Record<string, SeenInfo>, v: Pick<ScannerView, 'formula' | 'strategy'>, formulas: { id: string; label: string }[]): SeenPick | null {
-  const label = new Map<string, string>([...STRATEGY_ORDER.map(k => [k, STRATEGY_LABEL[k]] as const), [CANSLIM_ID, 'CAN SLIM'], ...formulas.map(f => [f.id, f.label] as const)]);
-  const one = v.formula && v.formula !== ANY && v.formula !== MULTI ? v.formula : !v.formula && v.strategy && v.strategy !== ANY ? v.strategy : null;
-  if (one) return { label: label.get(one) ?? one, info: seen[one] ?? null };
-  const oldest = [...label.keys()].filter(id => seen[id]).sort((a, b) => seen[a].date.localeCompare(seen[b].date))[0];
-  return oldest ? { label: label.get(oldest)!, info: seen[oldest] } : null;
+/** จุดเจอที่จะแสดง: เลือกปุ่มใดอยู่ = ตัวนั้น · "ทั้งหมด" / "ติด 2 สูตรขึ้นไป" = ตัวที่ติดต่อเนื่องมานานสุด (ไม่มีข้อมูลเลย = ตัวแรก info null) */
+export function pickSeen(seen: Record<string, SeenInfo>, keys: string[], sel: string): { key: string; info: SeenInfo | null } | null {
+  if (keys.includes(sel)) return { key: sel, info: seen[sel] ?? null };
+  const oldest = keys.filter(k => seen[k]).sort((a, b) => currentRound(seen[a]).date.localeCompare(currentRound(seen[b]).date))[0] ?? keys[0];
+  return oldest ? { key: oldest, info: seen[oldest] ?? null } : null;
 }

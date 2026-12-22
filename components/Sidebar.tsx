@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import {
-  Globe, LayoutDashboard, Map, ScanLine, TrendingUp, BarChart2,
+  Globe, LayoutDashboard, Map, ScanLine, ListFilter, TrendingUp, BarChart2,
   Layers, Zap, Newspaper, Activity, Fuel,
   X, FileText, Package, CalendarDays, Calculator, BookOpen, Award, FileBarChart, Settings, RotateCw,
   Scale, Coins, CircleDollarSign, ListOrdered, ClipboardCheck, Building2, CandlestickChart, Flame,
@@ -75,6 +75,7 @@ const NAV_GROUPS: NavGroup[] = [
     section: 'Scanner',
     items: [
       { label: 'Quant Scanner', href: '/scanner', icon: ScanLine },
+      { label: 'โต๊ะคัดหุ้น', href: '/scan-desk', icon: ListFilter },
       { label: 'Lekkung Growth', href: '/lekkung', icon: Activity, indent: true, count: COUNTS.lekkung },
       { label: 'Lekkung Daytrade Scan', href: '/lekkung-daytrade', icon: Flame, indent: true, count: COUNTS.lekkungDaytrade },
       { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy, indent: true },

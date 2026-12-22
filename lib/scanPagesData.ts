@@ -1,0 +1,90 @@
+// ตัวโหลดของ /scanner และ /scan-desk (server เท่านั้น — อ่านด้วย fs ตอน build ของหน้า static ○)
+// ไม่ import JSON ตรง: ไฟล์ไหนไม่มี / อ่านไม่ได้ → ถือว่าว่าง แล้ว build ยังผ่าน · อ่านทีละฟิลด์ ไม่ cast ทั้งไฟล์
+// ทุกไฟล์อ่านด้วย path literal (lib/quantScannerFiles.ts อธิบายเหตุผล) · ห้ามอ่าน data/history/ (ใช้ data/generated/scan_hits.json)
+import path from 'path';
+import { buildSeen, newFromHits, type HitsToday } from '@/lib/firstSeen';
+import { readScanHits } from '@/lib/historySummary/scanHits';
+import { readOverview } from '@/lib/overviewData';
+import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
+import { isObj, num, reportCardsFromRaw, rowsOf, str } from '@/lib/quantScannerInputs';
+import { buildDesk } from '@/lib/scanDesk';
+import { buildPages, type PageId, type ScanPageData } from '@/lib/scanPages';
+import { scanDateOf } from '@/lib/staleScan';
+import { isVcpRow, planMap } from '@/lib/strategyPage';
+
+/** หุ้นใหม่จาก *_diff.json · ใช้เฉพาะไฟล์ที่เป็นวันเดียวกับสแกนและมีวันก่อนหน้าให้เทียบ */
+function newFromDiff(d: unknown, scanDate: string | null): Set<string> | null {
+  if (!scanDate || !isObj(d) || d.currentDate !== scanDate || !str(d.previousDate) || !Array.isArray(d.newTickers)) return null;
+  return new Set(d.newTickers.filter((t): t is string => typeof t === 'string'));
+}
+
+export function loadScanPage(page: PageId): ScanPageData {
+  const cwd = process.cwd();
+  const inputs = loadQsInputs();
+  const ov = readOverview(readJsonFile(path.join(cwd, 'data', 'scans', 'overview.json')));
+  const combined = readJsonFile(path.join(cwd, 'data', 'scans', 'combined.json'));
+  const sepaFile = readJsonFile(path.join(cwd, 'data', 'scans', 'sepa.json'));
+  const oneilFile = readJsonFile(path.join(cwd, 'data', 'scans', 'oneil.json'));
+  const lekkung = readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung.json'));
+  const breakout = readJsonFile(path.join(cwd, 'data', 'scans', 'breakout.json'));
+  const ppbp = readJsonFile(path.join(cwd, 'data', 'scans', 'ppbp.json'));
+  const daytrade = readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_daytrade.json'));
+  const daytradeDiff = readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_daytrade_diff.json'));
+  const sparklines = readJsonFile(path.join(cwd, 'data', 'scans', 'sparklines.json'));
+  const reportCard = readJsonFile(path.join(cwd, 'data', 'scans', 'report_card.json'));
+  const history = readJsonFile(path.join(cwd, 'data', 'scans', 'tv_scans_history.json'));
+  const tv = readJsonFile(path.join(cwd, 'data', 'scans', 'tv_scans.json'));
+  const generatedAt = isObj(combined) ? str(combined.generated_at) : null;
+  const scanDate = scanDateOf(generatedAt);
+
+  const tvDesk = buildDesk({ tv, history, lekkung: daytrade, lekkungDiff: daytradeDiff });
+  // ไม่มี tv_scans.json: Lekkung Daytrade ยังแสดงได้จากไฟล์ของตัวเอง ส่วน 5 สูตร TradingView = ดึงไม่สำเร็จ
+  const desk = tvDesk ?? buildDesk({ tv: { trade_date: scanDate, scans: {}, stocks: {}, dates: [] }, history: null, lekkung: daytrade, lekkungDiff: daytradeDiff });
+  const sepa = rowsOf(sepaFile), oneil = rowsOf(oneilFile);
+  const plans = planMap({ sepa, oneil, kell: inputs.kell, rs7: inputs.rs7 }, ov.light?.nPass);
+
+  const close = new Map(inputs.base.map(b => [b.ticker, b.price]));
+  const todayOf = (list: unknown[]) => new Map(list.filter((t): t is string => typeof t === 'string').map(t => [t, close.get(t) ?? null]));
+  const today: HitsToday = { vcp: todayOf(sepa.filter(isVcpRow).map(r => r.Ticker)), rs7: todayOf(inputs.rs7.map(r => r.ticker)), ppbp: todayOf(inputs.ppbp) };
+  const hits = readScanHits();
+  const deskNew = Object.fromEntries((desk?.scans ?? []).map(s => [s.id, new Set((desk?.stocks ?? []).filter(x => x.newIn.includes(s.id)).map(x => x.ticker))]));
+
+  const rowsBy = (x: unknown) => new Map(rowsOf(x).flatMap(r => { const t = str(r.Ticker); return t ? [[t, r] as const] : []; }));
+  const sameDay = isObj(tv) && tv.trade_date === scanDate;
+  const built = buildPages({
+    inputs, plans, desk, sepa, oneil, combined,
+    // scan_values ใช้คู่กับไฟล์สแกนของวันเดียวกันเท่านั้น
+    why: { tv: isObj(tv) && !sameDay ? { ...tv, scan_values: null } : tv, lekkung: rowsBy(lekkung), daytrade: rowsBy(daytrade), breakout: rowsBy(breakout), ppbp: rowsBy(ppbp) },
+    missing: new Set(Object.entries({ lekkung, breakout, ppbp }).filter(([, x]) => x == null).map(([k]) => k)),
+    marketStage: readJsonFile(path.join(cwd, 'data', 'scans', 'market_stage.json')),
+    checklist: readJsonFile(path.join(cwd, 'data', 'scans', 'sepa_checklist.json')),
+    sparklines: isObj(sparklines) && isObj(sparklines.data) ? sparklines.data : {},
+    fresh: {
+      ...deskNew,
+      sepa: newFromDiff(readJsonFile(path.join(cwd, 'data', 'scans', 'sepa_diff.json')), scanDate),
+      kell: newFromDiff(readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell_diff.json')), scanDate),
+      oneil: newFromDiff(readJsonFile(path.join(cwd, 'data', 'scans', 'oneil_diff.json')), scanDate),
+      breakout: newFromDiff(readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_diff.json')), scanDate),
+      lekkung: newFromDiff(readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')), scanDate),
+      ...Object.fromEntries(Object.entries(today).map(([k, t]) => [k, newFromHits(hits[k], t, scanDate)])),
+    },
+    seen: buildSeen({
+      sepa: readJsonFile(path.join(cwd, 'data', 'scans', 'sepa_history.json')),
+      kell: readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell_history.json')),
+      breakout: readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_history.json')),
+      lekkung: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_history.json')),
+      oneil: readJsonFile(path.join(cwd, 'data', 'scans', 'oneil_history.json')),
+      daytrade: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_daytrade_history.json')),
+      formulas: history, reportCard,
+    }, desk, scanDate, hits, today),
+    reportCard: reportCardsFromRaw(reportCard, readJsonFile(path.join(cwd, 'data', 'scans', 'report_card_events.json'))),
+  });
+  const set = (tvDesk?.setClose ?? []).slice(-2).map(num);
+  return {
+    page, ...built[page], labels: built.labels,
+    light: ov.light, overviewAsOf: ov.asOf, generatedAt, scanDate,
+    tradeDate: tvDesk?.tradeDate ?? null, dates: tvDesk?.dates ?? [],
+    set: set[0] != null && set[1] != null ? [set[0], set[1]] : null,
+  };
+}
+

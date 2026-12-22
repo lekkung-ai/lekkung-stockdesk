@@ -1,0 +1,124 @@
+// /scanner (Quant Scanner): ป้าย / แผนของ 5 กลยุทธ์ SEPA · VCP · Kell · RS-7 · CAN SLIM — ฟังก์ชันล้วน ไม่มี I/O
+// สถานะและจุดเข้ามาจากกติกาเดิมใน lib/quantScanner / lib/sepaTier (VCP = ฐานของแถว SEPA) ไม่มีเกณฑ์ใหม่ที่นี่
+// /stock, /market-stage, /report-card, Overview ยังจัดกลุ่มแบบเดิมใน lib/quantScanner
+import {
+  applyExperimental, cutNote, kellChip, nearestEntryPct, nextStepText, rs7Chip, sepaChip, tabOf,
+  type ChipColor, type QsChip, type QsKellIn, type QsRs7In, type QsSepaIn, type QsTab,
+} from './quantScanner';
+import { num } from './quantScannerInputs';
+import { isReady, READY_MIN_T, toNum, vcpTooltip } from './sepaTier';
+
+export type PlanKey = 'sepa' | 'vcp' | 'kell' | 'rs7' | 'oneil';
+export const PLAN_ORDER: PlanKey[] = ['sepa', 'vcp', 'kell', 'rs7', 'oneil'];
+export const PLAN_LABEL: Record<PlanKey, string> = { sepa: 'SEPA', vcp: 'VCP', kell: 'Kell', rs7: 'RS-7', oneil: 'CAN SLIM' };
+export const PLAN_ABOUT: Record<PlanKey, string> = {
+  sepa: 'ขาขึ้นเต็มตัว ผ่าน Trend Template ครบ 8 ข้อ', vcp: 'หุ้น SEPA ที่ฐานแกว่งแคบลง มีจุดเข้าและจุดคัท',
+  kell: 'ขาขึ้นและราคาเกาะเส้น EMA10 / EMA20', rs7: 'แข็งกว่าตลาดช่วงตลาดย่อ ดู 7 รูปแบบ', oneil: 'กำไรโตแรง ROE สูง เป็นหุ้นนำตลาด',
+};
+
+/** สีที่แต่ละกลยุทธ์ให้ได้: เขียว = มีสัญญาณซื้อ · เหลือง = มีจุดเข้าให้เตรียม · มีแต่เทา = ยังไม่มีจุดเข้า */
+const COLORS: Record<PlanKey, ChipColor[]> = { sepa: ['gray'], vcp: ['yellow', 'gray'], kell: ['gray'], rs7: ['green', 'yellow', 'gray'], oneil: ['gray'] };
+export const isPlanKey = (k: string): k is PlanKey => (PLAN_ORDER as string[]).includes(k);
+export const hasEntry = (k: PlanKey) => COLORS[k].length > 1;
+export const hasSignal = (k: PlanKey) => COLORS[k].includes('green');
+
+export interface PlanChip {
+  key: PlanKey;
+  color: ChipColor;
+  status: string;
+  /** สถานะแบบสั้นบนป้าย */
+  short: string;
+  entry: number | null;
+  /** + = ราคายังต่ำกว่าจุดเข้า · − = สูงกว่า */
+  toEntryPct: number | null;
+  stop: number | null;
+  cutNote: string | null;
+  next: string;
+  note: string | null;
+}
+
+/** แถว sepa.json ที่เป็น VCP: หดตัว ≥ 2 ครั้งและแคบลงเป็นขั้น (เงื่อนไขเดียวกับ scan_hits ใน scripts/build-history-summary.mjs) */
+export const isVcpRow = (r: Record<string, unknown>) => (toNum(r.VCP_T) ?? 0) >= READY_MIN_T && r.VCP_Contracting === true;
+
+const NO_TESTED_ENTRY = 'ยังไม่มีจุดเข้าที่ทดสอบแล้ว';
+const px = (v: number) => (v >= 100 && Number.isInteger(v) ? v.toFixed(0) : v.toFixed(2));
+const plain = (key: PlanKey, status: string, short: string, next: string, note: string | null = null): PlanChip =>
+  ({ key, color: 'gray', status, short, entry: null, toEntryPct: null, stop: null, cutNote: null, next, note });
+const fromChip = (key: PlanKey, c: QsChip, o: Partial<PlanChip> = {}): PlanChip => ({
+  key, color: COLORS[key].includes(c.color) ? c.color : 'gray', status: c.status, short: c.status,
+  entry: c.entry, toEntryPct: c.toEntryPct, stop: c.stop ?? null, cutNote: null, next: nextStepText(c), note: null, ...o,
+});
+
+function vcpPlan(r: QsSepaIn): PlanChip {
+  const c = sepaChip(r), d = c.toEntryPct;
+  const status = isReady(r) ? '🎯 พร้อมยิง' : d == null ? 'ยังไม่มีระยะถึง pivot' : d < 0 ? 'ราคาอยู่เหนือ pivot แล้ว' : 'ยังห่าง pivot';
+  return fromChip('vcp', c, { status, short: status, cutNote: cutNote(c), note: vcpTooltip(r) });
+}
+
+/** RS-7: ตัดชื่อแบบออกและไม่ซ้ำ (ข้อความเต็มอยู่ในแผน) */
+const rs7Short = (status: string) => [...new Set(status.replace(/ \(แบบ [^)]*\)/g, '').split(' · '))].join(' · ');
+const growth = (v: unknown, name: string) => { const n = num(v); return n == null ? [] : [`${name} ${n > 0 ? '+' : ''}${n.toFixed(1)}%`]; };
+
+export interface PlanRaw {
+  /** แถวเต็มของ sepa.json / oneil.json */
+  sepa: Record<string, unknown>[];
+  oneil: Record<string, unknown>[];
+  kell: QsKellIn[];
+  rs7: QsRs7In[];
+}
+
+/** ป้ายของทุกหุ้น เรียงตาม PLAN_ORDER · nPass = จำนวนไฟตลาดที่ผ่าน (0 = ป้ายเขียวเป็น "ไม้ทดลอง") */
+export function planMap(raw: PlanRaw, nPass?: number | null): Map<string, PlanChip[]> {
+  const out = new Map<string, PlanChip[]>();
+  const add = (t: unknown, c: PlanChip | null) => {
+    if (typeof t !== 'string' || !t || !c) return;
+    const list = out.get(t) ?? [];
+    if (!list.some(x => x.key === c.key)) out.set(t, [...list, c]);
+  };
+  for (const r of raw.sepa) add(r.Ticker, plain('sepa', 'ผ่าน Trend Template ครบ 8 ข้อ', 'ผ่านครบ 8 ข้อ', isVcpRow(r) ? 'ดูแผนที่แถว VCP' : 'รอฐาน VCP ก่อน'));
+  for (const r of raw.sepa) if (isVcpRow(r)) add(r.Ticker, vcpPlan(r as unknown as QsSepaIn));
+  for (const r of raw.kell) {
+    const c = kellChip(r);
+    add(r.Ticker, plain('kell', c.status, c.status, NO_TESTED_ENTRY, c.entry != null ? `EMA10 ${px(c.entry)}${c.distNote ? ` · ${c.distNote}` : ''}` : null));
+  }
+  for (const r of raw.rs7) {
+    const c = rs7Chip(r);
+    if (c) add(r.ticker, fromChip('rs7', c, { short: rs7Short(c.status), cutNote: 'ยังไม่มีจุดคัท' }));
+  }
+  for (const r of raw.oneil) {
+    add(r.Ticker, plain('oneil', ['ผ่านครบ', ...growth(r.NetProfit_Growth_QoQY, 'กำไรไตรมาส'), ...growth(r.Profit_Growth_YoY, 'กำไรปี'), ...(num(r.ROE_Display) != null ? [`ROE ${num(r.ROE_Display)!.toFixed(1)}%`] : [])].join(' · '), 'ผ่านครบ', NO_TESTED_ENTRY));
+  }
+  for (const [t, list] of out) {
+    out.set(t, applyExperimental(list, nPass).map((c, i) => (c.status === list[i].status ? c : { ...c, short: c.short + c.status.slice(list[i].status.length) })));
+  }
+  return out;
+}
+
+type Chips = Pick<PlanChip, 'key' | 'color' | 'toEntryPct'>[];
+export const planState = (chips: Chips): QsTab => tabOf(chips as unknown as QsChip[]);
+export const planNearest = (chips: Chips): number | null => nearestEntryPct(chips as unknown as QsChip[]);
+const RANK: Record<QsTab, number> = { today: 0, near: 1, watch: 2 };
+
+/** เข้าได้วันนี้ → ใกล้จุดเข้า → เฝ้าดู แล้วระยะถึงจุดเข้า → จำนวนกลยุทธ์ → RS → ชื่อ */
+export function comparePlans(a: { ticker: string; rs: number | null; chips: Chips }, b: { ticker: string; rs: number | null; chips: Chips }): number {
+  const d = (x: Chips) => planNearest(x) ?? Infinity, da = d(a.chips), db = d(b.chips);
+  return RANK[planState(a.chips)] - RANK[planState(b.chips)] || (da === db ? 0 : da - db)
+    || b.chips.length - a.chips.length || (b.rs ?? -1) - (a.rs ?? -1) || a.ticker.localeCompare(b.ticker);
+}
+
+export const NO_PLAN_ENTRY = 'ไม่มีจุดเข้า';
+/** ระยะถึงจุดเข้าที่ใกล้สุด หรือสถานะตามจริง · sel = กลยุทธ์ที่เลือก (ตัวที่ไม่มีจุดเข้า / "ทั้งหมด" = ดูทุกป้าย) */
+export function planNear(all: PlanChip[], sel: string): { text: string; distance: boolean } {
+  const chips = isPlanKey(sel) && hasEntry(sel) ? all.filter(c => c.key === sel) : all;
+  const dist = (c: PlanChip) => (c.toEntryPct == null ? Infinity : Math.abs(c.toEntryPct));
+  const strong = chips.filter(c => c.color !== 'gray').sort((a, b) => dist(a) - dist(b))[0];
+  if (strong?.toEntryPct != null) return { text: `${PLAN_LABEL[strong.key]} ${strong.toEntryPct > 0 ? '+' : ''}${strong.toEntryPct.toFixed(2)}%`, distance: true };
+  const c = strong ?? chips.filter(x => hasEntry(x.key)).sort((a, b) => dist(a) - dist(b))[0];
+  return { text: c ? `${PLAN_LABEL[c.key]} · ${c.short}` : NO_PLAN_ENTRY, distance: false };
+}
+
+/** คำกำกับของสถานะ "เข้าได้วันนี้" — สร้างจาก COLORS ข้างบน */
+export function signalNote(sel: string): string {
+  if (isPlanKey(sel) && !hasSignal(sel)) return `${PLAN_LABEL[sel]} ยังไม่มีสัญญาณวันทะลุ`;
+  return `ตอนนี้มีเฉพาะ ${PLAN_ORDER.filter(hasSignal).map(k => PLAN_LABEL[k]).join(', ')} ที่ให้สัญญาณซื้อ`;
+}

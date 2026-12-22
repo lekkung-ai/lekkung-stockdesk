@@ -3,10 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async redirects() {
     // /sector-rotation (RRG) was replaced by /sector-flow
-    // /scan-desk รวมเข้า /scanner แล้ว (?ticker= ?view= ?filter= ส่งต่อไปด้วย)
+    // /scanner แยกเป็น 2 หน้า: ลิงก์เก่าที่เลือกสูตรคัดหุ้น → /scan-desk ปุ่มเดียวกัน (query เดิมส่งต่อไปเอง)
+    // ?strategy=sepa|kell|rs7 และ ?filter=saved ยังเป็นของ /scanner
+    const formula = '(?:th_[a-z0-9_]+|lekkung|lekkung_daytrade|breakout|ppbp|any|multi)';
     return [
       { source: '/sector-rotation', destination: '/sector-flow', permanent: false },
-      { source: '/scan-desk', destination: '/scanner', permanent: false },
+      { source: '/scanner', has: [{ type: 'query', key: 'filter', value: `(?:.*,)?${formula}(?:,.*)?` }], destination: '/scan-desk', permanent: false },
+      { source: '/scanner', has: [{ type: 'query', key: 'strategy', value: '(?<filter>lekkung|breakout|ppbp)(?:,.*)?' }], destination: '/scan-desk?filter=:filter', permanent: false },
     ];
   },
   outputFileTracingIncludes: {

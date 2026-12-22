@@ -1,6 +1,6 @@
 // แปลงแถวดิบจากไฟล์สแกน → QsInputs ของ lib/quantScanner (ฟังก์ชันล้วน ไม่มี I/O)
 // ใช้ร่วมกัน 2 ที่ — อ่านทีละฟิลด์ ไม่ cast ทั้งไฟล์:
-//   /scanner : lib/quantScannerData.ts ส่งไฟล์เต็มจาก data/scans/ (ตอน build)
+//   /scanner : lib/scanPagesData.ts ส่งไฟล์เต็มจาก data/scans/ (ตอน build)
 //   /stock   : lib/stockStrategyPlanData.ts ส่งแถวของหุ้นตัวเดียวจาก data/generated/stock_strategy_inputs.json
 import { parseStock } from './rs7';
 import { parseRs7Events } from './rcEvents';
@@ -94,17 +94,19 @@ export interface QsReportCard {
 }
 
 // Report Card SEPA ยังวัดจากวันแรกที่ติดสแกน (ไม่ใช่จุดซื้อที่ pivot · มัธยฐานต่ำกว่า pivot 4.6%) → รอ refactor: วัด SEPA จากวันทะลุ pivot
-const RC_KEY: Partial<Record<StrategyKey, string>> = { sepa: 'sepa', kell: 'kell', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp' };
+/** กลยุทธ์ / สูตรที่มี Report Card · oneil = CAN SLIM */
+export type RcKey = StrategyKey | 'oneil';
+const RC_KEY: Partial<Record<RcKey, string>> = { sepa: 'sepa', kell: 'kell', oneil: 'oneil', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp' };
 
 /**
  * report_card.json scans[k].horizons["10"] + scan_range (SEPA / Kell / Breakout / Lekkung / PPBP)
  * report_card_events.json rs7.buy.all.d10 + rs7.buy.events (วันของจุดซื้อ ⭐ ที่มีผล D+10; RS-7 วัดเฉพาะวัน ⭐)
  * ไม่มีไฟล์ / ฟิลด์ → ไม่ใส่กลยุทธ์นั้น (หน้าแสดง "—")
  */
-export function reportCardsFromRaw(rc: unknown, ev: unknown): Partial<Record<StrategyKey, QsReportCard>> {
-  const out: Partial<Record<StrategyKey, QsReportCard>> = {};
+export function reportCardsFromRaw(rc: unknown, ev: unknown): Partial<Record<RcKey, QsReportCard>> {
+  const out: Partial<Record<RcKey, QsReportCard>> = {};
   const scans = isObj(rc) && isObj(rc.scans) ? rc.scans : {};
-  for (const [k, key] of Object.entries(RC_KEY) as [StrategyKey, string][]) {
+  for (const [k, key] of Object.entries(RC_KEY) as [RcKey, string][]) {
     const s = scans[key];
     const h = isObj(s) && isObj(s.horizons) && isObj(s.horizons['10']) ? s.horizons['10'] : null;
     const range = isObj(s) && isObj(s.scan_range) ? s.scan_range : null;

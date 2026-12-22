@@ -1,5 +1,5 @@
 // ผลสูตรคัดหุ้น (TradingView 5 สูตร + Lekkung Daytrade) ของหน้า /scanner — ฟังก์ชันล้วน: ไฟล์ดิบ → ข้อมูล + ตัวช่วยวาดกราฟ
-// รวมกับหุ้นจากกลยุทธ์ที่ lib/scannerStocks.ts
+// รวมกับหุ้นจากกลยุทธ์ที่ lib/scanPages.ts
 // tv_scans.json / tv_scans_history.json มาจาก data_engine tools/scanner/scan_tv_sets.py
 // สูตรที่ 6 (Lekkung Daytrade) ใช้ lekkung_daytrade.json เดิม ไม่ได้สแกนใหม่ · ใช้เฉพาะเมื่อเป็นวันเดียวกับ tv_scans
 import { isObj, num, rowsOf, str } from './quantScannerInputs';

@@ -58,7 +58,7 @@ const SCAN_ROUTE_MAP: Record<string, string> = {
   kell: '/kell',
   breakout: '/breakout',
   oneil: '/oneil',
-  ppbp: '/scanner',
+  ppbp: '/scan-desk?filter=ppbp',
 };
 
 /* ---------- small pieces ---------- */

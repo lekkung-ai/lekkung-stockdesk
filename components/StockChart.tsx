@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createChart, CandlestickSeries, LineSeries, HistogramSeries, ColorType, LineStyle, createSeriesMarkers } from 'lightweight-charts';
 import type { AutoscaleInfo, IChartApi, Time } from 'lightweight-charts';
 
-type Timeframe = '1M' | '3M' | '6M' | '1Y';
+export type Timeframe = '1M' | '3M' | '6M' | '1Y';
 
 interface OhlcvPoint {
   time: string;
@@ -20,7 +20,7 @@ export interface ChartPriceLine { price: number; color: string; title: string }
 
 const TF_LABELS: Timeframe[] = ['1M', '3M', '6M', '1Y'];
 
-function getStartDate(tf: Timeframe): string {
+export function getStartDate(tf: Timeframe): string {
   const d = new Date();
   if (tf === '1M') d.setMonth(d.getMonth() - 1);
   else if (tf === '3M') d.setMonth(d.getMonth() - 3);
@@ -160,13 +160,14 @@ function getPpbpTimes(data: OhlcvPoint[]): Set<string> {
   return times;
 }
 
-export default function StockChart({ ticker, height = 350, isPpbp = false, showEma10 = false, showSma50 = false, showSma150 = false, highlightDates, highlightColor = '#f59e0b', reentryDates, reentryColor = '#22c55e', stageMarker = false, stageMarkerColor = '#F472B6', defaultTimeframe = '6M', soft = false, priceLines, onStatus, roomy = false }: { ticker: string; height?: number; isPpbp?: boolean; showEma10?: boolean; showSma50?: boolean; showSma150?: boolean; highlightDates?: string[]; highlightColor?: string; reentryDates?: string[]; reentryColor?: string; stageMarker?: boolean; stageMarkerColor?: string; defaultTimeframe?: Timeframe; /** stock page: ask /api/chart for ?soft=1 (200 {noData} instead of a 404) */ soft?: boolean; /** เส้นระดับราคา (จุดเข้า / สูงสุด 52 สัปดาห์) · ช่วงแกน y ขยายให้เห็นเส้น */ priceLines?: ChartPriceLine[]; /** แจ้งผู้เรียกเมื่อโหลดเสร็จ / ไม่ได้ */ onStatus?: (s: ChartStatus) => void; /** ตัวหนังสือ ≥ 13px และปุ่มสูง 44px (/scanner) */ roomy?: boolean }) {
+export default function StockChart({ ticker, height = 350, isPpbp = false, showEma10 = false, showSma50 = false, showSma150 = false, highlightDates, highlightColor = '#f59e0b', reentryDates, reentryColor = '#22c55e', stageMarker = false, stageMarkerColor = '#F472B6', defaultTimeframe = '6M', soft = false, priceLines, onStatus, roomy = false, sinceDates, kind = 'candle', timeframe: controlled, tidyMarkers = false }: { ticker: string; height?: number; isPpbp?: boolean; showEma10?: boolean; showSma50?: boolean; showSma150?: boolean; highlightDates?: string[]; highlightColor?: string; reentryDates?: string[]; reentryColor?: string; stageMarker?: boolean; stageMarkerColor?: string; defaultTimeframe?: Timeframe; /** stock page: ask /api/chart for ?soft=1 (200 {noData} instead of a 404) */ soft?: boolean; /** เส้นระดับราคา (จุดเข้า / สูงสุด 52 สัปดาห์) · ช่วงแกน y ขยายให้เห็นเส้น */ priceLines?: ChartPriceLine[]; /** แจ้งผู้เรียกเมื่อโหลดเสร็จ / ไม่ได้ */ onStatus?: (s: ChartStatus, lastBar: string | null) => void; /** ตัวหนังสือ ≥ 13px และปุ่มสูง 44px (/scanner) */ roomy?: boolean; /** ลูกศรเทา "เริ่มเก็บ" = ติดตั้งแต่วันแรกที่เก็บข้อมูล */ sinceDates?: string[]; kind?: 'candle' | 'line'; /** ผู้เรียกคุมช่วงเวลาเอง → ซ่อนปุ่มช่วงเวลาในกราฟ */ timeframe?: Timeframe; /** ลูกศรของวันที่ไม่มีแท่ง → แท่งถัดไป · ข้อความใต้ลูกศรไม่ทับกัน (ที่ไม่พอ = เหลือแต่ลูกศร) */ tidyMarkers?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const [status, setStatus] = useState<ChartStatus>('loading');
   const [chartData, setChartData] = useState<OhlcvPoint[]>([]);
-  const [timeframe, setTimeframe] = useState<Timeframe>(defaultTimeframe);
-  const timeframeRef = useRef<Timeframe>(defaultTimeframe);
+  const [ownTimeframe, setTimeframe] = useState<Timeframe>(defaultTimeframe);
+  const timeframe = controlled ?? ownTimeframe;
+  const timeframeRef = useRef<Timeframe>(timeframe);
 
   // Sync ref so chart creation reads current timeframe without being a dep
   useEffect(() => { timeframeRef.current = timeframe; }, [timeframe]);
@@ -199,7 +200,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     return () => { cancelled = true; };
   }, [ticker, soft]);
 
-  useEffect(() => { onStatus?.(status); }, [status, onStatus]);
+  useEffect(() => { onStatus?.(status, chartData.at(-1)?.time ?? null); }, [status, onStatus, chartData]);
 
   // Create / recreate chart when data arrives
   useEffect(() => {
@@ -233,14 +234,16 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
       },
     });
 
-    const candles = chart.addSeries(CandlestickSeries, {
-      upColor: '#1D9E75',
-      downColor: '#E24B4A',
-      borderVisible: false,
-      wickUpColor: '#1D9E75',
-      wickDownColor: '#E24B4A',
-    });
-    candles.setData(chartData);
+    const candles = kind === 'line'
+      ? chart.addSeries(LineSeries, { color: '#e8eaed', lineWidth: 2, priceLineVisible: false })
+      : chart.addSeries(CandlestickSeries, {
+        upColor: '#1D9E75',
+        downColor: '#E24B4A',
+        borderVisible: false,
+        wickUpColor: '#1D9E75',
+        wickDownColor: '#E24B4A',
+      });
+    candles.setData(kind === 'line' ? chartData.map(d => ({ time: d.time, value: d.close })) : chartData);
     if (priceLines?.length) {
       for (const l of priceLines) candles.createPriceLine({ price: l.price, color: l.color, title: '', lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true });
       const levels = priceLines.map(l => l.price);
@@ -254,13 +257,19 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
 
     const hasHighlight = highlightDates && highlightDates.length;
     const hasReentry = reentryDates && reentryDates.length;
-    if (hasHighlight || hasReentry || stageRun) {
+    if (hasHighlight || hasReentry || sinceDates?.length || stageRun) {
       const validTimes = new Set(chartData.map(d => d.time));
+      // tidyMarkers: วันที่ไม่มีแท่ง (พักการซื้อขาย) → แท่งถัดไป
+      const snap = (dates: string[] | undefined) => (tidyMarkers ? dates?.map(d => (validTimes.has(d) ? d : chartData.find(x => x.time > d)?.time ?? d)) : dates);
       const firstSet = new Set(highlightDates || []);
       const allMarkers: { time: Time; position: 'belowBar'; shape: 'arrowUp'; color: string; text?: string }[] = [];
 
+      for (const d of snap(sinceDates) ?? []) {
+        if (validTimes.has(d)) allMarkers.push({ time: d as Time, position: 'belowBar', shape: 'arrowUp', color: '#9ca3af', text: 'เริ่มเก็บ' });
+      }
+
       if (highlightDates) {
-        highlightDates
+        snap(highlightDates)!
           .filter(d => validTimes.has(d))
           .forEach(d => {
             allMarkers.push({
@@ -274,7 +283,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
       }
 
       if (reentryDates) {
-        reentryDates
+        snap(reentryDates)!
           .filter(d => validTimes.has(d) && !firstSet.has(d))
           .forEach(d => {
             allMarkers.push({
@@ -298,7 +307,21 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
       }
 
       allMarkers.sort((a, b) => (a.time > b.time ? 1 : -1));
-      if (allMarkers.length) createSeriesMarkers(candles, allMarkers);
+      if (allMarkers.length) {
+        const plugin = createSeriesMarkers<Time>(candles, allMarkers);
+        if (tidyMarkers) {
+          const tidy = () => {
+            let left = Infinity;
+            plugin.setMarkers([...allMarkers].reverse().map(m => {
+              const x = chart.timeScale().timeToCoordinate(m.time), half = (m.text?.length ?? 0) * 4 + 4;
+              if (x == null || x + half > left) return { ...m, text: undefined };
+              left = x - half;
+              return m;
+            }).reverse());
+          };
+          chart.timeScale().subscribeVisibleLogicalRangeChange(tidy);
+        }
+      }
     }
 
     const ema10 = calcEMA(chartData, 10);
@@ -374,7 +397,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     ro.observe(containerRef.current);
 
     return () => { ro.disconnect(); chart.remove(); chartRef.current = null; };
-  }, [status, chartData, height, isPpbp, highlightDates, highlightColor, reentryDates, reentryColor, stageRun, stageMarkerColor, priceLines, roomy]);
+  }, [status, chartData, height, isPpbp, highlightDates, highlightColor, reentryDates, reentryColor, stageRun, stageMarkerColor, priceLines, roomy, sinceDates, kind, tidyMarkers]);
 
   // Update visible range when timeframe changes (chart already created)
   useEffect(() => {
@@ -443,7 +466,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
             </div>
           )}
         </div>
-        <div className="flex items-center gap-0.5">
+        {!controlled && <div className="flex items-center gap-0.5">
           {TF_LABELS.map(tf => (
             <button
               key={tf}
@@ -457,7 +480,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
               {tf}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
 
       <div className="relative" style={{ minHeight: height }}>

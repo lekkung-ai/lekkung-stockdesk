@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from './__fixtures__/lekkung_setups.json';
-import { buildSeen, pickSeen, splitSetups, type SeenInfo, type SeenRaw } from './firstSeen';
+import { buildSeen, currentRound, newFromHits, pickSeen, splitSetups, type SeenInfo, type SeenRaw } from './firstSeen';
+import { parseScanHits } from './historySummary/scanHits';
 import { buildDesk, LEKKUNG_ID } from './scanDesk';
 import { ANY, MULTI } from './scannerView';
 
@@ -44,40 +45,69 @@ describe('buildSeen', () => {
     daytrade: { tickers: [rec('AAA', [5, 6, 20, 29]), rec('EDGE', [4, 8, 14, 20, 26, 29])] },
     reportCard: { scans: { lekkung_growth: { scan_range: { first_date: '2026-06-24' } } } },
   }), desk(), DAY);
-  it('สูตร TradingView: รอบปัจจุบัน + ราคาจาก closes + จำนวนวันที่ติด', () => {
-    expect(s.efin.get('AAA')).toEqual({ date: CAL[20], price: 60, days: 10, kind: 'first' });
-    expect(s.efin.get('BBB')).toMatchObject({ date: CAL[25], days: 5, kind: 'again' });
+  it('สูตร TradingView: ทุกรอบ + ราคาจาก closes + จำนวนวันที่ติดในรอบ', () => {
+    expect(s.efin.get('AAA')).toEqual({ rounds: [{ date: CAL[20], price: 60, days: 10 }] });
+    expect(s.efin.get('BBB')).toEqual({ rounds: [{ date: CAL[0], price: null, days: 3 }, { date: CAL[25], price: 65, days: 5 }], since: true });
   });
-  it('ติดตั้งแต่วันแรกที่เก็บข้อมูล ≠ เจอครั้งแรก · ไม่มีราคา = null · เพิ่งติดวันนี้ = 1 วัน', () => {
-    expect(s.efin.get('CCC')).toEqual({ date: CAL[0], price: null, days: 30, kind: 'since' });
-    expect(s.efin.get('DDD')).toMatchObject({ date: DAY, days: 1, kind: 'first' });
+  it('ติดตั้งแต่วันแรกที่เก็บข้อมูล = since · ไม่มีราคา = null · เพิ่งติดวันนี้ = 1 วัน', () => {
+    expect(s.efin.get('CCC')).toEqual({ rounds: [{ date: CAL[0], price: null, days: 30 }], since: true });
+    expect(s.efin.get('DDD')?.rounds).toMatchObject([{ date: DAY, days: 1 }]);
+    expect(s.efin.get('DDD')?.since).toBeUndefined();
   });
   it('สูตรที่ดึงไม่สำเร็จไม่มีข้อมูล · ประวัติหาย / ผิดรูปไม่ throw', () => {
     expect(s.down).toBeUndefined();
-    for (const h of [null, 'x', { scans: { efin: 5 } }]) expect(buildSeen(raw({ formulas: h, lekkung: { tickers: [5, { ticker: 'A' }] } }), desk(h), DAY).efin.get('AAA')).toMatchObject({ date: DAY, kind: 'since' });
+    for (const h of [null, 'x', { scans: { efin: 5 } }]) expect(buildSeen(raw({ formulas: h, lekkung: { tickers: [5, { ticker: 'A' }] } }), desk(h), DAY).efin.get('AAA')).toMatchObject({ rounds: [{ date: DAY }], since: true });
     expect(buildSeen(raw(), null, null).sepa.size).toBe(0);
   });
   it('กลยุทธ์: วันเริ่มจาก setupStarts · หุ้นที่ไม่ติดแล้วไม่นับ', () => {
-    expect(s.lekkung.get('AAA')).toEqual({ date: CAL[20], price: 10, days: 3, kind: 'first' });
-    expect(s.lekkung.get('TWO')).toMatchObject({ date: CAL[28], price: 11, days: 2, kind: 'again' });
+    expect(s.lekkung.get('AAA')).toEqual({ rounds: [{ date: CAL[20], price: 10, days: 3 }] });
+    expect(s.lekkung.get('TWO')?.rounds).toEqual([{ date: CAL[2], price: 10, days: 1 }, { date: CAL[28], price: 11, days: 2 }]);
     expect(s.lekkung.get('OLD')).toBeUndefined();
-    expect(s.lekkung.get('PRE')).toEqual({ date: '2026-07-01', price: null, days: 2, kind: 'first', atLeast: true });
-    expect(s.lekkung.get('ST')?.kind).toBe('since');
+    expect(s.lekkung.get('PRE')).toEqual({ rounds: [{ date: '2026-07-01', price: null, days: 2 }], atLeast: true });
+    expect(s.lekkung.get('ST')?.since).toBe(true);
   });
   it('Lekkung Daytrade: กฎเดิม ห่างเกิน 7 วันปฏิทิน = เจอใหม่', () => {
-    expect(s[LEKKUNG_ID].get('AAA')).toMatchObject({ date: CAL[29], days: 1, kind: 'again' });
-    expect(s[LEKKUNG_ID].get('EDGE')).toMatchObject({ date: CAL[4], days: 6, kind: 'since' });
+    expect(currentRound(s[LEKKUNG_ID].get('AAA')!)).toMatchObject({ date: CAL[29], days: 1 });
+    expect(s[LEKKUNG_ID].get('EDGE')).toMatchObject({ rounds: [{ date: CAL[4], days: 6 }], since: true });
   });
 });
 
-it('pickSeen: สูตร → กลยุทธ์ → ตัวที่ติดมานานสุด', () => {
-  const i = (date: string): SeenInfo => ({ date, price: 1, days: 1, kind: 'first' });
-  const seen = { sepa: i('2026-12-10'), f1: i('2026-12-01'), f2: i('2026-12-20') };
-  const F = [{ id: 'f1', label: 'F1' }, { id: 'f2', label: 'F2' }];
-  const p = (formula: string | null, strategy: 'sepa' | 'rs7' | typeof ANY | null) => { const x = pickSeen(seen, { formula, strategy }, F); return x && [x.label, x.info?.date ?? null]; };
-  expect(p('f2', 'sepa')).toEqual(['F2', '2026-12-20']);
-  expect(p(null, 'sepa')).toEqual(['SEPA', '2026-12-10']);
-  expect(p(null, 'rs7')).toEqual(['RS-7', null]);
-  for (const f of [null, ANY, MULTI]) for (const k of [null, ANY] as const) expect(p(f, k)).toEqual(['F1', '2026-12-01']);
-  expect(pickSeen({}, { formula: null, strategy: null }, F)).toBeNull();
+describe('scan_hits.json (VCP / RS-7 / PPBP)', () => {
+  // จันทร์ 14 – จันทร์ 21 ธ.ค. · มี snapshot วันอาทิตย์และวันหยุดพิเศษ 16 ธ.ค. ที่ต้องตัดทิ้ง
+  const D = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-20', '2026-12-21'];
+  const H = parseScanHits({ scans: { vcp: { dates: D, hits: { A: [[0, 5], [1, 6]], B: [[5, 9], [6, 9]], C: [[3, 'x']] } }, bad: { dates: 'x' }, none: { dates: [] } } });
+  it('ตัดวันที่ไม่ใช่วันทำการ · ผิดรูป / ไม่มีวัน = ไม่มีสแกนนั้น', () => {
+    expect(Object.keys(H)).toEqual(['vcp']);
+    expect(H.vcp.dates).toEqual(D.filter(d => d !== '2026-12-20' && d !== '2026-12-16'));
+    expect(H.vcp.hits.get('B')).toEqual([{ date: '2026-12-21', price: 9 }]);
+    expect(H.vcp.hits.get('C')).toEqual([{ date: '2026-12-17', price: null }]);
+    for (const x of [null, [], 'x', { scans: 5 }]) expect(parseScanHits(x)).toEqual({});
+  });
+  const today = new Map([['A', 7], ['B', 10], ['N', 3]]), T = '2026-12-22';
+  const s = buildSeen(raw(), null, T, H, { vcp: today, rs7: today });
+  it('รวมผลวันนี้ · ติดตั้งแต่วันแรก = since · ไม่มีประวัติ = ไม่มี key', () => {
+    expect(s.vcp.get('A')).toEqual({ rounds: [{ date: D[0], price: 5, days: 3 }], since: true });
+    expect(s.vcp.get('B')).toEqual({ rounds: [{ date: '2026-12-21', price: 9, days: 2 }] });
+    expect(s.vcp.get('N')).toEqual({ rounds: [{ date: T, price: 3, days: 1 }] });
+    expect(s.rs7).toBeUndefined();
+  });
+  it('snapshot ของวันสแกนอยู่ในไฟล์แล้ว ไม่นับซ้ำ', () => {
+    expect(buildSeen(raw(), null, '2026-12-21', H, { vcp: today }).vcp.get('B')).toEqual({ rounds: [{ date: '2026-12-21', price: 10, days: 1 }] });
+  });
+  it('ใหม่วันนี้ = ไม่ติดวันก่อนหน้า · ไม่มีวันให้เทียบ = null', () => {
+    expect([...newFromHits(H.vcp, today, T)!]).toEqual(['A', 'N']);
+    expect(newFromHits(undefined, today, T)).toBeNull();
+    expect(newFromHits(H.vcp, today, D[0])).toBeNull();
+  });
+});
+
+it('pickSeen: ปุ่มที่เลือก → ตัวที่ติดต่อเนื่องมานานสุด', () => {
+  const i = (date: string): SeenInfo => ({ rounds: [{ date: '2026-11-01', price: 1, days: 1 }, { date, price: 1, days: 1 }] });
+  const seen = { sepa: i('2026-12-10'), kell: i('2026-12-01') }, keys = ['sepa', 'kell', 'rs7'];
+  const p = (sel: string) => { const x = pickSeen(seen, keys, sel)!; return [x.key, x.info && currentRound(x.info).date]; };
+  expect(p('sepa')).toEqual(['sepa', '2026-12-10']);
+  expect(p('rs7')).toEqual(['rs7', null]);
+  for (const k of [ANY, MULTI, 'oneil']) expect(p(k)).toEqual(['kell', '2026-12-01']);
+  expect(pickSeen({}, [], ANY)).toBeNull();
+  expect(pickSeen({}, ['rs7'], ANY)).toEqual({ key: 'rs7', info: null });
 });
