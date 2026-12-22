@@ -1,8 +1,386 @@
 {
-  "generated_at": "2026-12-22T09:46:05+07:00",
+  "generated_at": "2026-12-22T18:09:26+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "9ea54972-1d22-49e3-9758-7ddf82a588e0",
+      "title": "Non rate โดย KSS | บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) (CPF) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131490-non-rate-kss-cpf",
+      "tickers": [
+        "CPF"
+      ],
+      "symbolId": "273",
+      "broker": "KSS",
+      "rating": "Non rate",
+      "companyName": "บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน)",
+      "date": "2026-12-22T17:28:17+07:00",
+      "ts": 1797935297000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261222_CPF_QC.pdf"
+    },
+    {
+      "uuid": "391837b8-a781-4cee-a014-32f04b8eac7c",
+      "title": "BUY by GLOBLEX | GUNKUL ENGINEERING PUBLIC COMPANY LIMITED (GUNKUL) | Research as of 22 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131483-buy-globlex-gunkul",
+      "tickers": [
+        "GUNKUL"
+      ],
+      "symbolId": "13590",
+      "broker": "GLOBLEX",
+      "rating": "BUY",
+      "companyName": "GUNKUL ENGINEERING PUBLIC COMPANY LIMITED",
+      "date": "2026-12-22T15:47:04+07:00",
+      "ts": 1797929224000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/research_36836_1_20261222-GUNKUL_U_EN.pdf"
+    },
+    {
+      "uuid": "4107228a-95a8-4ce0-83c4-8dedccb31708",
+      "title": "BUY by ASP | BUMRUNGRAD HOSPITAL PUBLIC COMPANY LIMITED (BH) | Research as of 22 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131478-buy-asp-bh",
+      "tickers": [
+        "BH"
+      ],
+      "symbolId": "478",
+      "broker": "ASP",
+      "rating": "BUY",
+      "companyName": "BUMRUNGRAD HOSPITAL PUBLIC COMPANY LIMITED",
+      "date": "2026-12-22T15:32:53+07:00",
+      "ts": 1797928373000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BH261222.pdf"
+    },
+    {
+      "uuid": "c053ee1a-2875-4c3f-b2af-0ae336c83e8c",
+      "title": "BUY by ASP | CHAROEN POKPHAND FOODS PUBLIC COMPANY LIMITED (CPF) | Research as of 22 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131477-buy-asp-cpf",
+      "tickers": [
+        "CPF"
+      ],
+      "symbolId": "273",
+      "broker": "ASP",
+      "rating": "BUY",
+      "companyName": "CHAROEN POKPHAND FOODS PUBLIC COMPANY LIMITED",
+      "date": "2026-12-22T15:32:51+07:00",
+      "ts": 1797928371000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/CPF20261222.pdf"
+    },
+    {
+      "uuid": "9572f785-9fbf-487d-a765-a03acff1a1c5",
+      "title": "A- by TRIS | CH. KARNCHANG PUBLIC COMPANY LIMITED (CK) | Research as of 22 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131475-a--tris-ck",
+      "tickers": [
+        "CK"
+      ],
+      "symbolId": "1357",
+      "broker": "TRIS",
+      "rating": "A-",
+      "companyName": "CH. KARNCHANG PUBLIC COMPANY LIMITED",
+      "date": "2026-12-22T15:32:51+07:00",
+      "ts": 1797928371000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/CK22Dec26-e.pdf"
+    },
+    {
+      "uuid": "19979fb1-4b79-4790-b2e9-06a982dcbe96",
+      "title": "A- โดย TRIS | บริษัท ช.การช่าง จำกัด (มหาชน) (CK) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131476-a--tris-ck",
+      "tickers": [
+        "CK"
+      ],
+      "symbolId": "1357",
+      "broker": "TRIS",
+      "rating": "A-",
+      "companyName": "บริษัท ช.การช่าง จำกัด (มหาชน)",
+      "date": "2026-12-22T15:32:51+07:00",
+      "ts": 1797928371000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/CK22Dec26-t.pdf"
+    },
+    {
+      "uuid": "9f2c0595-dcc2-4e87-986c-999af2a90e49",
+      "title": "TRINITY | QUICK WIN AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131473-trinity-quick-win-afternoon-stock",
+      "tickers": [
+        "WHAUP"
+      ],
+      "symbolId": "81644",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN AFTERNOON Stock",
+      "date": "2026-12-22T15:32:50+07:00",
+      "ts": 1797928370000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/AFTERNOON-STOCK22DEC26-WHAUP.pdf"
+    },
+    {
+      "uuid": "c6e3c605-77ec-451f-b547-f1a72343eb82",
+      "title": "TRINITY | Block Trade AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131474-trinity-block-trade-afternoon-stock",
+      "tickers": [
+        "PSL"
+      ],
+      "symbolId": "986",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade AFTERNOON Stock",
+      "date": "2026-12-22T15:28:13+07:00",
+      "ts": 1797928093000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Afternoon-22DEC26-PSL.pdf"
+    },
+    {
+      "uuid": "9727d749-4408-41a7-8da6-f497bb840a41",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131468-lhs--trading-ideas",
+      "tickers": [
+        "BEM",
+        "GLOBAL"
+      ],
+      "symbolId": "77582,10459",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-22T15:10:43+07:00",
+      "ts": 1797927043000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Trading-Ideas-20261222.pdf"
+    },
+    {
+      "uuid": "dd2bb868-d18c-44e4-a770-dac50b19509a",
+      "title": "BBB โดย TRIS | บริษัท สยามแก๊ส แอนด์ ปิโตรเคมีคัลส์ จำกัด (มหาชน) (SGP) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131465-bbb-tris-sgp",
+      "tickers": [
+        "SGP"
+      ],
+      "symbolId": "10210",
+      "broker": "TRIS",
+      "rating": "BBB",
+      "companyName": "บริษัท สยามแก๊ส แอนด์ ปิโตรเคมีคัลส์ จำกัด (มหาชน)",
+      "date": "2026-12-22T15:08:54+07:00",
+      "ts": 1797926934000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/SGP22Dec26-e.pdf"
+    },
+    {
+      "uuid": "370edb17-fc8a-48fc-976a-7bb57c5759c1",
+      "title": "Non rate by KSS | CHAROEN POKPHAND FOODS PUBLIC COMPANY LIMITED (CPF) | Research as of 22 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131463-non-rate-kss-cpf",
+      "tickers": [
+        "CPF"
+      ],
+      "symbolId": "273",
+      "broker": "KSS",
+      "rating": "Non rate",
+      "companyName": "CHAROEN POKPHAND FOODS PUBLIC COMPANY LIMITED",
+      "date": "2026-12-22T15:08:53+07:00",
+      "ts": 1797926933000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261222_CPF_QC-(E).pdf"
+    },
+    {
+      "uuid": "219dba83-3e49-4175-bec2-577ac60c8966",
+      "title": "BUY by KSS | WHA CORPORATION PUBLIC COMPANY LIMITED (WHA) | Research as of 22 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131462-buy-kss-wha",
+      "tickers": [
+        "WHA"
+      ],
+      "symbolId": "17351",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "WHA CORPORATION PUBLIC COMPANY LIMITED",
+      "date": "2026-12-22T15:08:53+07:00",
+      "ts": 1797926933000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261222_WHA_CU-(Reinitial)-(E).pdf"
+    },
+    {
+      "uuid": "b75c764c-677e-4a0c-90f3-70ebaebbdaf1",
+      "title": "BBB by TRIS | SIAMGAS AND PETROCHEMICALS PUBLIC COMPANY LIMITED (SGP) | Research as of 22 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131464-bbb-tris-sgp",
+      "tickers": [
+        "SGP"
+      ],
+      "symbolId": "10210",
+      "broker": "TRIS",
+      "rating": "BBB",
+      "companyName": "SIAMGAS AND PETROCHEMICALS PUBLIC COMPANY LIMITED",
+      "date": "2026-12-22T15:08:53+07:00",
+      "ts": 1797926933000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/SGP22Dec26-e.pdf"
+    },
+    {
+      "uuid": "7f9908d9-75e4-401c-bb8f-8d05468002d5",
+      "title": "BUY โดย KSS | บริษัท ดับบลิวเอชเอ คอร์ปอเรชั่น จำกัด (มหาชน) (WHA) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131461-buy-kss-wha",
+      "tickers": [
+        "WHA"
+      ],
+      "symbolId": "17351",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท ดับบลิวเอชเอ คอร์ปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-12-22T14:49:36+07:00",
+      "ts": 1797925776000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261222_WHA_CU-(Reinitial).pdf"
+    },
+    {
+      "uuid": "14801dae-c55f-443d-a316-1ef7c9ae3468",
+      "title": "TRADING (Maintain) โดย YUANTA | บริษัทเดลต้า อีเลคโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน) (DELTA) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131459-trading-maintain-yuanta-delta",
+      "tickers": [
+        "DELTA"
+      ],
+      "symbolId": "1353",
+      "broker": "YUANTA",
+      "rating": "TRADING (Maintain)",
+      "companyName": "บริษัทเดลต้า อีเลคโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน)",
+      "date": "2026-12-22T14:49:35+07:00",
+      "ts": 1797925775000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/DELTA_Company-Update_221226.pdf"
+    },
+    {
+      "uuid": "27e4f71e-0aa8-4696-8eab-f46f62f43de1",
+      "title": "BUY โดย BEYOND | บริษัทเดลต้า อีเลคโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน) (DELTA) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131431-buy-beyond-delta",
+      "tickers": [
+        "DELTA"
+      ],
+      "symbolId": "1353",
+      "broker": "BEYOND",
+      "rating": "BUY",
+      "companyName": "บริษัทเดลต้า อีเลคโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน)",
+      "date": "2026-12-22T11:21:34+07:00",
+      "ts": 1797913294000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/DELTA-20261222-Company-update.pdf"
+    },
+    {
+      "uuid": "3347eed8-a897-4c13-b479-d00797b873f9",
+      "title": "Top Pick โดย SBITO | บริษัท โกลบอล เพาเวอร์ ซินเนอร์ยี่ จำกัด (มหาชน) (GPSC) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131426-top-pick-sbito-gpsc",
+      "tickers": [
+        "GPSC"
+      ],
+      "symbolId": "51704",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัท โกลบอล เพาเวอร์ ซินเนอร์ยี่ จำกัด (มหาชน)",
+      "date": "2026-12-22T11:05:54+07:00",
+      "ts": 1797912354000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-221269--GPSC.pdf"
+    },
+    {
+      "uuid": "49ef5811-516a-4bcc-b79f-4a4e55e4540c",
+      "title": "BUY โดย LHS | บริษัท โรงแรมเซ็นทรัลพลาซา จำกัด (มหาชน) (CENTEL) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131422-buy-lhs-centel",
+      "tickers": [
+        "CENTEL"
+      ],
+      "symbolId": "506",
+      "broker": "LHS",
+      "rating": "BUY",
+      "companyName": "บริษัท โรงแรมเซ็นทรัลพลาซา จำกัด (มหาชน)",
+      "date": "2026-12-22T11:02:38+07:00",
+      "ts": 1797912158000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Company_Focus_CENTEL_20261222.pdf"
+    },
+    {
+      "uuid": "4b1e5841-9239-4a66-af47-6829248d8a11",
+      "title": "BUY โดย LHS | บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) (CPF) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131421-buy-lhs-cpf",
+      "tickers": [
+        "CPF"
+      ],
+      "symbolId": "273",
+      "broker": "LHS",
+      "rating": "BUY",
+      "companyName": "บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน)",
+      "date": "2026-12-22T11:02:37+07:00",
+      "ts": 1797912157000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Company_Focus_CENTEL_20261222.pdf"
+    },
+    {
+      "uuid": "c2306725-9c7a-4299-a2e8-caf72ac2c42b",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131404-trinity-technical---quick-win",
+      "tickers": [
+        "GST",
+        "SINGER"
+      ],
+      "symbolId": "1040,196",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-22T10:28:16+07:00",
+      "ts": 1797910096000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs22DEC26-GST;SINGER.pdf"
+    },
+    {
+      "uuid": "affc5faf-e86f-4717-8275-00761f47d687",
+      "title": "BUY โดย PST | บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) (CPF) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131399-buy-pst-cpf",
+      "tickers": [
+        "CPF"
+      ],
+      "symbolId": "273",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน)",
+      "date": "2026-12-22T10:24:49+07:00",
+      "ts": 1797909889000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/CPF122226_t.pdf"
+    },
+    {
+      "uuid": "22eb49e1-5601-41fb-9a82-696e16cbd87f",
+      "title": "BUY โดย PST | ธนาคารเกียรตินาคินภัทร จำกัด (มหาชน) (KKP) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131400-buy-pst-kkp",
+      "tickers": [
+        "KKP"
+      ],
+      "symbolId": "327",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "ธนาคารเกียรตินาคินภัทร จำกัด (มหาชน)",
+      "date": "2026-12-22T10:24:49+07:00",
+      "ts": 1797909889000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/KKP122226_t.pdf"
+    },
+    {
+      "uuid": "acad76e3-fc9a-47e8-9f44-8f640e412164",
+      "title": "BUY โดย PST | บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน) (ADVANC) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131398-buy-pst-advanc",
+      "tickers": [
+        "ADVANC"
+      ],
+      "symbolId": "743",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน)",
+      "date": "2026-12-22T10:24:48+07:00",
+      "ts": 1797909888000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/ADVANC122226_t.pdf"
+    },
+    {
+      "uuid": "fee4d172-e78f-4f73-a6c5-0528a5a30d3a",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131385-trinity-block-trade--moring-stock",
+      "tickers": [
+        "BBL",
+        "KTB"
+      ],
+      "symbolId": "1,422",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-12-22T09:47:46+07:00",
+      "ts": 1797907666000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-22DEC26;KTB,BBL.pdf"
+    },
+    {
+      "uuid": "148a9dd1-d32f-4d6c-96d2-85afecbb7f17",
+      "title": "BUY โดย PI | บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน) (ADVANC) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131381-buy-pi-advanc",
+      "tickers": [
+        "ADVANC"
+      ],
+      "symbolId": "743",
+      "broker": "PI",
+      "rating": "BUY",
+      "companyName": "บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน)",
+      "date": "2026-12-22T09:30:50+07:00",
+      "ts": 1797906650000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/ADVANC-261222.pdf"
+    },
     {
       "uuid": "acc164ac-ea7e-428e-96ba-8a9c4e3014fe",
       "title": "BUY by ASP | ADVANCED INFO SERVICE PUBLIC COMPANY LIMITED (ADVANC) | Research as of 21 December 2026",
