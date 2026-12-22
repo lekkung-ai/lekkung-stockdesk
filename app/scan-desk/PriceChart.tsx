@@ -52,7 +52,7 @@ export default function PriceChart({ stock, dates }: { stock: DeskStock; dates: 
               {high52 != null && <path d={`M0 ${y(high52).toFixed(1)}H1000`} stroke="rgba(255,255,255,0.4)" strokeDasharray="5 5" {...line} />}
               <path d={linePath(e, x, y)} stroke={EMA_COLOR} strokeWidth={1.8} {...line} />
               <path d={linePath(p, x, y)} stroke={PRICE_COLOR} strokeWidth={2.4} strokeLinejoin="round" {...line} />
-              <path d={stock.efinDays.filter(i => i >= off).map(i => `M${x(i - off).toFixed(1)} 364V376`).join('')} stroke={EFIN_COLOR} strokeWidth={4} data-testid="desk-efin-days" {...line} />
+              <path d={stock.efinDays.filter(i => i >= off).map(i => `M${x(i - off).toFixed(1)} 364V376`).join('')} stroke={EFIN_COLOR} strokeWidth={Math.min(8, (992 / Math.max(1, n - 1)) * 0.6)} fill="none" data-testid="desk-efin-days" />
               {hoverText && <path d={`M${x(hover!).toFixed(1)} 0V356`} stroke="rgba(255,255,255,0.5)" {...line} />}
             </svg>
             {high52 != null && (
