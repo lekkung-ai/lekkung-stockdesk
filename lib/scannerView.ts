@@ -7,7 +7,8 @@ import type { ScannerStock } from './scannerStocks';
 
 export type TabKey = QsTab | 'all';
 export const TAB_KEYS: TabKey[] = ['today', 'near', 'watch', 'all'];
-/** ปุ่ม "ติด 2 สูตรขึ้นไป" */
+/** ปุ่ม "ทั้งหมด" ของแถวสูตร = ติดอย่างน้อย 1 สูตร · ปุ่ม "ติด 2 สูตรขึ้นไป" */
+export const ANY = 'any';
 export const MULTI = 'multi';
 
 export interface ScannerView {
@@ -16,25 +17,25 @@ export interface ScannerView {
   strategies: ReadonlySet<StrategyKey>;
   /** ต้องผ่านทุกตัว (มาจาก ?need= ของหน้าอื่น) */
   need: StrategyKey[];
-  /** id ของสูตรคัดหุ้น หรือ MULTI */
-  formulas: ReadonlySet<string>;
+  /** ปุ่มแถวสูตรที่เลือก (ได้ทีละปุ่ม): id ของสูตร / ANY / MULTI */
+  formula: string | null;
   mine: boolean;
   minAdtv: number;
   /** ว่าง = ทุก Stage */
   stages: ReadonlySet<string>;
   subsector: string | null;
   ticker: string | null;
-  /** แท็บ / Stage ก่อนกดปุ่มสูตร — คืนค่าเมื่อยกเลิกปุ่มสูตรทั้งหมด */
+  /** แท็บ / Stage ก่อนกดปุ่มสูตร — คืนค่าเมื่อเลิกเลือกสูตร */
   before: { tab: TabKey; stages: ReadonlySet<string> } | null;
 }
 
 const NONE: ReadonlySet<never> = new Set();
-const hasFormula = (r: ScannerStock, f: string) => (f === MULTI ? r.scans.length > 1 : r.scans.includes(f));
+const hasFormula = (r: ScannerStock, f: string) => (f === ANY ? r.scans.length > 0 : f === MULTI ? r.scans.length > 1 : r.scans.includes(f));
 
 /** หุ้นที่ผ่านทุกตัวกรอง ยกเว้นแท็บ */
 export function filterStocks(rows: ScannerStock[], v: ScannerView, saved: ReadonlySet<string>): ScannerStock[] {
   return filterRows(rows, { minAdtv: v.minAdtv, stages: v.stages, strategies: v.strategies, need: new Set(v.need), subsector: v.subsector })
-    .filter(r => (v.formulas.size === 0 || [...v.formulas].some(f => hasFormula(r, f))) && (!v.mine || saved.has(r.ticker)));
+    .filter(r => (v.formula == null || hasFormula(r, v.formula)) && (!v.mine || saved.has(r.ticker)));
 }
 
 export const inTab = (r: ScannerStock, tab: TabKey) => tab === 'all' || r.tab === tab;
@@ -52,27 +53,29 @@ export function strategyCount(rows: ScannerStock[], v: ScannerView, key: Strateg
 
 /** ปุ่มสูตรพาไปแท็บ "ทั้งหมด" + ทุก Stage จึงไม่นับตามแท็บ / Stage */
 export function formulaCount(rows: ScannerStock[], v: ScannerView, id: string, saved: ReadonlySet<string>): number {
-  return filterStocks(rows, { ...v, formulas: new Set([id]), stages: NONE }, saved).length;
+  return filterStocks(rows, { ...v, formula: id, stages: NONE }, saved).length;
 }
 
 const toggled = <T,>(s: ReadonlySet<T>, x: T): Set<T> => { const n = new Set(s); if (!n.delete(x)) n.add(x); return n; };
 export const toggleStrategy = (v: ScannerView, k: StrategyKey): ScannerView => ({ ...v, strategies: toggled(v.strategies, k) });
 export const toggleStage = (v: ScannerView, s: string): ScannerView => ({ ...v, stages: toggled(v.stages, s) });
 
-/** กดปุ่มสูตร → แท็บ "ทั้งหมด" + ทุก Stage · ยกเลิกปุ่มสูตรทั้งหมด → แท็บ / Stage ก่อนหน้า */
+/**
+ * กดปุ่มสูตร → เลือกปุ่มนั้นปุ่มเดียว ไปแท็บ "ทั้งหมด" + ทุก Stage · กดปุ่มเดิมซ้ำ = เลิกเลือก
+ * แท็บ / Stage ที่จะคืน = ค่าก่อนเลือกปุ่มแรก แม้สลับปุ่มมาหลายครั้ง
+ */
 export function toggleFormula(v: ScannerView, id: string): ScannerView {
-  const formulas = toggled(v.formulas, id);
-  if (formulas.size === 0) return clearFormulas(v);
-  if (v.formulas.size > 0) return { ...v, formulas };
-  return { ...v, formulas, before: { tab: v.tab, stages: v.stages }, tab: 'all', stages: NONE };
+  if (v.formula === id) return clearFormula(v);
+  const before = v.formula == null ? { tab: v.tab, stages: v.stages } : v.before;
+  return { ...v, formula: id, before, tab: 'all', stages: NONE };
 }
 
-export function clearFormulas(v: ScannerView): ScannerView {
-  if (v.formulas.size === 0) return v;
-  return { ...v, formulas: NONE, before: null, ...(v.before ?? { tab: 'all', stages: new Set(QS_DEFAULT_STAGES) }) };
+export function clearFormula(v: ScannerView): ScannerView {
+  if (v.formula == null) return v;
+  return { ...v, formula: null, before: null, ...(v.before ?? { tab: 'all', stages: new Set(QS_DEFAULT_STAGES) }) };
 }
 
-export const clearButtons = (v: ScannerView): ScannerView => ({ ...clearFormulas(v), strategies: NONE, mine: false });
+export const clearButtons = (v: ScannerView): ScannerView => ({ ...clearFormula(v), strategies: NONE, mine: false });
 
 /** แท็บแรกที่มีหุ้น (เข้าวันนี้ → ใกล้ → เฝ้าดู → ทั้งหมด) */
 export function firstTab(rows: ScannerStock[]): TabKey {
@@ -84,17 +87,18 @@ type Params = { get(name: string): string | null };
 
 export function viewFromUrl(sp: Params, rows: ScannerStock[], formulaIds: string[], saved: ReadonlySet<string>): ScannerView {
   const list = (name: string) => (sp.get(name) ?? '').split(',');
-  const filter = list('filter');   // ?filter= ใช้ชื่อเดียวกับ /scan-desk เดิม: id สูตร · multi · saved
-  const formulas = new Set([...formulaIds, MULTI].filter(f => filter.includes(f)));
+  const filter = list('filter');   // ?filter= ใช้ชื่อเดียวกับ /scan-desk เดิม: id สูตร · any · multi · saved
+  const known = [...formulaIds, ANY, MULTI];
+  const formula = filter.find(f => known.includes(f)) ?? null;   // ลิงก์เก่าที่มีหลายสูตร = ใช้ตัวแรก
   const stageRaw = sp.get('stage'), tabRaw = TAB_KEYS.find(t => t === sp.get('tab'));
   const ticker = sp.get('ticker')?.toUpperCase() ?? null;
   const sub = sp.get('sub');
   const v: ScannerView = {
     tab: tabRaw ?? 'all', view: sp.get('view') === 'wall' ? 'wall' : 'desk',
     strategies: new Set(STRATEGY_ORDER.filter(k => list('strategy').includes(k))), need: parseNeed(sp.get('need')),
-    formulas, mine: filter.includes('saved'),
+    formula, mine: filter.includes('saved'),
     minAdtv: parseAdtv(sp.get('adtv'), DEFAULT_MIN_ADTV_MB),
-    stages: stageRaw == null && formulas.size > 0 ? NONE : parseStages(stageRaw),
+    stages: stageRaw == null && formula ? NONE : parseStages(stageRaw),
     subsector: sub && rows.some(r => r.subsector === sub) ? sub : null, ticker, before: null,
   };
   if (tabRaw) return v;
@@ -105,7 +109,7 @@ export function viewFromUrl(sp: Params, rows: ScannerStock[], formulaIds: string
     const wide: ScannerView = { ...v, stages: stageRaw == null ? NONE : v.stages, minAdtv: sp.get('adtv') == null && !inMinAdtv(target.adtv, v.minAdtv) ? 0 : v.minAdtv };
     if (filterStocks(rows, wide, saved).includes(target)) return wide;
   }
-  if (formulas.size > 0) return v;
+  if (formula) return v;
   return { ...v, tab: target && shown.includes(target) ? target.tab ?? 'all' : firstTab(shown) };
 }
 
@@ -115,7 +119,7 @@ export function viewToQuery(v: ScannerView): string {
   if (v.view === 'wall') q.set('view', 'wall');
   if (v.strategies.size) q.set('strategy', [...v.strategies].join(','));
   if (v.need.length) q.set('need', v.need.join(','));
-  const filter = [...v.formulas, ...(v.mine ? ['saved'] : [])];
+  const filter = [...(v.formula ? [v.formula] : []), ...(v.mine ? ['saved'] : [])];
   if (filter.length) q.set('filter', filter.join(','));
   if (v.minAdtv !== DEFAULT_MIN_ADTV_MB) q.set('adtv', String(v.minAdtv));
   const isDefault = v.stages.size === QS_DEFAULT_STAGES.length && QS_DEFAULT_STAGES.every(s => v.stages.has(s));
@@ -134,8 +138,7 @@ export function receiveQuery(written: string[], query: string): { navigated: boo
   return { navigated: i < 0, written: i < 0 ? [] : written.slice(i + 1) };
 }
 
-/** ป้าย NEW ของแถว: กรองสูตรอยู่ = ดูเฉพาะสูตรที่เลือก · นอกนั้น = เพิ่งติดสูตรใดก็ได้ */
-export function isNewFor(r: Pick<ScannerStock, 'newIn'>, formulas: ReadonlySet<string>): boolean {
-  const ids = [...formulas].filter(f => f !== MULTI);
-  return ids.length ? ids.some(f => r.newIn.includes(f)) : r.newIn.length > 0;
+/** ป้าย NEW ของแถว: เลือกสูตรใดสูตรหนึ่งอยู่ = ดูเฉพาะสูตรนั้น · นอกนั้น = เพิ่งติดสูตรใดก็ได้ */
+export function isNewFor(r: Pick<ScannerStock, 'newIn'>, formula: string | null): boolean {
+  return formula && formula !== ANY && formula !== MULTI ? r.newIn.includes(formula) : r.newIn.length > 0;
 }

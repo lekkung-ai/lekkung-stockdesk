@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildRows, type QsInputs } from './quantScanner';
 import { buildDesk } from './scanDesk';
 import { mergeStocks, type ScannerRaw } from './scannerStocks';
-import { clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyCount, toggleFormula, toggleStrategy, viewFromUrl, viewToQuery } from './scannerView';
+import { ANY, clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyCount, toggleFormula, toggleStrategy, viewFromUrl, viewToQuery } from './scannerView';
 
 const DATES = Array.from({ length: 40 }, (_, i) => new Date(Date.UTC(2026, 9, 29 + i)).toISOString().slice(0, 10));
 const DAY = DATES[39];
@@ -67,9 +67,25 @@ describe('ปุ่มสูตรคัดหุ้น', () => {
     expect([v1.tab, v1.stages.size]).toEqual(['all', 0]);
     expect(names(v1)).toHaveLength(formulaCount(rows, v0, IDS[0], NO));
     const v2 = toggleFormula(v1, IDS[1]);
-    const back = toggleFormula(toggleFormula(v2, IDS[0]), IDS[1]);
-    expect(viewToQuery(back)).toBe(viewToQuery(v0));
+    expect([v2.formula, v2.tab, v2.stages.size]).toEqual([IDS[1], 'all', 0]);
+    expect(names(v2)).toEqual(['NEAR']);
+    // เปลี่ยนแท็บ / Stage ระหว่างเลือกสูตร แล้วสลับ = เห็นครบตามเลข · เลิกเลือก = ค่าก่อนปุ่มแรก
+    const moved = { ...v2, tab: 'near' as const, stages: new Set(['Bull']) };
+    const v3 = toggleFormula(moved, IDS[0]);
+    expect(names(v3)).toHaveLength(formulaCount(rows, moved, IDS[0], NO));
+    expect(viewToQuery(toggleFormula(v3, IDS[0]))).toBe(viewToQuery(v0));
     expect(viewToQuery(clearButtons(toggleStrategy(v2, 'sepa')))).toBe(viewToQuery(v0));
+  });
+  it('ปุ่ม "ทั้งหมด" = ติดอย่างน้อย 1 สูตรและผ่าน ADTV', () => {
+    const v = toggleFormula(open(''), ANY);
+    expect(names(v)).toEqual(['NEAR', 'EFBEAR', 'PENNY']);
+    expect(formulaCount(rows, open('adtv=0'), ANY, NO)).toBe(4);
+    expect(viewToQuery(v)).toContain('filter=any');
+  });
+  it('ลิงก์เก่าที่มีหลายสูตร = ใช้ตัวแรกที่รู้จัก', () => {
+    expect(open('filter=zzz,th_52w_high,th_efin_formula').formula).toBe(IDS[1]);
+    expect(open('filter=saved,multi').formula).toBe(MULTI);
+    expect(open('').formula).toBeNull();
   });
   it('เลือกทั้ง 2 กลุ่ม = ต้องติดทั้งคู่', () => expect(names(toggleStrategy(toggleFormula(open(''), IDS[0]), 'sepa'))).toEqual(['NEAR']));
 });
@@ -103,7 +119,7 @@ describe('แท็บและ URL', () => {
 
 it('ป้าย NEW: กรองสูตรอยู่ = เฉพาะสูตรที่เลือก', () => {
   const r = { newIn: [IDS[1]] };
-  expect([isNewFor(r, NO), isNewFor(r, new Set([IDS[1]])), isNewFor(r, new Set([IDS[0]])), isNewFor(r, new Set([MULTI]))]).toEqual([true, true, false, true]);
+  expect([isNewFor(r, null), isNewFor(r, IDS[1]), isNewFor(r, IDS[0]), isNewFor(r, MULTI), isNewFor(r, ANY)]).toEqual([true, true, false, true, true]);
 });
 
 describe('receiveQuery', () => {
@@ -119,7 +135,7 @@ describe('receiveQuery', () => {
 
 describe('เลขบนปุ่ม = จำนวนที่เห็นหลังกด', () => {
   const STRATEGIES = ['sepa', 'kell', 'rs7', 'breakout', 'lekkung', 'ppbp'] as const;
-  const FORMULAS = [...IDS, MULTI];
+  const FORMULAS = [ANY, ...IDS, MULTI];
   const SAVED = new Set(['NEAR', 'GRAY', 'PENNY']);
   const starts = ['', 'tab=near', 'tab=watch&adtv=0', 'tab=all&stage=all', 'sub=Banking', 'filter=saved', 'need=sepa&adtv=0'];
   const shown = (v: ReturnType<typeof open>) => filterStocks(rows, v, SAVED).filter(r => inTab(r, v.tab)).length;

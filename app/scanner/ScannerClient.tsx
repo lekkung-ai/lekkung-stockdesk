@@ -20,7 +20,7 @@ import { extent, fmt, linePath, miniChart, signed } from '@/lib/scanDesk';
 import { ALL_STAGES } from '@/lib/scannerQuery';
 import type { ScannerStock } from '@/lib/scannerStocks';
 import {
-  clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyCount, toggleFormula, toggleStage, toggleStrategy,
+  ANY, clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyCount, toggleFormula, toggleStage, toggleStrategy,
   viewFromUrl, viewToQuery, type ScannerView, type TabKey,
 } from '@/lib/scannerView';
 import { useLivePrices } from '@/lib/useLivePrices';
@@ -107,7 +107,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
   const setChg = setNow && setPrev ? (setNow / setPrev - 1) * 100 : null;
   const failed = (formula?.scans ?? []).filter(s => !s.ok);
   const dateMismatch = formula && data.scanDate && formula.tradeDate !== data.scanDate;
-  const picked = v.strategies.size + v.formulas.size + (v.mine ? 1 : 0);
+  const picked = v.strategies.size + (v.formula ? 1 : 0) + (v.mine ? 1 : 0);
   const formulaOnly = v.tab === 'all' ? list.filter(r => r.tab == null).length : 0;
 
   const csv = () => exportToCSV(list.map(r => ({
@@ -141,17 +141,17 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
         })}
       </ChipGroup>
       <ChipGroup label="สูตรคัดหุ้น" hint="รายชื่อน่าดู ไม่มีจุดเข้า" testId="qs-formula">
-        {formula ? [...formula.scans, { id: MULTI, label: 'ติด 2 สูตรขึ้นไป', ok: true }].map(s => {
+        {formula ? [{ id: ANY, label: 'ทั้งหมด', ok: true }, ...formula.scans, { id: MULTI, label: 'ติด 2 สูตรขึ้นไป', ok: true }].map(s => {
           const n = s.ok ? formulaCount(rows, v, s.id, saved) : null;
           return (
-            <button key={s.id} type="button" aria-pressed={v.formulas.has(s.id)} onClick={() => update(toggleFormula(v, s.id))} disabled={!s.ok && !v.formulas.has(s.id)} data-key={s.id} className={pill(v.formulas.has(s.id), n === 0)}>
+            <button key={s.id} type="button" aria-pressed={v.formula === s.id} onClick={() => update(toggleFormula(v, s.id))} disabled={!s.ok && v.formula !== s.id} data-key={s.id} className={pill(v.formula === s.id, n === 0)}>
               {s.label} <span className={s.ok ? 'opacity-70' : 'text-amber-400'}>{n ?? 'ดึงไม่สำเร็จ'}</span>
             </button>
           );
         }) : <span className="flex min-h-11 items-center text-body text-amber-400" data-testid="qs-no-formula">ดึงไม่สำเร็จในรอบนี้ (ไม่ได้แปลว่าไม่มีหุ้นติด)</span>}
       </ChipGroup>
       <p className="text-label text-meta" data-testid="qs-chip-note">
-        เลขบนปุ่ม = จำนวนหุ้นที่จะเห็นเมื่อกด · เลือกทั้ง 2 แถว = ต้องติดทั้งคู่
+        กลยุทธ์เลือกได้หลายปุ่ม · สูตรเลือกได้ทีละปุ่ม · เลือกทั้ง 2 แถว = ต้องติดทั้งคู่
       </p>
     </div>
   );
@@ -347,7 +347,7 @@ function StockList({ list, cur, v, saved, live, empty, onPick, head }: ListProps
         <span data-testid="qs-count">{head}</span><span className="hidden @6xl:block">แนวโน้ม</span><span className="text-right">ราคา</span><span className="text-right">RS</span>
       </div>
       <div ref={box} onKeyDown={onKey} className="relative min-h-0 flex-1 overflow-y-auto">
-        {list.map(r => <Row key={r.ticker} r={r} on={r === cur} isNew={isNewFor(r, v.formulas)} saved={saved.has(r.ticker)} live={live(r)} onPick={onPick} />)}
+        {list.map(r => <Row key={r.ticker} r={r} on={r === cur} isNew={isNewFor(r, v.formula)} saved={saved.has(r.ticker)} live={live(r)} onPick={onPick} />)}
         {!list.length && <p className="px-4 py-7 text-center text-body text-meta" data-testid="qs-empty">{empty}</p>}
       </div>
     </section>
@@ -409,7 +409,7 @@ function Wall({ list, v, saved, live, empty, onOpen }: ListProps & { onOpen: (t:
                 <button key={r.ticker} type="button" onClick={() => onOpen(r.ticker)} data-card={r.ticker}
                   className={`flex min-w-0 flex-col gap-2 rounded-xl border-2 bg-[#13161e] px-4 py-3 text-left transition-colors ${saved.has(r.ticker) ? 'border-[#8e90ff]' : 'border-transparent hover:border-white/15'}`}>
                   <span className="flex w-full items-baseline justify-between gap-2">
-                    <span className="flex min-w-0 items-baseline gap-2"><strong className="text-section font-bold text-white">{r.ticker}</strong>{isNewFor(r, v.formulas) && <New />}</span>
+                    <span className="flex min-w-0 items-baseline gap-2"><strong className="text-section font-bold text-white">{r.ticker}</strong>{isNewFor(r, v.formula) && <New />}</span>
                     <span className="whitespace-nowrap text-body"><b className={l.faded ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}>{fmt(l.price)}</b> <span className={upDown(l.chg)}>{signed(l.chg)}</span></span>
                   </span>
                   <MiniChart r={r} />
