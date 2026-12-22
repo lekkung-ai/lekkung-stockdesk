@@ -308,7 +308,7 @@ export interface QsFilter {
   subsector: string | null;
 }
 
-export function filterRows<T extends QsRow>(rows: T[], f: QsFilter): T[] {
+export function filterRows<T extends Pick<QsRow, 'adtv' | 'stage' | 'chips' | 'subsector'>>(rows: T[], f: QsFilter): T[] {
   return rows.filter(r =>
     (r.adtv ?? 0) >= f.minAdtv
     && (f.stages.size === 0 || (r.stage != null && f.stages.has(r.stage)))

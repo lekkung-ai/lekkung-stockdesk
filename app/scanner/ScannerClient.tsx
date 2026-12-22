@@ -1,307 +1,401 @@
 'use client';
 
-// /scanner (Quant Scanner) — รวมผล 6 กลยุทธ์ · กติกาทั้งหมดอยู่ใน lib/quantScanner (หน้านี้แค่แสดง + ตัวกรอง)
-import { Fragment, useMemo, useState } from 'react';
+// /scanner (Quant Scanner) — โต๊ะคัดหุ้น: รายชื่อซ้าย + รายละเอียดขวา · กราฟรวม · มือถือทีละตัว
+// กติกากลยุทธ์อยู่ใน lib/quantScanner · รวมกับสูตรคัดหุ้นที่ lib/scannerStocks · แท็บ / ปุ่ม / URL ที่ lib/scannerView
+// "เก็บไว้ดู" = My Stocks เดิม (lib/myStocks) · ปุ่ม "ข้าม" ไปตัวถัดไปอย่างเดียว
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { tabFromParam } from '@/lib/tabParam';
-import { parseAdtv, parseNeed, parseStages } from '@/lib/scannerQuery';
-import type { QuantScannerData, QsReportCard } from '@/lib/quantScannerData';
-import {
-  filterRows, tabCounts, nearestText, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_ORDER, STRATEGY_LABEL, STRATEGY_HREF,
-  type ChipColor, type QsChip, type QsTab, type StrategyKey,
-} from '@/lib/quantScanner';
-import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
-import { useLivePrices } from '@/lib/useLivePrices';
-import { livePriceTitle } from '@/lib/priceSource';
-import { formatThaiDate } from '@/lib/utils';
-import StaleDataBanner from '@/components/StaleDataBanner';
+import { useSearchParams } from 'next/navigation';
+import FullWidthPage from '@/components/FullWidthPage';
 import MarketLightBar from '@/components/MarketLightBar';
-import TrendSparkline from '@/components/TrendSparkline';
-import ReportCardButton from '@/components/ReportCardButton';
-import { fmtRcRange, isSmallN, RS7_MEASURE_NOTE } from '@/lib/reportCardMeta';
-import StrategyPlanTable, { CHIP_CLS, StrategyChip } from '@/components/StrategyPlanTable';
-import { AddMyStockButton, ExportCSVButton, rsColor, stageCls } from '@/components/StrategyTable';
+import StaleDataBanner from '@/components/StaleDataBanner';
+import { CHIP_CLS } from '@/components/StrategyPlanTable';
+import { exportToCSV } from '@/components/StrategyTable';
+import { ADTV_URL_VALUES, adtvLabel } from '@/lib/liquidity';
+import { addMyStockSymbol, loadMyStockSymbols, toggleMyStockSymbol } from '@/lib/myStocks';
+import { livePriceTitle } from '@/lib/priceSource';
+import { nearestText, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_LABEL, STRATEGY_ORDER } from '@/lib/quantScanner';
+import type { QuantScannerData } from '@/lib/quantScannerData';
+import { extent, fmt, linePath, miniChart, signed } from '@/lib/scanDesk';
+import { ALL_STAGES } from '@/lib/scannerQuery';
+import type { ScannerStock } from '@/lib/scannerStocks';
+import {
+  clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, strategyCount, toggleFormula, toggleStage, toggleStrategy,
+  viewFromUrl, viewToQuery, type ScannerView, type TabKey,
+} from '@/lib/scannerView';
+import { useLivePrices } from '@/lib/useLivePrices';
+import { formatShortThaiDate } from '@/lib/utils';
+import { CARD, New, NO_ENTRY, StageBadge, StrategyChips, upDown, type LivePrice } from './parts';
+import { EMA_COLOR, PRICE_COLOR } from './PriceChart';
+import StockDetail from './StockDetail';
 
-const ADTV_OPTS = [0, 2, DEFAULT_MIN_ADTV_MB, 10].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b);
-const ALL_STAGES = ['S.Bull', 'Bull', 'Accumulation', 'Recovery', 'Warning', 'Distribution', 'Bear'];
-const TABS: { key: QsTab | 'all'; label: string; title: string }[] = [
-  { key: 'today', label: 'เข้าวันนี้', title: 'มีป้ายเขียวอย่างน้อย 1 กลยุทธ์' },
-  { key: 'near', label: 'ใกล้', title: 'ไม่มีป้ายเขียว แต่มีป้ายเหลือง' },
-  { key: 'watch', label: 'เฝ้าดู', title: 'มีแต่ป้ายเทา / น้ำเงิน' },
-  { key: 'all', label: 'ทั้งหมด', title: 'ทุกตัวที่ผ่านตัวกรอง' },
+const TABS: { key: TabKey; label: string; title: string; num: string }[] = [
+  { key: 'today', label: 'เข้าวันนี้', title: 'มีป้ายเขียวอย่างน้อย 1 กลยุทธ์', num: 'text-[#2fd3b3]' },
+  { key: 'near', label: 'ใกล้', title: 'ไม่มีป้ายเขียว แต่มีป้ายเหลือง', num: 'text-[#f0c04f]' },
+  { key: 'watch', label: 'เฝ้าดู', title: 'มีแต่ป้ายเทา / น้ำเงิน', num: '' },
+  { key: 'all', label: 'ทั้งหมด', title: 'ทุกตัวที่ผ่านตัวกรอง รวมหุ้นที่ติดเฉพาะสูตรคัดหุ้น', num: '' },
 ];
+const BTN = 'inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-3.5 text-body text-ink transition-colors hover:bg-white/5';
+const MAIN_BTN = 'min-h-11 rounded-lg bg-[#8e90ff] px-5 text-body font-semibold text-[#0d0f15] transition-colors hover:bg-[#a9abff]';
+const pill = (on: boolean) => `min-h-11 whitespace-nowrap rounded-full border px-3.5 text-body font-medium transition-colors ${on ? 'border-ink bg-ink text-[#0d0f15]' : 'border-white/20 text-white/85 hover:bg-white/5'}`;
+const thaiDate = (iso: string) => `${formatShortThaiDate(iso)} ${Number(iso.slice(0, 4)) + 543}`;
 
-const COLOR_RANK: Record<ChipColor, number> = { green: 0, yellow: 1, gray: 2, blue: 2 };
+const subscribeSaved = (cb: () => void) => {
+  window.addEventListener('mystocks-updated', cb);
+  window.addEventListener('storage', cb);
+  return () => { window.removeEventListener('mystocks-updated', cb); window.removeEventListener('storage', cb); };
+};
+function useSaved(): ReadonlySet<string> {
+  const key = useSyncExternalStore(subscribeSaved, () => loadMyStockSymbols().join(','), () => '');
+  return useMemo(() => new Set(key ? key.split(',') : []), [key]);
+}
 
-const fmt = (v: number | null | undefined, d = 2) => (v == null || !Number.isFinite(v) ? '—' : v.toFixed(d));
-const sgn = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(2)}`;
+export default function ScannerClient({ data }: { data: QuantScannerData }) {
+  const { rows, formula } = data;
+  const saved = useSaved();
+  // URL เป็นค่าเริ่มต้น แล้วเก็บใน state (useSearchParams มาช้ากว่าการกดลูกศรรัว ๆ) · เขียนกลับด้วย replaceState
+  const initial = useSearchParams();
+  const [v, setV] = useState<ScannerView>(() => viewFromUrl(initial, rows, (formula?.scans ?? []).map(s => s.id), saved));
+  const [panel, setPanel] = useState(false);
+  const update = (next: ScannerView) => {
+    setV(next);
+    window.history.replaceState(null, '', `/scanner?${viewToQuery(next)}`);
+  };
+  const pick = (ticker: string) => update({ ...v, ticker });
 
+  const filtered = useMemo(() => filterStocks(rows, v, saved), [rows, v, saved]);
+  const counts = countTabs(filtered);
+  const list = filtered.filter(r => inTab(r, v.tab));
+  const at = Math.max(0, list.findIndex(r => r.ticker === v.ticker));
+  const cur = list.at(at);
+  const step = (n: number) => { if (list.length) pick(list[(at + n + list.length) % list.length].ticker); };
 
-/** Report Card D+10 + "ช่วงที่วัด" + n เสมอ · n < 30 = ตัวอย่างน้อย · RS-7 บอกว่าวัดคนละแบบ (นับเฉพาะวัน ⭐) */
-function rcText(rc: QsReportCard | undefined) {
-  if (!rc) return <span className="text-white/30">—</span>;
-  const range = fmtRcRange(rc.from, rc.to);
+  const { priceMap, changePctMap, fetchDone, fetchedAt } = useLivePrices(useMemo(() => rows.map(r => r.ticker), [rows]));
+  const title = livePriceTitle(fetchedAt);
+  const live = (r: ScannerStock): LivePrice => {
+    const price = priceMap[r.ticker];
+    return price != null ? { price, chg: changePctMap[r.ticker] ?? r.chg, faded: false, title } : { price: r.price, chg: r.chg, faded: fetchDone, title };
+  };
+
+  const [setNow, setPrev] = [formula?.setClose.at(-1), formula?.setClose.at(-2)];
+  const setChg = setNow && setPrev ? (setNow / setPrev - 1) * 100 : null;
+  const failed = (formula?.scans ?? []).filter(s => !s.ok);
+  const dateMismatch = formula && data.scanDate && formula.tradeDate !== data.scanDate;
+  const picked = v.strategies.size + v.formulas.size + (v.mine ? 1 : 0);
+  const formulaOnly = v.tab === 'all' ? list.filter(r => r.tab == null).length : 0;
+
+  const csv = () => exportToCSV(list.map(r => ({
+    ticker: r.ticker, stage: r.stage, price: r.price, rs: r.rs, adtv_mb: r.adtv, tab: r.tab ?? 'formula_only',
+    strategies: r.chips.map(c => `${STRATEGY_LABEL[c.key]}:${c.status}`).join(' | '),
+    formulas: (formula?.scans ?? []).filter(s => r.scans.includes(s.id)).map(s => s.label).join(' | '),
+  })), 'quant_scanner.csv');
+
+  const empty: ReactNode = v.tab !== 'all' && filtered.length > 0
+    ? <>ไม่มีหุ้นในแท็บนี้ตามตัวกรอง<br /><button type="button" onClick={() => update({ ...v, tab: 'all' })} className={`${BTN} mt-3`}>ดูแท็บทั้งหมด {filtered.length} ตัว</button></>
+    : v.mine ? 'ไม่มีหุ้นใน My Stocks ที่ผ่านตัวกรองนี้' : 'ไม่มีหุ้นตามตัวกรองปัจจุบัน';
+
+  const save = cur && (
+    <button type="button" aria-pressed={saved.has(cur.ticker)} onClick={() => toggleMyStockSymbol(cur.ticker)} data-testid="qs-save"
+      title={saved.has(cur.ticker) ? 'อยู่ใน My Stocks แล้ว (กดเพื่อเอาออก)' : 'เพิ่มเข้า My Stocks'}
+      className={saved.has(cur.ticker) ? 'min-h-11 rounded-lg border border-[#8e90ff] bg-[#8e90ff]/15 px-4 text-body text-[#c9caff]' : BTN}>
+      {saved.has(cur.ticker) ? 'เก็บไว้แล้ว' : 'เก็บไว้ดู'}
+    </button>
+  );
+
+  const groups = (
+    <div className="space-y-1.5">
+      <ChipGroup label="กลยุทธ์" testId="qs-strategy">
+        {STRATEGY_ORDER.map(k => (
+          <button key={k} type="button" aria-pressed={v.strategies.has(k)} onClick={() => update(toggleStrategy(v, k))} data-key={k} className={pill(v.strategies.has(k))}>
+            {STRATEGY_LABEL[k]} <span className="opacity-70">{strategyCount(rows, v, k)}</span>
+          </button>
+        ))}
+      </ChipGroup>
+      <ChipGroup label="สูตรคัดหุ้น" testId="qs-formula">
+        {formula ? [...formula.scans, { id: MULTI, label: 'ติด 2 สูตรขึ้นไป', ok: true }].map(s => (
+          <button key={s.id} type="button" aria-pressed={v.formulas.has(s.id)} onClick={() => update(toggleFormula(v, s.id))} disabled={!s.ok && !v.formulas.has(s.id)} data-key={s.id} className={pill(v.formulas.has(s.id))}>
+            {s.label} <span className={s.ok ? 'opacity-70' : 'text-amber-400'}>{s.ok ? formulaCount(rows, v.minAdtv, s.id) : 'ดึงไม่สำเร็จ'}</span>
+          </button>
+        )) : <span className="flex min-h-11 items-center text-body text-amber-400" data-testid="qs-no-formula">ดึงไม่สำเร็จในรอบนี้ (ไม่ได้แปลว่าไม่มีหุ้นติด)</span>}
+      </ChipGroup>
+      <p className="text-label text-meta" data-testid="qs-chip-note">
+        เลขกลยุทธ์ = จำนวนในแท็บนี้ · เลขสูตร = ทุกตัวที่ติดสูตรและผ่าน ADTV กดแล้วแสดงทุกแท็บ ทุก Stage · เลือก 2 กลุ่ม = ต้องติดทั้งคู่
+      </p>
+    </div>
+  );
+
   return (
-    <span className="text-white/60" data-testid="qs-rc">
-      D+10 ชนะ <b className="text-white/85 tabular-nums">{fmt(rc.winPct, 0)}%</b>
-      {rc.avgPct != null && <> · เฉลี่ย <b className="text-white/85 tabular-nums">{sgn(rc.avgPct)}%</b></>}
-      <span className="block text-[12px] text-white/45 tabular-nums">
-        {range ? `${range} · ` : ''}n={rc.n.toLocaleString('en-US')}
-        {isSmallN(rc.n) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[#EF9F27]">ตัวอย่างน้อย</span>}
-      </span>
-      {rc.kind === 'event' && <span className="block text-[12px] text-[#e76624]/90">{RS7_MEASURE_NOTE}</span>}
-    </span>
+    <FullWidthPage className="space-y-2 tabular-nums md:!pt-4">
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h1 className="text-stat font-bold text-white md:text-stat-lg">Quant Scanner</h1>
+        <div className="text-label leading-snug text-meta">
+          <div data-testid="qs-date">ข้อมูลวันที่ {data.scanDate ? thaiDate(data.scanDate) : '—'}</div>
+          {setNow != null && <div>SET <strong className="font-semibold text-ink">{fmt(setNow)}</strong> <span className={upDown(setChg)}>{signed(setChg)}</span></div>}
+        </div>
+        <MarketLightBar light={data.light} asOf={data.overviewAsOf} compact />
+        <div className="ml-auto hidden gap-2 md:flex">
+          <Link href="/report-card" className={BTN} title="ดูผลย้อนหลังของสแกน">Report Card</Link>
+          <button type="button" onClick={csv} className={BTN} title="ดาวน์โหลดรายชื่อที่แสดงเป็นไฟล์ CSV" data-testid="qs-csv">CSV</button>
+          <div className="flex rounded-lg border border-white/[0.12]" role="group" aria-label="มุมมอง">
+            {([['desk', 'ทีละตัว'], ['wall', 'กราฟรวม']] as const).map(([k, label]) => (
+              <button key={k} type="button" aria-pressed={v.view === k} onClick={() => update({ ...v, view: k })} data-testid={`qs-view-${k}`}
+                className={`min-h-11 rounded-lg px-3.5 text-body transition-colors ${v.view === k ? 'bg-white/10 text-white' : 'text-meta hover:text-white'}`}>{label}</button>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <StaleDataBanner generatedAt={data.generatedAt} />
+      {dateMismatch && (
+        <Notice testId="qs-date-mismatch">ผลสูตรคัดหุ้นเป็นของวันที่ {thaiDate(formula.tradeDate)} แต่กลยุทธ์และราคาเป็นของวันที่ {thaiDate(data.scanDate!)}</Notice>
+      )}
+      {failed.length > 0 && <Notice testId="qs-failed">ดึงไม่สำเร็จในรอบนี้: {failed.map(s => s.label).join(', ')} (ไม่ได้แปลว่าไม่มีหุ้นติด)</Notice>}
+      {v.need.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#338ced]/40 bg-[#338ced]/10 px-3 py-1 text-body text-white" data-testid="qs-need-banner">
+          <span>กำลังกรอง: เฉพาะหุ้นที่ผ่านทั้ง <b>{v.need.map(k => STRATEGY_LABEL[k]).join(' + ')}</b></span>
+          <button type="button" onClick={() => update({ ...v, need: [] })} className={BTN} data-testid="qs-need-clear">ล้าง</button>
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-white/[0.1] md:border-b">
+        <div className="flex w-full border-b border-white/[0.1] md:w-auto md:border-0" data-testid="qs-tabs">
+          {TABS.map(t => (
+            <button key={t.key} type="button" title={t.title} aria-pressed={v.tab === t.key} onClick={() => update({ ...v, tab: t.key })} data-tab={t.key}
+              className={`min-h-11 flex-1 whitespace-nowrap border-b-2 px-1 text-body md:flex-none md:px-3.5 ${v.tab === t.key ? 'border-[#8e90ff] font-semibold text-white' : 'border-transparent text-white/65 hover:text-white'}`}>
+              {t.label} <span className={`font-semibold ${t.num}`}>{counts[t.key]}</span>
+            </button>
+          ))}
+        </div>
+        <div className="flex min-w-0 flex-wrap items-center gap-2 md:ml-auto md:pb-1.5">
+          {picked > 0 && <button type="button" onClick={() => update(clearButtons(v))} className={BTN} data-testid="qs-clear">ล้างปุ่ม ({picked})</button>}
+          <button type="button" aria-expanded={panel} onClick={() => setPanel(!panel)} className={`${BTN} min-w-0 text-left`} data-testid="qs-filter">
+            {panel ? 'ปิดตัวกรอง' : 'ตัวกรอง'}
+            <span className="min-w-0 truncate text-label text-meta">ADTV {adtvLabel(v.minAdtv)}<span className="hidden md:inline"> · {v.stages.size ? ALL_STAGES.filter(s => v.stages.has(s)).join(', ') : 'ทุก Stage'}{v.subsector && ` · ${v.subsector}`}</span></span>
+          </button>
+          <button type="button" aria-pressed={v.mine} onClick={() => update({ ...v, mine: !v.mine })} className={pill(v.mine)} data-testid="qs-mine">
+            My Stocks <span className="opacity-70">{filterStocks(rows, { ...v, mine: true }, saved).filter(r => inTab(r, v.tab)).length}</span>
+          </button>
+        </div>
+      </div>
+
+      {panel && (
+        <div className={`${CARD} space-y-2 px-4 py-3`} data-testid="qs-panel">
+          <ChipGroup label="ADTV" testId="qs-adtv">
+            {ADTV_URL_VALUES.map(a => <button key={a} type="button" aria-pressed={v.minAdtv === a} onClick={() => update({ ...v, minAdtv: a })} className={pill(v.minAdtv === a)}>{adtvLabel(a)}</button>)}
+          </ChipGroup>
+          <ChipGroup label="Stage" testId="qs-stage">
+            {ALL_STAGES.map(s => <button key={s} type="button" aria-pressed={v.stages.has(s)} onClick={() => update(toggleStage(v, s))} className={pill(v.stages.has(s))}>{s}</button>)}
+            <button type="button" onClick={() => update({ ...v, stages: new Set(v.stages.size ? [] : QS_DEFAULT_STAGES) })} className={BTN}>{v.stages.size ? 'ทุก Stage' : 'เฉพาะขาขึ้น'}</button>
+          </ChipGroup>
+          <ChipGroup label="Subsector" testId="qs-subsector">
+            <SubsectorSelect rows={rows} value={v.subsector} onChange={subsector => update({ ...v, subsector })} />
+          </ChipGroup>
+          <div className="md:hidden">{groups}</div>
+        </div>
+      )}
+      <div className="hidden md:block">{groups}</div>
+
+      <div className="hidden md:block">
+        {v.view === 'wall' ? <Wall list={list} v={v} saved={saved} live={live} empty={empty} onOpen={ticker => { update({ ...v, view: 'desk', ticker }); document.getElementById('app-scroll')?.scrollTo(0, 0); }} /> : (
+          <div className="@container">
+            <div className="grid items-start gap-4 @2xl:grid-cols-[300px_minmax(0,1fr)] @4xl:grid-cols-[340px_minmax(0,1fr)] @6xl:grid-cols-[410px_minmax(0,1fr)]">
+              <StockList list={list} cur={cur} v={v} saved={saved} live={live} empty={empty} onPick={pick}
+                head={<>{list.length} ตัว{formulaOnly > 0 && ` · เฉพาะสูตร ${formulaOnly}`}</>} />
+              {cur && (
+                <StockDetail data={data} s={cur} live={live(cur)} actions={<>
+                  {save}
+                  <button type="button" onClick={() => step(-1)} className={BTN}>ก่อนหน้า</button>
+                  <button type="button" onClick={() => step(1)} className={MAIN_BTN} data-testid="qs-next">ตัวถัดไป</button>
+                </>} />
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-3 md:hidden" data-testid="qs-phone">
+        {!cur ? <div className={`${CARD} p-8 text-center text-body text-meta`}>{empty}</div> : (
+          <>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-label text-meta">ตัวที่ {at + 1} จาก {list.length}</span>
+              <StrategyChips chips={cur.chips} />
+              {(formula?.scans ?? []).filter(s => cur.scans.includes(s.id)).map(s => <span key={s.id} className="rounded-md border border-dashed border-[#8e90ff]/50 px-2 py-0.5 text-label font-semibold text-[#dcdcff]">{s.label}</span>)}
+            </div>
+            <StockDetail data={data} s={cur} live={live(cur)} phone actions={
+              // อยู่ในเนื้อหน้า ไม่ลอยทับตัวเลข
+              <div className="grid grid-cols-2 gap-2.5">
+                <button type="button" onClick={() => step(1)} data-testid="qs-skip" className="h-14 rounded-xl border border-white/20 text-body font-semibold text-ink">ข้าม</button>
+                <button type="button" onClick={() => { addMyStockSymbol(cur.ticker); if (!v.mine) step(1); }} data-testid="qs-keep" className="h-14 rounded-xl bg-[#8e90ff] text-body font-semibold text-[#0d0f15]">{saved.has(cur.ticker) ? 'เก็บไว้แล้ว ไปต่อ' : 'เก็บไว้ดู'}</button>
+              </div>
+            } />
+          </>
+        )}
+      </div>
+
+      <Legend />
+    </FullWidthPage>
   );
 }
 
-function PlanRow({ chips, rc }: { chips: QsChip[]; rc: QuantScannerData['reportCard'] }) {
+function Notice({ children, testId }: { children: ReactNode; testId: string }) {
   return (
-    <div className="space-y-2">
-      <div className="text-[13px] font-semibold text-white">แผนตามกลยุทธ์ <span className="font-normal text-white/45">— ตัวเลขมาจากไฟล์สแกนของกลยุทธ์นั้น · ไม่มีข้อมูล = —</span></div>
-      <StrategyPlanTable chips={chips} extra={k => (
-        <>{rcText(rc[k])}{' '}<Link href={STRATEGY_HREF[k]} className="whitespace-nowrap text-[#338ced] hover:underline">ดูหน้ากลยุทธ์ →</Link></>
-      )} />
+    <div className="flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-label text-amber-400" data-testid={testId}>
+      <span aria-hidden="true">⚠</span><span>{children}</span>
     </div>
   );
 }
 
-const btn = (on: boolean) => `px-2.5 py-1 text-[12px] font-semibold transition-colors ${on ? 'bg-[#338ced]/25 text-white' : 'text-white/45 hover:text-white/75'}`;
-
-export default function ScannerClient({ data }: { data: QuantScannerData }) {
-  const sp0 = useSearchParams();
-  // ค่าเริ่มต้นของตัวกรองรับจาก URL: ?adtv=0|2|5|10 · ?stage=all (ปุ่มในหน้ายังกดเปลี่ยนต่อได้)
-  const [minAdtv, setMinAdtv] = useState(() => parseAdtv(sp0.get('adtv'), DEFAULT_MIN_ADTV_MB, ADTV_OPTS));
-  const [stages, setStages] = useState<Set<string>>(() => parseStages(sp0.get('stage')));
-  const [strategies, setStrategies] = useState<Set<StrategyKey>>(() => new Set());
-  const [subsector, setSubsector] = useState<string | null>(null);
-  const sp = useSearchParams();
-  const router = useRouter();
-  // แท็บจำผ่าน URL (?tab=today|near|watch|all) · ค่าที่ไม่รู้จัก → "เข้าวันนี้"
-  const tab = tabFromParam<QsTab | 'all'>(sp.get('tab'), ['today', 'near', 'watch', 'all'], 'today');
-  // ?need=sepa,kell → แสดงเฉพาะหุ้นที่ผ่านทุกกลยุทธ์ที่ระบุ (AND) · ปุ่ม "ล้าง" ลบ need ออกจาก URL
-  const needRaw = sp.get('need');
-  const need = useMemo(() => parseNeed(needRaw), [needRaw]);
-  const clearNeed = () => {
-    const params = new URLSearchParams(sp.toString());
-    params.delete('need');
-    const qs = params.toString();
-    router.replace(qs ? `/scanner?${qs}` : '/scanner', { scroll: false });
-  };
-  const setTab = (t: QsTab | 'all') => {
-    const params = new URLSearchParams(sp.toString());
-    if (t === 'today') params.delete('tab'); else params.set('tab', t);
-    const qs = params.toString();
-    router.replace(qs ? `/scanner?${qs}` : '/scanner', { scroll: false });
-  };
-  const [open, setOpen] = useState<string | null>(null);
-
-  const subsectors = useMemo(
-    () => [...new Set(data.rows.map(r => r.subsector).filter((s): s is string => s != null))].sort(),
-    [data.rows],
+function ChipGroup({ label, testId, children }: { label: string; testId: string; children: ReactNode }) {
+  return (
+    <div className="md:grid md:grid-cols-[84px_minmax(0,1fr)] md:gap-2">
+      <span className="text-body font-semibold leading-[44px] text-ink">{label}</span>
+      <div className="flex min-w-0 flex-wrap gap-2" data-testid={testId}>{children}</div>
+    </div>
   );
-  const filtered = useMemo(
-    () => filterRows(data.rows, { minAdtv, stages, strategies, need: new Set(need), subsector }),
-    [data.rows, minAdtv, stages, strategies, need, subsector],
-  );
-  const counts = tabCounts(filtered);
-  const shown = tab === 'all' ? filtered : filtered.filter(r => r.tab === tab);
-  const { priceMap, fetchDone, fetchedAt } = useLivePrices(useMemo(() => data.rows.map(r => r.ticker), [data.rows]));
+}
 
-  const toggle = <T,>(set: Set<T>, v: T) => { const n = new Set(set); if (n.has(v)) n.delete(v); else n.add(v); return n; };
-  const csv = shown.map(r => ({
-    ticker: r.ticker, stage: r.stage, price: r.price, rs: r.rs, adtv_mb: r.adtv, tab: r.tab,
-    strategies: r.chips.map(c => `${STRATEGY_LABEL[c.key]}:${c.status}`).join(' | '),
-  }));
+function SubsectorSelect({ rows, value, onChange }: { rows: ScannerStock[]; value: string | null; onChange: (s: string | null) => void }) {
+  const all = useMemo(() => [...new Set(rows.map(r => r.subsector).filter((s): s is string => s != null))].sort(), [rows]);
+  return (
+    <select aria-label="Subsector" value={value ?? ''} onChange={e => onChange(e.target.value || null)} className="min-h-11 w-full max-w-[320px] rounded-lg border border-white/20 bg-[#13161e] px-3 text-body text-ink">
+      <option value="">ทั้งหมด</option>
+      {all.map(s => <option key={s} value={s}>{s}</option>)}
+    </select>
+  );
+}
+
+// ── รายชื่อ ─────────────────────────────────────────────
+const ROW = 'grid grid-cols-[minmax(0,1fr)_60px_28px] gap-x-2.5 px-3.5 @6xl:grid-cols-[minmax(0,1fr)_64px_64px_28px]';
+
+interface ListProps { list: ScannerStock[]; v: ScannerView; saved: ReadonlySet<string>; live: (r: ScannerStock) => LivePrice; empty: ReactNode }
+
+function StockList({ list, cur, v, saved, live, empty, onPick, head }: ListProps & { cur: ScannerStock | undefined; onPick: (t: string) => void; head: ReactNode }) {
+  const card = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null);
+
+  // สูงถึงขอบล่างของจอเสมอ: ก่อนเลื่อน = จากตำแหน่งรายชื่อ · เลื่อนฝั่งขวาแล้ว (sticky) = เกือบเต็มจอ
+  useEffect(() => {
+    const scroller = document.getElementById('app-scroll');
+    if (!scroller) return;
+    const fit = () => {
+      const el = card.current;
+      if (el) el.style.height = `${Math.max(320, scroller.getBoundingClientRect().bottom - el.getBoundingClientRect().top - 16)}px`;
+    };
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(scroller);
+    if (scroller.firstElementChild) watch.observe(scroller.firstElementChild);
+    scroller.addEventListener('scroll', fit, { passive: true });
+    return () => { watch.disconnect(); scroller.removeEventListener('scroll', fit); };
+  }, []);
+
+  // เลื่อนเฉพาะกล่องรายชื่อให้เห็นตัวที่เลือก (scrollIntoView จะเลื่อนทั้งหน้าด้วย)
+  useEffect(() => {
+    const el = box.current, row = el?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!el || !row) return;
+    const top = row.offsetTop, bottom = top + row.offsetHeight;
+    if (top < el.scrollTop) el.scrollTop = top;
+    else if (bottom > el.scrollTop + el.clientHeight) el.scrollTop = bottom - el.clientHeight;
+  }, [cur?.ticker]);
+
+  const onKey = (ev: KeyboardEvent) => {
+    if (!cur || (ev.key !== 'ArrowDown' && ev.key !== 'ArrowUp')) return;
+    ev.preventDefault();
+    const to = Math.max(0, Math.min(list.length - 1, list.indexOf(cur) + (ev.key === 'ArrowDown' ? 1 : -1)));
+    onPick(list[to].ticker);
+    box.current?.querySelectorAll<HTMLElement>('button[data-row]')[to]?.focus({ preventScroll: true });
+  };
 
   return (
-    <div className="space-y-4 p-4 md:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-[22px] font-bold text-white">Quant Scanner</h1>
-          <div className="text-[13px] text-white/50">
-            หุ้นที่ผ่าน ≥ 1 กลยุทธ์: SEPA · Kell · RS-7 · Breakout · Lekkung Growth (PPBP นับเมื่อผ่านกลยุทธ์อื่นด้วย) · หุ้นสามัญ ราคา ≥ {QS_MIN_PRICE} บาท
-            {data.generatedAt && <> · อัปเดต {formatThaiDate(data.generatedAt)}</>}
-          </div>
-        </div>
-        <div className="flex items-center gap-3">
-          <ReportCardButton scanKey="scanner" href="/report-card" />
-          <ExportCSVButton data={csv} filename="quant_scanner.csv" />
-        </div>
+    <section ref={card} aria-label="รายชื่อหุ้น" className={`${CARD} sticky top-4 flex h-[calc(100dvh-330px)] min-w-0 flex-col overflow-hidden`} data-testid="qs-list">
+      <div className={`${ROW} border-b border-white/[0.07] py-2 text-label text-meta`}>
+        <span data-testid="qs-count">{head}</span><span className="hidden @6xl:block">แนวโน้ม</span><span className="text-right">ราคา</span><span className="text-right">RS</span>
       </div>
-      <StaleDataBanner generatedAt={data.generatedAt} />
-      <MarketLightBar light={data.light} asOf={data.overviewAsOf} />
-
-      {need.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#338ced]/40 bg-[#338ced]/10 px-3 py-2 text-[14px] text-white" data-testid="qs-need-banner">
-          <span>กำลังกรอง: เฉพาะหุ้นที่ผ่านทั้ง <b>{need.map(k => STRATEGY_LABEL[k]).join(' + ')}</b></span>
-          <button onClick={clearNeed} className="rounded-md border border-white/20 px-2 py-0.5 text-[13px] font-semibold text-white/85 hover:bg-white/10" data-testid="qs-need-clear">ล้าง</button>
-        </div>
-      )}
-
-      {/* ตัวกรอง */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5">
-        <div className="flex items-center gap-2">
-          <span className="text-[12px] text-white/40">ADTV ≥</span>
-          <div className="inline-flex overflow-hidden rounded-lg border border-white/[0.08]" data-testid="qs-adtv">
-            {ADTV_OPTS.map(v => (
-              <button key={v} onClick={() => setMinAdtv(v)} className={btn(minAdtv === v)}>{v === 0 ? 'ทั้งหมด' : `${v} ลบ.`}</button>
-            ))}
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5" data-testid="qs-strategy">
-          <span className="text-[12px] text-white/40">กลยุทธ์</span>
-          {STRATEGY_ORDER.map(k => (
-            <button key={k} onClick={() => setStrategies(s => toggle(s, k))}
-              className={`rounded-md border px-2 py-0.5 text-[12px] font-semibold ${strategies.has(k) ? 'border-[#338ced]/60 bg-[#338ced]/20 text-white' : 'border-white/10 text-white/45 hover:text-white/75'}`}>
-              {STRATEGY_LABEL[k]}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5" data-testid="qs-stage">
-          <span className="text-[12px] text-white/40">Stage</span>
-          {ALL_STAGES.map(s => (
-            <button key={s} onClick={() => setStages(st => toggle(st, s))}
-              className={`rounded px-2 py-0.5 text-[12px] font-semibold ${stages.has(s) ? stageCls(s) : 'bg-white/[0.04] text-white/30 hover:text-white/55'}`}>
-              {s}
-            </button>
-          ))}
-          <button onClick={() => setStages(st => (st.size === 0 ? new Set(QS_DEFAULT_STAGES) : new Set()))} className="text-[12px] text-[#338ced] hover:underline">
-            {stages.size === 0 ? 'กรองขาขึ้น' : 'ทุก Stage'}
-          </button>
-        </div>
-        <label className="flex items-center gap-2 text-[12px] text-white/40">
-          Subsector
-          <select value={subsector ?? ''} onChange={e => setSubsector(e.target.value || null)}
-            className="max-w-[180px] rounded-md border border-white/10 bg-[#13161e] px-2 py-1 text-[12px] text-white/80">
-            <option value="">ทั้งหมด</option>
-            {subsectors.map(s => <option key={s} value={s}>{s}</option>)}
-          </select>
-        </label>
+      <div ref={box} onKeyDown={onKey} className="relative min-h-0 flex-1 overflow-y-auto">
+        {list.map(r => <Row key={r.ticker} r={r} on={r === cur} isNew={isNewFor(r, v.formulas)} saved={saved.has(r.ticker)} live={live(r)} onPick={onPick} />)}
+        {!list.length && <p className="px-4 py-7 text-center text-body text-meta" data-testid="qs-empty">{empty}</p>}
       </div>
+    </section>
+  );
+}
 
-      {/* แท็บ */}
-      <div className="flex flex-wrap gap-1 border-b border-white/[0.07]" data-testid="qs-tabs">
-        {TABS.map(t => (
-          <button key={t.key} title={t.title} onClick={() => setTab(t.key)} data-tab={t.key}
-            className={`border-b-2 px-3 py-2 text-[14px] ${tab === t.key ? 'border-[#338ced] font-semibold text-white' : 'border-transparent text-white/50 hover:text-white/80'}`}>
-            {t.label}
-            <span className={`ml-1.5 rounded-full bg-white/[0.06] px-2 text-[13px] font-semibold tabular-nums ${t.key === 'today' ? 'text-[#00a888]' : t.key === 'near' ? 'text-[#e9b93a]' : 'text-white/70'}`}>
-              {counts[t.key]}
-            </span>
-          </button>
-        ))}
-      </div>
+function Row({ r, on, isNew, saved, live, onPick }: { r: ScannerStock; on: boolean; isNew: boolean; saved: boolean; live: LivePrice; onPick: (t: string) => void }) {
+  const p = r.closes.slice(-63), e = extent(p), known = p.filter((x): x is number => x != null);
+  const near = r.chips.length ? nearestText(r.chips) : NO_ENTRY;
+  return (
+    <button type="button" aria-pressed={on} onClick={() => onPick(r.ticker)} data-row={r.ticker} data-only={r.tab == null ? 'formula' : undefined}
+      className={`${ROW} h-[62px] w-full content-center items-center gap-y-0.5 border-b border-white/[0.05] text-left transition-colors ${on ? 'bg-[#8e90ff]/15' : 'hover:bg-white/[0.04]'}`}>
+      <span className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap">
+        <strong className="text-body font-semibold text-white">{r.ticker}</strong><StageBadge stage={r.stage} />{isNew && <New />}
+        {saved && <span className="text-label text-[#a9abff]" title="อยู่ใน My Stocks" aria-label="เก็บไว้แล้ว">★</span>}
+      </span>
+      <svg viewBox="0 0 64 22" className="hidden h-[22px] w-full @6xl:block" aria-hidden="true">
+        {e && <path d={linePath(p, i => 1 + (i * 62) / Math.max(1, p.length - 1), x => 20 - ((x - e[0]) / (e[1] - e[0] || 1)) * 18)} fill="none" stroke={known[known.length - 1] >= known[0] ? '#34d399' : '#fb7185'} strokeWidth={1.4} strokeLinejoin="round" />}
+      </svg>
+      <span className={`text-right text-body font-semibold ${live.faded ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}`} title={live.title}>{fmt(live.price)}</span>
+      <span className={`text-right text-body font-semibold ${r.rs != null && r.rs >= 90 ? 'text-white' : 'text-meta'}`}>{r.rs ?? '—'}</span>
+      <span className="flex min-w-0 items-center gap-1.5 @6xl:col-span-2">
+        <span className="flex shrink-0 items-center gap-1"><StrategyChips chips={r.chips} room={2} /></span>
+        <span className="truncate text-label text-white/75" title={near} data-testid="qs-nearest">{near}</span>
+      </span>
+      <span className={`text-right text-label ${upDown(live.chg)}`}>{signed(live.chg)}</span>
+    </button>
+  );
+}
 
-      {/* มือถือ: การ์ดทีละตัว (ไม่มีเลื่อนซ้ายขวา) */}
-      <div className="space-y-2 md:hidden" data-testid="qs-cards">
-        {shown.map(r => {
-          const isOpen = open === r.ticker;
-          const live = priceMap[r.ticker];
-          return (
-            <div key={r.ticker} data-card={r.ticker} className={`rounded-xl border border-white/[0.07] ${isOpen ? 'bg-[#338ced]/[0.07]' : 'bg-[#13161e]'}`}>
-              <button onClick={() => setOpen(isOpen ? null : r.ticker)} className="w-full px-3 py-2.5 text-left">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span className="text-[15px] font-bold text-white">{r.ticker}</span>
-                    {r.stage && <span className={`rounded px-1.5 text-[12px] font-semibold ${stageCls(r.stage)}`}>{r.stage}</span>}
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3 text-[13px] tabular-nums">
-                    <span className={`text-[15px] font-semibold ${fetchDone && live == null ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}`}>{fmt(live ?? r.price)}</span>
-                    <span className="text-white/45">RS <b style={{ color: r.rs != null ? rsColor(r.rs) : undefined }}>{r.rs ?? '—'}</b></span>
-                    <span className="text-[12px] text-white/35">{isOpen ? '▲' : '▼'}</span>
-                  </div>
-                </div>
-                <div className="mt-1.5 flex flex-wrap gap-1">
-                  {[...r.chips].sort((a, b) => COLOR_RANK[a.color] - COLOR_RANK[b.color]).map(c => <StrategyChip key={c.key} c={c} />)}
-                </div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 text-[12px] text-white/35">
-                  <span>ADTV {fmt(r.adtv, 1)} ลบ.</span>
-                  <span data-testid="qs-nearest-card" className="text-white/60">ใกล้จุดเข้า: {nearestText(r.chips)}</span>
-                </div>
-              </button>
-              {isOpen && (
-                <div className="border-t border-white/[0.06] px-3 py-2.5">
-                  <PlanRow chips={r.chips} rc={data.reportCard} />
-                  <Link href={`/stock/${r.ticker}`} className="mt-1 inline-block text-[13px] text-[#338ced] hover:underline">ดูหน้าหุ้น {r.ticker} →</Link>
-                </div>
-              )}
-            </div>
-          );
-        })}
-        {shown.length === 0 && <div className="py-10 text-center text-[13px] text-white/35">ไม่มีหุ้นในแท็บนี้ตามตัวกรองปัจจุบัน</div>}
-      </div>
+// ── มุมมองกราฟรวม ─────────────────────────────────────────────
+function MiniChart({ r }: { r: ScannerStock }) {
+  const c = miniChart(r, 63, 300, 104);
+  if (!c) return <span className="flex h-[104px] items-center justify-center text-label text-meta">ไม่มีข้อมูลราคา</span>;
+  return (
+    <svg viewBox="0 0 300 104" preserveAspectRatio="none" className="block h-[104px] w-full" role="img" aria-label={`กราฟราคา ${r.ticker}`}>
+      <path d={c.ema} fill="none" stroke={EMA_COLOR} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+      <path d={c.price} fill="none" stroke={PRICE_COLOR} strokeWidth={2.1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
 
-      <div className="hidden rounded-xl border border-white/[0.07] bg-[#13161e] md:block">
-        <table className="w-full border-collapse">
-          <thead>
-            <tr className="border-b border-white/[0.06] text-left text-[12px] font-medium text-white/40">
-              <th className="px-3 py-2">หุ้น</th>
-              <th className="px-2 py-2 text-right" title={livePriceTitle(fetchedAt)}>ราคา</th>
-              <th className="px-2 py-2 text-right">RS</th>
-              <th className="px-2 py-2 text-right">ADTV</th>
-              <th className="px-2 py-2">กลยุทธ์ที่ผ่าน</th>
-              <th className="px-2 py-2" title="กลยุทธ์สีเขียว / เหลืองที่ใกล้จุดเข้าที่สุด · + = ราคายังต่ำกว่าจุดเข้า · − = เลยจุดเข้าแล้ว">ใกล้จุดเข้าที่สุด</th>
-              <th className="hidden px-2 py-2 min-[1201px]:table-cell">Trend</th>
-              <th className="px-2 py-2" />
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map(r => {
-              const isOpen = open === r.ticker;
-              const live = priceMap[r.ticker];
-              const price = live ?? r.price;
+function Wall({ list, v, saved, live, empty, onOpen }: ListProps & { onOpen: (t: string) => void }) {
+  const sections: [string, ScannerStock[]][] = [
+    ...TABS.filter(t => t.key !== 'all').map((t): [string, ScannerStock[]] => [t.label, list.filter(r => r.tab === t.key)]),
+    [`เฉพาะสูตรคัดหุ้น · ${NO_ENTRY}`, list.filter(r => r.tab == null)],
+  ];
+  return (
+    <div className="space-y-5 pt-1" data-testid="qs-wall">
+      <p className="text-label text-meta">กราฟ 3 เดือนพร้อม EMA50 (สีม่วง) · ตัวที่เขียนว่ากราฟย่อมีราคาราว 30 วัน · กดการ์ดเพื่อดูรายละเอียด · กรอบม่วง = อยู่ใน My Stocks</p>
+      {!list.length && <div className={`${CARD} p-8 text-center text-body text-meta`}>{empty}</div>}
+      {sections.filter(([, g]) => g.length).map(([title, g]) => (
+        <section key={title} className="space-y-2.5">
+          <h2 className="text-section font-semibold text-white">{title} <span className="font-normal text-meta">{g.length} ตัว</span></h2>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(250px,100%),1fr))] gap-3">
+            {g.map(r => {
+              const l = live(r);
               return (
-                <Fragment key={r.ticker}>
-                  <tr onClick={() => setOpen(isOpen ? null : r.ticker)} data-row={r.ticker}
-                    className={`cursor-pointer border-b border-white/[0.04] ${isOpen ? 'bg-[#338ced]/[0.07]' : 'hover:bg-white/[0.025]'}`}>
-                    <td className="px-3 py-2 align-middle">
-                      <div className="flex items-center gap-1">
-                        <Link href={`/stock/${r.ticker}`} onClick={e => e.stopPropagation()} className="text-[14px] font-bold text-white hover:text-[#338ced]">{r.ticker}</Link>
-                        <span onClick={e => e.stopPropagation()}><AddMyStockButton ticker={r.ticker} /></span>
-                      </div>
-                      {r.stage && <span className={`mt-0.5 inline-block rounded px-1.5 text-[12px] font-semibold ${stageCls(r.stage)}`}>{r.stage}</span>}
-                    </td>
-                    <td className={`px-2 py-2 text-right align-middle text-[14px] font-semibold tabular-nums ${fetchDone && live == null ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}`}>
-                      {fmt(price)}
-                    </td>
-                    <td className="px-2 py-2 text-right align-middle text-[14px] font-bold tabular-nums" style={{ color: r.rs != null ? rsColor(r.rs) : undefined }}>{r.rs ?? '—'}</td>
-                    <td className="px-2 py-2 text-right align-middle text-[13px] tabular-nums text-white/60">{fmt(r.adtv, 1)}</td>
-                    <td className="px-2 py-2 align-middle">
-                      <div className="flex flex-wrap gap-1">
-                        {[...r.chips].sort((a, b) => COLOR_RANK[a.color] - COLOR_RANK[b.color]).map(c => <StrategyChip key={c.key} c={c} />)}
-                      </div>
-                    </td>
-                    <td className="px-2 py-2 align-middle text-[13px] tabular-nums text-white/70" data-testid="qs-nearest">{nearestText(r.chips)}</td>
-                    <td className="hidden px-2 py-2 align-middle min-[1201px]:table-cell"><TrendSparkline data={r.spark ?? undefined} width={72} height={20} /></td>
-                    <td className="px-2 py-2 text-center align-middle text-[12px] text-white/35">{isOpen ? '▲' : '▼'}</td>
-                  </tr>
-                  {isOpen && (
-                    <tr className="border-b border-white/[0.04] bg-black/25" data-plan={r.ticker}>
-                      <td colSpan={8} className="px-3 py-3"><PlanRow chips={r.chips} rc={data.reportCard} /></td>
-                    </tr>
-                  )}
-                </Fragment>
+                <button key={r.ticker} type="button" onClick={() => onOpen(r.ticker)} data-card={r.ticker}
+                  className={`flex min-w-0 flex-col gap-2 rounded-xl border-2 bg-[#13161e] px-4 py-3 text-left transition-colors ${saved.has(r.ticker) ? 'border-[#8e90ff]' : 'border-transparent hover:border-white/15'}`}>
+                  <span className="flex w-full items-baseline justify-between gap-2">
+                    <span className="flex min-w-0 items-baseline gap-2"><strong className="text-section font-bold text-white">{r.ticker}</strong>{isNewFor(r, v.formulas) && <New />}</span>
+                    <span className="whitespace-nowrap text-body"><b className={l.faded ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}>{fmt(l.price)}</b> <span className={upDown(l.chg)}>{signed(l.chg)}</span></span>
+                  </span>
+                  <MiniChart r={r} />
+                  <span className="flex min-h-6 flex-wrap items-center gap-1"><StrategyChips chips={r.chips} room={4} /></span>
+                  <span className="flex w-full justify-between gap-2 text-label text-meta"><span className="truncate">{r.chips.length ? nearestText(r.chips) : NO_ENTRY}</span><span className="whitespace-nowrap">{r.chart === 'short' && 'กราฟย่อ · '}RS {r.rs ?? '—'}</span></span>
+                </button>
               );
             })}
-            {shown.length === 0 && (
-              <tr><td colSpan={8} className="py-10 text-center text-[13px] text-white/35">ไม่มีหุ้นในแท็บนี้ตามตัวกรองปัจจุบัน</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
 
-      <div className="grid gap-2 text-[12px] text-white/50 md:grid-cols-2">
-        <div>
-          <span className={`mr-1 rounded border px-1.5 font-semibold ${CHIP_CLS.green}`}>เขียว</span> เข้าได้วันนี้ (Breakout BROKE · RS-7 ⭐ · PPBP ที่ผ่านคุณภาพ)
-          {' '}<span className={`mx-1 rounded border px-1.5 font-semibold ${CHIP_CLS.yellow}`}>เหลือง</span> ใกล้ (SEPA 🎯 พร้อมยิง · RS-7 ฐานพร้อม · PPBP ที่ยังไม่ผ่านคุณภาพ)
-        </div>
-        <div>
-          <span className={`mr-1 rounded border px-1.5 font-semibold ${CHIP_CLS.gray}`}>เทา</span> ผ่าน แต่เลยจุด / ยังไม่มีจุดเข้า
-          {' '}<span className={`mx-1 rounded border px-1.5 font-semibold ${CHIP_CLS.blue}`}>น้ำเงิน</span> Lekkung Growth คุณภาพ ✓
-          {' '}· ตลาดผ่าน 0/3 → ป้ายเขียวต่อท้าย &ldquo;ไม้ทดลอง&rdquo; · เรียง: ระยะถึงจุดเข้า → จำนวนกลยุทธ์ → RS · กดแถวเพื่อดูแผน
-        </div>
-      </div>
+function Legend() {
+  const tag = (c: keyof typeof CHIP_CLS, text: string) => <span className={`rounded-md border px-1.5 font-semibold ${CHIP_CLS[c]}`}>{text}</span>;
+  return (
+    <div className={`${CARD} space-y-1.5 px-4 py-3 text-label text-meta`} data-testid="qs-legend">
+      <p>{tag('green', 'เขียว')} เข้าได้วันนี้ (Breakout BROKE · RS-7 ⭐ · PPBP ที่ผ่านคุณภาพ) {tag('yellow', 'เหลือง')} ใกล้จุดเข้า (SEPA 🎯 พร้อมยิง · RS-7 ฐานพร้อม · PPBP ที่ยังไม่ผ่านคุณภาพ) {tag('gray', 'เทา')} ผ่าน แต่เลยจุดหรือยังไม่มีจุดเข้า {tag('blue', 'น้ำเงิน')} Lekkung Growth คุณภาพผ่าน</p>
+      <p>ระยะถึงจุดเข้า: + = ราคายังต่ำกว่าจุดเข้า · − = เลยจุดเข้าแล้ว · เรียงตามระยะถึงจุดเข้า จำนวนกลยุทธ์ แล้ว RS · หุ้นที่ติดเฉพาะสูตรคัดหุ้นอยู่ท้ายแท็บทั้งหมด</p>
+      <p>กลยุทธ์นับเฉพาะหุ้นสามัญราคา ≥ {QS_MIN_PRICE} บาท · PPBP นับเมื่อผ่านกลยุทธ์อื่นด้วย · ราคาสด TradingView ช้า 15 นาที ตัวเลขสีจาง = ราคาปิดของสแกน</p>
     </div>
   );
 }

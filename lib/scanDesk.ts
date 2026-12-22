@@ -1,9 +1,9 @@
-// โต๊ะคัดหุ้น (/scan-desk) — ฟังก์ชันล้วน: ไฟล์ดิบ → ข้อมูลหน้า + ตัวช่วยวาดกราฟ
+// ผลสูตรคัดหุ้น (TradingView 5 สูตร + Lekkung Daytrade) ของหน้า /scanner — ฟังก์ชันล้วน: ไฟล์ดิบ → ข้อมูล + ตัวช่วยวาดกราฟ
+// รวมกับหุ้นจากกลยุทธ์ที่ lib/scannerStocks.ts
 // tv_scans.json / tv_scans_history.json มาจาก data_engine tools/scanner/scan_tv_sets.py
 // สูตรที่ 6 (Lekkung Daytrade) ใช้ lekkung_daytrade.json เดิม ไม่ได้สแกนใหม่ · ใช้เฉพาะเมื่อเป็นวันเดียวกับ tv_scans
 import { isObj, num, rowsOf, str } from './quantScannerInputs';
 import { scanDateOf } from './staleScan';
-import { shownDays, shownStage } from './stageConfirm';
 
 export const LEKKUNG_ID = 'lekkung_daytrade';
 export const EFIN_ID = 'th_efin_formula';
@@ -12,45 +12,32 @@ export const EFIN_ID = 'th_efin_formula';
 const SCAN_ORDER = [EFIN_ID, 'th_quality_uptrend', 'th_fin_and_volume', LEKKUNG_ID, 'th_top_gainer_daytrade', 'th_52w_high'];
 const LEKKUNG_INFO = { label: 'Lekkung Daytrade', rule: 'ราคาเหนือ EMA200, RSI7 เกิน 50, ADX เกิน 20' };
 
-const DESK_SCANS: [string, string][] = [
-  ['sepa', 'SEPA'], ['kell', 'Oliver Kell'], ['breakout', 'Breakout'], ['lekkung', 'Lekkung Growth'], ['oneil', 'CAN SLIM'],
-];
-
 export interface DeskScan { id: string; label: string; rule: string; ok: boolean }
 
 export interface DeskStock {
   ticker: string;
   name: string;
-  scans: string[];           // id ตามลำดับ DeskData.scans
+  scans: string[];           // id ตามลำดับ DeskData.scans · ว่าง = ไม่ติดสูตรไหน (มีแค่ราคา)
   newIn: string[];           // สูตรที่เพิ่งติด (ไม่ติดในวันก่อนหน้าที่มีผลจากแหล่งเดียวกัน)
   close: number | null;
   chg: number | null;
   valueMb: number | null;
-  adtvMb: number | null;
-  pe: number | null;
   high52: number | null;
-  rs: number | null;
-  stage: string | null;
-  stageDays: number | null;
-  otherScans: string[];      // สแกนอื่นของ StockDesk ที่ติดอยู่
   closes: (number | null)[]; // ตรงกับ DeskData.dates
   ema50: (number | null)[];
   efinDays: number[];        // index ใน dates ที่ติดสูตร eFin
 }
 
 export interface DeskData {
-  generatedAt: string | null;
   tradeDate: string;
-  statsDate: string | null;  // วันของ RS / Stage (combined.json)
   scans: DeskScan[];
   dates: string[];
   setClose: (number | null)[];
+  /** หุ้นที่ติดสูตร (เรียงตามจำนวนสูตร แล้วมูลค่าซื้อขาย) + หุ้นอื่นที่ tv_scans.json มีราคาให้ (scans ว่าง) */
   stocks: DeskStock[];
 }
 
-export interface DeskRaw {
-  tv: unknown; history: unknown; lekkung: unknown; lekkungDiff: unknown; combined: unknown; marketStage: unknown;
-}
+export interface DeskRaw { tv: unknown; history: unknown; lekkung: unknown; lekkungDiff: unknown }
 
 const strs = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
 
@@ -100,10 +87,6 @@ export function buildDesk(raw: DeskRaw): DeskData | null {
     ? newFromDiff(raw.lekkungDiff, tradeDate)
     : newSincePrevious(history[id], found.get(id)!.tickers, tradeDate)]));
 
-  const byTicker = (x: unknown, key: string) => new Map(rowsOf(x).map(r => [str(r[key]), r] as const));
-  const combined = byTicker(raw.combined, 'ticker');
-  const stages = byTicker(raw.marketStage, 'Ticker');
-
   const dates = strs(tv.dates);
   const efin = new Map<string, number[]>();
   const hist = history[EFIN_ID];
@@ -114,47 +97,24 @@ export function buildDesk(raw: DeskRaw): DeskData | null {
   });
 
   const tvStocks = tv.stocks;
-  const stocks = [...new Set(scans.flatMap(s => found.get(s.id)!.tickers))].map((ticker): DeskStock => {
+  const stocks = [...new Set([...scans.flatMap(s => found.get(s.id)!.tickers), ...Object.keys(tvStocks)])].map((ticker): DeskStock => {
     const s = isObj(tvStocks[ticker]) ? tvStocks[ticker] : {};
-    const c = combined.get(ticker), m = stages.get(ticker);
     return {
       ticker,
       name: (str(s.name) ?? '').replace(/\s*(Public Company Limited|(Public|Pub\.?)?\s*(Co\.?|Company)\s*,?\s*(Ltd\.?|Limited)|PCL\.?)\s*$/i, ''),
       scans: scans.filter(x => found.get(x.id)!.tickers.includes(ticker)).map(x => x.id),
       newIn: ids.filter(id => found.get(id)!.tickers.includes(ticker) && fresh.get(id)!.has(ticker)),
-      close: num(s.close), chg: num(s.chg), valueMb: num(s.value_mb), adtvMb: num(m?.['ADTV(MB)']),
-      pe: num(s.pe), high52: num(s.high52), rs: num(c?.rs_score),
-      stage: shownStage(m) ?? shownStage(c), stageDays: shownDays(m),
-      otherScans: DESK_SCANS.filter(([k]) => c?.[k] === true).map(([, label]) => label),
+      close: num(s.close), chg: num(s.chg), valueMb: num(s.value_mb), high52: num(s.high52),
       closes: series(s.closes, dates.length), ema50: series(s.ema50, dates.length),
       efinDays: efin.get(ticker) ?? [],
     };
   }).sort((a, b) => b.scans.length - a.scans.length || (b.valueMb ?? 0) - (a.valueMb ?? 0) || a.ticker.localeCompare(b.ticker));
 
-  return {
-    generatedAt: str(tv.generated_at), tradeDate,
-    statsDate: isObj(raw.combined) ? scanDateOf(str(raw.combined.generated_at)) : null,
-    scans, dates, setClose: series(tv.set_close, dates.length), stocks,
-  };
-}
-
-// ── ตัวกรอง ──
-export type DeskFilter = 'all' | 'multi' | 'saved' | (string & {});
-
-export function inFilter(s: DeskStock, f: DeskFilter, saved: ReadonlySet<string>): boolean {
-  if (f === 'all') return true;
-  if (f === 'multi') return s.scans.length > 1;
-  if (f === 'saved') return saved.has(s.ticker);
-  return s.scans.includes(f);
-}
-
-/** ป้าย NEW ของแถว: กรองสูตรเดียวอยู่ = ดูเฉพาะสูตรนั้น · นอกนั้น = เพิ่งติดสูตรใดก็ได้ */
-export function isNewFor(s: DeskStock, f: DeskFilter): boolean {
-  return s.newIn.length > 0 && (s.scans.includes(f) ? s.newIn.includes(f) : true);
+  return { tradeDate, scans, dates, setClose: series(tv.set_close, dates.length), stocks };
 }
 
 /** ผลตอบแทนหุ้นลบ SET ในรอบ `back` วันทำการ (จุด %) · ข้อมูลไม่ครบ = null */
-export function relativeToSet(s: DeskStock, setClose: (number | null)[], back = 63): number | null {
+export function relativeToSet(s: Pick<DeskStock, 'closes'>, setClose: (number | null)[], back = 63): number | null {
   const n = s.closes.length - 1;
   const [p1, p0, i1, i0] = [s.closes[n], s.closes[n - back], setClose[n], setClose[n - back]];
   return p1 && p0 && i1 && i0 ? (p1 / p0 - i1 / i0) * 100 : null;
@@ -174,7 +134,7 @@ export function extent(...lists: (number | null)[][]): [number, number] | null {
 }
 
 /** เส้นราคา + EMA50 แบบย่อ (การ์ดกราฟรวม / มือถือ) */
-export function miniChart(s: DeskStock, days: number, w: number, h: number): { price: string; ema: string } | null {
+export function miniChart(s: Pick<DeskStock, 'closes' | 'ema50'>, days: number, w: number, h: number): { price: string; ema: string } | null {
   const p = s.closes.slice(-days), e = s.ema50.slice(-days);
   const r = extent(p, e);
   if (!r) return null;
