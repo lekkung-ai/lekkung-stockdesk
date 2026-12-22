@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildRows, type QsInputs } from './quantScanner';
 import { buildDesk } from './scanDesk';
 import { mergeStocks, type ScannerRaw } from './scannerStocks';
-import { clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, strategyCount, toggleFormula, toggleStrategy, viewFromUrl, viewToQuery } from './scannerView';
+import { clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyCount, toggleFormula, toggleStrategy, viewFromUrl, viewToQuery } from './scannerView';
 
 const DATES = Array.from({ length: 40 }, (_, i) => new Date(Date.UTC(2026, 9, 29 + i)).toISOString().slice(0, 10));
 const DAY = DATES[39];
@@ -102,4 +102,15 @@ describe('แท็บและ URL', () => {
 it('ป้าย NEW: กรองสูตรอยู่ = เฉพาะสูตรที่เลือก', () => {
   const r = { newIn: [IDS[1]] };
   expect([isNewFor(r, NO), isNewFor(r, new Set([IDS[1]])), isNewFor(r, new Set([IDS[0]])), isNewFor(r, new Set([MULTI]))]).toEqual([true, true, false, true]);
+});
+
+describe('receiveQuery', () => {
+  it('ค่าที่หน้าเขียนเอง (มาช้า / ข้ามบางค่า) ไม่ใช่การนำทาง', () => {
+    expect(receiveQuery(['a', 'b', 'c'], 'b')).toEqual({ navigated: false, written: ['c'] });
+    expect(receiveQuery(['c'], 'c')).toEqual({ navigated: false, written: [] });
+  });
+  it('กดเมนู / back = นำทาง · back ไปค่าที่เคยเขียนและมาถึงแล้วก็ใช่', () => {
+    expect(receiveQuery(['a'], '')).toEqual({ navigated: true, written: [] });
+    expect(receiveQuery(receiveQuery(['a'], 'a').written, 'a').navigated).toBe(true);
+  });
 });

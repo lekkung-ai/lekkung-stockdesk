@@ -125,6 +125,15 @@ export function viewToQuery(v: ScannerView): string {
   return q.toString().replace(/%2C/g, ',');
 }
 
+/**
+ * URL เปลี่ยนเป็น query: หน้าเขียนเอง หรือมาจากการนำทาง · written = ค่าที่หน้าเขียนไปแล้วแต่ยังไม่ย้อนกลับมา (เก่า → ใหม่)
+ * ค่าที่หน้าเขียนมาถึงช้าและอาจข้ามบางค่า → ตัดทิ้งถึงตัวที่มาถึง · ค่าอื่น = นำทาง ล้างทั้งหมด
+ */
+export function receiveQuery(written: string[], query: string): { navigated: boolean; written: string[] } {
+  const i = written.lastIndexOf(query);
+  return { navigated: i < 0, written: i < 0 ? [] : written.slice(i + 1) };
+}
+
 /** ป้าย NEW ของแถว: กรองสูตรอยู่ = ดูเฉพาะสูตรที่เลือก · นอกนั้น = เพิ่งติดสูตรใดก็ได้ */
 export function isNewFor(r: Pick<ScannerStock, 'newIn'>, formulas: ReadonlySet<string>): boolean {
   const ids = [...formulas].filter(f => f !== MULTI);

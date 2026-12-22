@@ -3,7 +3,7 @@
 // /scanner (Quant Scanner) — โต๊ะคัดหุ้น: รายชื่อซ้าย + รายละเอียดขวา · กราฟรวม · มือถือทีละตัว
 // กติกากลยุทธ์อยู่ใน lib/quantScanner · รวมกับสูตรคัดหุ้นที่ lib/scannerStocks · แท็บ / ปุ่ม / URL ที่ lib/scannerView
 // "เก็บไว้ดู" = My Stocks เดิม (lib/myStocks) · ปุ่ม "ข้าม" ไปตัวถัดไปอย่างเดียว
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import FullWidthPage from '@/components/FullWidthPage';
@@ -20,7 +20,7 @@ import { extent, fmt, linePath, miniChart, signed } from '@/lib/scanDesk';
 import { ALL_STAGES } from '@/lib/scannerQuery';
 import type { ScannerStock } from '@/lib/scannerStocks';
 import {
-  clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, strategyCount, toggleFormula, toggleStage, toggleStrategy,
+  clearButtons, countTabs, filterStocks, formulaCount, inTab, isNewFor, MULTI, receiveQuery, strategyCount, toggleFormula, toggleStage, toggleStrategy,
   viewFromUrl, viewToQuery, type ScannerView, type TabKey,
 } from '@/lib/scannerView';
 import { useLivePrices } from '@/lib/useLivePrices';
@@ -53,13 +53,38 @@ function useSaved(): ReadonlySet<string> {
 export default function ScannerClient({ data }: { data: QuantScannerData }) {
   const { rows, formula } = data;
   const saved = useSaved();
-  // URL เป็นค่าเริ่มต้น แล้วเก็บใน state (useSearchParams มาช้ากว่าการกดลูกศรรัว ๆ) · เขียนกลับด้วย replaceState
-  const initial = useSearchParams();
-  const [v, setV] = useState<ScannerView>(() => viewFromUrl(initial, rows, (formula?.scans ?? []).map(s => s.id), saved));
+  // ค่าของหน้าเก็บใน state แล้วเขียนลง URL ด้วย replaceState (useSearchParams มาช้ากว่าการกดลูกศรรัว ๆ)
+  // URL เปลี่ยนจากการนำทาง (กดเมนู / ลิงก์ / back) → อ่านค่าใหม่ · URL ที่หน้าเขียนเอง (written) → ข้าม
+  const params = useSearchParams();
+  const query = params.toString();
+  const readUrl = (sp: Pick<URLSearchParams, 'get'> = params) => viewFromUrl(sp, rows, (formula?.scans ?? []).map(s => s.id), saved);
+  const [v, setV] = useState<ScannerView>(() => readUrl());
+  const [seen, setSeen] = useState(query);
+  const [written, setWritten] = useState<string[]>([]);
+  if (query !== seen) {
+    const next = receiveQuery(written, query);
+    setSeen(query);
+    setWritten(next.written);
+    if (next.navigated) setV(readUrl());
+  }
+  // กดปุ่มแล้วกดเมนูทันที: URL กลับมาค่าเดิมก่อน useSearchParams เห็นค่าที่เขียน (query ไม่เปลี่ยน) → เทียบกับ URL จริงอีกครั้ง
+  const settle = useEffectEvent(() => {
+    const url = new URLSearchParams(window.location.search);
+    if (window.location.pathname !== '/scanner' || url.toString() === written.at(-1)) return;
+    setWritten([]);
+    setV(readUrl(url));
+  });
+  useEffect(() => {
+    if (!written.length) return;
+    const t = setTimeout(settle, 300);
+    return () => clearTimeout(t);
+  }, [written]);
   const [panel, setPanel] = useState(false);
   const update = (next: ScannerView) => {
+    const q = viewToQuery(next);
     setV(next);
-    window.history.replaceState(null, '', `/scanner?${viewToQuery(next)}`);
+    setWritten(w => [...w, new URLSearchParams(q).toString()]);
+    window.history.replaceState(null, '', `/scanner?${q}`);
   };
   const pick = (ticker: string) => update({ ...v, ticker });
 
