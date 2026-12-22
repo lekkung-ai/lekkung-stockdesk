@@ -58,12 +58,14 @@ describe('mergeStocks', () => {
 
 describe('ปุ่มสูตรคัดหุ้น', () => {
   it('เลขบนปุ่ม = ติดสูตร + ผ่าน ADTV เท่านั้น ไม่ขึ้นกับแท็บ / Stage', () => {
-    expect([formulaCount(rows, 5, IDS[0]), formulaCount(rows, 0, IDS[0]), formulaCount(rows, 5, IDS[1]), formulaCount(rows, 5, MULTI)]).toEqual([3, 4, 1, 1]);
+    const n = (q: string, id: string) => formulaCount(rows, open(q), id, NO);
+    expect([n('', IDS[0]), n('adtv=0', IDS[0]), n('', IDS[1]), n('', MULTI)]).toEqual([3, 4, 1, 1]);
+    expect([n('tab=watch', IDS[0]), n('stage=Bear', IDS[0])]).toEqual([3, 3]);
   });
   it('กดแล้วเห็นครบเท่าเลขบนปุ่ม (รวมหุ้นขาลง) · ยกเลิกแล้วกลับแท็บ / Stage เดิม', () => {
     const v0 = open('tab=near'), v1 = toggleFormula(v0, IDS[0]);
     expect([v1.tab, v1.stages.size]).toEqual(['all', 0]);
-    expect(names(v1)).toHaveLength(formulaCount(rows, 5, IDS[0]));
+    expect(names(v1)).toHaveLength(formulaCount(rows, v0, IDS[0], NO));
     const v2 = toggleFormula(v1, IDS[1]);
     const back = toggleFormula(toggleFormula(v2, IDS[0]), IDS[1]);
     expect(viewToQuery(back)).toBe(viewToQuery(v0));
@@ -75,7 +77,7 @@ describe('ปุ่มสูตรคัดหุ้น', () => {
 describe('แท็บและ URL', () => {
   it('ติดเฉพาะสูตรนับเฉพาะแท็บทั้งหมด', () => {
     expect(countTabs(rows)).toEqual({ today: 0, near: 1, watch: 2, all: 6 });
-    expect(strategyCount(rows, open('tab=watch&stage=all'), 'kell')).toBe(2);
+    expect(strategyCount(rows, open('tab=watch&stage=all'), 'kell', NO)).toBe(2);
   });
   it('ไม่ระบุแท็บ = แท็บแรกที่มีหุ้น · ระบุแล้วใช้ตามนั้นแม้ว่าง', () => {
     expect([open('').tab, open('tab=today').tab, open('tab=zzz').tab]).toEqual(['near', 'today', 'near']);
@@ -112,5 +114,30 @@ describe('receiveQuery', () => {
   it('กดเมนู / back = นำทาง · back ไปค่าที่เคยเขียนและมาถึงแล้วก็ใช่', () => {
     expect(receiveQuery(['a'], '')).toEqual({ navigated: true, written: [] });
     expect(receiveQuery(receiveQuery(['a'], 'a').written, 'a').navigated).toBe(true);
+  });
+});
+
+describe('เลขบนปุ่ม = จำนวนที่เห็นหลังกด', () => {
+  const STRATEGIES = ['sepa', 'kell', 'rs7', 'breakout', 'lekkung', 'ppbp'] as const;
+  const FORMULAS = [...IDS, MULTI];
+  const SAVED = new Set(['NEAR', 'GRAY', 'PENNY']);
+  const starts = ['', 'tab=near', 'tab=watch&adtv=0', 'tab=all&stage=all', 'sub=Banking', 'filter=saved', 'need=sepa&adtv=0'];
+  const shown = (v: ReturnType<typeof open>) => filterStocks(rows, v, SAVED).filter(r => inTab(r, v.tab)).length;
+  it.each(starts)('ทุกคู่ กลยุทธ์ × สูตร ทั้งสองลำดับ (%s)', q => {
+    const v0 = open(q, SAVED);
+    for (const k of STRATEGIES) {
+      expect(strategyCount(rows, v0, k, SAVED)).toBe(shown(toggleStrategy(v0, k)));
+      for (const f of FORMULAS) {
+        const byStrategy = toggleStrategy(v0, k), byFormula = toggleFormula(v0, f);
+        expect(formulaCount(rows, byStrategy, f, SAVED)).toBe(shown(toggleFormula(byStrategy, f)));
+        expect(strategyCount(rows, byFormula, k, SAVED)).toBe(shown(toggleStrategy(byFormula, k)));
+      }
+    }
+  });
+  it('ปุ่มอื่นในแถวเดียวกันที่กดอยู่ ไม่เปลี่ยนเลขของปุ่มอื่น', () => {
+    const v0 = open('tab=all&stage=all');
+    expect(strategyCount(rows, toggleStrategy(v0, 'sepa'), 'kell', NO)).toBe(strategyCount(rows, v0, 'kell', NO));
+    const f = toggleFormula(v0, IDS[0]);
+    expect(formulaCount(rows, f, IDS[1], NO)).toBe(formulaCount(rows, v0, IDS[1], NO));
   });
 });

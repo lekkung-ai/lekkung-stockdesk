@@ -45,14 +45,14 @@ export function countTabs(rows: ScannerStock[]): Record<TabKey, number> {
   return { ...tabCounts(listed), all: rows.length };
 }
 
-/** เลขบนปุ่มกลยุทธ์ = จำนวนในแท็บนี้ถ้ากดปุ่มนั้นปุ่มเดียว */
-export function strategyCount(rows: ScannerStock[], v: ScannerView, key: StrategyKey): number {
-  return filterStocks(rows, { ...v, strategies: new Set([key]), formulas: NONE, mine: false }, NONE).filter(r => inTab(r, v.tab)).length;
+/** เลขบนปุ่ม = จำนวนหุ้นที่เห็นเมื่อกดปุ่มนั้น · ปุ่มอื่นในแถวเดียวกันที่กดอยู่ไม่นับรวม · อีกแถวต้องติดด้วย */
+export function strategyCount(rows: ScannerStock[], v: ScannerView, key: StrategyKey, saved: ReadonlySet<string>): number {
+  return filterStocks(rows, { ...v, strategies: new Set([key]) }, saved).filter(r => inTab(r, v.tab)).length;
 }
 
-/** เลขบนปุ่มสูตร = ทุกตัวที่ติดสูตรนั้นและผ่าน ADTV ที่เลือก · ไม่ขึ้นกับแท็บ / Stage / ตัวกรองอื่น */
-export function formulaCount(rows: ScannerStock[], minAdtv: number, id: string): number {
-  return rows.filter(r => hasFormula(r, id) && inMinAdtv(r.adtv, minAdtv)).length;
+/** ปุ่มสูตรพาไปแท็บ "ทั้งหมด" + ทุก Stage จึงไม่นับตามแท็บ / Stage */
+export function formulaCount(rows: ScannerStock[], v: ScannerView, id: string, saved: ReadonlySet<string>): number {
+  return filterStocks(rows, { ...v, formulas: new Set([id]), stages: NONE }, saved).length;
 }
 
 const toggled = <T,>(s: ReadonlySet<T>, x: T): Set<T> => { const n = new Set(s); if (!n.delete(x)) n.add(x); return n; };

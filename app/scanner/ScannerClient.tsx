@@ -37,7 +37,8 @@ const TABS: { key: TabKey; label: string; title: string; num: string }[] = [
 ];
 const BTN = 'inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 px-3.5 text-body text-ink transition-colors hover:bg-white/5';
 const MAIN_BTN = 'min-h-11 rounded-lg bg-[#8e90ff] px-5 text-body font-semibold text-[#0d0f15] transition-colors hover:bg-[#a9abff]';
-const pill = (on: boolean) => `min-h-11 whitespace-nowrap rounded-full border px-3.5 text-body font-medium transition-colors ${on ? 'border-ink bg-ink text-[#0d0f15]' : 'border-white/20 text-white/85 hover:bg-white/5'}`;
+/** none = เลข 0: สีจางลง แต่ยังอ่านออกและกดได้ */
+const pill = (on: boolean, none = false) => `min-h-11 whitespace-nowrap rounded-full border px-3.5 text-body font-medium transition-colors ${on ? 'border-ink bg-ink text-[#0d0f15]' : `hover:bg-white/5 ${none ? 'border-white/10 text-white/55' : 'border-white/20 text-white/85'}`}`;
 const thaiDate = (iso: string) => `${formatShortThaiDate(iso)} ${Number(iso.slice(0, 4)) + 543}`;
 
 const subscribeSaved = (cb: () => void) => {
@@ -129,22 +130,28 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
 
   const groups = (
     <div className="space-y-1.5">
-      <ChipGroup label="กลยุทธ์" testId="qs-strategy">
-        {STRATEGY_ORDER.map(k => (
-          <button key={k} type="button" aria-pressed={v.strategies.has(k)} onClick={() => update(toggleStrategy(v, k))} data-key={k} className={pill(v.strategies.has(k))}>
-            {STRATEGY_LABEL[k]} <span className="opacity-70">{strategyCount(rows, v, k)}</span>
-          </button>
-        ))}
+      <ChipGroup label="กลยุทธ์" hint="มีจุดเข้า" testId="qs-strategy">
+        {STRATEGY_ORDER.map(k => {
+          const n = strategyCount(rows, v, k, saved);
+          return (
+            <button key={k} type="button" aria-pressed={v.strategies.has(k)} onClick={() => update(toggleStrategy(v, k))} data-key={k} className={pill(v.strategies.has(k), n === 0)}>
+              {STRATEGY_LABEL[k]} <span className="opacity-70">{n}</span>
+            </button>
+          );
+        })}
       </ChipGroup>
-      <ChipGroup label="สูตรคัดหุ้น" testId="qs-formula">
-        {formula ? [...formula.scans, { id: MULTI, label: 'ติด 2 สูตรขึ้นไป', ok: true }].map(s => (
-          <button key={s.id} type="button" aria-pressed={v.formulas.has(s.id)} onClick={() => update(toggleFormula(v, s.id))} disabled={!s.ok && !v.formulas.has(s.id)} data-key={s.id} className={pill(v.formulas.has(s.id))}>
-            {s.label} <span className={s.ok ? 'opacity-70' : 'text-amber-400'}>{s.ok ? formulaCount(rows, v.minAdtv, s.id) : 'ดึงไม่สำเร็จ'}</span>
-          </button>
-        )) : <span className="flex min-h-11 items-center text-body text-amber-400" data-testid="qs-no-formula">ดึงไม่สำเร็จในรอบนี้ (ไม่ได้แปลว่าไม่มีหุ้นติด)</span>}
+      <ChipGroup label="สูตรคัดหุ้น" hint="รายชื่อน่าดู ไม่มีจุดเข้า" testId="qs-formula">
+        {formula ? [...formula.scans, { id: MULTI, label: 'ติด 2 สูตรขึ้นไป', ok: true }].map(s => {
+          const n = s.ok ? formulaCount(rows, v, s.id, saved) : null;
+          return (
+            <button key={s.id} type="button" aria-pressed={v.formulas.has(s.id)} onClick={() => update(toggleFormula(v, s.id))} disabled={!s.ok && !v.formulas.has(s.id)} data-key={s.id} className={pill(v.formulas.has(s.id), n === 0)}>
+              {s.label} <span className={s.ok ? 'opacity-70' : 'text-amber-400'}>{n ?? 'ดึงไม่สำเร็จ'}</span>
+            </button>
+          );
+        }) : <span className="flex min-h-11 items-center text-body text-amber-400" data-testid="qs-no-formula">ดึงไม่สำเร็จในรอบนี้ (ไม่ได้แปลว่าไม่มีหุ้นติด)</span>}
       </ChipGroup>
       <p className="text-label text-meta" data-testid="qs-chip-note">
-        เลขกลยุทธ์ = จำนวนในแท็บนี้ · เลขสูตร = ทุกตัวที่ติดสูตรและผ่าน ADTV กดแล้วแสดงทุกแท็บ ทุก Stage · เลือก 2 กลุ่ม = ต้องติดทั้งคู่
+        เลขบนปุ่ม = จำนวนหุ้นที่จะเห็นเมื่อกด · เลือกทั้ง 2 แถว = ต้องติดทั้งคู่
       </p>
     </div>
   );
@@ -270,10 +277,14 @@ function Notice({ children, testId }: { children: ReactNode; testId: string }) {
   );
 }
 
-function ChipGroup({ label, testId, children }: { label: string; testId: string; children: ReactNode }) {
+function ChipGroup({ label, hint, testId, children }: { label: string; hint?: string; testId: string; children: ReactNode }) {
   return (
-    <div className="md:grid md:grid-cols-[84px_minmax(0,1fr)] md:gap-2">
-      <span className="text-body font-semibold leading-[44px] text-ink">{label}</span>
+    // คำอธิบายใต้ชื่อแถวต้องไม่ดันความสูง (สองบรรทัดรวมกันไม่เกินปุ่ม 44px) · จอเล็กวางต่อท้ายชื่อ
+    <div className="md:grid md:grid-cols-[152px_minmax(0,1fr)] md:gap-2">
+      <span className="flex min-h-11 flex-wrap items-center gap-x-2 md:flex-col md:items-start md:justify-center">
+        <span className="text-body font-semibold leading-5 text-ink">{label}</span>
+        {hint && <span className="whitespace-nowrap text-label leading-[18px] text-meta">{hint}</span>}
+      </span>
       <div className="flex min-w-0 flex-wrap gap-2" data-testid={testId}>{children}</div>
     </div>
   );
