@@ -25,6 +25,9 @@ const COUNTS = {
   lekkungDaytrade: lekkungDaytradeData.length,
 };
 
+// คิดตอน build ใน next.config.ts · '' / ไม่มี = ไม่แสดงจำนวน
+const SCAN_DESK_COUNT = process.env.NEXT_PUBLIC_SCAN_DESK_COUNT ? Number(process.env.NEXT_PUBLIC_SCAN_DESK_COUNT) : undefined;
+
 interface NavItem {
   label: string;
   href: string;
@@ -74,6 +77,7 @@ const NAV_GROUPS: NavGroup[] = [
     section: 'Scanner',
     items: [
       { label: 'Quant Scanner', href: '/scanner', icon: ScanLine },
+      { label: 'โต๊ะคัดหุ้น', href: '/scan-desk', icon: ClipboardList, count: SCAN_DESK_COUNT },
       { label: 'Lekkung Growth', href: '/lekkung', icon: Activity, indent: true, count: COUNTS.lekkung },
       { label: 'Lekkung Daytrade Scan', href: '/lekkung-daytrade', icon: Flame, indent: true, count: COUNTS.lekkungDaytrade },
       { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy, indent: true },
