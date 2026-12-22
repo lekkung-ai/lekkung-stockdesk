@@ -13,7 +13,7 @@ import type { ScannerView } from '@/lib/scannerView';
 import { pendingLabel } from '@/lib/stageConfirm';
 import { formatShortThaiDate } from '@/lib/utils';
 import StrategyPlanTable from '@/components/StrategyPlanTable';
-import { CARD, New, NO_ENTRY, StageBadge, upDown, type LivePrice } from './parts';
+import { CARD, New, NO_ENTRY, StageBadge, StatusChips, upDown, type LivePrice } from './parts';
 import StockGraph, { SeenLine } from './StockGraph';
 
 const RC_HREF: Record<StrategyKey, string> = {
@@ -43,9 +43,9 @@ function ReportCardCell({ k, rc }: { k: StrategyKey; rc: QsReportCard | undefine
   );
 }
 
-function Plan({ s, rc }: { s: ScannerStock; rc: QuantScannerData['reportCard'] }) {
+export function Plan({ s, rc }: { s: ScannerStock; rc: QuantScannerData['reportCard'] }) {
   return (
-    <div className={`${CARD} px-5 py-4`} data-testid="qs-plan">
+    <div className={`${CARD} px-4 py-3.5 md:px-5 md:py-4`} data-testid="qs-plan">
       <h3 className="mb-2 text-section font-semibold text-white">แผนตามกลยุทธ์</h3>
       {s.chips.length > 0 ? <StrategyPlanTable chips={s.chips} extra={k => <ReportCardCell k={k} rc={rc[k]} />} /> : (
         <>
@@ -112,6 +112,7 @@ export default function StockDetail({ data, s, v, live, phone = false, actions }
           </div>
           {!phone && <div className="ml-auto flex flex-wrap gap-2">{actions}</div>}
         </div>
+        {!phone && s.chips.length > 0 && <div className="mt-3"><StatusChips chips={s.chips} /></div>}
         <div className={phone ? '' : 'mt-3'}><SeenLine seen={seen} price={live.price} /></div>
         <StockGraph key={s.ticker} stock={s} dates={f?.dates ?? []} phone={phone} seen={seen?.info ?? null} />
         {phone && actions}

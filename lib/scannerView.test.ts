@@ -131,7 +131,7 @@ describe('แท็บและ URL', () => {
     expect(names(open('filter=saved', new Set(['GRAY'])), new Set(['GRAY']))).toEqual(['GRAY']);
   });
   it('ไป-กลับ URL ได้ค่าเดิม', () => {
-    for (const q of ['tab=near', 'tab=all&view=wall&strategy=kell&need=rs7&filter=multi,saved&adtv=2&stage=Bull,Bear&sub=Banking&ticker=NEAR', 'tab=watch&stage=all']) expect(viewToQuery(open(q))).toBe(q);
+    for (const q of ['tab=near', 'tab=all&view=wall&strategy=kell&need=rs7&filter=multi,saved&adtv=2&stage=Bull,Bear&sub=Banking&ticker=NEAR', 'tab=watch&stage=all', 'tab=near&view=table']) expect(viewToQuery(open(q))).toBe(q);
   });
 });
 

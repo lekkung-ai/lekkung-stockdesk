@@ -16,7 +16,7 @@ import { addMyStockSymbol, loadMyStockSymbols, toggleMyStockSymbol } from '@/lib
 import { livePriceTitle } from '@/lib/priceSource';
 import { nearestText, QS_DEFAULT_STAGES, QS_MIN_PRICE, STRATEGY_LABEL } from '@/lib/quantScanner';
 import type { QuantScannerData } from '@/lib/quantScannerData';
-import { extent, fmt, linePath, miniChart, signed } from '@/lib/scanDesk';
+import { fmt, miniChart, signed } from '@/lib/scanDesk';
 import { ALL_STAGES } from '@/lib/scannerQuery';
 import type { ScannerStock } from '@/lib/scannerStocks';
 import {
@@ -25,10 +25,11 @@ import {
 } from '@/lib/scannerView';
 import { useLivePrices } from '@/lib/useLivePrices';
 import { formatShortThaiDate } from '@/lib/utils';
-import { CARD, New, NO_ENTRY, StageBadge, StrategyChips, upDown, type LivePrice } from './parts';
+import { CARD, FormulaTags, New, NO_ENTRY, StageBadge, StatusChips, StrategyChips, Trend, upDown, type LivePrice } from './parts';
 import { EMA_COLOR, PRICE_COLOR } from './PriceChart';
 import StockDetail from './StockDetail';
 import { CardSources, StrategyCards } from './StrategyCards';
+import { PhoneList, TableView } from './TableView';
 
 const TABS: { key: TabKey; label: string; title: string; num: string }[] = [
   { key: 'today', label: 'เข้าวันนี้', title: 'มีป้ายเขียวอย่างน้อย 1 กลยุทธ์', num: 'text-[#2fd3b3]' },
@@ -90,6 +91,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
     window.history.replaceState(null, '', `/scanner?${q}`);
   };
   const pick = (ticker: string) => update({ ...v, ticker });
+  const openChart = (ticker: string) => { update({ ...v, view: 'desk', ticker }); document.getElementById('app-scroll')?.scrollTo(0, 0); };
 
   const filtered = useMemo(() => filterStocks(rows, v, saved), [rows, v, saved]);
   const counts = countTabs(filtered);
@@ -202,7 +204,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
             My Stocks <span className="opacity-70">{filterStocks(rows, { ...v, mine: true }, saved).filter(r => inTab(r, v.tab)).length}</span>
           </button>
           <div className="hidden rounded-lg border border-white/[0.12] md:flex" role="group" aria-label="มุมมอง">
-            {([['desk', 'ทีละตัว'], ['wall', 'กราฟรวม']] as const).map(([k, label]) => (
+            {([['desk', 'ทีละตัว'], ['table', 'ตาราง'], ['wall', 'กราฟรวม']] as const).map(([k, label]) => (
               <button key={k} type="button" aria-pressed={v.view === k} onClick={() => update({ ...v, view: k })} data-testid={`qs-view-${k}`}
                 className={`min-h-11 rounded-lg px-3 text-body transition-colors ${v.view === k ? 'bg-white/10 text-white' : 'text-meta hover:text-white'}`}>{label}</button>
             ))}
@@ -228,7 +230,8 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
       <div className="hidden md:block">{groups}</div>
 
       <div className="hidden md:block">
-        {v.view === 'wall' ? <Wall list={list} v={v} saved={saved} live={live} empty={empty} onOpen={ticker => { update({ ...v, view: 'desk', ticker }); document.getElementById('app-scroll')?.scrollTo(0, 0); }} /> : (
+        {v.view === 'table' ? <TableView data={data} list={list} v={v} saved={saved} live={live} empty={empty} onChart={openChart} />
+        : v.view === 'wall' ? <Wall list={list} v={v} saved={saved} live={live} empty={empty} onOpen={openChart} /> : (
           <div className="@container">
             <div className="grid items-start gap-4 @2xl:grid-cols-[300px_minmax(0,1fr)] @4xl:grid-cols-[340px_minmax(0,1fr)] @6xl:grid-cols-[410px_minmax(0,1fr)]">
               <StockList list={list} cur={cur} v={v} saved={saved} live={live} empty={empty} onPick={pick}
@@ -246,12 +249,19 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
       </div>
 
       <div className="space-y-3 md:hidden" data-testid="qs-phone">
-        {!cur ? <div className={`${CARD} p-8 text-center text-body text-meta`}>{empty}</div> : (
+        <div className="grid grid-cols-2 rounded-lg border border-white/[0.12]" role="group" aria-label="มุมมอง">
+          {([['desk', 'ทีละตัว'], ['table', 'รายชื่อ']] as const).map(([k, label]) => (
+            <button key={k} type="button" aria-pressed={(v.view === 'table') === (k === 'table')} onClick={() => update({ ...v, view: k })} data-testid={`qs-phone-${k}`}
+              className={`min-h-11 rounded-lg text-body ${(v.view === 'table') === (k === 'table') ? 'bg-white/10 text-white' : 'text-meta'}`}>{label}</button>
+          ))}
+        </div>
+        {v.view === 'table' ? <PhoneList data={data} list={list} v={v} saved={saved} live={live} empty={empty} onChart={openChart} />
+        : !cur ? <div className={`${CARD} p-8 text-center text-body text-meta`}>{empty}</div> : (
           <>
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-label text-meta">ตัวที่ {at + 1} จาก {list.length}</span>
-              <StrategyChips chips={cur.chips} />
-              {(formula?.scans ?? []).filter(s => cur.scans.includes(s.id)).map(s => <span key={s.id} className="rounded-md border border-dashed border-[#8e90ff]/50 px-2 py-0.5 text-label font-semibold text-[#dcdcff]">{s.label}</span>)}
+              <StatusChips chips={cur.chips} />
+              <FormulaTags scans={cur.scans} all={formula?.scans ?? []} />
             </div>
             <StockDetail data={data} s={cur} v={v} live={live(cur)} phone actions={
               // อยู่ในเนื้อหน้า ไม่ลอยทับตัวเลข
@@ -356,7 +366,6 @@ function StockList({ list, cur, v, saved, live, empty, onPick, head }: ListProps
 }
 
 function Row({ r, on, isNew, saved, live, onPick }: { r: ScannerStock; on: boolean; isNew: boolean; saved: boolean; live: LivePrice; onPick: (t: string) => void }) {
-  const p = r.closes.slice(-63), e = extent(p), known = p.filter((x): x is number => x != null);
   const near = r.chips.length ? nearestText(r.chips) : NO_ENTRY;
   return (
     <button type="button" aria-pressed={on} onClick={() => onPick(r.ticker)} data-row={r.ticker} data-only={r.tab == null ? 'formula' : undefined}
@@ -365,9 +374,7 @@ function Row({ r, on, isNew, saved, live, onPick }: { r: ScannerStock; on: boole
         <strong className="text-body font-semibold text-white">{r.ticker}</strong><StageBadge stage={r.stage} />{isNew && <New />}
         {saved && <span className="text-label text-[#a9abff]" title="อยู่ใน My Stocks" aria-label="เก็บไว้แล้ว">★</span>}
       </span>
-      <svg viewBox="0 0 64 22" className="hidden h-[22px] w-full @6xl:block" aria-hidden="true">
-        {e && <path d={linePath(p, i => 1 + (i * 62) / Math.max(1, p.length - 1), x => 20 - ((x - e[0]) / (e[1] - e[0] || 1)) * 18)} fill="none" stroke={known[known.length - 1] >= known[0] ? '#34d399' : '#fb7185'} strokeWidth={1.4} strokeLinejoin="round" />}
-      </svg>
+      <Trend closes={r.closes} className="hidden @6xl:block" />
       <span className={`text-right text-body font-semibold ${live.faded ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}`} title={live.title}>{fmt(live.price)}</span>
       <span className={`text-right text-body font-semibold ${r.rs != null && r.rs >= 90 ? 'text-white' : 'text-meta'}`}>{r.rs ?? '—'}</span>
       <span className="flex min-w-0 items-center gap-1.5 @6xl:col-span-2">

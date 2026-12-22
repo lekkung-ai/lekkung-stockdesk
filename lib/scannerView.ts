@@ -13,7 +13,8 @@ export const MULTI = 'multi';
 
 export interface ScannerView {
   tab: TabKey;
-  view: 'desk' | 'wall';
+  /** desk = ทีละตัว · table = ตาราง (มือถือ = รายชื่อเป็นการ์ด) · wall = กราฟรวม (มือถือแสดงทีละตัว) */
+  view: 'desk' | 'table' | 'wall';
   /** ปุ่มแถวกลยุทธ์ที่เลือก (ได้ทีละปุ่ม): กลยุทธ์ / ANY */
   strategy: StrategyKey | typeof ANY | null;
   /** ต้องผ่านทุกตัว (มาจาก ?need= ของหน้าอื่น) */
@@ -100,7 +101,7 @@ export function viewFromUrl(sp: Params, rows: ScannerStock[], formulaIds: string
   const ticker = sp.get('ticker')?.toUpperCase() ?? null;
   const sub = sp.get('sub');
   const v: ScannerView = {
-    tab: tabRaw ?? 'all', view: sp.get('view') === 'wall' ? 'wall' : 'desk',
+    tab: tabRaw ?? 'all', view: (['table', 'wall'] as const).find(x => x === sp.get('view')) ?? 'desk',
     strategy, need: parseNeed(sp.get('need')),
     formula, mine: filter.includes('saved'),
     minAdtv: parseAdtv(sp.get('adtv'), DEFAULT_MIN_ADTV_MB),
@@ -122,7 +123,7 @@ export function viewFromUrl(sp: Params, rows: ScannerStock[], formulaIds: string
 export function viewToQuery(v: ScannerView): string {
   const q = new URLSearchParams();
   q.set('tab', v.tab);
-  if (v.view === 'wall') q.set('view', 'wall');
+  if (v.view !== 'desk') q.set('view', v.view);
   if (v.strategy) q.set('strategy', v.strategy);
   if (v.need.length) q.set('need', v.need.join(','));
   const filter = [...(v.formula ? [v.formula] : []), ...(v.mine ? ['saved'] : [])];

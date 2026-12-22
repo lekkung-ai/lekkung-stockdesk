@@ -29,6 +29,15 @@ function getStartDate(tf: Timeframe): string {
   return d.toISOString().slice(0, 10);
 }
 
+/** roomy: เว้นที่ขวา ~7% ให้ป้าย "เจอครั้งแรก" ของวันล่าสุดไม่โดนตัดขอบ */
+function showRange(chart: IChartApi, data: OhlcvPoint[], tf: Timeframe, roomy: boolean) {
+  const startDate = getStartDate(tf), last = data.length - 1;
+  if (roomy) {
+    const from = Math.max(0, data.findIndex(d => d.time >= startDate));
+    chart.timeScale().setVisibleLogicalRange({ from, to: last + Math.max(2, (last - from) * 0.07) });
+  } else chart.timeScale().setVisibleRange({ from: startDate as Time, to: data[last].time as Time });
+}
+
 function calcEMA(data: OhlcvPoint[], period: number): { time: string; value: number }[] {
   if (data.length < period) return [];
   const k = 2 / (period + 1);
@@ -355,9 +364,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     }
 
     // Set initial visible range
-    const startDate = getStartDate(timeframeRef.current);
-    const lastDate = chartData[chartData.length - 1].time;
-    chart.timeScale().setVisibleRange({ from: startDate as Time, to: lastDate as Time });
+    showRange(chart, chartData, timeframeRef.current, roomy);
 
     chartRef.current = chart;
 
@@ -372,10 +379,8 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
   // Update visible range when timeframe changes (chart already created)
   useEffect(() => {
     if (!chartRef.current || !chartData.length) return;
-    const startDate = getStartDate(timeframe);
-    const lastDate = chartData[chartData.length - 1].time;
-    chartRef.current.timeScale().setVisibleRange({ from: startDate as Time, to: lastDate as Time });
-  }, [timeframe, chartData]);
+    showRange(chartRef.current, chartData, timeframe, roomy);
+  }, [timeframe, chartData, roomy]);
 
   const legend = roomy ? 'text-label text-white/70' : 'text-[10px] text-white/30';
   return (
