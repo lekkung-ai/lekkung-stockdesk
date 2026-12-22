@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-21T21:01:58+07:00",
- "as_of": "2026-12-21",
+ "generated_at": "2026-12-22T09:02:04+07:00",
+ "as_of": "2026-12-22",
  "schema_version": 1,
  "sources": {
   "set_news": {
    "headlines": 20,
-   "fetched_now": 1,
+   "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 5
+  "requests": 4
  },
  "counts": {
   "board": 7,
@@ -815,69 +815,6 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/1622NWS171120260800025040T.pdf"
-  },
-  "108017301": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "RWI",
-   "date": "2026-11-16",
-   "data": {
-    "ticker": "RWI",
-    "date": "2026-11-17",
-    "source_type": "PP",
-    "shares": {
-     "old": 915277061,
-     "new": 304929659,
-     "total": 1220206720,
-     "basis": "actual"
-    },
-    "price": 0.2,
-    "prices": null,
-    "ratio": null,
-    "allottees": [
-     {
-      "name": "บริลเลียนท์ สโตนส์ เทรดดิ้ง พีทีอี. แอลทีดี.",
-      "shares": 304929659
-     }
-    ],
-    "subscription": [
-     "2026-11-10",
-     "2026-11-10"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/1174NWS161120260800036090T.pdf"
-  },
-  "108017201": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "IROYAL",
-   "date": "2026-11-16",
-   "data": {
-    "ticker": "IROYAL",
-    "date": "2026-11-17",
-    "source_type": "W",
-    "shares": {
-     "old": 230000000,
-     "new": 58033232,
-     "total": 288033232,
-     "basis": "actual"
-    },
-    "price": 2.92,
-    "prices": null,
-    "ratio": {
-     "a": 1.0,
-     "b": 1.0257
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-28"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/8000NWS161120260800026590T.pdf"
   },
   "108306601": {
    "status": "ok",
