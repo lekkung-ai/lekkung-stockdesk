@@ -1,23 +1,13 @@
-import fs from "fs";
-import path from "path";
 import type { NextConfig } from "next";
-import { buildDesk } from "./lib/scanDesk";
-
-// จำนวนหุ้นข้างเมนู "โต๊ะคัดหุ้น" (components/Sidebar.tsx) — คิดตอน build เพื่อไม่ต้องส่ง tv_scans.json (~100 KB) ไปทุกหน้า
-// ไม่มีไฟล์ / อ่านไม่ได้ → "" = เมนูไม่แสดงจำนวน
-function scanDeskCount(): string {
-  const read = (name: string): unknown => {
-    try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "scans", name), "utf-8")); } catch { return null; }
-  };
-  const desk = buildDesk({ tv: read("tv_scans.json"), lekkung: read("lekkung_daytrade.json"), history: null, lekkungDiff: null, combined: null, marketStage: null });
-  return desk ? String(desk.stocks.length) : "";
-}
 
 const nextConfig: NextConfig = {
-  env: { NEXT_PUBLIC_SCAN_DESK_COUNT: scanDeskCount() },
   async redirects() {
     // /sector-rotation (RRG) was replaced by /sector-flow
-    return [{ source: '/sector-rotation', destination: '/sector-flow', permanent: false }];
+    // /scan-desk รวมเข้า /scanner แล้ว (?ticker= ?view= ?filter= ส่งต่อไปด้วย)
+    return [
+      { source: '/sector-rotation', destination: '/sector-flow', permanent: false },
+      { source: '/scan-desk', destination: '/scanner', permanent: false },
+    ];
   },
   outputFileTracingIncludes: {
     // Every path a Route Handler reads via fs.readFileSync at request time
