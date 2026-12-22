@@ -8,6 +8,7 @@ import { readOverview, type OvLight } from '@/lib/overviewData';
 import { applyExperimental, buildRows, STRATEGY_ORDER, type StrategyKey } from '@/lib/quantScanner';
 import { buildDesk, type DeskScan } from '@/lib/scanDesk';
 import { newFromDiffs, strategyFiles, type StrategyFiles } from '@/lib/strategyCards';
+import { buildSeen } from '@/lib/firstSeen';
 import { mergeStocks, type ScannerStock } from '@/lib/scannerStocks';
 import { scanDateOf } from '@/lib/staleScan';
 
@@ -35,9 +36,11 @@ export function loadQuantScanner(): QuantScannerData {
   const ov = readOverview(readJsonFile(path.join(cwd, 'data', 'scans', 'overview.json')));
   const combined = readJsonFile(path.join(cwd, 'data', 'scans', 'combined.json'));
   const sparklines = readJsonFile(path.join(cwd, 'data', 'scans', 'sparklines.json'));
+  const reportCard = readJsonFile(path.join(cwd, 'data', 'scans', 'report_card.json'));
+  const history = readJsonFile(path.join(cwd, 'data', 'scans', 'tv_scans_history.json'));
   const desk = buildDesk({
     tv: readJsonFile(path.join(cwd, 'data', 'scans', 'tv_scans.json')),
-    history: readJsonFile(path.join(cwd, 'data', 'scans', 'tv_scans_history.json')),
+    history,
     lekkung: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_daytrade.json')),
     lekkungDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_daytrade_diff.json')),
   });
@@ -50,11 +53,20 @@ export function loadQuantScanner(): QuantScannerData {
     breakout: readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_diff.json')),
     lekkung: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')),
   }, scanDate);
+  const seen = buildSeen({
+    sepa: readJsonFile(path.join(cwd, 'data', 'scans', 'sepa_history.json')),
+    kell: readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell_history.json')),
+    breakout: readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_history.json')),
+    lekkung: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_history.json')),
+    oneil: readJsonFile(path.join(cwd, 'data', 'scans', 'oneil_history.json')),
+    daytrade: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_daytrade_history.json')),
+    formulas: history, reportCard,
+  }, desk, scanDate);
   return {
     rows: mergeStocks(rows, inputs, desk, {
       combined, marketStage: readJsonFile(path.join(cwd, 'data', 'scans', 'market_stage.json')),
       sparklines: isObj(sparklines) && isObj(sparklines.data) ? sparklines.data : {},
-      newBy,
+      newBy, seen,
     }),
     light: ov.light,
     overviewAsOf: ov.asOf,
@@ -63,7 +75,7 @@ export function loadQuantScanner(): QuantScannerData {
     files: strategyFiles(inputs, rows),
     withDiff: STRATEGY_ORDER.filter(k => newBy[k]),
     reportCard: reportCardsFromRaw(
-      readJsonFile(path.join(cwd, 'data', 'scans', 'report_card.json')),
+      reportCard,
       readJsonFile(path.join(cwd, 'data', 'scans', 'report_card_events.json')),
     ),
     formula: desk && { tradeDate: desk.tradeDate, scans: desk.scans, dates: desk.dates, setClose: desk.setClose },

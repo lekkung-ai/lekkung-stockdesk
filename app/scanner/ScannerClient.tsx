@@ -196,7 +196,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
           {picked > 0 && <button type="button" onClick={() => update(clearButtons(v))} className={BTN} data-testid="qs-clear">ล้างปุ่ม ({picked})</button>}
           <button type="button" aria-expanded={panel} onClick={() => setPanel(!panel)} className={`${BTN} min-w-0 text-left`} data-testid="qs-filter">
             {panel ? 'ปิดตัวกรอง' : 'ตัวกรอง'}
-            <span className="min-w-0 truncate text-label text-meta">ADTV {adtvLabel(v.minAdtv)}<span className="hidden min-[1400px]:inline"> · {v.stages.size ? ALL_STAGES.filter(s => v.stages.has(s)).join(', ') : 'ทุก Stage'}{v.subsector && ` · ${v.subsector}`}</span></span>
+            <span className="min-w-0 truncate text-label text-meta">ADTV {adtvLabel(v.minAdtv)}<span className="hidden min-[87.5rem]:inline"> · {v.stages.size ? ALL_STAGES.filter(s => v.stages.has(s)).join(', ') : 'ทุก Stage'}{v.subsector && ` · ${v.subsector}`}</span></span>
           </button>
           <button type="button" aria-pressed={v.mine} onClick={() => update({ ...v, mine: !v.mine })} className={pill(v.mine)} data-testid="qs-mine">
             My Stocks <span className="opacity-70">{filterStocks(rows, { ...v, mine: true }, saved).filter(r => inTab(r, v.tab)).length}</span>
@@ -234,7 +234,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
               <StockList list={list} cur={cur} v={v} saved={saved} live={live} empty={empty} onPick={pick}
                 head={<>{list.length} ตัว{formulaOnly > 0 && ` · เฉพาะสูตร ${formulaOnly}`}</>} />
               {cur && (
-                <StockDetail data={data} s={cur} live={live(cur)} actions={<>
+                <StockDetail data={data} s={cur} v={v} live={live(cur)} actions={<>
                   {save}
                   <button type="button" onClick={() => step(-1)} className={BTN}>ก่อนหน้า</button>
                   <button type="button" onClick={() => step(1)} className={MAIN_BTN} data-testid="qs-next">ตัวถัดไป</button>
@@ -253,7 +253,7 @@ export default function ScannerClient({ data }: { data: QuantScannerData }) {
               <StrategyChips chips={cur.chips} />
               {(formula?.scans ?? []).filter(s => cur.scans.includes(s.id)).map(s => <span key={s.id} className="rounded-md border border-dashed border-[#8e90ff]/50 px-2 py-0.5 text-label font-semibold text-[#dcdcff]">{s.label}</span>)}
             </div>
-            <StockDetail data={data} s={cur} live={live(cur)} phone actions={
+            <StockDetail data={data} s={cur} v={v} live={live(cur)} phone actions={
               // อยู่ในเนื้อหน้า ไม่ลอยทับตัวเลข
               <div className="grid grid-cols-2 gap-2.5">
                 <button type="button" onClick={() => step(1)} data-testid="qs-skip" className="h-14 rounded-xl border border-white/20 text-body font-semibold text-ink">ข้าม</button>
@@ -280,7 +280,7 @@ function Notice({ children, testId }: { children: ReactNode; testId: string }) {
 function ChipGroup({ label, hint, extra, testId, children }: { label: string; hint?: string; extra?: ReactNode; testId: string; children: ReactNode }) {
   return (
     // คำอธิบายใต้ชื่อแถวต้องไม่ดันความสูง (สองบรรทัดรวมกันไม่เกินปุ่ม 44px) · จอเล็กวางต่อท้ายชื่อ
-    <div className="md:grid md:grid-cols-[92px_minmax(0,1fr)] min-[1400px]:grid-cols-[134px_minmax(0,1fr)] md:gap-2">
+    <div className="md:grid md:grid-cols-[92px_minmax(0,1fr)] min-[87.5rem]:grid-cols-[134px_minmax(0,1fr)] md:gap-2">
       <span className="flex min-h-11 flex-wrap items-center gap-x-2 md:flex-col md:items-start md:justify-center">
         <span className="text-body font-semibold leading-5 text-ink">{label}</span>
         {hint && <span className="text-label leading-[18px] text-meta">{hint}</span>}

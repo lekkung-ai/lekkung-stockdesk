@@ -7,12 +7,14 @@ import { nearestText, STRATEGY_HREF, STRATEGY_LABEL, type StrategyKey } from '@/
 import type { QsReportCard, QuantScannerData } from '@/lib/quantScannerData';
 import { fmtRcRange, isSmallN, RS7_MEASURE_NOTE } from '@/lib/reportCardMeta';
 import { fmt, relativeToSet, signed, type DeskScan } from '@/lib/scanDesk';
+import { pickSeen } from '@/lib/firstSeen';
 import type { ScannerStock } from '@/lib/scannerStocks';
+import type { ScannerView } from '@/lib/scannerView';
 import { pendingLabel } from '@/lib/stageConfirm';
 import { formatShortThaiDate } from '@/lib/utils';
 import StrategyPlanTable from '@/components/StrategyPlanTable';
 import { CARD, New, NO_ENTRY, StageBadge, upDown, type LivePrice } from './parts';
-import PriceChart from './PriceChart';
+import StockGraph, { SeenLine } from './StockGraph';
 
 const RC_HREF: Record<StrategyKey, string> = {
   sepa: '/report-card/sepa', kell: '/report-card/kell', rs7: '/report-card/rs7', breakout: '/report-card/breakout',
@@ -71,10 +73,11 @@ function Why({ scan, on, isNew }: { scan: DeskScan; on: boolean; isNew: boolean 
 
 const mb = (v: number | null) => (v == null ? '—' : `${fmt(v, 1)} ลบ.`);
 
-export default function StockDetail({ data, s, live, phone = false, actions }: {
-  data: QuantScannerData; s: ScannerStock; live: LivePrice; phone?: boolean; actions: ReactNode;
+export default function StockDetail({ data, s, v, live, phone = false, actions }: {
+  data: QuantScannerData; v: ScannerView; s: ScannerStock; live: LivePrice; phone?: boolean; actions: ReactNode;
 }) {
   const f = data.formula;
+  const seen = pickSeen(s.seen, v, f?.scans ?? []);
   const day = f ? formatShortThaiDate(f.tradeDate) : null;
   const facts: [string, ReactNode][] = [
     ['RS Rating', s.rs ?? '—'],
@@ -84,7 +87,7 @@ export default function StockDetail({ data, s, live, phone = false, actions }: {
     ['ห่างจากสูงสุด 52 สัปดาห์', s.price != null && s.high52 ? signed((s.price / s.high52 - 1) * 100, 1) : '—'],
     [`มูลค่าซื้อขาย${day ? ` (${day})` : ''}`, s.valueMb != null && s.adtv ? `${mb(s.valueMb)} (${fmt(s.valueMb / s.adtv, 1)} เท่าของเฉลี่ย)` : mb(s.valueMb)],
     ['เทียบ SET ใน 3 เดือน', s.chart === 'full' && f ? signed(relativeToSet(s, f.setClose), 1) : '—'],
-    ['ติดสูตร eFin ใน 6 เดือน', !f ? '—' : s.efinDays.length ? `${s.efinDays.length} วัน` : 'ไม่เคย'],
+    ['ติดสูตร eFin ใน 6 เดือน', !f ? '—' : s.efinDays ? `${s.efinDays} วัน` : 'ไม่เคย'],
     ['CAN SLIM', s.canslim ? 'ผ่าน' : 'ไม่ผ่าน'],
     ['Subsector', s.subsector ?? '—'],
   ];
@@ -109,7 +112,8 @@ export default function StockDetail({ data, s, live, phone = false, actions }: {
           </div>
           {!phone && <div className="ml-auto flex flex-wrap gap-2">{actions}</div>}
         </div>
-        <PriceChart key={s.ticker} stock={s} dates={f?.dates ?? []} tall={!phone} />
+        <div className={phone ? '' : 'mt-3'}><SeenLine seen={seen} price={live.price} /></div>
+        <StockGraph key={s.ticker} stock={s} dates={f?.dates ?? []} phone={phone} seen={seen?.info ?? null} />
         {phone && actions}
       </div>
       <div className="grid gap-4 @2xl:grid-cols-[1.3fr_1fr]">

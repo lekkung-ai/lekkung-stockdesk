@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { createChart, CandlestickSeries, LineSeries, HistogramSeries, ColorType, createSeriesMarkers } from 'lightweight-charts';
-import type { IChartApi, Time } from 'lightweight-charts';
+import { createChart, CandlestickSeries, LineSeries, HistogramSeries, ColorType, LineStyle, createSeriesMarkers } from 'lightweight-charts';
+import type { AutoscaleInfo, IChartApi, Time } from 'lightweight-charts';
 
 type Timeframe = '1M' | '3M' | '6M' | '1Y';
 
@@ -14,6 +14,9 @@ interface OhlcvPoint {
   close: number;
   volume: number;
 }
+
+export type ChartStatus = 'loading' | 'ready' | 'error' | 'nodata';
+export interface ChartPriceLine { price: number; color: string; title: string }
 
 const TF_LABELS: Timeframe[] = ['1M', '3M', '6M', '1Y'];
 
@@ -148,10 +151,10 @@ function getPpbpTimes(data: OhlcvPoint[]): Set<string> {
   return times;
 }
 
-export default function StockChart({ ticker, height = 350, isPpbp = false, showEma10 = false, showSma50 = false, showSma150 = false, highlightDates, highlightColor = '#f59e0b', reentryDates, reentryColor = '#22c55e', stageMarker = false, stageMarkerColor = '#F472B6', defaultTimeframe = '6M', soft = false }: { ticker: string; height?: number; isPpbp?: boolean; showEma10?: boolean; showSma50?: boolean; showSma150?: boolean; highlightDates?: string[]; highlightColor?: string; reentryDates?: string[]; reentryColor?: string; stageMarker?: boolean; stageMarkerColor?: string; defaultTimeframe?: Timeframe; /** stock page: ask /api/chart for ?soft=1 (200 {noData} instead of a 404) */ soft?: boolean }) {
+export default function StockChart({ ticker, height = 350, isPpbp = false, showEma10 = false, showSma50 = false, showSma150 = false, highlightDates, highlightColor = '#f59e0b', reentryDates, reentryColor = '#22c55e', stageMarker = false, stageMarkerColor = '#F472B6', defaultTimeframe = '6M', soft = false, priceLines, onStatus, roomy = false }: { ticker: string; height?: number; isPpbp?: boolean; showEma10?: boolean; showSma50?: boolean; showSma150?: boolean; highlightDates?: string[]; highlightColor?: string; reentryDates?: string[]; reentryColor?: string; stageMarker?: boolean; stageMarkerColor?: string; defaultTimeframe?: Timeframe; /** stock page: ask /api/chart for ?soft=1 (200 {noData} instead of a 404) */ soft?: boolean; /** เส้นระดับราคา (จุดเข้า / สูงสุด 52 สัปดาห์) · ช่วงแกน y ขยายให้เห็นเส้น */ priceLines?: ChartPriceLine[]; /** แจ้งผู้เรียกเมื่อโหลดเสร็จ / ไม่ได้ */ onStatus?: (s: ChartStatus) => void; /** ตัวหนังสือ ≥ 13px และปุ่มสูง 44px (/scanner) */ roomy?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error' | 'nodata'>('loading');
+  const [status, setStatus] = useState<ChartStatus>('loading');
   const [chartData, setChartData] = useState<OhlcvPoint[]>([]);
   const [timeframe, setTimeframe] = useState<Timeframe>(defaultTimeframe);
   const timeframeRef = useRef<Timeframe>(defaultTimeframe);
@@ -187,6 +190,8 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     return () => { cancelled = true; };
   }, [ticker, soft]);
 
+  useEffect(() => { onStatus?.(status); }, [status, onStatus]);
+
   // Create / recreate chart when data arrives
   useEffect(() => {
     if (status !== 'ready' || !containerRef.current || !chartData.length) return;
@@ -194,7 +199,8 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     const chart = createChart(containerRef.current, {
       layout: {
         background: { type: ColorType.Solid, color: '#13161e' },
-        textColor: '#6b7280',
+        textColor: roomy ? '#9ca3af' : '#6b7280',
+        ...(roomy ? { fontSize: 13, fontFamily: getComputedStyle(containerRef.current).fontFamily } : {}),
       },
       grid: {
         vertLines: { color: 'rgba(255,255,255,0.04)' },
@@ -226,6 +232,16 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
       wickDownColor: '#E24B4A',
     });
     candles.setData(chartData);
+    if (priceLines?.length) {
+      for (const l of priceLines) candles.createPriceLine({ price: l.price, color: l.color, title: l.title, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true });
+      const levels = priceLines.map(l => l.price);
+      candles.applyOptions({
+        autoscaleInfoProvider: (base: () => AutoscaleInfo | null) => {
+          const r = base();
+          return r?.priceRange ? { ...r, priceRange: { minValue: Math.min(r.priceRange.minValue, ...levels), maxValue: Math.max(r.priceRange.maxValue, ...levels) } } : r;
+        },
+      });
+    }
 
     const hasHighlight = highlightDates && highlightDates.length;
     const hasReentry = reentryDates && reentryDates.length;
@@ -351,7 +367,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     ro.observe(containerRef.current);
 
     return () => { ro.disconnect(); chart.remove(); chartRef.current = null; };
-  }, [status, chartData, height, isPpbp, highlightDates, highlightColor, reentryDates, reentryColor, stageRun, stageMarkerColor]);
+  }, [status, chartData, height, isPpbp, highlightDates, highlightColor, reentryDates, reentryColor, stageRun, stageMarkerColor, priceLines, roomy]);
 
   // Update visible range when timeframe changes (chart already created)
   useEffect(() => {
@@ -361,48 +377,49 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     chartRef.current.timeScale().setVisibleRange({ from: startDate as Time, to: lastDate as Time });
   }, [timeframe, chartData]);
 
+  const legend = roomy ? 'text-label text-white/70' : 'text-[10px] text-white/30';
   return (
     <div className="bg-[#13161e] border border-white/[0.07] rounded-xl overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.06]">
+      <div className={`flex items-center justify-between border-b border-white/[0.06] ${roomy ? 'flex-wrap gap-x-3 px-3 py-1' : 'px-4 py-3'}`}>
         <div className="flex items-center gap-3 flex-wrap">
           {showEma10 && (
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-0.5 rounded-full" style={{ background: '#00BFFF' }} />
-              <span className="text-[10px] text-white/30">EMA10</span>
+              <span className={legend}>EMA10</span>
             </div>
           )}
           {!showSma50 && (
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-0.5 rounded-full" style={{ background: '#F9C942' }} />
-              <span className="text-[10px] text-white/30">EMA50</span>
+              <span className={legend}>EMA50</span>
             </div>
           )}
           {!showSma150 && (
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-0.5 rounded-full" style={{ background: '#AA00FF' }} />
-              <span className="text-[10px] text-white/30">EMA200</span>
+              <span className={legend}>EMA200</span>
             </div>
           )}
           {showSma50 && (
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-0.5 rounded-full" style={{ background: '#FF5722' }} />
-              <span className="text-[10px] text-white/30 font-bold">SMA50 (10-Week)</span>
+              <span className={`${legend} font-bold`}>SMA50 (10-Week)</span>
             </div>
           )}
           {showSma150 && (
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-0.5 rounded-full" style={{ background: '#3F51B5' }} />
-              <span className="text-[10px] text-white/30 font-bold">SMA150 (30-Week)</span>
+              <span className={`${legend} font-bold`}>SMA150 (30-Week)</span>
             </div>
           )}
           <div className="flex items-center gap-1.5">
             <div className="w-3 h-0.5 rounded-full" style={{ background: 'rgba(248,201,66,0.7)' }} />
-            <span className="text-[10px] text-white/30">Vol SMA50</span>
+            <span className={legend}>Vol SMA50</span>
           </div>
           {stageRun && (
             <div className="flex items-center gap-1.5">
               <div className="w-2.5 h-2.5 rounded-sm" style={{ background: stageMarkerColor }} />
-              <span className="text-[10px] text-white/30">
+              <span className={legend}>
                 เข้า {stageRun.stage} <span className="tabular-nums">{stageRun.time}</span>
               </span>
             </div>
@@ -419,7 +436,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
             <button
               key={tf}
               onClick={() => setTimeframe(tf)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors ${
+              className={`rounded-lg font-medium transition-colors ${roomy ? 'min-h-11 min-w-11 px-2.5 text-label' : 'px-2.5 py-1 text-[11px]'} ${
                 timeframe === tf
                   ? 'bg-white/10 text-white'
                   : 'text-white/35 hover:text-white/60 hover:bg-white/[0.05]'

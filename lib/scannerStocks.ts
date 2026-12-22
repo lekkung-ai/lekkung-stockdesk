@@ -1,6 +1,7 @@
 // /scanner: รวมหุ้นจากกลยุทธ์ (lib/quantScanner) กับหุ้นที่ติดสูตรคัดหุ้น (lib/scanDesk) เป็นหุ้นละ 1 แถว — ฟังก์ชันล้วน
 // หุ้นที่ติดเฉพาะสูตรคัดหุ้น: tab = null = "ไม่มีจุดเข้า" (ห้ามคิดจุดเข้าให้) อยู่เฉพาะแท็บ "ทั้งหมด" ต่อท้ายรายชื่อ
 // Stage / ADTV / P/E จาก market_stage.json · RS / ราคา จาก combined.json
+import { CANSLIM_ID, type SeenBySource, type SeenInfo } from './firstSeen';
 import type { DeskData } from './scanDesk';
 import { chipMap, type QsInputs, type QsRow, type QsTab, type StrategyKey } from './quantScanner';
 import { num, rowsOf, str } from './quantScannerInputs';
@@ -26,13 +27,16 @@ export interface ScannerStock extends Omit<QsRow, 'tab'> {
   chg: number | null;
   valueMb: number | null;
   high52: number | null;
-  efinDays: number[];
+  /** จำนวนวันที่ติดสูตร eFin ในช่วง dates (6 เดือน) */
+  efinDays: number;
+  /** วันเริ่มรอบปัจจุบันของทุกกลยุทธ์ / สูตรที่ติดอยู่ (lib/firstSeen) */
+  seen: Record<string, SeenInfo>;
   chart: ChartKind;
   closes: (number | null)[];
   ema50: (number | null)[];
 }
 
-export interface ScannerRaw { combined: unknown; marketStage: unknown; sparklines: Record<string, unknown>; newBy?: NewByStrategy }
+export interface ScannerRaw { combined: unknown; marketStage: unknown; sparklines: Record<string, unknown>; newBy?: NewByStrategy; seen?: SeenBySource }
 
 const known = (a: (number | null)[]) => a.filter(v => v != null).length;
 
@@ -45,6 +49,7 @@ export function mergeStocks(rows: QsRow[], inputs: QsInputs, desk: DeskData | nu
 
   const extend = (r: Omit<QsRow, 'tab'> & { tab: QsTab | null }): ScannerStock => {
     const d = deskBy.get(r.ticker), m = stages.get(r.ticker);
+    const canslim = combined.get(r.ticker)?.oneil === true;
     const sp = raw.sparklines[r.ticker];
     const short = Array.isArray(sp) ? sp.map(num).filter((v): v is number => v != null) : [];
     // กราฟเต็มเมื่อ tv_scans.json มีราคามากกว่ากราฟย่อ (หุ้นเข้าใหม่มีไม่ครบ 6 เดือนก็ได้)
@@ -53,10 +58,11 @@ export function mergeStocks(rows: QsRow[], inputs: QsInputs, desk: DeskData | nu
       ...r,
       excluded: r.tab == null ? (chips.get(r.ticker) ?? []).map(c => c.key) : [],
       name: d?.name ?? '', stageDays: shownDays(m), pending: pendingOf(m), pe: num(m?.PE_Ratio),
-      canslim: combined.get(r.ticker)?.oneil === true,
+      canslim,
       scans: d?.scans ?? [], newIn: d?.newIn ?? [],
       newStrategies: r.chips.map(c => c.key).filter(k => raw.newBy?.[k]?.has(r.ticker)), chg: d?.chg ?? null, valueMb: d?.valueMb ?? null, high52: d?.high52 ?? null,
-      efinDays: d?.efinDays ?? [], chart,
+      efinDays: d?.efinDays.length ?? 0, chart,
+      seen: Object.fromEntries([...r.chips.map(c => c.key), ...(canslim ? [CANSLIM_ID] : []), ...(d?.scans ?? [])].flatMap(id => { const x = raw.seen?.[id]?.get(r.ticker); return x ? [[id, x]] : []; })),
       closes: chart === 'full' ? d!.closes : chart === 'short' ? short : [],
       ema50: chart === 'full' ? d!.ema50 : [],
     };

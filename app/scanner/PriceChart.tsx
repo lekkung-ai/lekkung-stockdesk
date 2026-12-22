@@ -3,21 +3,34 @@
 import { useState } from 'react';
 import { nearestStrategy, STRATEGY_LABEL } from '@/lib/quantScanner';
 import { extent, fmt, linePath, monthMarks, yTicks } from '@/lib/scanDesk';
+import type { SeenInfo } from '@/lib/firstSeen';
 import type { ScannerStock } from '@/lib/scannerStocks';
 import { formatShortThaiDate } from '@/lib/utils';
 
 export const PRICE_COLOR = '#e8eaed';
 export const EMA_COLOR = '#8e90ff';
-const EFIN_COLOR = '#f0b35a';
+/** สีเดียวกับ marker ในหน้า /lekkung (StockChart) */
+export const SEEN_COLOR = { first: '#f59e0b', again: '#22c55e', since: '#e8eaed' };
 const ENTRY_COLOR = '#f6d57a';
 const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const RANGES: [number, string][] = [[21, '1 เดือน'], [63, '3 เดือน'], [126, '6 เดือน']];
-const H = 380;       // หน่วยของ viewBox · ราคาอยู่ 4–348 · แถบวันที่ติด eFin 364–376
+const H = 380;       // หน่วยของ viewBox · ราคาอยู่ 4–348
 const LABEL_GAP = 28; // ป้าย 2 เส้นห่างน้อยกว่านี้ (หน่วย viewBox) = จะทับกัน → รวมเป็นป้ายเดียว
 const pct = (y: number) => `${((y / H) * 100).toFixed(2)}%`;
 
-/** กราฟราคาปิดแกน y เดียว · มีราคา 6 เดือน = EMA50 + ช่วงเวลา + วันที่ติด eFin · ไม่มี = กราฟย่อ (เขียนกำกับ) */
-export default function PriceChart({ stock, dates, tall }: { stock: ScannerStock; dates: string[]; tall: boolean }) {
+/** เส้นระดับราคาที่ใช้ทั้งกราฟเส้นและกราฟแท่งเทียน: จุดเข้าของกลยุทธ์ที่ใกล้ที่สุด (ตัวเดียวกับ "ระยะถึงจุดเข้า") + สูงสุด 52 สัปดาห์ · ไกลจากช่วงราคามาก = ไม่วาด */
+export function priceLevels(stock: ScannerStock, lo: number, hi: number): { high52: number | null; entry: number | null; entryName: string } {
+  const near = nearestStrategy(stock.chips);
+  const entry = near ? stock.chips.find(c => c.key === near.key)?.entry ?? null : null;
+  return {
+    high52: stock.high52 != null && stock.high52 <= hi * 1.12 ? stock.high52 : null,
+    entry: entry != null && entry <= hi * 1.12 && entry >= lo * 0.88 ? entry : null,
+    entryName: near ? `จุดเข้า ${STRATEGY_LABEL[near.key]}` : '',
+  };
+}
+
+/** กราฟราคาปิดแกน y เดียว · มีราคา 6 เดือน = EMA50 + ช่วงเวลา + จุดเจอครั้งแรก · ไม่มี = กราฟย่อ (เขียนกำกับ) */
+export default function PriceChart({ stock, dates, tall, seen }: { stock: ScannerStock; dates: string[]; tall: boolean; seen: SeenInfo | null }) {
   const [range, setRange] = useState(126);
   const [hover, setHover] = useState<number | null>(null);
   const full = stock.chart === 'full';
@@ -31,11 +44,7 @@ export default function PriceChart({ stock, dates, tall }: { stock: ScannerStock
   let hoverText = '';
   if (ext) {
     let [lo, hi] = ext;
-    const high52 = stock.high52 != null && stock.high52 <= hi * 1.12 ? stock.high52 : null;
-    // จุดเข้าของกลยุทธ์ที่ใกล้ที่สุด (ตัวเดียวกับ "ระยะถึงจุดเข้า") · ไกลจากช่วงราคามาก = ไม่วาด
-    const near = nearestStrategy(stock.chips);
-    const entryRaw = near && stock.chips.find(c => c.key === near.key)?.entry;
-    const entry = entryRaw != null && entryRaw <= hi * 1.12 && entryRaw >= lo * 0.88 ? entryRaw : null;
+    const { high52, entry, entryName } = priceLevels(stock, lo, hi);
     for (const v of [high52, entry]) if (v != null) { hi = Math.max(hi, v); lo = Math.min(lo, v); }
     const pad = (hi - lo) * 0.07 || hi * 0.05 || 1;
     lo -= pad; hi += pad;
@@ -43,7 +52,7 @@ export default function PriceChart({ stock, dates, tall }: { stock: ScannerStock
     const y = (v: number) => 348 - ((v - lo) / (hi - lo)) * 344;
     const ticks = yTicks(lo, hi);
     const labels: { y: number; text: string; entry: boolean }[] = [];
-    const entryText = entry != null && near ? `จุดเข้า ${STRATEGY_LABEL[near.key]} ${fmt(entry)}` : '';
+    const entryText = entry != null ? `${entryName} ${fmt(entry)}` : '';
     const highText = `สูงสุด 52 สัปดาห์${entry != null && high52 === entry ? '' : ` ${fmt(high52)}`}`;
     if (entry != null && high52 != null && Math.abs(y(entry) - y(high52)) < LABEL_GAP * (tall ? 1 : 1.6)) {
       labels.push({ y: Math.min(y(entry), y(high52)), text: `${entryText} · ${highText}`, entry: true });
@@ -51,6 +60,7 @@ export default function PriceChart({ stock, dates, tall }: { stock: ScannerStock
       if (high52 != null) labels.push({ y: y(high52), text: highText, entry: false });
       if (entry != null) labels.push({ y: y(entry), text: entryText, entry: true });
     }
+    const mark = full && seen && seen.kind !== 'since' ? ds.indexOf(seen.date) : -1;
     const line = { vectorEffect: 'non-scaling-stroke' as const, fill: 'none' };
     if (hover != null && hover < n && p[hover] != null) {
       const ago = n - 1 - hover;
@@ -73,9 +83,11 @@ export default function PriceChart({ stock, dates, tall }: { stock: ScannerStock
               {entry != null && <path d={`M0 ${y(entry).toFixed(1)}H1000`} stroke={ENTRY_COLOR} strokeWidth={1.5} strokeDasharray="8 4" {...line} />}
               <path d={linePath(e, x, y)} stroke={EMA_COLOR} strokeWidth={1.8} {...line} />
               <path d={linePath(p, x, y)} stroke={PRICE_COLOR} strokeWidth={2.4} strokeLinejoin="round" {...line} />
-              <path d={stock.efinDays.filter(i => i >= off).map(i => `M${x(i - off).toFixed(1)} 364V376`).join('')} stroke={EFIN_COLOR} strokeWidth={Math.min(8, (992 / Math.max(1, n - 1)) * 0.6)} fill="none" data-testid="chart-efin-days" />
               {hoverText && <path d={`M${x(hover!).toFixed(1)} 0V356`} stroke="rgba(255,255,255,0.5)" {...line} />}
             </svg>
+            {mark >= 0 && p[mark] != null && seen && (
+              <span data-testid="chart-seen" className="absolute -translate-x-1/2 text-center text-label leading-4" style={{ left: `${(x(mark) / 10).toFixed(2)}%`, top: pct(y(p[mark]) + 8), color: SEEN_COLOR[seen.kind] }}>▲</span>
+            )}
             {labels.map(l => (
               <span key={l.text} data-testid="chart-label" className={`absolute left-0 -translate-y-1/2 whitespace-nowrap bg-[#13161e] pr-1.5 text-label ${l.entry ? 'text-[#f6d57a]' : 'text-meta'}`} style={{ top: pct(l.y) }}>
                 {l.text}
@@ -105,10 +117,6 @@ export default function PriceChart({ stock, dates, tall }: { stock: ScannerStock
           <>
             <Key color={PRICE_COLOR} label="ราคาปิด" />
             <Key color={EMA_COLOR} label="EMA50" />
-            <span className="flex items-center gap-2">
-              <svg width="22" height="10" aria-hidden="true"><path d="M2 0V10M8 0V10M14 0V10M20 0V10" stroke={EFIN_COLOR} strokeWidth="3" /></svg>
-              วันที่ติดสูตร eFin
-            </span>
           </>
         ) : stock.chart === 'short' && (
           <>
