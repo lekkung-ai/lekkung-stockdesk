@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { QsInputs } from './quantScanner';
 import { buildDesk, EFIN_ID, LEKKUNG_ID } from './scanDesk';
 import { buildPages, type PagesRaw, type PageId } from './scanPages';
-import { ANY, choose, hasStates, isNewFor, listOf, MULTI, pickCount, poolOf, receiveQuery, STATE_KEYS, stateCounts, toggleStage, viewFromUrl, viewToQuery, type ScanView } from './scannerView';
+import { ANY, choose, hasPick, hasStates, isNewFor, listOf, MULTI, pickCount, poolOf, receiveQuery, STATE_KEYS, stateOf, toggleStage, viewFromUrl, viewToQuery, type ScanView } from './scannerView';
 import { planMap, PLAN_ORDER } from './strategyPage';
 
 const DATES = Array.from({ length: 40 }, (_, i) => new Date(Date.UTC(2026, 9, 29 + i)).toISOString().slice(0, 10));
@@ -90,7 +90,7 @@ describe('เลขบนปุ่ม = รายชื่อหลังกด'
       for (const k of [...keysOf(page), ANY, MULTI]) {
         const after = { ...choose({ ...v, sel: k === ANY ? 'x' : ANY }, k) };
         expect([page, k, names(page, after, saved).length]).toEqual([page, k, pickCount(pool, k)]);
-        if (hasStates(page, k)) for (const s of STATE_KEYS) expect(names(page, { ...after, state: s }, saved)).toHaveLength(stateCounts(pool, k)[s]);
+        if (hasStates(page, k)) for (const s of STATE_KEYS) expect(names(page, { ...after, state: s }, saved)).toHaveLength(pool.filter(r => hasPick(r, k) && (s === 'all' || stateOf(r, k) === s)).length);
       }
     }
   });

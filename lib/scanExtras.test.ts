@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { chartUrl } from './chartUrl';
 import { bkkToday, dated, dayLabel } from './dataDay';
-import { formulaRoom, priceTime, selFirst, stageWarning } from './scanNotes';
+import { priceTime, selFirst, stageWarning } from './scanNotes';
 import { BADGE_FLAG, BADGE_SMALL, RC_NO_LIGHT, RC_NONE, rcView } from './scanRc';
 import { readLightTable } from './reportCardLight';
-import { livePassed, planLine, type PlanChip } from './strategyPage';
+import { livePassed, type PlanChip } from './strategyPage';
 
 const rc = { n: 100, winPct: 37, avgPct: -0.82, from: null, to: null, kind: 'scan' as const };
 const cell = (n: number, n_days: number, n_flagged = 0) => ({ d10: { avg: -2, win_pct: 31, n, n_days, n_flagged } });
@@ -25,13 +25,6 @@ describe('ผลตามไฟ', () => {
 });
 
 const chip = (o: Partial<PlanChip>): PlanChip => ({ key: 'vcp', color: 'yellow', status: '', short: '', entry: 10, toEntryPct: 2, stop: 9.3, cutNote: null, next: '', note: null, ...o });
-
-describe('บรรทัดแผน', () => {
-  it('เสี่ยง % = (เข้า − คัท) ÷ เข้า', () => expect(planLine([chip({})], 'any')).toBe('VCP เข้า 10.00 · คัท 9.30 · เสี่ยง 7.0%'));
-  it('ไม่มีคัท', () => expect(planLine([chip({ key: 'rs7', stop: null })], 'any')).toBe('RS-7 เข้า 10.00 · ยังไม่มีจุดคัท'));
-  it('ชิปเทา = ไม่เขียนว่าเข้า', () => expect(planLine([chip({ color: 'gray' })], 'any')).toBeNull());
-  it('เลือกกลยุทธ์ = กลยุทธ์นั้น', () => expect(planLine([chip({ key: 'rs7', toEntryPct: 0.1, stop: null }), chip({})], 'vcp')).toContain('VCP'));
-});
 
 describe('ราคาสดผ่านจุดเข้า', () => {
   it('เหลือง = มีป้าย', () => expect(livePassed([chip({})], 'any', 9.8, 10)).toBe('VCP 10.00'));
@@ -55,10 +48,8 @@ describe('คำว่า "วันนี้"', () => {
 });
 
 describe('ลำดับป้าย + Stage + URL กราฟ', () => {
-  it('ที่เลือกขึ้นก่อน และ room คิดจากลำดับใหม่', () => {
-    const labels = { a: 'Lekkung Daytrade', b: 'eFin', c: 'PPBP' };
+  it('ที่เลือกขึ้นก่อน', () => {
     expect(selFirst(['a', 'b', 'c'], k => k, 'c')).toEqual(['c', 'a', 'b']);
-    expect([formulaRoom(['a', 'b'], labels), formulaRoom(['b', 'c'], labels)]).toEqual([1, 2]);
   });
   it('เตือน Stage เฉพาะกลุ่มเข้าได้ / ใกล้', () => {
     expect(stageWarning('near', 'Recovery', { stage: 'Bull', days: 1 })).toBe('Stage ยังไม่ใช่ขาขึ้น · รอยืนยัน Bull 1/3');

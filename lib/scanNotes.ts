@@ -12,10 +12,6 @@ export function stageWarning(state: string, stage: string | null, pending: Stage
 export const selFirst = <T>(list: T[], keyOf: (x: T) => string, sel: string): T[] =>
   [...list].sort((a, b) => Number(keyOf(b) === sel) - Number(keyOf(a) === sel));
 
-/** จำนวนป้ายสูตรในรายชื่อแคบ: ชื่อยาวเกิน = ป้ายเดียว (คิดจากลำดับที่แสดงจริง) */
-export const formulaRoom = (keys: string[], labels: Record<string, string>): number =>
-  (keys.slice(0, 2).map(k => labels[k]).join('').length < 18 ? 2 : 1);
-
 /** เวลาไทยของราคา เช่น "10:45 น." */
 export const priceTime = (iso: string): string =>
   `${new Date(new Date(iso).getTime() + 7 * 3600_000).toISOString().slice(11, 16)} น.`;

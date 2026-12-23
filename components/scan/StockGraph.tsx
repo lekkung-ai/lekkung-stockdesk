@@ -7,36 +7,18 @@ import dynamic from 'next/dynamic';
 import type { ChartPriceLine, ChartStatus } from '@/components/StockChart';
 import { chartUrl } from '@/lib/chartUrl';
 import { DEFAULT_PREFS, readPrefs, savePrefs, TIMEFRAMES, watchPrefs } from '@/lib/chartPrefs';
-import { pctFromFirstDay, shortThaiDate } from '@/lib/firstDay';
+import { shortThaiDate } from '@/lib/firstDay';
 import { currentRound, type SeenInfo } from '@/lib/firstSeen';
-import { fmt, signed } from '@/lib/scanDesk';
 import type { ScanStock } from '@/lib/scanPages';
-import { upDown } from './parts';
 import PriceChart, { SEEN_COLOR } from './PriceChart';
 
 const StockChart = dynamic(() => import('@/components/StockChart'), { ssr: false });
 /** เลื่อนหุ้นรัว ๆ: รอให้หยุดที่ตัวหนึ่งก่อนค่อยดึงกราฟ */
 const WAIT_MS = 250;
 
-const wide = () => window.matchMedia('(min-width: 768px)');
-const watchWide = (cb: () => void) => { const m = wide(); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); };
-
-export function SeenLine({ label, info, price }: { label: string; info: SeenInfo | null; price: number | null }) {
-  if (!info) return <p className="text-body text-meta" data-testid="qs-seen"><b className="text-ink">{label}</b> · ยังไม่มีข้อมูลวันที่เจอครั้งแรก</p>;
-  const first = info.rounds[0], now = currentRound(info), many = info.rounds.length > 1;
-  const pct = now.price != null ? pctFromFirstDay(price, { date: now.date, price: now.price }) : null;
-  // ไฟล์เก็บราคาย้อนหลังจำกัด → รอบเก่าไม่มีราคา ไม่เขียน
-  const at = (v: number | null) => v != null && <> ที่ <b className="text-ink">{fmt(v)}</b></>;
-  return (
-    <p className="text-body text-meta" data-testid="qs-seen" data-rounds={info.rounds.length}>
-      <b className="text-ink">{label}</b> · {info.since
-        ? <span className="text-white/75">ติดตั้งแต่เริ่มเก็บข้อมูล {shortThaiDate(first.date)}</span>
-        : <span style={{ color: SEEN_COLOR.first }}>เจอครั้งแรก {shortThaiDate(first.date)}</span>}{at(first.price)}
-      {many && <> · <span style={{ color: SEEN_COLOR.again }}>รอบนี้เริ่ม {shortThaiDate(now.date)}</span>{at(now.price)}</>}
-      {' '}· ตอนนี้ <b className={upDown(pct)}>{signed(pct, 1)}</b> · เจอมาแล้ว {info.atLeast && 'อย่างน้อย '}{now.days} วัน{many && 'ในรอบนี้'}
-    </p>
-  );
-}
+/** ความสูงกราฟ: ให้หัว + แผน + กราฟ อยู่ในจอเดียว */
+const chartHeight = () => (window.innerWidth >= 768 ? Math.max(260, Math.min(380, window.innerHeight - 590)) : 260);
+const watchSize = (cb: () => void) => { window.addEventListener('resize', cb); return () => window.removeEventListener('resize', cb); };
 
 /** วันแรกของช่วงเวลาที่เลือก (วันปฏิทินเดียวกับ StockChart) */
 function rangeStart(tf: string): string {
@@ -45,11 +27,11 @@ function rangeStart(tf: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-const seg = (on: boolean) => `min-h-11 whitespace-nowrap rounded-lg px-3 text-body transition-colors ${on ? 'bg-white/[0.13] font-semibold text-white' : 'text-meta hover:text-white'}`;
+const seg = (on: boolean) => `min-h-11 min-w-11 whitespace-nowrap rounded-lg px-3 text-body transition-colors ${on ? 'bg-white/[0.13] font-semibold text-white' : 'text-meta hover:text-white'}`;
 
 /** ใส่ key={ticker} เสมอ */
 export default function StockGraph({ stock, dates, label, seen, levels, next }: { stock: ScanStock; dates: string[]; label: string; seen: SeenInfo | null; levels: ChartPriceLine[]; next: string | null }) {
-  const isWide = useSyncExternalStore(watchWide, () => wide().matches, () => true);
+  const height = useSyncExternalStore(watchSize, chartHeight, () => 310);
   const prefs = useSyncExternalStore(watchPrefs, readPrefs, () => DEFAULT_PREFS);
   const [waited, setWaited] = useState(false);
   const [status, setStatus] = useState<ChartStatus>('loading');
@@ -72,7 +54,7 @@ export default function StockGraph({ stock, dates, label, seen, levels, next }: 
     return { first: seen?.since ? undefined : start, since: seen?.since ? start : undefined, again: again.length ? again : undefined };
   }, [seen]);
 
-  const failed = status === 'error' || status === 'nodata', ready = status === 'ready', height = isWide ? 380 : 320;
+  const failed = status === 'error' || status === 'nodata', ready = status === 'ready';
   const from = rangeStart(prefs.tf), rounds = seen?.rounds ?? [];
   const before = rounds.filter(r => r.date < from).length, late = lastBar && rounds.some(r => r.date > lastBar);
   const notes = [
@@ -83,13 +65,14 @@ export default function StockGraph({ stock, dates, label, seen, levels, next }: 
   ].filter(Boolean);
   return (
     <div data-testid="qs-graph" data-status={status} data-kind={failed ? 'line' : prefs.kind}>
-      <div className="mb-1.5 mt-2.5 flex flex-wrap gap-2">
+      <div className="mb-1.5 mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
         <div className="flex rounded-lg border border-white/[0.14]" role="group" aria-label="แบบกราฟ">
           {([['candle', 'แท่งเทียน'], ['line', 'เส้น']] as const).map(([k, name]) => <button key={k} type="button" aria-pressed={prefs.kind === k} onClick={() => savePrefs({ kind: k })} data-kind-btn={k} className={seg(prefs.kind === k)}>{name}</button>)}
         </div>
         <div className="flex rounded-lg border border-white/[0.14]" role="group" aria-label="ช่วงเวลา">
-          {TIMEFRAMES.map(([k, name]) => <button key={k} type="button" aria-pressed={prefs.tf === k} onClick={() => savePrefs({ tf: k })} data-tf={k} className={`${seg(prefs.tf === k)} max-md:px-2`}>{name}</button>)}
+          {TIMEFRAMES.map(([k, name]) => <button key={k} type="button" aria-pressed={prefs.tf === k} aria-label={name} onClick={() => savePrefs({ tf: k })} data-tf={k} className={`${seg(prefs.tf === k)} max-md:px-2`}><span className="max-md:hidden">{name}</span><span className="md:hidden">{name.replace(' เดือน', 'ด').replace(' ปี', 'ปี')}</span></button>)}
         </div>
+        {seen && <span className="text-label text-meta" data-testid="qs-arrow-note">ลูกศร {label}: {seen.since ? <span style={{ color: SEEN_COLOR.since }}>▲ เริ่มเก็บ</span> : <span style={{ color: SEEN_COLOR.first }}>▲ เจอครั้งแรก</span>}{rounds.length > 1 && <span style={{ color: SEEN_COLOR.again }}> ▲ เจอใหม่</span>}</span>}
       </div>
       {failed ? <PriceChart stock={stock} dates={dates} days={TIMEFRAMES.find(([k]) => k === prefs.tf)![2]} height={height} seen={seen} levels={levels} /> : (
         <div className="relative">
@@ -102,10 +85,7 @@ export default function StockGraph({ stock, dates, label, seen, levels, next }: 
           )}
         </div>
       )}
-      <p className="mt-1.5 flex flex-wrap gap-x-3 text-label text-meta" data-testid="qs-graph-note">
-        {seen && <span>ลูกศร {label}: {seen.since ? <span style={{ color: SEEN_COLOR.since }}>▲ เริ่มเก็บ</span> : <span style={{ color: SEEN_COLOR.first }}>▲ เจอครั้งแรก</span>}{rounds.length > 1 && <span style={{ color: SEEN_COLOR.again }}> ▲ เจอใหม่</span>}</span>}
-        {notes.map(x => <span key={String(x)}>{x}</span>)}
-      </p>
+      {notes.length > 0 && <p className="mt-1.5 flex flex-wrap gap-x-3 text-label text-meta" data-testid="qs-graph-note">{notes.map(x => <span key={String(x)}>{x}</span>)}</p>}
     </div>
   );
 }

@@ -51,12 +51,6 @@ export function listOf(rows: ScanStock[], v: ScanView, saved: Saved): ScanStock[
 
 export const pickCount = (pool: ScanStock[], sel: string) => pool.filter(r => hasPick(r, sel)).length;
 
-export function stateCounts(pool: ScanStock[], sel: string): Record<StateKey, number> {
-  const c = { all: 0, today: 0, near: 0, watch: 0 };
-  for (const r of pool) if (hasPick(r, sel)) { c.all++; c[stateOf(r, sel)]++; }
-  return c;
-}
-
 export const choose = (v: ScanView, key: string): ScanView => ({ ...v, sel: v.sel === key ? ANY : key, state: 'all' });
 export const toggleStage = (v: ScanView, s: string): ScanView => {
   const stages = new Set(v.stages);

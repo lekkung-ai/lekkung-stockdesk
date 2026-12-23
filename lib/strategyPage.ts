@@ -106,34 +106,17 @@ export function comparePlans(a: { ticker: string; rs: number | null; chips: Chip
     || b.chips.length - a.chips.length || (b.rs ?? -1) - (a.rs ?? -1) || a.ticker.localeCompare(b.ticker);
 }
 
-export const NO_PLAN_ENTRY = 'ไม่มีจุดเข้า';
 const dist = (c: PlanChip) => (c.toEntryPct == null ? Infinity : Math.abs(c.toEntryPct));
 const scoped = (all: PlanChip[], sel: string) => (isPlanKey(sel) && hasEntry(sel) ? all.filter(c => c.key === sel) : all);
-/** ชิปเขียว / เหลืองที่ใกล้จุดเข้าที่สุด (ตัวที่ planNear เลือก) */
+/** ชิปเขียว / เหลืองที่ใกล้จุดเข้าที่สุด  */
 export const planChip = (all: PlanChip[], sel: string): PlanChip | null =>
   scoped(all, sel).filter(c => c.color !== 'gray').sort((a, b) => dist(a) - dist(b))[0] ?? null;
-
-/** "<กลยุทธ์> เข้า X · คัท Y · เสี่ยง Z%" · ชิปเทา / ไม่มีจุดเข้า = null */
-export function planLine(all: PlanChip[], sel: string): string | null {
-  const c = planChip(all, sel);
-  if (!c || c.entry == null) return null;
-  const head = `${PLAN_LABEL[c.key]} เข้า ${px(c.entry)}`;
-  return c.stop == null ? `${head} · ยังไม่มีจุดคัท` : `${head} · คัท ${px(c.stop)} · เสี่ยง ${(((c.entry - c.stop) / c.entry) * 100).toFixed(1)}%`;
-}
 
 /** ราคาสดถึงจุดเข้าแล้วแต่ราคาปิดของสแกนยังต่ำกว่า (เฉพาะชิปเหลือง) · แสดงอย่างเดียว ไม่ย้ายกลุ่ม */
 export function livePassed(all: PlanChip[], sel: string, scanClose: number | null, livePrice: number | null): string | null {
   if (scanClose == null || livePrice == null) return null;
   const c = scoped(all, sel).filter(x => x.color === 'yellow' && x.entry != null && scanClose < x.entry && livePrice >= x.entry).sort((a, b) => dist(a) - dist(b))[0];
   return c ? `${PLAN_LABEL[c.key]} ${px(c.entry!)}` : null;
-}
-
-/** ระยะถึงจุดเข้าที่ใกล้สุด หรือสถานะตามจริง · sel = กลยุทธ์ที่เลือก (ตัวที่ไม่มีจุดเข้า / "ทั้งหมด" = ดูทุกป้าย) */
-export function planNear(all: PlanChip[], sel: string): { text: string; distance: boolean } {
-  const chips = scoped(all, sel), strong = planChip(all, sel);
-  if (strong?.toEntryPct != null) return { text: `${PLAN_LABEL[strong.key]} ${strong.toEntryPct > 0 ? '+' : ''}${strong.toEntryPct.toFixed(2)}%`, distance: true };
-  const c = strong ?? chips.filter(x => hasEntry(x.key)).sort((a, b) => dist(a) - dist(b))[0];
-  return { text: c ? `${PLAN_LABEL[c.key]} · ${c.short}` : NO_PLAN_ENTRY, distance: false };
 }
 
 /** คำกำกับของสถานะ "เข้าได้วันนี้" — สร้างจาก COLORS ข้างบน */

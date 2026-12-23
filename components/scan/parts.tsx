@@ -1,12 +1,8 @@
 // ชิ้นเล็กที่ใช้ร่วมกันใน /scanner และ /scan-desk
 import type { ReactNode } from 'react';
-import type { ChipColor } from '@/lib/quantScanner';
-import { toggleMyStockSymbol } from '@/lib/myStocks';
 import { extent, linePath } from '@/lib/scanDesk';
-import { selFirst } from '@/lib/scanNotes';
 import { useDated } from './day';
-import { planNear, PLAN_LABEL, type PlanChip } from '@/lib/strategyPage';
-import type { ScanStock } from '@/lib/scanPages';
+import { PLAN_LABEL, type PlanChip } from '@/lib/strategyPage';
 import { CHIP_CLS } from '@/components/StrategyPlanTable';
 import { stageCls } from '@/components/StrategyTable';
 
@@ -30,9 +26,6 @@ export function StageBadge({ stage }: { stage: string | null }) {
   return stage ? <span className={`shrink-0 rounded px-1.5 text-label font-semibold ${stageCls(stage)}`}>{stage}</span> : null;
 }
 
-const RANK: Record<ChipColor, number> = { green: 0, yellow: 1, gray: 2, blue: 2 };
-const byColor = (chips: PlanChip[]) => [...chips].sort((a, b) => RANK[a.color] - RANK[b.color]);
-
 /** ป้ายกลยุทธ์ · full = พร้อมสถานะ */
 export function PlanTag({ c, full = false }: { c: PlanChip; full?: boolean }) {
   const d = useDated();
@@ -46,18 +39,6 @@ export function FormulaTag({ label }: { label: string }) {
   return <span className="whitespace-nowrap rounded-md border border-dashed border-[#8e90ff]/50 px-2 py-0.5 text-label font-semibold text-[#dcdcff]">{label}</span>;
 }
 
-/** ป้ายของหุ้น: กลยุทธ์ (scanner) หรือสูตร (desk) · first = ที่เลือกอยู่ (ขึ้นก่อนเสมอ) · room = แสดงกี่ป้าย ที่เหลือเป็น +n · ไม่ใส่ = ครบพร้อมสถานะ */
-export function Tags({ s, labels, room, first = '' }: { s: ScanStock; labels: Record<string, string>; room?: number; first?: string }) {
-  const chips = selFirst(byColor(s.chips), c => c.key, first);
-  const tags: [string, ReactNode][] = chips.length
-    ? chips.map(c => [PLAN_LABEL[c.key], <PlanTag key={c.key} c={c} full={room == null} />])
-    : selFirst(s.keys, k => k, first).map(k => [labels[k], <FormulaTag key={k} label={labels[k]} />]);
-  const n = room ?? tags.length, rest = tags.slice(n);
-  return <>{tags.slice(0, n).map(t => t[1])}{rest.length > 0 && <span className="text-label text-meta" title={rest.map(t => t[0]).join(', ')} data-testid="qs-more">+{rest.length}</span>}</>;
-}
-/** บรรทัด "ใกล้จุดเข้า / สถานะ" ของหน้า scanner */
-export const nearOf = (s: ScanStock, sel: string) => planNear(s.chips, sel);
-
 /** เส้นแนวโน้ม 3 เดือน (หุ้นที่มีแค่กราฟย่อ = ราว 30 วัน) */
 export function Trend({ closes, className = '' }: { closes: (number | null)[]; className?: string }) {
   const p = closes.slice(-63), e = extent(p), known = p.filter((x): x is number => x != null);
@@ -68,10 +49,13 @@ export function Trend({ closes, className = '' }: { closes: (number | null)[]; c
   );
 }
 
-export function SaveStar({ ticker, saved }: { ticker: string; saved: boolean }) {
+/** กล่องลอย (ตัวกรอง / วิธีอ่าน / ไฟตลาด / สูตรอื่น) · เปิดได้ทีละกล่อง · Esc และกดนอกกล่องปิดที่ ScanPage */
+export const MENU_PANEL = 'absolute top-full z-30 mt-1.5 max-h-[70vh] overflow-auto rounded-xl border border-white/20 bg-[#1a1e28] text-ink shadow-2xl max-md:fixed max-md:inset-x-4 max-md:top-16 max-md:mt-0 max-md:max-h-[calc(100dvh-90px)]';
+export function Pop({ name, open, onToggle, label, cls, panelCls, testId, panelTestId, children, className = '' }: { name: string; open: boolean; onToggle: () => void; label: ReactNode; cls: string; panelCls: string; testId?: string; panelTestId?: string; children: ReactNode; className?: string }) {
   return (
-    <button type="button" aria-pressed={saved} aria-label={`เก็บไว้ดู ${ticker}`} title={saved ? 'อยู่ใน My Stocks แล้ว (กดเพื่อเอาออก)' : 'เพิ่มเข้า My Stocks'}
-      onClick={ev => { ev.stopPropagation(); toggleMyStockSymbol(ticker); }}
-      className={`flex h-11 w-11 flex-none items-center justify-center rounded-lg text-section hover:bg-white/10 ${saved ? 'text-[#a9abff]' : 'text-white/45'}`}>{saved ? '★' : '☆'}</button>
+    <div className={`relative flex-none ${className}`} data-pop-root={name}>
+      <button type="button" aria-expanded={open} onClick={onToggle} className={cls} data-testid={testId} data-pop-btn={name}>{label}</button>
+      {open && <div className={panelCls} data-testid={panelTestId}>{children}</div>}
+    </div>
   );
 }

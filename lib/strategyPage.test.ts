@@ -1,7 +1,8 @@
 import { readFileSync } from 'fs';
 import { describe, expect, it } from 'vitest';
 import { parsePrefs, DEFAULT_PREFS } from './chartPrefs';
-import { isVcpRow, NO_PLAN_ENTRY, planMap, planNear, planState, signalNote } from './strategyPage';
+import { planBoxOf, secondOf } from './scanList';
+import { isVcpRow, planMap, planState, signalNote } from './strategyPage';
 
 const vcp = { VCP_Contracting: true, VCP_T: 3, VCP_Pivot: 11 };
 const M = planMap({
@@ -17,10 +18,12 @@ describe('planMap', () => {
     expect(M.get('CAN')![0].status).toBe('ผ่านครบ · กำไรไตรมาส +80.0% · ROE 25.0%');
   });
   it('สถานะและข้อความใกล้จุดเข้า', () => {
+    const text = (t: string, sel = 'any') => secondOf(M.get(t)!, sel, null, null, '').text;
     expect([planState(M.get('NEAR')!), planState(M.get('PLAIN')!)]).toEqual(['near', 'watch']);
-    expect(planNear(M.get('NEAR')!, 'any')).toEqual({ text: 'VCP +2.00%', distance: true });
-    expect(planNear(M.get('PLAIN')!, 'any').text).toBe(NO_PLAN_ENTRY);
-    expect(planNear(M.get('OVER')!, 'vcp').text).toContain('ราคาอยู่เหนือ pivot แล้ว');
+    expect(planBoxOf(M.get('NEAR')!, 'any', null)).toMatchObject({ kind: 'plan', key: 'vcp', distance: 'อีก 2.0% ถึงจุดเข้า' });
+    expect(text('NEAR')).toBe('อีก 2.0% ถึงจุดเข้า');
+    expect(text('PLAIN')).toBe('ไม่มีจุดเข้า');
+    expect(text('OVER', 'vcp')).toContain('ราคาอยู่เหนือ pivot แล้ว');
   });
   it('คำกำกับ "เข้าได้วันนี้" มาจากกติกา', () => {
     expect(signalNote('any')).toBe('ตอนนี้มีเฉพาะ RS-7 ที่ให้สัญญาณซื้อ');
