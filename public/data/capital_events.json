@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-22T21:02:06+07:00",
- "as_of": "2026-12-22",
+ "generated_at": "2026-12-23T09:02:26+07:00",
+ "as_of": "2026-12-23",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 21,
-   "fetched_now": 0,
+   "headlines": 23,
+   "fetched_now": 2,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 6
  },
  "counts": {
   "board": 7,
-  "listing": 8,
+  "listing": 10,
   "XW": 2,
   "ro_result": 2,
   "XR": 2
@@ -501,6 +501,73 @@
    }
   },
   {
+   "id": "LIST:MRDIYT:2026-12-24:108579601",
+   "kind": "listing",
+   "ticker": "MRDIYT",
+   "announce_date": "2026-12-23",
+   "date": "2026-12-24",
+   "source_type": "W",
+   "shares": {
+    "old": 6017097000,
+    "new": 162050,
+    "total": 6017259050,
+    "basis": "actual"
+   },
+   "price": 8.6,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 1.0
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-12-08"
+   ],
+   "par": 0.5,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108579601",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108579601&symbol=MRDIYT",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS231220260800043530T.pdf"
+   }
+  },
+  {
+   "id": "LIST:STPI:2026-12-24:108579501",
+   "kind": "listing",
+   "ticker": "STPI",
+   "announce_date": "2026-12-23",
+   "date": "2026-12-24",
+   "source_type": "PP",
+   "shares": {
+    "old": 1839646437,
+    "new": 61145085,
+    "total": 1900791522,
+    "basis": "actual"
+   },
+   "price": 5.55,
+   "prices": null,
+   "ratio": null,
+   "allottees": [
+    {
+     "name": "นายมาศถวิน ชาญวีรกูล",
+     "shares": 61145085
+    }
+   ],
+   "subscription": [
+    "2026-11-05",
+    "2026-12-30"
+   ],
+   "par": 0.25,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108579501",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108579501&symbol=STPI",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/0566NWS231220260800028640T.pdf"
+   }
+  },
+  {
    "id": "XR:NOBLE:2026-12-29",
    "kind": "XR",
    "ticker": "NOBLE",
@@ -785,37 +852,6 @@
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/0566NWS201120260800018880T.pdf"
   },
-  "108118801": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "PROEN",
-   "date": "2026-11-17",
-   "data": {
-    "ticker": "PROEN",
-    "date": "2026-11-18",
-    "source_type": "RO",
-    "shares": {
-     "old": 392581427,
-     "new": 37515943,
-     "total": 430097370,
-     "basis": "actual"
-    },
-    "price": 0.84,
-    "prices": null,
-    "ratio": {
-     "a": 4.0,
-     "b": 1.0
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-19",
-     "2026-10-26"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/1622NWS171120260800025040T.pdf"
-  },
   "108306601": {
    "status": "ok",
    "kind": "listing",
@@ -1064,6 +1100,69 @@
     "take_up_pct": 89.07
    },
    "pdf": "https://weblink.set.or.th/dat/news/202612/0282NWS211220261733579780T.pdf"
+  },
+  "108579601": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "MRDIYT",
+   "date": "2026-12-23",
+   "data": {
+    "ticker": "MRDIYT",
+    "date": "2026-12-24",
+    "source_type": "W",
+    "shares": {
+     "old": 6017097000,
+     "new": 162050,
+     "total": 6017259050,
+     "basis": "actual"
+    },
+    "price": 8.6,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 1.0
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-12-08"
+    ],
+    "par": 0.5,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS231220260800043530T.pdf"
+  },
+  "108579501": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "STPI",
+   "date": "2026-12-23",
+   "data": {
+    "ticker": "STPI",
+    "date": "2026-12-24",
+    "source_type": "PP",
+    "shares": {
+     "old": 1839646437,
+     "new": 61145085,
+     "total": 1900791522,
+     "basis": "actual"
+    },
+    "price": 5.55,
+    "prices": null,
+    "ratio": null,
+    "allottees": [
+     {
+      "name": "นายมาศถวิน ชาญวีรกูล",
+      "shares": 61145085
+     }
+    ],
+    "subscription": [
+     "2026-11-05",
+     "2026-12-30"
+    ],
+    "par": 0.25,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0566NWS231220260800028640T.pdf"
   }
  }
 }
