@@ -1,8 +1,325 @@
 {
-  "generated_at": "2026-12-23T09:46:13+07:00",
+  "generated_at": "2026-12-23T18:10:06+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "b8eaa623-fba8-41c2-989f-eb50918ea981",
+      "title": "A- โดย TRIS | บริษัท เมเจอร์ ซีนีเพล็กซ์ กรุ้ป จำกัด (มหาชน) (MAJOR) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131596-a--tris-major",
+      "tickers": [
+        "MAJOR"
+      ],
+      "symbolId": "2627",
+      "broker": "TRIS",
+      "rating": "A-",
+      "companyName": "บริษัท เมเจอร์ ซีนีเพล็กซ์ กรุ้ป จำกัด (มหาชน)",
+      "date": "2026-12-23T16:07:46+07:00",
+      "ts": 1798016866000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MAJOR23Dec26-e.pdf"
+    },
+    {
+      "uuid": "77847430-07ad-4358-8928-5da964d7a4f8",
+      "title": "BUY by KSS | ADVANCED INFO SERVICE PUBLIC COMPANY LIMITED (ADVANC) | Research as of 23 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131593-buy-kss-advanc",
+      "tickers": [
+        "ADVANC"
+      ],
+      "symbolId": "743",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "ADVANCED INFO SERVICE PUBLIC COMPANY LIMITED",
+      "date": "2026-12-23T16:07:45+07:00",
+      "ts": 1798016865000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/EP_ADVANC_261223.pdf"
+    },
+    {
+      "uuid": "1dcc383f-c2ce-41b2-b909-97644472727c",
+      "title": "BUY โดย KSS | บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน) (ADVANC) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131594-buy-kss-advanc",
+      "tickers": [
+        "ADVANC"
+      ],
+      "symbolId": "743",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท แอดวานซ์ อินโฟร์ เซอร์วิส จำกัด (มหาชน)",
+      "date": "2026-12-23T16:07:45+07:00",
+      "ts": 1798016865000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/EP_ADVANC_261223.pdf"
+    },
+    {
+      "uuid": "7b4b09dc-dee3-474c-9168-035a71e51876",
+      "title": "Neutral by KSS | 3BB INTERNET INFRASTRUCTURE FUND (3BBIF) | Research as of 23 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131592-neutral-kss-3bbif",
+      "tickers": [
+        "3BBIF"
+      ],
+      "symbolId": "26028",
+      "broker": "KSS",
+      "rating": "Neutral",
+      "companyName": "3BB INTERNET INFRASTRUCTURE FUND",
+      "date": "2026-12-23T16:02:43+07:00",
+      "ts": 1798016563000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261223_3BBIF_QC-(E).pdf"
+    },
+    {
+      "uuid": "6df3f03a-1742-44f2-941d-ee13f3523740",
+      "title": "IPO Report by KSS | FINNOMENA PUBLIC COMPANY LIMITED (FINNO) | Research as of 23 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131591-ipo-report-kss-finno",
+      "tickers": [
+        "FINNO"
+      ],
+      "symbolId": "134602",
+      "broker": "KSS",
+      "rating": "IPO Report",
+      "companyName": "FINNOMENA PUBLIC COMPANY LIMITED",
+      "date": "2026-12-23T16:02:43+07:00",
+      "ts": 1798016563000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261223_FINNO_IPO-(E).pdf"
+    },
+    {
+      "uuid": "7914b7ca-cca4-4346-a6a0-5feb1c3176be",
+      "title": "Neutral by KSS | RATCH GROUP PUBLIC COMPANY LIMITED (RATCH) | Research as of 23 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131586-neutral-kss-ratch",
+      "tickers": [
+        "RATCH"
+      ],
+      "symbolId": "2050",
+      "broker": "KSS",
+      "rating": "Neutral",
+      "companyName": "RATCH GROUP PUBLIC COMPANY LIMITED",
+      "date": "2026-12-23T14:03:25+07:00",
+      "ts": 1798009405000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261223_RATCH_QC(E).pdf"
+    },
+    {
+      "uuid": "1107a74e-b595-4059-8ad5-d2cf116118a2",
+      "title": "HOLD (from BUY) by GLOBLEX | BANGCHAK CORPORATION PUBLIC COMPANY LIMITED (BCP) | Research as of 23 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131585-hold-from-buy-globlex-bcp",
+      "tickers": [
+        "BCP"
+      ],
+      "symbolId": "1176",
+      "broker": "GLOBLEX",
+      "rating": "HOLD (from BUY)",
+      "companyName": "BANGCHAK CORPORATION PUBLIC COMPANY LIMITED",
+      "date": "2026-12-23T13:55:30+07:00",
+      "ts": 1798008930000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/research_36844_1_20261223-BCP_U_EN.pdf"
+    },
+    {
+      "uuid": "79dc35b2-7d48-4db2-b543-2122147adf35",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131580-lhs-trading-ideas",
+      "tickers": [
+        "BDMS",
+        "PTTEP"
+      ],
+      "symbolId": "731,957",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-23T13:04:44+07:00",
+      "ts": 1798005884000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Trading-Ideas_20261223.pdf"
+    },
+    {
+      "uuid": "1ac87f41-745b-4bd5-b661-9f25cb5f6f8d",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท สตาร์ส ไมโครอิเล็กทรอนิกส์ (ประเทศไทย) จำกัด (มหาชน) (SMT) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131576-buy-maintain-yuanta-smt",
+      "tickers": [
+        "SMT"
+      ],
+      "symbolId": "12285",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท สตาร์ส ไมโครอิเล็กทรอนิกส์ (ประเทศไทย) จำกัด (มหาชน)",
+      "date": "2026-12-23T12:54:22+07:00",
+      "ts": 1798005262000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/SMT_Company_Update_231226.pdf"
+    },
+    {
+      "uuid": "b40e08b5-5c49-4244-a5da-7ba8e3db3220",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท เซ็ปเป้ จำกัด (มหาชน) (SAPPE) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131575-buy-maintain-yuanta-sappe",
+      "tickers": [
+        "SAPPE"
+      ],
+      "symbolId": "21233",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท เซ็ปเป้ จำกัด (มหาชน)",
+      "date": "2026-12-23T12:54:21+07:00",
+      "ts": 1798005261000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/SAPPE_Update_231226.pdf"
+    },
+    {
+      "uuid": "0d4e0714-552e-43e5-bd63-78f56a450afc",
+      "title": "BUY (Initiate) โดย YUANTA | บริษัท ฟินโนมีนา จำกัด (มหาชน) (FINNO) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131574-buy-initiate-yuanta-finno",
+      "tickers": [
+        "FINNO"
+      ],
+      "symbolId": "134602",
+      "broker": "YUANTA",
+      "rating": "BUY (Initiate)",
+      "companyName": "บริษัท ฟินโนมีนา จำกัด (มหาชน)",
+      "date": "2026-12-23T12:54:21+07:00",
+      "ts": 1798005261000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/FINNO_Initiate_23122026.pdf"
+    },
+    {
+      "uuid": "86a74b81-a6b3-43b7-aaa0-ca6e90b52cf2",
+      "title": "BUY by KSS | ADVANCED INFO SERVICE PUBLIC COMPANY LIMITED (ADVANC) | Research as of 23 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131569-buy-kss-advanc",
+      "tickers": [
+        "ADVANC"
+      ],
+      "symbolId": "743",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "ADVANCED INFO SERVICE PUBLIC COMPANY LIMITED",
+      "date": "2026-12-23T12:09:31+07:00",
+      "ts": 1798002571000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/ADVANC_261223_EP.pdf"
+    },
+    {
+      "uuid": "0e94f5ab-92a8-495d-9033-39e988f4925a",
+      "title": "IPO Report โดย KSS | บริษัท ฟินโนมีนา จำกัด (มหาชน) (FINNO) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131563-ipo-report-kss-finno",
+      "tickers": [
+        "FINNO"
+      ],
+      "symbolId": "134602",
+      "broker": "KSS",
+      "rating": "IPO Report",
+      "companyName": "บริษัท ฟินโนมีนา จำกัด (มหาชน)",
+      "date": "2026-12-23T11:56:15+07:00",
+      "ts": 1798001775000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261223_FINNO_IPO.pdf"
+    },
+    {
+      "uuid": "515a3f99-b0ff-48f8-b1e7-e775a517404e",
+      "title": "Neutral โดย KSS | กองทุนรวมโครงสร้างพื้นฐานบรอดแบนด์อินเทอร์เน็ต สามบีบี (3BBIF) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131559-neutral-kss-3bbif",
+      "tickers": [
+        "3BBIF"
+      ],
+      "symbolId": "26028",
+      "broker": "KSS",
+      "rating": "Neutral",
+      "companyName": "กองทุนรวมโครงสร้างพื้นฐานบรอดแบนด์อินเทอร์เน็ต สามบีบี",
+      "date": "2026-12-23T11:32:21+07:00",
+      "ts": 1798000341000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261223_3BBIF_QC.pdf"
+    },
+    {
+      "uuid": "89b3802f-1c77-45c7-8112-5c60a7671f46",
+      "title": "Neutral โดย KSS | บริษัท ราช กรุ๊ป จำกัด (มหาชน) (RATCH) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131558-neutral-kss-ratch",
+      "tickers": [
+        "RATCH"
+      ],
+      "symbolId": "2050",
+      "broker": "KSS",
+      "rating": "Neutral",
+      "companyName": "บริษัท ราช กรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-23T11:32:20+07:00",
+      "ts": 1798000340000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261223_RATCH_QC.pdf"
+    },
+    {
+      "uuid": "a9ec7502-07eb-4ffe-8f7a-747c8d626025",
+      "title": "Top Pick โดย SBITO | บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน) (PTTEP) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131545-top-pick-sbito-pttep",
+      "tickers": [
+        "PTTEP"
+      ],
+      "symbolId": "957",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัท ปตท.สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",
+      "date": "2026-12-23T11:04:28+07:00",
+      "ts": 1797998668000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-231269---PTTEP.pdf"
+    },
+    {
+      "uuid": "00ea237e-1eca-4d1b-b5f6-b1aed48d0649",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131546-trinity-quick-win---moring-stock",
+      "tickers": [
+        "CPN",
+        "SCB"
+      ],
+      "symbolId": "1316,110272",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-23T11:04:28+07:00",
+      "ts": 1797998668000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs23DEC26-scb;cpn.pdf"
+    },
+    {
+      "uuid": "3ceff354-44c5-4f89-9e2d-cc03abbf55c5",
+      "title": "HOLD โดย BEYOND | บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน) (KCE) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131539-hold-beyond-kce",
+      "tickers": [
+        "KCE"
+      ],
+      "symbolId": "330",
+      "broker": "BEYOND",
+      "rating": "HOLD",
+      "companyName": "บริษัท เคซีอี อีเลคโทรนิคส์ จำกัด (มหาชน)",
+      "date": "2026-12-23T10:48:31+07:00",
+      "ts": 1797997711000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/KCE-20261223-Company-Update.pdf"
+    },
+    {
+      "uuid": "fd76a8e8-78e3-4944-913c-b028600027be",
+      "title": "Outperform (Maintained) โดย KGI | ธนาคารทหารไทยธนชาต จำกัด (มหาชน) (TTB) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131532-outperform-maintained-kgi-ttb",
+      "tickers": [
+        "TTB"
+      ],
+      "symbolId": "181",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "ธนาคารทหารไทยธนชาต จำกัด (มหาชน)",
+      "date": "2026-12-23T10:12:12+07:00",
+      "ts": 1797995532000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_TTB_2026_12_23_th-thai.pdf"
+    },
+    {
+      "uuid": "f6e6538e-45b9-4d37-8f53-a60fe418e173",
+      "title": "Outperform (Maintained) by KGI | TMBTHANACHART BANK PUBLIC COMPANY LIMITED (TTB) | Research as of 23 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131531-outperform-maintained-kgi-ttb",
+      "tickers": [
+        "TTB"
+      ],
+      "symbolId": "181",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "TMBTHANACHART BANK PUBLIC COMPANY LIMITED",
+      "date": "2026-12-23T10:12:12+07:00",
+      "ts": 1797995532000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_TTB_2026_12_23_e_th.pdf"
+    },
+    {
+      "uuid": "4bd78c72-7f57-4490-aeb6-9aa5fff1a5ec",
+      "title": "Gradual buying โดย PST | ธนาคารกรุงเทพ จำกัด (มหาชน) (BBL) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131520-gradual-buying-pst-bbl",
+      "tickers": [
+        "BBL"
+      ],
+      "symbolId": "1",
+      "broker": "PST",
+      "rating": "Gradual buying",
+      "companyName": "ธนาคารกรุงเทพ จำกัด (มหาชน)",
+      "date": "2026-12-23T10:00:35+07:00",
+      "ts": 1797994835000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BBL122326_t.pdf"
+    },
     {
       "uuid": "9ea54972-1d22-49e3-9758-7ddf82a588e0",
       "title": "Non rate โดย KSS | บริษัท เจริญโภคภัณฑ์อาหาร จำกัด (มหาชน) (CPF) | บทวิเคราะห์ประจำวันที่ 22 ธันวาคม 2569",
