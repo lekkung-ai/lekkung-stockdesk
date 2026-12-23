@@ -138,7 +138,9 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     const q = viewToQuery(page, next);
     setV(next);
     setWritten(w => [...w, new URLSearchParams(q).toString()]);
-    window.history[push ? 'pushState' : 'replaceState'](push ? { scanDetail: true } : window.history.state, '', q ? `${path}?${q}` : path);
+    // ห้ามส่ง history.state เดิมกลับไป: มี __NA ของ Next → Next ไม่อัปเดต useSearchParams แล้วกดเมนูซ้ำจะไม่รีเซ็ตตัวกรอง
+    const state = push || window.history.state?.scanDetail ? { scanDetail: true } : null;
+    window.history[push ? 'pushState' : 'replaceState'](state, '', q ? `${path}?${q}` : path);
   };
   const update = (next: ScanView) => write(next);
   const pick = (ticker: string) => update({ ...v, ticker });
