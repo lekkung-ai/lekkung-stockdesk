@@ -7,13 +7,16 @@ import type { Cond } from '@/lib/formulaWhy';
 import { pickSeen } from '@/lib/firstSeen';
 import { fmt, signed } from '@/lib/scanDesk';
 import { isTvFormula, PAGE_NAME, PAGE_PATH, type ScanPageData, type ScanStock } from '@/lib/scanPages';
-import { isNewFor } from '@/lib/scannerView';
-import { PLAN_LABEL, PLAN_ORDER, type PlanChip } from '@/lib/strategyPage';
+import { livePassed, PLAN_LABEL, PLAN_ORDER, planLine, type PlanChip } from '@/lib/strategyPage';
+import { lightKeyOf } from '@/lib/reportCardLight';
+import { priceTime, stageWarning } from '@/lib/scanNotes';
+import { isNewFor, stateOf } from '@/lib/scannerView';
+import { useDated } from './day';
 import { pendingLabel } from '@/lib/stageConfirm';
 import { formatShortThaiDate } from '@/lib/utils';
 import { PAGE_HREF, RC_HREF } from './links';
 import { CARD, FormulaTag, LINK, nearOf, New, PlanTag, priceCls, StageBadge, Tags, upDown, type LivePrice } from './parts';
-import { RcLine } from './Picks';
+import { RcBlock } from './Picks';
 import { priceLevels } from './PriceChart';
 import StockGraph, { SeenLine } from './StockGraph';
 
@@ -33,14 +36,14 @@ const PLAN_COLS = '@2xl:grid-cols-[104px_minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(
 const Cell = ({ label, children }: { label: string; children: ReactNode }) => <div className="min-w-0"><span className="mr-1.5 text-label text-meta @2xl:hidden">{label}</span>{children}</div>;
 
 function PlanRow({ c }: { c: PlanChip }) {
-  const d = c.toEntryPct;
+  const d = c.toEntryPct, t = useDated();
   return (
     <div className={`grid gap-x-4 gap-y-1 py-2.5 text-body text-white/85 ${PLAN_COLS}`} data-plan-row={c.key}>
       <div><PlanTag c={c} /></div>
-      <Cell label="สถานะ">{c.status}{c.note && <span className="block text-label text-meta">{c.note}</span>}</Cell>
+      <Cell label="สถานะ">{t(c.status)}{c.note && <span className="block text-label text-meta">{t(c.note)}</span>}</Cell>
       <Cell label="จุดเข้า">{c.entry != null ? <><b className="font-semibold text-white">{px(c.entry)}</b>{d != null && <span className="block text-label text-meta">pivot · {d > 0 ? 'ยังต่ำกว่า' : 'สูงกว่า'} {fmt(Math.abs(d))}%</span>}</> : '—'}</Cell>
       <Cell label="คัท">{c.stop != null ? <b className="font-semibold text-[#f09595]">{px(c.stop)}</b> : !c.cutNote && '—'}{c.cutNote && <span className="block text-label text-meta">{c.cutNote}</span>}</Cell>
-      <Cell label="ทำอะไรต่อ">{c.next}<PageLinks k={c.key} /></Cell>
+      <Cell label="ทำอะไรต่อ">{t(c.next)}<PageLinks k={c.key} /></Cell>
     </div>
   );
 }
@@ -74,12 +77,13 @@ function condSummary(list: Cond[]): string {
   return miss ? `${list.length} เงื่อนไข · มีค่าจริง ${have.length} ข้อ ผ่าน ${pass} · อีก ${miss} ข้อ${PENDING}` : `ผ่าน ${pass} จาก ${list.length} ข้อ`;
 }
 function Conds({ list }: { list: Cond[] }) {
+  const d = useDated();
   return (
     <div className="divide-y divide-white/[0.07] border-t border-white/[0.07] text-body">
       {list.map(([name, rule, value, ok]) => (
         <div key={name} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_20px] items-baseline gap-x-3 py-1.5 @xl:grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.2fr)_20px]" data-cond={ok == null ? 'none' : ok ? 'pass' : 'fail'}>
-          <span className="text-white/85">{name}<span className="block text-label text-meta @xl:hidden">{rule}</span></span>
-          <span className="hidden text-meta @xl:block">{rule}</span>
+          <span className="text-white/85">{d(name)}<span className="block text-label text-meta @xl:hidden">{d(rule)}</span></span>
+          <span className="hidden text-meta @xl:block">{d(rule)}</span>
           <span className={value == null ? 'text-label text-meta' : 'font-semibold text-ink'}>{value ?? 'รอสแกนรอบถัดไป'}</span>
           <span className={ok ? 'font-semibold text-emerald-400' : 'text-meta'} aria-label={ok == null ? 'ยังไม่มีค่า' : ok ? 'ผ่าน' : 'ไม่ผ่าน'}>{ok == null ? '—' : ok ? '✓' : '✗'}</span>
         </div>
@@ -91,17 +95,20 @@ function Conds({ list }: { list: Cond[] }) {
 /** สูตรที่เลือกอยู่กางไว้ · สูตรอื่นที่ติดพับไว้ */
 export function Why({ s, data, sel }: { s: ScanStock; data: ScanPageData; sel: string }) {
   const main = pickSeen(s.seen, s.keys, sel)?.key ?? s.keys[0], rest = s.keys.filter(k => k !== main), info = (k: string) => data.picks.find(p => p.key === k);
+  const d = useDated(), light = lightKeyOf(data.light?.nPass), mainInfo = info(main);
   return (
     <div className={`${BOX} @container`} data-testid="qs-why" data-main={main}>
       <h3 className="text-section font-semibold text-white">ติดเพราะอะไร: {data.labels[main]}</h3>
-      <p className="mb-2 flex flex-wrap gap-x-2.5 text-label text-meta"><span>{info(main)?.about} · {condSummary(s.why[main])}</span>{info(main)?.rc && <RcLine rc={info(main)!.rc} />}<PageLinks k={main} /></p>
+      <p className="flex flex-wrap gap-x-2.5 text-label text-meta"><span>{d(mainInfo?.about ?? '')} · {condSummary(s.why[main])}</span><PageLinks k={main} /></p>
+      {mainInfo?.rc && <RcBlock p={mainInfo} light={light} className="text-label" />}
+      <div className="h-2" />
       <Conds list={s.why[main]} />
       {rest.map(k => (
         <details key={k} className="group border-t border-white/[0.07]" data-why={k}>
           <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-2.5 py-1 text-label text-meta [&::-webkit-details-marker]:hidden">
             <FormulaTag label={data.labels[k]} />{condSummary(s.why[k])}<span className="text-[#6fb1f5] group-open:hidden">ดูเงื่อนไข</span><span className="hidden text-[#6fb1f5] group-open:inline">ซ่อน</span>
           </summary>
-          <p className="mb-1 flex flex-wrap gap-x-2.5 text-label text-meta">{info(k)?.rc && <RcLine rc={info(k)!.rc} />}<PageLinks k={k} /></p>
+          <div className="mb-1 text-label text-meta">{info(k)?.rc && <RcBlock p={info(k)!} light={light} />}<PageLinks k={k} /></div>
           <Conds list={s.why[k]} />
         </details>
       ))}
@@ -145,8 +152,11 @@ function Facts({ s, day }: { s: ScanStock; day: string | null }) {
   );
 }
 
-export default function StockDetail({ data, s, sel, live, actions, position }: { data: ScanPageData; s: ScanStock; sel: string; live: LivePrice; actions: ReactNode; position: string }) {
-  const scanner = data.page === 'scanner', near = nearOf(s, sel);
+export default function StockDetail({ data, s, sel, live, actions, position, next }: { data: ScanPageData; s: ScanStock; sel: string; live: LivePrice; actions: ReactNode; position: string; /** ตัวถัดไปในรายชื่อ (โหลดกราฟล่วงหน้า) */ next: string | null }) {
+  const scanner = data.page === 'scanner', near = nearOf(s, sel), d = useDated();
+  const plan = scanner ? planLine(s.chips, sel) : null;
+  const passed = scanner ? livePassed(s.chips, sel, s.price, live.real?.price ?? null) : null;
+  const warn = scanner ? stageWarning(stateOf(s, sel), s.stage, s.pending) : null;
   const seen = pickSeen(s.seen, s.keys, sel), label = seen ? data.labels[seen.key] : '';
   const levels = useMemo(() => priceLevels(s, k => data.labels[k]), [s, data.labels]);
   return (
@@ -165,12 +175,19 @@ export default function StockDetail({ data, s, sel, live, actions, position }: {
             <div className={`text-stat-lg leading-8 ${priceCls(live)}`} title={live.title} data-testid="qs-price">{fmt(live.price)}</div>
             <div className={`text-label ${upDown(live.chg)}`}>{signed(live.chg)}</div>
           </div>
-          {scanner && <div className="max-md:w-full"><div className="text-body text-ink" data-testid="qs-near">{near.text}</div><div className="text-label text-meta">{near.distance ? 'ระยะถึงจุดเข้า' : 'สถานะตอนนี้'}</div></div>}
+          {scanner && <div className="max-md:w-full"><div className="text-body text-ink" data-testid="qs-near">{d(near.text)}</div><div className="text-label text-meta">{near.distance ? 'ระยะถึงจุดเข้า' : 'สถานะตอนนี้'}</div></div>}
           <div className="ml-auto flex flex-wrap gap-2 max-md:grid max-md:w-full max-md:grid-cols-3">{actions}</div>
         </div>
-        <div className="mb-1.5 mt-2.5 flex flex-wrap gap-1.5" data-testid="qs-tags"><Tags s={s} labels={data.labels} /></div>
+        {(plan || warn || passed) && (
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-body">
+            {plan && <span className="font-semibold text-white" data-testid="qs-planline">{plan}</span>}
+            {warn && <span className="text-label text-amber-300" data-testid="qs-stagewarn">{warn}</span>}
+            {passed && <span className="rounded border border-amber-400/50 bg-amber-400/10 px-2 py-0.5 text-label text-amber-300" data-testid="qs-passed">ราคาสดผ่านจุดเข้า {passed} แล้ว · รอสแกนเย็นยืนยัน · ราคา ณ {priceTime(live.real!.at)}</span>}
+          </div>
+        )}
+        <div className="mb-1.5 mt-2.5 flex flex-wrap gap-1.5" data-testid="qs-tags"><Tags s={s} labels={data.labels} first={sel} /></div>
         <SeenLine label={label} info={seen?.info ?? null} price={live.price} />
-        <StockGraph key={s.ticker} stock={s} dates={data.dates} label={label} seen={seen?.info ?? null} levels={levels} />
+        <StockGraph key={s.ticker} stock={s} dates={data.dates} label={label} seen={seen?.info ?? null} levels={levels} next={next} />
       </div>
       {scanner ? <><Plan s={s} /><Cross s={s} data={data} /></> : <><Cross s={s} data={data} /><Why key={`${s.ticker}-${sel}`} s={s} data={data} sel={sel} /></>}
       <Facts s={s} day={data.tradeDate ? formatShortThaiDate(data.tradeDate) : null} />

@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import type { ChartPriceLine, ChartStatus } from '@/components/StockChart';
+import { chartUrl } from '@/lib/chartUrl';
 import { DEFAULT_PREFS, readPrefs, savePrefs, TIMEFRAMES, watchPrefs } from '@/lib/chartPrefs';
 import { pctFromFirstDay, shortThaiDate } from '@/lib/firstDay';
 import { currentRound, type SeenInfo } from '@/lib/firstSeen';
@@ -47,7 +48,7 @@ function rangeStart(tf: string): string {
 const seg = (on: boolean) => `min-h-11 whitespace-nowrap rounded-lg px-3 text-body transition-colors ${on ? 'bg-white/[0.13] font-semibold text-white' : 'text-meta hover:text-white'}`;
 
 /** ใส่ key={ticker} เสมอ */
-export default function StockGraph({ stock, dates, label, seen, levels }: { stock: ScanStock; dates: string[]; label: string; seen: SeenInfo | null; levels: ChartPriceLine[] }) {
+export default function StockGraph({ stock, dates, label, seen, levels, next }: { stock: ScanStock; dates: string[]; label: string; seen: SeenInfo | null; levels: ChartPriceLine[]; next: string | null }) {
   const isWide = useSyncExternalStore(watchWide, () => wide().matches, () => true);
   const prefs = useSyncExternalStore(watchPrefs, readPrefs, () => DEFAULT_PREFS);
   const [waited, setWaited] = useState(false);
@@ -58,6 +59,13 @@ export default function StockGraph({ stock, dates, label, seen, levels }: { stoc
     return () => clearTimeout(t);
   }, []);
   const onStatus = useCallback((s: ChartStatus, last: string | null) => { setStatus(s); setLastBar(last); }, []);
+  // กราฟตัวนี้ขึ้นแล้ว → ดึงของตัวถัดไปเข้า cache ของเบราว์เซอร์ · เปลี่ยนหุ้นก่อนเสร็จ = ยกเลิก
+  useEffect(() => {
+    if (status !== 'ready' || !next || next === stock.ticker) return;
+    const stop = new AbortController();
+    fetch(chartUrl(next, true), { signal: stop.signal }).then(r => r.arrayBuffer()).catch(() => {});
+    return () => stop.abort();
+  }, [status, next, stock.ticker]);
   const marks = useMemo(() => {
     const [first, ...again] = (seen?.rounds ?? []).map(r => r.date);
     const start = first ? [first] : undefined;

@@ -7,6 +7,7 @@ import { readScanHits } from '@/lib/historySummary/scanHits';
 import { readOverview } from '@/lib/overviewData';
 import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
 import { isObj, num, reportCardsFromRaw, rowsOf, str } from '@/lib/quantScannerInputs';
+import { readByLight } from '@/lib/reportCardLight';
 import { buildDesk } from '@/lib/scanDesk';
 import { buildPages, type PageId, type ScanPageData } from '@/lib/scanPages';
 import { scanDateOf } from '@/lib/staleScan';
@@ -78,6 +79,7 @@ export function loadScanPage(page: PageId): ScanPageData {
       formulas: history, reportCard,
     }, desk, scanDate, hits, today),
     reportCard: reportCardsFromRaw(reportCard, readJsonFile(path.join(cwd, 'data', 'scans', 'report_card_events.json'))),
+    byLight: readByLight(reportCard)?.scans,
   });
   const set = (tvDesk?.setClose ?? []).slice(-2).map(num);
   return {

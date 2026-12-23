@@ -6,7 +6,8 @@ import type { SeenBySource, SeenInfo } from './firstSeen';
 import { whyOf, type Cond, type WhyRaw } from './formulaWhy';
 import type { OvLight } from './overviewData';
 import { breakoutChip, QS_MIN_PRICE, type QsInputs } from './quantScanner';
-import { num, rowsOf, str, type QsReportCard, type RcKey } from './quantScannerInputs';
+import { num, RC_KEY, rowsOf, str, type QsReportCard, type RcKey } from './quantScannerInputs';
+import type { LightTable } from './reportCardLight';
 import { EFIN_ID, LEKKUNG_ID, relativeToSet, type DeskData, type DeskScan } from './scanDesk';
 import { pendingOf, shownDays, shownStage, type StagePending } from './stageConfirm';
 import { comparePlans, isVcpRow, PLAN_ABOUT, PLAN_LABEL, PLAN_ORDER, type PlanChip, type PlanKey } from './strategyPage';
@@ -63,6 +64,8 @@ export interface PickInfo {
   total: number;
   excluded: number;
   rc: QsReportCard | null;
+  /** ผลตามไฟตลาดของปุ่มนี้ (report_card.json by_light) · null = ไม่มี */
+  byLight: LightTable | null;
 }
 
 export interface ScanPageData {
@@ -114,6 +117,7 @@ export interface PagesRaw {
   fresh: Record<string, ReadonlySet<string> | null | undefined>;
   seen: SeenBySource;
   reportCard: Partial<Record<RcKey, QsReportCard>>;
+  byLight?: Record<string, LightTable>;
 }
 
 const known = (a: (number | null)[]) => a.filter(v => v != null).length;
@@ -165,7 +169,7 @@ export function buildPages(raw: PagesRaw) {
   };
   const pick = (key: string, label: string, about: string, list: unknown[], ok = true): PickInfo => {
     const all = [...new Set(list)].filter((t): t is string => typeof t === 'string');
-    return { key, label, about, ok, hasFresh: raw.fresh[key] != null, total: all.length, excluded: PLAN_ORDER.some(k => k === key) ? all.filter(t => !listable(t)).length : 0, rc: raw.reportCard[key as RcKey] ?? null };
+    return { key, label, about, ok, hasFresh: raw.fresh[key] != null, total: all.length, excluded: PLAN_ORDER.some(k => k === key) ? all.filter(t => !listable(t)).length : 0, rc: raw.reportCard[key as RcKey] ?? null, byLight: raw.byLight?.[RC_KEY[key as RcKey] ?? ''] ?? null };
   };
   const labelOf = (id: string) => OWN[id]?.label ?? tvScans.get(id)?.label ?? TV_NAME[id] ?? id;
   return {

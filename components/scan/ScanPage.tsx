@@ -18,13 +18,17 @@ import { fmt, miniChart, signed } from '@/lib/scanDesk';
 import { PAGE_NAME, PAGE_PATH, type PageId, type ScanPageData, type ScanStock } from '@/lib/scanPages';
 import { ALL_STAGES } from '@/lib/scannerQuery';
 import { ANY, choose, hasStates, isNewFor, listOf, MULTI, pickCount, poolOf, receiveQuery, stateOf, toggleStage, viewFromUrl, viewToQuery, type ScanView } from '@/lib/scannerView';
+import { dated } from '@/lib/dataDay';
+import { formulaRoom, selFirst } from '@/lib/scanNotes';
+import { livePassed } from '@/lib/strategyPage';
 import { useLivePrices } from '@/lib/useLivePrices';
 import { formatShortThaiDate } from '@/lib/utils';
-import { BTN, CARD, formulaRoom, LINK, MAIN_BTN, nearOf, New, ON_BTN, priceCls, StageBadge, Tags, Trend, upDown, type LivePrice } from './parts';
+import { BTN, CARD, LINK, MAIN_BTN, nearOf, New, ON_BTN, priceCls, StageBadge, Tags, Trend, upDown, type LivePrice } from './parts';
 import { FormulaPills, Sources, STATE_LABEL, StateRow, StrategyCards } from './Picks';
 import { EMA_COLOR, PRICE_COLOR } from './PriceChart';
 import StockDetail from './StockDetail';
-import { PhoneList, TableView } from './TableView';
+import { Near, PhoneList, TableView } from './TableView';
+import { DayProvider, useDated, useDayLabel } from './day';
 
 const SUBTITLE: Record<PageId, string> = { scanner: 'เลือกกลยุทธ์ → ดูว่าวันนี้ต้องทำอะไร → ดูแผน', desk: 'หุ้นที่ติดสูตรวันนี้ · ไล่ดูกราฟแล้วเก็บตัวที่สนใจ' };
 const VIEWS = [['desk', 'ทีละตัว'], ['table', 'ตาราง'], ['wall', 'กราฟรวม']] as const;
@@ -91,9 +95,10 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
 
   const { priceMap, changePctMap, fetchDone, fetchedAt } = useLivePrices(useMemo(() => rows.map(r => r.ticker), [rows]));
   const title = livePriceTitle(fetchedAt);
+  const day = useDayLabel(data.scanDate), d = (text: string) => dated(text, day);
   const live = (r: ScanStock): LivePrice => {
     const price = priceMap[r.ticker];
-    return price != null ? { price, chg: changePctMap[r.ticker] ?? r.chg, faded: false, title } : { price: r.price, chg: r.chg, faded: fetchDone, title };
+    return price != null ? { price, chg: changePctMap[r.ticker] ?? r.chg, faded: false, title, real: fetchedAt ? { price, at: fetchedAt } : null } : { price: r.price, chg: r.chg, faded: fetchDone, title };
   };
 
   const setChg = data.set && (data.set[1] / data.set[0] - 1) * 100;
@@ -109,7 +114,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
 
   const reset = <button type="button" onClick={() => update({ ...v, sel: ANY, state: 'all', need: [], mine: false, stages: new Set(), subsector: null, minAdtv: 0 })} className={`${BTN} mt-3`}>ล้างตัวกรองทั้งหมด</button>;
   const empty: ReactNode = v.state !== 'all' && pickCount(pool, v.sel) > 0
-    ? <>วันนี้ไม่มีหุ้น “{STATE_LABEL[v.state]}”<br /><button type="button" onClick={() => update({ ...v, state: 'all' })} className={`${BTN} mt-3`} data-testid="qs-empty-all">ดูทุกสถานะ {pickCount(pool, v.sel)} ตัว</button></>
+    ? <>{d(`วันนี้ไม่มีหุ้น “${STATE_LABEL[v.state]}”`)}<br /><button type="button" onClick={() => update({ ...v, state: 'all' })} className={`${BTN} mt-3`} data-testid="qs-empty-all">ดูทุกสถานะ {pickCount(pool, v.sel)} ตัว</button></>
     : <>{v.mine ? 'ไม่มีหุ้นใน My Stocks ที่ตรงกับที่เลือก' : 'ไม่มีหุ้นตามที่เลือก'}<br />{reset}</>;
 
   const actions = cur && (
@@ -125,7 +130,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const filters = v.stages.size && !isUptrend(v.stages) ? 1 : 0, active = filters + (v.subsector ? 1 : 0);
   const tools = (
     <>
-      <label className="flex items-center gap-2 text-label text-meta">ซื้อขายเฉลี่ยต่อวัน
+      <label className="flex items-center gap-2 text-label text-meta"><span className="max-xl:hidden">ซื้อขายเฉลี่ยต่อวัน</span><span className="xl:hidden" title="ซื้อขายเฉลี่ยต่อวัน">ADTV</span>
         <select value={v.minAdtv} onChange={e => update({ ...v, minAdtv: Number(e.target.value) })} data-testid="qs-adtv" className="min-h-11 rounded-lg border border-white/20 bg-[#13161e] px-2.5 text-body text-ink">
           {ADTV_URL_VALUES.map(a => <option key={a} value={a}>{adtvLabel(a)}</option>)}
         </select>
@@ -164,6 +169,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const states = scanner && <StateRow pool={pool} v={v} states={hasStates(page, v.sel)} onState={state => update({ ...v, state })} />;
 
   return (
+    <DayProvider value={day}>
     <FullWidthPage className="space-y-2 tabular-nums md:!pt-3">
       <nav className="grid grid-cols-2 rounded-lg border border-white/[0.14] md:hidden" aria-label="สลับหน้า">
         {(['scanner', 'desk'] as const).map(p => <Link key={p} href={PAGE_PATH[p]} aria-current={p === page ? 'page' : undefined} className={`flex min-h-11 items-center justify-center rounded-lg text-body ${p === page ? 'bg-white/[0.13] font-semibold text-white' : 'text-meta'}`}>{PAGE_NAME[p]}</Link>)}
@@ -175,7 +181,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
             <span data-testid="qs-date">ข้อมูลวันที่ {data.scanDate ? thaiDate(data.scanDate) : '—'}</span>
             {data.set && <span>SET <strong className="font-semibold text-ink">{fmt(data.set[1])}</strong> <span className={upDown(setChg)}>{signed(setChg)}</span></span>}
           </div>
-          <p className="text-label leading-[18px] text-meta" data-testid="qs-subtitle">{SUBTITLE[page]}</p>
+          <p className="text-label leading-[18px] text-meta" data-testid="qs-subtitle">{d(SUBTITLE[page])}</p>
         </div>
         {scanner && <div className="md:ml-auto"><MarketLightBar light={data.light} asOf={data.overviewAsOf} compact /></div>}
       </header>
@@ -199,7 +205,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       <div className={`space-y-2 ${phoneOpen ? '' : 'max-md:hidden'}`}>
         {picks}
         {scanner && <div className="max-md:hidden">{states}</div>}
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">{tools}<div className="ml-auto max-md:hidden">{views}</div></div>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2 xl:gap-x-2.5">{tools}<div className="ml-auto max-md:hidden">{views}</div></div>
         {panels}
       </div>
       <div className="space-y-2 md:hidden">{states}{views}</div>
@@ -214,12 +220,13 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
         <div className="@container">
           <div className="grid items-start gap-4 md:grid-cols-[290px_minmax(0,1fr)] @4xl:grid-cols-[330px_minmax(0,1fr)] @6xl:grid-cols-[410px_minmax(0,1fr)]">
             <div className="h-full max-md:hidden"><StockList data={data} list={list} cur={cur} sel={v.sel} saved={saved} live={live} onPick={pick} /></div>
-            {cur && <StockDetail data={data} s={cur} sel={v.sel} live={live(cur)} actions={actions} position={`ตัวที่ ${at + 1} จาก ${list.length}`} />}
+            {cur && <StockDetail data={data} s={cur} sel={v.sel} live={live(cur)} actions={actions} position={`ตัวที่ ${at + 1} จาก ${list.length}`} next={list.length > 1 ? list[(at + 1) % list.length].ticker : null} />}
           </div>
         </div>
       )}
       <Legend scanner={scanner} />
     </FullWidthPage>
+    </DayProvider>
   );
 }
 
@@ -297,7 +304,8 @@ function StockList({ data, list, cur, sel, saved, live, onPick }: ListProps & { 
 }
 
 function Row({ data, r, on, sel, saved, live, onPick }: { data: ScanPageData; r: ScanStock; on: boolean; sel: string; saved: boolean; live: LivePrice; onPick: (t: string) => void }) {
-  const near = data.page === 'scanner' ? nearOf(r, sel).text : null;
+  const d = useDated(), passed = data.page === 'scanner' && livePassed(r.chips, sel, r.price, live.real?.price ?? null) != null;
+  const near = data.page === 'scanner' ? d(nearOf(r, sel).text) : null;
   return (
     <button type="button" aria-pressed={on} onClick={() => onPick(r.ticker)} data-row={r.ticker}
       className={`${ROW} h-[62px] w-full content-center items-center gap-y-0.5 border-b border-white/[0.05] text-left transition-colors ${on ? 'bg-[#8e90ff]/15' : 'hover:bg-white/[0.04]'}`}>
@@ -309,9 +317,9 @@ function Row({ data, r, on, sel, saved, live, onPick }: { data: ScanPageData; r:
       <span className={`text-right text-body ${priceCls(live)}`} title={live.title}>{fmt(live.price)}</span>
       <span className={`text-right text-body font-semibold ${r.rs != null && r.rs >= 90 ? 'text-white' : 'text-meta'}`}>{r.rs ?? '—'}</span>
       <span className="flex min-w-0 items-center gap-1.5 overflow-hidden @6xl:col-span-2">
-        {near && <span className="flex shrink-0 items-center gap-1 @6xl:hidden"><Tags s={r} labels={data.labels} room={1} /></span>}
-        <span className={`flex shrink-0 items-center gap-1 ${near ? 'hidden @6xl:flex' : ''}`}><Tags s={r} labels={data.labels} room={near ? 2 : formulaRoom(r, data.labels)} /></span>
-        {near && <span className="truncate text-label text-white/75" title={near} data-testid="qs-nearest">{near}</span>}
+        {near && <span className="flex shrink-0 items-center gap-1 @6xl:hidden"><Tags s={r} labels={data.labels} room={1} first={sel} /></span>}
+        <span className={`flex shrink-0 items-center gap-1 ${near ? 'hidden @6xl:flex' : ''}`}><Tags s={r} labels={data.labels} room={near ? 2 : formulaRoom(selFirst(r.keys, k => k, sel), data.labels)} first={sel} /></span>
+        {near && <span className="truncate text-label text-white/75" title={passed ? undefined : near} data-testid="qs-nearest">{passed ? <Near r={r} sel={sel} live={live} /> : near}</span>}
       </span>
       <span className={`text-right text-label ${upDown(live.chg)}`}>{signed(live.chg)}</span>
     </button>
@@ -331,6 +339,7 @@ function MiniChart({ r }: { r: ScanStock }) {
 }
 
 function Wall({ data, list, sel, saved, live, onOpen }: ListProps & { onOpen: (t: string) => void }) {
+  const d = useDated();
   return (
     <div className="space-y-2.5" data-testid="qs-wall">
       <p className="text-label text-meta">{list.length} ตัว · กราฟ 3 เดือนพร้อม EMA50 (สีเหลือง) · ตัวที่เขียนว่ากราฟย่อมีราคาราว 30 วัน · กดการ์ดเพื่อดูรายละเอียด · กรอบม่วง = อยู่ใน My Stocks</p>
@@ -345,7 +354,7 @@ function Wall({ data, list, sel, saved, live, onOpen }: ListProps & { onOpen: (t
                 <span className="ml-auto whitespace-nowrap text-body"><b className={priceCls(l)}>{fmt(l.price)}</b> <span className={`text-label ${upDown(l.chg)}`}>{signed(l.chg)}</span></span>
               </span>
               <MiniChart r={r} />
-              <span className="flex w-full justify-between gap-2 text-label text-meta"><span className="min-w-0">{data.page === 'scanner' ? nearOf(r, sel).text : r.keys.map(k => data.labels[k]).join(', ')}</span><span className="whitespace-nowrap">{r.chart === 'short' && 'กราฟย่อ · '}RS {r.rs ?? '—'}</span></span>
+              <span className="flex w-full justify-between gap-2 text-label text-meta"><span className="min-w-0">{data.page === 'scanner' ? d(nearOf(r, sel).text) : selFirst(r.keys, k => k, sel).map(k => data.labels[k]).join(', ')}</span><span className="whitespace-nowrap">{r.chart === 'short' && 'กราฟย่อ · '}RS {r.rs ?? '—'}</span></span>
             </button>
           );
         })}
@@ -355,9 +364,10 @@ function Wall({ data, list, sel, saved, live, onOpen }: ListProps & { onOpen: (t
 }
 
 function Legend({ scanner }: { scanner: boolean }) {
+  const d = useDated();
   return (
     <p className="px-1 pt-1 text-label text-meta" data-testid="qs-legend">
-      {scanner ? 'ป้ายเขียว = สัญญาณซื้อวันนี้ · เหลือง = ใกล้จุดเข้า · เทา = ผ่านเกณฑ์แต่ยังไม่ใช่จังหวะ · ระยะ + = ราคายังต่ำกว่าจุดเข้า − = สูงกว่า · เฉพาะหุ้นสามัญราคาตั้งแต่ 2 บาท'
+      {scanner ? d('ป้ายเขียว = สัญญาณซื้อวันนี้ · เหลือง = ใกล้จุดเข้า · เทา = ผ่านเกณฑ์แต่ยังไม่ใช่จังหวะ · ระยะ + = ราคายังต่ำกว่าจุดเข้า − = สูงกว่า · เฉพาะหุ้นสามัญราคาตั้งแต่ 2 บาท')
         : 'เรียงตามจำนวนสูตรที่ติด (eFin กับ Lekkung Growth นับเป็น 1) แล้วตามมูลค่าซื้อขายเฉลี่ย · สูตรคัดหุ้นบอกรายชื่อน่าดู ไม่ได้บอกจุดเข้า'}
       {' '}· ราคาสด TradingView ช้า 15 นาที ตัวเลขสีจาง = ราคาปิดของสแกน
     </p>

@@ -8,6 +8,9 @@ import { rsColor } from '@/components/StrategyTable';
 import { fmt, signed } from '@/lib/scanDesk';
 import type { ScanPageData, ScanStock } from '@/lib/scanPages';
 import { isNewFor } from '@/lib/scannerView';
+import { priceTime } from '@/lib/scanNotes';
+import { livePassed } from '@/lib/strategyPage';
+import { useDated } from './day';
 import { BTN, CARD, MAIN_BTN, nearOf, New, priceCls, SaveStar, StageBadge, Tags, Trend, upDown, type LivePrice } from './parts';
 import { Plan, Why } from './StockDetail';
 
@@ -23,6 +26,14 @@ function Expanded({ r, data, sel, onChart }: { r: ScanStock } & Pick<Props, 'dat
       </div>
     </div>
   );
+}
+
+/** ใกล้จุดเข้า / สถานะ · ราคาสดผ่านจุดเข้าแล้ว = แบบสั้น */
+export function Near({ r, sel, live }: { r: ScanStock; sel: string; live: LivePrice }) {
+  const d = useDated(), passed = livePassed(r.chips, sel, r.price, live.real?.price ?? null);
+  return passed
+    ? <span className="text-amber-300" data-testid="qs-passed-short" title={`ราคาสดผ่านจุดเข้า ${passed} แล้ว · รอสแกนเย็นยืนยัน`}>สดผ่าน {passed.split(' ').at(-1)} · {priceTime(live.real!.at).replace(' น.', '')}</span>
+    : <>{d(nearOf(r, sel).text)}</>;
 }
 
 const TH = 'sticky top-0 z-10 bg-[#1a1f2c] px-2 py-2.5 text-label font-semibold text-white/75 shadow-[0_1px_0_rgba(255,255,255,0.1)] first:rounded-tl-xl last:rounded-tr-xl';
@@ -62,8 +73,8 @@ export function TableView({ data, list, sel, saved, live, onChart }: Props) {
                   <td className={`${td} text-right`} title={l.title}><div className={`text-body ${priceCls(l)}`}>{fmt(l.price)}</div><div className={`text-label ${upDown(l.chg)}`}>{signed(l.chg)}</div></td>
                   <td className={`${td} text-right text-body font-semibold`} style={{ color: r.rs != null ? rsColor(r.rs) : undefined }}>{r.rs ?? '—'}</td>
                   <td className={`${td} text-right text-body text-meta`}>{fmt(r.adtv, 1)}</td>
-                  <td className={td}><span className="flex flex-wrap gap-1"><Tags s={r} labels={data.labels} /></span></td>
-                  {scanner && <td className={`${td} text-label text-white/80`} data-testid="qs-table-nearest">{nearOf(r, sel).text}</td>}
+                  <td className={td}><span className="flex flex-wrap gap-1"><Tags s={r} labels={data.labels} first={sel} /></span></td>
+                  {scanner && <td className={`${td} text-label text-white/80`} data-testid="qs-table-nearest"><Near r={r} sel={sel} live={l} /></td>}
                   <td className={`${td} hidden w-20 lg:table-cell`}><Trend closes={r.closes} /></td>
                   <td className={td}><button type="button" aria-expanded={isOpen} aria-label={`${scanner ? 'แผน' : 'เงื่อนไข'}ของ ${r.ticker}`} onClick={ev => { ev.stopPropagation(); toggle(); }} className="flex h-11 w-11 items-center justify-center text-label text-meta">{isOpen ? '▲' : '▼'}</button></td>
                 </tr>
@@ -82,7 +93,7 @@ export function PhoneList({ data, list, sel, saved, live, onChart }: Props) {
   return (
     <div className="space-y-2" data-testid="qs-phone-list">
       {list.map(r => {
-        const isOpen = open === r.ticker, l = live(r), near = data.page === 'scanner' ? nearOf(r, sel).text : null;
+        const isOpen = open === r.ticker, l = live(r), near = data.page === 'scanner';
         return (
           <div key={r.ticker} data-card={r.ticker} className={`rounded-xl border border-white/[0.07] ${isOpen ? 'bg-[#8e90ff]/10' : 'bg-[#13161e]'}`}>
             <div className="flex items-start">
@@ -91,8 +102,8 @@ export function PhoneList({ data, list, sel, saved, live, onChart }: Props) {
                   <strong className="text-body font-semibold text-white">{r.ticker}</strong><StageBadge stage={r.stage} />{isNewFor(r, sel) && <New />}
                   <span className="ml-auto text-right"><span className={`text-body ${priceCls(l)}`}>{fmt(l.price)}</span> <span className={`text-label ${upDown(l.chg)}`}>{signed(l.chg)}</span></span>
                 </span>
-                <span className="flex flex-wrap gap-1"><Tags s={r} labels={data.labels} /></span>
-                <span className="flex flex-wrap gap-x-3 text-label text-meta">{near && <span className="text-white/80">{near}</span>}<span>RS {r.rs ?? '—'}</span><span>ADTV {fmt(r.adtv, 1)} ลบ.</span><span className="text-[#6fb1f5]">{isOpen ? 'ปิด' : near ? 'ดูแผน' : 'ติดเพราะอะไร'}</span></span>
+                <span className="flex flex-wrap gap-1"><Tags s={r} labels={data.labels} first={sel} /></span>
+                <span className="flex flex-wrap gap-x-3 text-label text-meta">{near && <span className="text-white/80"><Near r={r} sel={sel} live={l} /></span>}<span>RS {r.rs ?? '—'}</span><span>ADTV {fmt(r.adtv, 1)} ลบ.</span><span className="text-[#6fb1f5]">{isOpen ? 'ปิด' : near ? 'ดูแผน' : 'ติดเพราะอะไร'}</span></span>
               </button>
               <SaveStar ticker={r.ticker} saved={saved.has(r.ticker)} />
             </div>

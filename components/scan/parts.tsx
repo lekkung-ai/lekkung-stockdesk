@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import type { ChipColor } from '@/lib/quantScanner';
 import { toggleMyStockSymbol } from '@/lib/myStocks';
 import { extent, linePath } from '@/lib/scanDesk';
+import { selFirst } from '@/lib/scanNotes';
+import { useDated } from './day';
 import { planNear, PLAN_LABEL, type PlanChip } from '@/lib/strategyPage';
 import type { ScanStock } from '@/lib/scanPages';
 import { CHIP_CLS } from '@/components/StrategyPlanTable';
@@ -16,11 +18,12 @@ export const LINK = 'whitespace-nowrap text-[#6fb1f5] hover:underline';
 export const upDown = (v: number | null) => (v == null || v === 0 ? 'text-meta' : v > 0 ? 'text-emerald-400' : 'text-rose-400');
 
 /** ราคาที่แสดง: สด ถ้าดึงได้ · ไม่ได้ = ราคาปิดของสแกน (สีจาง) */
-export interface LivePrice { price: number | null; chg: number | null; faded: boolean; title: string }
+export interface LivePrice { price: number | null; chg: number | null; faded: boolean; title: string; /** ราคาสดที่ดึงได้จริง + เวลา · ดึงไม่ได้ = null */ real?: { price: number; at: string } | null }
 export const priceCls = (l: LivePrice) => `font-semibold ${l.faded ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}`;
 
 export function New() {
-  return <span className="text-label font-semibold text-emerald-400" title="เพิ่งติดวันนี้ ไม่ติดในวันก่อนหน้า">NEW</span>;
+  const d = useDated();
+  return <span className="text-label font-semibold text-emerald-400" title={d('เพิ่งติดวันนี้ ไม่ติดในวันก่อนหน้า')}>NEW</span>;
 }
 
 export function StageBadge({ stage }: { stage: string | null }) {
@@ -32,9 +35,10 @@ const byColor = (chips: PlanChip[]) => [...chips].sort((a, b) => RANK[a.color] -
 
 /** ป้ายกลยุทธ์ · full = พร้อมสถานะ */
 export function PlanTag({ c, full = false }: { c: PlanChip; full?: boolean }) {
+  const d = useDated();
   return (
-    <span data-key={c.key} data-color={c.color} title={`${PLAN_LABEL[c.key]} · ${c.status}`} className={`rounded-md border px-2 py-0.5 text-label ${full ? '' : 'whitespace-nowrap'} ${CHIP_CLS[c.color]}`}>
-      <b className="font-semibold">{PLAN_LABEL[c.key]}</b>{full && ` ${c.short}`}
+    <span data-key={c.key} data-color={c.color} title={d(`${PLAN_LABEL[c.key]} · ${c.status}`)} className={`rounded-md border px-2 py-0.5 text-label ${full ? '' : 'whitespace-nowrap'} ${CHIP_CLS[c.color]}`}>
+      <b className="font-semibold">{PLAN_LABEL[c.key]}</b>{full && ` ${d(c.short)}`}
     </span>
   );
 }
@@ -42,18 +46,15 @@ export function FormulaTag({ label }: { label: string }) {
   return <span className="whitespace-nowrap rounded-md border border-dashed border-[#8e90ff]/50 px-2 py-0.5 text-label font-semibold text-[#dcdcff]">{label}</span>;
 }
 
-/** ป้ายของหุ้น: กลยุทธ์ (scanner) หรือสูตร (desk) · room = แสดงกี่ป้าย ที่เหลือเป็น +n · ไม่ใส่ = ครบพร้อมสถานะ */
-export function Tags({ s, labels, room }: { s: ScanStock; labels: Record<string, string>; room?: number }) {
-  const chips = byColor(s.chips);
+/** ป้ายของหุ้น: กลยุทธ์ (scanner) หรือสูตร (desk) · first = ที่เลือกอยู่ (ขึ้นก่อนเสมอ) · room = แสดงกี่ป้าย ที่เหลือเป็น +n · ไม่ใส่ = ครบพร้อมสถานะ */
+export function Tags({ s, labels, room, first = '' }: { s: ScanStock; labels: Record<string, string>; room?: number; first?: string }) {
+  const chips = selFirst(byColor(s.chips), c => c.key, first);
   const tags: [string, ReactNode][] = chips.length
     ? chips.map(c => [PLAN_LABEL[c.key], <PlanTag key={c.key} c={c} full={room == null} />])
-    : s.keys.map(k => [labels[k], <FormulaTag key={k} label={labels[k]} />]);
+    : selFirst(s.keys, k => k, first).map(k => [labels[k], <FormulaTag key={k} label={labels[k]} />]);
   const n = room ?? tags.length, rest = tags.slice(n);
   return <>{tags.slice(0, n).map(t => t[1])}{rest.length > 0 && <span className="text-label text-meta" title={rest.map(t => t[0]).join(', ')} data-testid="qs-more">+{rest.length}</span>}</>;
 }
-/** รายชื่อแคบ: ป้ายสูตรยาวเกิน = แสดงป้ายเดียว */
-export const formulaRoom = (s: ScanStock, labels: Record<string, string>) => (s.keys.slice(0, 2).map(k => labels[k]).join('').length < 18 ? 2 : 1);
-
 /** บรรทัด "ใกล้จุดเข้า / สถานะ" ของหน้า scanner */
 export const nearOf = (s: ScanStock, sel: string) => planNear(s.chips, sel);
 

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createChart, CandlestickSeries, LineSeries, HistogramSeries, ColorType, LineStyle, createSeriesMarkers } from 'lightweight-charts';
 import type { AutoscaleInfo, IChartApi, Time } from 'lightweight-charts';
+import { chartUrl } from '@/lib/chartUrl';
 
 export type Timeframe = '1M' | '3M' | '6M' | '1Y';
 
@@ -186,7 +187,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
     setStatus('loading');
     setChartData([]);
 
-    fetch(`/api/chart/${encodeURIComponent(ticker)}?market=SET${soft ? '&soft=1' : ''}`)
+    fetch(chartUrl(ticker, soft))
       .then(r => { if (!r.ok) throw new Error('upstream'); return r.json(); })
       .then(json => {
         if (cancelled) return;
