@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T18:13:40.533181+07:00",
+  "generatedAt": "2026-12-23T18:15:26.384423+07:00",
   "windowDays": 45,
   "universeSize": 909,
   "buckets": {
@@ -116,7 +116,7 @@
       "priorQuarter": null,
       "netProfitPriorQPrior": null,
       "netProfitPriorQYoY": null,
-      "profitAcceleration": null,
+      "profitAcceleration": "stable",
       "profitHistory": null,
       "cumMonths": 6,
       "netProfitCum": -48407000.0,
@@ -128,13 +128,13 @@
       "isCorrection": true,
       "bucket": "turnaround",
       "f45Url": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108561201&symbol=QTCG",
-      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=17978965822601&symbol=QTCG",
-      "mdaUrl": null,
+      "statementUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108580801&symbol=QTCG",
+      "mdaUrl": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108580601&symbol=QTCG",
       "headline": "สรุปผลการดำเนินงานของ บจ. ไตรมาสที่ 2 (F45) (สอบทานแล้ว) (แก้ไข)",
-      "reason": "",
-      "reason_source": "none",
+      "reason": "2568 (ล้านบาท) เพิ่มขึ้น/(ลดลง) (ล้านบาท) เพิ่มขึ้น/(ลดลง) (ร้อยละ) รายได้จากการก่อสร้าง 49.06 140.61 (91.55) (65.11) ต้นทุนจากการก่อสร้าง 73.65 143.25 (69.60) (48.59) กำไร (ขาดทุน) ขั้นต้น (24.59) (2.64) (21.95) (831.48) รายได้อื่น 7.55 10.46 (2.91) (27.83) กลับรายการ (ผลขาดทุน)",
+      "reason_source": "mda_extract",
       "gap_pct": 0.0,
-      "drift_d1_pct": null,
+      "drift_d1_pct": 0.0,
       "drift_d2_pct": null,
       "drift_d5_pct": null,
       "price_path": {
@@ -146,6 +146,7 @@
           0.0
         ],
         "post": [
+          0.0,
           0.0
         ]
       }
@@ -206,7 +207,7 @@
       "reason_source": "none",
       "gap_pct": 0.0,
       "drift_d1_pct": -4.52,
-      "drift_d2_pct": null,
+      "drift_d2_pct": -5.81,
       "drift_d5_pct": null,
       "price_path": {
         "pre": [
@@ -218,7 +219,8 @@
         ],
         "post": [
           0.0,
-          -4.52
+          -4.52,
+          -5.81
         ]
       }
     },
@@ -279,7 +281,7 @@
       "gap_pct": 0.0,
       "drift_d1_pct": 0.0,
       "drift_d2_pct": 0.0,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 0.0,
       "price_path": {
         "pre": [
           -22.61,
@@ -289,6 +291,7 @@
           0.0
         ],
         "post": [
+          0.0,
           0.0,
           0.0,
           0.0,
@@ -354,7 +357,7 @@
       "gap_pct": 0.0,
       "drift_d1_pct": 0.0,
       "drift_d2_pct": 0.0,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 0.0,
       "price_path": {
         "pre": [
           0.0,
@@ -364,6 +367,7 @@
           0.0
         ],
         "post": [
+          0.0,
           0.0,
           0.0,
           0.0,
@@ -64244,12 +64248,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "MMM",
-      "date": "2026-10-30T17:58:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "PTTEP",
       "date": "2026-10-30T18:03:00+07:00",
       "status": "confirmed",
@@ -69755,6 +69753,13 @@
       "status": "predicted",
       "quarter": null,
       "basedOnLastYear": "2026-02-05T18:03:00+07:00"
+    },
+    {
+      "ticker": "MMM",
+      "date": "2027-02-06T08:47:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-06T08:47:00+07:00"
     }
   ],
   "f45Cache": {
