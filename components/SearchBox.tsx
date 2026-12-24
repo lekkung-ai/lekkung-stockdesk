@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Search, Clock, X, CandlestickChart, Flame } from 'lucide-react';
 import { fuzzySearch, loadSearchIndex, typedTicker, type SearchIndex } from '@/lib/searchIndex';
 import type { ListingStatus } from '@/lib/listingStatus';
+import { readStore, writeStore } from '@/lib/safeStorage';
 
 const RECENT_KEY = 'sd_recent';
 
@@ -62,7 +63,7 @@ export default function SearchBox() {
 
   useEffect(() => {
     try {
-      setRecent(JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').slice(0, 5));
+      setRecent(JSON.parse(readStore(RECENT_KEY) || '[]').slice(0, 5));
     } catch { /* ignore */ }
     // แตะ/พิมพ์ก่อน hydrate: ไม่มี event ให้จับ ต้องอ่านจากช่องเอง
     const el = inputRef.current;
@@ -128,9 +129,7 @@ export default function SearchBox() {
     (ticker: string) => {
       const updated = [ticker, ...recent.filter(s => s !== ticker)].slice(0, 5);
       setRecent(updated);
-      try {
-        localStorage.setItem(RECENT_KEY, JSON.stringify(updated));
-      } catch { /* ignore */ }
+      writeStore(RECENT_KEY, JSON.stringify(updated));
       setQuery('');
       setOpen(false);
       router.push(`/stock/${ticker}`);

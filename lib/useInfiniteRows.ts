@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { readStore, writeStore } from './safeStorage';
 
 const MOBILE_BREAKPOINT = 768;
 const BATCH_SIZE = 15;
@@ -73,7 +74,7 @@ export function useInfiniteRows<T>(rows: T[], resetDeps: unknown[], restoreKey?:
     if (!restoreKey || restoredRef.current) return;
     restoredRef.current = true;
     try {
-      const saved = sessionStorage.getItem(`infiniteScroll:${restoreKey}`);
+      const saved = readStore(`infiniteScroll:${restoreKey}`, 'sessionStorage');
       if (!saved) return;
       const { count, scrollTop } = JSON.parse(saved) as { count: number; scrollTop: number };
       if (count > BATCH_SIZE) setVisibleCount(count);
@@ -92,9 +93,7 @@ export function useInfiniteRows<T>(rows: T[], resetDeps: unknown[], restoreKey?:
     const root = scrollRoot();
     if (!root) return;
     const onScroll = () => {
-      try {
-        sessionStorage.setItem(`infiniteScroll:${restoreKey}`, JSON.stringify({ scrollTop: root.scrollTop, count: visibleCount }));
-      } catch { /* ignore - sessionStorage unavailable (private mode, quota) */ }
+      writeStore(`infiniteScroll:${restoreKey}`, JSON.stringify({ scrollTop: root.scrollTop, count: visibleCount }), 'sessionStorage');
     };
     root.addEventListener('scroll', onScroll, { passive: true });
     return () => root.removeEventListener('scroll', onScroll);

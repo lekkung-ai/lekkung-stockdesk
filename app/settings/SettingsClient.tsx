@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import rawSectorMap from '@/data/scans/sector_map.json';
 import { parseUniverseChanges, universeChangesRaw } from '@/lib/universeChangesData';
+import { readStore, writeStore } from '@/lib/safeStorage';
 
 // ─── Interfaces ─────────────────────────────────────────────────────────────
 interface SectorMapEntry { sector: string; subsector: string; market: string }
@@ -102,7 +103,7 @@ function PendingUniverseChanges() {
   const [rejectedItems, setRejectedItems] = useState<Set<string>>(() => {
     if (typeof window === 'undefined') return new Set();
     try {
-      return new Set(JSON.parse(localStorage.getItem('rejected_universe_items') || '[]'));
+      return new Set(JSON.parse(readStore('rejected_universe_items') || '[]'));
     } catch {
       return new Set();
     }
@@ -149,11 +150,7 @@ function PendingUniverseChanges() {
     setRejectedItems(prev => {
       const next = new Set(prev).add(key);
       if (typeof window !== 'undefined') {
-        try {
-          localStorage.setItem('rejected_universe_items', JSON.stringify([...next]));
-        } catch {
-          // ignore
-        }
+        writeStore('rejected_universe_items', JSON.stringify([...next]));
       }
       return next;
     });

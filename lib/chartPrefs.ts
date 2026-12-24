@@ -1,6 +1,7 @@
 // แบบกราฟ (แท่งเทียน / เส้น) และช่วงเวลาที่ผู้ใช้เลือกในหน้า /scanner และ /scan-desk
 // จำข้ามหุ้นและข้ามการเปิดหน้าใหม่ (localStorage) · ใช้ localStorage ไม่ได้ = จำเฉพาะรอบที่เปิดอยู่
 import type { Timeframe } from '@/components/StockChart';
+import { readStore, writeStore } from './safeStorage';
 
 export interface ChartPrefs { kind: 'candle' | 'line'; tf: Timeframe }
 export const DEFAULT_PREFS: ChartPrefs = { kind: 'candle', tf: '6M' };
@@ -20,15 +21,13 @@ const listeners = new Set<() => void>();
 
 export function readPrefs(): ChartPrefs {
   if (!current) {
-    let raw: string | null = null;
-    try { raw = window.localStorage.getItem(PREFS_KEY); } catch { /* ปิดการเก็บข้อมูล */ }
-    current = parsePrefs(raw);
+    current = parsePrefs(readStore(PREFS_KEY));
   }
   return current;
 }
 export function savePrefs(p: Partial<ChartPrefs>): void {
   current = { ...readPrefs(), ...p };
-  try { window.localStorage.setItem(PREFS_KEY, JSON.stringify(current)); } catch { /* จำเฉพาะรอบนี้ */ }
+  writeStore(PREFS_KEY, JSON.stringify(current));
   listeners.forEach(f => f());
 }
 export function watchPrefs(cb: () => void): () => void {

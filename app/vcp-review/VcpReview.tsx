@@ -6,6 +6,7 @@ import rawSepa from '@/data/scans/sepa.json';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import VcpChart, { tradingViewUrl } from '@/components/VcpChart';
 import { buildReviewGroups, toVcpRows, type ReviewGroup, type VcpRow } from './groups';
+import { readStore, writeStore } from '@/lib/safeStorage';
 
 // เครื่องมือชั่วคราว: ติ๊กว่า VCP footprint ที่ scanner ตรวจพบตรงกับกราฟจริงไหม
 // render ฝั่ง client เท่านั้น (page.tsx โหลดด้วย ssr:false) → อ่าน localStorage ตอน init ได้เลย
@@ -28,7 +29,7 @@ const ITEMS: { group: ReviewGroup; row: VcpRow }[] = GROUPS.flatMap(group => gro
 
 function loadSaved(): Saved {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readStore(STORAGE_KEY);
     if (raw) {
       const s = JSON.parse(raw) as Partial<Saved>;
       const index = typeof s.index === 'number' ? Math.min(Math.max(0, s.index), Math.max(0, ITEMS.length - 1)) : 0;
@@ -103,7 +104,7 @@ export default function VcpReview() {
   const { answers, index } = saved;
 
   useEffect(() => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch { /* ignore */ }
+    writeStore(STORAGE_KEY, JSON.stringify(saved));
   }, [saved]);
 
   const go = useCallback((delta: number) => {

@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useMemo, Suspense } from 'react';
 import { NewListingContext } from './NewListingContext';
+import StorageNotice from './StorageNotice';
+import { readStore, writeStore } from '@/lib/safeStorage';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
 import StaleScanBar from './StaleScanBar';
@@ -19,7 +21,7 @@ export default function Shell({ children, navCounts, newListings }: { children: 
   // 768-1024px, the md breakpoint but not yet lg) to collapsed so the narrower
   // viewport gets more room for content instead of a full-width nav.
   useEffect(() => {
-    const stored = localStorage.getItem(DESKTOP_OPEN_KEY);
+    const stored = readStore(DESKTOP_OPEN_KEY);
     if (stored !== null) {
       setDesktopOpen(stored === '1');
     } else if (window.innerWidth >= 768 && window.innerWidth < 1024) {
@@ -34,7 +36,7 @@ export default function Shell({ children, navCounts, newListings }: { children: 
     } else {
       setDesktopOpen(v => {
         const next = !v;
-        localStorage.setItem(DESKTOP_OPEN_KEY, next ? '1' : '0');
+        writeStore(DESKTOP_OPEN_KEY, next ? '1' : '0');
         return next;
       });
     }
@@ -60,6 +62,7 @@ export default function Shell({ children, navCounts, newListings }: { children: 
           <NewListingContext.Provider value={newListingMap}>{children}</NewListingContext.Provider>
         </main>
       </div>
+      <StorageNotice />
     </div>
   );
 }
