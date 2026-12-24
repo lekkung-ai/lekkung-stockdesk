@@ -1,21 +1,21 @@
 {
- "generated_at": "2026-12-23T21:01:55+07:00",
- "as_of": "2026-12-23",
+ "generated_at": "2026-12-24T09:02:09+07:00",
+ "as_of": "2026-12-24",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 25,
-   "fetched_now": 0,
+   "headlines": 27,
+   "fetched_now": 2,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 6
  },
  "counts": {
   "board": 8,
-  "listing": 10,
+  "listing": 12,
   "XW": 2,
   "ro_result": 2,
   "XR": 2
@@ -501,7 +501,7 @@
    }
   },
   {
-   "id": "BOARD:META:108583001",
+   "id": "BOARD:META:108594101",
    "kind": "board",
    "ticker": "META",
    "date": "2026-12-23",
@@ -511,8 +511,8 @@
    "title": "แจ้งมติที่ประชุมคณะกรรมการบริษัท ครั้งพิเศษที่ 1/2569 เกี่ยวกับการแก้ไขเปลี่ยนแปลงเงื่อนไขการเสนอขายหุ้นสามัญเพิ่มทุนให้แก่ผู้ถือหุ้นเดิมตามสัดส่วนการถือหุ้น (RO) และการคืนเงินค่าจองซื้อหุ้นสามัญเพิ่มทุน (แก้ไข)",
    "origin": {
     "source": "set-news",
-    "news_id": "108583001",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108583001&symbol=META"
+    "news_id": "108594101",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108594101&symbol=META"
    }
   },
   {
@@ -580,6 +580,71 @@
     "news_id": "108579501",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108579501&symbol=STPI",
     "pdf": "https://weblink.set.or.th/dat/news/202612/0566NWS231220260800028640T.pdf"
+   }
+  },
+  {
+   "id": "LIST:AURA:2026-12-25:108595301",
+   "kind": "listing",
+   "ticker": "AURA",
+   "announce_date": "2026-12-24",
+   "date": "2026-12-25",
+   "source_type": "W",
+   "shares": {
+    "old": 1337697100,
+    "new": 2602000,
+    "total": 1340299100,
+    "basis": "actual"
+   },
+   "price": 10.47,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 1.0
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-12-18"
+   ],
+   "par": 1.0,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108595301",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108595301&symbol=AURA",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS241220260800031760T.pdf"
+   }
+  },
+  {
+   "id": "LIST:CAZ:2026-12-25:108595201",
+   "kind": "listing",
+   "ticker": "CAZ",
+   "announce_date": "2026-12-24",
+   "date": "2026-12-25",
+   "source_type": "W",
+   "shares": {
+    "old": 309807339,
+    "new": 210000,
+    "total": 310017339,
+    "basis": "actual"
+   },
+   "price": 0.8,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 1.0
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-12-15",
+    "2026-12-15"
+   ],
+   "par": 0.5,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108595201",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108595201&symbol=CAZ",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/8000NWS241220260800022440T.pdf"
    }
   },
   {
@@ -1178,6 +1243,67 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202612/0566NWS231220260800028640T.pdf"
+  },
+  "108595301": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "AURA",
+   "date": "2026-12-24",
+   "data": {
+    "ticker": "AURA",
+    "date": "2026-12-25",
+    "source_type": "W",
+    "shares": {
+     "old": 1337697100,
+     "new": 2602000,
+     "total": 1340299100,
+     "basis": "actual"
+    },
+    "price": 10.47,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 1.0
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-12-18"
+    ],
+    "par": 1.0,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS241220260800031760T.pdf"
+  },
+  "108595201": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "CAZ",
+   "date": "2026-12-24",
+   "data": {
+    "ticker": "CAZ",
+    "date": "2026-12-25",
+    "source_type": "W",
+    "shares": {
+     "old": 309807339,
+     "new": 210000,
+     "total": 310017339,
+     "basis": "actual"
+    },
+    "price": 0.8,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 1.0
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-12-15",
+     "2026-12-15"
+    ],
+    "par": 0.5,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/8000NWS241220260800022440T.pdf"
   }
  }
 }
