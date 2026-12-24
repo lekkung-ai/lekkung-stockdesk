@@ -1,10 +1,10 @@
 [
   {
     "Ticker": "2S",
-    "Stage": "Distribution",
-    "Price": 3.12,
-    "Chg30D": -11.36,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 3.14,
+    "Chg30D": -11.8,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -12,7 +12,7 @@
     "Ticker": "88TH",
     "Stage": "Bear",
     "Price": 3.2,
-    "Chg30D": -5.88,
+    "Chg30D": -5.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -29,8 +29,8 @@
   {
     "Ticker": "A5",
     "Stage": "Bear",
-    "Price": 1.75,
-    "Chg30D": 0.0,
+    "Price": 1.76,
+    "Chg30D": 0.57,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -38,8 +38,8 @@
   {
     "Ticker": "AAI",
     "Stage": "Warning",
-    "Price": 4.14,
-    "Chg30D": -1.43,
+    "Price": 4.12,
+    "Chg30D": -1.9,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -55,26 +55,26 @@
   },
   {
     "Ticker": "ABM",
-    "Stage": "Bull",
-    "Price": 0.92,
-    "Chg30D": -9.8,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 0.9,
+    "Chg30D": -11.76,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "ACC",
     "Stage": "Accumulation",
-    "Price": 0.36,
-    "Chg30D": 28.57,
-    "Stage_Confirmed": "Recovery",
-    "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 2
+    "Price": 0.37,
+    "Chg30D": 37.04,
+    "Stage_Confirmed": "Accumulation",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "ACE",
     "Stage": "Bear",
-    "Price": 1.28,
+    "Price": 1.27,
     "Chg30D": -0.78,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
@@ -84,7 +84,7 @@
     "Ticker": "ACG",
     "Stage": "Warning",
     "Price": 0.8,
-    "Chg30D": 9.59,
+    "Chg30D": 11.11,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -92,8 +92,8 @@
   {
     "Ticker": "ADB",
     "Stage": "Warning",
-    "Price": 0.87,
-    "Chg30D": -19.44,
+    "Price": 0.88,
+    "Chg30D": -17.76,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -101,8 +101,8 @@
   {
     "Ticker": "ADD",
     "Stage": "Distribution",
-    "Price": 3.4,
-    "Chg30D": 1.8,
+    "Price": 3.34,
+    "Chg30D": -5.65,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -110,17 +110,17 @@
   {
     "Ticker": "ADVANC",
     "Stage": "Bull",
-    "Price": 339.0,
-    "Chg30D": 0.3,
-    "Stage_Confirmed": "Distribution",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Price": 342.0,
+    "Chg30D": 0.88,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "ADVICE",
     "Stage": "Distribution",
     "Price": 6.06,
-    "Chg30D": -9.55,
+    "Chg30D": -8.18,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -137,8 +137,8 @@
   {
     "Ticker": "AEONTS",
     "Stage": "Bear",
-    "Price": 89.25,
-    "Chg30D": 0.56,
+    "Price": 89.0,
+    "Chg30D": 0.28,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -147,7 +147,7 @@
     "Ticker": "AF",
     "Stage": "S.Bull",
     "Price": 0.43,
-    "Chg30D": 7.5,
+    "Chg30D": 10.26,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -164,8 +164,8 @@
   {
     "Ticker": "AGE",
     "Stage": "Distribution",
-    "Price": 1.27,
-    "Chg30D": 0.79,
+    "Price": 1.26,
+    "Chg30D": -2.33,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -182,8 +182,8 @@
   {
     "Ticker": "AHC",
     "Stage": "Bear",
-    "Price": 11.6,
-    "Chg30D": -1.69,
+    "Price": 11.75,
+    "Chg30D": -1.26,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -191,8 +191,8 @@
   {
     "Ticker": "AI",
     "Stage": "S.Bull",
-    "Price": 3.38,
-    "Chg30D": 8.33,
+    "Price": 3.36,
+    "Chg30D": 9.8,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -200,8 +200,8 @@
   {
     "Ticker": "AIE",
     "Stage": "Warning",
-    "Price": 1.3,
-    "Chg30D": -5.11,
+    "Price": 1.32,
+    "Chg30D": -2.22,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -218,8 +218,8 @@
   {
     "Ticker": "AIMIRT",
     "Stage": "S.Bull",
-    "Price": 11.95,
-    "Chg30D": 3.06,
+    "Price": 12.0,
+    "Chg30D": 3.49,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -227,8 +227,8 @@
   {
     "Ticker": "AIRA",
     "Stage": "Bear",
-    "Price": 0.81,
-    "Chg30D": -19.8,
+    "Price": 0.89,
+    "Chg30D": -11.88,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -236,8 +236,8 @@
   {
     "Ticker": "AIT",
     "Stage": "Warning",
-    "Price": 4.68,
-    "Chg30D": -0.85,
+    "Price": 4.66,
+    "Chg30D": -1.27,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -245,8 +245,8 @@
   {
     "Ticker": "AJ",
     "Stage": "Bear",
-    "Price": 1.94,
-    "Chg30D": -12.61,
+    "Price": 1.95,
+    "Chg30D": -12.95,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -254,8 +254,8 @@
   {
     "Ticker": "AJA",
     "Stage": "Bear",
-    "Price": 0.1,
-    "Chg30D": -9.09,
+    "Price": 0.11,
+    "Chg30D": -8.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -271,10 +271,10 @@
   },
   {
     "Ticker": "AKR",
-    "Stage": "Distribution",
-    "Price": 0.93,
-    "Chg30D": -9.71,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 0.95,
+    "Chg30D": -7.77,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -290,8 +290,8 @@
   {
     "Ticker": "ALLY",
     "Stage": "Bull",
-    "Price": 4.7,
-    "Chg30D": 2.17,
+    "Price": 4.68,
+    "Chg30D": 1.3,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -299,8 +299,8 @@
   {
     "Ticker": "ALPHAX",
     "Stage": "Recovery",
-    "Price": 0.21,
-    "Chg30D": 23.53,
+    "Price": 0.23,
+    "Chg30D": 53.33,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -308,8 +308,8 @@
   {
     "Ticker": "ALT",
     "Stage": "Bear",
-    "Price": 1.31,
-    "Chg30D": -20.61,
+    "Price": 1.32,
+    "Chg30D": -19.51,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -317,8 +317,8 @@
   {
     "Ticker": "ALUCON",
     "Stage": "S.Bull",
-    "Price": 264.0,
-    "Chg30D": 1.54,
+    "Price": 263.0,
+    "Chg30D": 1.15,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -326,8 +326,8 @@
   {
     "Ticker": "AMA",
     "Stage": "Bear",
-    "Price": 3.5,
-    "Chg30D": -4.37,
+    "Price": 3.52,
+    "Chg30D": -3.83,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -345,7 +345,7 @@
     "Ticker": "AMARC",
     "Stage": "Accumulation",
     "Price": 2.92,
-    "Chg30D": 8.49,
+    "Chg30D": 7.71,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -353,8 +353,8 @@
   {
     "Ticker": "AMARIN",
     "Stage": "Bear",
-    "Price": 1.52,
-    "Chg30D": -13.14,
+    "Price": 1.53,
+    "Chg30D": -9.47,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -362,8 +362,8 @@
   {
     "Ticker": "AMATA",
     "Stage": "Distribution",
-    "Price": 25.1,
-    "Chg30D": -4.38,
+    "Price": 24.85,
+    "Chg30D": -3.5,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -371,8 +371,8 @@
   {
     "Ticker": "AMATAR",
     "Stage": "Bull",
-    "Price": 7.28,
-    "Chg30D": -0.1,
+    "Price": 7.3,
+    "Chg30D": 0.17,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -380,8 +380,8 @@
   {
     "Ticker": "AMATAV",
     "Stage": "Bear",
-    "Price": 1.96,
-    "Chg30D": -5.77,
+    "Price": 2.0,
+    "Chg30D": -2.91,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -398,8 +398,8 @@
   {
     "Ticker": "AMR",
     "Stage": "Bear",
-    "Price": 0.33,
-    "Chg30D": -13.16,
+    "Price": 0.34,
+    "Chg30D": -10.53,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -415,28 +415,28 @@
   },
   {
     "Ticker": "ANI",
-    "Stage": "S.Bull",
-    "Price": 3.34,
-    "Chg30D": 15.89,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Bull",
+    "Price": 3.24,
+    "Chg30D": 10.97,
+    "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "AOT",
     "Stage": "Distribution",
-    "Price": 53.5,
-    "Chg30D": -9.13,
+    "Price": 54.0,
+    "Chg30D": -8.67,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "AP",
-    "Stage": "Bull",
-    "Price": 8.3,
-    "Chg30D": 4.4,
-    "Stage_Confirmed": "Bull",
+    "Stage": "S.Bull",
+    "Price": 8.32,
+    "Chg30D": 4.0,
+    "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -444,25 +444,25 @@
     "Ticker": "APCO",
     "Stage": "S.Bull",
     "Price": 3.0,
-    "Chg30D": 20.97,
+    "Chg30D": 20.0,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "APCS",
-    "Stage": "Recovery",
-    "Price": 1.23,
-    "Chg30D": -2.38,
+    "Stage": "Bear",
+    "Price": 1.09,
+    "Chg30D": -12.1,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "APO",
     "Stage": "Bear",
-    "Price": 1.42,
-    "Chg30D": -14.46,
+    "Price": 1.45,
+    "Chg30D": -10.49,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -470,8 +470,8 @@
   {
     "Ticker": "APP",
     "Stage": "S.Bull",
-    "Price": 3.6,
-    "Chg30D": 6.51,
+    "Price": 3.58,
+    "Chg30D": 6.55,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -479,8 +479,8 @@
   {
     "Ticker": "APURE",
     "Stage": "Bear",
-    "Price": 1.89,
-    "Chg30D": -6.44,
+    "Price": 1.91,
+    "Chg30D": -7.28,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -496,30 +496,30 @@
   },
   {
     "Ticker": "ARIN",
-    "Stage": "Bear",
-    "Price": 0.35,
-    "Chg30D": -14.63,
+    "Stage": "Recovery",
+    "Price": 0.4,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "ARIP",
     "Stage": "Bear",
-    "Price": 0.38,
-    "Chg30D": -5.0,
+    "Price": 0.4,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "ARROW",
-    "Stage": "Warning",
-    "Price": 5.6,
-    "Chg30D": 0.9,
+    "Stage": "Bull",
+    "Price": 5.62,
+    "Chg30D": 0.36,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "AS",
@@ -533,8 +533,8 @@
   {
     "Ticker": "ASAP",
     "Stage": "Bear",
-    "Price": 1.65,
-    "Chg30D": -16.24,
+    "Price": 1.59,
+    "Chg30D": -16.32,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -542,8 +542,8 @@
   {
     "Ticker": "ASEFA",
     "Stage": "Warning",
-    "Price": 6.0,
-    "Chg30D": -18.37,
+    "Price": 5.88,
+    "Chg30D": -16.6,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -552,7 +552,7 @@
     "Ticker": "ASIA",
     "Stage": "S.Bull",
     "Price": 5.8,
-    "Chg30D": 5.17,
+    "Chg30D": 1.54,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -578,8 +578,8 @@
   {
     "Ticker": "ASK",
     "Stage": "Bear",
-    "Price": 9.1,
-    "Chg30D": -6.67,
+    "Price": 9.08,
+    "Chg30D": -5.91,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -588,25 +588,25 @@
     "Ticker": "ASN",
     "Stage": "Bear",
     "Price": 0.83,
-    "Chg30D": -8.79,
+    "Chg30D": -7.78,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "ASP",
-    "Stage": "S.Bull",
-    "Price": 2.32,
-    "Chg30D": 1.75,
+    "Stage": "Warning",
+    "Price": 2.3,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 2
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "ASTR",
     "Stage": "Bear",
     "Price": 3.5,
-    "Chg30D": 0.57,
+    "Chg30D": -2.78,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -615,7 +615,7 @@
     "Ticker": "ASW",
     "Stage": "Warning",
     "Price": 7.46,
-    "Chg30D": -1.84,
+    "Chg30D": -0.53,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -624,7 +624,7 @@
     "Ticker": "ATLAS",
     "Stage": "Bear",
     "Price": 1.64,
-    "Chg30D": -1.8,
+    "Chg30D": 0.61,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -632,26 +632,26 @@
   {
     "Ticker": "ATP30",
     "Stage": "Recovery",
-    "Price": 0.74,
-    "Chg30D": -1.33,
+    "Price": 0.75,
+    "Chg30D": 1.35,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "AU",
-    "Stage": "Bear",
-    "Price": 3.92,
-    "Chg30D": 5.38,
+    "Stage": "Recovery",
+    "Price": 3.94,
+    "Chg30D": 4.79,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "AUCT",
     "Stage": "Bear",
-    "Price": 3.6,
-    "Chg30D": -5.26,
+    "Price": 3.62,
+    "Chg30D": -4.23,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -659,8 +659,8 @@
   {
     "Ticker": "AURA",
     "Stage": "Bear",
-    "Price": 12.3,
-    "Chg30D": -7.52,
+    "Price": 12.1,
+    "Chg30D": -11.68,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -668,26 +668,26 @@
   {
     "Ticker": "AWC",
     "Stage": "Warning",
-    "Price": 2.98,
-    "Chg30D": -6.88,
+    "Price": 3.02,
+    "Chg30D": -6.21,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "AXTRART",
-    "Stage": "Recovery",
-    "Price": 11.95,
-    "Chg30D": -0.28,
+    "Stage": "Accumulation",
+    "Price": 12.1,
+    "Chg30D": 3.52,
     "Stage_Confirmed": "Recovery",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Accumulation",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "AYUD",
     "Stage": "Warning",
-    "Price": 41.5,
-    "Chg30D": -1.78,
+    "Price": 40.9,
+    "Chg30D": -2.62,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -714,7 +714,7 @@
     "Ticker": "B52",
     "Stage": "Bear",
     "Price": 0.14,
-    "Chg30D": -33.33,
+    "Chg30D": -22.22,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -723,7 +723,7 @@
     "Ticker": "BA",
     "Stage": "S.Bull",
     "Price": 18.9,
-    "Chg30D": 1.07,
+    "Chg30D": 2.16,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -732,25 +732,25 @@
     "Ticker": "BAFS",
     "Stage": "Bear",
     "Price": 9.1,
-    "Chg30D": -6.67,
+    "Chg30D": -6.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BAM",
-    "Stage": "Bear",
-    "Price": 6.34,
-    "Chg30D": 1.44,
+    "Stage": "Recovery",
+    "Price": 6.36,
+    "Chg30D": 0.95,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "BANPU",
     "Stage": "IPO",
-    "Price": 12.05,
-    "Chg30D": -12.68,
+    "Price": 12.1,
+    "Chg30D": -10.37,
     "Stage_Confirmed": "IPO",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -758,17 +758,17 @@
   {
     "Ticker": "BAY",
     "Stage": "Bull",
-    "Price": 39.1,
-    "Chg30D": 2.22,
+    "Price": 39.4,
+    "Chg30D": 3.01,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "BBGI",
     "Stage": "Warning",
-    "Price": 5.24,
-    "Chg30D": -13.39,
+    "Price": 5.26,
+    "Chg30D": -10.85,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -776,8 +776,8 @@
   {
     "Ticker": "BBIK",
     "Stage": "Accumulation",
-    "Price": 19.7,
-    "Chg30D": 15.88,
+    "Price": 19.5,
+    "Chg30D": 14.04,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -785,63 +785,63 @@
   {
     "Ticker": "BBL",
     "Stage": "Bull",
-    "Price": 186.5,
-    "Chg30D": 3.32,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Price": 187.5,
+    "Chg30D": 3.31,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "BC",
     "Stage": "Bear",
-    "Price": 0.47,
-    "Chg30D": -6.0,
+    "Price": 0.48,
+    "Chg30D": -4.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BCH",
-    "Stage": "Bull",
-    "Price": 11.3,
-    "Chg30D": 4.63,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 11.25,
+    "Chg30D": 2.27,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BCP",
     "Stage": "Distribution",
-    "Price": 39.2,
-    "Chg30D": -9.36,
+    "Price": 39.3,
+    "Chg30D": -10.68,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BCPG",
-    "Stage": "Bear",
-    "Price": 6.64,
-    "Chg30D": -3.77,
+    "Stage": "Recovery",
+    "Price": 6.68,
+    "Chg30D": -2.48,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "BCT",
     "Stage": "Distribution",
     "Price": 49.9,
-    "Chg30D": -12.07,
+    "Chg30D": -12.46,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BDMS",
-    "Stage": "Bull",
-    "Price": 20.35,
-    "Chg30D": 2.26,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 20.25,
+    "Chg30D": 0.75,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -849,7 +849,7 @@
     "Ticker": "BE8",
     "Stage": "Bear",
     "Price": 3.86,
-    "Chg30D": -11.47,
+    "Chg30D": -8.53,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -866,8 +866,8 @@
   {
     "Ticker": "BEC",
     "Stage": "Bear",
-    "Price": 1.79,
-    "Chg30D": 4.68,
+    "Price": 1.8,
+    "Chg30D": 4.65,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -884,8 +884,8 @@
   {
     "Ticker": "BEYOND",
     "Stage": "Bear",
-    "Price": 6.02,
-    "Chg30D": -18.1,
+    "Price": 5.54,
+    "Chg30D": -24.63,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -894,7 +894,7 @@
     "Ticker": "BGC",
     "Stage": "Bear",
     "Price": 5.3,
-    "Chg30D": -8.73,
+    "Chg30D": -7.94,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -902,8 +902,8 @@
   {
     "Ticker": "BGRIM",
     "Stage": "Warning",
-    "Price": 19.4,
-    "Chg30D": -13.39,
+    "Price": 19.3,
+    "Chg30D": -12.27,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -921,7 +921,7 @@
     "Ticker": "BH",
     "Stage": "Warning",
     "Price": 185.0,
-    "Chg30D": -4.88,
+    "Chg30D": -5.85,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -937,18 +937,18 @@
   },
   {
     "Ticker": "BIOTEC",
-    "Stage": "Bull",
-    "Price": 0.27,
-    "Chg30D": 3.85,
-    "Stage_Confirmed": "Distribution",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Stage": "Warning",
+    "Price": 0.26,
+    "Chg30D": -3.7,
+    "Stage_Confirmed": "Warning",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "BIS",
     "Stage": "Bear",
-    "Price": 1.95,
-    "Chg30D": -14.47,
+    "Price": 1.98,
+    "Chg30D": -11.61,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -956,8 +956,8 @@
   {
     "Ticker": "BIZ",
     "Stage": "Warning",
-    "Price": 5.88,
-    "Chg30D": -0.34,
+    "Price": 5.86,
+    "Chg30D": -0.68,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -965,8 +965,8 @@
   {
     "Ticker": "BJC",
     "Stage": "S.Bull",
-    "Price": 21.45,
-    "Chg30D": 7.25,
+    "Price": 21.25,
+    "Chg30D": 5.72,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -974,8 +974,8 @@
   {
     "Ticker": "BJCHI",
     "Stage": "Bear",
-    "Price": 2.74,
-    "Chg30D": -6.8,
+    "Price": 2.72,
+    "Chg30D": -8.11,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -984,34 +984,34 @@
     "Ticker": "BKA",
     "Stage": "Bear",
     "Price": 0.29,
-    "Chg30D": -30.95,
+    "Chg30D": -12.12,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BKD",
-    "Stage": "Warning",
-    "Price": 1.11,
-    "Chg30D": 0.91,
-    "Stage_Confirmed": "Warning",
+    "Stage": "Distribution",
+    "Price": 1.1,
+    "Chg30D": -0.9,
+    "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BKGI",
-    "Stage": "Warning",
-    "Price": 2.14,
-    "Chg30D": -6.96,
+    "Stage": "Bull",
+    "Price": 2.18,
+    "Chg30D": -5.22,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "BKIH",
     "Stage": "S.Bull",
     "Price": 400.0,
-    "Chg30D": 1.65,
+    "Chg30D": 1.91,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1019,8 +1019,8 @@
   {
     "Ticker": "BLA",
     "Stage": "Bear",
-    "Price": 20.85,
-    "Chg30D": -8.55,
+    "Price": 20.9,
+    "Chg30D": -7.93,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1046,8 +1046,8 @@
   {
     "Ticker": "BLESS",
     "Stage": "Bear",
-    "Price": 0.16,
-    "Chg30D": -30.43,
+    "Price": 0.19,
+    "Chg30D": -17.39,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1055,8 +1055,8 @@
   {
     "Ticker": "BM",
     "Stage": "Distribution",
-    "Price": 1.27,
-    "Chg30D": -9.29,
+    "Price": 1.26,
+    "Chg30D": -9.35,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1064,26 +1064,26 @@
   {
     "Ticker": "BOFFICE",
     "Stage": "Bear",
-    "Price": 4.82,
-    "Chg30D": 1.91,
+    "Price": 4.8,
+    "Chg30D": 1.49,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BOL",
-    "Stage": "Bull",
-    "Price": 5.0,
-    "Chg30D": 0.81,
-    "Stage_Confirmed": "Bull",
+    "Stage": "S.Bull",
+    "Price": 5.02,
+    "Chg30D": 1.62,
+    "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BPS",
     "Stage": "S.Bull",
-    "Price": 0.6,
-    "Chg30D": 9.09,
+    "Price": 0.62,
+    "Chg30D": 3.33,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1092,7 +1092,7 @@
     "Ticker": "BR",
     "Stage": "Bear",
     "Price": 1.7,
-    "Chg30D": -3.41,
+    "Chg30D": -3.95,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1100,8 +1100,8 @@
   {
     "Ticker": "BRI",
     "Stage": "Bear",
-    "Price": 0.99,
-    "Chg30D": -13.91,
+    "Price": 0.96,
+    "Chg30D": -16.52,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1110,16 +1110,16 @@
     "Ticker": "BROCK",
     "Stage": "Accumulation",
     "Price": 1.23,
-    "Chg30D": 20.59,
+    "Chg30D": 13.89,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "BRR",
     "Stage": "Bear",
-    "Price": 3.56,
-    "Chg30D": 1.14,
+    "Price": 3.58,
+    "Chg30D": 1.7,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1137,7 +1137,7 @@
     "Ticker": "BSM",
     "Stage": "Distribution",
     "Price": 0.56,
-    "Chg30D": 1.82,
+    "Chg30D": 7.69,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1146,17 +1146,17 @@
     "Ticker": "BTC",
     "Stage": "Bear",
     "Price": 0.17,
-    "Chg30D": -19.05,
+    "Chg30D": -15.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BTG",
-    "Stage": "Bull",
-    "Price": 21.7,
-    "Chg30D": -3.56,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 21.4,
+    "Chg30D": -4.04,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -1164,7 +1164,7 @@
     "Ticker": "BTNC",
     "Stage": "Bear",
     "Price": 11.7,
-    "Chg30D": 0.86,
+    "Chg30D": 2.63,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1172,26 +1172,26 @@
   {
     "Ticker": "BTS",
     "Stage": "Bear",
-    "Price": 1.73,
-    "Chg30D": -4.95,
+    "Price": 1.75,
+    "Chg30D": -3.85,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BTW",
-    "Stage": "Bear",
-    "Price": 0.09,
-    "Chg30D": -35.71,
+    "Stage": "Recovery",
+    "Price": 0.1,
+    "Chg30D": -33.33,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "BUI",
     "Stage": "Warning",
     "Price": 11.85,
-    "Chg30D": -0.42,
+    "Chg30D": -1.25,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1199,7 +1199,7 @@
   {
     "Ticker": "BVG",
     "Stage": "Bear",
-    "Price": 1.49,
+    "Price": 1.5,
     "Chg30D": -1.32,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
@@ -1208,26 +1208,26 @@
   {
     "Ticker": "BWG",
     "Stage": "Bear",
-    "Price": 0.18,
-    "Chg30D": -5.26,
+    "Price": 0.16,
+    "Chg30D": -11.11,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "BYD",
-    "Stage": "Bear",
-    "Price": 0.28,
-    "Chg30D": -15.15,
+    "Stage": "Recovery",
+    "Price": 0.37,
+    "Chg30D": 12.12,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "CAZ",
     "Stage": "Distribution",
     "Price": 2.04,
-    "Chg30D": 0.99,
+    "Chg30D": -4.67,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1235,8 +1235,8 @@
   {
     "Ticker": "CBG",
     "Stage": "S.Bull",
-    "Price": 65.75,
-    "Chg30D": 20.09,
+    "Price": 65.5,
+    "Chg30D": 19.63,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1244,8 +1244,8 @@
   {
     "Ticker": "CCET",
     "Stage": "Bear",
-    "Price": 6.1,
-    "Chg30D": -18.12,
+    "Price": 6.16,
+    "Chg30D": -16.76,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1254,7 +1254,7 @@
     "Ticker": "CCP",
     "Stage": "Bear",
     "Price": 0.26,
-    "Chg30D": 0.0,
+    "Chg30D": -3.7,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1263,7 +1263,7 @@
     "Ticker": "CEN",
     "Stage": "Bear",
     "Price": 0.47,
-    "Chg30D": -4.08,
+    "Chg30D": -6.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1271,8 +1271,8 @@
   {
     "Ticker": "CENTEL",
     "Stage": "Warning",
-    "Price": 43.7,
-    "Chg30D": 0.46,
+    "Price": 43.8,
+    "Chg30D": 0.69,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1281,43 +1281,43 @@
     "Ticker": "CEYE",
     "Stage": "Bear",
     "Price": 0.71,
-    "Chg30D": -38.79,
+    "Chg30D": -39.32,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CFARM",
-    "Stage": "Bull",
-    "Price": 0.86,
-    "Chg30D": 1.18,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 0.85,
+    "Chg30D": -1.16,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CFRESH",
     "Stage": "Warning",
-    "Price": 1.36,
-    "Chg30D": -2.16,
+    "Price": 1.37,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CGD",
-    "Stage": "Recovery",
-    "Price": 0.1,
-    "Chg30D": 11.11,
+    "Stage": "Bear",
+    "Price": 0.09,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "CGH",
     "Stage": "Bull",
     "Price": 0.69,
-    "Chg30D": -1.43,
+    "Chg30D": 1.47,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1334,8 +1334,8 @@
   {
     "Ticker": "CHAO",
     "Stage": "Bear",
-    "Price": 3.86,
-    "Chg30D": 0.0,
+    "Price": 3.84,
+    "Chg30D": 1.05,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1343,8 +1343,8 @@
   {
     "Ticker": "CHARAN",
     "Stage": "S.Bull",
-    "Price": 21.2,
-    "Chg30D": 3.41,
+    "Price": 21.5,
+    "Chg30D": 4.88,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1353,7 +1353,7 @@
     "Ticker": "CHASE",
     "Stage": "Bear",
     "Price": 0.43,
-    "Chg30D": -8.51,
+    "Chg30D": -10.42,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1362,7 +1362,7 @@
     "Ticker": "CHAYO",
     "Stage": "Bear",
     "Price": 1.05,
-    "Chg30D": -12.5,
+    "Chg30D": -13.93,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1379,8 +1379,8 @@
   {
     "Ticker": "CHG",
     "Stage": "Warning",
-    "Price": 1.64,
-    "Chg30D": 5.13,
+    "Price": 1.63,
+    "Chg30D": 3.16,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1388,8 +1388,8 @@
   {
     "Ticker": "CHIC",
     "Stage": "Accumulation",
-    "Price": 0.29,
-    "Chg30D": 7.41,
+    "Price": 0.3,
+    "Chg30D": 11.11,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1406,8 +1406,8 @@
   {
     "Ticker": "CHOW",
     "Stage": "Bear",
-    "Price": 1.18,
-    "Chg30D": -8.53,
+    "Price": 1.15,
+    "Chg30D": -9.45,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1434,7 +1434,7 @@
     "Ticker": "CITY",
     "Stage": "Recovery",
     "Price": 1.15,
-    "Chg30D": -21.23,
+    "Chg30D": 91.67,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1442,18 +1442,18 @@
   {
     "Ticker": "CIVIL",
     "Stage": "Bear",
-    "Price": 0.83,
-    "Chg30D": 1.22,
+    "Price": 0.8,
+    "Chg30D": -5.88,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CK",
-    "Stage": "Bull",
-    "Price": 17.45,
-    "Chg30D": -1.41,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 17.4,
+    "Chg30D": 1.75,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -1461,7 +1461,7 @@
     "Ticker": "CKP",
     "Stage": "Bear",
     "Price": 2.2,
-    "Chg30D": -3.51,
+    "Chg30D": -2.65,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1470,7 +1470,7 @@
     "Ticker": "CLV",
     "Stage": "Bear",
     "Price": 0.26,
-    "Chg30D": 8.33,
+    "Chg30D": 4.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1479,43 +1479,43 @@
     "Ticker": "CM",
     "Stage": "Bear",
     "Price": 1.42,
-    "Chg30D": -2.74,
+    "Chg30D": -3.4,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CMAN",
-    "Stage": "Warning",
-    "Price": 2.74,
-    "Chg30D": 0.0,
+    "Stage": "Bull",
+    "Price": 2.76,
+    "Chg30D": 0.73,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "CMC",
     "Stage": "Bear",
-    "Price": 0.36,
-    "Chg30D": -5.26,
+    "Price": 0.35,
+    "Chg30D": -7.89,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CMO",
-    "Stage": "Bear",
-    "Price": 0.58,
-    "Chg30D": -3.33,
+    "Stage": "Recovery",
+    "Price": 0.6,
+    "Chg30D": 1.69,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "CMR",
     "Stage": "Accumulation",
-    "Price": 1.32,
-    "Chg30D": 6.45,
+    "Price": 1.3,
+    "Chg30D": 4.84,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1523,8 +1523,8 @@
   {
     "Ticker": "CNT",
     "Stage": "Distribution",
-    "Price": 1.9,
-    "Chg30D": -38.71,
+    "Price": 1.85,
+    "Chg30D": -39.94,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1532,8 +1532,8 @@
   {
     "Ticker": "COCOCO",
     "Stage": "Bear",
-    "Price": 4.74,
-    "Chg30D": -5.2,
+    "Price": 4.7,
+    "Chg30D": -6.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1543,15 +1543,15 @@
     "Stage": "Recovery",
     "Price": 0.97,
     "Chg30D": 0.0,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Confirmed": "Recovery",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "COM7",
     "Stage": "Warning",
-    "Price": 30.3,
-    "Chg30D": -5.31,
+    "Price": 30.8,
+    "Chg30D": -4.5,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1560,16 +1560,16 @@
     "Ticker": "COMAN",
     "Stage": "Recovery",
     "Price": 0.46,
-    "Chg30D": -8.0,
+    "Chg30D": 4.55,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "CPALL",
     "Stage": "S.Bull",
-    "Price": 50.75,
-    "Chg30D": 11.54,
+    "Price": 51.0,
+    "Chg30D": 10.27,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1577,8 +1577,8 @@
   {
     "Ticker": "CPANEL",
     "Stage": "Bear",
-    "Price": 1.12,
-    "Chg30D": -10.4,
+    "Price": 1.1,
+    "Chg30D": -12.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1586,8 +1586,8 @@
   {
     "Ticker": "CPAXT",
     "Stage": "Accumulation",
-    "Price": 15.45,
-    "Chg30D": 8.04,
+    "Price": 15.8,
+    "Chg30D": 6.04,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1595,8 +1595,8 @@
   {
     "Ticker": "CPF",
     "Stage": "Bear",
-    "Price": 19.35,
-    "Chg30D": -3.73,
+    "Price": 19.4,
+    "Chg30D": -3.96,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1605,7 +1605,7 @@
     "Ticker": "CPH",
     "Stage": "Bull",
     "Price": 10.6,
-    "Chg30D": 0.0,
+    "Chg30D": -1.85,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1614,7 +1614,7 @@
     "Ticker": "CPI",
     "Stage": "Warning",
     "Price": 3.38,
-    "Chg30D": -1.74,
+    "Chg30D": -1.17,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1622,26 +1622,26 @@
   {
     "Ticker": "CPL",
     "Stage": "Bear",
-    "Price": 0.63,
-    "Chg30D": -3.08,
+    "Price": 0.62,
+    "Chg30D": -4.62,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CPN",
-    "Stage": "Warning",
-    "Price": 64.5,
-    "Chg30D": -0.77,
+    "Stage": "S.Bull",
+    "Price": 65.0,
+    "Chg30D": -1.14,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "S.Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "CPR",
     "Stage": "Recovery",
-    "Price": 2.46,
-    "Chg30D": 3.36,
+    "Price": 2.48,
+    "Chg30D": 4.2,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1659,25 +1659,25 @@
     "Ticker": "CPW",
     "Stage": "S.Bull",
     "Price": 2.54,
-    "Chg30D": 8.55,
+    "Chg30D": 6.72,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CRANE",
-    "Stage": "Bear",
-    "Price": 0.27,
-    "Chg30D": 12.5,
+    "Stage": "Recovery",
+    "Price": 0.28,
+    "Chg30D": 21.74,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "CRC",
     "Stage": "Warning",
-    "Price": 29.4,
-    "Chg30D": -5.16,
+    "Price": 30.0,
+    "Chg30D": -1.64,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1685,8 +1685,8 @@
   {
     "Ticker": "CRD",
     "Stage": "Bear",
-    "Price": 0.36,
-    "Chg30D": -18.18,
+    "Price": 0.34,
+    "Chg30D": -20.93,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1703,8 +1703,8 @@
   {
     "Ticker": "CSC",
     "Stage": "S.Bull",
-    "Price": 48.4,
-    "Chg30D": 1.89,
+    "Price": 48.5,
+    "Chg30D": 2.11,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1712,8 +1712,8 @@
   {
     "Ticker": "CSP",
     "Stage": "Warning",
-    "Price": 0.63,
-    "Chg30D": -11.27,
+    "Price": 0.62,
+    "Chg30D": -11.43,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1722,7 +1722,7 @@
     "Ticker": "CSR",
     "Stage": "S.Bull",
     "Price": 87.75,
-    "Chg30D": 4.46,
+    "Chg30D": 3.24,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1731,17 +1731,17 @@
     "Ticker": "CSS",
     "Stage": "Distribution",
     "Price": 0.88,
-    "Chg30D": -2.22,
+    "Chg30D": -4.35,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "CTW",
-    "Stage": "Bull",
-    "Price": 6.16,
-    "Chg30D": 5.3,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 6.04,
+    "Chg30D": 1.51,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -1749,7 +1749,7 @@
     "Ticker": "CWT",
     "Stage": "Recovery",
     "Price": 0.8,
-    "Chg30D": 12.68,
+    "Chg30D": 14.29,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1758,7 +1758,7 @@
     "Ticker": "D",
     "Stage": "Warning",
     "Price": 2.88,
-    "Chg30D": 0.14,
+    "Chg30D": -1.21,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1767,7 +1767,7 @@
     "Ticker": "DCC",
     "Stage": "Bear",
     "Price": 1.21,
-    "Chg30D": -5.47,
+    "Chg30D": -6.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1776,7 +1776,7 @@
     "Ticker": "DCON",
     "Stage": "Bear",
     "Price": 0.14,
-    "Chg30D": -6.67,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1784,8 +1784,8 @@
   {
     "Ticker": "DDD",
     "Stage": "Bear",
-    "Price": 4.3,
-    "Chg30D": -8.12,
+    "Price": 4.32,
+    "Chg30D": -3.57,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1793,8 +1793,8 @@
   {
     "Ticker": "DELTA",
     "Stage": "Bear",
-    "Price": 178.5,
-    "Chg30D": 0.85,
+    "Price": 183.5,
+    "Chg30D": 0.82,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1802,8 +1802,8 @@
   {
     "Ticker": "DEMCO",
     "Stage": "S.Bull",
-    "Price": 3.98,
-    "Chg30D": 11.17,
+    "Price": 4.04,
+    "Chg30D": 15.43,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1811,8 +1811,8 @@
   {
     "Ticker": "DEXON",
     "Stage": "S.Bull",
-    "Price": 1.3,
-    "Chg30D": 52.94,
+    "Price": 1.39,
+    "Chg30D": 69.51,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1820,11 +1820,11 @@
   {
     "Ticker": "DHOUSE",
     "Stage": "Recovery",
-    "Price": 0.3,
-    "Chg30D": 15.38,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 2
+    "Price": 0.28,
+    "Chg30D": 0.0,
+    "Stage_Confirmed": "Recovery",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "DIMET",
@@ -1839,7 +1839,7 @@
     "Ticker": "DITTO",
     "Stage": "Bear",
     "Price": 11.8,
-    "Chg30D": 5.75,
+    "Chg30D": 3.04,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1856,8 +1856,8 @@
   {
     "Ticker": "DOD",
     "Stage": "Bear",
-    "Price": 0.49,
-    "Chg30D": -20.97,
+    "Price": 0.47,
+    "Chg30D": -24.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1865,8 +1865,8 @@
   {
     "Ticker": "DOHOME",
     "Stage": "Bear",
-    "Price": 3.2,
-    "Chg30D": -9.09,
+    "Price": 3.18,
+    "Chg30D": -9.14,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1874,26 +1874,26 @@
   {
     "Ticker": "DPAINT",
     "Stage": "Bear",
-    "Price": 0.11,
-    "Chg30D": -26.67,
+    "Price": 0.12,
+    "Chg30D": -20.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "DRT",
-    "Stage": "Warning",
-    "Price": 5.24,
-    "Chg30D": -0.19,
+    "Stage": "Bull",
+    "Price": 5.28,
+    "Chg30D": 0.57,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "DTCENT",
     "Stage": "Bear",
-    "Price": 0.86,
-    "Chg30D": -2.27,
+    "Price": 0.87,
+    "Chg30D": -1.14,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1901,8 +1901,8 @@
   {
     "Ticker": "DTCI",
     "Stage": "Bear",
-    "Price": 11.45,
-    "Chg30D": -15.19,
+    "Price": 12.2,
+    "Chg30D": -2.4,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -1918,21 +1918,21 @@
   },
   {
     "Ticker": "EA",
-    "Stage": "Bear",
-    "Price": 2.22,
-    "Chg30D": -0.89,
+    "Stage": "Recovery",
+    "Price": 2.66,
+    "Chg30D": 15.65,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "EASON",
-    "Stage": "S.Bull",
-    "Price": 1.25,
-    "Chg30D": 5.93,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 2
+    "Stage": "Bull",
+    "Price": 1.24,
+    "Chg30D": 3.33,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "EAST",
@@ -1946,47 +1946,47 @@
   {
     "Ticker": "EASTW",
     "Stage": "Bear",
-    "Price": 3.1,
-    "Chg30D": -24.76,
+    "Price": 3.08,
+    "Chg30D": -25.24,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "EFORL",
-    "Stage": "Bear",
-    "Price": 0.11,
-    "Chg30D": 10.0,
+    "Stage": "Recovery",
+    "Price": 0.12,
+    "Chg30D": 20.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "EGCO",
-    "Stage": "Bull",
-    "Price": 132.0,
-    "Chg30D": -0.38,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 130.5,
+    "Chg30D": -2.25,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "EKH",
     "Stage": "Bull",
-    "Price": 5.1,
-    "Chg30D": 0.99,
-    "Stage_Confirmed": "Distribution",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Price": 5.14,
+    "Chg30D": 0.78,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "EMC",
-    "Stage": "Recovery",
-    "Price": 0.02,
-    "Chg30D": 0.0,
+    "Stage": "Bear",
+    "Price": 0.01,
+    "Chg30D": -50.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "EMPIRE",
@@ -2009,8 +2009,8 @@
   {
     "Ticker": "EPG",
     "Stage": "Warning",
-    "Price": 5.16,
-    "Chg30D": -3.0,
+    "Price": 5.18,
+    "Chg30D": 0.13,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2019,25 +2019,25 @@
     "Ticker": "ERW",
     "Stage": "Distribution",
     "Price": 3.22,
-    "Chg30D": -10.56,
+    "Chg30D": -9.55,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "ESTAR",
-    "Stage": "Distribution",
-    "Price": 0.22,
-    "Chg30D": -8.33,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 0.23,
+    "Chg30D": -4.17,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "ETC",
     "Stage": "Bear",
-    "Price": 0.59,
-    "Chg30D": -6.35,
+    "Price": 0.58,
+    "Chg30D": -4.92,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2045,8 +2045,8 @@
   {
     "Ticker": "ETE",
     "Stage": "Bear",
-    "Price": 0.56,
-    "Chg30D": -8.2,
+    "Price": 0.57,
+    "Chg30D": -6.56,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2054,8 +2054,8 @@
   {
     "Ticker": "ETL",
     "Stage": "Accumulation",
-    "Price": 0.49,
-    "Chg30D": 32.43,
+    "Price": 0.48,
+    "Chg30D": 26.32,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2073,7 +2073,7 @@
     "Ticker": "EVER",
     "Stage": "Bear",
     "Price": 0.05,
-    "Chg30D": 25.0,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2081,8 +2081,8 @@
   {
     "Ticker": "F&D",
     "Stage": "Bear",
-    "Price": 38.0,
-    "Chg30D": -24.75,
+    "Price": 36.0,
+    "Chg30D": -28.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2090,8 +2090,8 @@
   {
     "Ticker": "FANCY",
     "Stage": "Accumulation",
-    "Price": 0.29,
-    "Chg30D": 45.0,
+    "Price": 0.3,
+    "Chg30D": 50.0,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2099,8 +2099,8 @@
   {
     "Ticker": "FLE",
     "Stage": "IPO",
-    "Price": 1.15,
-    "Chg30D": 7.48,
+    "Price": 1.17,
+    "Chg30D": 9.35,
     "Stage_Confirmed": "IPO",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2108,8 +2108,8 @@
   {
     "Ticker": "FLOYD",
     "Stage": "Distribution",
-    "Price": 1.05,
-    "Chg30D": -1.87,
+    "Price": 1.04,
+    "Chg30D": -1.89,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2117,8 +2117,8 @@
   {
     "Ticker": "FM",
     "Stage": "S.Bull",
-    "Price": 4.36,
-    "Chg30D": 4.31,
+    "Price": 4.38,
+    "Chg30D": 5.29,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2143,36 +2143,36 @@
   },
   {
     "Ticker": "FNS",
-    "Stage": "Bear",
-    "Price": 0.33,
-    "Chg30D": -23.26,
+    "Stage": "Recovery",
+    "Price": 0.43,
+    "Chg30D": -4.44,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "FORTH",
     "Stage": "Bear",
-    "Price": 10.05,
-    "Chg30D": -24.44,
+    "Price": 10.35,
+    "Chg30D": -21.59,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "FPI",
-    "Stage": "Warning",
-    "Price": 1.59,
-    "Chg30D": 0.0,
-    "Stage_Confirmed": "Warning",
+    "Stage": "Distribution",
+    "Price": 1.58,
+    "Chg30D": -1.25,
+    "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "FPT",
     "Stage": "Distribution",
-    "Price": 6.28,
-    "Chg30D": -4.27,
+    "Price": 6.32,
+    "Chg30D": -5.71,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2180,8 +2180,8 @@
   {
     "Ticker": "FSMART",
     "Stage": "Bear",
-    "Price": 5.66,
-    "Chg30D": -7.97,
+    "Price": 5.68,
+    "Chg30D": -7.64,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2189,27 +2189,27 @@
   {
     "Ticker": "FSX",
     "Stage": "Bear",
-    "Price": 0.79,
-    "Chg30D": -5.95,
+    "Price": 0.8,
+    "Chg30D": -4.76,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "FTE",
-    "Stage": "Bull",
-    "Price": 2.58,
-    "Chg30D": 8.4,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 2.54,
+    "Chg30D": 5.83,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "FTI",
-    "Stage": "S.Bull",
-    "Price": 2.0,
-    "Chg30D": 5.74,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Bull",
+    "Price": 1.98,
+    "Chg30D": 9.16,
+    "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -2226,7 +2226,7 @@
     "Ticker": "GABLE",
     "Stage": "S.Bull",
     "Price": 4.76,
-    "Chg30D": 24.61,
+    "Chg30D": 22.68,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2234,8 +2234,8 @@
   {
     "Ticker": "GBX",
     "Stage": "Bear",
-    "Price": 0.55,
-    "Chg30D": -12.7,
+    "Price": 0.57,
+    "Chg30D": -9.52,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2244,7 +2244,7 @@
     "Ticker": "GC",
     "Stage": "Warning",
     "Price": 5.3,
-    "Chg30D": 0.95,
+    "Chg30D": -4.5,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2253,16 +2253,16 @@
     "Ticker": "GCAP",
     "Stage": "Recovery",
     "Price": 0.25,
-    "Chg30D": -7.41,
+    "Chg30D": -3.85,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "GEL",
     "Stage": "Bear",
     "Price": 0.03,
-    "Chg30D": -25.0,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2271,7 +2271,7 @@
     "Ticker": "GENCO",
     "Stage": "Bear",
     "Price": 0.29,
-    "Chg30D": -6.45,
+    "Chg30D": -3.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2279,8 +2279,8 @@
   {
     "Ticker": "GFC",
     "Stage": "Bear",
-    "Price": 1.81,
-    "Chg30D": -9.05,
+    "Price": 1.82,
+    "Chg30D": -8.54,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2288,8 +2288,8 @@
   {
     "Ticker": "GFPT",
     "Stage": "Bear",
-    "Price": 9.36,
-    "Chg30D": -1.47,
+    "Price": 9.32,
+    "Chg30D": -2.92,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2297,8 +2297,8 @@
   {
     "Ticker": "GGC",
     "Stage": "S.Bull",
-    "Price": 6.38,
-    "Chg30D": 16.94,
+    "Price": 6.36,
+    "Chg30D": 16.57,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2306,8 +2306,8 @@
   {
     "Ticker": "GJS",
     "Stage": "Bear",
-    "Price": 0.08,
-    "Chg30D": -11.11,
+    "Price": 0.09,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2316,7 +2316,7 @@
     "Ticker": "GLOBAL",
     "Stage": "Bull",
     "Price": 7.0,
-    "Chg30D": -2.78,
+    "Chg30D": -2.1,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2324,8 +2324,8 @@
   {
     "Ticker": "GLORY",
     "Stage": "Recovery",
-    "Price": 0.8,
-    "Chg30D": 14.29,
+    "Price": 0.79,
+    "Chg30D": 11.27,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2342,8 +2342,8 @@
   {
     "Ticker": "GPSC",
     "Stage": "Warning",
-    "Price": 48.7,
-    "Chg30D": -7.68,
+    "Price": 48.5,
+    "Chg30D": -8.49,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2351,8 +2351,8 @@
   {
     "Ticker": "GRAMMY",
     "Stage": "S.Bull",
-    "Price": 4.98,
-    "Chg30D": 9.21,
+    "Price": 5.02,
+    "Chg30D": 10.09,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2368,18 +2368,18 @@
   },
   {
     "Ticker": "GREEN",
-    "Stage": "Distribution",
-    "Price": 0.71,
-    "Chg30D": -13.41,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Bear",
+    "Price": 0.7,
+    "Chg30D": -14.63,
+    "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "GST",
     "Stage": "Bear",
-    "Price": 8.76,
-    "Chg30D": 2.46,
+    "Price": 8.58,
+    "Chg30D": 2.14,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2387,26 +2387,26 @@
   {
     "Ticker": "GTB",
     "Stage": "Warning",
-    "Price": 0.76,
-    "Chg30D": -1.3,
+    "Price": 0.75,
+    "Chg30D": -3.85,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "GTV",
-    "Stage": "Bear",
-    "Price": 0.02,
-    "Chg30D": -33.33,
+    "Stage": "Recovery",
+    "Price": 0.03,
+    "Chg30D": 50.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "GULF",
     "Stage": "Warning",
-    "Price": 59.5,
-    "Chg30D": -2.86,
+    "Price": 59.75,
+    "Chg30D": -2.45,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2415,7 +2415,7 @@
     "Ticker": "GUNKUL",
     "Stage": "Warning",
     "Price": 4.28,
-    "Chg30D": -10.08,
+    "Chg30D": -10.46,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2424,25 +2424,25 @@
     "Ticker": "GYT",
     "Stage": "Bear",
     "Price": 180.0,
-    "Chg30D": -0.83,
+    "Chg30D": -1.64,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "HANA",
-    "Stage": "Bull",
-    "Price": 45.2,
-    "Chg30D": 21.22,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 44.7,
+    "Chg30D": 20.69,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "HANN",
     "Stage": "Bear",
-    "Price": 0.67,
-    "Chg30D": -9.46,
+    "Price": 0.68,
+    "Chg30D": -6.85,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2459,8 +2459,8 @@
   {
     "Ticker": "HENG",
     "Stage": "Bear",
-    "Price": 0.75,
-    "Chg30D": -10.71,
+    "Price": 0.78,
+    "Chg30D": -8.24,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2469,16 +2469,16 @@
     "Ticker": "HFT",
     "Stage": "Recovery",
     "Price": 4.0,
-    "Chg30D": 0.0,
+    "Chg30D": 0.5,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "HL",
     "Stage": "Bear",
-    "Price": 4.42,
-    "Chg30D": -0.9,
+    "Price": 4.44,
+    "Chg30D": -1.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2486,20 +2486,20 @@
   {
     "Ticker": "HMPRO",
     "Stage": "S.Bull",
-    "Price": 6.34,
-    "Chg30D": 2.26,
+    "Price": 6.38,
+    "Chg30D": 2.08,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "HPT",
-    "Stage": "Bear",
-    "Price": 0.19,
-    "Chg30D": -13.64,
+    "Stage": "Recovery",
+    "Price": 0.2,
+    "Chg30D": -4.76,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "HTC",
@@ -2513,8 +2513,8 @@
   {
     "Ticker": "HTECH",
     "Stage": "S.Bull",
-    "Price": 4.66,
-    "Chg30D": 12.56,
+    "Price": 4.68,
+    "Chg30D": 15.27,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2523,25 +2523,25 @@
     "Ticker": "HUMAN",
     "Stage": "S.Bull",
     "Price": 5.34,
-    "Chg30D": 29.61,
+    "Chg30D": 27.14,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "HYDRO",
-    "Stage": "Bear",
-    "Price": 0.04,
+    "Stage": "Recovery",
+    "Price": 0.05,
     "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "I2",
     "Stage": "Bear",
     "Price": 0.6,
-    "Chg30D": -10.45,
+    "Chg30D": -7.69,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2557,18 +2557,18 @@
   },
   {
     "Ticker": "ICHI",
-    "Stage": "S.Bull",
-    "Price": 16.25,
-    "Chg30D": 12.85,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Bull",
+    "Price": 16.05,
+    "Chg30D": 11.46,
+    "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "ICN",
     "Stage": "Warning",
-    "Price": 1.94,
-    "Chg30D": 3.35,
+    "Price": 1.95,
+    "Chg30D": 0.89,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2576,8 +2576,8 @@
   {
     "Ticker": "IDG",
     "Stage": "Bear",
-    "Price": 1.19,
-    "Chg30D": -3.25,
+    "Price": 1.24,
+    "Chg30D": -2.36,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2585,8 +2585,8 @@
   {
     "Ticker": "IFS",
     "Stage": "S.Bull",
-    "Price": 2.1,
-    "Chg30D": 9.95,
+    "Price": 2.12,
+    "Chg30D": 7.61,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2595,7 +2595,7 @@
     "Ticker": "IHL",
     "Stage": "Bear",
     "Price": 1.2,
-    "Chg30D": -4.0,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2603,26 +2603,26 @@
   {
     "Ticker": "IIG",
     "Stage": "Bear",
-    "Price": 1.15,
-    "Chg30D": -9.45,
+    "Price": 1.17,
+    "Chg30D": -7.14,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "III",
-    "Stage": "S.Bull",
-    "Price": 4.6,
-    "Chg30D": 4.11,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Bull",
+    "Price": 4.56,
+    "Chg30D": 4.57,
+    "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "ILINK",
     "Stage": "S.Bull",
-    "Price": 4.86,
-    "Chg30D": 3.4,
+    "Price": 4.88,
+    "Chg30D": 2.95,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2631,7 +2631,7 @@
     "Ticker": "ILM",
     "Stage": "S.Bull",
     "Price": 15.05,
-    "Chg30D": 11.48,
+    "Chg30D": 10.66,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2639,26 +2639,26 @@
   {
     "Ticker": "IMH",
     "Stage": "Bear",
-    "Price": 2.98,
-    "Chg30D": -7.45,
+    "Price": 2.96,
+    "Chg30D": -5.73,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "IMPACT",
-    "Stage": "S.Bull",
-    "Price": 12.95,
-    "Chg30D": 2.16,
+    "Stage": "Warning",
+    "Price": 12.75,
+    "Chg30D": 2.18,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "IND",
     "Stage": "Bear",
-    "Price": 0.69,
-    "Chg30D": -14.81,
+    "Price": 0.74,
+    "Chg30D": -8.64,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2667,16 +2667,16 @@
     "Ticker": "INET",
     "Stage": "Accumulation",
     "Price": 3.88,
-    "Chg30D": 7.78,
+    "Chg30D": 8.38,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "INOX",
     "Stage": "Bear",
-    "Price": 3.58,
-    "Chg30D": -5.29,
+    "Price": 3.6,
+    "Chg30D": -4.26,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2685,7 +2685,7 @@
     "Ticker": "INSET",
     "Stage": "Distribution",
     "Price": 3.22,
-    "Chg30D": -27.8,
+    "Chg30D": -28.12,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2703,7 +2703,7 @@
     "Ticker": "IP",
     "Stage": "Warning",
     "Price": 4.66,
-    "Chg30D": -3.32,
+    "Chg30D": -4.12,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2712,7 +2712,7 @@
     "Ticker": "IRC",
     "Stage": "Warning",
     "Price": 13.0,
-    "Chg30D": 0.78,
+    "Chg30D": -2.26,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2729,8 +2729,8 @@
   {
     "Ticker": "IROYAL",
     "Stage": "Bear",
-    "Price": 3.08,
-    "Chg30D": -17.65,
+    "Price": 2.98,
+    "Chg30D": -19.02,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2738,8 +2738,8 @@
   {
     "Ticker": "IRPC",
     "Stage": "Distribution",
-    "Price": 2.08,
-    "Chg30D": -14.05,
+    "Price": 2.1,
+    "Chg30D": -12.5,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2756,8 +2756,8 @@
   {
     "Ticker": "IT",
     "Stage": "Warning",
-    "Price": 6.42,
-    "Chg30D": -6.96,
+    "Price": 6.4,
+    "Chg30D": -5.19,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2765,8 +2765,8 @@
   {
     "Ticker": "ITC",
     "Stage": "S.Bull",
-    "Price": 17.7,
-    "Chg30D": 3.51,
+    "Price": 17.75,
+    "Chg30D": 4.41,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2774,8 +2774,8 @@
   {
     "Ticker": "ITD",
     "Stage": "Bear",
-    "Price": 0.29,
-    "Chg30D": -12.12,
+    "Price": 0.3,
+    "Chg30D": -9.09,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2783,8 +2783,8 @@
   {
     "Ticker": "ITEL",
     "Stage": "Bear",
-    "Price": 1.32,
-    "Chg30D": -13.73,
+    "Price": 1.3,
+    "Chg30D": -15.03,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2792,8 +2792,8 @@
   {
     "Ticker": "ITNS",
     "Stage": "Distribution",
-    "Price": 1.81,
-    "Chg30D": 11.08,
+    "Price": 1.77,
+    "Chg30D": 9.26,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2802,7 +2802,7 @@
     "Ticker": "ITTHI",
     "Stage": "Bear",
     "Price": 1.03,
-    "Chg30D": -8.04,
+    "Chg30D": -7.21,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2810,8 +2810,8 @@
   {
     "Ticker": "IVF",
     "Stage": "Bear",
-    "Price": 0.59,
-    "Chg30D": 5.36,
+    "Price": 0.6,
+    "Chg30D": 5.26,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2820,7 +2820,7 @@
     "Ticker": "IVL",
     "Stage": "Distribution",
     "Price": 22.8,
-    "Chg30D": 1.91,
+    "Chg30D": 3.28,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2828,26 +2828,26 @@
   {
     "Ticker": "J",
     "Stage": "Bear",
-    "Price": 0.62,
-    "Chg30D": -16.22,
+    "Price": 0.61,
+    "Chg30D": -18.67,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "JAK",
-    "Stage": "Distribution",
-    "Price": 0.96,
-    "Chg30D": 9.09,
+    "Stage": "Bull",
+    "Price": 0.99,
+    "Chg30D": 22.22,
     "Stage_Confirmed": "Distribution",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "JAS",
     "Stage": "Bear",
-    "Price": 0.51,
-    "Chg30D": -20.31,
+    "Price": 0.53,
+    "Chg30D": -15.87,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2865,7 +2865,7 @@
     "Ticker": "JCT",
     "Stage": "S.Bull",
     "Price": 86.0,
-    "Chg30D": 1.78,
+    "Chg30D": 2.38,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2882,8 +2882,8 @@
   {
     "Ticker": "JMART",
     "Stage": "Distribution",
-    "Price": 8.82,
-    "Chg30D": -9.34,
+    "Price": 8.84,
+    "Chg30D": -9.59,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2891,8 +2891,8 @@
   {
     "Ticker": "JMT",
     "Stage": "Bear",
-    "Price": 9.18,
-    "Chg30D": -12.57,
+    "Price": 9.24,
+    "Chg30D": -11.15,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2900,8 +2900,8 @@
   {
     "Ticker": "JPARK",
     "Stage": "Bear",
-    "Price": 2.42,
-    "Chg30D": -15.97,
+    "Price": 2.54,
+    "Chg30D": -10.56,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2910,7 +2910,7 @@
     "Ticker": "JR",
     "Stage": "Distribution",
     "Price": 1.79,
-    "Chg30D": -1.65,
+    "Chg30D": -2.19,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2918,8 +2918,8 @@
   {
     "Ticker": "JSP",
     "Stage": "Bear",
-    "Price": 1.5,
-    "Chg30D": -10.18,
+    "Price": 1.51,
+    "Chg30D": -10.12,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2927,20 +2927,20 @@
   {
     "Ticker": "JTS",
     "Stage": "Bear",
-    "Price": 9.26,
-    "Chg30D": -46.78,
+    "Price": 9.16,
+    "Chg30D": -47.36,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "JUBILE",
-    "Stage": "Warning",
-    "Price": 7.42,
-    "Chg30D": 1.64,
+    "Stage": "Bull",
+    "Price": 7.48,
+    "Chg30D": 2.47,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "K",
@@ -2954,8 +2954,8 @@
   {
     "Ticker": "KAMART",
     "Stage": "Bear",
-    "Price": 6.5,
-    "Chg30D": 1.72,
+    "Price": 6.52,
+    "Chg30D": 2.03,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2963,8 +2963,8 @@
   {
     "Ticker": "KASET",
     "Stage": "Recovery",
-    "Price": 0.57,
-    "Chg30D": 3.64,
+    "Price": 0.59,
+    "Chg30D": 11.32,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -2972,17 +2972,17 @@
   {
     "Ticker": "KBANK",
     "Stage": "S.Bull",
-    "Price": 248.0,
-    "Chg30D": 2.9,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 2
+    "Price": 251.0,
+    "Chg30D": 4.15,
+    "Stage_Confirmed": "S.Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "KBS",
     "Stage": "Warning",
     "Price": 6.26,
-    "Chg30D": -1.42,
+    "Chg30D": 0.16,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3000,34 +3000,34 @@
     "Ticker": "KCAR",
     "Stage": "Bear",
     "Price": 4.64,
-    "Chg30D": -3.33,
+    "Chg30D": -2.93,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "KCC",
-    "Stage": "Bear",
-    "Price": 2.32,
-    "Chg30D": -4.13,
+    "Stage": "Accumulation",
+    "Price": 2.48,
+    "Chg30D": 2.48,
     "Stage_Confirmed": "Bear",
+    "Stage_Pending": "Accumulation",
+    "Stage_Pending_Days": 1
+  },
+  {
+    "Ticker": "KCE",
+    "Stage": "Warning",
+    "Price": 59.0,
+    "Chg30D": 4.89,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
-    "Ticker": "KCE",
-    "Stage": "Bull",
-    "Price": 59.25,
-    "Chg30D": 1.72,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 1
-  },
-  {
     "Ticker": "KCG",
     "Stage": "S.Bull",
-    "Price": 12.15,
-    "Chg30D": 14.62,
+    "Price": 12.0,
+    "Chg30D": 15.38,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3036,7 +3036,7 @@
     "Ticker": "KCM",
     "Stage": "S.Bull",
     "Price": 0.33,
-    "Chg30D": 32.0,
+    "Chg30D": 37.5,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3053,8 +3053,8 @@
   {
     "Ticker": "KGEN",
     "Stage": "Warning",
-    "Price": 1.68,
-    "Chg30D": -7.69,
+    "Price": 1.67,
+    "Chg30D": -5.11,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3062,8 +3062,8 @@
   {
     "Ticker": "KGI",
     "Stage": "S.Bull",
-    "Price": 4.92,
-    "Chg30D": 1.23,
+    "Price": 4.96,
+    "Chg30D": 2.06,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3072,7 +3072,7 @@
     "Ticker": "KIAT",
     "Stage": "Warning",
     "Price": 0.32,
-    "Chg30D": 0.0,
+    "Chg30D": -3.03,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3088,18 +3088,18 @@
   },
   {
     "Ticker": "KJL",
-    "Stage": "Distribution",
-    "Price": 6.06,
-    "Chg30D": 1.85,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 6.08,
+    "Chg30D": 1.33,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "KK",
     "Stage": "Bear",
-    "Price": 0.84,
-    "Chg30D": -5.62,
+    "Price": 0.83,
+    "Chg30D": -7.78,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3107,8 +3107,8 @@
   {
     "Ticker": "KKP",
     "Stage": "Warning",
-    "Price": 107.5,
-    "Chg30D": -4.44,
+    "Price": 108.0,
+    "Chg30D": -3.57,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3117,25 +3117,16 @@
     "Ticker": "KLINIQ",
     "Stage": "S.Bull",
     "Price": 36.6,
-    "Chg30D": 14.37,
+    "Chg30D": 13.49,
     "Stage_Confirmed": "S.Bull",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
-  },
-  {
-    "Ticker": "KOOL",
-    "Stage": "Bear",
-    "Price": 0.26,
-    "Chg30D": -3.7,
-    "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "KSL",
     "Stage": "Bear",
-    "Price": 1.46,
-    "Chg30D": -6.41,
+    "Price": 1.47,
+    "Chg30D": -2.65,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3143,8 +3134,8 @@
   {
     "Ticker": "KTB",
     "Stage": "S.Bull",
-    "Price": 43.9,
-    "Chg30D": 4.52,
+    "Price": 44.3,
+    "Chg30D": 5.48,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3153,25 +3144,25 @@
     "Ticker": "KTBSTMR",
     "Stage": "Warning",
     "Price": 6.34,
-    "Chg30D": -0.77,
+    "Chg30D": -0.01,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "KTC",
-    "Stage": "Bull",
-    "Price": 35.8,
-    "Chg30D": 2.29,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Stage": "S.Bull",
+    "Price": 36.0,
+    "Chg30D": 4.35,
+    "Stage_Confirmed": "S.Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "KTIS",
     "Stage": "Bear",
-    "Price": 1.84,
-    "Chg30D": -1.08,
+    "Price": 1.87,
+    "Chg30D": -1.06,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3180,7 +3171,7 @@
     "Ticker": "KTMS",
     "Stage": "Bear",
     "Price": 1.18,
-    "Chg30D": -3.28,
+    "Chg30D": -2.48,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3188,8 +3179,8 @@
   {
     "Ticker": "KUMWEL",
     "Stage": "Warning",
-    "Price": 1.88,
-    "Chg30D": -5.05,
+    "Price": 1.85,
+    "Chg30D": -5.13,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3197,8 +3188,8 @@
   {
     "Ticker": "KUN",
     "Stage": "Bear",
-    "Price": 0.49,
-    "Chg30D": 0.0,
+    "Price": 0.48,
+    "Chg30D": -4.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3210,13 +3201,13 @@
     "Chg30D": -7.14,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "KWM",
     "Stage": "Bear",
     "Price": 0.7,
-    "Chg30D": -5.41,
+    "Chg30D": -2.78,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3224,8 +3215,8 @@
   {
     "Ticker": "KYE",
     "Stage": "Accumulation",
-    "Price": 288.0,
-    "Chg30D": 3.6,
+    "Price": 284.0,
+    "Chg30D": 1.79,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3243,7 +3234,7 @@
     "Ticker": "LALIN",
     "Stage": "Bear",
     "Price": 4.02,
-    "Chg30D": -3.37,
+    "Chg30D": -2.9,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3261,25 +3252,25 @@
     "Ticker": "LDC",
     "Stage": "Bear",
     "Price": 0.22,
-    "Chg30D": -4.35,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "LEE",
-    "Stage": "Bear",
-    "Price": 2.38,
-    "Chg30D": -1.65,
+    "Stage": "Accumulation",
+    "Price": 2.44,
+    "Chg30D": 0.83,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Accumulation",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "LEO",
     "Stage": "Bear",
     "Price": 1.72,
-    "Chg30D": -1.15,
+    "Chg30D": -1.71,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3287,8 +3278,8 @@
   {
     "Ticker": "LH",
     "Stage": "Accumulation",
-    "Price": 3.66,
-    "Chg30D": 4.57,
+    "Price": 3.7,
+    "Chg30D": 5.71,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3296,8 +3287,8 @@
   {
     "Ticker": "LHFG",
     "Stage": "Warning",
-    "Price": 1.13,
-    "Chg30D": -7.38,
+    "Price": 1.15,
+    "Chg30D": -5.74,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3305,8 +3296,8 @@
   {
     "Ticker": "LHHOTEL",
     "Stage": "S.Bull",
-    "Price": 13.25,
-    "Chg30D": 3.46,
+    "Price": 13.35,
+    "Chg30D": 5.84,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3315,7 +3306,7 @@
     "Ticker": "LHK",
     "Stage": "S.Bull",
     "Price": 3.54,
-    "Chg30D": 3.43,
+    "Chg30D": 2.85,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3324,7 +3315,7 @@
     "Ticker": "LHSC",
     "Stage": "S.Bull",
     "Price": 15.1,
-    "Chg30D": 1.46,
+    "Chg30D": 3.38,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3333,7 +3324,7 @@
     "Ticker": "LIT",
     "Stage": "Bear",
     "Price": 0.59,
-    "Chg30D": -10.61,
+    "Chg30D": -13.24,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3341,26 +3332,26 @@
   {
     "Ticker": "LOXLEY",
     "Stage": "Warning",
-    "Price": 1.62,
-    "Chg30D": -6.36,
+    "Price": 1.63,
+    "Chg30D": -6.86,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "LPH",
-    "Stage": "S.Bull",
-    "Price": 3.58,
-    "Chg30D": 1.3,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Warning",
+    "Price": 3.56,
+    "Chg30D": 0.17,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "LPN",
     "Stage": "Bear",
-    "Price": 1.41,
-    "Chg30D": -8.44,
+    "Price": 1.43,
+    "Chg30D": -6.54,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3369,7 +3360,7 @@
     "Ticker": "LST",
     "Stage": "Bear",
     "Price": 4.46,
-    "Chg30D": -3.04,
+    "Chg30D": -2.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3377,8 +3368,8 @@
   {
     "Ticker": "LTMH",
     "Stage": "Warning",
-    "Price": 9.76,
-    "Chg30D": -13.63,
+    "Price": 9.84,
+    "Chg30D": -12.14,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3387,7 +3378,7 @@
     "Ticker": "LTS",
     "Stage": "Bear",
     "Price": 1.74,
-    "Chg30D": -10.77,
+    "Chg30D": -9.84,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3395,8 +3386,8 @@
   {
     "Ticker": "M",
     "Stage": "Accumulation",
-    "Price": 20.55,
-    "Chg30D": 1.73,
+    "Price": 20.75,
+    "Chg30D": 4.8,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3404,8 +3395,8 @@
   {
     "Ticker": "M-CHAI",
     "Stage": "Accumulation",
-    "Price": 19.45,
-    "Chg30D": 9.89,
+    "Price": 19.4,
+    "Chg30D": 9.6,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3413,8 +3404,8 @@
   {
     "Ticker": "M-PAT",
     "Stage": "Bear",
-    "Price": 1.32,
-    "Chg30D": -8.33,
+    "Price": 1.2,
+    "Chg30D": -16.08,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3422,8 +3413,8 @@
   {
     "Ticker": "MADAME",
     "Stage": "S.Bull",
-    "Price": 1.69,
-    "Chg30D": 53.64,
+    "Price": 1.64,
+    "Chg30D": 36.67,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3431,8 +3422,8 @@
   {
     "Ticker": "MAGURO",
     "Stage": "Bear",
-    "Price": 15.95,
-    "Chg30D": -3.92,
+    "Price": 16.0,
+    "Chg30D": -3.61,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3440,8 +3431,8 @@
   {
     "Ticker": "MAJOR",
     "Stage": "S.Bull",
-    "Price": 9.34,
-    "Chg30D": 17.48,
+    "Price": 9.44,
+    "Chg30D": 16.54,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3450,7 +3441,7 @@
     "Ticker": "MALEE",
     "Stage": "Bear",
     "Price": 3.4,
-    "Chg30D": -6.08,
+    "Chg30D": -5.56,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3466,18 +3457,18 @@
   },
   {
     "Ticker": "MASTEC",
-    "Stage": "Warning",
-    "Price": 1.6,
-    "Chg30D": -1.84,
+    "Stage": "Bull",
+    "Price": 1.62,
+    "Chg30D": -1.22,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "MASTER",
     "Stage": "Bear",
-    "Price": 7.32,
-    "Chg30D": -10.73,
+    "Price": 7.34,
+    "Chg30D": -11.03,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3486,7 +3477,7 @@
     "Ticker": "MATCH",
     "Stage": "Bear",
     "Price": 0.53,
-    "Chg30D": 35.9,
+    "Chg30D": 39.47,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3504,7 +3495,7 @@
     "Ticker": "MBAX",
     "Stage": "Distribution",
     "Price": 1.83,
-    "Chg30D": -8.04,
+    "Chg30D": -6.63,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3512,17 +3503,17 @@
   {
     "Ticker": "MBK",
     "Stage": "Bull",
-    "Price": 20.2,
-    "Chg30D": 2.54,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Price": 20.25,
+    "Chg30D": 3.32,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "MC",
     "Stage": "S.Bull",
-    "Price": 11.2,
-    "Chg30D": 1.82,
+    "Price": 11.15,
+    "Chg30D": 2.29,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3530,8 +3521,8 @@
   {
     "Ticker": "MCA",
     "Stage": "Bear",
-    "Price": 1.12,
-    "Chg30D": -9.68,
+    "Price": 1.14,
+    "Chg30D": -5.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3539,8 +3530,8 @@
   {
     "Ticker": "MCOT",
     "Stage": "Bear",
-    "Price": 3.94,
-    "Chg30D": -14.35,
+    "Price": 3.92,
+    "Chg30D": -14.04,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3548,8 +3539,8 @@
   {
     "Ticker": "MCS",
     "Stage": "S.Bull",
-    "Price": 8.02,
-    "Chg30D": 4.16,
+    "Price": 8.06,
+    "Chg30D": 5.36,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3557,8 +3548,8 @@
   {
     "Ticker": "MDX",
     "Stage": "Distribution",
-    "Price": 2.98,
-    "Chg30D": -2.61,
+    "Price": 2.92,
+    "Chg30D": -4.58,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3566,36 +3557,36 @@
   {
     "Ticker": "MEB",
     "Stage": "Bear",
-    "Price": 9.96,
-    "Chg30D": -2.35,
+    "Price": 9.98,
+    "Chg30D": -2.16,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "MEDEZE",
-    "Stage": "Bear",
-    "Price": 5.92,
-    "Chg30D": 7.19,
+    "Stage": "Recovery",
+    "Price": 5.94,
+    "Chg30D": 8.52,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "MEGA",
     "Stage": "Warning",
-    "Price": 35.2,
-    "Chg30D": -0.14,
+    "Price": 35.0,
+    "Chg30D": -1.41,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "MENA",
-    "Stage": "Bull",
-    "Price": 0.82,
-    "Chg30D": 13.89,
-    "Stage_Confirmed": "Bull",
+    "Stage": "S.Bull",
+    "Price": 0.83,
+    "Chg30D": 15.28,
+    "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -3603,7 +3594,7 @@
     "Ticker": "META",
     "Stage": "Bear",
     "Price": 0.13,
-    "Chg30D": -63.21,
+    "Chg30D": -72.41,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3612,7 +3603,7 @@
     "Ticker": "METCO",
     "Stage": "S.Bull",
     "Price": 324.0,
-    "Chg30D": 7.28,
+    "Chg30D": 7.64,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3620,8 +3611,8 @@
   {
     "Ticker": "MFC",
     "Stage": "S.Bull",
-    "Price": 24.35,
-    "Chg30D": 9.68,
+    "Price": 24.6,
+    "Chg30D": 9.82,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3629,26 +3620,26 @@
   {
     "Ticker": "MFEC",
     "Stage": "S.Bull",
-    "Price": 6.82,
-    "Chg30D": 11.8,
+    "Price": 6.94,
+    "Chg30D": 12.85,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "MGC",
-    "Stage": "Warning",
-    "Price": 6.3,
-    "Chg30D": 2.44,
+    "Stage": "Bull",
+    "Price": 6.32,
+    "Chg30D": 4.46,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "MGI",
     "Stage": "Bear",
-    "Price": 2.92,
-    "Chg30D": -6.41,
+    "Price": 2.94,
+    "Chg30D": -5.77,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3657,16 +3648,16 @@
     "Ticker": "MGT",
     "Stage": "Bull",
     "Price": 2.12,
-    "Chg30D": 0.0,
+    "Chg30D": 0.95,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "MICRO",
     "Stage": "Distribution",
-    "Price": 1.05,
-    "Chg30D": -24.46,
+    "Price": 1.06,
+    "Chg30D": -22.63,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3674,8 +3665,8 @@
   {
     "Ticker": "MIDA",
     "Stage": "Warning",
-    "Price": 0.41,
-    "Chg30D": 5.13,
+    "Price": 0.4,
+    "Chg30D": 2.56,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3692,44 +3683,44 @@
   {
     "Ticker": "MINT",
     "Stage": "S.Bull",
-    "Price": 23.35,
-    "Chg30D": 9.62,
+    "Price": 23.3,
+    "Chg30D": 8.88,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "MITSIB",
-    "Stage": "Distribution",
-    "Price": 0.59,
-    "Chg30D": -3.28,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 0.6,
+    "Chg30D": -3.23,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "MJD",
-    "Stage": "Accumulation",
-    "Price": 0.33,
-    "Chg30D": 13.79,
+    "Stage": "Recovery",
+    "Price": 0.32,
+    "Chg30D": 14.29,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Accumulation",
+    "Stage_Pending": "Recovery",
     "Stage_Pending_Days": 1
   },
   {
     "Ticker": "MK",
     "Stage": "Accumulation",
-    "Price": 0.79,
-    "Chg30D": 33.9,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 2
+    "Price": 0.93,
+    "Chg30D": 63.16,
+    "Stage_Confirmed": "Accumulation",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "ML",
     "Stage": "Warning",
-    "Price": 0.43,
-    "Chg30D": 10.26,
+    "Price": 0.42,
+    "Chg30D": 7.69,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3737,26 +3728,26 @@
   {
     "Ticker": "MMM",
     "Stage": "Recovery",
-    "Price": 2.52,
-    "Chg30D": -0.8,
+    "Price": 2.56,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "MNIT2",
-    "Stage": "Warning",
-    "Price": 4.9,
-    "Chg30D": -0.02,
+    "Stage": "S.Bull",
+    "Price": 5.0,
+    "Chg30D": 2.02,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "S.Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "MODERN",
     "Stage": "Bear",
-    "Price": 1.87,
-    "Chg30D": -2.6,
+    "Price": 1.88,
+    "Chg30D": -1.05,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3764,8 +3755,8 @@
   {
     "Ticker": "MONO",
     "Stage": "Bear",
-    "Price": 0.27,
-    "Chg30D": -6.9,
+    "Price": 0.32,
+    "Chg30D": 3.23,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3773,8 +3764,8 @@
   {
     "Ticker": "MOONG",
     "Stage": "Bull",
-    "Price": 2.28,
-    "Chg30D": 0.88,
+    "Price": 2.3,
+    "Chg30D": 2.68,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3783,7 +3774,7 @@
     "Ticker": "MORE",
     "Stage": "Warning",
     "Price": 0.08,
-    "Chg30D": 0.0,
+    "Chg30D": -11.11,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3791,8 +3782,8 @@
   {
     "Ticker": "MOSHI",
     "Stage": "Bear",
-    "Price": 32.7,
-    "Chg30D": -7.23,
+    "Price": 33.0,
+    "Chg30D": -8.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3801,7 +3792,7 @@
     "Ticker": "MOTHER",
     "Stage": "Bear",
     "Price": 0.83,
-    "Chg30D": -10.75,
+    "Chg30D": -8.79,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3809,8 +3800,8 @@
   {
     "Ticker": "MPJ",
     "Stage": "S.Bull",
-    "Price": 4.88,
-    "Chg30D": 7.02,
+    "Price": 4.86,
+    "Chg30D": 6.58,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3818,8 +3809,8 @@
   {
     "Ticker": "MRDIYT",
     "Stage": "S.Bull",
-    "Price": 8.92,
-    "Chg30D": 6.94,
+    "Price": 9.0,
+    "Chg30D": 6.0,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3827,8 +3818,8 @@
   {
     "Ticker": "MSC",
     "Stage": "Bear",
-    "Price": 5.38,
-    "Chg30D": -8.81,
+    "Price": 5.4,
+    "Chg30D": -6.9,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3836,8 +3827,8 @@
   {
     "Ticker": "MST",
     "Stage": "Warning",
-    "Price": 7.5,
-    "Chg30D": -1.32,
+    "Price": 7.46,
+    "Chg30D": -0.53,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3845,8 +3836,8 @@
   {
     "Ticker": "MTC",
     "Stage": "Bear",
-    "Price": 28.7,
-    "Chg30D": -8.16,
+    "Price": 28.5,
+    "Chg30D": -7.32,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3854,8 +3845,8 @@
   {
     "Ticker": "MTI",
     "Stage": "S.Bull",
-    "Price": 21.0,
-    "Chg30D": 8.81,
+    "Price": 20.8,
+    "Chg30D": 8.33,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3863,8 +3854,8 @@
   {
     "Ticker": "MTW",
     "Stage": "S.Bull",
-    "Price": 1.01,
-    "Chg30D": 17.44,
+    "Price": 1.0,
+    "Chg30D": 9.89,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3872,8 +3863,8 @@
   {
     "Ticker": "MUD",
     "Stage": "Bear",
-    "Price": 0.55,
-    "Chg30D": -20.29,
+    "Price": 0.59,
+    "Chg30D": -10.61,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3881,8 +3872,8 @@
   {
     "Ticker": "NAM",
     "Stage": "Bear",
-    "Price": 2.9,
-    "Chg30D": -1.06,
+    "Price": 2.96,
+    "Chg30D": -1.67,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3890,8 +3881,8 @@
   {
     "Ticker": "NAT",
     "Stage": "Distribution",
-    "Price": 2.16,
-    "Chg30D": -31.21,
+    "Price": 2.12,
+    "Chg30D": -34.16,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3908,8 +3899,8 @@
   {
     "Ticker": "NC",
     "Stage": "Bear",
-    "Price": 1.63,
-    "Chg30D": -6.32,
+    "Price": 1.65,
+    "Chg30D": -2.94,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3918,7 +3909,7 @@
     "Ticker": "NCAP",
     "Stage": "Bear",
     "Price": 2.62,
-    "Chg30D": -24.71,
+    "Chg30D": -23.84,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3943,27 +3934,27 @@
   },
   {
     "Ticker": "NCP",
-    "Stage": "Bear",
-    "Price": 0.83,
-    "Chg30D": 0.0,
+    "Stage": "Recovery",
+    "Price": 0.87,
+    "Chg30D": 6.1,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "NDR",
     "Stage": "Accumulation",
-    "Price": 1.67,
-    "Chg30D": -1.18,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 2
+    "Price": 1.77,
+    "Chg30D": 5.36,
+    "Stage_Confirmed": "Accumulation",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "NEO",
     "Stage": "Distribution",
-    "Price": 19.95,
-    "Chg30D": -19.88,
+    "Price": 20.0,
+    "Chg30D": -19.68,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3971,8 +3962,8 @@
   {
     "Ticker": "NEP",
     "Stage": "Bear",
-    "Price": 0.18,
-    "Chg30D": -10.0,
+    "Price": 0.19,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3980,8 +3971,8 @@
   {
     "Ticker": "NER",
     "Stage": "Bull",
-    "Price": 4.58,
-    "Chg30D": -0.43,
+    "Price": 4.62,
+    "Chg30D": 1.32,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -3989,44 +3980,44 @@
   {
     "Ticker": "NETBAY",
     "Stage": "Bear",
-    "Price": 9.96,
-    "Chg30D": -1.39,
+    "Price": 9.94,
+    "Chg30D": -0.6,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "NEX",
-    "Stage": "Bear",
-    "Price": 0.74,
-    "Chg30D": 4.23,
+    "Stage": "Recovery",
+    "Price": 0.8,
+    "Chg30D": 11.11,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "NKI",
-    "Stage": "Accumulation",
+    "Stage": "S.Bull",
     "Price": 17.9,
     "Chg30D": 11.87,
     "Stage_Confirmed": "Accumulation",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "S.Bull",
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "NKT",
-    "Stage": "Bear",
-    "Price": 3.68,
-    "Chg30D": 0.55,
+    "Stage": "Recovery",
+    "Price": 3.7,
+    "Chg30D": 0.54,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "NL",
     "Stage": "Bear",
-    "Price": 0.59,
-    "Chg30D": -4.84,
+    "Price": 0.58,
+    "Chg30D": -6.45,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4035,16 +4026,16 @@
     "Ticker": "NNCL",
     "Stage": "S.Bull",
     "Price": 1.77,
-    "Chg30D": -1.12,
+    "Chg30D": -0.56,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "NOBLE",
     "Stage": "Bear",
     "Price": 1.28,
-    "Chg30D": -6.57,
+    "Chg30D": -5.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4052,8 +4043,8 @@
   {
     "Ticker": "NOVA",
     "Stage": "Bear",
-    "Price": 4.8,
-    "Chg30D": -12.73,
+    "Price": 4.88,
+    "Chg30D": -11.27,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4061,17 +4052,17 @@
   {
     "Ticker": "NPK",
     "Stage": "Accumulation",
-    "Price": 13.5,
-    "Chg30D": 9.76,
-    "Stage_Confirmed": "Recovery",
-    "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 2
+    "Price": 13.4,
+    "Chg30D": 8.94,
+    "Stage_Confirmed": "Accumulation",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "NRF",
     "Stage": "Bear",
-    "Price": 0.18,
-    "Chg30D": -14.29,
+    "Price": 0.19,
+    "Chg30D": -9.52,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4079,8 +4070,8 @@
   {
     "Ticker": "NSL",
     "Stage": "S.Bull",
-    "Price": 23.45,
-    "Chg30D": 2.4,
+    "Price": 23.7,
+    "Chg30D": 4.41,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4088,8 +4079,8 @@
   {
     "Ticker": "NTF",
     "Stage": "S.Bull",
-    "Price": 14.1,
-    "Chg30D": 18.22,
+    "Price": 14.15,
+    "Chg30D": 18.64,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4097,8 +4088,8 @@
   {
     "Ticker": "NTSC",
     "Stage": "S.Bull",
-    "Price": 7.4,
-    "Chg30D": 10.45,
+    "Price": 7.5,
+    "Chg30D": 10.29,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4116,7 +4107,7 @@
     "Ticker": "NUT",
     "Stage": "S.Bull",
     "Price": 4.78,
-    "Chg30D": 0.0,
+    "Chg30D": 0.42,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4124,8 +4115,8 @@
   {
     "Ticker": "NV",
     "Stage": "Bear",
-    "Price": 0.52,
-    "Chg30D": -21.21,
+    "Price": 0.54,
+    "Chg30D": -18.18,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4133,8 +4124,8 @@
   {
     "Ticker": "NVD",
     "Stage": "Bear",
-    "Price": 0.77,
-    "Chg30D": -1.28,
+    "Price": 0.78,
+    "Chg30D": -1.27,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4160,8 +4151,8 @@
   {
     "Ticker": "OGC",
     "Stage": "Bear",
-    "Price": 3.5,
-    "Chg30D": -57.32,
+    "Price": 4.56,
+    "Chg30D": -44.05,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4170,7 +4161,7 @@
     "Ticker": "OHTL",
     "Stage": "Accumulation",
     "Price": 276.0,
-    "Chg30D": 1.32,
+    "Chg30D": 3.16,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4178,8 +4169,8 @@
   {
     "Ticker": "OKJ",
     "Stage": "Bear",
-    "Price": 3.04,
-    "Chg30D": -6.17,
+    "Price": 3.06,
+    "Chg30D": -5.56,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4187,8 +4178,8 @@
   {
     "Ticker": "ONEE",
     "Stage": "Warning",
-    "Price": 2.82,
-    "Chg30D": -2.76,
+    "Price": 2.86,
+    "Chg30D": -2.05,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4197,7 +4188,7 @@
     "Ticker": "ONSENS",
     "Stage": "Bear",
     "Price": 0.63,
-    "Chg30D": -20.25,
+    "Chg30D": -19.23,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4205,8 +4196,8 @@
   {
     "Ticker": "OR",
     "Stage": "Bear",
-    "Price": 12.1,
-    "Chg30D": -4.72,
+    "Price": 12.35,
+    "Chg30D": -0.4,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4214,8 +4205,8 @@
   {
     "Ticker": "ORI",
     "Stage": "Bear",
-    "Price": 1.38,
-    "Chg30D": -18.58,
+    "Price": 1.39,
+    "Chg30D": -17.02,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4223,8 +4214,8 @@
   {
     "Ticker": "ORN",
     "Stage": "Bear",
-    "Price": 0.61,
-    "Chg30D": -6.15,
+    "Price": 0.62,
+    "Chg30D": -6.06,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4232,8 +4223,8 @@
   {
     "Ticker": "OSP",
     "Stage": "Bull",
-    "Price": 20.6,
-    "Chg30D": 9.57,
+    "Price": 20.35,
+    "Chg30D": 6.54,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4241,8 +4232,8 @@
   {
     "Ticker": "PACO",
     "Stage": "Warning",
-    "Price": 1.35,
-    "Chg30D": -3.57,
+    "Price": 1.34,
+    "Chg30D": -3.6,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4250,8 +4241,8 @@
   {
     "Ticker": "PAF",
     "Stage": "Bear",
-    "Price": 0.69,
-    "Chg30D": -5.48,
+    "Price": 0.68,
+    "Chg30D": -6.85,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4259,8 +4250,8 @@
   {
     "Ticker": "PANEL",
     "Stage": "S.Bull",
-    "Price": 1.34,
-    "Chg30D": 13.56,
+    "Price": 1.35,
+    "Chg30D": 14.41,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4268,8 +4259,8 @@
   {
     "Ticker": "PAP",
     "Stage": "Warning",
-    "Price": 2.9,
-    "Chg30D": -5.23,
+    "Price": 2.88,
+    "Chg30D": -8.28,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4277,8 +4268,8 @@
   {
     "Ticker": "PATO",
     "Stage": "Bear",
-    "Price": 6.08,
-    "Chg30D": -0.33,
+    "Price": 6.04,
+    "Chg30D": -0.17,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4295,8 +4286,8 @@
   {
     "Ticker": "PCC",
     "Stage": "Bull",
-    "Price": 3.12,
-    "Chg30D": 1.3,
+    "Price": 3.14,
+    "Chg30D": 1.95,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4304,26 +4295,26 @@
   {
     "Ticker": "PCE",
     "Stage": "Recovery",
-    "Price": 2.14,
-    "Chg30D": 1.33,
+    "Price": 2.16,
+    "Chg30D": 3.23,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "PCSGH",
-    "Stage": "Recovery",
-    "Price": 2.82,
-    "Chg30D": -0.7,
+    "Stage": "Bear",
+    "Price": 2.8,
+    "Chg30D": -2.1,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "PDG",
     "Stage": "S.Bull",
     "Price": 3.3,
-    "Chg30D": 0.0,
+    "Chg30D": -0.6,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4332,7 +4323,7 @@
     "Ticker": "PDJ",
     "Stage": "Warning",
     "Price": 1.41,
-    "Chg30D": -12.42,
+    "Chg30D": -12.96,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4340,20 +4331,20 @@
   {
     "Ticker": "PEACE",
     "Stage": "Bear",
-    "Price": 1.62,
-    "Chg30D": 4.52,
+    "Price": 1.63,
+    "Chg30D": 4.49,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "PEER",
-    "Stage": "Distribution",
-    "Price": 0.11,
-    "Chg30D": -15.38,
+    "Stage": "Bull",
+    "Price": 0.12,
+    "Chg30D": -7.69,
     "Stage_Confirmed": "Distribution",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "PERM",
@@ -4386,7 +4377,7 @@
     "Ticker": "PHAT",
     "Stage": "IPO",
     "Price": 1.31,
-    "Chg30D": 7.61,
+    "Chg30D": 8.45,
     "Stage_Confirmed": "IPO",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4394,8 +4385,8 @@
   {
     "Ticker": "PHG",
     "Stage": "Bear",
-    "Price": 9.1,
-    "Chg30D": -6.67,
+    "Price": 9.14,
+    "Chg30D": -6.26,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4403,8 +4394,8 @@
   {
     "Ticker": "PHOL",
     "Stage": "S.Bull",
-    "Price": 3.52,
-    "Chg30D": 7.32,
+    "Price": 3.5,
+    "Chg30D": 6.71,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4412,8 +4403,8 @@
   {
     "Ticker": "PIMO",
     "Stage": "Bear",
-    "Price": 1.06,
-    "Chg30D": -7.83,
+    "Price": 1.05,
+    "Chg30D": -7.08,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4421,8 +4412,8 @@
   {
     "Ticker": "PIN",
     "Stage": "Bear",
-    "Price": 4.0,
-    "Chg30D": -2.44,
+    "Price": 4.04,
+    "Chg30D": -1.94,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4430,8 +4421,8 @@
   {
     "Ticker": "PIS",
     "Stage": "Warning",
-    "Price": 5.1,
-    "Chg30D": -3.77,
+    "Price": 5.08,
+    "Chg30D": -5.93,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4440,25 +4431,25 @@
     "Ticker": "PJW",
     "Stage": "Bear",
     "Price": 1.64,
-    "Chg30D": -16.75,
+    "Chg30D": -17.17,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "PK",
-    "Stage": "Bear",
-    "Price": 0.42,
-    "Chg30D": 2.44,
+    "Stage": "Recovery",
+    "Price": 0.43,
+    "Chg30D": 4.88,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "PL",
     "Stage": "Bear",
     "Price": 1.13,
-    "Chg30D": -13.08,
+    "Chg30D": -11.02,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4466,8 +4457,8 @@
   {
     "Ticker": "PLANB",
     "Stage": "Warning",
-    "Price": 7.22,
-    "Chg30D": -13.01,
+    "Price": 7.36,
+    "Chg30D": -12.38,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4475,44 +4466,44 @@
   {
     "Ticker": "PLANET",
     "Stage": "Bear",
-    "Price": 0.29,
-    "Chg30D": -38.3,
+    "Price": 0.3,
+    "Chg30D": -33.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "PLAT",
-    "Stage": "Bull",
-    "Price": 1.59,
-    "Chg30D": 24.22,
-    "Stage_Confirmed": "Bull",
+    "Stage": "S.Bull",
+    "Price": 1.61,
+    "Chg30D": 25.78,
+    "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "PLE",
     "Stage": "Bear",
-    "Price": 0.05,
-    "Chg30D": 0.0,
+    "Price": 0.04,
+    "Chg30D": -33.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "PLT",
-    "Stage": "Bear",
-    "Price": 0.5,
-    "Chg30D": -1.96,
+    "Stage": "Recovery",
+    "Price": 0.51,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "PLUS",
     "Stage": "Bear",
-    "Price": 0.81,
-    "Chg30D": -19.0,
+    "Price": 0.83,
+    "Chg30D": -17.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4520,35 +4511,35 @@
   {
     "Ticker": "PM",
     "Stage": "Accumulation",
-    "Price": 10.75,
-    "Chg30D": 3.37,
+    "Price": 10.7,
+    "Chg30D": 1.9,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "PMC",
     "Stage": "Distribution",
-    "Price": 0.89,
-    "Chg30D": -1.11,
+    "Price": 0.88,
+    "Chg30D": -1.12,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "PMTA",
-    "Stage": "Recovery",
-    "Price": 8.6,
-    "Chg30D": 0.58,
+    "Stage": "Bear",
+    "Price": 8.34,
+    "Chg30D": -2.46,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 2
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "POLY",
     "Stage": "Distribution",
     "Price": 6.7,
-    "Chg30D": 0.75,
+    "Chg30D": -2.9,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4556,8 +4547,8 @@
   {
     "Ticker": "PORT",
     "Stage": "S.Bull",
-    "Price": 0.93,
-    "Chg30D": 8.14,
+    "Price": 0.95,
+    "Chg30D": 11.76,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4566,7 +4557,7 @@
     "Ticker": "POWER",
     "Stage": "Distribution",
     "Price": 0.34,
-    "Chg30D": -12.82,
+    "Chg30D": -10.53,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4583,8 +4574,8 @@
   {
     "Ticker": "PPP",
     "Stage": "Bear",
-    "Price": 0.57,
-    "Chg30D": -5.0,
+    "Price": 0.58,
+    "Chg30D": -6.45,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4593,7 +4584,7 @@
     "Ticker": "PPPM",
     "Stage": "Bear",
     "Price": 0.28,
-    "Chg30D": -12.5,
+    "Chg30D": -9.68,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4602,16 +4593,16 @@
     "Ticker": "PPS",
     "Stage": "Accumulation",
     "Price": 0.18,
-    "Chg30D": 20.0,
+    "Chg30D": 12.5,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "PQS",
     "Stage": "Bear",
     "Price": 1.09,
-    "Chg30D": -9.17,
+    "Chg30D": -7.63,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4620,7 +4611,7 @@
     "Ticker": "PR9",
     "Stage": "Bull",
     "Price": 19.15,
-    "Chg30D": 4.08,
+    "Chg30D": 2.96,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4637,8 +4628,8 @@
   {
     "Ticker": "PRAPAT",
     "Stage": "Distribution",
-    "Price": 0.79,
-    "Chg30D": -1.25,
+    "Price": 0.77,
+    "Chg30D": -4.94,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4646,8 +4637,8 @@
   {
     "Ticker": "PREB",
     "Stage": "Bear",
-    "Price": 3.28,
-    "Chg30D": -2.96,
+    "Price": 3.3,
+    "Chg30D": -2.37,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4656,7 +4647,7 @@
     "Ticker": "PRECHA",
     "Stage": "Bear",
     "Price": 0.2,
-    "Chg30D": -13.04,
+    "Chg30D": -20.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4664,17 +4655,17 @@
   {
     "Ticker": "PRG",
     "Stage": "S.Bull",
-    "Price": 10.75,
-    "Chg30D": 1.42,
+    "Price": 10.85,
+    "Chg30D": 2.36,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "PRI",
     "Stage": "Bear",
-    "Price": 2.66,
-    "Chg30D": -3.48,
+    "Price": 2.68,
+    "Chg30D": -3.37,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4683,7 +4674,7 @@
     "Ticker": "PRIME",
     "Stage": "Bear",
     "Price": 0.04,
-    "Chg30D": -20.0,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4691,8 +4682,8 @@
   {
     "Ticker": "PRIN",
     "Stage": "Bear",
-    "Price": 1.22,
-    "Chg30D": -9.63,
+    "Price": 1.29,
+    "Chg30D": -4.44,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4700,8 +4691,8 @@
   {
     "Ticker": "PRINC",
     "Stage": "Bear",
-    "Price": 1.53,
-    "Chg30D": -6.13,
+    "Price": 1.51,
+    "Chg30D": -7.36,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4709,8 +4700,8 @@
   {
     "Ticker": "PRM",
     "Stage": "S.Bull",
-    "Price": 8.74,
-    "Chg30D": 5.25,
+    "Price": 8.76,
+    "Chg30D": 7.37,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4718,8 +4709,8 @@
   {
     "Ticker": "PROEN",
     "Stage": "Bear",
-    "Price": 0.69,
-    "Chg30D": 1.47,
+    "Price": 0.68,
+    "Chg30D": -2.86,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4727,8 +4718,8 @@
   {
     "Ticker": "PROS",
     "Stage": "Bear",
-    "Price": 0.11,
-    "Chg30D": -26.67,
+    "Price": 0.12,
+    "Chg30D": -20.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4737,7 +4728,7 @@
     "Ticker": "PROUD",
     "Stage": "Warning",
     "Price": 1.06,
-    "Chg30D": -1.85,
+    "Chg30D": -2.75,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4745,8 +4736,8 @@
   {
     "Ticker": "PRTR",
     "Stage": "S.Bull",
-    "Price": 3.42,
-    "Chg30D": 4.91,
+    "Price": 3.4,
+    "Chg30D": 3.66,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4755,7 +4746,7 @@
     "Ticker": "PSGC",
     "Stage": "Bear",
     "Price": 4.18,
-    "Chg30D": -12.55,
+    "Chg30D": -12.92,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4771,36 +4762,36 @@
   },
   {
     "Ticker": "PSL",
-    "Stage": "Bull",
-    "Price": 8.86,
-    "Chg30D": 5.49,
+    "Stage": "Warning",
+    "Price": 8.8,
+    "Chg30D": 4.16,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "PSP",
     "Stage": "Warning",
-    "Price": 6.5,
-    "Chg30D": -7.14,
+    "Price": 6.54,
+    "Chg30D": -8.53,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "PT",
-    "Stage": "Bear",
-    "Price": 10.75,
-    "Chg30D": -6.52,
+    "Stage": "Recovery",
+    "Price": 10.95,
+    "Chg30D": -3.95,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "PTC",
     "Stage": "Recovery",
-    "Price": 0.57,
-    "Chg30D": 5.56,
+    "Price": 0.56,
+    "Chg30D": 3.7,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4808,8 +4799,8 @@
   {
     "Ticker": "PTG",
     "Stage": "Bear",
-    "Price": 6.9,
-    "Chg30D": -4.83,
+    "Price": 6.92,
+    "Chg30D": -5.21,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4818,7 +4809,7 @@
     "Ticker": "PTL",
     "Stage": "S.Bull",
     "Price": 13.9,
-    "Chg30D": 6.32,
+    "Chg30D": 3.98,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4826,8 +4817,8 @@
   {
     "Ticker": "PTT",
     "Stage": "Warning",
-    "Price": 38.2,
-    "Chg30D": -0.13,
+    "Price": 38.0,
+    "Chg30D": -1.3,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4836,7 +4827,7 @@
     "Ticker": "PTTEP",
     "Stage": "Warning",
     "Price": 142.0,
-    "Chg30D": -0.35,
+    "Chg30D": -0.7,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4845,7 +4836,7 @@
     "Ticker": "PTTGC",
     "Stage": "Distribution",
     "Price": 37.0,
-    "Chg30D": -7.5,
+    "Chg30D": -8.64,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4853,8 +4844,8 @@
   {
     "Ticker": "PYLON",
     "Stage": "S.Bull",
-    "Price": 3.74,
-    "Chg30D": 3.89,
+    "Price": 3.76,
+    "Chg30D": 3.87,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4862,8 +4853,8 @@
   {
     "Ticker": "Q-CON",
     "Stage": "Bear",
-    "Price": 5.56,
-    "Chg30D": -5.76,
+    "Price": 5.62,
+    "Chg30D": -4.75,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4871,8 +4862,8 @@
   {
     "Ticker": "QDC",
     "Stage": "Bear",
-    "Price": 0.06,
-    "Chg30D": 0.0,
+    "Price": 0.05,
+    "Chg30D": -16.67,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4881,7 +4872,7 @@
     "Ticker": "QH",
     "Stage": "Distribution",
     "Price": 1.32,
-    "Chg30D": -2.94,
+    "Chg30D": -5.04,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4899,7 +4890,7 @@
     "Ticker": "QTC",
     "Stage": "Warning",
     "Price": 4.74,
-    "Chg30D": -6.14,
+    "Chg30D": -5.2,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4908,7 +4899,7 @@
     "Ticker": "QTCG",
     "Stage": "Bear",
     "Price": 0.14,
-    "Chg30D": 7.69,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4916,8 +4907,8 @@
   {
     "Ticker": "QUICK",
     "Stage": "IPO",
-    "Price": 4.82,
-    "Chg30D": -4.55,
+    "Price": 4.7,
+    "Chg30D": -6.0,
     "Stage_Confirmed": "IPO",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4925,8 +4916,8 @@
   {
     "Ticker": "RABBIT",
     "Stage": "Bear",
-    "Price": 0.27,
-    "Chg30D": -6.9,
+    "Price": 0.28,
+    "Chg30D": -3.45,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4944,34 +4935,34 @@
     "Ticker": "RATCH",
     "Stage": "Warning",
     "Price": 34.3,
-    "Chg30D": -5.38,
+    "Chg30D": -6.03,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "RBF",
-    "Stage": "S.Bull",
-    "Price": 5.02,
-    "Chg30D": 5.02,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Bull",
+    "Price": 4.94,
+    "Chg30D": 5.11,
+    "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "RCL",
     "Stage": "Bull",
-    "Price": 40.8,
-    "Chg30D": -2.75,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Price": 40.7,
+    "Chg30D": 1.81,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "READY",
     "Stage": "Bear",
-    "Price": 2.58,
-    "Chg30D": -11.03,
+    "Price": 2.54,
+    "Chg30D": -13.01,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -4988,8 +4979,8 @@
   {
     "Ticker": "RJH",
     "Stage": "S.Bull",
-    "Price": 18.85,
-    "Chg30D": 18.36,
+    "Price": 18.75,
+    "Chg30D": 18.46,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5006,8 +4997,8 @@
   {
     "Ticker": "ROCK",
     "Stage": "Distribution",
-    "Price": 10.3,
-    "Chg30D": -6.36,
+    "Price": 10.25,
+    "Chg30D": -2.38,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5015,8 +5006,8 @@
   {
     "Ticker": "ROCTEC",
     "Stage": "Bear",
-    "Price": 0.53,
-    "Chg30D": -11.67,
+    "Price": 0.54,
+    "Chg30D": -10.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5033,8 +5024,8 @@
   {
     "Ticker": "ROJNA",
     "Stage": "Warning",
-    "Price": 5.6,
-    "Chg30D": -0.88,
+    "Price": 5.58,
+    "Chg30D": -0.36,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5042,17 +5033,17 @@
   {
     "Ticker": "RP",
     "Stage": "Recovery",
-    "Price": 0.6,
-    "Chg30D": -3.23,
+    "Price": 0.59,
+    "Chg30D": -6.35,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "RPC",
     "Stage": "Warning",
     "Price": 0.39,
-    "Chg30D": -9.3,
+    "Chg30D": -7.14,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5060,8 +5051,8 @@
   {
     "Ticker": "RPH",
     "Stage": "Bear",
-    "Price": 4.74,
-    "Chg30D": -2.07,
+    "Price": 4.76,
+    "Chg30D": -1.65,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5078,8 +5069,8 @@
   {
     "Ticker": "RSP",
     "Stage": "Distribution",
-    "Price": 1.02,
-    "Chg30D": -12.82,
+    "Price": 1.01,
+    "Chg30D": -11.4,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5095,10 +5086,10 @@
   },
   {
     "Ticker": "RWI",
-    "Stage": "S.Bull",
-    "Price": 0.56,
-    "Chg30D": 16.67,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Bull",
+    "Price": 0.54,
+    "Chg30D": 14.89,
+    "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -5114,8 +5105,8 @@
   {
     "Ticker": "S&J",
     "Stage": "Bear",
-    "Price": 28.0,
-    "Chg30D": 0.0,
+    "Price": 29.0,
+    "Chg30D": 3.57,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5124,25 +5115,25 @@
     "Ticker": "S11",
     "Stage": "Bull",
     "Price": 4.5,
-    "Chg30D": 5.38,
+    "Chg30D": 5.86,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SA",
-    "Stage": "Bear",
-    "Price": 6.4,
-    "Chg30D": -7.25,
+    "Stage": "Recovery",
+    "Price": 6.8,
+    "Chg30D": -1.45,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "SAAM",
     "Stage": "Recovery",
-    "Price": 4.64,
-    "Chg30D": -0.43,
+    "Price": 4.62,
+    "Chg30D": -1.28,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5150,8 +5141,8 @@
   {
     "Ticker": "SABINA",
     "Stage": "S.Bull",
-    "Price": 15.6,
-    "Chg30D": 1.3,
+    "Price": 15.7,
+    "Chg30D": 1.95,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5168,8 +5159,8 @@
   {
     "Ticker": "SAFE",
     "Stage": "Bear",
-    "Price": 4.44,
-    "Chg30D": -7.11,
+    "Price": 4.38,
+    "Chg30D": -8.37,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5177,8 +5168,8 @@
   {
     "Ticker": "SAK",
     "Stage": "Bear",
-    "Price": 3.06,
-    "Chg30D": -1.29,
+    "Price": 3.08,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5187,16 +5178,16 @@
     "Ticker": "SALEE",
     "Stage": "Bull",
     "Price": 0.52,
-    "Chg30D": 4.0,
+    "Chg30D": 6.12,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "SAMART",
     "Stage": "Bear",
-    "Price": 5.28,
-    "Chg30D": -3.12,
+    "Price": 5.3,
+    "Chg30D": -2.75,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5204,8 +5195,8 @@
   {
     "Ticker": "SAMCO",
     "Stage": "Bear",
-    "Price": 0.64,
-    "Chg30D": -3.03,
+    "Price": 0.66,
+    "Chg30D": -1.49,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5214,7 +5205,7 @@
     "Ticker": "SAMTEL",
     "Stage": "Bear",
     "Price": 3.06,
-    "Chg30D": 0.66,
+    "Chg30D": 1.32,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5222,8 +5213,8 @@
   {
     "Ticker": "SANKO",
     "Stage": "Bear",
-    "Price": 1.01,
-    "Chg30D": -0.98,
+    "Price": 1.02,
+    "Chg30D": 2.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5231,8 +5222,8 @@
   {
     "Ticker": "SAPPE",
     "Stage": "Accumulation",
-    "Price": 32.7,
-    "Chg30D": 9.0,
+    "Price": 33.9,
+    "Chg30D": 11.15,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5240,26 +5231,26 @@
   {
     "Ticker": "SAT",
     "Stage": "S.Bull",
-    "Price": 17.7,
-    "Chg30D": 11.32,
+    "Price": 17.95,
+    "Chg30D": 12.89,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SAUCE",
-    "Stage": "Warning",
-    "Price": 40.9,
-    "Chg30D": 1.61,
+    "Stage": "S.Bull",
+    "Price": 41.0,
+    "Chg30D": 1.86,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "S.Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "SAV",
     "Stage": "S.Bull",
-    "Price": 11.8,
-    "Chg30D": 8.26,
+    "Price": 11.95,
+    "Chg30D": 9.63,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5267,8 +5258,8 @@
   {
     "Ticker": "SAWAD",
     "Stage": "Bear",
-    "Price": 20.75,
-    "Chg30D": -9.78,
+    "Price": 20.65,
+    "Chg30D": -8.63,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5284,18 +5275,18 @@
   },
   {
     "Ticker": "SC",
-    "Stage": "Distribution",
-    "Price": 1.86,
-    "Chg30D": 0.0,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 1.87,
+    "Chg30D": 0.54,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SCAP",
     "Stage": "Distribution",
-    "Price": 1.44,
-    "Chg30D": -18.64,
+    "Price": 1.42,
+    "Chg30D": -17.44,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5303,8 +5294,8 @@
   {
     "Ticker": "SCB",
     "Stage": "S.Bull",
-    "Price": 153.5,
-    "Chg30D": 3.02,
+    "Price": 156.0,
+    "Chg30D": 4.0,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5313,7 +5304,7 @@
     "Ticker": "SCC",
     "Stage": "Distribution",
     "Price": 234.0,
-    "Chg30D": -0.43,
+    "Chg30D": -1.27,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5321,8 +5312,8 @@
   {
     "Ticker": "SCCC",
     "Stage": "S.Bull",
-    "Price": 154.0,
-    "Chg30D": 2.33,
+    "Price": 154.5,
+    "Chg30D": 1.98,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5331,7 +5322,7 @@
     "Ticker": "SCG",
     "Stage": "Bear",
     "Price": 2.38,
-    "Chg30D": 0.0,
+    "Chg30D": -1.65,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5340,7 +5331,7 @@
     "Ticker": "SCGD",
     "Stage": "S.Bull",
     "Price": 7.0,
-    "Chg30D": 21.74,
+    "Chg30D": 18.64,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5349,7 +5340,7 @@
     "Ticker": "SCGP",
     "Stage": "Distribution",
     "Price": 23.65,
-    "Chg30D": -10.75,
+    "Chg30D": -9.04,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5357,8 +5348,8 @@
   {
     "Ticker": "SCI",
     "Stage": "Bear",
-    "Price": 0.68,
-    "Chg30D": -15.0,
+    "Price": 0.7,
+    "Chg30D": -6.67,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5366,8 +5357,8 @@
   {
     "Ticker": "SCL",
     "Stage": "Warning",
-    "Price": 1.55,
-    "Chg30D": -1.27,
+    "Price": 1.56,
+    "Chg30D": -1.89,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5379,7 +5370,7 @@
     "Chg30D": 8.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "SCN",
@@ -5412,25 +5403,25 @@
     "Ticker": "SE",
     "Stage": "Bear",
     "Price": 0.41,
-    "Chg30D": -4.65,
+    "Chg30D": -2.38,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SE-ED",
-    "Stage": "Bear",
-    "Price": 1.29,
-    "Chg30D": -0.77,
+    "Stage": "Recovery",
+    "Price": 1.33,
+    "Chg30D": 2.31,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "SEAFCO",
     "Stage": "Distribution",
     "Price": 2.5,
-    "Chg30D": -13.19,
+    "Chg30D": -11.35,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5438,8 +5429,8 @@
   {
     "Ticker": "SEAOIL",
     "Stage": "Warning",
-    "Price": 3.34,
-    "Chg30D": 2.42,
+    "Price": 3.32,
+    "Chg30D": 1.2,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5447,8 +5438,8 @@
   {
     "Ticker": "SECURE",
     "Stage": "S.Bull",
-    "Price": 13.95,
-    "Chg30D": 11.6,
+    "Price": 13.9,
+    "Chg30D": 10.32,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5456,8 +5447,8 @@
   {
     "Ticker": "SEI",
     "Stage": "Bear",
-    "Price": 1.65,
-    "Chg30D": -8.33,
+    "Price": 1.62,
+    "Chg30D": -7.95,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5465,8 +5456,8 @@
   {
     "Ticker": "SELIC",
     "Stage": "Warning",
-    "Price": 3.06,
-    "Chg30D": -2.55,
+    "Price": 3.04,
+    "Chg30D": -1.94,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5475,25 +5466,25 @@
     "Ticker": "SENA",
     "Stage": "Bear",
     "Price": 1.26,
-    "Chg30D": -18.18,
+    "Chg30D": -17.65,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SENX",
-    "Stage": "Bear",
-    "Price": 0.21,
-    "Chg30D": -4.55,
+    "Stage": "Recovery",
+    "Price": 0.22,
+    "Chg30D": -4.35,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "SFLEX",
     "Stage": "Warning",
     "Price": 2.98,
-    "Chg30D": -2.61,
+    "Chg30D": -3.25,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5502,7 +5493,7 @@
     "Ticker": "SFT",
     "Stage": "Bear",
     "Price": 1.46,
-    "Chg30D": -3.95,
+    "Chg30D": -3.31,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5511,25 +5502,25 @@
     "Ticker": "SGC",
     "Stage": "Warning",
     "Price": 1.62,
-    "Chg30D": -15.18,
+    "Chg30D": -16.06,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SGF",
-    "Stage": "Accumulation",
-    "Price": 0.16,
-    "Chg30D": 6.67,
+    "Stage": "Recovery",
+    "Price": 0.15,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 2
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "SGP",
     "Stage": "Distribution",
     "Price": 7.92,
-    "Chg30D": -4.58,
+    "Chg30D": -2.22,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5537,8 +5528,8 @@
   {
     "Ticker": "SHANG",
     "Stage": "Bear",
-    "Price": 40.6,
-    "Chg30D": -1.58,
+    "Price": 41.0,
+    "Chg30D": -0.61,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5546,7 +5537,7 @@
   {
     "Ticker": "SHR",
     "Stage": "Bear",
-    "Price": 1.39,
+    "Price": 1.4,
     "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
@@ -5556,7 +5547,7 @@
     "Ticker": "SIAM",
     "Stage": "Distribution",
     "Price": 0.79,
-    "Chg30D": -4.82,
+    "Chg30D": -3.66,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5565,7 +5556,7 @@
     "Ticker": "SICT",
     "Stage": "Warning",
     "Price": 2.9,
-    "Chg30D": 5.07,
+    "Chg30D": 6.62,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5573,8 +5564,8 @@
   {
     "Ticker": "SIMAT",
     "Stage": "S.Bull",
-    "Price": 1.59,
-    "Chg30D": 43.24,
+    "Price": 1.57,
+    "Chg30D": 42.73,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5582,8 +5573,8 @@
   {
     "Ticker": "SINGER",
     "Stage": "Warning",
-    "Price": 10.2,
-    "Chg30D": -22.73,
+    "Price": 10.05,
+    "Chg30D": -25.56,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5600,8 +5591,8 @@
   {
     "Ticker": "SIRI",
     "Stage": "S.Bull",
-    "Price": 1.43,
-    "Chg30D": 1.42,
+    "Price": 1.44,
+    "Chg30D": 1.41,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5609,17 +5600,17 @@
   {
     "Ticker": "SIRIPRT",
     "Stage": "Recovery",
-    "Price": 5.2,
-    "Chg30D": 7.72,
+    "Price": 5.4,
+    "Chg30D": 11.86,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "SIS",
     "Stage": "Distribution",
-    "Price": 22.45,
-    "Chg30D": -2.39,
+    "Price": 22.2,
+    "Chg30D": -1.77,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5628,7 +5619,7 @@
     "Ticker": "SISB",
     "Stage": "Bear",
     "Price": 8.2,
-    "Chg30D": -6.82,
+    "Chg30D": -7.87,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5636,18 +5627,18 @@
   {
     "Ticker": "SITHAI",
     "Stage": "Bear",
-    "Price": 1.02,
-    "Chg30D": -4.67,
+    "Price": 1.04,
+    "Chg30D": -2.8,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SJWD",
-    "Stage": "S.Bull",
-    "Price": 11.2,
-    "Chg30D": 2.75,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Bull",
+    "Price": 11.1,
+    "Chg30D": 2.78,
+    "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -5662,18 +5653,18 @@
   },
   {
     "Ticker": "SKE",
-    "Stage": "Distribution",
-    "Price": 0.18,
-    "Chg30D": -5.26,
+    "Stage": "Bull",
+    "Price": 0.19,
+    "Chg30D": 5.56,
     "Stage_Confirmed": "Distribution",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "SKIN",
     "Stage": "Bear",
-    "Price": 0.53,
-    "Chg30D": -32.05,
+    "Price": 0.52,
+    "Chg30D": -33.33,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5682,43 +5673,43 @@
     "Ticker": "SKN",
     "Stage": "Recovery",
     "Price": 5.0,
-    "Chg30D": 10.2,
+    "Chg30D": 12.09,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SKR",
-    "Stage": "Warning",
-    "Price": 8.0,
-    "Chg30D": 1.91,
+    "Stage": "Bull",
+    "Price": 8.02,
+    "Chg30D": 0.25,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "SKY",
     "Stage": "Bear",
-    "Price": 13.75,
-    "Chg30D": -14.06,
+    "Price": 13.85,
+    "Chg30D": -12.89,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SLP",
-    "Stage": "Recovery",
-    "Price": 0.44,
-    "Chg30D": 7.32,
+    "Stage": "Bear",
+    "Price": 0.43,
+    "Chg30D": 4.88,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "SMART",
     "Stage": "Bear",
-    "Price": 0.54,
-    "Chg30D": -5.26,
+    "Price": 0.55,
+    "Chg30D": -3.51,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5726,26 +5717,26 @@
   {
     "Ticker": "SMD100",
     "Stage": "Recovery",
-    "Price": 1.57,
-    "Chg30D": 3.29,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 2
+    "Price": 1.58,
+    "Chg30D": 1.28,
+    "Stage_Confirmed": "Recovery",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "SMIT",
     "Stage": "Bull",
-    "Price": 3.52,
-    "Chg30D": -1.12,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Price": 3.54,
+    "Chg30D": 1.14,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "SMO",
     "Stage": "Bear",
     "Price": 2.54,
-    "Chg30D": -1.55,
+    "Chg30D": 0.79,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5754,7 +5745,7 @@
     "Ticker": "SMPC",
     "Stage": "S.Bull",
     "Price": 9.9,
-    "Chg30D": 4.76,
+    "Chg30D": 3.12,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5762,8 +5753,8 @@
   {
     "Ticker": "SMT",
     "Stage": "Warning",
-    "Price": 5.6,
-    "Chg30D": -15.15,
+    "Price": 5.58,
+    "Chg30D": -7.77,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5772,7 +5763,7 @@
     "Ticker": "SNC",
     "Stage": "S.Bull",
     "Price": 7.84,
-    "Chg30D": 17.01,
+    "Chg30D": 8.14,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5780,8 +5771,8 @@
   {
     "Ticker": "SNNP",
     "Stage": "Bear",
-    "Price": 6.32,
-    "Chg30D": -2.77,
+    "Price": 6.34,
+    "Chg30D": -2.46,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5790,7 +5781,7 @@
     "Ticker": "SNP",
     "Stage": "Bear",
     "Price": 8.06,
-    "Chg30D": -0.49,
+    "Chg30D": -1.71,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5798,8 +5789,8 @@
   {
     "Ticker": "SNPS",
     "Stage": "Bear",
-    "Price": 4.14,
-    "Chg30D": -5.48,
+    "Price": 4.22,
+    "Chg30D": -3.21,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5816,8 +5807,8 @@
   {
     "Ticker": "SOLAR",
     "Stage": "S.Bull",
-    "Price": 0.35,
-    "Chg30D": 34.62,
+    "Price": 0.39,
+    "Chg30D": 50.0,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5826,7 +5817,7 @@
     "Ticker": "SONIC",
     "Stage": "Bear",
     "Price": 1.46,
-    "Chg30D": 0.0,
+    "Chg30D": -0.68,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5844,7 +5835,7 @@
     "Ticker": "SPA",
     "Stage": "Bear",
     "Price": 2.8,
-    "Chg30D": 0.72,
+    "Chg30D": 2.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5852,8 +5843,8 @@
   {
     "Ticker": "SPACK",
     "Stage": "Bear",
-    "Price": 1.16,
-    "Chg30D": -15.94,
+    "Price": 1.17,
+    "Chg30D": -16.43,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5869,36 +5860,36 @@
   },
   {
     "Ticker": "SPC",
-    "Stage": "Bull",
-    "Price": 56.25,
+    "Stage": "S.Bull",
+    "Price": 56.5,
     "Chg30D": 1.88,
-    "Stage_Confirmed": "Bull",
+    "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SPCG",
     "Stage": "Distribution",
-    "Price": 9.32,
-    "Chg30D": -11.24,
+    "Price": 9.5,
+    "Chg30D": -9.52,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SPG",
-    "Stage": "S.Bull",
-    "Price": 12.65,
-    "Chg30D": 7.2,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Warning",
+    "Price": 12.1,
+    "Chg30D": 3.42,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SPI",
     "Stage": "Warning",
-    "Price": 34.4,
-    "Chg30D": 0.0,
+    "Price": 34.3,
+    "Chg30D": -1.01,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5906,8 +5897,8 @@
   {
     "Ticker": "SPRC",
     "Stage": "Warning",
-    "Price": 12.5,
-    "Chg30D": -6.02,
+    "Price": 12.45,
+    "Chg30D": -5.68,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5916,7 +5907,7 @@
     "Ticker": "SPREME",
     "Stage": "Bear",
     "Price": 1.39,
-    "Chg30D": -3.47,
+    "Chg30D": -5.44,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5924,8 +5915,8 @@
   {
     "Ticker": "SPRIME",
     "Stage": "S.Bull",
-    "Price": 4.06,
-    "Chg30D": 4.06,
+    "Price": 4.04,
+    "Chg30D": 2.53,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5942,8 +5933,8 @@
   {
     "Ticker": "SPVI",
     "Stage": "Distribution",
-    "Price": 3.14,
-    "Chg30D": -11.8,
+    "Price": 3.18,
+    "Chg30D": -10.67,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5960,8 +5951,8 @@
   {
     "Ticker": "SR",
     "Stage": "Distribution",
-    "Price": 0.35,
-    "Chg30D": -20.45,
+    "Price": 0.37,
+    "Chg30D": -13.95,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5969,8 +5960,8 @@
   {
     "Ticker": "SRICHA",
     "Stage": "S.Bull",
-    "Price": 18.15,
-    "Chg30D": 9.25,
+    "Price": 18.2,
+    "Chg30D": 10.81,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -5978,26 +5969,26 @@
   {
     "Ticker": "SRS",
     "Stage": "Bear",
-    "Price": 2.06,
-    "Chg30D": -14.17,
+    "Price": 1.8,
+    "Chg30D": -26.83,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SSF",
-    "Stage": "Distribution",
-    "Price": 5.0,
-    "Chg30D": 0.0,
+    "Stage": "Bull",
+    "Price": 5.04,
+    "Chg30D": 0.8,
     "Stage_Confirmed": "Distribution",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "SSP",
     "Stage": "Warning",
-    "Price": 6.84,
-    "Chg30D": -4.34,
+    "Price": 6.8,
+    "Chg30D": -5.56,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6007,15 +5998,15 @@
     "Stage": "S.Bull",
     "Price": 2.3,
     "Chg30D": 0.88,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 2
+    "Stage_Confirmed": "S.Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "SST",
     "Stage": "Bear",
-    "Price": 0.94,
-    "Chg30D": -9.62,
+    "Price": 0.98,
+    "Chg30D": -5.77,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6023,26 +6014,26 @@
   {
     "Ticker": "SSTRT",
     "Stage": "Warning",
-    "Price": 4.5,
-    "Chg30D": -2.17,
+    "Price": 4.52,
+    "Chg30D": -1.31,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "STA",
-    "Stage": "Distribution",
-    "Price": 18.25,
-    "Chg30D": -7.36,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 18.55,
+    "Chg30D": -4.38,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "STANLY",
     "Stage": "S.Bull",
-    "Price": 236.0,
-    "Chg30D": 2.13,
+    "Price": 237.0,
+    "Chg30D": 1.72,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6051,17 +6042,17 @@
     "Ticker": "STARM",
     "Stage": "S.Bull",
     "Price": 0.95,
-    "Chg30D": 12.68,
+    "Chg30D": 10.15,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "STC",
-    "Stage": "S.Bull",
-    "Price": 0.73,
-    "Chg30D": -1.35,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Warning",
+    "Price": 0.72,
+    "Chg30D": -2.7,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -6069,16 +6060,16 @@
     "Ticker": "STECH",
     "Stage": "Bull",
     "Price": 1.64,
-    "Chg30D": 1.86,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Chg30D": 2.5,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "STECON",
     "Stage": "Warning",
-    "Price": 15.5,
-    "Chg30D": -13.89,
+    "Price": 15.4,
+    "Chg30D": -10.47,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6086,8 +6077,8 @@
   {
     "Ticker": "STELLA",
     "Stage": "Bear",
-    "Price": 0.2,
-    "Chg30D": -20.0,
+    "Price": 0.21,
+    "Chg30D": -12.5,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6095,8 +6086,8 @@
   {
     "Ticker": "STGT",
     "Stage": "Bear",
-    "Price": 8.64,
-    "Chg30D": -5.57,
+    "Price": 8.68,
+    "Chg30D": -5.65,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6105,25 +6096,25 @@
     "Ticker": "STI",
     "Stage": "Bear",
     "Price": 1.12,
-    "Chg30D": -26.8,
+    "Chg30D": -26.32,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "STOWER",
-    "Stage": "Warning",
-    "Price": 0.04,
-    "Chg30D": 0.0,
+    "Stage": "S.Bull",
+    "Price": 0.05,
+    "Chg30D": 66.67,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "S.Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "STP",
     "Stage": "S.Bull",
-    "Price": 11.8,
-    "Chg30D": 3.51,
+    "Price": 11.75,
+    "Chg30D": 3.07,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6132,7 +6123,7 @@
     "Ticker": "STPI",
     "Stage": "Bear",
     "Price": 4.28,
-    "Chg30D": -24.91,
+    "Chg30D": -18.48,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6141,7 +6132,7 @@
     "Ticker": "STX",
     "Stage": "Bear",
     "Price": 0.6,
-    "Chg30D": -14.29,
+    "Chg30D": -13.04,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6149,8 +6140,8 @@
   {
     "Ticker": "SUC",
     "Stage": "Bear",
-    "Price": 26.8,
-    "Chg30D": -0.74,
+    "Price": 26.7,
+    "Chg30D": -1.11,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6158,26 +6149,26 @@
   {
     "Ticker": "SUN",
     "Stage": "Recovery",
-    "Price": 2.1,
-    "Chg30D": 2.94,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 2
-  },
-  {
-    "Ticker": "SUPER",
-    "Stage": "Bear",
-    "Price": 0.11,
-    "Chg30D": -8.33,
-    "Stage_Confirmed": "Bear",
+    "Price": 2.12,
+    "Chg30D": 2.91,
+    "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
+    "Ticker": "SUPER",
+    "Stage": "Recovery",
+    "Price": 0.12,
+    "Chg30D": 0.0,
+    "Stage_Confirmed": "Bear",
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
+  },
+  {
     "Ticker": "SUSCO",
     "Stage": "Warning",
-    "Price": 2.28,
-    "Chg30D": -0.87,
+    "Price": 2.3,
+    "Chg30D": 0.88,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6194,19 +6185,19 @@
   {
     "Ticker": "SVOA",
     "Stage": "Bear",
-    "Price": 1.6,
-    "Chg30D": -18.37,
+    "Price": 1.59,
+    "Chg30D": -19.29,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "SVR",
-    "Stage": "Accumulation",
-    "Price": 0.34,
-    "Chg30D": 9.68,
+    "Stage": "Recovery",
+    "Price": 0.31,
+    "Chg30D": -3.12,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Accumulation",
+    "Stage_Pending": "Recovery",
     "Stage_Pending_Days": 1
   },
   {
@@ -6230,8 +6221,8 @@
   {
     "Ticker": "SYMC",
     "Stage": "Warning",
-    "Price": 5.82,
-    "Chg30D": -8.35,
+    "Price": 5.8,
+    "Chg30D": -7.2,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6239,8 +6230,8 @@
   {
     "Ticker": "SYNEX",
     "Stage": "Bear",
-    "Price": 8.8,
-    "Chg30D": -3.3,
+    "Price": 8.78,
+    "Chg30D": -3.52,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6248,8 +6239,8 @@
   {
     "Ticker": "SYNTEC",
     "Stage": "Warning",
-    "Price": 1.76,
-    "Chg30D": 2.33,
+    "Price": 1.74,
+    "Chg30D": -0.57,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6257,8 +6248,8 @@
   {
     "Ticker": "TACC",
     "Stage": "Warning",
-    "Price": 5.98,
-    "Chg30D": -3.49,
+    "Price": 5.9,
+    "Chg30D": -4.78,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6275,8 +6266,8 @@
   {
     "Ticker": "TAKUNI",
     "Stage": "Bear",
-    "Price": 0.36,
-    "Chg30D": -10.0,
+    "Price": 0.37,
+    "Chg30D": -5.13,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6301,18 +6292,18 @@
   },
   {
     "Ticker": "TATG",
-    "Stage": "S.Bull",
-    "Price": 1.0,
-    "Chg30D": 3.09,
+    "Stage": "Warning",
+    "Price": 0.99,
+    "Chg30D": 2.06,
     "Stage_Confirmed": "Warning",
-    "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 2
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "TBN",
     "Stage": "Bear",
     "Price": 3.18,
-    "Chg30D": -7.56,
+    "Chg30D": -8.62,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6329,8 +6320,8 @@
   {
     "Ticker": "TC",
     "Stage": "S.Bull",
-    "Price": 8.46,
-    "Chg30D": -0.47,
+    "Price": 8.5,
+    "Chg30D": -3.95,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6339,7 +6330,7 @@
     "Ticker": "TCAP",
     "Stage": "S.Bull",
     "Price": 81.25,
-    "Chg30D": 6.91,
+    "Chg30D": 7.62,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6347,8 +6338,8 @@
   {
     "Ticker": "TCC",
     "Stage": "Bear",
-    "Price": 0.25,
-    "Chg30D": -7.41,
+    "Price": 0.26,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6364,27 +6355,27 @@
   },
   {
     "Ticker": "TCMC",
-    "Stage": "Bear",
-    "Price": 0.21,
-    "Chg30D": -22.22,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
-  },
-  {
-    "Ticker": "TCOAT",
     "Stage": "Recovery",
-    "Price": 25.0,
-    "Chg30D": -0.99,
+    "Price": 0.24,
+    "Chg30D": -11.11,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
     "Stage_Pending_Days": 1
   },
   {
+    "Ticker": "TCOAT",
+    "Stage": "Recovery",
+    "Price": 25.0,
+    "Chg30D": 0.0,
+    "Stage_Confirmed": "Bear",
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 2
+  },
+  {
     "Ticker": "TEAM",
     "Stage": "Warning",
-    "Price": 4.6,
-    "Chg30D": -7.63,
+    "Price": 4.64,
+    "Chg30D": -6.83,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6393,7 +6384,7 @@
     "Ticker": "TEAMG",
     "Stage": "Bear",
     "Price": 2.68,
-    "Chg30D": -2.9,
+    "Chg30D": -2.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6401,8 +6392,8 @@
   {
     "Ticker": "TEGH",
     "Stage": "Bull",
-    "Price": 3.16,
-    "Chg30D": 1.94,
+    "Price": 3.18,
+    "Chg30D": 1.92,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6410,8 +6401,8 @@
   {
     "Ticker": "TEKA",
     "Stage": "Bear",
-    "Price": 1.66,
-    "Chg30D": -2.92,
+    "Price": 1.7,
+    "Chg30D": 1.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6419,8 +6410,8 @@
   {
     "Ticker": "TERA",
     "Stage": "Distribution",
-    "Price": 1.18,
-    "Chg30D": -18.62,
+    "Price": 1.19,
+    "Chg30D": -19.59,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6428,26 +6419,26 @@
   {
     "Ticker": "TFG",
     "Stage": "S.Bull",
-    "Price": 9.76,
-    "Chg30D": 3.34,
+    "Price": 9.8,
+    "Chg30D": 5.42,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TFI",
-    "Stage": "Accumulation",
-    "Price": 0.05,
+    "Stage": "Bear",
+    "Price": 0.04,
     "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "TFM",
     "Stage": "Bull",
-    "Price": 6.1,
-    "Chg30D": 0.83,
+    "Price": 6.2,
+    "Chg30D": 2.48,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6456,7 +6447,7 @@
     "Ticker": "TFMAMA",
     "Stage": "Bear",
     "Price": 178.0,
-    "Chg30D": -1.39,
+    "Chg30D": -1.66,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6465,7 +6456,7 @@
     "Ticker": "TGE",
     "Stage": "Bear",
     "Price": 0.79,
-    "Chg30D": -15.05,
+    "Chg30D": -14.13,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6491,8 +6482,8 @@
   {
     "Ticker": "TH",
     "Stage": "Bear",
-    "Price": 0.36,
-    "Chg30D": -14.29,
+    "Price": 0.37,
+    "Chg30D": -9.76,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6500,8 +6491,8 @@
   {
     "Ticker": "THAI",
     "Stage": "Bear",
-    "Price": 4.9,
-    "Chg30D": -4.85,
+    "Price": 4.96,
+    "Chg30D": -3.69,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6510,7 +6501,7 @@
     "Ticker": "THANA",
     "Stage": "S.Bull",
     "Price": 1.62,
-    "Chg30D": 3.18,
+    "Chg30D": 3.85,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6519,7 +6510,7 @@
     "Ticker": "THANI",
     "Stage": "Warning",
     "Price": 2.0,
-    "Chg30D": -11.5,
+    "Chg30D": -13.79,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6527,8 +6518,8 @@
   {
     "Ticker": "THE",
     "Stage": "Bear",
-    "Price": 0.78,
-    "Chg30D": 2.63,
+    "Price": 0.75,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6537,7 +6528,7 @@
     "Ticker": "THG",
     "Stage": "Accumulation",
     "Price": 7.98,
-    "Chg30D": 16.5,
+    "Chg30D": 18.22,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6545,8 +6536,8 @@
   {
     "Ticker": "THIP",
     "Stage": "S.Bull",
-    "Price": 23.15,
-    "Chg30D": 4.28,
+    "Price": 23.2,
+    "Chg30D": 3.11,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6572,8 +6563,8 @@
   {
     "Ticker": "THREH",
     "Stage": "Accumulation",
-    "Price": 0.46,
-    "Chg30D": 6.98,
+    "Price": 0.45,
+    "Chg30D": 9.76,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6582,7 +6573,7 @@
     "Ticker": "THREL",
     "Stage": "Warning",
     "Price": 1.18,
-    "Chg30D": -0.84,
+    "Chg30D": -1.67,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6591,19 +6582,19 @@
     "Ticker": "TIDLOR",
     "Stage": "Bear",
     "Price": 15.75,
-    "Chg30D": -6.8,
+    "Chg30D": -4.55,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TIGER",
-    "Stage": "Distribution",
-    "Price": 0.4,
-    "Chg30D": -18.37,
+    "Stage": "Bull",
+    "Price": 0.42,
+    "Chg30D": -10.64,
     "Stage_Confirmed": "Distribution",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "TIPAK",
@@ -6618,7 +6609,7 @@
     "Ticker": "TIPCO",
     "Stage": "Bear",
     "Price": 6.42,
-    "Chg30D": -1.98,
+    "Chg30D": -1.24,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6626,8 +6617,8 @@
   {
     "Ticker": "TIPH",
     "Stage": "S.Bull",
-    "Price": 24.75,
-    "Chg30D": 2.7,
+    "Price": 24.6,
+    "Chg30D": 2.07,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6636,7 +6627,7 @@
     "Ticker": "TISCO",
     "Stage": "Warning",
     "Price": 125.0,
-    "Chg30D": 1.21,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6644,8 +6635,8 @@
   {
     "Ticker": "TITLE",
     "Stage": "Warning",
-    "Price": 8.0,
-    "Chg30D": 3.9,
+    "Price": 8.04,
+    "Chg30D": 5.1,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6654,7 +6645,7 @@
     "Ticker": "TK",
     "Stage": "Bear",
     "Price": 4.06,
-    "Chg30D": -6.88,
+    "Chg30D": -4.69,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6663,7 +6654,7 @@
     "Ticker": "TKC",
     "Stage": "Bear",
     "Price": 7.96,
-    "Chg30D": -0.5,
+    "Chg30D": -1.12,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6671,8 +6662,8 @@
   {
     "Ticker": "TKN",
     "Stage": "Bull",
-    "Price": 5.36,
-    "Chg30D": 19.04,
+    "Price": 5.34,
+    "Chg30D": 17.07,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6681,16 +6672,16 @@
     "Ticker": "TKS",
     "Stage": "Bull",
     "Price": 7.88,
-    "Chg30D": 0.38,
-    "Stage_Confirmed": "Warning",
-    "Stage_Pending": "Bull",
-    "Stage_Pending_Days": 2
+    "Chg30D": 2.34,
+    "Stage_Confirmed": "Bull",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "TKT",
     "Stage": "Recovery",
-    "Price": 0.7,
-    "Chg30D": 7.69,
+    "Price": 0.71,
+    "Chg30D": 16.39,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6708,7 +6699,7 @@
     "Ticker": "TLI",
     "Stage": "Distribution",
     "Price": 9.98,
-    "Chg30D": -12.46,
+    "Chg30D": -13.22,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6717,7 +6708,7 @@
     "Ticker": "TM",
     "Stage": "Warning",
     "Price": 1.08,
-    "Chg30D": 6.93,
+    "Chg30D": 8.0,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6727,15 +6718,15 @@
     "Stage": "Recovery",
     "Price": 10.65,
     "Chg30D": 4.41,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 2
+    "Stage_Confirmed": "Recovery",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "TMC",
     "Stage": "Bear",
     "Price": 0.65,
-    "Chg30D": -2.99,
+    "Chg30D": -4.41,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6744,7 +6735,7 @@
     "Ticker": "TMD",
     "Stage": "S.Bull",
     "Price": 27.3,
-    "Chg30D": -0.73,
+    "Chg30D": -1.62,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6752,8 +6743,8 @@
   {
     "Ticker": "TMI",
     "Stage": "Bear",
-    "Price": 0.45,
-    "Chg30D": -8.16,
+    "Price": 0.46,
+    "Chg30D": -4.17,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6770,27 +6761,27 @@
   {
     "Ticker": "TMT",
     "Stage": "Warning",
-    "Price": 4.06,
-    "Chg30D": -7.73,
+    "Price": 4.04,
+    "Chg30D": -7.76,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TMW",
-    "Stage": "Bear",
-    "Price": 54.25,
+    "Stage": "Accumulation",
+    "Price": 54.5,
     "Chg30D": -1.36,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Accumulation",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "TNDT",
-    "Stage": "Bull",
-    "Price": 0.28,
-    "Chg30D": 0.0,
-    "Stage_Confirmed": "Bull",
+    "Stage": "S.Bull",
+    "Price": 0.29,
+    "Chg30D": 7.41,
+    "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -6806,8 +6797,8 @@
   {
     "Ticker": "TNITY",
     "Stage": "Recovery",
-    "Price": 2.34,
-    "Chg30D": 4.46,
+    "Price": 2.3,
+    "Chg30D": 5.5,
     "Stage_Confirmed": "Recovery",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6824,8 +6815,8 @@
   {
     "Ticker": "TNP",
     "Stage": "Bear",
-    "Price": 2.68,
-    "Chg30D": -2.9,
+    "Price": 2.7,
+    "Chg30D": -2.17,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6833,8 +6824,8 @@
   {
     "Ticker": "TNPC",
     "Stage": "Bear",
-    "Price": 0.72,
-    "Chg30D": -19.1,
+    "Price": 0.74,
+    "Chg30D": -15.91,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6843,7 +6834,7 @@
     "Ticker": "TNR",
     "Stage": "S.Bull",
     "Price": 5.9,
-    "Chg30D": 6.11,
+    "Chg30D": 4.32,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6851,8 +6842,8 @@
   {
     "Ticker": "TOA",
     "Stage": "Warning",
-    "Price": 15.1,
-    "Chg30D": -1.31,
+    "Price": 15.0,
+    "Chg30D": -5.06,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6869,29 +6860,29 @@
   {
     "Ticker": "TOP",
     "Stage": "Distribution",
-    "Price": 51.25,
-    "Chg30D": -8.07,
+    "Price": 52.5,
+    "Chg30D": -7.08,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TOPP",
-    "Stage": "Bear",
-    "Price": 115.0,
-    "Chg30D": -10.51,
+    "Stage": "Accumulation",
+    "Price": 133.0,
+    "Chg30D": 3.5,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Accumulation",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "TPA",
-    "Stage": "S.Bull",
-    "Price": 2.78,
-    "Chg30D": 5.3,
+    "Stage": "Bear",
+    "Price": 2.42,
+    "Chg30D": -9.02,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "TPAC",
@@ -6904,10 +6895,10 @@
   },
   {
     "Ticker": "TPBI",
-    "Stage": "Bull",
-    "Price": 3.72,
-    "Chg30D": 3.33,
-    "Stage_Confirmed": "Bull",
+    "Stage": "Warning",
+    "Price": 3.68,
+    "Chg30D": 1.66,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -6915,25 +6906,25 @@
     "Ticker": "TPCH",
     "Stage": "Bear",
     "Price": 0.8,
-    "Chg30D": -5.88,
+    "Chg30D": -3.61,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TPCS",
-    "Stage": "Distribution",
-    "Price": 9.7,
-    "Chg30D": -3.96,
+    "Stage": "Bull",
+    "Price": 10.15,
+    "Chg30D": -1.46,
     "Stage_Confirmed": "Distribution",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Bull",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "TPIPL",
     "Stage": "Bear",
-    "Price": 0.77,
-    "Chg30D": -7.23,
+    "Price": 0.76,
+    "Chg30D": -8.43,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6941,8 +6932,8 @@
   {
     "Ticker": "TPIPP",
     "Stage": "Bear",
-    "Price": 1.38,
-    "Chg30D": -10.97,
+    "Price": 1.4,
+    "Chg30D": -8.5,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6950,8 +6941,8 @@
   {
     "Ticker": "TPL",
     "Stage": "Bear",
-    "Price": 0.4,
-    "Chg30D": 0.0,
+    "Price": 0.39,
+    "Chg30D": -2.5,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6959,8 +6950,8 @@
   {
     "Ticker": "TPLAS",
     "Stage": "Bear",
-    "Price": 0.94,
-    "Chg30D": -6.0,
+    "Price": 0.92,
+    "Chg30D": -8.91,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6977,8 +6968,8 @@
   {
     "Ticker": "TPP",
     "Stage": "Warning",
-    "Price": 12.3,
-    "Chg30D": -1.6,
+    "Price": 12.2,
+    "Chg30D": -2.4,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6986,8 +6977,8 @@
   {
     "Ticker": "TPRIME",
     "Stage": "S.Bull",
-    "Price": 8.44,
-    "Chg30D": 9.97,
+    "Price": 8.46,
+    "Chg30D": 10.94,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -6996,16 +6987,16 @@
     "Ticker": "TPS",
     "Stage": "Recovery",
     "Price": 3.06,
-    "Chg30D": 2.0,
+    "Chg30D": 1.32,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "TQM",
     "Stage": "S.Bull",
-    "Price": 15.05,
-    "Chg30D": 4.51,
+    "Price": 15.1,
+    "Chg30D": 6.34,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7013,8 +7004,8 @@
   {
     "Ticker": "TQR",
     "Stage": "Warning",
-    "Price": 6.04,
-    "Chg30D": -4.13,
+    "Price": 6.06,
+    "Chg30D": -3.81,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7022,26 +7013,26 @@
   {
     "Ticker": "TRC",
     "Stage": "Bear",
-    "Price": 0.23,
-    "Chg30D": -25.81,
+    "Price": 0.25,
+    "Chg30D": -19.35,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TRITN",
-    "Stage": "Accumulation",
-    "Price": 0.03,
-    "Chg30D": 50.0,
+    "Stage": "Bear",
+    "Price": 0.02,
+    "Chg30D": -33.33,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 1
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "TRP",
     "Stage": "Bear",
-    "Price": 3.6,
-    "Chg30D": -6.25,
+    "Price": 3.62,
+    "Chg30D": -5.24,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7049,8 +7040,8 @@
   {
     "Ticker": "TRT",
     "Stage": "Warning",
-    "Price": 9.8,
-    "Chg30D": -9.84,
+    "Price": 9.7,
+    "Chg30D": -0.44,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7059,16 +7050,16 @@
     "Ticker": "TRU",
     "Stage": "S.Bull",
     "Price": 3.78,
-    "Chg30D": 1.61,
+    "Chg30D": 3.28,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "TRUBB",
     "Stage": "Bear",
-    "Price": 0.82,
-    "Chg30D": -15.46,
+    "Price": 0.81,
+    "Chg30D": -16.49,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7076,8 +7067,8 @@
   {
     "Ticker": "TRUE",
     "Stage": "S.Bull",
-    "Price": 13.0,
-    "Chg30D": 2.02,
+    "Price": 13.15,
+    "Chg30D": 1.62,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7085,8 +7076,8 @@
   {
     "Ticker": "TRV",
     "Stage": "Accumulation",
-    "Price": 1.82,
-    "Chg30D": 26.39,
+    "Price": 1.59,
+    "Chg30D": 13.57,
     "Stage_Confirmed": "Accumulation",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7094,35 +7085,35 @@
   {
     "Ticker": "TSC",
     "Stage": "S.Bull",
-    "Price": 15.85,
-    "Chg30D": 7.09,
+    "Price": 15.9,
+    "Chg30D": 6.71,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TSE",
-    "Stage": "Distribution",
-    "Price": 0.83,
-    "Chg30D": -19.42,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 0.86,
+    "Chg30D": -17.31,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TSI",
-    "Stage": "Bear",
-    "Price": 0.03,
-    "Chg30D": -25.0,
+    "Stage": "Recovery",
+    "Price": 0.04,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "TSTE",
     "Stage": "Bear",
     "Price": 9.5,
-    "Chg30D": -6.1,
+    "Chg30D": -2.76,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7139,8 +7130,8 @@
   {
     "Ticker": "TTA",
     "Stage": "Bear",
-    "Price": 4.52,
-    "Chg30D": -2.59,
+    "Price": 4.48,
+    "Chg30D": -3.45,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7148,8 +7139,8 @@
   {
     "Ticker": "TTB",
     "Stage": "Warning",
-    "Price": 2.6,
-    "Chg30D": -2.26,
+    "Price": 2.62,
+    "Chg30D": -0.76,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7166,8 +7157,8 @@
   {
     "Ticker": "TTT",
     "Stage": "S.Bull",
-    "Price": 53.5,
-    "Chg30D": 15.68,
+    "Price": 53.0,
+    "Chg30D": 14.59,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7175,8 +7166,8 @@
   {
     "Ticker": "TTW",
     "Stage": "Bull",
-    "Price": 9.98,
-    "Chg30D": -0.2,
+    "Price": 10.0,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7184,26 +7175,26 @@
   {
     "Ticker": "TU",
     "Stage": "S.Bull",
-    "Price": 14.2,
-    "Chg30D": 9.23,
+    "Price": 14.3,
+    "Chg30D": 10.0,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "TU-PF",
-    "Stage": "Bear",
-    "Price": 1.02,
-    "Chg30D": -0.97,
+    "Stage": "Recovery",
+    "Price": 1.07,
+    "Chg30D": 3.88,
     "Stage_Confirmed": "Bear",
-    "Stage_Pending": null,
-    "Stage_Pending_Days": null
+    "Stage_Pending": "Recovery",
+    "Stage_Pending_Days": 1
   },
   {
     "Ticker": "TURBO",
     "Stage": "Bear",
-    "Price": 1.47,
-    "Chg30D": -5.77,
+    "Price": 1.45,
+    "Chg30D": -5.23,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7221,16 +7212,16 @@
     "Ticker": "TVDH",
     "Stage": "Recovery",
     "Price": 0.04,
-    "Chg30D": 0.0,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 2
+    "Chg30D": 33.33,
+    "Stage_Confirmed": "Recovery",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "TVH",
     "Stage": "S.Bull",
-    "Price": 10.4,
-    "Chg30D": 8.9,
+    "Price": 10.7,
+    "Chg30D": 10.88,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7238,8 +7229,8 @@
   {
     "Ticker": "TVO",
     "Stage": "S.Bull",
-    "Price": 28.5,
-    "Chg30D": -0.87,
+    "Price": 28.6,
+    "Chg30D": 0.35,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7257,7 +7248,7 @@
     "Ticker": "TWP",
     "Stage": "Distribution",
     "Price": 1.24,
-    "Chg30D": -6.06,
+    "Chg30D": -3.12,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7265,8 +7256,8 @@
   {
     "Ticker": "TWPC",
     "Stage": "Bear",
-    "Price": 2.42,
-    "Chg30D": 0.0,
+    "Price": 2.44,
+    "Chg30D": 1.67,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7283,8 +7274,8 @@
   {
     "Ticker": "TYCN",
     "Stage": "Bear",
-    "Price": 1.62,
-    "Chg30D": -5.81,
+    "Price": 1.6,
+    "Chg30D": -3.03,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7293,7 +7284,7 @@
     "Ticker": "UAC",
     "Stage": "Bear",
     "Price": 2.3,
-    "Chg30D": -5.74,
+    "Chg30D": -4.96,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7302,7 +7293,7 @@
     "Ticker": "UBA",
     "Stage": "S.Bull",
     "Price": 1.3,
-    "Chg30D": 4.84,
+    "Chg30D": 4.0,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7311,7 +7302,7 @@
     "Ticker": "UBE",
     "Stage": "Bear",
     "Price": 0.53,
-    "Chg30D": -1.85,
+    "Chg30D": 1.92,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7328,8 +7319,8 @@
   {
     "Ticker": "UEC",
     "Stage": "Bear",
-    "Price": 0.65,
-    "Chg30D": -2.99,
+    "Price": 0.64,
+    "Chg30D": -4.48,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7338,7 +7329,7 @@
     "Ticker": "UKEM",
     "Stage": "Distribution",
     "Price": 0.99,
-    "Chg30D": -10.0,
+    "Chg30D": -12.39,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7346,26 +7337,26 @@
   {
     "Ticker": "UMI",
     "Stage": "Bear",
-    "Price": 0.7,
-    "Chg30D": -9.09,
+    "Price": 0.73,
+    "Chg30D": -12.05,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "UMS",
-    "Stage": "Distribution",
-    "Price": 0.55,
-    "Chg30D": -6.78,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 0.57,
+    "Chg30D": 0.0,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "UNIQ",
     "Stage": "Bear",
-    "Price": 2.5,
-    "Chg30D": -2.34,
+    "Price": 2.48,
+    "Chg30D": -2.36,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7374,17 +7365,17 @@
     "Ticker": "UNIX",
     "Stage": "IPO",
     "Price": 1.95,
-    "Chg30D": -5.34,
+    "Chg30D": -6.25,
     "Stage_Confirmed": "IPO",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "UP",
-    "Stage": "S.Bull",
-    "Price": 26.0,
-    "Chg30D": 0.0,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Warning",
+    "Price": 25.5,
+    "Chg30D": -0.97,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
@@ -7395,13 +7386,13 @@
     "Chg30D": 6.7,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": "S.Bull",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "UPOIC",
     "Stage": "Bear",
-    "Price": 6.34,
-    "Chg30D": -3.94,
+    "Price": 6.4,
+    "Chg30D": -3.03,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7409,8 +7400,8 @@
   {
     "Ticker": "UREKA",
     "Stage": "Bear",
-    "Price": 0.31,
-    "Chg30D": -3.12,
+    "Price": 0.32,
+    "Chg30D": 0.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7419,7 +7410,7 @@
     "Ticker": "UTP",
     "Stage": "Warning",
     "Price": 8.44,
-    "Chg30D": -4.09,
+    "Chg30D": -2.99,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7427,8 +7418,8 @@
   {
     "Ticker": "UV",
     "Stage": "Bear",
-    "Price": 0.77,
-    "Chg30D": -6.1,
+    "Price": 0.79,
+    "Chg30D": -4.82,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7436,8 +7427,8 @@
   {
     "Ticker": "UVAN",
     "Stage": "Bear",
-    "Price": 12.35,
-    "Chg30D": -5.0,
+    "Price": 12.55,
+    "Chg30D": -3.46,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7445,8 +7436,8 @@
   {
     "Ticker": "VARO",
     "Stage": "Distribution",
-    "Price": 4.82,
-    "Chg30D": -9.91,
+    "Price": 4.92,
+    "Chg30D": -7.17,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7454,8 +7445,8 @@
   {
     "Ticker": "VCOM",
     "Stage": "S.Bull",
-    "Price": 4.0,
-    "Chg30D": 7.53,
+    "Price": 4.06,
+    "Chg30D": 8.56,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7464,7 +7455,7 @@
     "Ticker": "VGI",
     "Stage": "Bear",
     "Price": 0.84,
-    "Chg30D": -7.69,
+    "Chg30D": -8.7,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7482,7 +7473,7 @@
     "Ticker": "VIBHA",
     "Stage": "Bear",
     "Price": 1.29,
-    "Chg30D": -1.53,
+    "Chg30D": -0.77,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7490,8 +7481,8 @@
   {
     "Ticker": "VIH",
     "Stage": "S.Bull",
-    "Price": 8.76,
-    "Chg30D": 8.82,
+    "Price": 8.78,
+    "Chg30D": 9.75,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7499,8 +7490,8 @@
   {
     "Ticker": "VL",
     "Stage": "Bear",
-    "Price": 0.76,
-    "Chg30D": -2.56,
+    "Price": 0.75,
+    "Chg30D": -5.06,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7508,17 +7499,17 @@
   {
     "Ticker": "VNG",
     "Stage": "Recovery",
-    "Price": 1.84,
-    "Chg30D": 3.95,
+    "Price": 1.88,
+    "Chg30D": 6.21,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": "Recovery",
-    "Stage_Pending_Days": 1
+    "Stage_Pending_Days": 2
   },
   {
     "Ticker": "VPO",
     "Stage": "Bear",
-    "Price": 0.29,
-    "Chg30D": -29.27,
+    "Price": 0.31,
+    "Chg30D": -11.43,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7526,8 +7517,8 @@
   {
     "Ticker": "VRANDA",
     "Stage": "Bear",
-    "Price": 4.18,
-    "Chg30D": -6.28,
+    "Price": 4.2,
+    "Chg30D": -5.83,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7535,11 +7526,11 @@
   {
     "Ticker": "VS",
     "Stage": "Accumulation",
-    "Price": 0.34,
-    "Chg30D": 30.77,
-    "Stage_Confirmed": "Bear",
-    "Stage_Pending": "Accumulation",
-    "Stage_Pending_Days": 2
+    "Price": 0.31,
+    "Chg30D": 34.78,
+    "Stage_Confirmed": "Accumulation",
+    "Stage_Pending": null,
+    "Stage_Pending_Days": null
   },
   {
     "Ticker": "WACOAL",
@@ -7554,7 +7545,7 @@
     "Ticker": "WARRIX",
     "Stage": "Bear",
     "Price": 0.9,
-    "Chg30D": -10.0,
+    "Chg30D": -9.09,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7563,7 +7554,7 @@
     "Ticker": "WASH",
     "Stage": "Bear",
     "Price": 3.42,
-    "Chg30D": -0.44,
+    "Chg30D": -1.01,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7579,18 +7570,18 @@
   },
   {
     "Ticker": "WFX",
-    "Stage": "Warning",
-    "Price": 1.03,
-    "Chg30D": -1.9,
-    "Stage_Confirmed": "Warning",
+    "Stage": "Distribution",
+    "Price": 1.02,
+    "Chg30D": -1.92,
+    "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "WGE",
     "Stage": "Bear",
-    "Price": 0.63,
-    "Chg30D": 0.0,
+    "Price": 0.64,
+    "Chg30D": 1.59,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7598,8 +7589,8 @@
   {
     "Ticker": "WHA",
     "Stage": "Distribution",
-    "Price": 4.38,
-    "Chg30D": -8.83,
+    "Price": 4.42,
+    "Chg30D": -7.23,
     "Stage_Confirmed": "Distribution",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7608,7 +7599,7 @@
     "Ticker": "WHABT",
     "Stage": "Warning",
     "Price": 5.98,
-    "Chg30D": -3.03,
+    "Chg30D": -2.25,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7616,8 +7607,8 @@
   {
     "Ticker": "WHAIR",
     "Stage": "Warning",
-    "Price": 7.68,
-    "Chg30D": -0.21,
+    "Price": 7.7,
+    "Chg30D": -0.57,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7625,26 +7616,26 @@
   {
     "Ticker": "WHART",
     "Stage": "Warning",
-    "Price": 10.6,
-    "Chg30D": -0.06,
+    "Price": 10.65,
+    "Chg30D": 1.35,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "WHAUP",
-    "Stage": "Distribution",
-    "Price": 6.22,
-    "Chg30D": -9.02,
-    "Stage_Confirmed": "Distribution",
+    "Stage": "Warning",
+    "Price": 6.24,
+    "Chg30D": -8.06,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "WICE",
     "Stage": "Bear",
-    "Price": 2.54,
-    "Chg30D": -7.97,
+    "Price": 2.56,
+    "Chg30D": -5.88,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7652,8 +7643,8 @@
   {
     "Ticker": "WIIK",
     "Stage": "Warning",
-    "Price": 1.1,
-    "Chg30D": 0.0,
+    "Price": 1.11,
+    "Chg30D": 1.83,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7661,8 +7652,8 @@
   {
     "Ticker": "WIN",
     "Stage": "Bear",
-    "Price": 0.27,
-    "Chg30D": -3.57,
+    "Price": 0.25,
+    "Chg30D": -7.41,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7679,8 +7670,8 @@
   {
     "Ticker": "WINMED",
     "Stage": "Warning",
-    "Price": 1.14,
-    "Chg30D": -3.39,
+    "Price": 1.1,
+    "Chg30D": -9.09,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7688,8 +7679,8 @@
   {
     "Ticker": "WINNER",
     "Stage": "S.Bull",
-    "Price": 2.24,
-    "Chg30D": 1.82,
+    "Price": 2.26,
+    "Chg30D": 1.8,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7697,26 +7688,26 @@
   {
     "Ticker": "WORK",
     "Stage": "Bear",
-    "Price": 2.92,
-    "Chg30D": -2.67,
+    "Price": 2.88,
+    "Chg30D": -5.26,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "WP",
-    "Stage": "S.Bull",
-    "Price": 3.7,
-    "Chg30D": 1.65,
-    "Stage_Confirmed": "S.Bull",
+    "Stage": "Warning",
+    "Price": 3.68,
+    "Chg30D": 0.55,
+    "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
   },
   {
     "Ticker": "WPH",
     "Stage": "S.Bull",
-    "Price": 6.7,
-    "Chg30D": 12.61,
+    "Price": 6.68,
+    "Chg30D": 14.19,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7733,8 +7724,8 @@
   {
     "Ticker": "XO",
     "Stage": "S.Bull",
-    "Price": 22.35,
-    "Chg30D": 20.81,
+    "Price": 22.25,
+    "Chg30D": 16.49,
     "Stage_Confirmed": "S.Bull",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7751,8 +7742,8 @@
   {
     "Ticker": "XYZ",
     "Stage": "Bear",
-    "Price": 0.2,
-    "Chg30D": -20.0,
+    "Price": 0.21,
+    "Chg30D": -16.0,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7761,7 +7752,7 @@
     "Ticker": "YGG",
     "Stage": "Bear",
     "Price": 0.11,
-    "Chg30D": -35.29,
+    "Chg30D": -31.25,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7769,8 +7760,8 @@
   {
     "Ticker": "YONG",
     "Stage": "Bear",
-    "Price": 0.57,
-    "Chg30D": -9.52,
+    "Price": 0.58,
+    "Chg30D": -6.45,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7778,8 +7769,8 @@
   {
     "Ticker": "YUASA",
     "Stage": "Warning",
-    "Price": 14.8,
-    "Chg30D": -7.5,
+    "Price": 14.65,
+    "Chg30D": -7.28,
     "Stage_Confirmed": "Warning",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7787,8 +7778,8 @@
   {
     "Ticker": "ZAA",
     "Stage": "Bear",
-    "Price": 0.76,
-    "Chg30D": -50.97,
+    "Price": 0.69,
+    "Chg30D": -55.19,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null
@@ -7805,8 +7796,8 @@
   {
     "Ticker": "ZIGA",
     "Stage": "Bear",
-    "Price": 0.75,
-    "Chg30D": -20.21,
+    "Price": 0.76,
+    "Chg30D": -18.28,
     "Stage_Confirmed": "Bear",
     "Stage_Pending": null,
     "Stage_Pending_Days": null

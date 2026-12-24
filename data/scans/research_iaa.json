@@ -1,8 +1,221 @@
 {
-  "generated_at": "2026-12-24T09:46:11+07:00",
+  "generated_at": "2026-12-24T18:16:17+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "f8b8863b-0230-403f-8086-e3701b1bb365",
+      "title": "TRINITY | Block Trade  AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131689-trinity-block-trade--afternoon-stock",
+      "tickers": [
+        "AOT"
+      ],
+      "symbolId": "4473",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  AFTERNOON Stock",
+      "date": "2026-12-24T14:43:13+07:00",
+      "ts": 1798098193000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-24DEC26;AOT.pdf"
+    },
+    {
+      "uuid": "f9f5813e-66d0-46c7-8364-f01b028426c1",
+      "title": "TRINITY | QUICK WIN AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131688-trinity-quick-win---moring-stock",
+      "tickers": [
+        "SPRC"
+      ],
+      "symbolId": "77321",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN AFTERNOON Stock",
+      "date": "2026-12-24T14:28:29+07:00",
+      "ts": 1798097309000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/AFTERNOON-STOCK24DEC26-spcg.pdf"
+    },
+    {
+      "uuid": "6dc21719-ed97-4f64-95d4-e5c5a9d0ce93",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/market/131685-lhs-trading-ideas",
+      "tickers": [
+        "CENTEL",
+        "STA"
+      ],
+      "symbolId": "506,709",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-24T14:28:28+07:00",
+      "ts": 1798097308000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Trading-Ideas_20261224.pdf"
+    },
+    {
+      "uuid": "c6103e5e-6969-49c2-aef8-a84a4e111c9c",
+      "title": "BUY by KSS | SC ASSET CORPORATION PUBLIC COMPANY LIMITED (SC) | Research as of 24 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131684-buy-kss-sc",
+      "tickers": [
+        "SC"
+      ],
+      "symbolId": "4227",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "SC ASSET CORPORATION PUBLIC COMPANY LIMITED",
+      "date": "2026-12-24T14:14:58+07:00",
+      "ts": 1798096498000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261224_SC_QC-(E).pdf"
+    },
+    {
+      "uuid": "0334f2f3-8ae5-4b5a-b61b-4c324e62550b",
+      "title": "BUY (Update) โดย YUANTA | บริษัท เอสซีบี เอกซ์ จำกัด (มหาชน) (SCB) | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131683-buy-update-yuanta-scb",
+      "tickers": [
+        "SCB"
+      ],
+      "symbolId": "110272",
+      "broker": "YUANTA",
+      "rating": "BUY (Update)",
+      "companyName": "บริษัท เอสซีบี เอกซ์ จำกัด (มหาชน)",
+      "date": "2026-12-24T14:14:58+07:00",
+      "ts": 1798096498000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/SCB-Company-Update-24122026.pdf"
+    },
+    {
+      "uuid": "7ed8d8cd-4b7f-4a27-a1f6-09aa713f83fc",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท เอสซี แอสเสท คอร์ปอเรชั่น จำกัด (มหาชน) (SC) | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131682-buy-maintain-yuanta-sc",
+      "tickers": [
+        "SC"
+      ],
+      "symbolId": "4227",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท เอสซี แอสเสท คอร์ปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-12-24T14:14:57+07:00",
+      "ts": 1798096497000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/SC_Analyst_Note_241226.pdf"
+    },
+    {
+      "uuid": "33fd4bb9-5fcf-440e-907d-e3157805cea2",
+      "title": "BUY โดย KSS | บริษัท เอสซี แอสเสท คอร์ปอเรชั่น จำกัด (มหาชน) (SC) | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131657-buy-kss-sc",
+      "tickers": [
+        "SC"
+      ],
+      "symbolId": "4227",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท เอสซี แอสเสท คอร์ปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-12-24T13:34:36+07:00",
+      "ts": 1798094076000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261224_SC_QC.pdf"
+    },
+    {
+      "uuid": "89ce3ea9-2790-4c4c-9f02-aa8d80e30373",
+      "title": "BUY โดย TRINITY | บริษัท ที คิว อาร์ จำกัด (มหาชน) (TQR) | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131655-buy-trinity-tqr",
+      "tickers": [
+        "TQR"
+      ],
+      "symbolId": "102061",
+      "broker": "TRINITY",
+      "rating": "BUY",
+      "companyName": "บริษัท ที คิว อาร์ จำกัด (มหาชน)",
+      "date": "2026-12-24T13:00:55+07:00",
+      "ts": 1798092055000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/TQR_Thai_20261224.pdf"
+    },
+    {
+      "uuid": "6e0042f0-f782-4371-b6d1-3307b64cfc05",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131649-trinity-quick-win---moring-stock",
+      "tickers": [
+        "BA",
+        "BLA"
+      ],
+      "symbolId": "22222,11996",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-24T12:48:55+07:00",
+      "ts": 1798091335000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs24DEC26-BA;BLA.pdf"
+    },
+    {
+      "uuid": "6b60d7d7-2c48-4eaf-bdf3-c70aae505a65",
+      "title": "BUY โดย PST | บริษัท จีเอฟพีที จำกัด (มหาชน) (GFPT) | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131639-buy-pst-gfpt",
+      "tickers": [
+        "GFPT"
+      ],
+      "symbolId": "815",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท จีเอฟพีที จำกัด (มหาชน)",
+      "date": "2026-12-24T10:35:03+07:00",
+      "ts": 1798083303000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/GFPT122426_t.pdf"
+    },
+    {
+      "uuid": "a81aaec3-a534-42d7-b032-168cae159999",
+      "title": "Gradual buying โดย PST | ธนาคารกรุงไทย จำกัด (มหาชน) (KTB) | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131638-gradual-buying-pst-ktb",
+      "tickers": [
+        "KTB"
+      ],
+      "symbolId": "422",
+      "broker": "PST",
+      "rating": "Gradual buying",
+      "companyName": "ธนาคารกรุงไทย จำกัด (มหาชน)",
+      "date": "2026-12-24T10:35:01+07:00",
+      "ts": 1798083301000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/KTB122426_t.pdf"
+    },
+    {
+      "uuid": "3c2b9781-ba52-44e2-9a00-7fd477a5880c",
+      "title": "Outperform (Maintained) by KGI | CENTRAL PLAZA HOTEL PUBLIC COMPANY LIMITED (CENTEL) | Research as of 24 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131634-outperform-maintained-kgi-centel",
+      "tickers": [
+        "CENTEL"
+      ],
+      "symbolId": "506",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "CENTRAL PLAZA HOTEL PUBLIC COMPANY LIMITED",
+      "date": "2026-12-24T10:13:51+07:00",
+      "ts": 1798082031000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_CENTEL_2026_12_24_e_th.pdf"
+    },
+    {
+      "uuid": "d2f8b249-d677-4427-b625-e358b7b19936",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131632-trinity-block-trade--moring-stock",
+      "tickers": [
+        "SCB",
+        "TU"
+      ],
+      "symbolId": "110272,1247",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-12-24T10:13:50+07:00",
+      "ts": 1798082030000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-24DEC26;TU,SCB.pdf"
+    },
+    {
+      "uuid": "3513fbf3-6dce-4e49-84b9-752e4e3b4a34",
+      "title": "Top Pick โดย SBITO | บริษัท อมตะ คอร์ปอเรชัน จำกัด (มหาชน) (AMATA) | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131631-top-pick-sbito-amata",
+      "tickers": [
+        "AMATA"
+      ],
+      "symbolId": "1609",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัท อมตะ คอร์ปอเรชัน จำกัด (มหาชน)",
+      "date": "2026-12-24T10:13:49+07:00",
+      "ts": 1798082029000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-241269---AMATA.pdf"
+    },
     {
       "uuid": "b8eaa623-fba8-41c2-989f-eb50918ea981",
       "title": "A- โดย TRIS | บริษัท เมเจอร์ ซีนีเพล็กซ์ กรุ้ป จำกัด (มหาชน) (MAJOR) | บทวิเคราะห์ประจำวันที่ 23 ธันวาคม 2569",

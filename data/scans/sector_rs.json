@@ -1,72 +1,72 @@
 {
-  "generated_at": "2026-12-23T18:06:05.194641+07:00",
+  "generated_at": "2026-12-24T18:12:36.635520+07:00",
   "method": "median_stock_rs",
   "sectors": {
     "MAI": {
-      "Industrials": {
-        "rsScore": 64,
-        "count": 46
-      },
       "Services": {
-        "rsScore": 32,
+        "rsScore": 34,
         "count": 62
       },
       "Consumer": {
-        "rsScore": 24,
+        "rsScore": 30,
         "count": 20
       },
+      "Industrials": {
+        "rsScore": 60,
+        "count": 46
+      },
       "Property": {
-        "rsScore": 32,
+        "rsScore": 27,
         "count": 36
       },
-      "Agro": {
-        "rsScore": 52,
-        "count": 13
-      },
       "Resources": {
-        "rsScore": 41,
+        "rsScore": 40,
         "count": 11
       },
+      "Agro": {
+        "rsScore": 54,
+        "count": 13
+      },
       "Technology": {
-        "rsScore": 46,
+        "rsScore": 36,
         "count": 24
       },
       "Financials": {
-        "rsScore": 40,
+        "rsScore": 48,
         "count": 10
       }
     },
     "SET": {
-      "Industrials": {
-        "rsScore": 59,
-        "count": 93
-      },
-      "Financials": {
-        "rsScore": 61,
-        "count": 67
-      },
       "Technology": {
-        "rsScore": 48,
+        "rsScore": 50,
         "count": 44
       },
       "Resources": {
-        "rsScore": 62,
+        "rsScore": 64,
         "count": 54
-      },
-      "Property": {
-        "rsScore": 43,
-        "count": 110
       },
       "Agro": {
         "rsScore": 49,
         "count": 71
       },
-      "Services": {
+      "Property": {
+        "rsScore": 43,
+        "count": 110
+      },
+      "Financials": {
+        "rsScore": 60,
+        "count": 67
+      },
+      "Industrials": {
         "rsScore": 58,
+        "count": 93
+      },
+      "Services": {
+        "rsScore": 56,
         "count": 129
       },
       "Consump": {
-        "rsScore": 49,
+        "rsScore": 50,
         "count": 47
       }
     }
