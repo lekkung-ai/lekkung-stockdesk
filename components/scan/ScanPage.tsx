@@ -69,17 +69,21 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const [watchOpen, setWatchOpen] = useState(false);
   const [pop, setPop] = useState<string | null>(null);
   const [sources, setSources] = useState(false);
-  const reread = (sp?: Pick<URLSearchParams, 'get'>) => {
+  // keep = ย้อนกลับ / ไปข้างหน้า → เฝ้าดูและแถบที่กางไว้คงเดิม (กดเมนู / ลิงก์ = รีเซ็ต)
+  const reread = (sp?: Pick<URLSearchParams, 'get'>, keep = false) => {
     const next = readUrl(sp);
     setV(next);
     setDetail(rows.some(r => r.ticker === next.ticker));
-    setFolds(NO_FOLDS); setWatchOpen(false); setPop(null);
+    if (!keep) { setFolds(NO_FOLDS); setWatchOpen(false); }
+    setPop(null);
   };
   if (query !== seen) {
     const next = receiveQuery(written, query);
     setSeen(query);
     setWritten(next.written);
-    if (next.navigated) reread();
+    // back / forward: เบราว์เซอร์เปลี่ยน URL ก่อนหน้าวาดใหม่ · กดเมนู / ลิงก์: Next เปลี่ยน URL หลังวาด
+    // (ดูจาก popstate ไม่ได้ เพราะตัวรับของ Next มาก่อนของหน้าและวาดใหม่ทันที)
+    if (next.navigated) reread(undefined, new URLSearchParams(window.location.search).toString() === query);
   }
   // กดปุ่มแล้วกดเมนูทันที: URL กลับมาค่าเดิมก่อน useSearchParams เห็นค่าที่เขียน (query ไม่เปลี่ยน) → เทียบกับ URL จริงอีกครั้ง
   const settle = useEffectEvent(() => {
