@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitCount, groupsOf, noEntryHeader, noOwnEntry, orderOf, pickOrder, planBoxOf, secondOf } from './scanList';
+import { fitCount, groupsOf, listHeight, noEntryHeader, noOwnEntry, orderOf, pickOrder, planBoxOf, secondOf } from './scanList';
 import type { ScanStock } from './scanPages';
 import type { PlanChip } from './strategyPage';
 
@@ -65,4 +65,11 @@ describe('4. แถวเลือก', () => {
     expect(fitCount(w, 350, () => 80, 6)).toBe(2);
     expect(fitCount(w, 100, () => 80, 6)).toBe(2);
   });
+});
+
+describe('ความสูงกล่องรายชื่อ', () => {
+  // grid อยู่ที่ 180px ในเนื้อหา · #app-scroll เริ่มที่ 56px ของจอ สูง 859px
+  const at = (scrollTop: number) => listHeight(859, 56 + 180 - scrollTop, 56, scrollTop);
+  it('เลื่อนไปไหนก็ค่าเดิม', () => expect([0, 8, 200, 728, 12000].map(at)).toEqual([667, 667, 667, 667, 667]));
+  it('จอเตี้ย = ขั้นต่ำ 320', () => expect(listHeight(400, 236, 56, 0)).toBe(320));
 });

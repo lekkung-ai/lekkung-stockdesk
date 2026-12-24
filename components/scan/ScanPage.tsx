@@ -14,7 +14,7 @@ import { loadMyStockSymbols, toggleMyStockSymbol } from '@/lib/myStocks';
 import { livePriceTitle, tvPriceNote } from '@/lib/priceSource';
 import { QS_DEFAULT_STAGES } from '@/lib/quantScanner';
 import { fmt, miniChart, signed } from '@/lib/scanDesk';
-import { groupsOf, noEntryHeader, noOwnEntry, orderOf, pickOrder, secondOf, STATE_LABEL, type Second } from '@/lib/scanList';
+import { groupsOf, listHeight, noEntryHeader, noOwnEntry, orderOf, pickOrder, secondOf, STATE_LABEL, type Second } from '@/lib/scanList';
 import { PAGE_NAME, PAGE_PATH, type ScanPageData, type ScanStock } from '@/lib/scanPages';
 import { ALL_STAGES } from '@/lib/scannerQuery';
 import { ANY, choose, isNewFor, listOf, poolOf, receiveQuery, stateOf, toggleStage, viewFromUrl, viewToQuery, type ScanView } from '@/lib/scannerView';
@@ -392,18 +392,18 @@ function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, 
   const card = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null);
   const d = useDated(), scanner = data.page === 'scanner', sel = v.sel;
 
-  // สูงถึงขอบล่างของจอเสมอ: ก่อนเลื่อน = จากตำแหน่งรายชื่อ · เลื่อนฝั่งขวาแล้ว (sticky) = เกือบเต็มจอ · มือถือ = เลื่อนทั้งหน้า
+  // ความสูงคงที่ = จากตำแหน่งบนของ grid ถึงขอบล่างของจอตอนยังไม่เลื่อน (ดู listHeight) · เลื่อนแล้วไม่คิดใหม่ รายชื่อแค่เกาะด้านบน (sticky) · มือถือ = เลื่อนทั้งหน้า
+  // คิดใหม่เมื่อขนาดจอหรือเนื้อหาเปลี่ยน (แถบเตือน บรรทัดใต้ปุ่ม) · วัดจาก grid ตัวแม่ เพราะตัวกล่องเป็น sticky
   useEffect(() => {
-    const sc = scroller(), el = card.current;
-    if (!sc || !el) return;
+    const sc = scroller(), el = card.current, grid = el?.parentElement;
+    if (!sc || !el || !grid) return;
     if (phone) { el.style.height = ''; return; }
-    const fit = () => { el.style.height = `${Math.max(320, sc.getBoundingClientRect().bottom - el.getBoundingClientRect().top - 12)}px`; };
+    const fit = () => { el.style.height = `${listHeight(sc.clientHeight, grid.getBoundingClientRect().top, sc.getBoundingClientRect().top, sc.scrollTop)}px`; };
     fit();
     const watch = new ResizeObserver(fit);
     watch.observe(sc);
     if (sc.firstElementChild) watch.observe(sc.firstElementChild);
-    sc.addEventListener('scroll', fit, { passive: true });
-    return () => { watch.disconnect(); sc.removeEventListener('scroll', fit); };
+    return () => watch.disconnect();
   }, [phone]);
 
   // เลื่อนเฉพาะกล่องรายชื่อให้เห็นตัวที่เลือก (scrollIntoView จะเลื่อนทั้งหน้าด้วย)

@@ -92,3 +92,9 @@ export function fitCount(widths: number[], room: number, menu: (rest: number) =>
   while (n > 2 && sum(n) + gap + menu(n) > room) n--;
   return n;
 }
+
+/** ความสูงกล่องรายชื่อบนจอใหญ่: พื้นที่จอ − ตำแหน่งบนของ grid ในเนื้อหา − 12 (ขั้นต่ำ 320)
+ *  gridTop / scrollerTop = ค่าจาก getBoundingClientRect · บวก scrollTop กลับ → ได้ค่าเดิมไม่ว่าเลื่อนไปไหน (ไม่งั้นกล่องสูงขึ้นตามการเลื่อนไม่จบ) */
+export function listHeight(clientHeight: number, gridTop: number, scrollerTop: number, scrollTop: number): number {
+  return Math.max(320, clientHeight - (gridTop - scrollerTop + scrollTop) - 12);
+}
