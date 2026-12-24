@@ -1,5 +1,665 @@
 [
   {
+    "title": "SELIC รับผลประเมิน FTSE Russell ESG Scores 3.2 คะแนน ชูธรรมาภิบาลและนวัตกรรม สร้างคุณค่าธุรกิจ",
+    "link": "https://www.share2trade.com/news/62450/selic-%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9C%E0%B8%A5%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%A1%E0%B8%B4%E0%B8%99-ftse-russell-esg-scores-32-%E0%B8%84%E0%B8%B0%E0%B9%81%E0%B8%99%E0%B8%99-%E0%B8%8A%E0%B8%B9%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%B2%E0%B8%A0%E0%B8%B4%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B8%98%E0%B8%B8%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88",
+    "pubDate": "Thu, 24 Dec 2026 12:58:59 +0700",
+    "ts": 1798091939000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "SGP คว้า ESG Scores 3.7 คะแนน จากการประเมิน FTSE Russell ESG Scores ปี 2569",
+    "link": "https://www.share2trade.com/news/62449/sgp-%E0%B8%84%E0%B8%A7%E0%B9%89%E0%B8%B2-esg-scores-37-%E0%B8%84%E0%B8%B0%E0%B9%81%E0%B8%99%E0%B8%99-%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%A1%E0%B8%B4%E0%B8%99-ftse-russell-esg-scores-%E0%B8%9B%E0%B8%B5-2569",
+    "pubDate": "Thu, 24 Dec 2026 12:57:01 +0700",
+    "ts": 1798091821000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "SCB EIC ชี้ กนง.ส่งสัญญาณเปิดทางขึ้นดอกเบี้ย จับตา Low for Long แต่ปี 70 ยังมีโอกาสคง 1%",
+    "link": "https://www.efin.finance/th/stock/news/detail/4VV1AA",
+    "pubDate": "2026-12-24 12:56:00",
+    "ts": 1798091760000,
+    "source": "EFIN"
+  },
+  {
+    "title": "สศค. รื้อโครงสร้างรายได้รัฐรับ MTFF ย้ำ VAT แค่ทางเลือก ขึ้น 1% เพิ่มรายได้ 9.8 หมื่นลบ.",
+    "link": "https://www.kaohoon.com/news/local/891751",
+    "pubDate": "Thu, 24 Dec 2026 05:55:01 +0000",
+    "ts": 1798091701000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "ชี้แจงข่าวหรือข้อมูลตามที่ตลาดหลักทรัพย์ฯ สอบถาม กรณีเกี่ยวกับข้อมูลการดำเนินธุรกิจของบริษัท",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108597201&symbol=ROH",
+    "pubDate": "2026-12-24T12:54:25+07:00",
+    "ts": 1798091665000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "ROH"
+  },
+  {
+    "title": "การปรับปรุงผังโครงสร้างองค์กร และเปลี่ยนแปลงตำแหน่งผู้บริหารระดับสูง",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108596701&symbol=MENA",
+    "pubDate": "2026-12-24T12:52:39+07:00",
+    "ts": 1798091559000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "MENA"
+  },
+  {
+    "title": "ม.หอการค้าไทย ชี้เศรษฐกิจปี 70 โต 2–3% โพลปีใหม่สะพัด 1.17 แสนล้าน เตือน K-Shape ยังหนัก",
+    "link": "https://www.efin.finance/th/stock/news/detail/3FV1AA",
+    "pubDate": "2026-12-24 12:50:00",
+    "ts": 1798091400000,
+    "source": "EFIN"
+  },
+  {
+    "title": "SET ปิดเช้าบวก 6 จุด รับแรงซื้อแบงก์-หุ้นปันผล ลุ้น ครม.เคาะ TISA ทันปีนี้",
+    "link": "https://www.kaohoon.com/summary/891748",
+    "pubDate": "Thu, 24 Dec 2026 05:49:45 +0000",
+    "ts": 1798091385000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "ขอเชิญผู้ถือหุ้นเสนอวาระการประชุมและเสนอชื่อบุคคลเพื่อเข้ารับการเลือกตั้งเป็นกรรมการ",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108595101&symbol=BTS",
+    "pubDate": "2026-12-24T12:48:36+07:00",
+    "ts": 1798091316000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "BTS"
+  },
+  {
+    "title": "สรุปกระดานรายใหญ่เช้านี้ PTTEP มูลค่าสูงสุด 89.97 ล้านบาท",
+    "link": "https://www.kaohoon.com/summary/891744",
+    "pubDate": "Thu, 24 Dec 2026 05:45:08 +0000",
+    "ts": 1798091108000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "SELIC รับผลประเมิน FTSE Russell ESG Scores 3.2 คะแนน ชูธรรมาภิบาลและนวัตกรรม สร้างคุณค่าธุรกิจ",
+    "link": "https://www.ryt9.com/s/prg/12864887",
+    "pubDate": "Thu, 24 Dec 2026 12:44:40 +0700",
+    "ts": 1798091080000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นไทย:ปิดเช้าบวก 5.82 จุดรับแรงซื้อแบงก์-หุ้นปันผล ลุ้นครม.เคาะ TISA ทันปีนี้ แต่ upside ยังจำกัด",
+    "link": "https://www.infoquest.co.th/2026/698139",
+    "pubDate": "Thu, 24 Dec 2026 05:44:27 +0000",
+    "ts": 1798091067000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นไทย:ปิดเช้าบวก 5.82 จุดรับแรงซื้อแบงก์-หุ้นปันผล ลุ้นครม.เคาะ TISA ทันปีนี้ แต่ upside ยังจำกัด",
+    "link": "https://www.ryt9.com/s/iq/12864883",
+    "pubDate": "Thu, 24 Dec 2026 12:44:27 +0700",
+    "ts": 1798091067000,
+    "source": "RYT9 (SET)"
+  },
+  {
+    "title": "PLUS ยกระดับมาตรฐาน ESG สู่สากล คว้า FTSE Russell ESG Scores 4.1 คะแนน ตอกย้ำรากฐานการเติบโตที่ยั่งยืน",
+    "link": "https://www.ryt9.com/s/prg/12864888",
+    "pubDate": "Thu, 24 Dec 2026 12:44:21 +0700",
+    "ts": 1798091061000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "ประกันภัยไทยวิวัฒน์ชู Active Health รับเทรนด์สุขภาพปี 70 ลดเบี้ยสูงสุด 40%",
+    "link": "https://www.kaohoon.com/finance/891743",
+    "pubDate": "Thu, 24 Dec 2026 05:43:34 +0000",
+    "ts": 1798091014000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "ทีทีบี ตอกย้ำความสำเร็จกลยุทธ์ “ยกระดับ 3+” ชูผลลัพธ์ช่วยลดภาระหนี้คนไทย ยกระดับการดูแลลูกค้า และดิจิทัลแบงก์กิ้ง ตอกย้ำการเติบโตอย่างมีคุณภาพและยั่งยืน",
+    "link": "https://www.thaipr.net/finance/3790467",
+    "pubDate": "Thu, 24 Dec 2026 12:43:30 +0700",
+    "ts": 1798091010000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "สรุป SET100 เช้านี้ EA บวกสูงสุด 22%",
+    "link": "https://www.kaohoon.com/summary/891741",
+    "pubDate": "Thu, 24 Dec 2026 05:41:36 +0000",
+    "ts": 1798090896000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "ORN คว้า FTSE Russell ESG 4.4 จากเต็ม 5 คะแนน ตอกย้ำอสังหาฯ ยั่งยืนระดับสากล",
+    "link": "https://www.kaohoon.com/pr/891738",
+    "pubDate": "Thu, 24 Dec 2026 05:37:59 +0000",
+    "ts": 1798090679000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "การแต่งตั้งคณะกรรมการชุดย่อย",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108596901&symbol=TBN",
+    "pubDate": "2026-12-24T12:37:57+07:00",
+    "ts": 1798090677000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "TBN"
+  },
+  {
+    "title": "กรุงศรีสำรองเงินสดกว่า 10,000 ล้านบาทในช่วงเทศกาลปีใหม่ 2570 ให้บริการผ่านสาขา/กรุงศรีเอทีเอ็มทั่วประเทศ",
+    "link": "https://www.thaipr.net/finance/3790455",
+    "pubDate": "Thu, 24 Dec 2026 12:37:41 +0700",
+    "ts": 1798090661000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "รายการทางการเงินที่มีความเสี่ยงต่อฐานะการเงินและผลการดำเนินงาน และรายงานความคืบหน้าการแก้ไข (แก้ไข)",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108596501&symbol=META",
+    "pubDate": "2026-12-24T12:34:29+07:00",
+    "ts": 1798090469000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "META"
+  },
+  {
+    "title": "แจ้งมติที่ประชุมคณะกรรมการบริษัท ครั้งพิเศษที่ 1/2569 เกี่ยวกับการแก้ไขเปลี่ยนแปลงเงื่อนไขการเสนอขายหุ้นสามัญเพิ่มทุนให้แก่ผู้ถือหุ้นเดิมตามสัดส่วนการถือหุ้น (RO) และการคืนเงินค่าจองซื้อหุ้นสามัญเพิ่มทุน (แก้ไขครั้งที่ 3)",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108597001&symbol=META",
+    "pubDate": "2026-12-24T12:34:02+07:00",
+    "ts": 1798090442000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "META"
+  },
+  {
+    "title": "SELIC โชว์ FTSE Russell ESG Scores 3.2 คะแนน ตอกย้ำการดำเนินธุรกิจอย่างยั่งยืน",
+    "link": "https://www.kaohoon.com/pr/891732",
+    "pubDate": "Thu, 24 Dec 2026 05:33:01 +0000",
+    "ts": 1798090381000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "BIG LOT: รายการซื้อขายบิ๊กล็อตตลาดหุ้นไทยเช้านี้ (By Time)",
+    "link": "https://www.infoquest.co.th/2026/698167",
+    "pubDate": "Thu, 24 Dec 2026 05:32:33 +0000",
+    "ts": 1798090353000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "BIG LOT: รายการซื้อขายบิ๊กล็อตตลาดหุ้นไทยเช้านี้ (By Time)",
+    "link": "https://www.ryt9.com/s/iq/12864874",
+    "pubDate": "Thu, 24 Dec 2026 12:32:33 +0700",
+    "ts": 1798090353000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "BIG LOT: เช้านี้ PTTEP มูลค่าสูงสุด 89.97 ลบ.ราคาเฉลี่ย 142 บ./หุ้น",
+    "link": "https://www.infoquest.co.th/2026/698166",
+    "pubDate": "Thu, 24 Dec 2026 05:32:04 +0000",
+    "ts": 1798090324000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "BIG LOT: เช้านี้ PTTEP มูลค่าสูงสุด 89.97 ลบ.ราคาเฉลี่ย 142 บ./หุ้น",
+    "link": "https://www.ryt9.com/s/iq/12864873",
+    "pubDate": "Thu, 24 Dec 2026 12:32:04 +0700",
+    "ts": 1798090324000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "UBE คว้า FTSE Russell ESG 3.9 เหนือค่าเฉลี่ยอุตฯ โชว์คะแนนเต็ม 2 ด้าน",
+    "link": "https://www.kaohoon.com/pr/891733",
+    "pubDate": "Thu, 24 Dec 2026 05:31:30 +0000",
+    "ts": 1798090290000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "ปิดตลาด TFEX ช่วงเช้า วันที่ 24 ธ.ค. 69 สินค้า SET50 Index Futures มีปริมาณการซื้อขายรวมทั้งตลาด 173,811 สัญญา",
+    "link": "https://www.efin.finance/th/stock/news/detail/0FV1AA",
+    "pubDate": "2026-12-24 12:31:00",
+    "ts": 1798090260000,
+    "source": "EFIN"
+  },
+  {
+    "title": "เช้าวันนี้มีบิ๊กล็อต 16 หลักทรัพย์ PTTEP ซื้อขายสูงสุด 89.97 ลบ.",
+    "link": "https://www.efin.finance/th/stock/news/detail/0VV1AA",
+    "pubDate": "2026-12-24 12:31:00",
+    "ts": 1798090260000,
+    "source": "EFIN",
+    "tickerHint": "PTTEP"
+  },
+  {
+    "title": "HUAWEI Pura X Max พลิกโฉมการทำงานแห่งอนาคต ด้วยนวัตกรรมจอพับทรงกว้างรุ่นแรกของโลก ยกระดับสมาร์ทโฟนสู่พื้นที่ทำงานแห่งใหม่ในยุคดิจิทัล",
+    "link": "https://brandinside.asia/huawei-pura-x-max/",
+    "pubDate": "Thu, 24 Dec 2026 05:30:29 +0000",
+    "ts": 1798090229000,
+    "source": "Brand Inside"
+  },
+  {
+    "title": "แจ้งวันหยุดทำการของบริษัทฯ ประจำปี 2570",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108596301&symbol=AP",
+    "pubDate": "2026-12-24T12:30:02+07:00",
+    "ts": 1798090202000,
+    "source": "SET (ตลาดหลักทรัพย์)",
+    "tickerHint": "AP"
+  },
+  {
+    "title": "ส่งต่อโอกาส",
+    "link": "https://www.matichon.co.th/economy/coffee-break/news_6024932",
+    "pubDate": "Thu, 24 Dec 2026 05:29:30 +0000",
+    "ts": 1798090170000,
+    "source": "มติชน"
+  },
+  {
+    "title": "‘IU’ อ้อน “บังแอนา พี่ลี่มาแล้วค่า!” ปักหมุดกรุงเทพฯ เปิดเวิลด์ทัวร์ 16-17 ม.ค. 2027 ที่ราชมังฯ",
+    "link": "/news-825042-2",
+    "pubDate": "Thu, 24 Dec 2026 05:27:36 GMT",
+    "ts": 1798090056000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "ADB คว้าผลประเมิน FTSE Russell ESG Scores 3.7 คะแนน ตอกย้ำความยั่งยืนระดับสากล",
+    "link": "https://www.kaohoon.com/pr/891713",
+    "pubDate": "Thu, 24 Dec 2026 05:27:12 +0000",
+    "ts": 1798090032000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "‘แมคโดนัลด์’ ครบ 260 สาขาแล้ว แต่ขอเพิ่มอีก ‘เท่าตัว’ ในปี 2033 กางแผนจ้างคนกว่า 6 พัน ในอีก 7 ปี",
+    "link": "/mcdonalds-thailand-plan-2027-824986-2",
+    "pubDate": "Thu, 24 Dec 2026 05:25:09 GMT",
+    "ts": 1798089909000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "เป๊ก ผลิตโชค ส่ง ‘Forever Love’ เพลงแทนใจคนยังเชื่อในรัก ถ่ายทอดความผูกพันถึงแฟนๆ",
+    "link": "/news-825037-2",
+    "pubDate": "Thu, 24 Dec 2026 05:24:15 GMT",
+    "ts": 1798089855000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "WOLF & WANDER ตีความ ‘เพลงรัก’ ใหม่! พลิกเพลง Three Man Down สู่ Piano Electronic พร้อม VFX เปลี่ยนฤดูกาล",
+    "link": "/news-825030-2",
+    "pubDate": "Thu, 24 Dec 2026 05:21:54 GMT",
+    "ts": 1798089714000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "“กรมการค้าภายใน” ดันหมู่บ้านทำมาค้าขาย สร้างมูลค่า 1.5 พันลบ. ชูแปรรูปเกษตร Zero Waste",
+    "link": "https://www.kaohoon.com/pr/891724",
+    "pubDate": "Thu, 24 Dec 2026 05:20:17 +0000",
+    "ts": 1798089617000,
+    "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "[ประมวลภาพ] ยามะพี คัมแบ็กไทยในรอบ 15 ปี ชวน ไบร์ท-กลัฟ ขึ้นเวที เติมเต็มความฝันแฟนเจป๊อป",
+    "link": "/news-825018-2",
+    "pubDate": "Thu, 24 Dec 2026 05:17:59 GMT",
+    "ts": 1798089479000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "ร้านขายยาออนไลน์ BeDee ปรึกษาเภสัชกรฟรี ส่งทั่วไทย มั่นใจได้",
+    "link": "https://brandinside.asia/online-pharmacy-store/",
+    "pubDate": "Thu, 24 Dec 2026 05:16:20 +0000",
+    "ts": 1798089380000,
+    "source": "Brand Inside"
+  },
+  {
+    "title": "SIRI เปิดตัว “CEWA RAWAI” คอนโดฯ ติดทะเลภูเก็ต เลี้ยงสัตว์ได้ เตรียมจอง ม.ค. 70",
+    "link": "https://www.kaohoon.com/news/891639",
+    "pubDate": "Thu, 24 Dec 2026 05:16:05 +0000",
+    "ts": 1798089365000,
+    "source": "ข่าวหุ้น (ด่วน)"
+  },
+  {
+    "title": "โลกเปลี่ยนไปแค่ไหนในปี 2026 และอะไรกำลังรอเราอยู่ในปี 2027",
+    "link": "https://www.matichon.co.th/economy/news_6024943",
+    "pubDate": "Thu, 24 Dec 2026 05:14:22 +0000",
+    "ts": 1798089262000,
+    "source": "มติชน"
+  },
+  {
+    "title": "ปลุกมนตร์เสน่ห์โลกพ่อมด! HBO Max จัดแคมเปญทั่วเอเชีย เปลี่ยนแลนด์มาร์กไทยเป็นโลก Harry Potter",
+    "link": "/news-825005-2",
+    "pubDate": "Thu, 24 Dec 2026 05:13:05 GMT",
+    "ts": 1798089185000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "Cooking Class Chiang Mai: Learn Authentic Thai Dishes",
+    "link": "https://brandinside.asia/cooking-class-chiang-mai-2/",
+    "pubDate": "Thu, 24 Dec 2026 05:10:59 +0000",
+    "ts": 1798089059000,
+    "source": "Brand Inside"
+  },
+  {
+    "title": "UOBKH ปักธงปี 70 ปั้น Wealth ทะลุ 5 พันล้าน ชูสหรัฐฯ-ญี่ปุ่นเด่น มองหุ้นไทยยังฟื้นช้า",
+    "link": "https://www.ryt9.com/s/iq/12864869",
+    "pubDate": "Thu, 24 Dec 2026 12:07:13 +0700",
+    "ts": 1798088833000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นออสเตรเลีย: S&P/ASX 200 ปิดบวกสูงสุดในรอบ 2 สัปดาห์ รับแรงซื้อหุ้นเหมืองแร่",
+    "link": "https://www.infoquest.co.th/2026/698071",
+    "pubDate": "Thu, 24 Dec 2026 05:06:20 +0000",
+    "ts": 1798088780000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นออสเตรเลีย: S&P/ASX 200 ปิดบวกสูงสุดในรอบ 2 สัปดาห์ รับแรงซื้อหุ้นเหมืองแร่",
+    "link": "https://www.ryt9.com/s/iq/12864867",
+    "pubDate": "Thu, 24 Dec 2026 12:06:20 +0700",
+    "ts": 1798088780000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "หุ้น ILM ส่งท้ายปีด้วยโมเมนตัมน่าจับตา!! ลุยแคมเปญ \"ไทยช่วยไทย\" แจกความคุ้มให้ลูกค้ารับปีใหม่",
+    "link": "https://www.ryt9.com/s/prg/12864868",
+    "pubDate": "Thu, 24 Dec 2026 12:05:45 +0700",
+    "ts": 1798088745000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "ถอดบทเรียน GO WHOLESALE เลิกแข่งเปิดสาขาใหญ่ ต้องส่งไซส์เล็กเจาะทำเลชุมชน หวังอยู่รอดในสมรภูมิอาหารมูลค่า 7 แสนล้าน",
+    "link": "https://thestandard.co/go-wholesale-strategy-small-format-expansion/",
+    "pubDate": "Thu, 24 Dec 2026 05:04:36 +0000",
+    "ts": 1798088676000,
+    "source": "Standard Wealth"
+  },
+  {
+    "title": "“ฮั่วเซ่งเฮง” ชี้เงินเฟ้อเสี่ยงยืดเยื้อ หนุนทองคำระยะยาว",
+    "link": "https://www.kaohoon.com/news/891716",
+    "pubDate": "Thu, 24 Dec 2026 05:03:47 +0000",
+    "ts": 1798088627000,
+    "source": "ข่าวหุ้น (ด่วน)"
+  },
+  {
+    "title": "เปิดโผหุ้น 8 หุ้นเด่น รับอานิสงส์สหรัฐฯ - จีนขยายเวลาสงบศีก 6 เดือน - ลดเสี่ยง Trade War ภายในครึ่งแรกปี 70",
+    "link": "https://www.efin.finance/th/stock/news/detail/xFV1AA",
+    "pubDate": "2026-12-24 12:03:00",
+    "ts": 1798088580000,
+    "source": "EFIN"
+  },
+  {
+    "title": "BAY ผนึก Google ยกระดับบริการชำระเงินออนไลน์ผ่าน Google Pay เชื่อม krungsri app",
+    "link": "https://www.efin.finance/th/stock/news/detail/xVV1AA",
+    "pubDate": "2026-12-24 12:03:00",
+    "ts": 1798088580000,
+    "source": "EFIN",
+    "tickerHint": "BAY"
+  },
+  {
+    "title": "ทีทีบี เตรียมสำรองธนบัตร – แจ้งวันหยุดสาขา ช่วงเทศกาลปีใหม่ 2570",
+    "link": "https://www.thaipr.net/finance/3790432",
+    "pubDate": "Thu, 24 Dec 2026 12:02:43 +0700",
+    "ts": 1798088563000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "เอพี ไทยแลนด์ ปิดปี 2569 คว้า 66 รางวัลระดับสากลและระดับประเทศ ตอกย้ำผู้นำอสังหาฯ ไทย แข็งแกร่งทุกมิติ จากความเข้าใจชีวิต สู่การยกระดับมาตรฐานการอยู่อาศัยของอสังหาฯ ไทย",
+    "link": "/ap-thai-825006-2",
+    "pubDate": "Thu, 24 Dec 2026 05:00:24 GMT",
+    "ts": 1798088424000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "บล.ยูโอบี เคย์เฮียน โชว์แกร่งปี 69 โตตามเป้า กางแผนปี 70 รุกธุรกิจ Wealth Management",
+    "link": "https://hoonsmart.com/archives/454742",
+    "pubDate": "Thu, 24 Dec 2026 04:59:59 +0000",
+    "ts": 1798088399000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "BYD-EA กอดคอบวก! ผู้ถือหุ้นโหวตท่วมท้น 99.65% ไฟเขียวแปลงหนี้ TSB เป็นทุน",
+    "link": "https://www.kaohoon.com/breakingnews/891711",
+    "pubDate": "Thu, 24 Dec 2026 04:59:38 +0000",
+    "ts": 1798088378000,
+    "source": "ข่าวหุ้น (ด่วน)"
+  },
+  {
+    "title": "“โก โฮลเซลล์” ส่ง GO Bonus ผนึกไทยช่วยไทย หนุนผู้ประกอบการรับกำลังซื้อปลายปี",
+    "link": "https://www.kaohoon.com/pr/891693",
+    "pubDate": "Thu, 24 Dec 2026 04:58:34 +0000",
+    "ts": 1798088314000,
+    "source": "ข่าวหุ้น (ด่วน)"
+  },
+  {
+    "title": "อโกด้า เผย พัทยา-ญี่ปุ่น ครองจุดยอดฮิตคนไทยเลือกเคานต์ดาวน์ 2570",
+    "link": "https://www.matichon.co.th/economy/news_6025162",
+    "pubDate": "Thu, 24 Dec 2026 04:57:45 +0000",
+    "ts": 1798088265000,
+    "source": "มติชน"
+  },
+  {
+    "title": "[ประมวลภาพ] มากกว่า Music Festival! “In The Mood 2026” รวมโชว์พิเศษศิลปินดัง เติมมู้ดความสุขให้ทุกไลฟ์สไตล์",
+    "link": "/news-824993-2",
+    "pubDate": "Thu, 24 Dec 2026 04:56:58 GMT",
+    "ts": 1798088218000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นฮ่องกง: ฮั่งเส็งปิดบวก 103.92 จุด ขานรับสหรัฐฯ-จีน ขยายเวลาพักรบการค้า",
+    "link": "https://www.infoquest.co.th/2026/698120",
+    "pubDate": "Thu, 24 Dec 2026 04:53:42 +0000",
+    "ts": 1798088022000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นฮ่องกง: ฮั่งเส็งปิดบวก 103.92 จุด ขานรับสหรัฐฯ-จีน ขยายเวลาพักรบการค้า",
+    "link": "https://www.ryt9.com/s/iq/12864858",
+    "pubDate": "Thu, 24 Dec 2026 11:53:42 +0700",
+    "ts": 1798088022000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "Supersports คว้า 6 รางวัลระดับประเทศ-นานาชาติ เดินเกมรุกสู่ Sports Destination ขับเคลื่อนวงการกีฬาไทย",
+    "link": "/news-824990-2",
+    "pubDate": "Thu, 24 Dec 2026 04:52:54 GMT",
+    "ts": 1798087974000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "EXIM BANK เปิดรับสมัคร EXIM 2X รุ่นที่ 4 เปลี่ยนศักยภาพธุรกิจไทย สู่โอกาสเติบโตในตลาดโลก ชูการประเมินความพร้อมส่งออก 360 องศา พร้อม Mentor คู่คิดตลอดหลักสูตร",
+    "link": "https://www.thaipr.net/finance/3790415",
+    "pubDate": "Thu, 24 Dec 2026 11:52:12 +0700",
+    "ts": 1798087932000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "“ทีทีบี” สำรองเงินรับปีใหม่ 8.5 พันล้าน สาขานอกห้างปิด 4 วันรวด",
+    "link": "https://hoonsmart.com/archives/454741",
+    "pubDate": "Thu, 24 Dec 2026 04:50:42 +0000",
+    "ts": 1798087842000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "เคทีซีผนึกพันธมิตรค้าปลีก รับแรงส่ง “ไทยช่วยไทย” กระตุ้นกำลังซื้อสินค้ากลุ่มบ้านรับปี 2570",
+    "link": "https://www.thaipr.net/finance/3790408",
+    "pubDate": "Thu, 24 Dec 2026 11:47:36 +0700",
+    "ts": 1798087656000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "ธนาคารไทยพาณิชย์สำรองธนบัตรช่วงเทศกาลปีใหม่ 2570",
+    "link": "https://www.thaipr.net/finance/3790396",
+    "pubDate": "Thu, 24 Dec 2026 11:41:39 +0700",
+    "ts": 1798087299000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "หุ้นเด่นวันนี้ : 20 หุ้นขวัญใจรายย่อย ผลงานปีนี้แจ่ม ส่วนใหญ่ราคาบวก-งบฯโต",
+    "link": "https://www.efinancethai.com/HotStocks/hot_stock_24_12_69",
+    "pubDate": "2026-12-24 11:39:00",
+    "ts": 1798087140000,
+    "source": "EFIN"
+  },
+  {
+    "title": "กสิกรไทยสำรองเงินสด 29,900 ล้านบาท รับเทศกาลปีใหม่",
+    "link": "https://www.thaipr.net/finance/3790384",
+    "pubDate": "Thu, 24 Dec 2026 11:38:22 +0700",
+    "ts": 1798087102000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "ตลาดหุ้นเอเชียปิดเช้าบวกส่วนใหญ่ ขานรับสหรัฐฯ-จีนขยายเวลาพักรบการค้า",
+    "link": "https://www.infoquest.co.th/2026/698062",
+    "pubDate": "Thu, 24 Dec 2026 04:36:42 +0000",
+    "ts": 1798087002000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "ตลาดหุ้นเอเชียปิดเช้าบวกส่วนใหญ่ ขานรับสหรัฐฯ-จีนขยายเวลาพักรบการค้า",
+    "link": "https://www.ryt9.com/s/iq/12864842",
+    "pubDate": "Thu, 24 Dec 2026 11:36:42 +0700",
+    "ts": 1798087002000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "กรมศุลกากรเปิดสถิติจับกุม ‘ขยะพิษ’ สูงสุดรอบ 3 ปี",
+    "link": "https://thestandard.co/customs-department-toxic-waste-seizures/",
+    "pubDate": "Thu, 24 Dec 2026 04:33:22 +0000",
+    "ts": 1798086802000,
+    "source": "Standard Wealth"
+  },
+  {
+    "title": "แสนสิริ ชวนปักหมุดจุดเช็กอินส่งท้ายปี “CHRISTMAS THAT WE REMEMBER” สัมผัส 5 เรื่องราวต้นคริสต์มาสสุดอบอุ่น ณ T77 Community สุขุมวิท",
+    "link": "/sansiri-824975-2",
+    "pubDate": "Thu, 24 Dec 2026 04:32:29 GMT",
+    "ts": 1798086749000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "เช็กธุรกิจ ‘รุ่ง vs ร่วง’ ปี 2570 ใครจะไปต่อ ใครต้องระวัง?",
+    "link": "https://thestandard.co/business-trends-winners-losers-2027/",
+    "pubDate": "Thu, 24 Dec 2026 04:30:36 +0000",
+    "ts": 1798086636000,
+    "source": "Standard Wealth"
+  },
+  {
+    "title": "GCAP GOLD จับตาเงินเฟ้อ PCE ก่อนหยุดยาวคริสต์มาส ชี้ทองฟื้นได้จำกัดแม้เงินเฟ้อชะลอ",
+    "link": "https://www.thaipr.net/finance/3790345",
+    "pubDate": "Thu, 24 Dec 2026 11:30:14 +0700",
+    "ts": 1798086614000,
+    "source": "ThaiPR"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นอินเดีย: ดัชนี Sensex เปิดบวกเพียง 25.24 จุด หลังเงินเฟ้อสหรัฐฯ หนุนคาดการณ์เฟดขึ้นดอกเบี้ย",
+    "link": "https://www.infoquest.co.th/2026/698110",
+    "pubDate": "Thu, 24 Dec 2026 04:25:20 +0000",
+    "ts": 1798086320000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "ภาวะตลาดหุ้นอินเดีย: ดัชนี Sensex เปิดบวกเพียง 25.24 จุด หลังเงินเฟ้อสหรัฐฯ หนุนคาดการณ์เฟดขึ้นดอกเบี้ย",
+    "link": "https://www.ryt9.com/s/iq/12864833",
+    "pubDate": "Thu, 24 Dec 2026 11:25:20 +0700",
+    "ts": 1798086320000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "จอห์นสัน แอนด์ จอห์นสัน จัดกิจกรรม Exclusive Eye Care Experience มุ่งสร้างความตระหนักรู้เรื่องสุขภาพดวงตา",
+    "link": "/acuvue-824955-2",
+    "pubDate": "Thu, 24 Dec 2026 04:25:09 GMT",
+    "ts": 1798086309000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "ฮั่วเซ่งเฮง ชี้เศรษฐกิจโลกถึงจุดเปลี่ยนหลัง `เจดี แวนซ์` ประกาศสิ้นสุดยุคโลกาภิวัตน์ จับตาเงินเฟ้อ-หุ้นเทคฯ",
+    "link": "https://www.efin.finance/th/stock/news/detail/tlV1AA",
+    "pubDate": "2026-12-24 11:25:00",
+    "ts": 1798086300000,
+    "source": "EFIN"
+  },
+  {
+    "title": "คจร. เคาะขยายรถไฟฟ้าสายใหม่ 18 เส้นทาง เชื่อมกทม.-ปริมณฑล",
+    "link": "https://www.matichon.co.th/economy/news_6025082",
+    "pubDate": "Thu, 24 Dec 2026 04:24:54 +0000",
+    "ts": 1798086294000,
+    "source": "มติชน"
+  },
+  {
+    "title": "ซิซซ์เล่อร์ปลุกสเต๊กจานร้อน เปิด ‘Sizzler Original’ ที่เอกมัย ทดลองว่าความคิดถึงจะพาลูกค้ากลับมาบ่อยแค่ไหน",
+    "link": "/sizzler-original-824954-2",
+    "pubDate": "Thu, 24 Dec 2026 04:20:26 GMT",
+    "ts": 1798086026000,
+    "source": "TODAY Biz"
+  },
+  {
+    "title": "SUSTAINABILITY : เมื่อท้องฟ้าต้องเติบโตไปพร้อมโลก! Bangkok Airways-KBank เปิดก้าวใหม่ การบินยั่งยืน",
+    "link": "https://www.efinancethai.com/sustainability/bangkok-airways-kbank-carbon-credit-forward-sustainable-aviation",
+    "pubDate": "2026-12-24 11:19:00",
+    "ts": 1798085940000,
+    "source": "EFIN"
+  },
+  {
+    "title": "FNS ขาย MK 36.81% เกลี้ยงพอร์ต ให้ ‘รวิพรรณ จารุทวี’ ต้องตั้งโต๊ะเทนเดอร์ฯ",
+    "link": "https://hoonsmart.com/archives/454735",
+    "pubDate": "Thu, 24 Dec 2026 04:17:16 +0000",
+    "ts": 1798085836000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "QTC รับรางวัล CSR-DIW Award 2569  ชูรากฐาน ESG ขับเคลื่อนธุรกิจพลังงานสะอาดเติบโตยั่งยืน",
+    "link": "https://www.share2trade.com/news/62448/qtc-%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%A7%E0%B8%B1%E0%B8%A5-csr-diw-award-2569-%E0%B8%8A%E0%B8%B9%E0%B8%A3%E0%B8%B2%E0%B8%81%E0%B8%90%E0%B8%B2%E0%B8%99-esg-%E0%B8%82%E0%B8%B1%E0%B8%9A%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%98%E0%B8%B8%E0%B8%A3%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%9E%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%B0%E0%B8%AD%E0%B8%B2%E0%B8%94%E0%B9%80%E0%B8%95%E0%B8%B4%E0%B8%9A%E0%B9%82%E0%B8%95%E0%B8%A2%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%A2%E0%B8%B7%E0%B8%99",
+    "pubDate": "Thu, 24 Dec 2026 11:15:14 +0700",
+    "ts": 1798085714000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "QTC คว้า CSR-DIW Award 2569",
+    "link": "https://hoonsmart.com/archives/454730",
+    "pubDate": "Thu, 24 Dec 2026 04:14:20 +0000",
+    "ts": 1798085660000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "10 หุ้น SET 50 ยีลด์ปันผลปี 69 เด่น",
+    "link": "https://www.share2trade.com/news/62439/10-%E0%B8%AB%E0%B8%B8%E0%B9%89%E0%B8%99-set-50-%E0%B8%A2%E0%B8%B5%E0%B8%A5%E0%B8%94%E0%B9%8C%E0%B8%9B%E0%B8%B1%E0%B8%99%E0%B8%9C%E0%B8%A5%E0%B8%9B%E0%B8%B5-69-%E0%B9%80%E0%B8%94%E0%B9%88%E0%B8%99",
+    "pubDate": "Thu, 24 Dec 2026 11:11:49 +0700",
+    "ts": 1798085509000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "“PEACE” ผนึก “CIRCULAR” เปลี่ยนขวดพลาสติกเป็นของขวัญรักษ์โลก ผ่านโครงการ “Neighbors Go Green”",
+    "link": "https://www.share2trade.com/news/62447/peace-%E0%B8%9C%E0%B8%99%E0%B8%B6%E0%B8%81-circular-%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99%E0%B8%82%E0%B8%A7%E0%B8%94%E0%B8%9E%E0%B8%A5%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B8%A7%E0%B8%B1%E0%B8%8D%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B9%8C%E0%B9%82%E0%B8%A5%E0%B8%81-%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3-neighbors-go-green",
+    "pubDate": "Thu, 24 Dec 2026 11:10:33 +0700",
+    "ts": 1798085433000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "UOBKH คาดผลงานปี 69 รายได้โต 34% ตามเป้า เร่งเครื่องรุก Wealth ดึงลูกค้ามั่งคั่ง หวั่งเพิ่มรายได้ระยะยาว",
+    "link": "https://www.efin.finance/th/stock/news/detail/rlV1AA",
+    "pubDate": "2026-12-24 11:08:00",
+    "ts": 1798085280000,
+    "source": "EFIN"
+  },
+  {
+    "title": "ORN คว้า FTSE Russell ESG 4.4 คะแนน จากคะแนนเต็ม 5.0 ตอกย้ำอสังหาฯ ยั่งยืนระดับสากล",
+    "link": "https://www.share2trade.com/news/62446/orn-%E0%B8%84%E0%B8%A7%E0%B9%89%E0%B8%B2-ftse-russell-esg-44-%E0%B8%84%E0%B8%B0%E0%B9%81%E0%B8%99%E0%B8%99-%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%84%E0%B8%B0%E0%B9%81%E0%B8%99%E0%B8%99%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1-50-%E0%B8%95%E0%B8%AD%E0%B8%81%E0%B8%A2%E0%B9%89%E0%B8%B3%E0%B8%AD%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%B2%E0%B8%AF-%E0%B8%A2%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%A2%E0%B8%B7%E0%B8%99%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%B2%E0%B8%81%E0%B8%A5",
+    "pubDate": "Thu, 24 Dec 2026 11:05:28 +0700",
+    "ts": 1798085128000,
+    "source": "Share2Trade"
+  },
+  {
+    "title": "มองมุมต่าง: เปิดโผ 54 HFT โลกบุก“ญี่ปุ่น” สะท้อนโจทย์ตลาดหุ้นไทย “เปิดรับ-ปิดกั้น”ยกระดับการแข่งขันตลาดทุนสากล",
+    "link": "https://www.infoquest.co.th/2026/697681",
+    "pubDate": "Thu, 24 Dec 2026 04:05:01 +0000",
+    "ts": 1798085101000,
+    "source": "InfoQuest"
+  },
+  {
+    "title": "มองมุมต่าง: เปิดโผ 54 HFT โลกบุก\"ญี่ปุ่น\" สะท้อนโจทย์ตลาดหุ้นไทย \"เปิดรับ-ปิดกั้น\"ยกระดับการแข่งขันตลาดทุนสากล",
+    "link": "https://www.ryt9.com/s/iq/12864831",
+    "pubDate": "Thu, 24 Dec 2026 11:05:01 +0700",
+    "ts": 1798085101000,
+    "source": "RYT9 (หุ้น)"
+  },
+  {
+    "title": "ฺBGRIM เสริมสกิลคนยุค AI จัด ” B.Grimm AI Day” ดึงผู้นำเทคฯ ให้ความรู้",
+    "link": "https://hoonsmart.com/archives/454716",
+    "pubDate": "Thu, 24 Dec 2026 04:03:11 +0000",
+    "ts": 1798084991000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "PHOL รับผลประเมิน FTSE Russell ESG 3.7 คะแนน  เพิ่มขึ้นจากปีก่อนและสูงกว่าค่าเฉลี่ยกลุ่มอุตสาหกรรม โชว์ Governance เต็ม 5 คะแนน",
+    "link": "https://www.share2trade.com/news/62445/phol-%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9C%E0%B8%A5%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%A1%E0%B8%B4%E0%B8%99-ftse-russell-esg-37-%E0%B8%84%E0%B8%B0%E0%B9%81%E0%B8%99%E0%B8%99-%E0%B9%80%E0%B8%9E%E0%B8%B4%E0%B9%88%E0%B8%A1%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9B%E0%B8%B5%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%AA%E0%B8%B9%E0%B8%87%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%84%E0%B9%88%E0%B8%B2%E0%B9%80%E0%B8%89%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%81%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%AD%E0%B8%B8%E0%B8%95%E0%B8%AA%E0%B8%B2%E0%B8%AB%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1-%E0%B9%82%E0%B8%8A%E0%B8%A7%E0%B9%8C-governance-%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1-5-%E0%B8%84%E0%B8%B0%E0%B9%81%E0%B8%99%E0%B8%99",
+    "pubDate": "Thu, 24 Dec 2026 11:03:11 +0700",
+    "ts": 1798084991000,
+    "source": "Share2Trade"
+  },
+  {
     "title": "SUSTAINABILITY : แกะรอยสารคดี ’เลือดลวงโลก‘ ทำเงินกว่า 4,500 ล้านบาท  บทเรียน ESG ความหวังผู้ป่วยสู่อาณาจักระดมทุน 3 แสนล้าน",
     "link": "https://www.efinancethai.com/sustainability/theranos-elizabeth-holmes-blood-testing-fraud-esg-governance-lessons",
     "pubDate": "2026-12-24 11:00:00",
@@ -12,6 +672,13 @@
     "pubDate": "Thu, 24 Dec 2026 10:59:26 +0700",
     "ts": 1798084766000,
     "source": "Share2Trade"
+  },
+  {
+    "title": "ดอกเบี้ยต่ำอาจไม่อยู่ยาว! หนุนหุ้นแบงก์–Domestic Play",
+    "link": "https://hoonsmart.com/archives/454717",
+    "pubDate": "Thu, 24 Dec 2026 03:55:54 +0000",
+    "ts": 1798084554000,
+    "source": "HOONSMART"
   },
   {
     "title": "“กรภัทร” ชี้ SET แกว่งขึ้น รับหุ้นชิปฟื้น-สหรัฐฯ จีนยืดพักรบการค้า ชู DELTA-KCE-THAI",
@@ -204,6 +871,20 @@
     "source": "Share2Trade"
   },
   {
+    "title": "ตลาดหุ้นโตเกียว-เอเชีย บวก หุ้นเทค ฯ นำตลาด",
+    "link": "https://hoonsmart.com/archives/454708",
+    "pubDate": "Thu, 24 Dec 2026 02:56:30 +0000",
+    "ts": 1798080990000,
+    "source": "HOONSMART"
+  },
+  {
+    "title": "แนะหมุนเล่นหุ้นกลุ่มอ่อนไหวดอกเบี้ย ชู อิเล็กฯ-AI Cloud-หลบ 3 กลุ่มน้ำมันพุ่ง",
+    "link": "https://hoonsmart.com/archives/454705",
+    "pubDate": "Thu, 24 Dec 2026 02:56:03 +0000",
+    "ts": 1798080963000,
+    "source": "HOONSMART"
+  },
+  {
     "title": "กสิกรไทยสำรองเงินสด 29,900 ล้านบาท รับเทศกาลปีใหม่",
     "link": "https://www.share2trade.com/news/62436/%E0%B8%81%E0%B8%AA%E0%B8%B4%E0%B8%81%E0%B8%A3%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%AA%E0%B8%B3%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%94-29900-%E0%B8%A5%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%97-%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%81%E0%B8%B2%E0%B8%A5%E0%B8%9B%E0%B8%B5%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88",
     "pubDate": "Thu, 24 Dec 2026 09:53:48 +0700",
@@ -216,6 +897,13 @@
     "pubDate": "Thu, 24 Dec 2026 02:52:06 +0000",
     "ts": 1798080726000,
     "source": "ข่าวหุ้น"
+  },
+  {
+    "title": "ดาวโจนส์ปิดบวก 325 จุด Nvidis นำหุ้นเทคฟื้น",
+    "link": "https://hoonsmart.com/archives/454703",
+    "pubDate": "Thu, 24 Dec 2026 02:51:54 +0000",
+    "ts": 1798080714000,
+    "source": "HOONSMART"
   },
   {
     "title": "AWC ปั้น AWR ปักธง REIT IPO ใหญ่สุดตลาดทุนไทย คาดมาร์เก็ตแคป 4.3 หมื่นล้านบาท",
@@ -272,6 +960,13 @@
     "pubDate": "2026-12-24 09:46:00",
     "ts": 1798080360000,
     "source": "EFIN"
+  },
+  {
+    "title": "CGSI : SET 1,450-1,465 ปัจจัยภายนอกเอื้อตลาดหุ้นเขียว",
+    "link": "https://hoonsmart.com/archives/454700",
+    "pubDate": "Thu, 24 Dec 2026 02:44:34 +0000",
+    "ts": 1798080274000,
+    "source": "HOONSMART"
   },
   {
     "title": "ADB ชู  ESG สู่ระดับสากล คว้าผลประเมิน FTSE Russell ESG Scores  3.7 คะแนน",
