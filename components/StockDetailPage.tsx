@@ -806,7 +806,7 @@ export default function StockDetailPage({
                 <Tile
                   label="จากจุดสูง 52W"
                   value={fromHigh ? signedPct(fromHigh.pct) : '—'}
-                  sub={fromHigh ? `สูงสุด ${fromHigh.high.toFixed(2)}` : undefined}
+                  sub={fromHigh ? `สูงสุด ${fromHigh.high.toFixed(2)} (ปรับปันผล)` : undefined}
                   testId="sum-52w"
                 />
                 <Tile
