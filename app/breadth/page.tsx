@@ -34,7 +34,7 @@ function ChartCard({
   title: string;
   subtitle?: string;
   children: React.ReactNode;
-  generatedAt: string;
+  generatedAt: string | null;
 }) {
   return (
     <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4 shadow-sm hover:border-white/[0.12] transition-colors">
@@ -43,7 +43,7 @@ function ChartCard({
           <h2 className="text-[13.5px] font-bold text-white tracking-tight">{title}</h2>
           {subtitle && <p className="text-[11px] text-white/40 mt-0.5">{subtitle}</p>}
         </div>
-        <span className="text-[10px] font-medium text-white/30">สแกนล่าสุด: {formatShortThaiDate(generatedAt)}</span>
+        <span className="text-[10px] font-medium text-white/30">{generatedAt ? `สแกนล่าสุด: ${formatShortThaiDate(generatedAt)}` : 'ไม่ทราบเวลาข้อมูล'}</span>
       </div>
       {children}
     </div>
@@ -55,7 +55,7 @@ export default function BreadthPage() {
   const [showRuleInfo, setShowRuleInfo] = useState<boolean>(false);
   const [kbOpen, setKbOpen] = useState<boolean>(false); // Knowledge Base พับเป็นค่าเริ่มต้น
   const [dynamicData, setDynamicData] = useState<{
-    generatedAt: string;
+    generatedAt: string | null;
     stage: MarketStage;
     bars: SetIndexBar[];
     rows: BreadthRow[];
@@ -72,7 +72,7 @@ export default function BreadthPage() {
       .then(d => {
         if (!d) return;
         setDynamicData({
-          generatedAt: d.generated_at || breadthGeneratedAt,
+          generatedAt: d.generated_at || null,
           stage: d.market_stage || marketStage,
           bars: d.set_index || setIndexBars,
           rows: d.breadth || breadthRows,
@@ -110,7 +110,7 @@ export default function BreadthPage() {
               </span>
             </div>
             <p className={`text-[12px] text-white/40 mt-1 ${READABLE}`}>
-              ดัชนีสุขภาพความกว้างของตลาดหุ้นไทย · ข้อมูลล่าสุด ณ {formatThaiDate(dynamicData.generatedAt)}
+              ดัชนีสุขภาพความกว้างของตลาดหุ้นไทย · {dynamicData.generatedAt ? `ข้อมูลล่าสุด ณ ${formatThaiDate(dynamicData.generatedAt)}` : 'ไม่ทราบเวลาข้อมูล'}
             </p>
           </div>
 

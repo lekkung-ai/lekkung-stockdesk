@@ -312,9 +312,7 @@ function SepaContent({ bearRaw, reportBar }: { bearRaw: unknown; reportBar: Repo
           return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);
         }
         if (sortConfig.key === '__days') {
-          const aVal = daysInScan('sepa', a.Ticker) ?? -1;
-          const bVal = daysInScan('sepa', b.Ticker) ?? -1;
-          return sortConfig.dir === 'asc' ? aVal - bVal : bVal - aVal;
+          return compareNullLast(daysInScan('sepa', a.Ticker), daysInScan('sepa', b.Ticker), sortConfig.dir);
         }
         // คอลัมน์ VCP เรียงตาม VCP_T · ถึง Pivot ตาม VCP_ToPivot · null อยู่ท้ายทั้ง asc/desc
         if (sortConfig.key === '__vcp') return compareNullLast(vcp(a).VCP_T, vcp(b).VCP_T, sortConfig.dir);
@@ -527,7 +525,7 @@ function SepaContent({ bearRaw, reportBar }: { bearRaw: unknown; reportBar: Repo
                 <div className="flex justify-end"><TrendSparkline data={sparklineMap[s.Ticker]} /></div>
               </Td>
               <Td right mono>
-                <span className="text-white/60">{daysInScan('sepa', s.Ticker) ?? 1}</span>
+                <span className="text-white/60">{daysInScan('sepa', s.Ticker) ?? '—'}</span>
               </Td>
               <Td right mono>
                 <FirstDayCell first={firstDayByTicker.get(s.Ticker) ?? null} pct={firstDayPct(s)} />

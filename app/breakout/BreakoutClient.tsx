@@ -7,6 +7,7 @@ import { DEFAULT_MIN_ADTV_MB, adtvCounts, inMinAdtv, parseAdtv } from '@/lib/liq
 import AdtvFilter from '@/components/AdtvFilter';
 import { breakoutData } from '@/lib/strategyData/breakout';
 import { daysInScan } from '@/lib/scanDays';
+import { compareNullLast } from '@/lib/sepaTier';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import StaleDataBanner from '@/components/StaleDataBanner';
 import ScanWarningBanner from '@/components/ScanWarningBanner';
@@ -133,9 +134,7 @@ function BreakoutContent({ reportBar }: { reportBar: ReportBarData | null }) {
           return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);
         }
         if (sortConfig.key === '__days') {
-          const aVal = daysInScan('breakout', a.Ticker) ?? -1;
-          const bVal = daysInScan('breakout', b.Ticker) ?? -1;
-          return sortConfig.dir === 'asc' ? aVal - bVal : bVal - aVal;
+          return compareNullLast(daysInScan('breakout', a.Ticker), daysInScan('breakout', b.Ticker), sortConfig.dir);
         }
         const aVal = (a as any)[sortConfig.key];
         const bVal = (b as any)[sortConfig.key];
@@ -284,7 +283,7 @@ function BreakoutContent({ reportBar }: { reportBar: ReportBarData | null }) {
                   <div className="flex justify-end"><TrendSparkline data={sparklineMap[s.Ticker]} /></div>
                 </Td>
                 <Td right mono>
-                  <span className="text-white/60">{daysInScan('breakout', s.Ticker) ?? 1}</span>
+                  <span className="text-white/60">{daysInScan('breakout', s.Ticker) ?? '—'}</span>
                 </Td>
                 <Td right mono>
                   <FirstDayCell first={firstDayByTicker.get(s.Ticker) ?? null} pct={firstDayPct(s)} />

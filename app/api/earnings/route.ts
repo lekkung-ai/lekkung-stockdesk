@@ -103,9 +103,7 @@ export async function GET() {
       headers: { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=60' },
     });
   } catch {
-    return Response.json(
-      { generatedAt: null, windowDays: 45, universeSize: 0, buckets: {}, announcements: [], calendar: [] },
-      { status: 200 }
-    );
+    // อ่านไม่ได้ ≠ ไม่มีประกาศงบ: ตอบ error และห้าม cache
+    return Response.json({ error: 'earnings_unavailable' }, { status: 500, headers: { 'Cache-Control': 'no-store' } });
   }
 }

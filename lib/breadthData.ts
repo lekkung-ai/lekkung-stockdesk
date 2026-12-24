@@ -47,7 +47,7 @@ interface BreadthJson {
 const b = (rawBreadth as any)?.default ?? rawBreadth ?? {};
 const breadth = b as unknown as BreadthJson;
 
-export const breadthGeneratedAt: string = breadth.generated_at || new Date().toISOString();
+export const breadthGeneratedAt: string | null = breadth.generated_at || null; // null = ไม่ทราบเวลาข้อมูล
 export const breadthUniverse = breadth.universe || { count: 0, min_history_days: 0, note: '' };
 export const breadthConfig = breadth.config || { ma_periods: [], new_high_low_window: 252, dd_min_decline_pct: 0.2, ftd_min_gain_pct: 1.5, ftd_window_start_day: 4, ftd_window_end_day: 10 };
 export const marketStage: MarketStage = breadth.market_stage || { stage: 'Uptrend', dd_count_25d: 0, pct_above_ma50_today: null, rule: '' };

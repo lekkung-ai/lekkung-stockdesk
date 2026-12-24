@@ -51,8 +51,8 @@ interface MacroCommoditiesJson {
 const m = (rawMacro as any)?.default ?? rawMacro ?? {};
 const macro = m as unknown as MacroCommoditiesJson;
 
-export const macroGeneratedAt: string = macro.generated_at || new Date().toISOString();
-export const macroSeriesDays: number = macro.series_days || 180;
+export const macroGeneratedAt: string | null = macro.generated_at || null; // null = ไม่ทราบเวลาข้อมูล
+export const macroSeriesDays: number | null = macro.series_days || null; // null = ไม่แสดงช่วง
 export const macroZoneLabels: Record<MacroZone, string> = macro.zones || {
   energy: 'พลังงาน',
   agri: 'เกษตร-อาหาร',

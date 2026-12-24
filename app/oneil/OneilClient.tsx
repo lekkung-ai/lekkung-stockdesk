@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { oneilData } from '@/lib/strategyData/oneil';
 import { daysInScan } from '@/lib/scanDays';
+import { compareNullLast } from '@/lib/sepaTier';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import StaleDataBanner from '@/components/StaleDataBanner';
 import ScanWarningBanner from '@/components/ScanWarningBanner';
@@ -64,9 +65,7 @@ export default function OneilClient({ reportBar }: { reportBar: ReportBarData | 
           return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);
         }
         if (sortConfig.key === '__days') {
-          const aVal = daysInScan('oneil', a.Ticker) ?? -1;
-          const bVal = daysInScan('oneil', b.Ticker) ?? -1;
-          return sortConfig.dir === 'asc' ? aVal - bVal : bVal - aVal;
+          return compareNullLast(daysInScan('oneil', a.Ticker), daysInScan('oneil', b.Ticker), sortConfig.dir);
         }
         const aVal = (a as any)[sortConfig.key];
         const bVal = (b as any)[sortConfig.key];

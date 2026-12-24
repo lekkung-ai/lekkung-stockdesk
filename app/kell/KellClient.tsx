@@ -7,6 +7,7 @@ import AdtvFilter from '@/components/AdtvFilter';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { kellData } from '@/lib/strategyData/kell';
 import { daysInScan } from '@/lib/scanDays';
+import { compareNullLast } from '@/lib/sepaTier';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import StaleDataBanner from '@/components/StaleDataBanner';
 import ScanWarningBanner from '@/components/ScanWarningBanner';
@@ -174,9 +175,7 @@ function KellContent({ reportBar }: { reportBar: ReportBarData | null }) {
           return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);
         }
         if (sortConfig.key === '__days') {
-          const aVal = daysInScan('kell', a.Ticker) ?? -1;
-          const bVal = daysInScan('kell', b.Ticker) ?? -1;
-          return sortConfig.dir === 'asc' ? aVal - bVal : bVal - aVal;
+          return compareNullLast(daysInScan('kell', a.Ticker), daysInScan('kell', b.Ticker), sortConfig.dir);
         }
         if (sortConfig.key === '__rs') {
           const aVal = rsOf(a.Ticker) ?? -1;
@@ -352,7 +351,7 @@ function KellContent({ reportBar }: { reportBar: ReportBarData | null }) {
                   <div className="flex justify-end"><TrendSparkline data={sparklineMap[s.Ticker]} /></div>
                 </Td>
                 <Td right mono>
-                  <span className="text-white/60">{daysInScan('kell', s.Ticker) ?? 1}</span>
+                  <span className="text-white/60">{daysInScan('kell', s.Ticker) ?? '—'}</span>
                 </Td>
                 <Td right mono>
                   <FirstDayCell first={firstDayByTicker.get(s.Ticker) ?? null} pct={firstDayPct(s)} />

@@ -3,6 +3,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { lekkungData } from '@/lib/strategyData/lekkung';
 import { daysInScan } from '@/lib/scanDays';
+import { compareNullLast } from '@/lib/sepaTier';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { formatThaiDate } from '@/lib/utils';
 import { useLivePrices } from '@/lib/useLivePrices';
@@ -71,9 +72,7 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
     if (sortConfig) {
       result = result.sort((a, b) => {
         if (sortConfig.key === '__days') {
-          const aVal = daysInScan('lekkung', a.Ticker) ?? -1;
-          const bVal = daysInScan('lekkung', b.Ticker) ?? -1;
-          return sortConfig.dir === 'asc' ? aVal - bVal : bVal - aVal;
+          return compareNullLast(daysInScan('lekkung', a.Ticker), daysInScan('lekkung', b.Ticker), sortConfig.dir);
         }
         if (sortConfig.key === '__firstday') {
           return compareFirstDayPct(firstDayPct(a), firstDayPct(b), sortConfig.dir);

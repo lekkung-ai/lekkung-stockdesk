@@ -5,6 +5,7 @@ export type ScanDaysMap = Record<string, Record<string, number>>;
 
 export const scanDays = rawScanDays as ScanDaysMap;
 
-export function daysInScan(scanner: string, ticker: string): number {
-  return scanDays[scanner]?.[ticker] ?? 1;
+/** null = ไม่มีข้อมูล (หน้าแสดง "—" · การเรียงใช้ compareNullLast) ห้ามเดาเป็น 1 */
+export function daysInScan(scanner: string, ticker: string): number | null {
+  return scanDays[scanner]?.[ticker] ?? null;
 }

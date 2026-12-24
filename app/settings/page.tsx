@@ -8,14 +8,7 @@ import {
 } from 'lucide-react';
 import rawSectorMap from '@/data/scans/sector_map.json';
 import rawCombined from '@/data/scans/combined.json';
-
-// Import universe_changes safely (with type fallback)
-let rawUniverseChanges: any = { new: [], delisted: [], possible_delisted: [], renamed: [], possible_rename: [] };
-try {
-  rawUniverseChanges = require('@/data/scans/universe_changes.json');
-} catch {
-  // Fallback if missing
-}
+import { parseUniverseChanges, universeChangesRaw } from '@/lib/universeChangesData';
 
 // ─── Interfaces ─────────────────────────────────────────────────────────────
 interface SectorMapEntry { sector: string; subsector: string; market: string }
@@ -96,7 +89,8 @@ interface UniverseChangesData {
 }
 
 const sectorMap = rawSectorMap as unknown as SectorMapFile;
-const universeChanges = rawUniverseChanges as UniverseChangesData;
+const loadedChanges = parseUniverseChanges<UniverseChangesData>(universeChangesRaw);
+const universeChanges: UniverseChangesData = loadedChanges ?? {};
 const _rawC = rawCombined as unknown as { ticker: string }[] | { data: { ticker: string }[] };
 const combinedTickers = new Set((Array.isArray(_rawC) ? _rawC : _rawC.data).map(c => c.ticker));
 
@@ -825,7 +819,12 @@ export default function SettingsPage() {
       <SystemHealthCenter />
 
       {/* 2. การเปลี่ยนแปลง Universe ที่รอตรวจสอบ */}
-      <PendingUniverseChanges />
+      {loadedChanges ? <PendingUniverseChanges /> : (
+        <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4 md:p-5">
+          <h2 className="text-[14px] font-bold text-white">รายการการเปลี่ยนแปลง Universe ที่รอตรวจสอบ</h2>
+          <p className="text-[13px] text-[#EF9F27] mt-2" role="status">โหลดรายการเปลี่ยนแปลงไม่ได้</p>
+        </div>
+      )}
 
       {/* 3. Universe ปัจจุบัน */}
       <UniverseBrowser />

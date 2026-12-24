@@ -344,6 +344,7 @@ export default function CalendarPage() {
 
   const [caRows, setCaRows] = useState<CalendarRow[]>([]);
   const [earningsFeed, setEarningsFeed] = useState<EarningsFeed | null>(null);
+  const [earningsFailed, setEarningsFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   // capital_events.json (facts) + news_flags.json (SP/H marks) - static files; missing → rows as before
@@ -383,7 +384,10 @@ export default function CalendarPage() {
       try {
         const res = await fetch('/api/earnings');
         if (res.ok) setEarningsFeed(await res.json());
-      } catch { /* earnings events just won't show */ }
+        else setEarningsFailed(true);
+      } catch {
+        setEarningsFailed(true);
+      }
     })();
   }, []);
 
@@ -712,6 +716,9 @@ export default function CalendarPage() {
             เหตุการณ์วันที่ {isoToThaiLabel(selectedDate)}
           </div>
         )}
+        {earningsFailed && (eventFilter === 'all' || eventFilter === 'earnings') && (
+          <p className="px-3 py-2 border-b border-white/[0.06] text-[13px] text-[#EF9F27]" role="status">โหลดประกาศงบไม่ได้</p>
+        )}
         {loading && viewMode === 'week' ? (
           <TableSkeleton rows={8} />
         ) : error ? (
@@ -725,6 +732,8 @@ export default function CalendarPage() {
             </button>
           </div>
         ) : selectedDayEvents.length === 0 ? (
+          // โหลดประกาศงบไม่ได้: แถบด้านบนบอกแล้ว ห้ามบอกว่า "ไม่พบ" ในตัวกรองประกาศงบ
+          earningsFailed && eventFilter === 'earnings' ? null :
           <div className="py-16 text-center">
             <p className="text-[13px] text-white/30">
               {eventFilter === 'NEW' && capState === 'missing' ? 'ยังไม่มีข้อมูลหุ้นใหม่เข้า' : 'ไม่พบเหตุการณ์ที่ตรงกับตัวกรอง'}

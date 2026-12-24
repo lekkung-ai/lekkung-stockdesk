@@ -5,20 +5,7 @@ import { useRouter } from 'next/navigation';
 import { RefreshCw, Search, ChevronDown } from 'lucide-react';
 import Pagination from '@/components/Pagination';
 import TableSkeleton from '@/components/TableSkeleton';
-
-interface BigLotRow {
-  symbol: string;
-  transactions: number;
-  volume: number;
-  value: number;
-  avgPrice: number;
-}
-
-interface HistoricalChartPoint {
-  date: string;
-  volume: number;
-  row?: BigLotRow;
-}
+import { loadBigLotDay, summarizeBigLot, type BigLotDay, type BigLotRow } from '@/lib/bigLot';
 
 interface BigLotData {
   date: string;
@@ -44,7 +31,8 @@ function pubDateToTime(pubDate: string): string {
   return `${String(bk.getUTCHours()).padStart(2, '0')}:${String(bk.getUTCMinutes()).padStart(2, '0')}`;
 }
 
-function fmtNum(n: number, decimals = 0): string {
+function fmtNum(n: number | null, decimals = 0): string {
+  if (n == null) return '—';
   return n.toLocaleString('th-TH', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
 
@@ -57,7 +45,7 @@ export default function BigLotPage() {
   const [error, setError] = useState(false);
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
-  const [historicalChartData, setHistoricalChartData] = useState<HistoricalChartPoint[] | null>(null);
+  const [historicalChartData, setHistoricalChartData] = useState<BigLotDay[] | null>(null);
   const [chartLoading, setChartLoading] = useState(false);
   // Daily snapshots by date, kept for the life of the page: switching to another symbol's chart
   // reuses them instead of fetching the same 15 files again.
@@ -99,7 +87,7 @@ export default function BigLotPage() {
                     const volStr = String(vals[1] || '0').replace(/,/g, '');
                     legacyRows.push({
                       symbol: vals[0] || '',
-                      transactions: 1,
+                      transactions: null,
                       volume: parseInt(volStr, 10) * 1000,
                       value: parseFloat(String(vals[2] || '0').replace(/,/g, '')),
                       avgPrice: parseFloat(String(vals[3] || '0').replace(/,/g, ''))
@@ -187,72 +175,12 @@ export default function BigLotPage() {
         const recentDates = mergedDates.slice(0, 15);
         if (recentDates.length === 0) return;
         
-        const promises = recentDates.map(async (d) => {
-          let vol = 0;
-          let rowData: BigLotRow | undefined;
-          
+        const promises = recentDates.map(async (d): Promise<BigLotDay> => {
           if (data && data.date === d) {
             const row = data.rows.find(r => r.symbol.toUpperCase() === activeSymbol);
-            if (row) {
-              vol = row.volume;
-              rowData = row;
-            }
-            return { date: d, volume: vol, row: rowData };
+            return { date: d, volume: row?.volume ?? 0, row };
           }
-          
-          try {
-            let json = dayFiles.current.get(d);
-            if (!json) {
-              // default cache mode: a dated snapshot is only replaced by a deploy, so the browser
-              // can revalidate it (304) instead of re-downloading
-              const res = await fetch(`/data/history/${d}/biglot.json`);
-              if (res.ok) {
-                json = await res.json();
-              } else {
-                // no snapshot file yet (e.g. a date only the RSS list knows): ask the API for that
-                // exact day; it answers with the latest day when it doesn't have the one asked for
-                const apiRes = await fetch(`/api/settrade/biglot?date=${d}`);
-                const apiJson = apiRes.ok ? await apiRes.json() : null;
-                if (!apiJson || apiJson.date !== d || !Array.isArray(apiJson.rows)) return { date: d, volume: 0 };
-                json = apiJson;
-              }
-              dayFiles.current.set(d, json);
-            }
-            
-            if (json.rows && Array.isArray(json.rows)) {
-              const row = json.rows.find((r: any) => r.symbol.toUpperCase() === activeSymbol);
-              if (row) {
-                vol = row.volume;
-                rowData = row;
-              }
-            } else {
-              const checkMarket = (m: any) => {
-                if (m && Array.isArray(m.rows)) {
-                  const r = m.rows.find((x: any) => {
-                    const vals = Object.values(x) as string[];
-                    return vals[0] && vals[0].toUpperCase() === activeSymbol;
-                  });
-                  if (r) {
-                    const vals = Object.values(r) as string[];
-                    const volStr = String(vals[1] || '0').replace(/,/g, '');
-                    vol = parseInt(volStr, 10) * 1000;
-                    rowData = {
-                      symbol: vals[0] || '',
-                      transactions: 1,
-                      volume: vol,
-                      value: parseFloat(String(vals[2] || '0').replace(/,/g, '')),
-                      avgPrice: parseFloat(String(vals[3] || '0').replace(/,/g, ''))
-                    };
-                  }
-                }
-              };
-              checkMarket(json.set);
-              if (vol === 0) checkMarket(json.mai);
-            }
-            return { date: d, volume: vol, row: rowData };
-          } catch {
-            return { date: d, volume: 0 };
-          }
+          return loadBigLotDay(d, activeSymbol, dayFiles.current);
         });
         
         const results = await Promise.all(promises);
@@ -329,7 +257,7 @@ export default function BigLotPage() {
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
             <div className="flex items-center gap-2">
               <span className="text-[15px]">📊</span>
-              <h2 className="text-[14px] font-bold text-white">ประวัติซื้อขาย Big Lot ย้อนหลัง 15 วัน</h2>
+              <h2 className="text-[14px] font-bold text-white">ประวัติซื้อขาย Big Lot ย้อนหลัง {!chartLoading && historicalChartData ? summarizeBigLot(historicalChartData).counted : 15} วัน</h2>
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-500/20 text-blue-400 border border-blue-500/30">
                 {activeSymbol}
               </span>
@@ -355,25 +283,22 @@ export default function BigLotPage() {
           ) : historicalChartData ? (
             <div className="space-y-4">
               {(() => {
-                const totalVol = historicalChartData.reduce((sum, d) => sum + d.volume, 0);
-                const activeDaysData = historicalChartData.filter(d => d.volume > 0);
-                const avgVol = totalVol / (historicalChartData.length || 1);
-                const maxVol = Math.max(...historicalChartData.map(d => d.volume), 1);
+                const { counted, failed, total: totalVol, average: avgVol, active: activeDaysData, max: maxVol } = summarizeBigLot(historicalChartData);
                 
                 return (
                   <>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/[0.02] p-3 rounded-lg border border-white/[0.05]">
                       <div>
-                        <p className="text-[10.5px] text-white/40">ปริมาณรวม (15 วัน)</p>
-                        <p className="text-[14px] font-bold text-white tabular-nums">{fmtNum(totalVol)} หุ้น</p>
+                        <p className="text-[10.5px] text-white/40">ปริมาณรวม ({counted} วัน)</p>
+                        <p className="text-[14px] font-bold text-white tabular-nums">{totalVol == null ? '—' : `${fmtNum(totalVol)} หุ้น`}</p>
                       </div>
                       <div>
-                        <p className="text-[10.5px] text-white/40">เฉลี่ยต่อวัน (15 วัน)</p>
-                        <p className="text-[14px] font-bold text-white/80 tabular-nums">{fmtNum(avgVol)} หุ้น</p>
+                        <p className="text-[10.5px] text-white/40">เฉลี่ยต่อวัน ({counted} วัน)</p>
+                        <p className="text-[14px] font-bold text-white/80 tabular-nums">{avgVol == null ? '—' : `${fmtNum(avgVol)} หุ้น`}</p>
                       </div>
                       <div>
                         <p className="text-[10.5px] text-white/40">จำนวนวันที่พบ Big Lot</p>
-                        <p className="text-[14px] font-bold text-emerald-400 tabular-nums">{activeDaysData.length} วัน</p>
+                        <p className="text-[14px] font-bold text-emerald-400 tabular-nums">{counted ? `${activeDaysData.length} วัน` : '—'}</p>
                       </div>
                       <div>
                         <p className="text-[10.5px] text-white/40">วันที่สแกนล่าสุด</p>
@@ -382,13 +307,16 @@ export default function BigLotPage() {
                         </p>
                       </div>
                     </div>
+                    {failed > 0 && (
+                      <p className="text-[13px] text-[#EF9F27]" role="status">โหลดไม่ได้ {failed} วัน ไม่รวมในค่าเฉลี่ย</p>
+                    )}
                     
                     {/* Bar Chart Visual */}
                     <div className="pt-2">
-                      <p className="text-[11px] font-semibold text-white/50 mb-2">กราฟแท่งแสดงปริมาณซื้อขายรายวัน (15 วันย้อนหลัง)</p>
+                      <p className="text-[11px] font-semibold text-white/50 mb-2">กราฟแท่งแสดงปริมาณซื้อขายรายวัน ({counted} วันย้อนหลัง)</p>
                       <div className="relative h-[180px] w-full flex items-end justify-between gap-1.5 pt-6 pb-2 border-b border-white/10">
                         {/* Average Line */}
-                        {totalVol > 0 && (
+                        {avgVol != null && avgVol > 0 && (
                           <div 
                             className="absolute left-0 right-0 border-t border-dashed border-blue-400/40 z-0 pointer-events-none"
                             style={{ bottom: `${Math.pow(avgVol / maxVol, 0.33) * 100}%` }}
@@ -405,15 +333,16 @@ export default function BigLotPage() {
                             {/* Tooltip */}
                             <div className="absolute -top-10 bg-black/90 border border-white/20 text-white text-[10px] px-2.5 py-1.5 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-30 shadow-lg">
                               <div className="font-bold text-blue-300">{isoToThaiLabel(d.date)}</div>
-                              <div className="text-white/90 tabular-nums">{fmtNum(d.volume)} หุ้น</div>
+                              <div className="text-white/90 tabular-nums">{d.volume == null ? 'โหลดไม่ได้' : `${fmtNum(d.volume)} หุ้น`}</div>
                               {d.row?.value != null && (
                                 <div className="text-emerald-400 text-[9.5px] tabular-nums">มูลค่า: {fmtNum(d.row.value, 2)} ลบ. @ {fmtNum(d.row.avgPrice, 2)} บ.</div>
                               )}
                             </div>
                             
                             <div 
-                              className={`w-full max-w-[28px] rounded-t-md transition-all duration-300 ${d.volume > 0 ? 'bg-blue-500/70 group-hover:bg-blue-400 shadow-sm' : 'bg-white/[0.04]'}`}
-                              style={{ height: d.volume > 0 ? `${Math.max(Math.pow(d.volume / maxVol, 0.33) * 100, 4)}%` : '4%' }}
+                              data-failed={d.volume == null || undefined}
+                              className={`w-full max-w-[28px] rounded-t-md transition-all duration-300 ${d.volume == null ? 'border border-dashed border-[#EF9F27]/60' : d.volume > 0 ? 'bg-blue-500/70 group-hover:bg-blue-400 shadow-sm' : 'bg-white/[0.04]'}`}
+                              style={{ height: d.volume ? `${Math.max(Math.pow(d.volume / maxVol, 0.33) * 100, 4)}%` : d.volume == null ? '30%' : '4%' }}
                             />
                             
                             {/* X-Axis Label */}
@@ -444,7 +373,7 @@ export default function BigLotPage() {
                               {[...activeDaysData].reverse().map((d, idx) => (
                                 <tr key={idx} className="hover:bg-white/[0.03]">
                                   <td className="px-3 py-2 text-white/80 font-medium">{isoToThaiLabel(d.date)}</td>
-                                  <td className="px-3 py-2 text-right text-white/60 tabular-nums">{fmtNum(d.row?.transactions || 1)}</td>
+                                  <td className="px-3 py-2 text-right text-white/60 tabular-nums">{fmtNum(d.row?.transactions ?? null)}</td>
                                   <td className="px-3 py-2 text-right text-white/90 font-bold tabular-nums">{fmtNum(d.volume)}</td>
                                   <td className="px-3 py-2 text-right text-emerald-400 font-semibold tabular-nums">{d.row?.value != null ? fmtNum(d.row.value, 2) : '-'}</td>
                                   <td className="px-3 py-2 text-right text-blue-300 tabular-nums">{d.row?.avgPrice != null ? fmtNum(d.row.avgPrice, 2) : '-'}</td>

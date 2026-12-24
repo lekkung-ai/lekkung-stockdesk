@@ -250,7 +250,7 @@ export default function MacroPage() {
             </span>
           </div>
           <p className={`text-[13px] text-white/40 mt-1 ${READABLE}`}>
-            ดัชนีโภคภัณฑ์และอัตราแลกเปลี่ยนที่มีผลต่อบริษัทจดทะเบียนในไทย · ข้อมูลล่าสุด ณ {formatShortThaiDate(macroGeneratedAt)}
+            ดัชนีโภคภัณฑ์และอัตราแลกเปลี่ยนที่มีผลต่อบริษัทจดทะเบียนในไทย · {macroGeneratedAt ? `ข้อมูลล่าสุด ณ ${formatShortThaiDate(macroGeneratedAt)}` : 'ไม่ทราบเวลาข้อมูล'}
           </p>
           <div className="flex items-center gap-3 mt-2 text-[11px] text-white/35">
             <span className="font-semibold text-white/40">สีชิปหุ้น:</span>

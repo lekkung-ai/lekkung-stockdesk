@@ -1034,7 +1034,7 @@ export default function EarningsPage() {
       <header className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
         <h1 className={`${TS.pageTitle} text-ink`}>ประกาศงบ{seasonQuarter ? ` · ${seasonQuarter}` : ''}</h1>
         <div className="flex items-center gap-2 text-[13px] text-meta">
-          {!loading && (
+          {!loading && !error && (
             <span title={`ข้อมูล ณ ${fullDateTime(feed.generatedAt || null)}\nอัปเดตจากรอบ batch 09:45 / 18:00 / 20:00 น. (ไม่ใช่ real-time)\nF45 / งบการเงิน / MD&A ทั้งตลาด (SET + mai) · ย้อนหลัง ${feed.windowDays} วัน`}
               className="cursor-help border-b border-dotted border-white/25">
               {feed.generatedAt ? `อัปเดต ${shortDateTime(feed.generatedAt)} น.` : 'ยังไม่มีข้อมูล — รอรอบ batch ถัดไป'}
@@ -1050,7 +1050,7 @@ export default function EarningsPage() {
         <TableSkeleton rows={10} />
       ) : error ? (
         <div className="py-16 text-center space-y-3">
-          <p className="text-label text-meta">ไม่สามารถโหลดข้อมูลได้</p>
+          <p className="text-label text-meta">โหลดประกาศงบไม่ได้</p>
           <button onClick={loadData} className="px-4 py-1.5 rounded-lg text-label border border-white/10 text-white/50 hover:text-white/80">
             ลองอีกครั้ง
           </button>
