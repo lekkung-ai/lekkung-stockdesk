@@ -1,22 +1,7 @@
 ﻿import Link from 'next/link';
-import rawReportCard from '@/data/scans/report_card.json';
 import { winFlatLoss } from '@/lib/winFlatLoss';
 import { fmtRcRange, isSmallN } from '@/lib/reportCardMeta';
-
-interface HorizonMetric {
-  n: number;
-  avg_return_pct: number | null;
-  win_rate_pct: number | null;
-  n_win?: number;
-  n_flat?: number;
-  n_loss?: number;
-}
-
-interface ReportCardFile {
-  scans: Record<string, { horizons: Record<string, HorizonMetric>; scan_range?: { first_date?: string; last_date?: string } }>;
-}
-
-const reportCard = rawReportCard as unknown as ReportCardFile;
+import type { ReportBarData } from '@/lib/reportCardBar';
 
 const DETAIL_PAGE_KEYS = ['sepa', 'kell', 'breakout', 'lekkung_growth', 'ppbp', 'oneil'];
 
@@ -26,9 +11,9 @@ const DETAIL_PAGE_KEYS = ['sepa', 'kell', 'breakout', 'lekkung_growth', 'ppbp', 
 // Returns null quietly if this scan isn't tracked in report_card.json yet
 // (oneil, market-stage, stage-analysis aren't as of this writing) rather
 // than showing a broken/empty bar.
-export default function ReportCardBar({ scanKey }: { scanKey: string }) {
-  const scan = reportCard.scans[scanKey];
-  const horizon10 = scan?.horizons?.['10'];
+// data ตัดจากไฟล์ฝั่ง server (lib/reportCardBarData loadReportBar) — ห้าม import report_card.json ที่นี่ (2.8 MB เข้า browser)
+export default function ReportCardBar({ scanKey, data }: { scanKey: string; data: ReportBarData | null }) {
+  const horizon10 = data?.d10;
   if (!horizon10 || horizon10.n === 0 || horizon10.win_rate_pct == null || horizon10.avg_return_pct == null) {
     return null;
   }
@@ -36,7 +21,7 @@ export default function ReportCardBar({ scanKey }: { scanKey: string }) {
   const avg = horizon10.avg_return_pct;
   const wfl = winFlatLoss(horizon10);
   // ช่วงที่วัด = scan_range ของสแกนนั้นใน report_card.json (วันแรก–วันสุดท้ายที่ติดสแกน) · n = ไม้ที่วัดครบ D+10
-  const range = fmtRcRange(scan?.scan_range?.first_date, scan?.scan_range?.last_date);
+  const range = fmtRcRange(data?.first_date, data?.last_date);
   const small = isSmallN(horizon10.n);
   const href = DETAIL_PAGE_KEYS.includes(scanKey) ? `/report-card/${scanKey}` : '/report-card';
 

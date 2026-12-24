@@ -35,6 +35,7 @@ import { pctFromFirstDay, displayedPrice, compareFirstDayPct } from '@/lib/first
 import FirstDayCell, { FIRST_DAY_TIP, buildFirstDayMap } from '@/components/FirstDayCell';
 import { markersFromSetupStarts } from '@/lib/scanMarkers';
 import ReportCardBar from '@/components/ReportCardBar';
+import type { ReportBarData } from '@/lib/reportCardBar';
 import ReportCardButton from '@/components/ReportCardButton';
 import { sepaCompositeScore } from '@/lib/compositeScore';
 import { badgeNote, badgeText, badgeTitle, readBearLeaders, sortBadgeFirst } from '@/lib/rs7BearLeaders';
@@ -205,10 +206,10 @@ function ScoreCell({ ticker }: { ticker: string }) {
   );
 }
 
-export default function SepaClient({ bearRaw }: { bearRaw: unknown }) {
+export default function SepaClient({ bearRaw, reportBar }: { bearRaw: unknown; reportBar: ReportBarData | null }) {
   return (
     <Suspense fallback={null}>
-      <SepaContent bearRaw={bearRaw} />
+      <SepaContent bearRaw={bearRaw} reportBar={reportBar} />
     </Suspense>
   );
 }
@@ -216,7 +217,7 @@ export default function SepaClient({ bearRaw }: { bearRaw: unknown }) {
 // ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history ที่หน้านี้โหลดอยู่แล้ว) — คิดครั้งเดียว
 const firstDayByTicker = buildFirstDayMap(sepaHistory);
 
-function SepaContent({ bearRaw }: { bearRaw: unknown }) {
+function SepaContent({ bearRaw, reportBar }: { bearRaw: unknown; reportBar: ReportBarData | null }) {
   // ป้าย "ผู้นำตอนตลาดลง" (rs7_bear_leaders.json จาก server · อ่านแบบตรวจทีละฟิลด์ — window = null / ไม่มีไฟล์ = ไม่มีป้าย)
   const BEAR = useMemo(() => readBearLeaders(bearRaw), [bearRaw]);
   const router = useRouter();
@@ -390,7 +391,7 @@ function SepaContent({ bearRaw }: { bearRaw: unknown }) {
       <Link href="/vcp-review" className="inline-block text-[13px] text-[#7dd3fc] hover:underline" data-testid="sepa-vcp-link">ตรวจ VCP → VCP Review</Link>
       <StaleDataBanner generatedAt={getScanGeneratedAt('sepa')} />
       <ScanWarningBanner scanKey="sepa" label="SEPA" />
-      <ReportCardBar scanKey="sepa" />
+      <ReportCardBar scanKey="sepa" data={reportBar} />
 
       {mode === 'history' ? (
         <ScanHistoryView data={sepaHistory} />
