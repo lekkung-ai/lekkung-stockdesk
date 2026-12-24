@@ -19,6 +19,13 @@ export interface ListingNewsRow {
   pubDate?: unknown;
 }
 
+/** แถวข่าว [title, tickerHint|null, ts, pubDate, source?] → object · ไม่มี source = ค่าเริ่มต้นของไฟล์ (setNewsSource) */
+export function parseSetNews(rows: unknown, defaultSource: unknown): ListingNewsRow[] {
+  return (Array.isArray(rows) ? (rows as unknown[]) : [])
+    .filter((r): r is unknown[] => Array.isArray(r))
+    .map(([title, hint, ts, pubDate, source]) => ({ title, source: source ?? defaultSource, tickerHint: hint ?? undefined, ts, pubDate }));
+}
+
 let cache: { snapshots: ListingSnapshotRow[]; setNews: ListingNewsRow[] } | null = null;
 
 export function readListingStatusInputs(): { snapshots: ListingSnapshotRow[]; setNews: ListingNewsRow[] } {
@@ -37,9 +44,7 @@ export function readListingStatusInputs(): { snapshots: ListingSnapshotRow[]; se
       renamed: arr(s.renamed),
     });
   }
-  const setNews = (Array.isArray(o?.setNews) ? (o.setNews as unknown[]) : []).filter(
-    (r): r is ListingNewsRow => !!r && typeof r === 'object',
-  );
+  const setNews = parseSetNews(o?.setNews, o?.setNewsSource);
   cache = { snapshots, setNews };
   return cache;
 }

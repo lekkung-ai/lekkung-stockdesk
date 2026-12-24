@@ -12,6 +12,7 @@ on:
       - 'components/**'
       - 'scripts/build-history-summary.mjs'
       - 'scripts/check-fn-size.mjs'
+      - 'scripts/check-page-js.mjs'
       - 'scripts/check-route-count.mjs'
       - 'next.config.*'
       - 'package*.json'
@@ -24,6 +25,7 @@ on:
       - 'components/**'
       - 'scripts/build-history-summary.mjs'
       - 'scripts/check-fn-size.mjs'
+      - 'scripts/check-page-js.mjs'
       - 'scripts/check-route-count.mjs'
       - 'next.config.*'
       - 'package*.json'
@@ -60,6 +62,9 @@ jobs:
 
       - name: Function size (warn > 150 MB, fail > 200 MB)
         run: npm run check:fn-size
+
+      - name: Client JS per page (budget in scripts/check-page-js.mjs)
+        run: npm run check:page-js
 
       - name: Dynamic route count (max 43)
         run: node scripts/check-route-count.mjs build.log

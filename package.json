@@ -7,6 +7,7 @@
     "build": "node scripts/build-history-summary.mjs && next build",
     "build:history-summary": "node scripts/build-history-summary.mjs",
     "check:fn-size": "node scripts/check-fn-size.mjs",
+    "check:page-js": "node scripts/check-page-js.mjs",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run"

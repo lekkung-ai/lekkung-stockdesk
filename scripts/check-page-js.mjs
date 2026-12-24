@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+// ขนาด JS ที่ browser ต้องโหลดตอนเปิดหน้า (จาก .next หลัง next build) เทียบกับเพดานต่อหน้า
+// ที่มา: /kell /sepa ฯลฯ เคยพา report_card.json ทั้งไฟล์ (2.8 MB) เข้า browser — หน้าละ ~5 MB โดยไม่มีใครเห็น (2026-12-24)
+//   npm run check:page-js              หน้าที่มีเพดาน
+//   npm run check:page-js -- --all     ทุกหน้า
+// เกินเพดาน = มีไฟล์ข้อมูลหลุดเข้า client: ให้ server component ตัดเฉพาะที่ใช้แล้วส่งเป็น prop (ดู app/kell/page.tsx)
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import zlib from 'node:zlib';
+
+const STRATEGY = { kb: 2048, gz: 450 };
+export const BUDGET = {
+  '/sepa': STRATEGY,
+  '/kell': STRATEGY,
+  '/breakout': STRATEGY,
+  '/oneil': STRATEGY,
+  '/lekkung': STRATEGY,
+  '/stock/[ticker]': { kb: 1500, gz: 450 },
+};
+
+const root = process.cwd();
+const app = path.join(root, '.next', 'server', 'app');
+const CHUNK = /(?:_next\/)?(static\/[^"'\\\s?]+?\.js)/g;
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out);
+    else if (e.name === 'page_client-reference-manifest.js') out.push(p);
+  }
+  return out;
+}
+
+const sizes = new Map();
+function size(rel) {
+  if (!sizes.has(rel)) {
+    const b = fs.readFileSync(path.join(root, '.next', rel));
+    sizes.set(rel, [b.length, zlib.gzipSync(b).length]);
+  }
+  return sizes.get(rel);
+}
+
+/** หน้า static → ไฟล์ HTML ที่ build ไว้ · หน้า dynamic → entryJSFiles ของหน้า + ไฟล์ที่ทุกหน้าโหลด (จาก HTML ของ /) */
+function chunksOf(route, manifest, shared) {
+  const html = path.join(app, `${route === '/' ? 'index' : route.slice(1)}.html`);
+  if (fs.existsSync(html)) return new Set([...fs.readFileSync(html, 'utf-8').matchAll(CHUNK)].map(m => m[1]));
+  const ctx = { globalThis: {} };
+  vm.runInNewContext(fs.readFileSync(manifest, 'utf-8'), ctx);
+  const m = Object.values(ctx.globalThis.__RSC_MANIFEST ?? {})[0];
+  return new Set([...shared, ...Object.values(m?.entryJSFiles ?? {}).flat()]);
+}
+
+if (!fs.existsSync(app)) {
+  console.error('check:page-js: .next/server/app not found - run `next build` first');
+  process.exit(2);
+}
+const shared = chunksOf('/', null, []);
+const rows = walk(app).map(f => {
+  const route = '/' + path.relative(app, path.dirname(f)).split(path.sep).filter(s => s && !/^\(.*\)$/.test(s)).join('/');
+  const s = [...chunksOf(route, f, shared)].map(size);
+  return { route, kb: s.reduce((a, x) => a + x[0], 0) / 1024, gz: s.reduce((a, x) => a + x[1], 0) / 1024 };
+}).sort((a, b) => b.kb - a.kb);
+
+const all = process.argv.includes('--all');
+const bad = [];
+console.log('    KB    gzip  route');
+for (const r of rows) {
+  const b = BUDGET[r.route];
+  const over = !!b && (r.kb > b.kb || r.gz > b.gz);
+  if (over) bad.push(r.route);
+  if (all || b) console.log(`${r.kb.toFixed(0).padStart(6)} ${r.gz.toFixed(0).padStart(7)}  ${r.route}${b ? `  (max ${b.kb} / ${b.gz})` : ''}${over ? '  FAIL' : ''}`);
+}
+const missing = Object.keys(BUDGET).filter(k => !rows.some(r => r.route === k));
+if (missing.length) {
+  console.error(`check:page-js: no build output for ${missing.join(', ')}`);
+  process.exit(2);
+}
+if (bad.length) {
+  console.error(`check:page-js FAIL: ${bad.join(', ')} - a data file probably reached the client bundle`);
+  process.exit(1);
+}

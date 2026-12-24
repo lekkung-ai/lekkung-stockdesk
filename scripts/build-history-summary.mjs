@@ -99,11 +99,14 @@ fs.mkdirSync(OUT, { recursive: true });
     const rows = Array.isArray(raw) ? raw : Array.isArray(raw?.items) ? raw.items : [];
     for (const it of rows) {
       if (it && String(it.source ?? '').startsWith('SET')) {
-        setNews.push({ title: it.title, source: it.source, tickerHint: it.tickerHint, ts: it.ts, pubDate: it.pubDate });
+        // แถวแบบ array (ไม่เขียนชื่อฟิลด์ + source เดิมซ้ำ ~19,000 แถว) · อ่านกลับที่ lib/historySummary/listing.ts
+        const row = [it.title, it.tickerHint ?? null, it.ts, it.pubDate];
+        if (it.source !== SET_SOURCE) row.push(it.source);
+        setNews.push(row);
       }
     }
   }
-  write('listing_status_inputs.json', { generated_at: generatedAt, snapshots, setNews });
+  write('listing_status_inputs.json', { generated_at: generatedAt, snapshots, setNewsSource: SET_SOURCE, setNews });
 }
 
 // ── news: full days for the 7-day window, SET-only days for the 60-day window ──
