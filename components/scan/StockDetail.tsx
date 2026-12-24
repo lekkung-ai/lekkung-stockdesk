@@ -14,10 +14,11 @@ import { isTvFormula, PAGE_NAME, PAGE_PATH, type ScanPageData, type ScanStock } 
 import { isNewFor, stateOf } from '@/lib/scannerView';
 import { pendingLabel } from '@/lib/stageConfirm';
 import { livePassed, PLAN_LABEL, PLAN_ORDER } from '@/lib/strategyPage';
+import PlanRows from './PlanRows';
 import { formatShortThaiDate } from '@/lib/utils';
 import { useDated } from './day';
 import { PAGE_HREF, RC_HREF } from './links';
-import { CARD, FormulaTag, New, PlanTag, priceCls, StageBadge, upDown, type LivePrice } from './parts';
+import { CARD, FormulaTag, New, priceCls, StageBadge, upDown, type LivePrice } from './parts';
 import { RcText } from './Picks';
 import { priceLevels, SEEN_COLOR } from './PriceChart';
 import StockGraph from './StockGraph';
@@ -57,23 +58,9 @@ function Links({ keys, labels }: { keys: string[]; labels: Record<string, string
 
 /** แผนของกลยุทธ์ที่ผ่าน · ที่ไม่ผ่านรวมเป็นบรรทัดเดียว */
 function Plan({ s, labels }: { s: ScanStock; labels: Record<string, string> }) {
-  const d = useDated();
-  const off = PLAN_ORDER.filter(k => !s.chips.some(c => c.key === k));
   return (
     <div data-testid="qs-plan">
-      {PLAN_ORDER.flatMap(k => s.chips.filter(c => c.key === k)).map(c => (
-        <div key={c.key} className="grid gap-x-4 gap-y-1 border-t border-white/[0.06] py-2 text-body text-white/85 first:border-t-0 md:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" data-plan-row={c.key}>
-          <div><PlanTag c={c} /></div>
-          <div>{d(c.status)}{c.note && <span className="block text-label text-meta">{d(c.note)}</span>}</div>
-          <div>
-            {c.entry != null && <><span className="text-label text-meta">{c.color === 'gray' ? 'pivot' : 'เข้า'}</span> {px(c.entry)}{c.toEntryPct != null && <span className="text-label text-meta"> {c.toEntryPct > 0 ? 'ราคายังต่ำกว่า' : 'ราคาสูงกว่า'} {fmt(Math.abs(c.toEntryPct))}%</span>}</>}
-            {c.stop != null && <div><span className="text-label text-meta">คัท</span> <span className="text-[#f09595]">{px(c.stop)}</span></div>}
-            {c.cutNote && <div className="text-label text-meta">{c.cutNote}</div>}
-          </div>
-          <div><span className="text-label text-meta">ทำต่อ</span> {d(c.next)}</div>
-        </div>
-      ))}
-      {off.length > 0 && <p className="border-t border-white/[0.06] py-2 text-body text-meta" data-testid="qs-plan-off">ไม่ผ่าน: {off.map(k => PLAN_LABEL[k]).join(', ')}</p>}
+      <PlanRows chips={s.chips} cols="md:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" />
       <Links keys={s.keys} labels={labels} />
     </div>
   );

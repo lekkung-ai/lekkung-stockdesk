@@ -1,7 +1,7 @@
 'use client';
 
 // แท็บ "เพิ่งเปลี่ยน" ของ /market-stage — หุ้นที่เปลี่ยน Stage ใน N วันทำการล่าสุด
-// กฎอยู่ใน lib/stageTransitions.ts (recentChanges) · ป้ายกลยุทธ์มาจาก server (lib/quantScanner ชุดเดียวกับ /scanner)
+// กฎอยู่ใน lib/stageTransitions.ts (recentChanges) · ป้ายกลยุทธ์ / สูตรคัดหุ้นมาจาก server (ชุดเดียวกับ /scanner, /scan-desk)
 // ข้อมูลทั้งหมดตัดมาตอน build (lib/marketStageRecentData.ts) — แสดงอย่างเดียว ไม่มีคำแนะนำใหม่
 
 import { useMemo, useState } from 'react';
@@ -18,7 +18,7 @@ import {
 import type { MarketStageRecentData } from '@/lib/marketStageRecentData';
 import type { StagePending } from '@/lib/stageConfirm';
 import { StagePendingBadge } from '@/components/StagePendingBadge';
-import { StrategyChip } from '@/components/StrategyPlanTable';
+import { FormulaTag, PlanTag } from '@/components/scan/parts';
 import { AddMyStockButton, rsColor, stageCls, Td, Th, TableWrap } from '@/components/StrategyTable';
 import AssetTypeToggle from '@/components/AssetTypeToggle';
 import TrendSparkline from '@/components/TrendSparkline';
@@ -159,7 +159,7 @@ export default function StageRecentView({
             <Th right>วันใน Stage</Th>
             <Th right>RS</Th>
             <Th right>Trend</Th>
-            <Th>ติดกลยุทธ์</Th>
+            <Th>กลยุทธ์ · สูตรคัดหุ้น</Th>
           </tr>
         </thead>
         <tbody>
@@ -167,6 +167,7 @@ export default function StageRecentView({
             const st = stageOf(r.ticker);
             const rs = data.rs[r.ticker];
             const chips = data.chips[r.ticker] ?? [];
+            const formulas = data.formulas[r.ticker] ?? [];
             const sub = tickerToSector[r.ticker]?.subsector || tickerToSector[r.ticker]?.sector;
             return (
               <tr key={r.ticker} className="border-b border-white/[0.04] hover:bg-white/[0.025]" data-recent={r.ticker} data-kind={r.kind}>
@@ -198,8 +199,10 @@ export default function StageRecentView({
                 <Td right mono>{rs != null ? <span style={{ color: rsColor(rs) }}>{rs}</span> : <span className="text-white/30">—</span>}</Td>
                 <Td right><div className="flex justify-end"><TrendSparkline data={sparklineMap[r.ticker]} /></div></Td>
                 <Td>
-                  <div className="flex gap-1">
-                    {chips.length ? chips.map(c => <StrategyChip key={c.key} c={c} />) : <span className="text-[12px] text-white/30">—</span>}
+                  <div className="flex min-w-[220px] flex-wrap gap-1">
+                    {chips.map(c => <PlanTag key={c.key} c={c} />)}
+                    {formulas.map(f => <FormulaTag key={f.key} label={f.label} />)}
+                    {!chips.length && !formulas.length && <span className="text-[13px] text-white/30">—</span>}
                   </div>
                 </Td>
               </tr>
@@ -210,9 +213,10 @@ export default function StageRecentView({
           )}
         </tbody>
       </TableWrap>
-      <p className="text-[12px] text-white/35">
+      <p className="text-[13px] text-white/45">
         วันใน Stage = Bar_Count ของสแกนวันนี้ (นับวันที่อยู่ใน Stage ปัจจุบัน) · ป้ายกลยุทธ์ = กฎเดียวกับหน้า{' '}
-        <Link href="/scanner" className="text-[#338ced] hover:underline">Quant Scanner</Link>
+        <Link href="/scanner" className="text-[#338ced] hover:underline">Quant Scanner</Link> · ป้ายเส้นประ = สูตรคัดหุ้นของ{' '}
+        <Link href="/scan-desk" className="text-[#338ced] hover:underline">โต๊ะคัดหุ้น</Link>
       </p>
     </div>
   );

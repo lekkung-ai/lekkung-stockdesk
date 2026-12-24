@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import {
   fmtMillion,
   fmtPrice,
@@ -15,14 +16,17 @@ import {
   moneyFlowSummary,
   statsSummary,
   type MoneyFlowCard as MoneyFlowData,
+  type StockPlan,
   type VcpBase,
   type ScanHistoryCard as ScanHistoryData,
 } from '@/lib/stockInsights';
 import { STAGE_COLORS } from '@/lib/peadExtras';
 import { fmtRcRange, isSmallCell, isSmallN, RC_SMALL_N, SETUP_MEASURE_NOTE } from '@/lib/reportCardMeta';
 import { LIGHT_DOT, LIGHT_NAME, STOCK_LIGHT_NOTE, lightKeyOf, signedPctText, toneOf } from '@/lib/reportCardLight';
-import { CUT_AVAILABILITY_NOTE, STRATEGY_LABEL, type QsChip } from '@/lib/quantScanner';
-import StrategyPlanTable from '@/components/StrategyPlanTable';
+import { CUT_AVAILABILITY_NOTE, PLAN_LABEL } from '@/lib/strategyPage';
+import PlanRows from '@/components/scan/PlanRows';
+import { DayProvider, useDayLabel } from '@/components/scan/day';
+import { FormulaTag } from '@/components/scan/parts';
 
 const META = 'text-[#a3aabb]'; // 2026-11-20: สว่างขึ้นจาก #848ca0 — ใช้เฉพาะไฟล์นี้
 const INK2 = 'text-[#b4bac8]';
@@ -61,12 +65,12 @@ function Hint({ text, testId }: { text: string; testId: string }) {
   );
 }
 
-function MiniTile({ label, value, sub, valueCls = INK, subCls = META, testId }: { label: string; value: ReactNode; sub?: ReactNode; valueCls?: string; subCls?: string; testId?: string }) {
+function MiniTile({ label, value, sub, valueCls = INK, subCls = META, subSize = 'text-[12px]', testId }: { label: string; value: ReactNode; sub?: ReactNode; valueCls?: string; subCls?: string; subSize?: string; testId?: string }) {
   return (
     <div className={TILE} data-testid={testId}>
       <div className={`text-[13px] font-medium ${META}`}>{label}</div>
       <div className={`text-[14px] font-semibold leading-snug mt-0.5 break-words ${valueCls}`}>{value}</div>
-      {sub != null && <div className={`text-[12px] mt-0.5 break-words ${subCls}`}>{sub}</div>}
+      {sub != null && <div className={`${subSize} mt-0.5 break-words ${subCls}`}>{sub}</div>}
     </div>
   );
 }
@@ -149,26 +153,28 @@ function PriceLevels({ markers }: { markers: Marker[] }) {
   );
 }
 
-/** การ์ด "แผนตามกลยุทธ์" — ตารางเดียวกับแถวกางของ /scanner (กฎใน lib/quantScanner) · คัท = "—" ทุกตัว */
-/** ช่องฐาน VCP 3 ช่อง (ค่า + ฟิลด์เดิมก่อน 073a0c0) — ใต้แถว SEPA */
+/** ช่องฐาน VCP 3 ช่อง (ค่า + ฟิลด์เดิมก่อน 073a0c0) — ใต้แถว VCP */
 function VcpTiles({ vcp }: { vcp: VcpBase }) {
   const dry = vcp.volRatio == null ? null : vcp.volRatio < 1;
   return (
     <div className="grid grid-cols-2 @md:grid-cols-3 gap-2 mt-2" data-testid="entry-vcp" title={`ฐาน VCP · ${vcp.footprint}`}>
       <MiniTile
         testId="entry-base"
+        subSize="text-[13px]"
         label="ฐานราคา"
         value={vcp.weeks != null ? `${vcp.weeks % 1 === 0 ? vcp.weeks.toFixed(0) : vcp.weeks.toFixed(1)} สัปดาห์` : '—'}
         sub={`ย่อ ${vcp.contractions ?? '—'} ครั้ง · แคบลง ${vcp.contracting == null ? '—' : vcp.contracting ? '✓' : '✗'}`}
       />
       <MiniTile
         testId="entry-depth"
+        subSize="text-[13px]"
         label="ความลึก"
         value={vcp.maxDepth != null && vcp.finalDepth != null ? `${vcp.maxDepth.toFixed(1)}% → ${vcp.finalDepth.toFixed(1)}%` : '—'}
         sub="ย่อครั้งแรก → ล่าสุด"
       />
       <MiniTile
         testId="entry-vol"
+        subSize="text-[13px]"
         label="วอลุ่มช่วงย่อ"
         value={vcp.volRatio != null ? `${vcp.volRatio.toFixed(2)}×` : '—'}
         valueCls={dry == null ? INK : dry ? UP_TXT : WARN_TXT}
@@ -178,40 +184,57 @@ function VcpTiles({ vcp }: { vcp: VcpBase }) {
   );
 }
 
-export function StrategyPlanCard({ chips, vcp, livePrice, isFund }: { chips: QsChip[] | null; vcp: VcpBase | null; livePrice: number | null; isFund: boolean }) {
+/** การ์ด "แผนตามกลยุทธ์" — แถวเดียวกับแถบแผนของ /scanner (กฎใน lib/strategyPage) + สูตรคัดหุ้นที่ติด */
+export function StrategyPlanCard({ plan, vcp, livePrice, isFund }: { plan: StockPlan | null; vcp: VcpBase | null; livePrice: number | null; isFund: boolean }) {
+  const day = useDayLabel(plan?.scanDate ?? null);
+  const { ticker } = useParams<{ ticker: string }>();
   if (isFund) return null;
+  const q = encodeURIComponent(decodeURIComponent(ticker ?? '').toUpperCase());
+  const link = 'inline-flex min-h-11 items-center whitespace-nowrap text-body text-[#6fb1f5] hover:underline';
   const head = (
     <CardHead
       title="แผนตามกลยุทธ์"
       question="หุ้นตัวนี้ผ่านกลยุทธ์ไหน · จุดเข้าอยู่ตรงไหน?"
-      right={
-        <Link href="/scanner" className="text-[13px] text-[#338ced] hover:underline whitespace-nowrap">Quant Scanner →</Link>
-      }
+      right={plan?.scannerListed && <Link href={`/scanner?ticker=${q}`} className={`-my-3 ${link}`}>Quant Scanner →</Link>}
     />
   );
-  if (!chips || !chips.length) {
+  if (!plan) {
     return (
-      <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state={chips ? 'none' : 'nodata'}>
+      <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state="nodata">
         {head}
-        <p className={`text-[14px] ${INK2}`}>{chips ? 'ยังไม่ผ่านกลยุทธ์ใด' : 'ยังไม่มีข้อมูลกลยุทธ์'}</p>
+        <p className={`text-[14px] ${INK2}`}>ยังไม่มีข้อมูลกลยุทธ์</p>
       </div>
     );
   }
-  const entries = chips.filter(c => c.entry != null);
-  const markers: Marker[] = entries.map(c => ({
-    key: c.key, value: c.entry as number, label: fmtPrice(c.entry as number), caption: `${STRATEGY_LABEL[c.key]} ${c.entryField ?? ''}`.trim(),
+  const { chips, formulas } = plan;
+  // จุดเข้ามีเฉพาะ VCP / RS-7
+  const markers: Marker[] = chips.filter(c => (c.key === 'vcp' || c.key === 'rs7') && c.entry != null).map(c => ({
+    key: c.key, value: c.entry as number, label: fmtPrice(c.entry as number), caption: `${PLAN_LABEL[c.key]} ${c.color === 'gray' ? 'pivot' : 'จุดเข้า'}`,
     valueCls: WARN_TXT, tick: '#EF9F27', tickH: 12,
   }));
   if (markers.length && livePrice != null) {
     markers.push({ key: 'now', value: livePrice, label: fmtPrice(livePrice), caption: 'ราคาตอนนี้', valueCls: 'text-[#7dd3fc]', tick: '#7dd3fc', tickH: 16 });
   }
   return (
-    <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state="plan">
+    <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state={chips.length ? 'plan' : 'none'}>
       {head}
       {markers.length >= 2 && <PriceLevels markers={markers} />}
-      <StrategyPlanTable chips={chips} below={k => (k === 'sepa' && vcp ? <VcpTiles vcp={vcp} /> : null)} />
+      {chips.length ? (
+        <DayProvider value={day}>
+          <PlanRows chips={chips} cols="@2xl:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" below={k => (k === 'vcp' && vcp ? <VcpTiles vcp={vcp} /> : null)} />
+        </DayProvider>
+      ) : <p className={`text-[14px] ${INK2}`}>ยังไม่ผ่านกลยุทธ์ใด</p>}
+      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-white/[0.06] pt-2 text-body" data-testid="entry-formulas">
+        <span className={META}>ติดสูตรคัดหุ้น:</span>
+        {formulas.length ? (
+          <>
+            {formulas.map(f => <FormulaTag key={f.key} label={f.label} />)}
+            <Link href={`/scan-desk?ticker=${q}`} className={link}>ดูที่โต๊ะคัดหุ้น →</Link>
+          </>
+        ) : <span className={META}>ไม่ติดสูตรใด</span>}
+      </div>
       <p className={`text-[13px] ${META} mt-2`}>
-        ป้าย / จุดเข้า มาจากไฟล์สแกนรอบล่าสุด (กฎเดียวกับหน้า Quant Scanner) · {CUT_AVAILABILITY_NOTE}
+        กลยุทธ์ / จุดเข้า มาจากไฟล์สแกนรอบล่าสุด (กฎเดียวกับหน้า Quant Scanner) · {CUT_AVAILABILITY_NOTE}
       </p>
     </div>
   );

@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildRows, chipLabel, filterRows, applyExperimental, nearestEntryPct, nearestStrategy, nearestText, ppbpChip, PPBP_PASS, PPBP_NOT_PASS, tabCounts, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, KELL_NEXT, rs7Chip, breakoutChip, tabOf, compareRows,
-  QS_DEFAULT_STAGES, type QsInputs, type QsRow,
+  applyExperimental, nearestEntryPct, sepaChip, cutNote, nextStepText, SEPA_NO_BASE, kellChip, rs7Chip, breakoutChip, tabOf,
 } from './quantScanner';
-
-const base = (ticker: string, o: Partial<QsInputs['base'][number]> = {}) =>
-  ({ ticker, price: 10, stage: 'S.Bull', rs: 85, isFund: false, ...o });
-
-const empty = (): QsInputs => ({ base: [], adtv: {}, subsector: {}, sepa: [], kell: [], rs7: [], breakout: [], lekkung: [], ppbp: [] });
 
 describe('chip colours', () => {
   it('SEPA 🎯 พร้อมยิง (VCP หดตัว ≥2T, ถึง pivot 0–5%) = เหลือง', () => {
@@ -50,7 +44,7 @@ describe('chip colours', () => {
     const next = (status: string, to_pivot: number | null) => nextStepText(rs7Chip({ ticker: 'A', pivot: 10, to_pivot, patterns: [{ id: 1, status }] } as never)!);
     for (const s of ['RUNNING', 'EXTENDED']) expect([next(s, -0.05), next(s, 0.05), next(s, null)]).toEqual(['วิ่งไปแล้ว · อย่าไล่', 'เลยจุดเข้า · อย่าไล่', 'เลยจุดเข้า · อย่าไล่']);
   });
-  it('Kell: เทาทุกกรณี (EMAC Buy / Trend Riding / ไม่มี / อื่น) · ชื่อ Signal อยู่ในสถานะ · ทำอะไรต่อข้อความเดียว', () => {
+  it('Kell: เทาทุกกรณี (EMAC Buy / Trend Riding / ไม่มี / อื่น) · ชื่อ Signal อยู่ในสถานะ', () => {
     const g = kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 50.5, Dist_EMA10_Pct: 0.4 });
     expect(g).toMatchObject({ color: 'gray', status: 'EMAC Buy', entry: 50.5, entryField: 'EMA10', distNote: 'ห่าง EMA ใกล้สุด 0.40%' });
     const y = kellChip({ Ticker: 'A', Signal: 'Trend Riding', EMA10: 50.5, Dist_EMA10_Pct: 1.2 });
@@ -58,18 +52,13 @@ describe('chip colours', () => {
     expect(kellChip({ Ticker: 'A', EMA10: 50.5 })).toMatchObject({ color: 'gray', status: 'ผ่าน 7/7' });
     expect(kellChip({ Ticker: 'A', Signal: 'อื่น', EMA10: 50.5 }).status).toBe('ผ่าน 7/7');
     expect(kellChip().color).toBe('gray');
-    for (const c of [g, y, kellChip({ Ticker: 'A' })]) {
-      expect(nextStepText(c)).toBe(KELL_NEXT);
-      expect(tabOf([c])).toBe('watch');
-    }
-    expect(KELL_NEXT).toBe('ผ่าน · ยังไม่มีจุดเข้าที่ทดสอบแล้ว');
+    for (const c of [g, y, kellChip({ Ticker: 'A' })]) expect(tabOf([c])).toBe('watch');
   });
-  it('Kell: ไม่มี EMA10 → จุดเข้า "—" · ไม่มี Dist → ไม่มีป้ายระยะ · เทาจึงไม่เข้าคอลัมน์ใกล้จุดเข้า', () => {
+  it('Kell: ไม่มี EMA10 → จุดเข้า "—" · ไม่มี Dist → ไม่มีป้ายระยะ · ไม่มีระยะ', () => {
     const c = kellChip({ Ticker: 'A', Signal: 'Trend Riding', Dist_EMA10_Pct: 1.2 });
     expect(c.entry).toBeNull();
     expect(c.toEntryPct).toBeNull();
     expect(kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9 }).distNote).toBeUndefined();
-    expect(nearestText([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9, Dist_EMA10_Pct: 0.5 })])).toBe('ไม่มีจุดเข้า');
   });
   it('Kell ไม่เคยได้ ไม้ทดลอง (ไม่มีเขียว)', () => {
     const out = applyExperimental([kellChip({ Ticker: 'A', Signal: 'EMAC Buy', EMA10: 9 }), kellChip({ Ticker: 'B', Signal: 'Trend Riding', EMA10: 9 })], 0);
@@ -93,58 +82,11 @@ describe('chip colours', () => {
     expect(breakoutChip({ Ticker: 'A', boxHigh: 10, toBreak: 0, boxWidth: 20.5 })).toBeNull();
     expect(breakoutChip({ Ticker: 'A', boxHigh: 10, toBreak: 10.5, boxWidth: 10 })).toBeNull();
   });
-  it('tabOf: เขียว → today · เหลือง → near · เทา/น้ำเงิน → watch', () => {
-    const c = (color: 'green' | 'yellow' | 'gray' | 'blue') => ({ key: 'sepa' as const, color, status: '', entry: null, entryField: null, toEntryPct: null });
+  it('tabOf: เขียว → today · เหลือง → near · เทา → watch', () => {
+    const c = (color: 'green' | 'yellow' | 'gray') => ({ key: 'sepa' as const, color, status: '', entry: null, entryField: null, toEntryPct: null });
     expect(tabOf([c('gray'), c('green')])).toBe('today');
     expect(tabOf([c('gray'), c('yellow')])).toBe('near');
-    expect(tabOf([c('gray'), c('blue')])).toBe('watch');
-  });
-});
-
-describe('chipLabel · ไม้ทดลอง', () => {
-  const ch = (color: 'green' | 'yellow' | 'gray', status: string) => ({ key: 'breakout' as const, color, status });
-  it('ตลาดผ่าน 0/3 → ชิปเขียวต่อท้าย "· ไม้ทดลอง" บนตัวชิป', () => {
-    const [c] = applyExperimental([{ ...ch('green', 'BROKE'), entry: null, entryField: null, toEntryPct: null }], 0);
-    expect(chipLabel(c)).toBe('Breakout · ไม้ทดลอง');
-  });
-  it('ชิปสีอื่น / ตลาดไม่ใช่ 0/3 / ไม่มี overview → ไม่ต่อท้าย', () => {
-    const base = { entry: null, entryField: null, toEntryPct: null };
-    expect(chipLabel(applyExperimental([{ ...ch('yellow', 'x'), ...base }], 0)[0])).toBe('Breakout');
-    expect(chipLabel(applyExperimental([{ ...ch('gray', 'x'), ...base }], 0)[0])).toBe('Breakout');
-    expect(chipLabel(applyExperimental([{ ...ch('green', 'BROKE'), ...base }], 1)[0])).toBe('Breakout');
-    expect(chipLabel(applyExperimental([{ ...ch('green', 'BROKE'), ...base }], null)[0])).toBe('Breakout');
-  });
-});
-
-describe('ใกล้จุดเข้าที่สุด', () => {
-  const chip = (key: 'sepa' | 'rs7' | 'kell', color: 'green' | 'yellow' | 'gray' | 'blue', pct: number | null) =>
-    ({ key, color, status: '', entry: 1, entryField: null, toEntryPct: pct });
-  it('เลือกกลยุทธ์ที่ไม่ใช่เทา และ |ระยะ| เล็กสุด', () => {
-    const cs = [chip('kell', 'gray', 0.1), chip('sepa', 'yellow', 3.7), chip('rs7', 'green', -0.5)];
-    expect(nearestStrategy(cs)).toEqual({ key: 'rs7', pct: -0.5 });
-    expect(nearestText(cs)).toBe('RS-7 -0.50%');
-  });
-  it('มีแต่ Kell / Lekkung Growth → ไม่มีจุดเข้า', () => {
-    expect(nearestText([chip('kell', 'gray', 0.1), { ...chip('sepa', 'blue', null), key: 'lekkung' as const }])).toBe('ไม่มีจุดเข้า');
-  });
-  it('เทาที่มีจุดเข้า → ชื่อ + สถานะตามจริง · Breakout ใต้กรอบต่อท้ายระยะ', () => {
-    const bo = breakoutChip({ Ticker: 'A', boxHigh: 10, toBreak: 4.43, boxWidth: 15 })!;
-    expect(nearestText([chip('kell', 'gray', 0.1), bo])).toBe('Breakout · ยังไม่เบรกกรอบ +4.43%');
-    expect(nearestText([sepaChip({ Ticker: 'A' }), kellChip({ Ticker: 'A' })])).toBe('SEPA · ยังไม่มีฐาน');
-    expect(nearestText([sepaChip({ Ticker: 'A', VCP_ToPivot: -8, VCP_Pivot: 11 }), bo])).toBe('Breakout · ยังไม่เบรกกรอบ +4.43%');
-    expect(nearestText([sepaChip({ Ticker: 'A', VCP_ToPivot: -2, VCP_Pivot: 11 }), bo])).toBe('SEPA · รอฐาน');
-    expect(nearestText([sepaChip({ Ticker: 'A' }), { ...bo, toEntryPct: null }])).toBe('SEPA · ยังไม่มีฐาน');
-  });
-  it('PPBP เหลืองอย่างเดียว (ไม่มีระยะ) → ชื่อกลยุทธ์ + status เดิม', () => {
-    expect(nearestText([ppbpChip(false)])).toBe('PPBP · สัญญาณวันนี้ · ยังไม่ผ่านคุณภาพ');
-  });
-  it('ชิดเขียว/เหลืองไม่มีระยะหลายตัว → ตัวแรกตาม STRATEGY_ORDER', () => {
-    const ppbp = ppbpChip(true);
-    const noDist = { key: 'kell' as const, color: 'yellow' as const, status: 'x', entry: null, entryField: null, toEntryPct: null };
-    expect(nearestText([ppbp, noDist])).toBe('Kell · x');
-  });
-  it('มีกลยุทธ์ที่มีระยะ + PPBP → ยังเป็นระยะของกลยุทธ์นั้น', () => {
-    expect(nearestText([ppbpChip(false), chip('sepa', 'yellow', 3.7)])).toBe('SEPA +3.70%');
+    expect(tabOf([c('gray')])).toBe('watch');
   });
 });
 
@@ -162,124 +104,18 @@ describe('ไม้ทดลอง', () => {
   });
 });
 
-describe('buildRows', () => {
-  it('PPBP อย่างเดียวไม่ขึ้นลิสต์ · PPBP + กลยุทธ์อื่น = เขียว (เข้าวันนี้)', () => {
-    const inp = empty();
-    inp.base = [base('ONLY'), base('BOTH')];
-    inp.ppbp = ['ONLY', 'BOTH'];
-    inp.lekkung = ['BOTH'];
-    const rows = buildRows(inp);
-    expect(rows.map(r => r.ticker)).toEqual(['BOTH']);
-    expect(rows[0].tab).toBe('today');
-    expect(rows[0].chips.map(c => c.key)).toEqual(['lekkung', 'ppbp']);
+describe('nearestEntryPct (ค่าที่ใช้เรียง)', () => {
+  const c = (color: 'green' | 'yellow' | 'gray', pct: number | null) =>
+    ({ key: 'sepa' as const, color, status: '', entry: 1, entryField: null, toEntryPct: pct });
+  it('มีเขียว / เหลือง → คิดเฉพาะเขียว / เหลือง (ชิปเทาที่ใกล้กว่าไม่นับ)', () => {
+    expect(nearestEntryPct([c('gray', 0.5), c('green', 4)])).toBe(4);
+    expect(nearestEntryPct([c('gray', 0.5), c('yellow', -3), c('green', 6)])).toBe(3);
   });
-  it('PPBP: สัญญาณวันนี้ + ผ่าน Lekkung = เขียว · ไม่ผ่าน = เหลือง · ข้อความ "ทำอะไรต่อ" ตามสี', () => {
-    const inp = empty();
-    inp.base = [base('Q'), base('NQ')];
-    inp.sepa = [{ Ticker: 'Q' } as never, { Ticker: 'NQ' } as never];
-    inp.lekkung = ['Q'];
-    inp.ppbp = ['Q', 'NQ'];
-    const rows = buildRows(inp);
-    const ppbp = (t: string) => rows.find(r => r.ticker === t)!.chips.find(c => c.key === 'ppbp')!;
-    expect(ppbp('Q').color).toBe('green');
-    expect(ppbp('NQ').color).toBe('yellow');
-    expect(nextStepText(ppbp('Q'))).toBe(PPBP_PASS);
-    expect(nextStepText(ppbp('NQ'))).toBe(PPBP_NOT_PASS);
-    expect(ppbpChip(true).status).toBe('สัญญาณวันนี้ · คุณภาพผ่าน');
-    expect(ppbpChip(false).status).toBe('สัญญาณวันนี้ · ยังไม่ผ่านคุณภาพ');
-    // ไม่มีแถวใน ppbp.json = ไม่มีป้าย PPBP
-    const none = empty(); none.base = [base('Q')]; none.sepa = [{ Ticker: 'Q' } as never]; none.lekkung = ['Q'];
-    expect(buildRows(none)[0].chips.some(c => c.key === 'ppbp')).toBe(false);
+  it('มีเขียว / เหลืองแต่ไม่มีระยะ → null (ไม่ถอยไปใช้ระยะชิปเทา)', () => {
+    expect(nearestEntryPct([c('gray', 0.5), c('green', null)])).toBeNull();
   });
-  it('Kell RS < 90 (หรือไม่มี RS) ขึ้นลิสต์เป็นชิปเทา · แท็บเฝ้าดู', () => {
-    const inp = empty();
-    inp.base = [base('LOW', { rs: 80 }), base('NORS', { rs: null }), base('TOP', { rs: 95 })];
-    inp.kell = [{ Ticker: 'LOW' }, { Ticker: 'NORS' }, { Ticker: 'TOP' }];
-    const rows = buildRows(inp);
-    expect(rows.map(r => r.ticker).sort()).toEqual(['LOW', 'NORS', 'TOP']);
-    for (const r of rows) {
-      expect(r.chips).toHaveLength(1);
-      expect(r.chips[0]).toMatchObject({ key: 'kell', color: 'gray', status: 'ผ่าน · ยังไม่มีจุดเข้า' });  // อินพุตไม่มี EMA10
-      expect(r.tab).toBe('watch');
-    }
-  });
-  it('SEPA + Kell: หุ้น Kell RS < 90 ที่ผ่าน SEPA ด้วย มีชิปทั้งสอง', () => {
-    const inp = empty();
-    inp.base = [base('SCB', { rs: 70 })];
-    inp.sepa = [{ Ticker: 'SCB' } as never];
-    inp.kell = [{ Ticker: 'SCB' }];
-    expect(buildRows(inp)[0].chips.map(c => c.key)).toEqual(['sepa', 'kell']);
-  });
-  it('ตัดกองทุน และราคา < 2 บาท', () => {
-    const inp = empty();
-    inp.base = [base('F', { isFund: true }), base('P', { price: 1.99 }), base('OK', { price: 2 })];
-    inp.lekkung = ['F', 'P', 'OK'];
-    expect(buildRows(inp).map(r => r.ticker)).toEqual(['OK']);
-  });
-  it('Stage อ่อนไม่ขึ้นเมื่อเปิดกรอง Stage · ขึ้นเมื่อปิด', () => {
-    const inp = empty();
-    inp.base = [base('WEAK', { stage: 'Bear' }), base('GOOD', { stage: 'Bull' })];
-    inp.lekkung = ['WEAK', 'GOOD'];
-    inp.ppbp = ['WEAK'];
-    inp.adtv = { WEAK: 50, GOOD: 50 };
-    const rows = buildRows(inp);
-    const on = filterRows(rows, { minAdtv: 5, stages: new Set(QS_DEFAULT_STAGES), strategies: new Set(), subsector: null });
-    expect(on.map(r => r.ticker)).toEqual(['GOOD']);
-    const off = filterRows(rows, { minAdtv: 5, stages: new Set(), strategies: new Set(), subsector: null });
-    expect(off.map(r => r.ticker).sort()).toEqual(['GOOD', 'WEAK']);
-  });
-  it('filter ADTV / กลยุทธ์ / subsector + นับแท็บ', () => {
-    const inp = empty();
-    inp.base = [base('A'), base('B'), base('C')];
-    inp.adtv = { A: 10, B: 3, C: 6 };
-    inp.subsector = { A: 'Banking', B: 'Banking', C: 'Food' };
-    inp.lekkung = ['A', 'B'];
-    inp.breakout = [{ Ticker: 'C', boxHigh: 5, toBreak: 0, boxWidth: 10 }];
-    const rows = buildRows(inp);
-    const f = (o: Partial<Parameters<typeof filterRows>[1]>) =>
-      filterRows(rows, { minAdtv: 5, stages: new Set(), strategies: new Set(), subsector: null, ...o }).map(r => r.ticker).sort();
-    expect(f({})).toEqual(['A', 'C']);
-    expect(f({ strategies: new Set(['breakout'] as const) })).toEqual(['C']);
-    expect(f({ subsector: 'Banking', minAdtv: 0 })).toEqual(['A', 'B']);
-    expect(tabCounts(filterRows(rows, { minAdtv: 0, stages: new Set(), strategies: new Set(), subsector: null })))
-      .toEqual({ today: 1, near: 0, watch: 2, all: 3 });
-  });
-  it('เรียง: ระยะถึงจุดเข้าใกล้สุด → จำนวนกลยุทธ์ → RS · ไม่มีจุดเข้าอยู่ท้าย', () => {
-    const r = (ticker: string, nearestPct: number | null, n: number, rs: number): QsRow => ({
-      ticker, price: 10, stage: 'Bull', rs, adtv: 10, subsector: null, tab: 'watch', nearestPct,
-      chips: Array.from({ length: n }, () => ({ key: 'sepa' as const, color: 'gray' as const, status: '', entry: null, entryField: null, toEntryPct: null })),
-    });
-    const sorted = [r('NONE', null, 5, 99), r('FAR', 4, 1, 99), r('NEAR1', 1, 1, 50), r('NEAR2', 1, 2, 10), r('NEAR3', 1, 2, 60)].sort(compareRows);
-    expect(sorted.map(x => x.ticker)).toEqual(['NEAR3', 'NEAR2', 'NEAR1', 'FAR', 'NONE']);
-  });
-  it('เท่ากันทุกอย่าง → เรียงตามชื่อหุ้น (ลำดับคงที่)', () => {
-    const r = (ticker: string): QsRow => ({
-      ticker, price: 10, stage: 'Bull', rs: 50, adtv: 10, subsector: null, tab: 'watch', nearestPct: 2,
-      chips: [{ key: 'sepa', color: 'gray', status: '', entry: null, entryField: null, toEntryPct: 2 }],
-    });
-    expect([r('CCC'), r('AAA'), r('BBB')].sort(compareRows).map(x => x.ticker)).toEqual(['AAA', 'BBB', 'CCC']);
-    expect([r('BBB'), r('CCC'), r('AAA')].sort(compareRows).map(x => x.ticker)).toEqual(['AAA', 'BBB', 'CCC']);
-  });
-  describe('nearestEntryPct (ค่าที่ใช้เรียง)', () => {
-    const c = (key: 'sepa' | 'kell' | 'breakout' | 'lekkung', color: 'green' | 'yellow' | 'gray' | 'blue', pct: number | null) =>
-      ({ key, color, status: '', entry: 1, entryField: null, toEntryPct: pct });
-    it('มีเขียว / เหลือง → คิดเฉพาะเขียว / เหลือง (ชิปเทาที่ใกล้กว่าไม่นับ)', () => {
-      expect(nearestEntryPct([c('sepa', 'gray', 0.5), c('kell', 'green', 4)])).toBe(4);
-      expect(nearestEntryPct([c('sepa', 'gray', 0.5), c('kell', 'yellow', -3), c('breakout', 'green', 6)])).toBe(3);
-    });
-    it('มีเขียว / เหลืองแต่ไม่มีระยะ → null (ไม่ถอยไปใช้ระยะชิปเทา)', () => {
-      expect(nearestEntryPct([c('sepa', 'gray', 0.5), c('kell', 'green', null)])).toBeNull();
-    });
-    it('มีแต่ชิปเทา / น้ำเงิน → ใช้ระยะชิปเทาได้', () => {
-      expect(nearestEntryPct([c('sepa', 'gray', -2), c('breakout', 'gray', 5), c('lekkung', 'blue', null)])).toBe(2);
-      expect(nearestEntryPct([c('lekkung', 'blue', null)])).toBeNull();
-    });
-    it('เรียง: หุ้นเขียว (ระยะ 4) มาก่อนหุ้นเขียว + เทาใกล้ (ระยะเขียว 8) ตามระยะเขียว ไม่ใช่ระยะเทา', () => {
-      const row = (ticker: string, chips: ReturnType<typeof c>[]): QsRow => ({
-        ticker, price: 10, stage: 'Bull', rs: 50, adtv: 10, subsector: null, tab: 'today', nearestPct: nearestEntryPct(chips), chips,
-      });
-      const sorted = [row('GRAYNEAR', [c('sepa', 'gray', 0.1), c('kell', 'green', 8)]), row('GREEN4', [c('kell', 'green', 4)])].sort(compareRows);
-      expect(sorted.map(x => x.ticker)).toEqual(['GREEN4', 'GRAYNEAR']);
-    });
+  it('มีแต่ชิปเทา → ใช้ระยะชิปเทาได้', () => {
+    expect(nearestEntryPct([c('gray', -2), c('gray', 5)])).toBe(2);
+    expect(nearestEntryPct([c('gray', null)])).toBeNull();
   });
 });

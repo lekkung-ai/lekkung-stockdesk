@@ -95,7 +95,7 @@ export interface QsReportCard {
 
 // Report Card SEPA ยังวัดจากวันแรกที่ติดสแกน (ไม่ใช่จุดซื้อที่ pivot · มัธยฐานต่ำกว่า pivot 4.6%) → รอ refactor: วัด SEPA จากวันทะลุ pivot
 /** กลยุทธ์ / สูตรที่มี Report Card · oneil = CAN SLIM */
-export type RcKey = StrategyKey | 'oneil';
+export type RcKey = StrategyKey | 'lekkung' | 'ppbp' | 'oneil';
 export const RC_KEY: Partial<Record<RcKey, string>> = { sepa: 'sepa', kell: 'kell', oneil: 'oneil', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp' };
 
 /**

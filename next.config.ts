@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
     '/stock/*': [
       // lib/listingStatusData.ts: universe_changes of every date + SET news of every date (summary)
       './data/generated/listing_status_inputs.json',
-      // lib/stockStrategyPlanData.ts: แถวต่อหุ้นของไฟล์สแกน 8 ไฟล์ (การ์ด แผนตามกลยุทธ์ · ~0.15 MB)
+      // lib/stockStrategyPlanData.ts: แถวต่อหุ้นของไฟล์สแกน + รายชื่อสูตรคัดหุ้น (การ์ด แผนตามกลยุทธ์)
       './data/generated/stock_strategy_inputs.json',
       // lib/sepaChecklistData.ts / lib/kellChecklistData.ts อ่านตอน request (ไฟล์อาจยังไม่มี → การ์ดแบบเดิม)
       './data/scans/sepa_checklist.json',

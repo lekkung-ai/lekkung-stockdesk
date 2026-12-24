@@ -1,6 +1,6 @@
 // /scanner (Quant Scanner): ป้าย / แผนของ 5 กลยุทธ์ SEPA · VCP · Kell · RS-7 · CAN SLIM — ฟังก์ชันล้วน ไม่มี I/O
 // สถานะและจุดเข้ามาจากกติกาเดิมใน lib/quantScanner / lib/sepaTier (VCP = ฐานของแถว SEPA) ไม่มีเกณฑ์ใหม่ที่นี่
-// /stock, /market-stage, /report-card, Overview ยังจัดกลุ่มแบบเดิมใน lib/quantScanner
+// /stock และ /market-stage ใช้ป้ายชุดนี้ด้วย
 import {
   applyExperimental, cutNote, kellChip, nearestEntryPct, nextStepText, rs7Chip, sepaChip, tabOf,
   type ChipColor, type QsChip, type QsKellIn, type QsRs7In, type QsSepaIn, type QsTab,
@@ -39,6 +39,9 @@ export interface PlanChip {
 
 /** แถว sepa.json ที่เป็น VCP: หดตัว ≥ 2 ครั้งและแคบลงเป็นขั้น (เงื่อนไขเดียวกับ scan_hits ใน scripts/build-history-summary.mjs) */
 export const isVcpRow = (r: Record<string, unknown>) => (toNum(r.VCP_T) ?? 0) >= READY_MIN_T && r.VCP_Contracting === true;
+
+/** ข้อความสรุปว่าจุดคัทมีที่ไหนบ้าง (หน้า /stock ใต้แผนตามกลยุทธ์) · ต้องตรงกับ vcpPlan */
+export const CUT_AVAILABILITY_NOTE = 'จุดคัทมีเฉพาะ VCP (pivot × 0.93)';
 
 const NO_TESTED_ENTRY = 'ยังไม่มีจุดเข้าที่ทดสอบแล้ว';
 const px = (v: number) => (v >= 100 && Number.isInteger(v) ? v.toFixed(0) : v.toFixed(2));

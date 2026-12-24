@@ -2,8 +2,8 @@
 import type { ReactNode } from 'react';
 import { extent, linePath } from '@/lib/scanDesk';
 import { useDated } from './day';
+import type { ChipColor } from '@/lib/quantScanner';
 import { PLAN_LABEL, type PlanChip } from '@/lib/strategyPage';
-import { CHIP_CLS } from '@/components/StrategyPlanTable';
 import { stageCls } from '@/components/StrategyTable';
 
 export const CARD = 'rounded-xl border border-white/[0.07] bg-[#13161e]';
@@ -25,6 +25,12 @@ export function New() {
 export function StageBadge({ stage }: { stage: string | null }) {
   return stage ? <span className={`shrink-0 rounded px-1.5 text-label font-semibold ${stageCls(stage)}`}>{stage}</span> : null;
 }
+
+export const CHIP_CLS: Record<ChipColor, string> = {
+  green: 'bg-[#00a888]/20 text-[#5eead4] border-[#00a888]/50',
+  yellow: 'bg-[#e9b93a]/15 text-[#f6d57a] border-[#e9b93a]/45',
+  gray: 'bg-white/[0.05] text-white/60 border-white/10',
+};
 
 /** ป้ายกลยุทธ์ · full = พร้อมสถานะ */
 export function PlanTag({ c, full = false }: { c: PlanChip; full?: boolean }) {

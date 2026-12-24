@@ -4,7 +4,7 @@
 // ตัวโหลดไฟล์ฝั่ง server อยู่ใน lib/stockInsightsData.ts — browser ได้เฉพาะ object เล็ก ๆ ของหุ้นตัวนี้
 
 import type { LightStats } from '@/lib/reportCardLight';
-import type { QsChip } from './quantScanner';
+import type { PlanChip } from './strategyPage';
 import { RC_SMALL_N } from './reportCardMeta';
 
 export type Tone = 'good' | 'bad' | 'neutral';
@@ -12,7 +12,7 @@ export type Tone = 'good' | 'bad' | 'neutral';
 const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 const signed = (n: number, digits = 1) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n).toFixed(digits)}`;
 
-// ── ① แผนตามกลยุทธ์ — กฎอยู่ใน lib/quantScanner (ชุดเดียวกับ /scanner) · ตัวโหลด lib/stockStrategyPlanData.ts ──
+// ── ① แผนตามกลยุทธ์ — กฎอยู่ใน lib/strategyPage (ชุดเดียวกับ /scanner) · ตัวโหลด lib/stockStrategyPlanData.ts ──
 
 /** ช่องฐาน VCP 3 ช่องใต้แถว SEPA (ฟิลด์เดิมจาก sepa.json) */
 export interface VcpBase {
@@ -26,6 +26,16 @@ export interface VcpBase {
 }
 
 /** แถว sepa ของหุ้นนี้ → VcpBase · ไม่มีฐาน (footprint ว่าง / "no base" / ไม่มี pivot) → null (ไม่แสดงบรรทัดนี้) */
+export interface StockPlan {
+  /** กลยุทธ์ที่ผ่าน (5 ตัวของ /scanner) */
+  chips: PlanChip[];
+  /** สูตรคัดหุ้นที่ติด (ของ /scan-desk) */
+  formulas: { key: string; label: string }[];
+  /** มีหุ้นนี้ในหน้า /scanner */
+  scannerListed: boolean;
+  scanDate: string | null;
+}
+
 export function vcpBaseFromSepaRow(row: Record<string, unknown> | null | undefined): VcpBase | null {
   if (!row) return null;
   const fp = typeof row.VCP_Footprint === 'string' ? row.VCP_Footprint.trim() : '';
@@ -342,7 +352,7 @@ export function fmtMillion(baht: number, signedOut = true): string {
 /** ทั้งหมดที่หน้า /stock ต้องใช้ — object เล็ก ๆ ของหุ้นตัวเดียว */
 export interface StockInsights {
   /** ป้ายต่อกลยุทธ์ของหุ้นนี้ (lib/quantScanner) · null = ไม่มีไฟล์สรุป · [] = ยังไม่ผ่านกลยุทธ์ใด */
-  strategyPlan: QsChip[] | null;
+  strategyPlan: StockPlan | null;
   /** ฐาน VCP จากสแกน SEPA (null = ไม่มีฐาน / ไม่อยู่ใน SEPA) */
   vcpBase: VcpBase | null;
   history: ScanHistoryCard | null;

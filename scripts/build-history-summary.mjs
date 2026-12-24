@@ -21,13 +21,14 @@
 //   history_index.json          copy of data/history/index.json (/api/history)
 //   sepa_tickers.json           SEPA tickers of every dated snapshot (lib/newSepaTickers.ts, home page)
 //   scan_hits.json              days + close of every VCP / RS-7 / PPBP hit (lib/historySummary/scanHits.ts, /scanner + /scan-desk)
-//   stock_strategy_inputs.json  per-ticker rows of 8 scan files (lib/stockStrategyPlanData.ts, /stock/[ticker])
+//   stock_strategy_inputs.json  per-ticker rows of the scan files + formula lists (lib/stockStrategyPlanData.ts, /stock/[ticker])
 // + public/generated/rs-line/<TICKER>.json (gitignored · static asset, not in any function)
 //   แยก data/scans/rs_line.json (data_engine build_rs_line.py · format 2 จำนวนเต็ม × 10^-e หรือแบบเดิม) ทีละหุ้น (scripts/rs-line-split.mjs) → components/RsLineChart โหลดเฉพาะตัวที่เปิด
 //   ไม่มีไฟล์ / อ่านไม่ได้ → ไม่มีไฟล์ต่อหุ้น → กราฟแสดง "ยังไม่มีข้อมูล RS line" · ทบทวนตอน refactor: RS line
 //   rs_line_tickers.json   รายชื่อหุ้นที่มีไฟล์ข้างบน (lib/rsLineManifest.ts, /stock/[ticker] → กราฟไม่ขอไฟล์ที่ไม่มี)
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildStockInputs } from './stock-strategy-inputs.mjs';
 import { splitRsLine } from './rs-line-split.mjs';
 
 const ROOT = process.cwd();
@@ -194,47 +195,12 @@ for (const fname of ['r59.json', 'r246.json']) {
   write('scan_hits.json', { generated_at: generatedAt, scans });
 }
 
-// ── /stock "แผนตามกลยุทธ์": แถวของแต่ละหุ้นจากไฟล์สแกน 8 ไฟล์ (เลือกฟิลด์อย่างเดียว ไม่มีกฎ) ──
-// lib/stockStrategyPlanData.ts อ่านแค่ tickers[ticker] แล้วส่งเข้า lib/quantScannerInputs + lib/quantScanner
-// (กฎชุดเดียวกับ /scanner) · ทำให้ function /stock ไม่ต้อง trace ไฟล์สแกนเต็ม ๆ เพิ่ม
-{
-  const SCANS = path.join(ROOT, 'data', 'scans');
-  const rows = x => (Array.isArray(x) ? x : x && Array.isArray(x.data) ? x.data : []).filter(r => r && typeof r === 'object');
-  const pick = (r, keys) => Object.fromEntries(keys.filter(k => k in r).map(k => [k, r[k]]));
-  const byTicker = (x, key, keys) => {
-    const m = new Map();
-    for (const r of rows(x)) if (typeof r[key] === 'string') m.set(r[key], pick(r, keys));
-    return m;
-  };
-  const scan = name => readJson(path.join(SCANS, `${name}.json`));
-  const combined = byTicker(scan('combined'), 'ticker', ['ticker', 'price', 'stage', 'rs_score', 'Is_Fund']);
-  const marketStage = byTicker(scan('market_stage'), 'Ticker', ['Ticker', 'ADTV(MB)', 'Stage_Confirmed']); // Stage_Confirmed → Stage ที่ /stock กรอง / แสดง (แบบ D)
-  const sepa = byTicker(scan('sepa'), 'Ticker', [
-    'Ticker', 'VCP_Pivot', 'VCP_ToPivot', 'VCP_T', 'VCP_Contracting', 'VCP_Stop', 'RS_Rating', '%_From_High',
-    // ช่องฐาน VCP ใต้แถว SEPA ในหน้า /stock
-    'VCP_Footprint', 'VCP_Weeks', 'VCP_MaxDepth', 'VCP_FinalDepth', 'VCP_VolRatio',
-  ]);
-  const kell = byTicker(scan('oliver_kell'), 'Ticker', ['Ticker', 'Signal', 'EMA10', 'Dist_EMA10_%']);
-  const rs7Raw = scan('rs7');
-  const rs7 = byTicker(rs7Raw && Array.isArray(rs7Raw.stocks) ? rs7Raw.stocks : [], 'ticker', ['ticker', 'patterns', 'pivot', 'to_pivot']);
-  const breakout = byTicker(scan('breakout'), 'Ticker', ['Ticker', 'Box_High(Break)', 'To_Break', 'Box_Width']);
-  const lekkung = byTicker(scan('lekkung'), 'Ticker', ['Ticker']);
-  const ppbp = byTicker(scan('ppbp'), 'Ticker', ['Ticker']);
-  const tickers = {};
-  for (const [t, c] of combined) {
-    const one = (m, k) => (m.has(t) ? { [k]: m.get(t) } : {});
-    tickers[t] = {
-      combined: c, ...one(marketStage, 'marketStage'), ...one(sepa, 'sepa'), ...one(kell, 'kell'),
-      ...one(rs7, 'rs7'), ...one(breakout, 'breakout'), ...one(lekkung, 'lekkung'), ...one(ppbp, 'ppbp'),
-    };
-  }
-  const gen = scan('generated_at');
-  write('stock_strategy_inputs.json', {
-    generated_at: generatedAt,
-    scan_generated_at: gen && typeof gen === 'object' && typeof gen.sepa === 'string' ? gen.sepa : null,
-    tickers,
-  });
-}
+// ── /stock "แผนตามกลยุทธ์": แถวของแต่ละหุ้นจากไฟล์สแกน (scripts/stock-strategy-inputs.mjs) ──
+// lib/stockStrategyPlanData.ts อ่านแค่ tickers[ticker] แล้วใช้กฎชุดเดียวกับ /scanner · function /stock ไม่ต้อง trace ไฟล์สแกนเต็ม ๆ
+write('stock_strategy_inputs.json', {
+  generated_at: generatedAt,
+  ...buildStockInputs(name => readJson(path.join(ROOT, 'data', 'scans', `${name}.json`))),
+});
 
 // ── RS line ต่อหุ้น (public/generated/rs-line/<T>.json) ───────────────────────────────────────
 {

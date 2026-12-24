@@ -8,7 +8,7 @@ import type { OvLight } from './overviewData';
 import { breakoutChip, QS_MIN_PRICE, type QsInputs } from './quantScanner';
 import { num, RC_KEY, rowsOf, str, type QsReportCard, type RcKey } from './quantScannerInputs';
 import type { LightTable } from './reportCardLight';
-import { EFIN_ID, LEKKUNG_ID, relativeToSet, type DeskData, type DeskScan } from './scanDesk';
+import { buildDesk, EFIN_ID, LEKKUNG_ID, relativeToSet, type DeskData, type DeskScan } from './scanDesk';
 import { pendingOf, shownDays, shownStage, type StagePending } from './stageConfirm';
 import { comparePlans, isVcpRow, PLAN_ABOUT, PLAN_LABEL, PLAN_ORDER, type PlanChip, type PlanKey } from './strategyPage';
 
@@ -101,6 +101,28 @@ export const isTvFormula = (id: string) => !(id in OWN);
 /** eFin กับ Lekkung Growth เกณฑ์เกือบเหมือนกัน → นับเป็น 1 สูตร */
 export const formulaFamilies = (ids: string[]) => new Set(ids.map(k => (k === 'lekkung' ? EFIN_ID : k))).size;
 
+/** ขึ้นหน้า /scanner ได้: หุ้นสามัญราคา ≥ 2 บาท */
+export const isListable = (b: QsInputs['base'][number] | undefined) => !!b && !b.isFund && b.price != null && b.price >= QS_MIN_PRICE;
+
+/** ผลสูตรคัดหุ้นสำหรับหน้าที่ต้องการแค่รายชื่อ (/stock, /market-stage) · ไม่มี tv_scans.json = เหลือ Lekkung Daytrade (แบบเดียวกับ /scan-desk) */
+export const membershipDesk = (tv: unknown, daytrade: unknown, scanDate: string | null): DeskData | null =>
+  buildDesk({ tv, history: null, lekkung: daytrade, lekkungDiff: null })
+  ?? buildDesk({ tv: { trade_date: scanDate, scans: {}, stocks: {}, dates: [] }, history: null, lekkung: daytrade, lekkungDiff: null });
+
+/** สูตรคัดหุ้น: ใครติดสูตรไหน + ชื่อสูตร — ที่เดียว ใช้ทั้ง /scan-desk, /stock และ /market-stage */
+export function formulaBook(inputs: Pick<QsInputs, 'base' | 'lekkung' | 'ppbp' | 'breakout'>, desk: DeskData | null) {
+  const base = new Map(inputs.base.map(b => [b.ticker, b]));
+  const tvScans = new Map<string, DeskScan>((desk?.scans ?? []).map(s => [s.id, s]));
+  const ids = [...FORMULA_ORDER, ...[...tvScans.keys()].filter(id => !FORMULA_ORDER.includes(id))];
+  const own: Record<string, string[]> = { lekkung: inputs.lekkung, ppbp: inputs.ppbp, breakout: inputs.breakout.filter(b => breakoutChip(b) && isListable(base.get(b.Ticker))).map(b => b.Ticker) };
+  const hits = new Map(ids.map(id => [id, new Set(own[id] ?? desk?.stocks.filter(s => s.scans.includes(id)).map(s => s.ticker) ?? [])]));
+  return {
+    ids, hits, own, tvScans,
+    formulasOf: (t: string) => ids.filter(id => hits.get(id)!.has(t)),
+    labelOf: (id: string) => OWN[id]?.label ?? tvScans.get(id)?.label ?? TV_NAME[id] ?? id,
+  };
+}
+
 export interface PagesRaw {
   inputs: QsInputs;
   plans: Map<string, PlanChip[]>;
@@ -127,14 +149,10 @@ export function buildPages(raw: PagesRaw) {
   const index = (x: unknown, key: string) => new Map(rowsOf(x).map(r => [str(r[key]), r] as const));
   const combined = index(raw.combined, 'ticker'), stages = index(raw.marketStage, 'Ticker'), checklist = index(raw.checklist, 'Ticker');
   const base = new Map(inputs.base.map(b => [b.ticker, b]));
-  const listable = (t: string) => { const b = base.get(t); return !!b && !b.isFund && b.price != null && b.price >= QS_MIN_PRICE; };
+  const listable = (t: string) => isListable(base.get(t));
 
   // ── สูตร: id → หุ้นที่ติด
-  const tvScans = new Map<string, DeskScan>((desk?.scans ?? []).map(s => [s.id, s]));
-  const ids = [...FORMULA_ORDER, ...[...tvScans.keys()].filter(id => !FORMULA_ORDER.includes(id))];
-  const own: Record<string, string[]> = { lekkung: inputs.lekkung, ppbp: inputs.ppbp, breakout: inputs.breakout.filter(b => breakoutChip(b) && listable(b.Ticker)).map(b => b.Ticker) };
-  const hits = new Map(ids.map(id => [id, new Set(own[id] ?? desk?.stocks.filter(s => s.scans.includes(id)).map(s => s.ticker) ?? [])]));
-  const formulasOf = (t: string) => ids.filter(id => hits.get(id)!.has(t));
+  const { ids, hits, own, tvScans, formulasOf, labelOf } = formulaBook(inputs, desk);
   const okOf = (id: string) => (own[id] ? !raw.missing.has(id) : tvScans.get(id)?.ok === true);
 
   const tickers: Record<PageId, string[]> = { scanner: [...plans.keys()].filter(listable), desk: [...new Set(ids.flatMap(id => [...hits.get(id)!]))] };
@@ -171,7 +189,6 @@ export function buildPages(raw: PagesRaw) {
     const all = [...new Set(list)].filter((t): t is string => typeof t === 'string');
     return { key, label, about, ok, hasFresh: raw.fresh[key] != null, total: all.length, excluded: PLAN_ORDER.some(k => k === key) ? all.filter(t => !listable(t)).length : 0, rc: raw.reportCard[key as RcKey] ?? null, byLight: raw.byLight?.[RC_KEY[key as RcKey] ?? ''] ?? null };
   };
-  const labelOf = (id: string) => OWN[id]?.label ?? tvScans.get(id)?.label ?? TV_NAME[id] ?? id;
   return {
     labels: { ...PLAN_LABEL, ...Object.fromEntries(ids.map(id => [id, labelOf(id)])) } as Record<string, string>,
     scanner: {
