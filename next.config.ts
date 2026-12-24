@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     // it at runtime, silently falling back to an empty response with no
     // error surfaced anywhere. This is what happened to /earnings:
     // public/data/earnings/ was never added here when that route was built.
+    // (It then sat under '/*' and put 5.3 MB into every function; only these two routes read it.)
     //
     // Bind each pattern to the routes that really read it, never history folders under '/*'.
     // Route keys are globs: '/stock/*' = /stock/[ticker] ('[' is a glob char).
@@ -30,12 +31,12 @@ const nextConfig: NextConfig = {
     // Routes read small summaries in data/generated/ instead (scripts/build-history-summary.mjs,
     // run by `npm run build`; readers in lib/historySummary/).
     // Check with `npm run check:fn-size` after `next build`.
-    '/*': [
-      './public/data/earnings/**/*',
-    ],
+    '/api/earnings': ['./public/data/earnings/earnings_feed.json'],
+    '/api/f45/*': ['./public/data/earnings/earnings_feed.json'],
     '/stock/*': [
       // lib/listingStatusData.ts: universe_changes of every date + SET news of every date (summary)
       './data/generated/listing_status_inputs.json',
+      './data/scans/universe_changes.json',
       // lib/stockStrategyPlanData.ts: แถวต่อหุ้นของไฟล์สแกน + รายชื่อสูตรคัดหุ้น (การ์ด แผนตามกลยุทธ์)
       './data/generated/stock_strategy_inputs.json',
       // lib/sepaChecklistData.ts / lib/kellChecklistData.ts อ่านตอน request (ไฟล์อาจยังไม่มี → การ์ดแบบเดิม)
@@ -58,7 +59,7 @@ const nextConfig: NextConfig = {
       './data/generated/rs_line_tickers.json',
     ],
     // lib/listingStatusData.ts (same summary as /stock/*)
-    '/api/listing-status': ['./data/generated/listing_status_inputs.json'],
+    '/api/listing-status': ['./data/generated/listing_status_inputs.json', './data/scans/universe_changes.json'],
     // app/api/history: copy of data/history/index.json
     '/api/history': ['./data/generated/history_index.json'],
     // every dated SEC snapshot (readStaticDay + lib/secLatest findLatestSecDay)

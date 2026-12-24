@@ -1,6 +1,7 @@
 // ตัวโหลดข้อมูลการ์ดใหม่ 3 ใบของหน้า /stock/[ticker] (server เท่านั้น)
 // อ่านไฟล์ใน data/scans/ ตอน request ผ่าน fs แล้วส่งเฉพาะส่วนของหุ้นตัวนี้ไปที่ browser
 // (report_card.json ~2.3 MB, market_stage_transitions.json ~0.9 MB ฯลฯ — ห้ามส่งทั้งไฟล์)
+// ทุกไฟล์เขียน path แบบ literal ทีละไฟล์ (ห้ามส่งชื่อไฟล์เป็นตัวแปร — Turbopack จะลากทั้ง data/scans ~18 MB เข้า function)
 // ทุกไฟล์อยู่ใน outputFileTracingIncludes ของ next.config.ts · cache ตาม mtime · อ่านไม่ได้ → ส่วนนั้นเป็น null
 import fs from 'fs';
 import path from 'path';
@@ -18,28 +19,25 @@ import { overviewNPass, strategyPlanFor, vcpBaseFor } from '@/lib/stockStrategyP
 import { buildLightStats, readLightTable, type LightTable } from '@/lib/reportCardLight';
 import { shownRuns } from './stageConfirm';
 
-const DIR = path.join(process.cwd(), 'data', 'scans');
-
 /** history file ของแต่ละแถวในแถบ 30 วัน */
 const HISTORY_FILE: Record<string, string> = {
-  sepa: 'sepa_history.json',
-  kell: 'oliver_kell_history.json',
-  breakout: 'breakout_history.json',
-  lekkung: 'lekkung_history.json',
-  oneil: 'oneil_history.json',
+  sepa: path.join(process.cwd(), 'data', 'scans', 'sepa_history.json'),
+  kell: path.join(process.cwd(), 'data', 'scans', 'oliver_kell_history.json'),
+  breakout: path.join(process.cwd(), 'data', 'scans', 'breakout_history.json'),
+  lekkung: path.join(process.cwd(), 'data', 'scans', 'lekkung_history.json'),
+  oneil: path.join(process.cwd(), 'data', 'scans', 'oneil_history.json'),
 };
 
 const cache = new Map<string, { mtimeMs: number; value: unknown }>();
 
 /** อ่าน + แปลงไฟล์ครั้งเดียวต่อ mtime (index by ticker) */
-function loadFile<T>(file: string, transform: (raw: unknown) => T): T | null {
-  const full = path.join(DIR, file);
+function loadFile<T>(full: string, transform: (raw: unknown) => T): T | null {
   try {
     const { mtimeMs } = fs.statSync(full);
-    const hit = cache.get(file);
+    const hit = cache.get(full);
     if (hit && hit.mtimeMs === mtimeMs) return hit.value as T;
     const value = transform(JSON.parse(fs.readFileSync(full, 'utf-8')) as unknown);
-    cache.set(file, { mtimeMs, value });
+    cache.set(full, { mtimeMs, value });
     return value;
   } catch {
     return null;
@@ -58,14 +56,14 @@ function indexList(list: unknown, key: string): ByTicker {
   return m;
 }
 
-const historyRows = (file: string) => loadFile(file, raw => indexList((raw as { tickers?: unknown })?.tickers, 'ticker'));
-const stageTransitions = () => loadFile('market_stage_transitions.json', raw => {
+const historyRows = (full: string) => loadFile(full, raw => indexList((raw as { tickers?: unknown })?.tickers, 'ticker'));
+const stageTransitions = () => loadFile(path.join(process.cwd(), 'data', 'scans', 'market_stage_transitions.json'), raw => {
   const r = raw as { dates?: unknown; tickers?: unknown };
   return { dates: r?.dates, byTicker: indexList(r?.tickers, 'ticker') };
 });
-const scanDays = () => loadFile('scan_days.json', raw => raw as Record<string, Record<string, unknown> | undefined>);
+const scanDays = () => loadFile(path.join(process.cwd(), 'data', 'scans', 'scan_days.json'), raw => raw as Record<string, Record<string, unknown> | undefined>);
 /** report_card: เก็บเฉพาะ setups แยกตามหุ้น + setup_summary (ไม่เก็บ scatter/hist ทั้งไฟล์ไว้ใน memory) */
-const reportCard = () => loadFile('report_card.json', raw => {
+const reportCard = () => loadFile(path.join(process.cwd(), 'data', 'scans', 'report_card.json'), raw => {
   const scans = (raw as { scans?: Record<string, { setups?: unknown; scan_range?: unknown; setup_summary?: Record<string, unknown>; by_light?: unknown }> })?.scans ?? {};
   const out: Record<string, { byTicker: Map<string, unknown[]>; summary: Record<string, unknown> | undefined; byLight: LightTable | null }> = {};
   for (const [k, v] of Object.entries(scans)) {
@@ -88,8 +86,8 @@ const reportCard = () => loadFile('report_card.json', raw => {
   }
   return out;
 });
-const nvdr = () => loadFile('nvdr.json', raw => raw as { latest_date?: unknown; today?: unknown; '5d'?: unknown });
-const sectorRs = () => loadFile('sector_rs_history.json', raw => raw as RawSectorRsHistory);
+const nvdr = () => loadFile(path.join(process.cwd(), 'data', 'scans', 'nvdr.json'), raw => raw as { latest_date?: unknown; today?: unknown; '5d'?: unknown });
+const sectorRs = () => loadFile(path.join(process.cwd(), 'data', 'scans', 'sector_rs_history.json'), raw => raw as RawSectorRsHistory);
 
 export interface InsightsGroup { market: string | null; sector: string | null; subsector: string | null }
 
