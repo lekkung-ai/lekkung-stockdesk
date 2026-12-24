@@ -27,7 +27,7 @@ export function priceLevels(s: ScanStock, name: (key: string) => string): ChartP
       ...(c.entry != null ? [{ price: c.entry, color: '#f6d57a', title: `จุดเข้า ${name(c.key)}` }] : []),
       ...(c.stop != null ? [{ price: c.stop, color: '#fb7185', title: `คัท ${name(c.key)}` }] : []),
     ]),
-    ...(s.high52 != null ? [{ price: s.high52, color: '#9aa0ab', title: 'สูงสุด 52 สัปดาห์' }] : []),
+    ...(s.high52 != null ? [{ price: s.high52, color: '#9aa0ab', title: `สูงสุด 52 สัปดาห์${s.high52Adj ? ' (ปรับปันผล)' : ''}` }] : []),
   ].filter(l => l.price >= r[0] - room && l.price <= r[1] + room);
 }
 

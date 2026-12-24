@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createChart, CandlestickSeries, LineSeries, HistogramSeries, ColorType, LineStyle, createSeriesMarkers } from 'lightweight-charts';
 import type { AutoscaleInfo, IChartApi, Time } from 'lightweight-charts';
 import { chartUrl } from '@/lib/chartUrl';
+import { yearHigh } from '@/lib/yearHigh';
 
 export type Timeframe = '1M' | '3M' | '6M' | '1Y';
 
@@ -161,7 +162,7 @@ function getPpbpTimes(data: OhlcvPoint[]): Set<string> {
   return times;
 }
 
-export default function StockChart({ ticker, height = 350, isPpbp = false, showEma10 = false, showSma50 = false, showSma150 = false, highlightDates, highlightColor = '#f59e0b', reentryDates, reentryColor = '#22c55e', stageMarker = false, stageMarkerColor = '#F472B6', defaultTimeframe = '6M', soft = false, priceLines, onStatus, roomy = false, sinceDates, kind = 'candle', timeframe: controlled, tidyMarkers = false }: { ticker: string; height?: number; isPpbp?: boolean; showEma10?: boolean; showSma50?: boolean; showSma150?: boolean; highlightDates?: string[]; highlightColor?: string; reentryDates?: string[]; reentryColor?: string; stageMarker?: boolean; stageMarkerColor?: string; defaultTimeframe?: Timeframe; /** stock page: ask /api/chart for ?soft=1 (200 {noData} instead of a 404) */ soft?: boolean; /** เส้นระดับราคา (จุดเข้า / สูงสุด 52 สัปดาห์) · ช่วงแกน y ขยายให้เห็นเส้น */ priceLines?: ChartPriceLine[]; /** แจ้งผู้เรียกเมื่อโหลดเสร็จ / ไม่ได้ */ onStatus?: (s: ChartStatus, lastBar: string | null) => void; /** ตัวหนังสือ ≥ 13px และปุ่มสูง 44px (/scanner) */ roomy?: boolean; /** ลูกศรเทา "เริ่มเก็บ" = ติดตั้งแต่วันแรกที่เก็บข้อมูล */ sinceDates?: string[]; kind?: 'candle' | 'line'; /** ผู้เรียกคุมช่วงเวลาเอง → ซ่อนปุ่มช่วงเวลาในกราฟ */ timeframe?: Timeframe; /** ลูกศรของวันที่ไม่มีแท่ง → แท่งถัดไป · ข้อความใต้ลูกศรไม่ทับกัน (ที่ไม่พอ = เหลือแต่ลูกศร) */ tidyMarkers?: boolean }) {
+export default function StockChart({ ticker, height = 350, isPpbp = false, showEma10 = false, showSma50 = false, showSma150 = false, highlightDates, highlightColor = '#f59e0b', reentryDates, reentryColor = '#22c55e', stageMarker = false, stageMarkerColor = '#F472B6', defaultTimeframe = '6M', soft = false, priceLines, onStatus, roomy = false, sinceDates, kind = 'candle', timeframe: controlled, tidyMarkers = false, onYearHigh }: { ticker: string; height?: number; isPpbp?: boolean; showEma10?: boolean; showSma50?: boolean; showSma150?: boolean; highlightDates?: string[]; highlightColor?: string; reentryDates?: string[]; reentryColor?: string; stageMarker?: boolean; stageMarkerColor?: string; defaultTimeframe?: Timeframe; /** stock page: ask /api/chart for ?soft=1 (200 {noData} instead of a 404) */ soft?: boolean; /** เส้นระดับราคา (จุดเข้า / สูงสุด 52 สัปดาห์) · ช่วงแกน y ขยายให้เห็นเส้น */ priceLines?: ChartPriceLine[]; /** แจ้งผู้เรียกเมื่อโหลดเสร็จ / ไม่ได้ */ onStatus?: (s: ChartStatus, lastBar: string | null) => void; /** ตัวหนังสือ ≥ 13px และปุ่มสูง 44px (/scanner) */ roomy?: boolean; /** ลูกศรเทา "เริ่มเก็บ" = ติดตั้งแต่วันแรกที่เก็บข้อมูล */ sinceDates?: string[]; kind?: 'candle' | 'line'; /** ผู้เรียกคุมช่วงเวลาเอง → ซ่อนปุ่มช่วงเวลาในกราฟ */ timeframe?: Timeframe; /** ลูกศรของวันที่ไม่มีแท่ง → แท่งถัดไป · ข้อความใต้ลูกศรไม่ทับกัน (ที่ไม่พอ = เหลือแต่ลูกศร) */ tidyMarkers?: boolean; /** ราคาสูงสุด 1 ปีของแท่งที่โหลดมา (ไม่ครบปี = null) */ onYearHigh?: (high: number | null) => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const [status, setStatus] = useState<ChartStatus>('loading');
@@ -202,6 +203,7 @@ export default function StockChart({ ticker, height = 350, isPpbp = false, showE
   }, [ticker, soft]);
 
   useEffect(() => { onStatus?.(status, chartData.at(-1)?.time ?? null); }, [status, onStatus, chartData]);
+  useEffect(() => { if (status === 'ready') onYearHigh?.(yearHigh(chartData)); }, [status, onYearHigh, chartData]);
 
   // Create / recreate chart when data arrives
   useEffect(() => {

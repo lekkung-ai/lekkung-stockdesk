@@ -1,7 +1,7 @@
 'use client';
 
 // รายละเอียดหุ้น 1 ตัว: หัว + กล่องเข้า/คัท (หรือสูตรที่ติด) + คำเตือน + กราฟ + แถบพับ 3 อัน + ลิงก์ข้ามหน้า
-import { useMemo, type ReactNode } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { Cond } from '@/lib/formulaWhy';
 import { pctFromFirstDay, shortThaiDate } from '@/lib/firstDay';
@@ -57,10 +57,10 @@ function Links({ keys, labels }: { keys: string[]; labels: Record<string, string
 }
 
 /** แผนของกลยุทธ์ที่ผ่าน · ที่ไม่ผ่านรวมเป็นบรรทัดเดียว */
-function Plan({ s, labels }: { s: ScanStock; labels: Record<string, string> }) {
+function Plan({ s, labels, date, live }: { s: ScanStock; labels: Record<string, string>; date: string | null; live: number | null }) {
   return (
     <div data-testid="qs-plan">
-      <PlanRows chips={s.chips} cols="md:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" />
+      <PlanRows chips={s.chips} date={date} close={s.price} live={live} cols="md:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" />
       <Links keys={s.keys} labels={labels} />
     </div>
   );
@@ -134,7 +134,7 @@ function SeenItem({ label, info, price, main }: { label: string; info: SeenInfo 
 }
 
 const mb = (v: number) => `${fmt(v, 1)} ลบ.`;
-function Facts({ s, day, warned }: { s: ScanStock; day: string | null; warned: boolean }) {
+function Facts({ s, day, warned, high, adj }: { s: ScanStock; day: string | null; warned: boolean; high: number | null; adj: boolean }) {
   const all: [string, ReactNode | null][] = [
     ['บริษัท', s.name || null],
     ['Subsector', s.subsector],
@@ -144,7 +144,7 @@ function Facts({ s, day, warned }: { s: ScanStock; day: string | null; warned: b
     ['ซื้อขายเฉลี่ยต่อวัน', s.adtv != null ? mb(s.adtv) : null],
     [`มูลค่าซื้อขาย${day ? ` ${day}` : ''}`, s.valueMb != null ? `${mb(s.valueMb)}${s.adtv ? ` (${fmt(s.valueMb / s.adtv, 1)} เท่าของเฉลี่ย)` : ''}` : null],
     ['P/E', s.pe != null ? fmt(s.pe, 1) : null],
-    ['ห่างจากสูงสุด 52 สัปดาห์', s.price != null && s.high52 ? signed((s.price / s.high52 - 1) * 100, 1) : null],
+    [`ห่างจากสูงสุด 52 สัปดาห์${adj ? ' (ปรับปันผล)' : ''}`, s.price != null && high ? signed((s.price / high - 1) * 100, 1) : null],
     ['เทียบ SET ใน 3 เดือน', s.vsSet != null ? signed(s.vsSet, 1) : null],
   ];
   return (
@@ -184,7 +184,12 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
   const passed = scanner ? livePassed(s.chips, sel, s.price, live.real?.price ?? null) : null;
   const warn = stageWarning(scanner ? stateOf(s, sel) : 'today', s.stage, s.pending);
   const seen = pickSeen(s.seen, s.keys, sel), label = seen ? data.labels[seen.key] : '';
-  const levels = useMemo(() => priceLevels(s, k => data.labels[k]), [s, data.labels]);
+  // สูงสุด 52 สัปดาห์: ใช้ High ของแท่งกราฟเมื่อครบปี · ไม่ครบ / โหลดไม่ได้ = ค่าจากไฟล์ (เส้นและ % ใช้ค่าเดียวกัน)
+  const [top, setTop] = useState<{ ticker: string; high: number | null } | null>(null);
+  const onYearHigh = useCallback((ticker: string, high: number | null) => setTop({ ticker, high }), []);
+  const year = top?.ticker === s.ticker ? top.high : null;
+  const high52 = year ?? s.high52, adj = year == null && !!s.high52Adj;
+  const levels = useMemo(() => priceLevels({ ...s, high52, high52Adj: adj }, k => data.labels[k]), [s, data.labels, high52, adj]);
   const date = data.scanDate ? formatShortThaiDate(data.scanDate) : '—';
   const cur = seen?.info ? currentRound(seen.info) : null;
   const curPct = cur?.price != null ? pctFromFirstDay(live.price, { date: cur.date, price: cur.price }) : null;
@@ -214,10 +219,10 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
           {passed && <span data-testid="qs-passed">ราคาสดผ่านจุดเข้า {passed} แล้ว · รอสแกนเย็นยืนยัน · ราคา ณ {priceTime(live.real!.at)}</span>}
         </div>
       )}
-      <StockGraph key={s.ticker} stock={s} dates={data.dates} label={label} seen={seen?.info ?? null} levels={levels} next={next} />
+      <StockGraph key={s.ticker} stock={s} dates={data.dates} label={label} seen={seen?.info ?? null} levels={levels} next={next} onYearHigh={onYearHigh} />
       <div className="mt-2">
         {scanner
-          ? <Fold id="why" title="แผนตามกลยุทธ์" sub={`ผ่าน ${s.keys.length} จาก ${PLAN_ORDER.length}`} open={folds.why} onToggle={onFold}>{() => <Plan s={s} labels={data.labels} />}</Fold>
+          ? <Fold id="why" title="แผนตามกลยุทธ์" sub={`ผ่าน ${s.keys.length} จาก ${PLAN_ORDER.length}`} open={folds.why} onToggle={onFold}>{() => <Plan s={s} labels={data.labels} date={data.scanDate ? date : null} live={live.real?.price ?? null} />}</Fold>
           : <Fold id="why" title="ติดเพราะอะไร" sub={`เงื่อนไขของ ${s.keys.length} สูตร`} open={folds.why} onToggle={onFold}>{() => <Why s={s} data={data} sel={sel} />}</Fold>}
         <Fold id="seen" title="ประวัติที่เจอ" open={folds.seen} onToggle={onFold}
           sub={seen?.info && cur ? <>{label} {seen.info.rounds.length > 1 ? 'รอบนี้เริ่ม' : seen.info.since ? 'ติดตั้งแต่เริ่มเก็บ' : 'เจอครั้งแรก'} {shortThaiDate(cur.date)}{curPct != null && ` · ${signed(curPct, 1)}`}</> : ''}>
@@ -228,7 +233,7 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
             </>
           )}
         </Fold>
-        <Fold id="facts" title="ตัวเลขอื่น" sub={s.rs != null ? `RS ${s.rs}` : ''} open={folds.facts} onToggle={onFold}>{() => <Facts s={s} day={data.tradeDate ? formatShortThaiDate(data.tradeDate) : null} warned={!!warn} />}</Fold>
+        <Fold id="facts" title="ตัวเลขอื่น" sub={s.rs != null ? `RS ${s.rs}` : ''} open={folds.facts} onToggle={onFold}>{() => <Facts s={s} day={data.tradeDate ? formatShortThaiDate(data.tradeDate) : null} warned={!!warn} high={high52} adj={adj} />}</Fold>
         {s.cross.length > 0 && (
           <div className="flex min-h-11 items-center border-t border-white/[0.08] text-body" data-testid="qs-cross">
             {s.crossListed

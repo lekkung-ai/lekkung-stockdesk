@@ -34,6 +34,8 @@ export interface StockPlan {
   /** มีหุ้นนี้ในหน้า /scanner */
   scannerListed: boolean;
   scanDate: string | null;
+  /** ราคาปิดในไฟล์สแกน (เทียบกับราคาสด) */
+  close: number | null;
 }
 
 export function vcpBaseFromSepaRow(row: Record<string, unknown> | null | undefined): VcpBase | null {

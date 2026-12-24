@@ -50,6 +50,7 @@ export function stockPlanFrom(data: Record<string, unknown>, ticker: string, nPa
     formulas: book.formulasOf(ticker).map(key => ({ key, label: book.labelOf(key) })),
     scannerListed: chips.length > 0 && isListable(inputs.base.find(b => b.ticker === ticker)),
     scanDate,
+    close: inputs.base.find(b => b.ticker === ticker)?.price ?? null,
   };
 }
 

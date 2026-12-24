@@ -31,6 +31,8 @@ export interface ScanStock {
   adtv: number | null;
   pe: number | null;
   high52: number | null;
+  /** high52 มาจาก sepa_checklist (ราคาปรับปันผล) */
+  high52Adj?: boolean;
   valueMb: number | null;
   subsector: string | null;
   /** ผลตอบแทนลบ SET ใน 3 เดือน (จุด %) */
@@ -171,7 +173,7 @@ export function buildPages(raw: PagesRaw) {
       ticker: t, name: d?.name ?? '', price,
       chg: d?.chg ?? (last != null && prev && price != null && Math.abs(last - price) < 0.011 ? (last / prev - 1) * 100 : null),
       stage: b?.stage ?? shownStage(m) ?? shownStage(c), stageDays: shownDays(m), pending: pendingOf(m), rs: b?.rs ?? num(c?.rs_score),
-      adtv: num(m?.['ADTV(MB)']), pe: num(m?.PE_Ratio), high52: d?.high52 ?? num(checklist.get(t)?.['52W_High']), valueMb: d?.valueMb ?? null,
+      adtv: num(m?.['ADTV(MB)']), pe: num(m?.PE_Ratio), high52: d?.high52 ?? num(checklist.get(t)?.['52W_High']), high52Adj: d?.high52 == null && num(checklist.get(t)?.['52W_High']) != null, valueMb: d?.valueMb ?? null,
       subsector: inputs.subsector[t] ?? null, vsSet: chart === 'full' && desk ? relativeToSet(d!, desk.setClose) : null, efinDays: desk ? d?.efinDays.length ?? 0 : null,
       keys, fresh: keys.filter(k => raw.fresh[k]?.has(t)),
       cross: page === 'scanner' ? formulas : planKeys, crossListed: inPage[page === 'scanner' ? 'desk' : 'scanner'].has(t),

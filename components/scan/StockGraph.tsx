@@ -30,7 +30,7 @@ function rangeStart(tf: string): string {
 const seg = (on: boolean) => `min-h-11 min-w-11 whitespace-nowrap rounded-lg px-3 text-body transition-colors ${on ? 'bg-white/[0.13] font-semibold text-white' : 'text-meta hover:text-white'}`;
 
 /** ใส่ key={ticker} เสมอ */
-export default function StockGraph({ stock, dates, label, seen, levels, next }: { stock: ScanStock; dates: string[]; label: string; seen: SeenInfo | null; levels: ChartPriceLine[]; next: string | null }) {
+export default function StockGraph({ stock, dates, label, seen, levels, next, onYearHigh }: { stock: ScanStock; dates: string[]; label: string; seen: SeenInfo | null; levels: ChartPriceLine[]; next: string | null; onYearHigh: (ticker: string, high: number | null) => void }) {
   const height = useSyncExternalStore(watchSize, chartHeight, () => 310);
   const prefs = useSyncExternalStore(watchPrefs, readPrefs, () => DEFAULT_PREFS);
   const [waited, setWaited] = useState(false);
@@ -41,6 +41,7 @@ export default function StockGraph({ stock, dates, label, seen, levels, next }: 
     return () => clearTimeout(t);
   }, []);
   const onStatus = useCallback((s: ChartStatus, last: string | null) => { setStatus(s); setLastBar(last); }, []);
+  const reportHigh = useCallback((high: number | null) => onYearHigh(stock.ticker, high), [onYearHigh, stock.ticker]);
   // กราฟตัวนี้ขึ้นแล้ว → ดึงของตัวถัดไปเข้า cache ของเบราว์เซอร์ · เปลี่ยนหุ้นก่อนเสร็จ = ยกเลิก
   useEffect(() => {
     if (status !== 'ready' || !next || next === stock.ticker) return;
@@ -79,7 +80,7 @@ export default function StockGraph({ stock, dates, label, seen, levels, next }: 
           {!ready && <Skeleton height={height} />}
           {waited && (
             <div className={ready ? '' : 'invisible absolute inset-x-0 top-0 h-0 overflow-hidden'} aria-hidden={!ready}>
-              <StockChart ticker={stock.ticker} height={height} showEma10 soft roomy tidyMarkers kind={prefs.kind} timeframe={prefs.tf} onStatus={onStatus}
+              <StockChart ticker={stock.ticker} height={height} showEma10 soft roomy tidyMarkers kind={prefs.kind} timeframe={prefs.tf} onStatus={onStatus} onYearHigh={reportHigh}
                 priceLines={levels} highlightDates={marks.first} sinceDates={marks.since} reentryDates={marks.again} />
             </div>
           )}

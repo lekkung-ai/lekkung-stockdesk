@@ -25,6 +25,7 @@ import { fmtRcRange, isSmallCell, isSmallN, RC_SMALL_N, SETUP_MEASURE_NOTE } fro
 import { LIGHT_DOT, LIGHT_NAME, STOCK_LIGHT_NOTE, lightKeyOf, signedPctText, toneOf } from '@/lib/reportCardLight';
 import { CUT_AVAILABILITY_NOTE, PLAN_LABEL } from '@/lib/strategyPage';
 import PlanRows from '@/components/scan/PlanRows';
+import { formatShortThaiDate } from '@/lib/utils';
 import { DayProvider, useDayLabel } from '@/components/scan/day';
 import { FormulaTag } from '@/components/scan/parts';
 
@@ -207,6 +208,8 @@ export function StrategyPlanCard({ plan, vcp, livePrice, isFund }: { plan: Stock
     );
   }
   const { chips, formulas } = plan;
+  // กล่องฐาน VCP บอกครบทุกข้อของประโยค note แล้ว (ความลึกต้องมีครบคู่ หรือไม่มีทั้งคู่) → ไม่ต้องเขียนซ้ำ
+  const vcpCovered = !!vcp && (vcp.maxDepth == null) === (vcp.finalDepth == null);
   // จุดเข้ามีเฉพาะ VCP / RS-7
   const markers: Marker[] = chips.filter(c => (c.key === 'vcp' || c.key === 'rs7') && c.entry != null).map(c => ({
     key: c.key, value: c.entry as number, label: fmtPrice(c.entry as number), caption: `${PLAN_LABEL[c.key]} ${c.color === 'gray' ? 'pivot' : 'จุดเข้า'}`,
@@ -221,7 +224,7 @@ export function StrategyPlanCard({ plan, vcp, livePrice, isFund }: { plan: Stock
       {markers.length >= 2 && <PriceLevels markers={markers} />}
       {chips.length ? (
         <DayProvider value={day}>
-          <PlanRows chips={chips} cols="@2xl:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" below={k => (k === 'vcp' && vcp ? <VcpTiles vcp={vcp} /> : null)} />
+          <PlanRows chips={chips} date={plan.scanDate ? formatShortThaiDate(plan.scanDate) : null} close={plan.close} live={livePrice} hideNote={k => k === 'vcp' && vcpCovered} cols="@2xl:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" below={k => (k === 'vcp' && vcp ? <VcpTiles vcp={vcp} /> : null)} />
         </DayProvider>
       ) : <p className={`text-[14px] ${INK2}`}>ยังไม่ผ่านกลยุทธ์ใด</p>}
       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-white/[0.06] pt-2 text-body" data-testid="entry-formulas">
