@@ -1,6 +1,6 @@
 ﻿import rawMarketStage from '@/data/scans/market_stage.json';
 import { stockSectorEntries, tickerToSector, isFundTicker, fundTickers, FUND_GROUP_LABEL } from '@/lib/sectorData';
-import { PBV_MEDIAN_MAX, PE_MEDIAN_MAX } from '@/lib/valuationRange';
+import { MIN_SUBSECTOR_COMPLETE_PEERS, PBV_MEDIAN_MAX, PE_MEDIAN_MAX } from '@/lib/valuationRange';
 
 export interface MarketStageItem {
   Ticker: string;
@@ -162,7 +162,6 @@ export function getSectorSpread(ticker: string): SectorSpread | null {
 // ใช้ได้เมื่อมีสมาชิกที่มีทั้ง P/E และ P/BV ผ่านเกณฑ์กรองเดียวกับ median (PE 0–100, PBV 0–20) ≥ 5 ตัว
 // ไม่ถึง → fallback เป็น sector แบบเดิม (peerGroup) · กองทุน/REIT ใช้กลุ่มกองทุนเหมือนเดิม
 // getSectorMedians / getSectorSpread ด้านบนคงเดิม เพราะหน้า /valuation/pe-pbv ยังใช้แบบ sector
-export const MIN_SUBSECTOR_COMPLETE_PEERS = 5;
 
 export interface ValuationGroup {
   /** ชื่อกลุ่มที่โชว์ (subsector / sector / กองทุน & REIT) */
@@ -232,5 +231,27 @@ export function getValuationGroupSpread(ticker: string): SectorSpread | null {
     pbMax: pb.length ? pb[pb.length - 1] : null,
     pbPctile: pctileOf(pb, pbMap.get(t)),
     nPb: pb.length,
+  };
+}
+
+/** ทุกค่าที่ "ราคาเหมาะสม" ใน /stock ใช้จากไฟล์ (components/FairValueCompare) — คิดฝั่ง server แล้วส่งเป็น prop */
+export interface ValuationSnapshot {
+  stock: StockValuation | null;
+  group: ValuationGroupMedians | null;
+  spread: SectorSpread | null;
+  /** ชื่อ subsector ของหุ้น เมื่อ fallback เป็น sector */
+  fallbackFrom: string | null;
+  isFinancials: boolean;
+}
+
+export function valuationSnapshot(ticker: string): ValuationSnapshot {
+  const info = tickerToSector[ticker.toUpperCase().trim()];
+  const sub = info?.subsector;
+  return {
+    stock: getStockValuation(ticker),
+    group: getValuationGroupMedians(ticker),
+    spread: getValuationGroupSpread(ticker),
+    fallbackFrom: getValuationGroup(ticker)?.level === 'sector' && sub ? sub : null,
+    isFinancials: info?.sector === 'Financials',
   };
 }

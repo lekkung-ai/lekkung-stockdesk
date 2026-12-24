@@ -2,48 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import rawSectorMap from '@/data/scans/sector_map.json';
-import rawCombined from '@/data/scans/combined.json';
-import rawWeinstein from '@/data/scans/weinstein.json';
 import { useLivePrices } from '@/lib/useLivePrices';
 import { livePriceTitle } from '@/lib/priceSource';
-import { shownStage } from '@/lib/stageConfirm';
+import type { PeerGroup } from '@/lib/peerGroup';
 
-// All columns come from data already loaded elsewhere in the app (sector_map,
-// combined, weinstein scan JSONs) plus the same live-price hook used on the
-// scanner page — no new API surface. See app/stock/[ticker]/page.tsx for how
-// `sector`/`subsector` are resolved server-side for the viewed ticker.
-
-interface SectorMapFile {
-  sectors: { sector: string; subsector: string; market: string; tickers: string[]; count: number }[];
-  ticker_to_sector: Record<string, { sector: string; subsector: string; market: string }>;
-}
-const sectorMap = rawSectorMap as unknown as SectorMapFile;
-
-interface CombinedEntry {
-  ticker: string;
-  price: number;
-  stage: string | null;
-  rs_score: number | null;
-  sepa: boolean;
-  kell: boolean;
-  breakout: boolean;
-  growth_yoy: number | null;
-  growth_qoq: number | null;
-}
-const _c = rawCombined as unknown as CombinedEntry[] | { data: CombinedEntry[] };
-const combinedData: CombinedEntry[] = Array.isArray(_c) ? _c : _c.data;
-const combinedMap = new Map(combinedData.map(r => [r.ticker, r]));
-
-interface WeinsteinEntry {
-  Ticker: string;
-  PE_Ratio: number | null;
-  ROE: number | null; // stored as a decimal fraction (0.48 = 48%)
-  '52W_High': number | null;
-}
-const weinsteinMap = new Map(
-  (rawWeinstein as unknown as WeinsteinEntry[]).map(r => [r.Ticker, r])
-);
+// แถวของกลุ่มเดียวกันมาจาก server (lib/peerGroup buildPeerGroup ใน app/stock/[ticker]/page.tsx) —
+// ห้าม import combined / weinstein / sector_map ที่นี่ (ทั้งไฟล์จะเข้า browser) · ราคาสดใช้ hook เดิม
 
 const STAGE_ORDER = ['S.Bull', 'Bull', 'Accumulation', 'Recovery', 'Warning', 'Distribution', 'Bear'];
 const STAGE_COLORS: Record<string, string> = {
@@ -89,63 +53,35 @@ export default function PeerComparisonTable({
   ticker,
   sector,
   subsector,
+  group,
 }: {
   ticker: string;
   sector: string | null;
   subsector: string | null;
+  group: PeerGroup;
 }) {
   const router = useRouter();
   const [sortKey, setSortKey] = useState<SortKey>('rs');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [expanded, setExpanded] = useState(false);
 
-  const { peers, groupLabel, usedFallback } = useMemo(() => {
-    if (!sector) return { peers: [] as string[], groupLabel: '', usedFallback: false };
-    const subBucket = sectorMap.sectors.filter(s => s.sector === sector && s.subsector === subsector);
-    let tickers = [...new Set(subBucket.flatMap(s => s.tickers))];
-    let fallback = false;
-    if (tickers.length < 3) {
-      const secBucket = sectorMap.sectors.filter(s => s.sector === sector);
-      tickers = [...new Set(secBucket.flatMap(s => s.tickers))];
-      fallback = true;
-    }
-    return { peers: tickers, groupLabel: fallback ? sector : (subsector || sector), usedFallback: fallback };
-  }, [sector, subsector]);
+  const { peers, groupLabel, usedFallback } = group;
 
   // key={ticker} on the parent forces this component to remount per ticker
   // (see StockDetailPage) — useLivePrices captures its symbol list once via
   // useRef, so without a remount it would keep showing the previous ticker's
   // peer-group prices after navigating between stock pages.
-  const { priceMap, changePctMap, fetchedAt: pricesAt } = useLivePrices(peers);
+  const { priceMap, changePctMap, fetchedAt: pricesAt } = useLivePrices(peers.map(p => p.ticker));
 
-  const rows: Row[] = useMemo(() => {
-    return peers.map(t => {
-      const c = combinedMap.get(t);
-      const w = weinsteinMap.get(t);
-      const price = priceMap[t] ?? c?.price ?? null;
-      const high = w?.['52W_High'] ?? null;
-      const dist52wh = price != null && high ? ((price - high) / high) * 100 : null;
-      return {
-        ticker: t,
-        price,
-        change1d: changePctMap[t] ?? null,
-        rs: c?.rs_score ?? null,
-        stage: shownStage(c),
-        dist52wh,
-        pe: w?.PE_Ratio ?? null,
-        roe: w?.ROE != null ? w.ROE * 100 : null,
-        revGrowth: c?.growth_yoy ?? null,
-        npGrowth: c?.growth_qoq ?? null,
-        sepa: c?.sepa ?? false,
-        kell: c?.kell ?? false,
-        breakout: c?.breakout ?? false,
-        // Funds/REITs etc that sit in the sector map but never entered the
-        // scan universe (e.g. BRRGIF, KBSPIF) - neither source file has an
-        // entry at all, not just missing individual fields.
-        hasScanData: c != null || w != null,
-      };
-    });
-  }, [peers, priceMap, changePctMap]);
+  const rows: Row[] = useMemo(() => peers.map(({ high52, ...p }) => {
+    const price = priceMap[p.ticker] ?? p.price;
+    return {
+      ...p,
+      price,
+      change1d: changePctMap[p.ticker] ?? null,
+      dist52wh: price != null && high52 ? ((price - high52) / high52) * 100 : null,
+    };
+  }), [peers, priceMap, changePctMap]);
 
   const sortRows = (list: Row[]) => {
     const dir = sortDir === 'asc' ? 1 : -1;

@@ -24,13 +24,15 @@ import type { YearlyFinancials } from '@/app/api/financial-history/[ticker]/rout
 import type { F45Data } from '@/app/api/f45/[ticker]/route';
 import type { ShareholderData } from '@/app/api/shareholder/[ticker]/route';
 import NewsFlagBadges from '@/components/NewsFlagBadges';
-import NewListingBadge from '@/components/NewListingBadge';
+import NewListingBadgeView from '@/components/NewListingBadgeView';
 import { thaiDateLabel, type ListingStatus } from '@/lib/listingStatus';
 import { isNewline, type DetailKind, type DetailPart } from '@/lib/checklistDisplay';
 import { sepaChecklistItems, type SepaChecklistRow } from '@/lib/sepaChecklist';
 import { kellStatusLabel, KELL_LEADER_TITLE } from '@/lib/kellLeader';
 import { kellChecklistItems, type KellChecklistRow } from '@/lib/kellChecklist';
-import { macroCommoditiesForTicker } from '@/lib/macroData';
+import type { MacroFactor } from '@/lib/macroFactors';
+import type { PeerGroup } from '@/lib/peerGroup';
+import type { ValuationSnapshot } from '@/lib/valuation';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { StrategyPlanCard, ScanHistoryCard, MoneyFlowCard } from './StockInsightCards';
 import type { StockInsights } from '@/lib/stockInsights';
@@ -155,6 +157,15 @@ interface Props {
   insights?: StockInsights | null;
   /** server รู้ว่าหุ้นนี้มีไฟล์ RS line ไหม (lib/rsLineManifest) · false = กราฟไม่ขอไฟล์ · ไม่ส่ง = ขอไฟล์เหมือนเดิม */
   hasRsLine?: boolean | null;
+  // ── ตัดจากไฟล์ทั้งก้อนฝั่ง server (ห้าม import combined / market_stage / weinstein / macro ในหน้านี้) ──
+  /** แถวของตาราง "เทียบกลุ่ม" */
+  peerGroup: PeerGroup;
+  /** P/E · P/BV ของหุ้นและของกลุ่มเทียบ (ราคาเหมาะสม) */
+  valuation: ValuationSnapshot;
+  /** ปัจจัยมหภาคที่กระทบหุ้นนี้ (ว่าง = ไม่มีแท็บ Macro) */
+  macroFactors: MacroFactor[];
+  /** วันทำการที่มีข้อมูลราคา ถ้าเป็นหุ้นจดทะเบียนใหม่ (ป้าย IPO) · ไม่ใช่ = null */
+  newListingDays: number | null;
 }
 
 // ── type scale / colors (หน้านี้เท่านั้น) ─────────────────────────────────────
@@ -445,6 +456,10 @@ export default function StockDetailPage({
   rsRank = null,
   insights = null,
   hasRsLine = null,
+  peerGroup,
+  valuation,
+  macroFactors,
+  newListingDays,
 }: Props) {
   const router = useRouter();
 
@@ -606,7 +621,7 @@ export default function StockDetailPage({
   const isFinancials = sectorInfo?.sector === 'Financials';
 
   const livePrice = quote?.price ?? combinedEntry?.price ?? null;
-  const fv = useFairValue(ticker, livePrice);
+  const fv = useFairValue(ticker, livePrice, valuation);
 
   // ── ตัวเลขการ์ดสรุป (ใช้แหล่งเดียวกับส่วนรายละเอียด) ──
   const sepaPassCount = sepaChecklist ? sepaChecklist.Pass_Count : sepaEntry ? 8 : null;
@@ -629,7 +644,7 @@ export default function StockDetailPage({
   const groupLabel = grp ? (grp.level === 'sector' ? `sector ${grp.sector}` : grp.sector) : null;
 
   // ── แท็บ: ซ่อนแท็บที่โหลดเสร็จแล้วไม่มีข้อมูล · ตัวเลขข้างชื่อ = จำนวนรายการเมื่อโหลดเสร็จ ──
-  const macroCount = macroCommoditiesForTicker(ticker).length;
+  const macroCount = macroFactors.length;
   const researchList = research ?? [];
   const secRows = (sec59?.rows.length ?? 0) + (sec246?.rows.length ?? 0);
   const tabs: { key: TabKey; label: string; count: number | null; visible: boolean }[] = [
@@ -702,7 +717,7 @@ export default function StockDetailPage({
                 <Chip tone="amber" title="ADTV ต่ำกว่า floor (10 ลบ./วัน) ในสแกนที่ผ่าน — ผ่านเกณฑ์เทรนด์/สัญญาณ แต่เข้า-ออกยาก">ADTV ต่ำ</Chip>
               )}
               {isPpbp && !hasAnyScan && <span className={`text-[13px] ${META}`}>หุ้นนี้ยังไม่อยู่ในชุดสแกน</span>}
-              <NewListingBadge ticker={ticker} />
+              <NewListingBadgeView days={newListingDays} />
               <NewsFlagBadges ticker={ticker} large />
             </div>
           </div>
@@ -1099,6 +1114,7 @@ export default function StockDetailPage({
         ticker={ticker}
         sector={sectorInfo?.sector ?? null}
         subsector={sectorInfo?.subsector ?? null}
+        group={peerGroup}
       />
 
       {/* ── ⑥ แท็บ: ข่าว ประกาศ และผู้ถือหุ้น ── */}
@@ -1305,7 +1321,7 @@ export default function StockDetailPage({
               )}
 
               {/* Macro (component เดิม · การ์ดของตัวเอง) */}
-              {activeTab === 'macro' && <MacroFactorCard ticker={ticker} />}
+              {activeTab === 'macro' && <MacroFactorCard items={macroFactors} />}
             </div>
           </div>
         </section>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ChangeBadge } from './ChangeBadge';
 import TrendSparkline from './TrendSparkline';
-import { macroCommoditiesForTicker } from '@/lib/macroData';
+import type { MacroFactor } from '@/lib/macroFactors';
 
 function formatPrice(close: number | null | undefined): string {
   if (close == null || isNaN(close)) return '—';
@@ -9,8 +9,7 @@ function formatPrice(close: number | null | undefined): string {
 }
 
 // หุ้นนอก macro_mapping ไม่แสดง section นี้เลย (return null) - ไม่ใช่การ์ดว่าง
-export default function MacroFactorCard({ ticker }: { ticker: string }) {
-  const commodities = macroCommoditiesForTicker(ticker);
+export default function MacroFactorCard({ items: commodities }: { items: MacroFactor[] }) {
   if (commodities.length === 0) return null;
 
   return (
@@ -23,7 +22,7 @@ export default function MacroFactorCard({ ticker }: { ticker: string }) {
       </div>
       <div className="divide-y divide-white/[0.04]">
         {commodities.map(c => {
-          const impactType = c.ticker_impacts?.[ticker.toUpperCase()] || 'revenue';
+          const impactType = c.impact;
           let impactText = '';
           if (c.symbol === 'THB=X') {
             impactText =
@@ -71,7 +70,7 @@ export default function MacroFactorCard({ ticker }: { ticker: string }) {
                 </p>
               </div>
               <div className="flex items-center gap-3 flex-shrink-0">
-                <TrendSparkline data={(c.series || []).map(s => s.close)} width={48} height={18} />
+                <TrendSparkline data={c.closes} width={48} height={18} />
                 <ChangeBadge value={c.pct_1d} />
               </div>
             </div>

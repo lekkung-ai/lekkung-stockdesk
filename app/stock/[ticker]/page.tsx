@@ -7,6 +7,7 @@ import rawBreakout from '@/data/scans/breakout.json';
 import rawCombined from '@/data/scans/combined.json';
 import rawSectorMap from '@/data/scans/sector_map.json';
 import rawPpbp from '@/data/scans/ppbp.json';
+import rawWeinstein from '@/data/scans/weinstein.json';
 import StockDetailPage from '@/components/StockDetailPage';
 import { listingStatusWithTrading } from '@/lib/listingStatusData';
 import { sepaChecklistFor } from '@/lib/sepaChecklistData';
@@ -15,6 +16,11 @@ import { isFundTicker } from '@/lib/sectorData';
 import { rsRankInGroup } from '@/lib/stockSummary';
 import { stockInsightsFor } from '@/lib/stockInsightsData';
 import { hasRsLineFile } from '@/lib/rsLineManifest';
+import { buildPeerGroup, type PeerCombined, type PeerWeinstein } from '@/lib/peerGroup';
+import { valuationSnapshot } from '@/lib/valuation';
+import { macroCommoditiesForTicker } from '@/lib/macroData';
+import { toMacroFactors } from '@/lib/macroFactors';
+import { buildNewListingMap, type NewListingFields } from '@/lib/newListing';
 
 interface SectorMap {
   sectors: { sector: string; subsector: string; market: string; tickers: string[] }[];
@@ -113,6 +119,14 @@ export default async function StockPage({
   const market = sectorInfo ? (sectorMap.sectors.find(s => s.sector === sectorInfo.sector && s.subsector === sectorInfo.subsector && s.tickers.includes(t))?.market ?? null) : null;
   const insights = stockInsightsFor(t, { market, sector: sectorInfo?.sector ?? null, subsector: sectorInfo?.subsector || null }, { isFund: fund });
 
+  // ตารางเทียบกลุ่ม / ราคาเหมาะสม / Macro / ป้าย IPO — client เคย import ไฟล์เต็ม (~0.9 MB) · ตอนนี้ส่งเฉพาะของหุ้นนี้
+  const peerGroup = buildPeerGroup(
+    { sectors: sectorMap.sectors, combined: combinedArr as unknown as PeerCombined[], weinstein: rawWeinstein as unknown as PeerWeinstein[] },
+    sectorInfo?.sector ?? null,
+    sectorInfo?.subsector ?? null,
+  );
+  const newListingDays = buildNewListingMap(combinedArr as unknown as NewListingFields[]).get(t) ?? null;
+
   return (
     <StockDetailPage
       ticker={t}
@@ -132,6 +146,10 @@ export default async function StockPage({
       rsRank={rsRank}
       insights={insights}
       hasRsLine={hasRsLineFile(t)}
+      peerGroup={peerGroup}
+      valuation={valuationSnapshot(t)}
+      macroFactors={toMacroFactors(macroCommoditiesForTicker(t), t)}
+      newListingDays={newListingDays}
     />
   );
 }

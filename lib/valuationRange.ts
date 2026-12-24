@@ -4,3 +4,5 @@
 export const PE_MEDIAN_MAX = 100;
 /** PBV ที่นับ: 0 < PBV ≤ PBV_MEDIAN_MAX */
 export const PBV_MEDIAN_MAX = 20;
+/** กลุ่มย่อยใช้เป็นกลุ่มเทียบได้เมื่อมีหุ้นที่มี P/E และ P/BV ครบ ≥ กี่ตัว (lib/valuation getValuationGroup) */
+export const MIN_SUBSECTOR_COMPLETE_PEERS = 5;

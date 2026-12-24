@@ -17,16 +17,8 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import {
-  getStockValuation,
-  getValuationGroup,
-  getValuationGroupMedians,
-  getValuationGroupSpread,
-  MIN_SUBSECTOR_COMPLETE_PEERS,
-  type SectorSpread,
-  type ValuationGroupMedians,
-} from '@/lib/valuation';
-import { getSectorForTicker } from '@/lib/sectorData';
+import type { SectorSpread, StockValuation, ValuationGroupMedians, ValuationSnapshot } from '@/lib/valuation';
+import { MIN_SUBSECTOR_COMPLETE_PEERS } from '@/lib/valuationRange';
 import { VALUE_BAND_PCT } from '@/lib/stockSummary';
 
 const DIVERGENCE_SPREAD_PCT = 30; // ช่วง upside ระหว่างวิธีสูงสุด-ต่ำสุด เกินเท่านี้ = ไม่น่าเชื่อถือพอจะสรุปเลขเดียว
@@ -95,9 +87,8 @@ function fmtBaht(v: number): string {
   return Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(2);
 }
 
-// ── PE/PBV relative — offline ล้วน ไม่มี fetch (lib/valuation.ts อ่าน market_stage.json) ──
-export function buildRelativeMethods(ticker: string, med: ValuationGroupMedians | null = getValuationGroupMedians(ticker)): FairValueMethod[] {
-  const val = getStockValuation(ticker);
+// ── PE/PBV relative — offline ล้วน ไม่มี fetch (server ส่งค่าจาก lib/valuation valuationSnapshot) ──
+export function buildRelativeMethods(ticker: string, val: StockValuation | null, med: ValuationGroupMedians | null): FairValueMethod[] {
   const sector = med?.sector ?? 'กลุ่ม';
 
   // ปัดเหมือนหน้า pe-pbv เป๊ะ: eps/bvps -> 2 ตำแหน่ง, target PE -> 1 ตำแหน่ง, target PBV -> 2 ตำแหน่ง
@@ -215,7 +206,7 @@ function dcfFairValue(fcf: number, netDebt: number, shares: number, waccPct: num
   return Number.isFinite(fair) ? fair : null;
 }
 
-export function buildDcfMethod(ticker: string, inputs: DcfInputs | null, loading: boolean, noData = false): FairValueMethod {
+export function buildDcfMethod(ticker: string, isFinancials: boolean, inputs: DcfInputs | null, loading: boolean, noData = false): FairValueMethod {
   const href = `/valuation/dcf?ticker=${encodeURIComponent(ticker)}`;
   const base = { key: 'dcf', label: 'กระแสเงินสด (DCF)', href };
 
@@ -223,7 +214,7 @@ export function buildDcfMethod(ticker: string, inputs: DcfInputs | null, loading
   // แบงก์/เงินทุน-หลักทรัพย์/ประกัน เป็นธุรกิจ balance-sheet-driven — "FCF" ปนกระแส
   // งบดุล (เงินฝาก/สินเชื่อ/reserves) ไม่ใช่เงินสดอิสระจริง ทำให้มูลค่า inflated
   // (KBANK +167%, SAWAD +345%) จึงตัดทั้ง sector ตั้งแต่ต้น
-  if (getSectorForTicker(ticker.toUpperCase().trim())?.sector === 'Financials') {
+  if (isFinancials) {
     return { ...base, sublabel: '2-Stage DCF', fair: null, ineligible: 'ไม่ใช้กับกลุ่มการเงิน — FCF ปนกระแสงบดุล', band: null };
   }
 
@@ -283,7 +274,7 @@ export interface FairValueResult {
   loading: boolean;
 }
 
-export function useFairValue(ticker: string, currentPrice: number | null): FairValueResult {
+export function useFairValue(ticker: string, currentPrice: number | null, snapshot: ValuationSnapshot): FairValueResult {
   const [ddmInputs, setDdmInputs] = useState<DdmInputs | null>(null);
   const [ddmLoading, setDdmLoading] = useState(true);
   const [ddmNoData, setDdmNoData] = useState(false);
@@ -329,19 +320,13 @@ export function useFairValue(ticker: string, currentPrice: number | null): FairV
     return () => { cancelled = true; };
   }, [ticker]);
 
-  const group = useMemo(() => getValuationGroupMedians(ticker), [ticker]);
-  const relative = useMemo(() => buildRelativeMethods(ticker, group), [ticker, group]);
-  const sectorSpread = useMemo(() => getValuationGroupSpread(ticker), [ticker]);
-  const fallbackFrom = useMemo(() => {
-    const g = getValuationGroup(ticker);
-    const sub = getSectorForTicker(ticker.toUpperCase().trim())?.subsector;
-    return g?.level === 'sector' && sub ? sub : null;
-  }, [ticker]);
+  const { group, spread: sectorSpread, fallbackFrom } = snapshot;
+  const relative = useMemo(() => buildRelativeMethods(ticker, snapshot.stock, snapshot.group), [ticker, snapshot]);
   const ddm = buildDdmMethod(ticker, ddmInputs, ddmLoading, ddmNoData);
-  const dcf = buildDcfMethod(ticker, dcfInputs, dcfLoading, dcfNoData);
+  const dcf = buildDcfMethod(ticker, snapshot.isFinancials, dcfInputs, dcfLoading, dcfNoData);
   const methods = [...relative, ddm, dcf];
 
-  const offlinePrice = getStockValuation(ticker)?.price ?? null;
+  const offlinePrice = snapshot.stock?.price ?? null;
   const price = currentPrice != null && Number.isFinite(currentPrice) && currentPrice > 0 ? currentPrice : offlinePrice;
 
   const usable = methods.filter(m => m.fair != null).map(m => m.fair as number);
