@@ -9,22 +9,7 @@ import {
   Scale, Coins, CircleDollarSign, ListOrdered, ClipboardCheck, Building2, CandlestickChart, Flame,
   ClipboardList, Trophy, Crosshair,
 } from 'lucide-react';
-import { scanData } from '@/lib/scanData';
-import { lekkungDaytradeData } from '@/lib/lekkungDaytradeData';
-import { fundTickers } from '@/lib/sectorData';
-import { shownStage } from '@/lib/stageConfirm';
-
-const COUNTS = {
-  sepa: scanData.filter(s => s.sepa).length,
-  kell: scanData.filter(s => s.kell).length,
-  uptrend: scanData.filter(s => { const st = shownStage(s); return st === 'Bull' || st === 'S.Bull'; }).length,
-  breakout: scanData.filter(s => s.breakout).length,
-  lekkung: scanData.filter(s => s.lekkung).length,
-  oneil: scanData.filter(s => s.oneil).length,
-  weinstein: scanData.filter(s => (s as any).weinstein).length,
-  lekkungDaytrade: lekkungDaytradeData.length,
-};
-
+import type { NavCounts } from '@/lib/navCounts';
 
 interface NavItem {
   label: string;
@@ -32,7 +17,7 @@ interface NavItem {
   icon: React.ComponentType<{ size?: number; className?: string }>;
   indent?: boolean;
   indent2?: boolean; // เมนูย่อยของเมนูที่ indent อยู่แล้ว (เช่น VCP Review ใต้ SEPA)
-  count?: number;
+  count?: keyof NavCounts; // ตัวเลขจริงมาจาก server ผ่าน prop counts
   exact?: boolean;
   // Highlight for any path under this prefix (e.g. both /set-index/set50 and /set-index/set100)
   activePrefix?: string;
@@ -54,7 +39,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Sector Map', href: '/sector', icon: Map },
       { label: 'Sector Flow', href: '/sector-flow', icon: RotateCw },
       { label: 'SET50 / SET100', href: '/set-index/set100', icon: ListOrdered, activePrefix: '/set-index/' },
-      { label: 'กองทุน & REIT', href: '/funds', icon: Building2, count: fundTickers('SET').length },
+      { label: 'กองทุน & REIT', href: '/funds', icon: Building2, count: 'funds' },
       { label: 'Macro & Commodities', href: '/macro', icon: Fuel },
       { label: 'Top Movers', href: '/top-movers', icon: Activity, exact: true },
       { label: 'Big Lot', href: '/top-movers/biglot', icon: Package, indent: true },
@@ -76,17 +61,17 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Quant Scanner', href: '/scanner', icon: ScanLine },
       { label: 'โต๊ะคัดหุ้น', href: '/scan-desk', icon: ListFilter },
-      { label: 'Lekkung Growth', href: '/lekkung', icon: Activity, indent: true, count: COUNTS.lekkung },
-      { label: 'Lekkung Daytrade Scan', href: '/lekkung-daytrade', icon: Flame, indent: true, count: COUNTS.lekkungDaytrade },
+      { label: 'Lekkung Growth', href: '/lekkung', icon: Activity, indent: true, count: 'lekkung' },
+      { label: 'Lekkung Daytrade Scan', href: '/lekkung-daytrade', icon: Flame, indent: true, count: 'lekkungDaytrade' },
       { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy, indent: true },
       { label: 'Martin Luk', href: '/luk', icon: Crosshair, indent: true },
-      { label: 'CAN SLIM (O\'Neil)', href: '/oneil', icon: TrendingUp, indent: true, count: COUNTS.oneil },
-      { label: 'SEPA Trend Template', href: '/sepa', icon: TrendingUp, indent: true, count: COUNTS.sepa },
+      { label: 'CAN SLIM (O\'Neil)', href: '/oneil', icon: TrendingUp, indent: true, count: 'oneil' },
+      { label: 'SEPA Trend Template', href: '/sepa', icon: TrendingUp, indent: true, count: 'sepa' },
       { label: 'VCP Review', href: '/vcp-review', icon: ClipboardCheck, indent: true, indent2: true },
-      { label: 'Oliver Kell EMAC', href: '/kell', icon: BarChart2, indent: true, count: COUNTS.kell },
-      { label: 'Stage Analysis', href: '/stage-analysis', icon: Layers, indent: true, count: COUNTS.weinstein },
-      { label: 'Market Stage', href: '/market-stage', icon: Layers, indent: true, count: COUNTS.uptrend },
-      { label: 'Breakout Setup', href: '/breakout', icon: Zap, indent: true, count: COUNTS.breakout },
+      { label: 'Oliver Kell EMAC', href: '/kell', icon: BarChart2, indent: true, count: 'kell' },
+      { label: 'Stage Analysis', href: '/stage-analysis', icon: Layers, indent: true, count: 'weinstein' },
+      { label: 'Market Stage', href: '/market-stage', icon: Layers, indent: true, count: 'uptrend' },
+      { label: 'Breakout Setup', href: '/breakout', icon: Zap, indent: true, count: 'breakout' },
     ],
   },
   {
@@ -103,9 +88,10 @@ interface SidebarProps {
   open: boolean;
   desktopOpen: boolean;
   onClose: () => void;
+  counts: NavCounts;
 }
 
-export default function Sidebar({ open, desktopOpen, onClose }: SidebarProps) {
+export default function Sidebar({ open, desktopOpen, onClose, counts }: SidebarProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -170,7 +156,7 @@ export default function Sidebar({ open, desktopOpen, onClose }: SidebarProps) {
               {group.items.map(item => {
                 const Icon = item.icon;
                 const active = isActive(item);
-                const label = item.count !== undefined ? `${item.label} (${item.count})` : item.label;
+                const label = item.count !== undefined ? `${item.label} (${counts[item.count]})` : item.label;
                 const itemCls = [
                   'flex items-center gap-2 rounded-lg transition-colors',
                   'py-2.5 md:py-[6px]',

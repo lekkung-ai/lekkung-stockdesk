@@ -9,14 +9,16 @@ import path from 'node:path';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 
-const STRATEGY = { kb: 2048, gz: 450 };
+const STRATEGY = { kb: 1850, gz: 430 };
 export const BUDGET = {
+  // หน้า / = ส่วนที่ทุกหน้าโหลด (เมนู, ช่องค้นหา) — ค่าจริง ~650 KB หลังเลิกพา combined + sector_map
+  '/': { kb: 700, gz: 220 },
   '/sepa': STRATEGY,
   '/kell': STRATEGY,
   '/breakout': STRATEGY,
   '/oneil': STRATEGY,
   '/lekkung': STRATEGY,
-  '/stock/[ticker]': { kb: 1500, gz: 450 },
+  '/stock/[ticker]': { kb: 1200, gz: 350 },
 };
 
 const root = process.cwd();

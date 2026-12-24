@@ -58,7 +58,14 @@ describe('ไฟล์ข้อมูลใน browser', () => {
     expect(chain(reach(clients), 'data/scans/report_card.json')).toBeNull();
   });
 
-  // sector_map ไม่อยู่ในรายการ: เมนู/ช่องค้นหาของทุกหน้าใช้อยู่แล้ว
+  it('โครงทุกหน้า (Shell, เมนู, แถบบน, ช่องค้นหา) ไม่พา combined / sector_map', () => {
+    for (const c of ['Shell', 'Sidebar', 'TopBar', 'SearchBox']) {
+      const via = reach([path.join(ROOT, `components/${c}.tsx`)]);
+      for (const f of ['combined', 'sector_map']) expect(chain(via, `data/scans/${f}.json`)).toBeNull();
+    }
+  });
+
+  // sector_map ไม่อยู่ในรายการ: การ์ดใน /stock (StrategyTable, StockInsightCards) ยังใช้
   it('/stock ไม่พาไฟล์สแกนทั้งก้อน (server ส่งเฉพาะของหุ้นนั้น)', () => {
     const via = reach([path.join(ROOT, 'components/StockDetailPage.tsx')]);
     for (const f of ['combined', 'market_stage', 'weinstein', 'macro_commodities']) expect(chain(via, `data/scans/${f}.json`)).toBeNull();

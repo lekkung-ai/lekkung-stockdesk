@@ -4,8 +4,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, type KeyboardEvent a
 import { useRouter } from 'next/navigation';
 import { Search, Clock, X, CandlestickChart, Flame } from 'lucide-react';
 import { newsBySymbol } from '@/lib/mockData';
-import { stockNames } from '@/lib/stockNames';
-import { ALL_SET_TICKERS, SECTOR_INFO } from '@/lib/setTickers';
+import { fuzzySearch, loadSearchIndex, typedTicker, type SearchIndex } from '@/lib/searchIndex';
 import type { ListingStatus } from '@/lib/listingStatus';
 
 const RECENT_KEY = 'sd_recent';
@@ -44,18 +43,6 @@ const PAGE_SHORTCUTS = [
   },
 ] as const;
 
-function fuzzySearch(query: string, limit = 8): string[] {
-  const q = query.toUpperCase();
-  const startsWith: string[] = [];
-  const contains: string[] = [];
-  for (const t of ALL_SET_TICKERS) {
-    if (startsWith.length >= limit) break;
-    if (t.startsWith(q)) startsWith.push(t);
-    else if (t.includes(q) && contains.length < limit) contains.push(t);
-  }
-  return [...startsWith, ...contains].slice(0, limit);
-}
-
 const sentBadge = (sent: string) => {
   if (sent === 'pos') return { label: 'Positive', cls: 'bg-[#EAF3DE] text-[#27500A]' };
   if (sent === 'neg') return { label: 'Negative', cls: 'bg-[#FCEBEB] text-[#791F1F]' };
@@ -69,8 +56,16 @@ export default function SearchBox() {
   const [recent, setRecent] = useState<string[]>([]);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [listingStatuses, setListingStatuses] = useState<Record<string, ListingStatus>>({});
+  const [index, setIndex] = useState<SearchIndex | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const enterWaiting = useRef(false); // กด Enter ก่อนรายชื่อมาถึง → ทำต่อเมื่อโหลดเสร็จ/ล้ม
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
+
+  const loadIndex = useCallback(() => {
+    setLoadFailed(false);
+    loadSearchIndex().then(setIndex, () => setLoadFailed(true));
+  }, []);
 
   useEffect(() => {
     try {
@@ -84,6 +79,7 @@ export default function SearchBox() {
         e.preventDefault();
         inputRef.current?.focus();
         setOpen(true);
+        loadIndex();
       }
       if (e.key === 'Escape') {
         setOpen(false);
@@ -92,7 +88,7 @@ export default function SearchBox() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [loadIndex]);
 
   useEffect(() => {
     const onClickOut = (e: MouseEvent) => {
@@ -109,7 +105,7 @@ export default function SearchBox() {
     return () => { cancelled = true; };
   }, [open]);
 
-  const results = query.trim() ? fuzzySearch(query) : [];
+  const results = useMemo(() => (query.trim() && index ? fuzzySearch(index.tickers, query) : []), [query, index]);
   const topTicker = results[0];
   const topNews = topTicker ? (newsBySymbol[topTicker] ?? []).slice(0, 3) : [];
 
@@ -127,6 +123,7 @@ export default function SearchBox() {
   // highlight doesn't point at a since-shifted row.
   useEffect(() => {
     setActiveIndex(-1);
+    enterWaiting.current = false;
   }, [query]);
 
   const handleSelect = useCallback(
@@ -158,6 +155,22 @@ export default function SearchBox() {
     window.location.href = '/survivor.html';
   }, []);
 
+  const openTyped = useCallback(() => {
+    const t = typedTicker(query);
+    if (isSurvivor) handleSelectSurvivor();
+    else if (matchedPages.length > 0) handleSelectPage(matchedPages[0].href);
+    else if (t) handleSelect(t);
+  }, [query, isSurvivor, matchedPages, handleSelect, handleSelectPage, handleSelectSurvivor]);
+
+  useEffect(() => {
+    if (!enterWaiting.current || (!index && !loadFailed)) return;
+    enterWaiting.current = false;
+    if (!index) openTyped();
+    else if (results.length > 0) handleSelect(results.includes(q.toUpperCase()) ? q.toUpperCase() : results[0]);
+    else if (isSurvivor) handleSelectSurvivor();
+    else if (matchedPages.length > 0) handleSelectPage(matchedPages[0].href);
+  }, [index, loadFailed, results, q, isSurvivor, matchedPages, openTyped, handleSelect, handleSelectPage, handleSelectSurvivor]);
+
   const handleInputKeyDown = useCallback(
     (e: ReactKeyboardEvent<HTMLInputElement>) => {
       const hasQuery = Boolean(query.trim());
@@ -177,6 +190,12 @@ export default function SearchBox() {
         setActiveIndex(prev => (prev - 1 + totalCount) % totalCount);
       } else if (e.key === 'Enter') {
         e.preventDefault();
+        // รายชื่อยังไม่มา: ยกเว้นแถวที่เลือกไว้เอง ให้รอ (กำลังโหลด) หรือไปตามคำที่พิมพ์ (โหลดไม่ได้)
+        if (hasQuery && !index && activeIndex < 0) {
+          if (loadFailed) openTyped();
+          else enterWaiting.current = true;
+          return;
+        }
         if (totalCount === 0) return;
         if (hasQuery) {
           const survivorIdx = results.length;
@@ -233,7 +252,7 @@ export default function SearchBox() {
         inputRef.current?.blur();
       }
     },
-    [query, results, recent, activeIndex, isSurvivor, matchedPages, handleSelect, handleSelectPage, handleSelectSurvivor]
+    [query, results, recent, activeIndex, isSurvivor, matchedPages, handleSelect, handleSelectPage, handleSelectSurvivor, index, loadFailed, openTyped]
   );
 
   return (
@@ -248,7 +267,8 @@ export default function SearchBox() {
           ref={inputRef}
           value={query}
           onChange={e => { setQuery(e.target.value); setOpen(true); }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => { setOpen(true); loadIndex(); }}
+          onClick={() => { if (loadFailed) { setOpen(true); loadIndex(); } }}
           onKeyDown={handleInputKeyDown}
           role="combobox"
           aria-expanded={open}
@@ -281,7 +301,7 @@ export default function SearchBox() {
                     ดูล่าสุด
                   </p>
                   {recent.map((sym, i) => {
-                    const sec = SECTOR_INFO[sym];
+                    const sec = index?.sectors[sym];
                     return (
                       <button
                         key={sym}
@@ -296,11 +316,11 @@ export default function SearchBox() {
                       >
                         <Clock size={12} className="text-white/25 flex-shrink-0" />
                         <span className="text-[13px] font-semibold text-white">{sym}</span>
-                        {stockNames[sym] && (
-                          <span className="text-[12px] text-white/35 truncate">{stockNames[sym]}</span>
+                        {index?.names[sym] && (
+                          <span className="text-[12px] text-white/35 truncate">{index.names[sym]}</span>
                         )}
                         {sec && (
-                          <span className="text-[11px] text-white/20 ml-auto flex-shrink-0">{sec.sector}</span>
+                          <span className="text-[11px] text-white/20 ml-auto flex-shrink-0">{sec[0]}</span>
                         )}
                       </button>
                     );
@@ -360,8 +380,8 @@ export default function SearchBox() {
           {query.trim() && (results.length > 0 || isSurvivor || matchedPages.length > 0) && (
             <div className="p-2">
               {results.map((ticker, i) => {
-                const sec = SECTOR_INFO[ticker];
-                const name = stockNames[ticker];
+                const sec = index?.sectors[ticker];
+                const name = index?.names[ticker];
                 return (
                   <button
                     key={ticker}
@@ -385,8 +405,8 @@ export default function SearchBox() {
                       </div>
                       {sec && (
                         <div className="text-[11px] text-white/25 mt-0.5">
-                          {sec.sector}
-                          {sec.subsector && ` · ${sec.subsector}`}
+                          {sec[0]}
+                          {sec[1] && ` · ${sec[1]}`}
                         </div>
                       )}
                     </div>
@@ -477,8 +497,15 @@ export default function SearchBox() {
             </div>
           )}
 
+          {/* รายชื่อยังไม่มา / โหลดไม่ได้ */}
+          {query.trim() && !index && (
+            <p className="px-3 py-6 text-center text-[13px] text-white/25" role="status">
+              {loadFailed ? 'โหลดรายชื่อไม่สำเร็จ — กด Enter เพื่อเปิดหน้าหุ้นตามชื่อที่พิมพ์' : 'กำลังโหลดรายชื่อหุ้น…'}
+            </p>
+          )}
+
           {/* No results */}
-          {query.trim() && results.length === 0 && !isSurvivor && matchedPages.length === 0 && (
+          {query.trim() && index && results.length === 0 && !isSurvivor && matchedPages.length === 0 && (
             <p className="px-3 py-6 text-center text-[12px] text-white/25">
               ไม่พบหุ้น &ldquo;{query}&rdquo; ในระบบ
             </p>

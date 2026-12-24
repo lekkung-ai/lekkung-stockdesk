@@ -4,10 +4,11 @@ import { useState, useEffect, Suspense } from 'react';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
 import StaleScanBar from './StaleScanBar';
+import type { NavCounts } from '@/lib/navCounts';
 
 const DESKTOP_OPEN_KEY = 'sidebarDesktopOpen';
 
-export default function Shell({ children }: { children: React.ReactNode }) {
+export default function Shell({ children, navCounts }: { children: React.ReactNode; navCounts: NavCounts }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
 
@@ -40,7 +41,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-screen overflow-hidden bg-[#0d0f15] text-[#e2e4ec]">
       <Suspense fallback={<div className="hidden md:block w-[220px] flex-shrink-0 bg-[#0b0d12] border-r border-white/[0.07]" />}>
-        <Sidebar open={mobileOpen} desktopOpen={desktopOpen} onClose={() => setMobileOpen(false)} />
+        <Sidebar open={mobileOpen} desktopOpen={desktopOpen} onClose={() => setMobileOpen(false)} counts={navCounts} />
       </Suspense>
 
       {mobileOpen && (
