@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Clock, X, CandlestickChart, Flame } from 'lucide-react';
-import { newsBySymbol } from '@/lib/mockData';
 import { fuzzySearch, loadSearchIndex, typedTicker, type SearchIndex } from '@/lib/searchIndex';
 import type { ListingStatus } from '@/lib/listingStatus';
 
@@ -43,12 +42,6 @@ const PAGE_SHORTCUTS = [
   },
 ] as const;
 
-const sentBadge = (sent: string) => {
-  if (sent === 'pos') return { label: 'Positive', cls: 'bg-[#EAF3DE] text-[#27500A]' };
-  if (sent === 'neg') return { label: 'Negative', cls: 'bg-[#FCEBEB] text-[#791F1F]' };
-  return { label: 'Neutral', cls: 'bg-white/[0.08] text-white/45' };
-};
-
 export default function SearchBox() {
   const router = useRouter();
   const [query, setQuery] = useState('');
@@ -71,7 +64,14 @@ export default function SearchBox() {
     try {
       setRecent(JSON.parse(localStorage.getItem(RECENT_KEY) || '[]').slice(0, 5));
     } catch { /* ignore */ }
-  }, []);
+    // แตะ/พิมพ์ก่อน hydrate: ไม่มี event ให้จับ ต้องอ่านจากช่องเอง
+    const el = inputRef.current;
+    if (el && (el.value || el === document.activeElement)) {
+      setQuery(el.value);
+      setOpen(true);
+      loadIndex();
+    }
+  }, [loadIndex]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -106,8 +106,6 @@ export default function SearchBox() {
   }, [open]);
 
   const results = useMemo(() => (query.trim() && index ? fuzzySearch(index.tickers, query) : []), [query, index]);
-  const topTicker = results[0];
-  const topNews = topTicker ? (newsBySymbol[topTicker] ?? []).slice(0, 3) : [];
 
   const q = query.trim();
   const isSurvivor = q.length >= 3 && (
@@ -266,7 +264,7 @@ export default function SearchBox() {
         <input
           ref={inputRef}
           value={query}
-          onChange={e => { setQuery(e.target.value); setOpen(true); }}
+          onChange={e => { setQuery(e.target.value); setOpen(true); loadIndex(); }}
           onFocus={() => { setOpen(true); loadIndex(); }}
           onClick={() => { if (loadFailed) { setOpen(true); loadIndex(); } }}
           onKeyDown={handleInputKeyDown}
@@ -469,31 +467,6 @@ export default function SearchBox() {
                 );
               })}
 
-              {topNews.length > 0 && (
-                <div className="mt-1 pt-2 border-t border-white/[0.06]">
-                  <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-white/25">
-                    ข่าวล่าสุด — {topTicker}
-                  </p>
-                  {topNews.map(news => {
-                    const badge = sentBadge(news.sent);
-                    return (
-                      <div key={news.id} className="px-2 py-2 rounded-lg hover:bg-white/[0.04]">
-                        <div className="flex items-start gap-2">
-                          <span className={`shrink-0 text-[10px] font-medium px-1.5 py-0.5 rounded ${badge.cls}`}>
-                            {badge.label}
-                          </span>
-                          <p className="text-[12px] text-white/65 leading-snug line-clamp-2">{news.title}</p>
-                        </div>
-                        <div className="flex gap-2 mt-1 text-[11px] text-white/30">
-                          <span>{news.source}</span>
-                          <span>·</span>
-                          <span>{news.time}</span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
             </div>
           )}
 

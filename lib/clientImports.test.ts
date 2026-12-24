@@ -65,6 +65,12 @@ describe('ไฟล์ข้อมูลใน browser', () => {
     }
   });
 
+  it('ไม่มีไฟล์ไหน import mockData (ข้อมูลบนเว็บต้องเป็นของจริง)', () => {
+    const all = ['app', 'components', 'lib', 'context'].map(d => path.join(ROOT, d)).filter(d => fs.existsSync(d)).flatMap(sources);
+    expect(all.filter(f => /['"][^'"]*\/mockData['"]/.test(read(f))).map(rel)).toEqual([]);
+    expect(fs.existsSync(path.join(ROOT, 'lib/mockData.ts'))).toBe(false);
+  });
+
   // sector_map ไม่อยู่ในรายการ: การ์ดใน /stock (StrategyTable, StockInsightCards) ยังใช้
   it('/stock ไม่พาไฟล์สแกนทั้งก้อน (server ส่งเฉพาะของหุ้นนั้น)', () => {
     const via = reach([path.join(ROOT, 'components/StockDetailPage.tsx')]);

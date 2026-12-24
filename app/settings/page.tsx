@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
-import { bangkokParts, bangkokHHMM } from '@/lib/utils';
+import { useState, useMemo } from 'react';
+import SystemHealthCenter, { fmtThaiDateTime } from '@/components/SystemHealthCenter';
 import {
-  Check, X, Copy, CheckCircle2, XCircle, AlertTriangle, RefreshCw,
+  Check, X, Copy, CheckCircle2, AlertTriangle, RefreshCw,
   Search, ShieldAlert, Layers, ArrowRight, CheckSquare, Square,
 } from 'lucide-react';
 import rawSectorMap from '@/data/scans/sector_map.json';
@@ -95,96 +95,10 @@ interface UniverseChangesData {
   delisted_tickers?: DelistedTickerItem[];
 }
 
-interface PipelineStatus {
-  last_run_at: string | null;
-  last_success_at: string | null;
-  status: 'success' | 'failure' | null;
-  failed_step: string | null;
-  source: 'local' | 'cloud' | null;
-}
-
 const sectorMap = rawSectorMap as unknown as SectorMapFile;
 const universeChanges = rawUniverseChanges as UniverseChangesData;
 const _rawC = rawCombined as unknown as { ticker: string }[] | { data: { ticker: string }[] };
 const combinedTickers = new Set((Array.isArray(_rawC) ? _rawC : _rawC.data).map(c => c.ticker));
-
-const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-function fmtThaiDateTime(iso: string | null | undefined): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  const p = bangkokParts(d);
-  return `${p.day} ${THAI_MONTHS[p.month - 1]} ${p.year + 543} เวลา ${bangkokHHMM(d)} น.`;
-}
-
-// ─── 1. ศูนย์สุขภาพระบบ (System Health Center) ───────────────────────────────
-function SystemHealthCenter() {
-  const [status, setStatus] = useState<PipelineStatus | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
-
-  useEffect(() => {
-    (async () => {
-      try {
-        const res = await fetch('/data/pipeline_status.json');
-        if (!res.ok) throw new Error();
-        setStatus(await res.json());
-      } catch {
-        // Fallback mock/healthy default
-        setStatus({
-          last_run_at: new Date().toISOString(),
-          last_success_at: new Date().toISOString(),
-          status: 'success',
-          failed_step: null,
-          source: 'local'
-        });
-      }
-    })();
-  }, []);
-
-  const isOk = status?.status === 'success';
-
-  return (
-    <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4 md:p-5 space-y-3">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#1D9E75] animate-pulse" />
-          <h2 className="text-[14px] font-bold text-white">ศูนย์สุขภาพระบบ (Pipeline Health)</h2>
-        </div>
-        <span className="text-[11px] text-white/30">อัปเดตข้อมูลอัตโนมัติ</span>
-      </div>
-
-      {loadFailed ? (
-        <p className="text-[12px] text-white/30">ไม่สามารถโหลดข้อมูล pipeline_status.json ได้</p>
-      ) : !status ? (
-        <p className="text-[12px] text-white/30">กำลังโหลดสถานะระบบ...</p>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-          <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.05]">
-            <span className="text-[10px] uppercase font-semibold text-white/30 block mb-1">สถานะ Pipeline</span>
-            <div className="flex items-center gap-2">
-              <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-bold ${
-                isOk ? 'bg-[#1D9E75]/15 text-[#1D9E75]' : 'bg-[#E24B4A]/15 text-[#E24B4A]'
-              }`}>
-                {isOk ? <CheckCircle2 size={13} /> : <XCircle size={13} />}
-                {isOk ? 'ปกติ (Healthy)' : `ล้มเหลว (${status.failed_step || 'Unknown'})`}
-              </span>
-            </div>
-          </div>
-
-          <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.05]">
-            <span className="text-[10px] uppercase font-semibold text-white/30 block mb-1">รันล่าสุด (Last Run)</span>
-            <span className="text-[12px] font-semibold text-white/80">{fmtThaiDateTime(status.last_run_at)}</span>
-          </div>
-
-          <div className="p-3 rounded-lg bg-white/[0.03] border border-white/[0.05]">
-            <span className="text-[10px] uppercase font-semibold text-white/30 block mb-1">สำเร็จล่าสุด (Last Success)</span>
-            <span className="text-[12px] font-semibold text-white/80">{fmtThaiDateTime(status.last_success_at)}</span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
 
 // ─── 2. Pending Universe Changes (5 Distinct Groups + Copy Prompt) ────────────
 function PendingUniverseChanges() {

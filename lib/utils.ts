@@ -1,5 +1,3 @@
-import type { PricePoint } from './mockData';
-
 const MONTHS_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
 // Compact "ณ สแกน" label used next to chart titles — day + abbreviated Thai month, no year/time.
@@ -91,16 +89,6 @@ export function roeColor(roe: number | null | undefined): string {
   if (roe < 0) return '#E24B4A';
   if (roe <= 15) return '#F9C942';
   return '#1D9E75';
-}
-
-export function calculateSMA(data: PricePoint[], period: number): PricePoint[] {
-  return data
-    .map((point, i) => {
-      if (i < period - 1) return null;
-      const avg = data.slice(i - period + 1, i + 1).reduce((s, p) => s + p.value, 0) / period;
-      return { time: point.time, value: parseFloat(avg.toFixed(2)) };
-    })
-    .filter((p): p is PricePoint => p !== null);
 }
 
 // Join symbols with unencoded commas (tickers themselves URL-encoded), ensuring
