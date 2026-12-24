@@ -5,7 +5,7 @@ import { BREAKOUT_BOX_WIDTH_MAX_DEFAULT, BREAKOUT_TO_BREAK_MAX_DEFAULT, isBreako
 import { useRouter, useSearchParams } from 'next/navigation';
 import { DEFAULT_MIN_ADTV_MB, adtvCounts, inMinAdtv, parseAdtv } from '@/lib/liquidity';
 import AdtvFilter from '@/components/AdtvFilter';
-import { breakoutData } from '@/lib/strategyData';
+import { breakoutData } from '@/lib/strategyData/breakout';
 import { daysInScan } from '@/lib/scanDays';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import StaleDataBanner from '@/components/StaleDataBanner';

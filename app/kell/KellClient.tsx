@@ -5,7 +5,7 @@ import React, { useState, useMemo, useCallback, Suspense } from 'react';
 import { DEFAULT_MIN_ADTV_MB, adtvCounts, inMinAdtv, parseAdtv } from '@/lib/liquidity';
 import AdtvFilter from '@/components/AdtvFilter';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { kellData } from '@/lib/strategyData';
+import { kellData } from '@/lib/strategyData/kell';
 import { daysInScan } from '@/lib/scanDays';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import StaleDataBanner from '@/components/StaleDataBanner';

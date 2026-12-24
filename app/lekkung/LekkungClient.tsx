@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo, useCallback } from 'react';
-import { lekkungData } from '@/lib/strategyData';
+import { lekkungData } from '@/lib/strategyData/lekkung';
 import { daysInScan } from '@/lib/scanDays';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { formatThaiDate } from '@/lib/utils';

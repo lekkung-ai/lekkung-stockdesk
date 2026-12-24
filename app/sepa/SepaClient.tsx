@@ -6,7 +6,7 @@ import AdtvFilter from '@/components/AdtvFilter';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Check, X } from 'lucide-react';
-import { sepaData, SepaEntry } from '@/lib/strategyData';
+import { sepaData, type SepaEntry } from '@/lib/strategyData/sepa';
 import { daysInScan } from '@/lib/scanDays';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import StaleDataBanner from '@/components/StaleDataBanner';

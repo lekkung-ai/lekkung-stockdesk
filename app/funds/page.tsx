@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { scanData } from '@/lib/scanData';
-import { stageData, weinsteinData } from '@/lib/strategyData';
+import { stageData } from '@/lib/strategyData/stage';
+import { weinsteinData } from '@/lib/strategyData/weinstein';
 import { fundTickers, listedFundTickers, tickerToSector } from '@/lib/sectorData';
 import { useMarketQuotes } from '@/lib/useMarketQuotes';
 import { heatTextColor } from '@/lib/heatColor';

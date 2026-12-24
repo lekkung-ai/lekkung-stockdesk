@@ -2,7 +2,8 @@
 
 import { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { stageData, weinsteinData, type StageEntry } from '@/lib/strategyData';
+import { stageData, type StageEntry } from '@/lib/strategyData/stage';
+import { weinsteinData } from '@/lib/strategyData/weinstein';
 import { pendingOf, shownDays, shownStage } from '@/lib/stageConfirm';
 import { StagePendingBadge } from '@/components/StagePendingBadge';
 import { getScanGeneratedAt, hasScanKey } from '@/lib/scanGeneratedAt';
