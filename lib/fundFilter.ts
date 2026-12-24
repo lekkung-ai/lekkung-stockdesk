@@ -1,10 +1,10 @@
 // relative path (ไม่ใช้ @/) ให้ vitest resolve ได้โดยไม่ต้องมี config
-import rawCombined from '../data/scans/combined.json';
 import { compareNullLast } from './sepaTier';
+import { fundTickers } from './sectorData';
 
 // กองทุน / REIT — data-engine แยกออกจาก scanner หุ้น (SEPA, Kell, Breakout ฯลฯ) และไม่จัดอันดับ RS
-// (rs_score = null) แต่ยังอยู่ใน scanner ด้าน stage · ที่มา = combined.json field Is_Fund
-// (sector_map subsector "Property Fund & REITs")
+// (rs_score = null) แต่ยังอยู่ใน scanner ด้าน stage · ที่มา = sector_map subsector "Property Fund & REITs"
+// (กฎเดียวกับ combined.json field Is_Fund · อ่านจาก sectorData เพื่อไม่พา combined.json เข้า browser)
 
 export interface CombinedFundFields {
   ticker: string;
@@ -13,13 +13,7 @@ export interface CombinedFundFields {
   Is_Fund?: boolean;
 }
 
-type CombinedJson = CombinedFundFields[] | { generated_at?: string; data: CombinedFundFields[] };
-const combined = rawCombined as unknown as CombinedJson;
-const combinedRows: CombinedFundFields[] = Array.isArray(combined) ? combined : combined.data;
-
-export const FUND_TICKERS: ReadonlySet<string> = new Set(
-  combinedRows.filter(r => r.Is_Fund === true).map(r => r.ticker),
-);
+export const FUND_TICKERS: ReadonlySet<string> = new Set(fundTickers());
 
 export const isFund = (ticker: string, funds: ReadonlySet<string> = FUND_TICKERS): boolean => funds.has(ticker);
 

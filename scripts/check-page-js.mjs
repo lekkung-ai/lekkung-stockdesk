@@ -14,7 +14,17 @@ export const BUDGET = {
   // หน้า / = ส่วนที่ทุกหน้าโหลด (เมนู, ช่องค้นหา) — ค่าจริง ~650 KB หลังเลิกพา combined + sector_map
   '/': { kb: 700, gz: 220 },
   '/sepa': STRATEGY,
-  '/kell': STRATEGY,
+  '/kell': { kb: 1200, gz: 345 },
+  // หน้าที่เคยพา combined.json ทั้งไฟล์ (2026-12-24): เพดาน ~8% เหนือค่าจริง
+  '/market-stage': { kb: 1430, gz: 365 },
+  '/stage-analysis': { kb: 1310, gz: 360 },
+  '/top-movers': { kb: 830, gz: 245 },
+  '/funds': { kb: 760, gz: 220 },
+  '/set-index/[index]': { kb: 760, gz: 220 },
+  '/sector/[slug]': { kb: 800, gz: 230 },
+  '/calculator': { kb: 690, gz: 212 },
+  '/settings': { kb: 780, gz: 225 },
+  '/calendar': { kb: 720, gz: 222 },
   '/breakout': STRATEGY,
   '/oneil': STRATEGY,
   '/lekkung': STRATEGY,

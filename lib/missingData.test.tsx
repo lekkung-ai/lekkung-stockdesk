@@ -95,10 +95,10 @@ describe('6 รายการเปลี่ยนแปลง Universe', () =>
   ])('%s', async (_, raw, broken) => {
     vi.doMock('@/lib/universeChangesData', async () => ({ ...(await vi.importActual<object>('@/lib/universeChangesData')), universeChangesRaw: raw }));
     vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })));
-    const { default: Page } = await import('@/app/settings/page');
+    const { default: Page } = await import('@/app/settings/SettingsClient');
     const box = document.createElement('div');
     const root = createRoot(box);
-    await act(async () => { root.render(<Page />); });
+    await act(async () => { root.render(<Page scanned={[]} />); });
     expect(box.textContent?.includes('โหลดรายการเปลี่ยนแปลงไม่ได้')).toBe(broken);
     expect(box.textContent?.includes('ค้างตรวจสอบในขณะนี้')).toBe(!broken);
     act(() => root.unmount());

@@ -1,5 +1,4 @@
-import { firstDayOfCurrentSetup, shortThaiDate, type FirstDay } from '@/lib/firstDay';
-import type { ScanHistoryData } from '@/lib/scanHistory';
+import { shortThaiDate, type FirstDay } from '@/lib/firstDay';
 
 // "จากวันแรก" column shared by /lekkung /sepa /kell /breakout /oneil.
 // The math lives in lib/firstDay.ts; this file only holds the cell and the tooltip
@@ -9,9 +8,7 @@ export const FIRST_DAY_TIP =
   'เทียบราคาปิดวันแรกที่ติดสแกนในไม้นี้ · Report Card วัดจากราคาปิดวันถัดไป (ซื้อได้จริงหลังเห็นสแกน) ตัวเลขจึงต่างกันเล็กน้อย';
 
 /** ticker -> start date + close of the current setup, from the history module the page already bundles. */
-export function buildFirstDayMap(history: ScanHistoryData): Map<string, FirstDay | null> {
-  return new Map(history.tickers.map(t => [t.ticker, firstDayOfCurrentSetup(t)]));
-}
+export { buildFirstDayMap } from '@/lib/firstDayMap';
 
 export default function FirstDayCell({ first, pct }: { first: FirstDay | null; pct: number | null }) {
   if (first == null || pct == null) {

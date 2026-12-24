@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { stageData, type StageEntry } from '@/lib/strategyData/stage';
-import { weinsteinData } from '@/lib/strategyData/weinstein';
+import type { Week52 } from '@/lib/week52Data';
 import { pendingOf, shownDays, shownStage } from '@/lib/stageConfirm';
 import { StagePendingBadge } from '@/components/StagePendingBadge';
 import { getScanGeneratedAt, hasScanKey } from '@/lib/scanGeneratedAt';
@@ -56,19 +56,12 @@ const STAGE_ORDER: Record<string, number> = {
 const PAGE_SIZE = 20;
 const SORT_KEYS = ['Ticker', 'Price', 'Stage', 'Bar_Count', 'EMA50', 'EMA200', '52W_FromHigh', 'ADTV(MB)'];
 
-// 52W H/L comes from the same weinstein.json the /stage-analysis page reads
-// (engine: rolling 252-day max High / min Low). A 0.0 there is the engine's
-// fallback for "no value", so it's treated as missing just like null.
+// 52W H/L comes from the same weinstein.json the /stage-analysis page reads (engine: rolling 252-day
+// max High / min Low) · the server cuts it to [high, low] per ticker (lib/week52Data.ts)
 const WEEK52_SORT_KEY = '52W_FromHigh';
-const week52Map = new Map<string, { high: number; low: number }>();
-for (const w of weinsteinData) {
-  const high = w['52W_High'];
-  const low = w['52W_Low'];
-  if (high != null && high > 0 && low != null && low > 0) week52Map.set(w.Ticker, { high, low });
-}
-const pctFromHigh = (ticker: string, price: number): number | null => {
-  const w = week52Map.get(ticker);
-  return w && price > 0 ? ((price - w.high) / w.high) * 100 : null;
+const pctFromHigh = (week52: Week52, ticker: string, price: number): number | null => {
+  const w = week52[ticker];
+  return w && price > 0 ? ((price - w[0]) / w[0]) * 100 : null;
 };
 
 // Tabs: เพิ่งเปลี่ยน (default · market_stage_transitions.json ตัดตอน build) · ทั้งหมด (รายชื่อเต็มแบบเดิม) · ย้อนหลัง (เดิม)
@@ -97,31 +90,31 @@ function ModeTabs({ mode, onChange }: { mode: MsMode; onChange: (m: MsMode) => v
   );
 }
 
-export default function MarketStageClient({ recent }: { recent: MarketStageRecentData }) {
+export default function MarketStageClient({ recent, week52 }: { recent: MarketStageRecentData; week52: Week52 }) {
   return (
     <Suspense fallback={null}>
-      <MarketStageContent recent={recent} />
+      <MarketStageContent recent={recent} week52={week52} />
     </Suspense>
   );
 }
 
 // Same layout/colors as the 52w H/L cell on /stage-analysis: High (red) over Low (green).
-function Week52Cell({ ticker, price }: { ticker: string; price: number }) {
-  const w = week52Map.get(ticker);
+function Week52Cell({ week52, ticker, price }: { week52: Week52; ticker: string; price: number }) {
+  const w = week52[ticker];
   if (!w) return <span className="text-white/40">—</span>;
-  const pct = pctFromHigh(ticker, price);
+  const pct = pctFromHigh(week52, ticker, price);
   return (
     <div
       className="flex flex-col items-end leading-tight text-label"
       title={pct != null ? `ห่างจาก 52W High ${pct.toFixed(1)}%` : undefined}
     >
-      <span className="text-[#E24B4A]">{w.high.toFixed(2)}</span>
-      <span className="text-[#1D9E75]">{w.low.toFixed(2)}</span>
+      <span className="text-[#E24B4A]">{w[0].toFixed(2)}</span>
+      <span className="text-[#1D9E75]">{w[1].toFixed(2)}</span>
     </div>
   );
 }
 
-function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
+function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData; week52: Week52 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const rawStage = searchParams.get('stage');
@@ -208,8 +201,8 @@ function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
     if (sortConfig?.key === WEEK52_SORT_KEY) {
       // % from 52W High - tickers without 52W data stay last in both directions.
       result = result.sort((a, b) => {
-        const aVal = pctFromHigh(a.Ticker, a.Price);
-        const bVal = pctFromHigh(b.Ticker, b.Price);
+        const aVal = pctFromHigh(week52, a.Ticker, a.Price);
+        const bVal = pctFromHigh(week52, b.Ticker, b.Price);
         if (aVal == null && bVal == null) return 0;
         if (aVal == null) return 1;
         if (bVal == null) return -1;
@@ -242,7 +235,7 @@ function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
       });
     }
     return result;
-  }, [typeRows, stage, sortConfig]);
+  }, [typeRows, stage, sortConfig, week52]);
 
   // Desktop: pages of 20 over the full filtered+sorted list (an out-of-range
   // ?page= shows the last page). Mobile keeps its infinite-scroll batches.
@@ -373,7 +366,7 @@ function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
                 </span>
               </Td>
               <Td right mono className="hidden min-[1201px]:table-cell">
-                <Week52Cell ticker={s.Ticker} price={s.Price} />
+                <Week52Cell week52={week52} ticker={s.Ticker} price={s.Price} />
               </Td>
               <Td right mono>{s['ADTV(MB)'] != null ? s['ADTV(MB)'].toFixed(0) : '-'}</Td>
             </tr>
@@ -397,7 +390,7 @@ function MarketStageContent({ recent }: { recent: MarketStageRecentData }) {
                     <div className="min-[1201px]:hidden flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] border-b border-white/[0.06] pb-3 mb-3">
                       <span className="text-white/40">EMA50: <span className={`tabular-nums font-semibold ${s.EMA50 != null && s.Price > s.EMA50 ? 'text-[#1D9E75]' : 'text-[#E24B4A]'}`}>{s.EMA50 != null ? s.EMA50.toFixed(2) : '-'}</span></span>
                       <span className="text-white/40">EMA200: <span className={`tabular-nums font-semibold ${s.EMA200 != null && s.Price > s.EMA200 ? 'text-[#1D9E75]' : 'text-[#E24B4A]'}`}>{s.EMA200 != null ? s.EMA200.toFixed(2) : '-'}</span></span>
-                      <span className="text-white/40">52w H/L: <span className="tabular-nums font-semibold">{week52Map.has(s.Ticker) ? <><span className="text-[#E24B4A]">{week52Map.get(s.Ticker)!.high.toFixed(2)}</span> / <span className="text-[#1D9E75]">{week52Map.get(s.Ticker)!.low.toFixed(2)}</span></> : <span className="text-white/40">—</span>}</span></span>
+                      <span className="text-white/40">52w H/L: <span className="tabular-nums font-semibold">{week52[s.Ticker] ? <><span className="text-[#E24B4A]">{week52[s.Ticker][0].toFixed(2)}</span> / <span className="text-[#1D9E75]">{week52[s.Ticker][1].toFixed(2)}</span></> : <span className="text-white/40">—</span>}</span></span>
                     </div>
                     <StockChart ticker={s.Ticker} height={350} showEma10={true} stageMarker={true} defaultTimeframe="1Y" />
                     <p className="text-[10px] text-white/25 mt-2 leading-relaxed">

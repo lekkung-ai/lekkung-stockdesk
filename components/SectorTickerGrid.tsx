@@ -4,23 +4,11 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import NewListingBadge from '@/components/NewListingBadge';
 import type { ScanEntry } from '@/lib/scanData';
-import rsRaw from '@/data/scans/rs_ranking.json';
-import stageRaw from '@/data/scans/stage_all.json';
-import { shownStage, shownStageMap } from '@/lib/stageConfirm';
 import { tvPriceNote } from '@/lib/priceSource';
 
 type LivePrice = { price: number; changePercent: number };
-type TickerWithScan = { ticker: string; scan: ScanEntry | null };
+type TickerWithScan = { ticker: string; scan: ScanEntry | null; rs: number | null; stage: string | null };
 type SubsectorData = { subsector: string; tickers: TickerWithScan[] };
-
-const rsMap = new Map<string, number>(
-  (rsRaw as { Ticker: string; RS_Rating: number }[]).map(r => [r.Ticker, r.RS_Rating])
-);
-const stageAllMap = new Map<string, string>(
-  (stageRaw as { Ticker: string; Stage: string }[]).map(r => [r.Ticker, r.Stage])
-);
-// Stage ยืนยัน (stage_all.json Stage_Confirmed · แบบ D) มาก่อน · ไม่มีฟิลด์ = combined.stage / stage_all ดิบเหมือนเดิม
-const stageAllConfirmed = shownStageMap(stageRaw, { confirmedOnly: true });
 
 interface Bar { time: string; open: number; high: number; low: number; close: number; }
 
@@ -260,10 +248,8 @@ export default function SectorTickerGrid({
                 ไม่มีหุ้นผ่านตัวกรอง — ลองปิด filter บางตัว
               </div>
             ) : (
-              sub.tickers.map(({ ticker, scan }) => {
+              sub.tickers.map(({ ticker, scan, rs, stage }) => {
                 const live = priceMap[ticker];
-                const rs = scan?.rs_score ?? rsMap.get(ticker) ?? null;
-                const stage = stageAllConfirmed.get(ticker) ?? shownStage(scan) ?? stageAllMap.get(ticker) ?? null;
                 const isLeader = rs !== null && rs >= 80 && (stage === 'S.Bull' || stage === 'Bull');
 
                 return (

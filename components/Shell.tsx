@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, useMemo, Suspense } from 'react';
+import { NewListingContext } from './NewListingContext';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
 import StaleScanBar from './StaleScanBar';
@@ -8,7 +9,8 @@ import type { NavCounts } from '@/lib/navCounts';
 
 const DESKTOP_OPEN_KEY = 'sidebarDesktopOpen';
 
-export default function Shell({ children, navCounts }: { children: React.ReactNode; navCounts: NavCounts }) {
+export default function Shell({ children, navCounts, newListings }: { children: React.ReactNode; navCounts: NavCounts; newListings: [string, number][] }) {
+  const newListingMap = useMemo(() => new Map(newListings), [newListings]);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
 
@@ -54,7 +56,9 @@ export default function Shell({ children, navCounts }: { children: React.ReactNo
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
         <StaleScanBar />
         <TopBar onMenuClick={toggleSidebar} sidebarDesktopOpen={desktopOpen} />
-        <main id="app-scroll" className="flex-1 overflow-y-auto">{children}</main>
+        <main id="app-scroll" className="flex-1 overflow-y-auto">
+          <NewListingContext.Provider value={newListingMap}>{children}</NewListingContext.Provider>
+        </main>
       </div>
     </div>
   );

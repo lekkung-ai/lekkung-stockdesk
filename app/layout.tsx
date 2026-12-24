@@ -4,6 +4,7 @@ import './globals.css';
 import { StockProvider } from '@/context/stock';
 import Shell from '@/components/Shell';
 import { navCounts } from '@/lib/navCounts';
+import { newListingEntries } from '@/lib/newListingData';
 
 // IBM Plex Sans Thai (แบบ B — กลับมาใช้ 2026-11-24 หลังลอง Anuphan แบบ D แล้วอ่านยาก): Thai + Latin
 // in one family, self-hosted by next/font at build time (no request to Google when a page opens).
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="th" className={`${plexSansThai.variable} ${geistMono.variable} h-full`}>
       <body className="h-full antialiased">
         <StockProvider>
-          <Shell navCounts={navCounts()}>{children}</Shell>
+          <Shell navCounts={navCounts()} newListings={newListingEntries()}>{children}</Shell>
         </StockProvider>
       </body>
     </html>

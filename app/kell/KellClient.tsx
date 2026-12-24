@@ -22,7 +22,8 @@ import {
   ExportCSVButton, AddMyStockButton,
 } from '@/components/StrategyTable';
 import StockChart from '@/components/StockChart';
-import ScanHistoryView from '@/components/ScanHistoryView';
+import dynamic from 'next/dynamic';
+import ScanHistoryLoading from '@/components/ScanHistoryLoading';
 import ModeToggle from '@/components/ModeToggle';
 import TrendSparkline from '@/components/TrendSparkline';
 import { sparklineMap } from '@/lib/sparklineData';
@@ -30,14 +31,12 @@ import ScanDiffChips, { DiffFilter } from '@/components/ScanDiffChips';
 import DroppedTickersList from '@/components/DroppedTickersList';
 import NewBadge from '@/components/NewBadge';
 import { getScanDiff } from '@/lib/scanDiff';
-import { kellHistory } from '@/lib/scanHistoryData/kell';
+import type { KellPageData } from '@/lib/kellPageData';
 import { pctFromFirstDay, displayedPrice, compareFirstDayPct } from '@/lib/firstDay';
-import FirstDayCell, { FIRST_DAY_TIP, buildFirstDayMap } from '@/components/FirstDayCell';
-import { markersFromSetupStarts } from '@/lib/scanMarkers';
+import FirstDayCell, { FIRST_DAY_TIP } from '@/components/FirstDayCell';
 import ReportCardBar from '@/components/ReportCardBar';
 import type { ReportBarData } from '@/lib/reportCardBar';
 import ReportCardButton from '@/components/ReportCardButton';
-import { scanData } from '@/lib/scanData';
 import NewsFlagBadges from '@/components/NewsFlagBadges';
 
 function distColor(dist: number): string {
@@ -60,15 +59,12 @@ function AdtvCaption({ adtvMb }: { adtvMb: number | null | undefined }) {
 
 // oliver_kell.json ไม่มี RS_Rating — ดึง rs_score จาก combined.json (ตัวเดียวกับที่ SEPA ใช้;
 // ตรวจแล้ว rs_score ครบทุก ticker ใน Kell และตรงกับ RS_Rating ของ SEPA 100%)
-const RS_BY_TICKER = new Map(scanData.map(s => [s.ticker, s.rs_score]));
-const rsOf = (ticker: string): number | null => RS_BY_TICKER.get(ticker) ?? null;
+const KellHistoryView = dynamic(() => import('@/components/KellHistoryView'), { loading: () => <ScanHistoryLoading /> });
 
 // ตัวเลือก ADTV ขั้นต่ำ (?adtv=) — ค่าคงที่ร่วมกับ /scanner /kell /sepa /breakout ใน lib/liquidity
 
 // Kell ไม่มีเกณฑ์ RS ในสแกน (RS ของหุ้นใน Kell มีตั้งแต่ 30 กว่าถึง 99 และเปลี่ยนทุกวัน) — ค่าต่ำสุด
 // ของ slider = ค่าเริ่มต้น = RS ต่ำสุดในข้อมูลวันนี้ (ปัดลง) → เปิดหน้ามาไม่ซ่อนหุ้นตัวไหน · ไม่มี RS เลย → 0
-const RS_VALUES = kellData.map(s => rsOf(s.Ticker)).filter((v): v is number => v != null && Number.isFinite(v));
-const RS_FLOOR = RS_VALUES.length ? Math.floor(Math.min(...RS_VALUES)) : 0;
 
 type SortMode = 'tight' | 'rs' | 'adtv';
 const SORT_LABELS: Record<SortMode, string> = {
@@ -77,18 +73,19 @@ const SORT_LABELS: Record<SortMode, string> = {
   adtv: 'ADTV (สภาพคล่อง)',
 };
 
-export default function KellClient({ reportBar }: { reportBar: ReportBarData | null }) {
+export default function KellClient({ reportBar, data }: { reportBar: ReportBarData | null; data: KellPageData }) {
   return (
     <Suspense fallback={null}>
-      <KellContent reportBar={reportBar} />
+      <KellContent reportBar={reportBar} data={data} />
     </Suspense>
   );
 }
 
-// ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history ที่หน้านี้โหลดอยู่แล้ว) — คิดครั้งเดียว
-const firstDayByTicker = buildFirstDayMap(kellHistory);
-
-function KellContent({ reportBar }: { reportBar: ReportBarData | null }) {
+function KellContent({ reportBar, data }: { reportBar: ReportBarData | null; data: KellPageData }) {
+  const rsOf = useCallback((ticker: string): number | null => data.rs[ticker] ?? null, [data]);
+  // ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history · server คิดให้)
+  const firstDayByTicker = useMemo(() => new Map(Object.entries(data.firstDay)), [data]);
+  const RS_FLOOR = data.rsFloor;
   const router = useRouter();
   const searchParams = useSearchParams();
   const minAdtv = parseAdtv(searchParams.get('adtv'), DEFAULT_MIN_ADTV_MB);
@@ -147,7 +144,7 @@ function KellContent({ reportBar }: { reportBar: ReportBarData | null }) {
         const rs = rsOf(s.Ticker);
         return rs == null ? rsMin <= RS_FLOOR : rs >= rsMin;
       }),
-    [rsMin]
+    [rsMin, rsOf, RS_FLOOR]
   );
   const hiddenByRs = kellData.length - controlled.length;
 
@@ -164,7 +161,7 @@ function KellContent({ reportBar }: { reportBar: ReportBarData | null }) {
   const firstDayPct = useCallback((s: { Ticker: string; Price: number | null }) => pctFromFirstDay(
     displayedPrice(s.Price, priceMap[s.Ticker], fetchDone),
     firstDayByTicker.get(s.Ticker) ?? null,
-  ), [priceMap, fetchDone]);
+  ), [priceMap, fetchDone, firstDayByTicker]);
 
   const filtered = useMemo(() => {
     let result = preLiq.filter(s => inMinAdtv(s['ADTV(MB)'], minAdtv));
@@ -204,7 +201,7 @@ function KellContent({ reportBar }: { reportBar: ReportBarData | null }) {
       });
     }
     return result;
-  }, [preLiq, minAdtv, sortConfig, sortMode, firstDayPct]);
+  }, [preLiq, minAdtv, sortConfig, sortMode, firstDayPct, rsOf]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
@@ -223,9 +220,8 @@ function KellContent({ reportBar }: { reportBar: ReportBarData | null }) {
   const activeTicker = selectedTicker;
   const scanMarkers = useMemo(() => {
     if (!activeTicker) return { firstSeen: null, reentries: [] };
-    const match = kellHistory.tickers.find(t => t.ticker === activeTicker);
-    return markersFromSetupStarts(match);
-  }, [activeTicker]);
+    return data.markers[activeTicker] ?? { firstSeen: null, reentries: [] };
+  }, [activeTicker, data]);
 
   return (
     <div className="p-4 md:p-6 space-y-4">
@@ -248,7 +244,7 @@ function KellContent({ reportBar }: { reportBar: ReportBarData | null }) {
       <ReportCardBar scanKey="kell" data={reportBar} />
 
       {mode === 'history' ? (
-        <ScanHistoryView data={kellHistory} />
+        <KellHistoryView />
       ) : (
       <>
       <FilterBar>

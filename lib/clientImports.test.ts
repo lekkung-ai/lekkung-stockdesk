@@ -58,6 +58,24 @@ describe('ไฟล์ข้อมูลใน browser', () => {
     expect(chain(reach(clients), 'data/scans/report_card.json')).toBeNull();
   });
 
+  // 334 KB ทุกหุ้นทุกฟิลด์ — server ต้องตัดเฉพาะที่แสดงแล้วส่งเป็น prop
+  it("ไฟล์ 'use client' (รวมที่ import ต่อ) ไม่พา combined.json", () => {
+    expect(chain(reach(clients), 'data/scans/combined.json')).toBeNull();
+  });
+
+  it('หน้าที่ตัดข้อมูลแล้วไม่พาไฟล์เดิมกลับเข้า browser', () => {
+    for (const [file, banned] of [
+      ['app/top-movers/TopMoversClient.tsx', ['market_stage', 'weinstein']],
+      ['app/funds/FundsClient.tsx', ['market_stage', 'weinstein']],
+      ['components/IndexConstituents.tsx', ['market_stage']],
+      ['app/market-stage/MarketStageClient.tsx', []],
+      ['components/SectorViewToggle.tsx', ['stage_all', 'rs_ranking']],
+    ] as [string, string[]][]) {
+      const via = reach([path.join(ROOT, file)]);
+      for (const f of banned) expect(chain(via, `data/scans/${f}.json`), file).toBeNull();
+    }
+  });
+
   it('โครงทุกหน้า (Shell, เมนู, แถบบน, ช่องค้นหา) ไม่พา combined / sector_map', () => {
     for (const c of ['Shell', 'Sidebar', 'TopBar', 'SearchBox']) {
       const via = reach([path.join(ROOT, `components/${c}.tsx`)]);

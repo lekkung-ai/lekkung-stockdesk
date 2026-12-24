@@ -5,14 +5,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft, ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
 import MiniCandleChart from '@/components/MiniCandleChart';
-import { scanData, type ScanEntry } from '@/lib/scanData';
+import type { IndexLookup, IndexScan } from '@/lib/indexScanData';
 import { getSectorForTicker } from '@/lib/sectorData';
 import { peColor } from '@/lib/utils';
 import { heatTextColor } from '@/lib/heatColor';
 import { fmtSignedPct, vsFutures, type S50FuturesQuote } from '@/lib/s50Futures';
-import marketStageRaw from '@/data/scans/market_stage.json';
 import { TS } from '@/lib/typeScale';
-import { shownStage } from '@/lib/stageConfirm';
 
 interface Item {
   symbol: string;
@@ -33,13 +31,6 @@ const INDEX_TABS = [
 ] as const;
 
 const INDEX_NAMES: Record<string, string> = { set50: 'SET50', set100: 'SET100' };
-
-type MarketStageRow = { Ticker: string; Stage: string; 'ADTV(MB)'?: number | null };
-
-const sigMap = new Map(scanData.map(e => [e.ticker.toUpperCase(), e]));
-const stageMap = new Map(
-  (marketStageRaw as MarketStageRow[]).map(e => [e.Ticker.toUpperCase(), e])
-);
 
 // Same order as the Overview stage bar / PeerComparisonTable (strongest → weakest).
 const STAGE_ORDER = ['S.Bull', 'Bull', 'Accumulation', 'Recovery', 'Warning', 'Distribution', 'Bear'];
@@ -62,7 +53,7 @@ const STAGE: Record<string, { color: string; bg: string }> = {
 interface Row {
   rank: number; // position by market cap within the index
   item: Item;
-  scan: ScanEntry | null;
+  scan: IndexScan | null;
   sector: string;
   stage: string | null;
   adtv: number | null;
@@ -125,7 +116,7 @@ function stageRank(stage: string | null): number | null {
   return i === -1 ? STAGE_ORDER.length : i; // unrecognised labels sort after known stages
 }
 
-function boolFlag(scan: ScanEntry | null, key: 'sepa' | 'kell'): number | null {
+function boolFlag(scan: IndexScan | null, key: 'sepa' | 'kell'): number | null {
   return scan ? (scan[key] ? 1 : 0) : null;
 }
 
@@ -246,7 +237,7 @@ function compareRows(a: Row, b: Row, col: Column, dir: 'asc' | 'desc'): number {
   return dir === 'asc' ? cmp : -cmp;
 }
 
-export default function IndexConstituents({ index }: { index: string }) {
+export default function IndexConstituents({ index, lookup }: { index: string; lookup: IndexLookup }) {
   const router = useRouter();
   const indexKey = index.toLowerCase();
   const idxName = INDEX_NAMES[indexKey] ?? index.toUpperCase();
@@ -303,19 +294,18 @@ export default function IndexConstituents({ index }: { index: string }) {
       .sort((a, b) => (b.marketCap ?? -Infinity) - (a.marketCap ?? -Infinity))
       .map((item, i) => {
         const key = item.symbol.toUpperCase();
-        const scan = sigMap.get(key) ?? null;
-        const ms = stageMap.get(key);
+        const scan = lookup.scan[key] ?? null;
         return {
           rank: i + 1,
           item,
           scan,
           sector: getSectorForTicker(key)?.sector ?? item.sectorCode ?? '',
-          stage: shownStage(scan) || shownStage(ms) || null,
-          adtv: typeof ms?.['ADTV(MB)'] === 'number' ? ms['ADTV(MB)'] : null,
+          stage: lookup.stage[key] ?? null,
+          adtv: lookup.adtv[key] ?? null,
           vsS50f: vsFutures(tvChg?.[key], s50f?.chg),
         };
       });
-  }, [items, tvChg, s50f]);
+  }, [items, tvChg, s50f, lookup]);
 
   const unmatched = useMemo(() => baseRows.filter(r => !r.scan).map(r => r.item.symbol), [baseRows]);
 

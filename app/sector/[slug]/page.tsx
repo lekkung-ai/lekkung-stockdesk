@@ -12,6 +12,14 @@ import SectorViewToggle from '@/components/SectorViewToggle';
 import SectorTodayChange from '@/components/SectorTodayChange';
 
 import marketStageData from '@/data/scans/market_stage.json';
+import rsRaw from '@/data/scans/rs_ranking.json';
+import stageRaw from '@/data/scans/stage_all.json';
+import { shownStage, shownStageMap } from '@/lib/stageConfirm';
+
+const rsMap = new Map((rsRaw as { Ticker: string; RS_Rating: number }[]).map(r => [r.Ticker, r.RS_Rating]));
+const stageAllMap = new Map((stageRaw as { Ticker: string; Stage: string }[]).map(r => [r.Ticker, r.Stage]));
+// Stage ยืนยัน (stage_all.json Stage_Confirmed · แบบ D) มาก่อน · ไม่มีฟิลด์ = combined.stage / stage_all ดิบเหมือนเดิม
+const stageAllConfirmed = shownStageMap(stageRaw, { confirmedOnly: true });
 
 const SECTOR_COLORS: Record<string, string> = {
   'Agro':             '#5D9E4A',
@@ -94,6 +102,8 @@ export default async function SectorDetailPage({
       .map(t => ({
         ticker: t,
         scan: scanMap.get(t) ?? null,
+        rs: scanMap.get(t)?.rs_score ?? rsMap.get(t) ?? null,
+        stage: stageAllConfirmed.get(t) ?? shownStage(scanMap.get(t) ?? null) ?? stageAllMap.get(t) ?? null,
         pe: peMap.get(t)?.pe ?? null,
         pb: peMap.get(t)?.pb ?? null,
         roe: peMap.get(t)?.roe ?? null,

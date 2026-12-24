@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import IndexConstituents from '@/components/IndexConstituents';
+import { loadIndexLookup } from '@/lib/indexScanData';
 
 export async function generateMetadata({
   params,
@@ -17,5 +18,5 @@ export default async function SetIndexPage({
 }) {
   const { index } = await params;
   // key → remount on SET50/SET100 switch so filters/sort start fresh (full list visible)
-  return <IndexConstituents key={index} index={index} />;
+  return <IndexConstituents key={index} index={index} lookup={loadIndexLookup()} />;
 }

@@ -3,9 +3,6 @@
 import { useMemo, useState, useEffect } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import type { ScanEntry } from '@/lib/scanData';
-import rsRaw from '@/data/scans/rs_ranking.json';
-import stageRaw from '@/data/scans/stage_all.json';
-import { shownStage, shownStageMap } from '@/lib/stageConfirm';
 import SectorTickerGrid from './SectorTickerGrid';
 import SectorTickerTable from './SectorTickerTable';
 import SectorValuationScatter from './SectorValuationScatter';
@@ -17,6 +14,8 @@ type LivePrice = { price: number; changePercent: number };
 type TickerWithScan = {
   ticker: string;
   scan: ScanEntry | null;
+  rs: number | null;
+  stage: string | null;
   pe: number | null;
   pb: number | null;
   roe: number | null;
@@ -24,15 +23,6 @@ type TickerWithScan = {
 type SubsectorData = { subsector: string; tickers: TickerWithScan[] };
 
 export type SortMode = 'rs_desc' | 'growth_desc' | 'chg_desc' | 'name_asc';
-
-const rsMap = new Map<string, number>(
-  (rsRaw as { Ticker: string; RS_Rating: number }[]).map(r => [r.Ticker, r.RS_Rating])
-);
-const stageAllMap = new Map<string, string>(
-  (stageRaw as { Ticker: string; Stage: string }[]).map(r => [r.Ticker, r.Stage])
-);
-// Stage ยืนยัน (stage_all.json Stage_Confirmed · แบบ D) มาก่อน · ไม่มีฟิลด์ = combined.stage / stage_all ดิบเหมือนเดิม
-const stageAllConfirmed = shownStageMap(stageRaw, { confirmedOnly: true });
 
 export default function SectorViewToggle({ subsectors }: { subsectors: SubsectorData[] }) {
   const router = useRouter();
@@ -109,8 +99,7 @@ export default function SectorViewToggle({ subsectors }: { subsectors: Subsector
     return subsectors.map(sub => {
       // 1. Filter (AND condition)
       const filtered = sub.tickers.filter(t => {
-        const stage = stageAllConfirmed.get(t.ticker) ?? shownStage(t.scan) ?? stageAllMap.get(t.ticker) ?? null;
-        const rs = t.scan?.rs_score ?? rsMap.get(t.ticker) ?? null;
+        const { stage, rs } = t;
 
         if (filterStage2 && !(stage === 'S.Bull' || stage === 'Bull')) {
           return false;
@@ -129,8 +118,8 @@ export default function SectorViewToggle({ subsectors }: { subsectors: Subsector
       // 2. Sort (non-mutating [...arr].sort)
       const sorted = [...filtered].sort((a, b) => {
         if (sortMode === 'rs_desc') {
-          const rsA = a.scan?.rs_score ?? rsMap.get(a.ticker) ?? null;
-          const rsB = b.scan?.rs_score ?? rsMap.get(b.ticker) ?? null;
+          const rsA = a.rs;
+          const rsB = b.rs;
           if (rsA === null && rsB === null) return 0;
           if (rsA === null) return 1;
           if (rsB === null) return -1;
@@ -177,8 +166,8 @@ export default function SectorViewToggle({ subsectors }: { subsectors: Subsector
             mcap: quotes[t.ticker].mcap as number,
             chg: quotes[t.ticker].chg,
             price: quotes[t.ticker].price,
-            rs: t.scan?.rs_score ?? rsMap.get(t.ticker) ?? null,
-            stage: stageAllConfirmed.get(t.ticker) ?? shownStage(t.scan) ?? stageAllMap.get(t.ticker) ?? null,
+            rs: t.rs,
+            stage: t.stage,
           })),
       })),
     [filteredSubsectors, quotes],
