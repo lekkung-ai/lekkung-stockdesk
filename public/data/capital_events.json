@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-25T11:02:05+07:00",
+ "generated_at": "2026-12-25T13:01:53+07:00",
  "as_of": "2026-12-25",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 26,
-   "fetched_now": 0,
+   "headlines": 27,
+   "fetched_now": 1,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 5
  },
  "counts": {
   "board": 6,
@@ -20,7 +20,9 @@
   "ro_result": 2,
   "XR": 2
  },
- "warnings": [],
+ "warnings": [
+  "SOLAR 108615701: dropped - not a rights offering of common shares (หุ้นสามัญ / จำนวนหุ้นที่จัดสรร (หุ้น))"
+ ],
  "events": [
   {
    "id": "BOARD:TSI:108279601",
@@ -1293,6 +1295,13 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202612/1164NWS251220260800027340T.pdf"
+  },
+  "108615701": {
+   "status": "invalid",
+   "kind": "ro_result",
+   "ticker": "SOLAR",
+   "date": "2026-12-25",
+   "reason": "not a rights offering of common shares (หุ้นสามัญ / จำนวนหุ้นที่จัดสรร (หุ้น))"
   }
  }
 }
