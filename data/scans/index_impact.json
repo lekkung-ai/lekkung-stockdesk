@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T18:15:12+07:00",
+ "generated_at": "2026-12-25T18:07:30+07:00",
  "format": 1,
  "source": {
   "stocks": "settrade SET100 composition (+ THAI: settrade profile + yahoo THAI.BK)",
@@ -12,469 +12,253 @@
  "flags": [],
  "warnings": [],
  "impact": {
-  "date": "2026-12-24",
-  "snapshot_at": "2026-12-24T18:15:12+07:00",
+  "date": "2026-12-25",
+  "snapshot_at": "2026-12-25T18:07:30+07:00",
   "formula": "impact_pts = chg × listed_share × set_close ÷ total_set_mcap",
-  "set_close": 1464.37,
-  "set_prev_close": 1453.43,
-  "set_chg_pts": 10.94,
-  "set_chg_pct": 0.7527,
+  "set_close": 1467.69,
+  "set_prev_close": 1464.37,
+  "set_chg_pts": 3.32,
+  "set_chg_pct": 0.2267,
   "set_close_check": {
-   "set_index_csv_close": 1464.37,
+   "set_index_csv_close": 1467.69,
    "match": true
   },
-  "set100_mcap_thb": 15285250504499.88,
-  "total_set_mcap_thb": 18334778832359.25,
+  "set100_mcap_thb": 15411965449338.9,
+  "total_set_mcap_thb": 18472698835169.51,
   "total_set_mcap_source": "settrade_sector_composition_sum",
   "total_set_n_stocks": 700,
   "n_stocks": 100,
   "n_set100": 100,
   "supplemental": [],
-  "net_impact_set100": 10.1204,
+  "net_impact_set100": 3.341,
   "net_impact_supplemental": 0,
-  "residual_pts": 0.8196,
+  "residual_pts": -0.021,
   "residual_note": "residual_pts = ผลของหุ้นนอก SET100 (+ ปัดเศษ)",
   "stocks": [
    {
     "ticker": "DELTA",
     "sector": "ETRON",
-    "close": 183.5,
-    "prev_close": 178.5,
-    "chg": 5,
-    "pct": 2.8011,
-    "impact_pts": 4.9813
+    "close": 190,
+    "prev_close": 183.5,
+    "chg": 6.5,
+    "pct": 3.5422,
+    "impact_pts": 6.4419
    },
    {
-    "ticker": "ADVANC",
-    "sector": "ICT",
-    "close": 342,
-    "prev_close": 339,
-    "chg": 3,
-    "pct": 0.885,
-    "impact_pts": 0.7126
-   },
-   {
-    "ticker": "SCB",
-    "sector": "BANK",
-    "close": 156,
-    "prev_close": 153.5,
-    "chg": 2.5,
-    "pct": 1.6287,
-    "impact_pts": 0.6723
-   },
-   {
-    "ticker": "AOT",
-    "sector": "TRANS",
-    "close": 54,
-    "prev_close": 53.5,
-    "chg": 0.5,
-    "pct": 0.9346,
-    "impact_pts": 0.5705
-   },
-   {
-    "ticker": "KBANK",
-    "sector": "BANK",
-    "close": 251,
-    "prev_close": 248,
-    "chg": 3,
-    "pct": 1.2097,
-    "impact_pts": 0.5677
-   },
-   {
-    "ticker": "KTB",
-    "sector": "BANK",
-    "close": 44.3,
-    "prev_close": 43.9,
-    "chg": 0.4,
-    "pct": 0.9112,
-    "impact_pts": 0.4465
-   },
-   {
-    "ticker": "TRUE",
-    "sector": "ICT",
-    "close": 13.15,
-    "prev_close": 13,
-    "chg": 0.15,
-    "pct": 1.1538,
-    "impact_pts": 0.4139
-   },
-   {
-    "ticker": "GULF",
+    "ticker": "PTT",
     "sector": "ENERG",
-    "close": 59.75,
-    "prev_close": 59.5,
-    "chg": 0.25,
-    "pct": 0.4202,
-    "impact_pts": 0.2983
+    "close": 38.1,
+    "prev_close": 38,
+    "chg": 0.1,
+    "pct": 0.2632,
+    "impact_pts": 0.225
    },
    {
-    "ticker": "CRC",
-    "sector": "COMM",
-    "close": 30,
-    "prev_close": 29.4,
-    "chg": 0.6,
-    "pct": 2.0408,
-    "impact_pts": 0.289
-   },
-   {
-    "ticker": "EA",
-    "sector": "ENERG",
-    "close": 2.66,
-    "prev_close": 2.22,
-    "chg": 0.44,
-    "pct": 19.8198,
-    "impact_pts": 0.261
-   },
-   {
-    "ticker": "OR",
-    "sector": "ENERG",
-    "close": 12.35,
-    "prev_close": 12.1,
-    "chg": 0.25,
-    "pct": 2.0661,
-    "impact_pts": 0.2396
-   },
-   {
-    "ticker": "TOP",
-    "sector": "ENERG",
-    "close": 52.5,
-    "prev_close": 51.25,
-    "chg": 1.25,
-    "pct": 2.439,
-    "impact_pts": 0.223
-   },
-   {
-    "ticker": "CPALL",
-    "sector": "COMM",
-    "close": 51,
-    "prev_close": 50.75,
-    "chg": 0.25,
-    "pct": 0.4926,
-    "impact_pts": 0.1794
-   },
-   {
-    "ticker": "CPN",
-    "sector": "PROP",
-    "close": 65,
-    "prev_close": 64.5,
-    "chg": 0.5,
-    "pct": 0.7752,
-    "impact_pts": 0.1792
-   },
-   {
-    "ticker": "TTB",
-    "sector": "BANK",
-    "close": 2.62,
-    "prev_close": 2.6,
-    "chg": 0.02,
-    "pct": 0.7692,
-    "impact_pts": 0.1559
+    "ticker": "KCE",
+    "sector": "ETRON",
+    "close": 60.75,
+    "prev_close": 59,
+    "chg": 1.75,
+    "pct": 2.9661,
+    "impact_pts": 0.1644
    },
    {
     "ticker": "BBL",
     "sector": "BANK",
-    "close": 187.5,
-    "prev_close": 186.5,
+    "close": 188.5,
+    "prev_close": 187.5,
     "chg": 1,
-    "pct": 0.5362,
-    "impact_pts": 0.1525
+    "pct": 0.5333,
+    "impact_pts": 0.1517
    },
    {
-    "ticker": "THAI",
-    "sector": "TRANS",
-    "close": 4.96,
-    "prev_close": 4.9,
-    "chg": 0.06,
-    "pct": 1.2245,
-    "impact_pts": 0.1356
+    "ticker": "BDMS",
+    "sector": "HELTH",
+    "close": 20.35,
+    "prev_close": 20.25,
+    "chg": 0.1,
+    "pct": 0.4938,
+    "impact_pts": 0.1263
    },
    {
-    "ticker": "AWC",
-    "sector": "PROP",
-    "close": 3.02,
-    "prev_close": 2.98,
-    "chg": 0.04,
-    "pct": 1.3423,
-    "impact_pts": 0.1023
+    "ticker": "TISCO",
+    "sector": "BANK",
+    "close": 126,
+    "prev_close": 125,
+    "chg": 1,
+    "pct": 0.8,
+    "impact_pts": 0.0636
    },
    {
-    "ticker": "COM7",
-    "sector": "COMM",
-    "close": 30.8,
-    "prev_close": 30.3,
-    "chg": 0.5,
-    "pct": 1.6502,
-    "impact_pts": 0.0954
-   },
-   {
-    "ticker": "PLANB",
-    "sector": "MEDIA",
-    "close": 7.36,
-    "prev_close": 7.22,
-    "chg": 0.14,
-    "pct": 1.9391,
-    "impact_pts": 0.0514
-   },
-   {
-    "ticker": "CCET",
+    "ticker": "HANA",
     "sector": "ETRON",
-    "close": 6.16,
-    "prev_close": 6.1,
-    "chg": 0.06,
-    "pct": 0.9836,
-    "impact_pts": 0.0501
-   },
-   {
-    "ticker": "WHA",
-    "sector": "PROP",
-    "close": 4.42,
-    "prev_close": 4.38,
-    "chg": 0.04,
-    "pct": 0.9132,
-    "impact_pts": 0.0478
+    "close": 45.3,
+    "prev_close": 44.7,
+    "chg": 0.6,
+    "pct": 1.3423,
+    "impact_pts": 0.0422
    },
    {
     "ticker": "HMPRO",
     "sector": "COMM",
-    "close": 6.38,
-    "prev_close": 6.34,
+    "close": 6.42,
+    "prev_close": 6.38,
     "chg": 0.04,
-    "pct": 0.6309,
-    "impact_pts": 0.042
-   },
-   {
-    "ticker": "KTC",
-    "sector": "FIN",
-    "close": 36,
-    "prev_close": 35.8,
-    "chg": 0.2,
-    "pct": 0.5587,
-    "impact_pts": 0.0412
-   },
-   {
-    "ticker": "MRDIYT",
-    "sector": "COMM",
-    "close": 9,
-    "prev_close": 8.92,
-    "chg": 0.08,
-    "pct": 0.8969,
-    "impact_pts": 0.0384
-   },
-   {
-    "ticker": "LH",
-    "sector": "PROP",
-    "close": 3.7,
-    "prev_close": 3.66,
-    "chg": 0.04,
-    "pct": 1.0929,
-    "impact_pts": 0.0382
-   },
-   {
-    "ticker": "STA",
-    "sector": "AGRI",
-    "close": 18.55,
-    "prev_close": 18.25,
-    "chg": 0.3,
-    "pct": 1.6438,
-    "impact_pts": 0.0368
+    "pct": 0.627,
+    "impact_pts": 0.0418
    },
    {
     "ticker": "KKP",
     "sector": "BANK",
-    "close": 108,
-    "prev_close": 107.5,
+    "close": 108.5,
+    "prev_close": 108,
     "chg": 0.5,
-    "pct": 0.4651,
-    "impact_pts": 0.0358
+    "pct": 0.463,
+    "impact_pts": 0.0356
    },
    {
-    "ticker": "TU",
-    "sector": "FOOD",
-    "close": 14.3,
-    "prev_close": 14.2,
-    "chg": 0.1,
-    "pct": 0.7042,
-    "impact_pts": 0.034
-   },
-   {
-    "ticker": "CPF",
-    "sector": "FOOD",
-    "close": 19.4,
-    "prev_close": 19.35,
-    "chg": 0.05,
-    "pct": 0.2584,
-    "impact_pts": 0.0329
+    "ticker": "CCET",
+    "sector": "ETRON",
+    "close": 6.2,
+    "prev_close": 6.16,
+    "chg": 0.04,
+    "pct": 0.6494,
+    "impact_pts": 0.0332
    },
    {
     "ticker": "IRPC",
     "sector": "ENERG",
-    "close": 2.1,
-    "prev_close": 2.08,
+    "close": 2.12,
+    "prev_close": 2.1,
     "chg": 0.02,
-    "pct": 0.9615,
-    "impact_pts": 0.0326
+    "pct": 0.9524,
+    "impact_pts": 0.0325
    },
    {
-    "ticker": "BTS",
-    "sector": "TRANS",
-    "close": 1.75,
-    "prev_close": 1.73,
-    "chg": 0.02,
-    "pct": 1.1561,
-    "impact_pts": 0.0257
+    "ticker": "AURA",
+    "sector": "FASHION",
+    "close": 12.3,
+    "prev_close": 12.1,
+    "chg": 0.2,
+    "pct": 1.6529,
+    "impact_pts": 0.0213
    },
    {
-    "ticker": "TFG",
-    "sector": "FOOD",
-    "close": 9.8,
-    "prev_close": 9.76,
-    "chg": 0.04,
-    "pct": 0.4098,
+    "ticker": "TCAP",
+    "sector": "BANK",
+    "close": 81.5,
+    "prev_close": 81.25,
+    "chg": 0.25,
+    "pct": 0.3077,
+    "impact_pts": 0.0208
+   },
+   {
+    "ticker": "LH",
+    "sector": "PROP",
+    "close": 3.72,
+    "prev_close": 3.7,
+    "chg": 0.02,
+    "pct": 0.5405,
     "impact_pts": 0.019
    },
    {
-    "ticker": "BANPU",
+    "ticker": "RATCH",
     "sector": "ENERG",
-    "close": 12.1,
-    "prev_close": 12.05,
+    "close": 34.4,
+    "prev_close": 34.3,
+    "chg": 0.1,
+    "pct": 0.2915,
+    "impact_pts": 0.0173
+   },
+   {
+    "ticker": "MTC",
+    "sector": "FIN",
+    "close": 28.6,
+    "prev_close": 28.5,
+    "chg": 0.1,
+    "pct": 0.3509,
+    "impact_pts": 0.0168
+   },
+   {
+    "ticker": "TIDLOR",
+    "sector": "FIN",
+    "close": 15.8,
+    "prev_close": 15.75,
     "chg": 0.05,
-    "pct": 0.4149,
-    "impact_pts": 0.0162
+    "pct": 0.3175,
+    "impact_pts": 0.0115
    },
    {
-    "ticker": "M",
-    "sector": "FOOD",
-    "close": 20.75,
-    "prev_close": 20.55,
-    "chg": 0.2,
-    "pct": 0.9732,
-    "impact_pts": 0.0147
-   },
-   {
-    "ticker": "SIRI",
-    "sector": "PROP",
-    "close": 1.44,
-    "prev_close": 1.43,
-    "chg": 0.01,
-    "pct": 0.6993,
-    "impact_pts": 0.014
-   },
-   {
-    "ticker": "BCP",
-    "sector": "ENERG",
-    "close": 39.3,
-    "prev_close": 39.2,
-    "chg": 0.1,
-    "pct": 0.2551,
-    "impact_pts": 0.0118
-   },
-   {
-    "ticker": "CENTEL",
-    "sector": "TOURISM",
-    "close": 43.8,
-    "prev_close": 43.7,
-    "chg": 0.1,
-    "pct": 0.2288,
-    "impact_pts": 0.0108
-   },
-   {
-    "ticker": "BCPG",
-    "sector": "ENERG",
-    "close": 6.68,
-    "prev_close": 6.64,
-    "chg": 0.04,
-    "pct": 0.6024,
+    "ticker": "MRDIYT",
+    "sector": "COMM",
+    "close": 9.02,
+    "prev_close": 9,
+    "chg": 0.02,
+    "pct": 0.2222,
     "impact_pts": 0.0096
    },
    {
-    "ticker": "STGT",
-    "sector": "PERSON",
-    "close": 8.68,
-    "prev_close": 8.64,
-    "chg": 0.04,
-    "pct": 0.463,
-    "impact_pts": 0.0092
-   },
-   {
-    "ticker": "MOSHI",
-    "sector": "COMM",
-    "close": 33,
-    "prev_close": 32.7,
-    "chg": 0.3,
-    "pct": 0.9174,
-    "impact_pts": 0.0079
-   },
-   {
-    "ticker": "JMT",
-    "sector": "FIN",
-    "close": 9.24,
-    "prev_close": 9.18,
-    "chg": 0.06,
-    "pct": 0.6536,
-    "impact_pts": 0.007
-   },
-   {
-    "ticker": "BLA",
-    "sector": "INSUR",
-    "close": 20.9,
-    "prev_close": 20.85,
-    "chg": 0.05,
-    "pct": 0.2398,
-    "impact_pts": 0.0068
-   },
-   {
-    "ticker": "WHAUP",
-    "sector": "ENERG",
-    "close": 6.24,
-    "prev_close": 6.22,
-    "chg": 0.02,
-    "pct": 0.3215,
-    "impact_pts": 0.0061
-   },
-   {
-    "ticker": "BAM",
-    "sector": "FIN",
-    "close": 6.36,
-    "prev_close": 6.34,
-    "chg": 0.02,
-    "pct": 0.3155,
-    "impact_pts": 0.0052
-   },
-   {
-    "ticker": "AP",
+    "ticker": "AMATA",
     "sector": "PROP",
-    "close": 8.32,
-    "prev_close": 8.3,
-    "chg": 0.02,
-    "pct": 0.241,
-    "impact_pts": 0.005
+    "close": 24.95,
+    "prev_close": 24.85,
+    "chg": 0.1,
+    "pct": 0.4024,
+    "impact_pts": 0.0091
    },
    {
-    "ticker": "PRM",
+    "ticker": "BA",
     "sector": "TRANS",
-    "close": 8.76,
-    "prev_close": 8.74,
-    "chg": 0.02,
-    "pct": 0.2288,
-    "impact_pts": 0.0035
+    "close": 18.95,
+    "prev_close": 18.9,
+    "chg": 0.05,
+    "pct": 0.2646,
+    "impact_pts": 0.0083
    },
    {
-    "ticker": "PTG",
-    "sector": "ENERG",
-    "close": 6.92,
-    "prev_close": 6.9,
+    "ticker": "DOHOME",
+    "sector": "COMM",
+    "close": 3.2,
+    "prev_close": 3.18,
     "chg": 0.02,
-    "pct": 0.2899,
-    "impact_pts": 0.0027
+    "pct": 0.6289,
+    "impact_pts": 0.0056
    },
    {
     "ticker": "JMART",
     "sector": "ICT",
-    "close": 8.84,
-    "prev_close": 8.82,
-    "chg": 0.02,
-    "pct": 0.2268,
-    "impact_pts": 0.0023
+    "close": 8.88,
+    "prev_close": 8.84,
+    "chg": 0.04,
+    "pct": 0.4525,
+    "impact_pts": 0.0047
+   },
+   {
+    "ticker": "GFPT",
+    "sector": "AGRI",
+    "close": 9.36,
+    "prev_close": 9.32,
+    "chg": 0.04,
+    "pct": 0.4292,
+    "impact_pts": 0.004
+   },
+   {
+    "ticker": "GST",
+    "sector": "ICT",
+    "close": 8.62,
+    "prev_close": 8.58,
+    "chg": 0.04,
+    "pct": 0.4662,
+    "impact_pts": 0.0035
+   },
+   {
+    "ticker": "PR9",
+    "sector": "HELTH",
+    "close": 19.2,
+    "prev_close": 19.15,
+    "chg": 0.05,
+    "pct": 0.2611,
+    "impact_pts": 0.0031
    },
    {
     "ticker": "AAV",
@@ -486,19 +270,10 @@
     "impact_pts": 0
    },
    {
-    "ticker": "BA",
-    "sector": "TRANS",
-    "close": 18.9,
-    "prev_close": 18.9,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
-    "ticker": "BEM",
-    "sector": "TRANS",
-    "close": 6.86,
-    "prev_close": 6.86,
+    "ticker": "AEONTS",
+    "sector": "FIN",
+    "close": 89,
+    "prev_close": 89,
     "chg": 0,
     "pct": 0,
     "impact_pts": 0
@@ -513,46 +288,55 @@
     "impact_pts": 0
    },
    {
-    "ticker": "ERW",
-    "sector": "TOURISM",
-    "close": 3.22,
-    "prev_close": 3.22,
+    "ticker": "CBG",
+    "sector": "FOOD",
+    "close": 65.5,
+    "prev_close": 65.5,
     "chg": 0,
     "pct": 0,
     "impact_pts": 0
    },
    {
-    "ticker": "GLOBAL",
+    "ticker": "CPF",
+    "sector": "FOOD",
+    "close": 19.4,
+    "prev_close": 19.4,
+    "chg": 0,
+    "pct": 0,
+    "impact_pts": 0
+   },
+   {
+    "ticker": "CPN",
+    "sector": "PROP",
+    "close": 65,
+    "prev_close": 65,
+    "chg": 0,
+    "pct": 0,
+    "impact_pts": 0
+   },
+   {
+    "ticker": "ICHI",
+    "sector": "FOOD",
+    "close": 16.05,
+    "prev_close": 16.05,
+    "chg": 0,
+    "pct": 0,
+    "impact_pts": 0
+   },
+   {
+    "ticker": "KBANK",
+    "sector": "BANK",
+    "close": 251,
+    "prev_close": 251,
+    "chg": 0,
+    "pct": 0,
+    "impact_pts": 0
+   },
+   {
+    "ticker": "MEGA",
     "sector": "COMM",
-    "close": 7,
-    "prev_close": 7,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
-    "ticker": "GUNKUL",
-    "sector": "ENERG",
-    "close": 4.28,
-    "prev_close": 4.28,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
-    "ticker": "IVL",
-    "sector": "PETRO",
-    "close": 22.8,
-    "prev_close": 22.8,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
-    "ticker": "PR9",
-    "sector": "HELTH",
-    "close": 19.15,
-    "prev_close": 19.15,
+    "close": 35,
+    "prev_close": 35,
     "chg": 0,
     "pct": 0,
     "impact_pts": 0
@@ -567,15 +351,6 @@
     "impact_pts": 0
    },
    {
-    "ticker": "PTTGC",
-    "sector": "PETRO",
-    "close": 37,
-    "prev_close": 37,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
     "ticker": "QH",
     "sector": "PROP",
     "close": 1.32,
@@ -585,28 +360,19 @@
     "impact_pts": 0
    },
    {
-    "ticker": "RATCH",
-    "sector": "ENERG",
-    "close": 34.3,
-    "prev_close": 34.3,
+    "ticker": "SCB",
+    "sector": "BANK",
+    "close": 156,
+    "prev_close": 156,
     "chg": 0,
     "pct": 0,
     "impact_pts": 0
    },
    {
-    "ticker": "SCC",
-    "sector": "CONMAT",
-    "close": 234,
-    "prev_close": 234,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
-    "ticker": "SCGP",
-    "sector": "PKG",
-    "close": 23.65,
-    "prev_close": 23.65,
+    "ticker": "SIRI",
+    "sector": "PROP",
+    "close": 1.44,
+    "prev_close": 1.44,
     "chg": 0,
     "pct": 0,
     "impact_pts": 0
@@ -621,7 +387,16 @@
     "impact_pts": 0
    },
    {
-    "ticker": "TASCO",
+    "ticker": "TLI",
+    "sector": "INSUR",
+    "close": 9.98,
+    "prev_close": 9.98,
+    "chg": 0,
+    "pct": 0,
+    "impact_pts": 0
+   },
+   {
+    "ticker": "TOA",
     "sector": "CONMAT",
     "close": 15,
     "prev_close": 15,
@@ -630,37 +405,10 @@
     "impact_pts": 0
    },
    {
-    "ticker": "TCAP",
-    "sector": "BANK",
-    "close": 81.25,
-    "prev_close": 81.25,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
-    "ticker": "TIDLOR",
-    "sector": "FIN",
-    "close": 15.75,
-    "prev_close": 15.75,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
-    "ticker": "TISCO",
-    "sector": "BANK",
-    "close": 125,
-    "prev_close": 125,
-    "chg": 0,
-    "pct": 0,
-    "impact_pts": 0
-   },
-   {
-    "ticker": "TLI",
-    "sector": "INSUR",
-    "close": 9.98,
-    "prev_close": 9.98,
+    "ticker": "TU",
+    "sector": "FOOD",
+    "close": 14.3,
+    "prev_close": 14.3,
     "chg": 0,
     "pct": 0,
     "impact_pts": 0
@@ -675,402 +423,654 @@
     "impact_pts": 0
    },
    {
-    "ticker": "GFPT",
-    "sector": "AGRI",
-    "close": 9.32,
-    "prev_close": 9.36,
-    "chg": -0.04,
-    "pct": -0.4273,
-    "impact_pts": -0.004
+    "ticker": "WHA",
+    "sector": "PROP",
+    "close": 4.42,
+    "prev_close": 4.42,
+    "chg": 0,
+    "pct": 0,
+    "impact_pts": 0
    },
    {
-    "ticker": "AEONTS",
+    "ticker": "JMT",
     "sector": "FIN",
-    "close": 89,
-    "prev_close": 89.25,
-    "chg": -0.25,
-    "pct": -0.2801,
-    "impact_pts": -0.005
-   },
-   {
-    "ticker": "DOHOME",
-    "sector": "COMM",
-    "close": 3.18,
-    "prev_close": 3.2,
+    "close": 9.22,
+    "prev_close": 9.24,
     "chg": -0.02,
-    "pct": -0.625,
-    "impact_pts": -0.0056
+    "pct": -0.2164,
+    "impact_pts": -0.0023
    },
    {
-    "ticker": "RCL",
-    "sector": "TRANS",
-    "close": 40.7,
-    "prev_close": 40.8,
-    "chg": -0.1,
-    "pct": -0.2451,
-    "impact_pts": -0.0066
+    "ticker": "MOSHI",
+    "sector": "COMM",
+    "close": 32.8,
+    "prev_close": 33,
+    "chg": -0.2,
+    "pct": -0.6061,
+    "impact_pts": -0.0052
    },
    {
-    "ticker": "CK",
-    "sector": "CONS",
-    "close": 17.4,
-    "prev_close": 17.45,
+    "ticker": "PTG",
+    "sector": "ENERG",
+    "close": 6.88,
+    "prev_close": 6.92,
+    "chg": -0.04,
+    "pct": -0.578,
+    "impact_pts": -0.0053
+   },
+   {
+    "ticker": "STA",
+    "sector": "AGRI",
+    "close": 18.5,
+    "prev_close": 18.55,
     "chg": -0.05,
-    "pct": -0.2865,
-    "impact_pts": -0.0068
+    "pct": -0.2695,
+    "impact_pts": -0.0061
+   },
+   {
+    "ticker": "TASCO",
+    "sector": "CONMAT",
+    "close": 14.95,
+    "prev_close": 15,
+    "chg": -0.05,
+    "pct": -0.3333,
+    "impact_pts": -0.0063
+   },
+   {
+    "ticker": "ERW",
+    "sector": "TOURISM",
+    "close": 3.2,
+    "prev_close": 3.22,
+    "chg": -0.02,
+    "pct": -0.6211,
+    "impact_pts": -0.0078
    },
    {
     "ticker": "CHG",
     "sector": "HELTH",
-    "close": 1.63,
-    "prev_close": 1.64,
+    "close": 1.62,
+    "prev_close": 1.63,
     "chg": -0.01,
-    "pct": -0.6098,
-    "impact_pts": -0.0088
+    "pct": -0.6135,
+    "impact_pts": -0.0087
    },
    {
     "ticker": "BCH",
     "sector": "HELTH",
-    "close": 11.25,
-    "prev_close": 11.3,
+    "close": 11.2,
+    "prev_close": 11.25,
     "chg": -0.05,
-    "pct": -0.4425,
-    "impact_pts": -0.01
+    "pct": -0.4444,
+    "impact_pts": -0.0099
    },
    {
-    "ticker": "STECON",
-    "sector": "CONS",
-    "close": 15.4,
-    "prev_close": 15.5,
-    "chg": -0.1,
-    "pct": -0.6452,
-    "impact_pts": -0.0121
+    "ticker": "M",
+    "sector": "FOOD",
+    "close": 20.6,
+    "prev_close": 20.75,
+    "chg": -0.15,
+    "pct": -0.7229,
+    "impact_pts": -0.011
+   },
+   {
+    "ticker": "EA",
+    "sector": "ENERG",
+    "close": 2.64,
+    "prev_close": 2.66,
+    "chg": -0.02,
+    "pct": -0.7519,
+    "impact_pts": -0.0118
+   },
+   {
+    "ticker": "BTS",
+    "sector": "TRANS",
+    "close": 1.74,
+    "prev_close": 1.75,
+    "chg": -0.01,
+    "pct": -0.5714,
+    "impact_pts": -0.0128
    },
    {
     "ticker": "SAWAD",
     "sector": "FIN",
-    "close": 20.65,
-    "prev_close": 20.75,
+    "close": 20.55,
+    "prev_close": 20.65,
     "chg": -0.1,
-    "pct": -0.4819,
-    "impact_pts": -0.0133
+    "pct": -0.4843,
+    "impact_pts": -0.0132
    },
    {
-    "ticker": "MEGA",
-    "sector": "COMM",
-    "close": 35,
-    "prev_close": 35.2,
-    "chg": -0.2,
-    "pct": -0.5682,
-    "impact_pts": -0.0139
-   },
-   {
-    "ticker": "GST",
-    "sector": "ICT",
-    "close": 8.58,
-    "prev_close": 8.76,
-    "chg": -0.18,
-    "pct": -2.0548,
-    "impact_pts": -0.0158
-   },
-   {
-    "ticker": "TOA",
-    "sector": "CONMAT",
-    "close": 15,
-    "prev_close": 15.1,
+    "ticker": "BLA",
+    "sector": "INSUR",
+    "close": 20.8,
+    "prev_close": 20.9,
     "chg": -0.1,
-    "pct": -0.6623,
-    "impact_pts": -0.016
+    "pct": -0.4785,
+    "impact_pts": -0.0136
+   },
+   {
+    "ticker": "STGT",
+    "sector": "PERSON",
+    "close": 8.62,
+    "prev_close": 8.68,
+    "chg": -0.06,
+    "pct": -0.6912,
+    "impact_pts": -0.0137
+   },
+   {
+    "ticker": "AP",
+    "sector": "PROP",
+    "close": 8.26,
+    "prev_close": 8.32,
+    "chg": -0.06,
+    "pct": -0.7212,
+    "impact_pts": -0.015
+   },
+   {
+    "ticker": "BAM",
+    "sector": "FIN",
+    "close": 6.3,
+    "prev_close": 6.36,
+    "chg": -0.06,
+    "pct": -0.9434,
+    "impact_pts": -0.0154
    },
    {
     "ticker": "SPRC",
     "sector": "ENERG",
-    "close": 12.45,
-    "prev_close": 12.5,
+    "close": 12.4,
+    "prev_close": 12.45,
     "chg": -0.05,
-    "pct": -0.4,
-    "impact_pts": -0.0173
+    "pct": -0.4016,
+    "impact_pts": -0.0172
    },
    {
-    "ticker": "CBG",
-    "sector": "FOOD",
-    "close": 65.5,
-    "prev_close": 65.75,
-    "chg": -0.25,
-    "pct": -0.3802,
-    "impact_pts": -0.02
-   },
-   {
-    "ticker": "BGRIM",
+    "ticker": "BCPG",
     "sector": "ENERG",
-    "close": 19.3,
-    "prev_close": 19.4,
+    "close": 6.6,
+    "prev_close": 6.68,
+    "chg": -0.08,
+    "pct": -1.1976,
+    "impact_pts": -0.019
+   },
+   {
+    "ticker": "COM7",
+    "sector": "COMM",
+    "close": 30.7,
+    "prev_close": 30.8,
     "chg": -0.1,
-    "pct": -0.5155,
-    "impact_pts": -0.0208
+    "pct": -0.3247,
+    "impact_pts": -0.019
    },
    {
-    "ticker": "ICHI",
-    "sector": "FOOD",
-    "close": 16.05,
-    "prev_close": 16.25,
-    "chg": -0.2,
-    "pct": -1.2308,
-    "impact_pts": -0.0208
-   },
-   {
-    "ticker": "AURA",
-    "sector": "FASHION",
-    "close": 12.1,
-    "prev_close": 12.3,
-    "chg": -0.2,
-    "pct": -1.626,
-    "impact_pts": -0.0214
-   },
-   {
-    "ticker": "MINT",
-    "sector": "TOURISM",
-    "close": 23.3,
-    "prev_close": 23.35,
-    "chg": -0.05,
-    "pct": -0.2141,
-    "impact_pts": -0.0226
-   },
-   {
-    "ticker": "AMATA",
-    "sector": "PROP",
-    "close": 24.85,
-    "prev_close": 25.1,
-    "chg": -0.25,
-    "pct": -0.996,
-    "impact_pts": -0.023
-   },
-   {
-    "ticker": "KCE",
-    "sector": "ETRON",
-    "close": 59,
-    "prev_close": 59.25,
-    "chg": -0.25,
-    "pct": -0.4219,
-    "impact_pts": -0.0236
-   },
-   {
-    "ticker": "MTC",
-    "sector": "FIN",
-    "close": 28.5,
-    "prev_close": 28.7,
-    "chg": -0.2,
-    "pct": -0.6969,
-    "impact_pts": -0.0339
-   },
-   {
-    "ticker": "HANA",
-    "sector": "ETRON",
-    "close": 44.7,
-    "prev_close": 45.2,
-    "chg": -0.5,
-    "pct": -1.1062,
-    "impact_pts": -0.0354
-   },
-   {
-    "ticker": "GPSC",
-    "sector": "ENERG",
-    "close": 48.5,
-    "prev_close": 48.7,
-    "chg": -0.2,
-    "pct": -0.4107,
-    "impact_pts": -0.045
-   },
-   {
-    "ticker": "BTG",
-    "sector": "FOOD",
-    "close": 21.4,
-    "prev_close": 21.7,
+    "ticker": "RCL",
+    "sector": "TRANS",
+    "close": 40.4,
+    "prev_close": 40.7,
     "chg": -0.3,
-    "pct": -1.3825,
-    "impact_pts": -0.0464
+    "pct": -0.7371,
+    "impact_pts": -0.0198
    },
    {
-    "ticker": "OSP",
-    "sector": "FOOD",
-    "close": 20.35,
-    "prev_close": 20.6,
-    "chg": -0.25,
-    "pct": -1.2136,
-    "impact_pts": -0.06
+    "ticker": "KTC",
+    "sector": "FIN",
+    "close": 35.9,
+    "prev_close": 36,
+    "chg": -0.1,
+    "pct": -0.2778,
+    "impact_pts": -0.0205
    },
    {
     "ticker": "EGCO",
     "sector": "ENERG",
-    "close": 130.5,
-    "prev_close": 132,
-    "chg": -1.5,
-    "pct": -1.1364,
-    "impact_pts": -0.0631
+    "close": 130,
+    "prev_close": 130.5,
+    "chg": -0.5,
+    "pct": -0.3831,
+    "impact_pts": -0.0209
+   },
+   {
+    "ticker": "PRM",
+    "sector": "TRANS",
+    "close": 8.64,
+    "prev_close": 8.76,
+    "chg": -0.12,
+    "pct": -1.3699,
+    "impact_pts": -0.0212
+   },
+   {
+    "ticker": "MINT",
+    "sector": "TOURISM",
+    "close": 23.25,
+    "prev_close": 23.3,
+    "chg": -0.05,
+    "pct": -0.2146,
+    "impact_pts": -0.0225
+   },
+   {
+    "ticker": "STECON",
+    "sector": "CONS",
+    "close": 15.2,
+    "prev_close": 15.4,
+    "chg": -0.2,
+    "pct": -1.2987,
+    "impact_pts": -0.0241
+   },
+   {
+    "ticker": "BEM",
+    "sector": "TRANS",
+    "close": 6.84,
+    "prev_close": 6.86,
+    "chg": -0.02,
+    "pct": -0.2915,
+    "impact_pts": -0.0243
+   },
+   {
+    "ticker": "WHAUP",
+    "sector": "ENERG",
+    "close": 6.16,
+    "prev_close": 6.24,
+    "chg": -0.08,
+    "pct": -1.2821,
+    "impact_pts": -0.0243
+   },
+   {
+    "ticker": "CK",
+    "sector": "CONS",
+    "close": 17.2,
+    "prev_close": 17.4,
+    "chg": -0.2,
+    "pct": -1.1494,
+    "impact_pts": -0.0269
+   },
+   {
+    "ticker": "PLANB",
+    "sector": "MEDIA",
+    "close": 7.28,
+    "prev_close": 7.36,
+    "chg": -0.08,
+    "pct": -1.087,
+    "impact_pts": -0.0292
+   },
+   {
+    "ticker": "BANPU",
+    "sector": "ENERG",
+    "close": 12,
+    "prev_close": 12.1,
+    "chg": -0.1,
+    "pct": -0.8264,
+    "impact_pts": -0.0322
+   },
+   {
+    "ticker": "CENTEL",
+    "sector": "TOURISM",
+    "close": 43.5,
+    "prev_close": 43.8,
+    "chg": -0.3,
+    "pct": -0.6849,
+    "impact_pts": -0.0322
+   },
+   {
+    "ticker": "GUNKUL",
+    "sector": "ENERG",
+    "close": 4.22,
+    "prev_close": 4.28,
+    "chg": -0.06,
+    "pct": -1.4019,
+    "impact_pts": -0.0423
+   },
+   {
+    "ticker": "TOP",
+    "sector": "ENERG",
+    "close": 52.25,
+    "prev_close": 52.5,
+    "chg": -0.25,
+    "pct": -0.4762,
+    "impact_pts": -0.0444
+   },
+   {
+    "ticker": "GLOBAL",
+    "sector": "COMM",
+    "close": 6.9,
+    "prev_close": 7,
+    "chg": -0.1,
+    "pct": -1.4286,
+    "impact_pts": -0.0445
+   },
+   {
+    "ticker": "BTG",
+    "sector": "FOOD",
+    "close": 21.1,
+    "prev_close": 21.4,
+    "chg": -0.3,
+    "pct": -1.4019,
+    "impact_pts": -0.0461
+   },
+   {
+    "ticker": "AWC",
+    "sector": "PROP",
+    "close": 3,
+    "prev_close": 3.02,
+    "chg": -0.02,
+    "pct": -0.6623,
+    "impact_pts": -0.0509
    },
    {
     "ticker": "BJC",
     "sector": "COMM",
-    "close": 21.25,
-    "prev_close": 21.45,
+    "close": 21.05,
+    "prev_close": 21.25,
     "chg": -0.2,
-    "pct": -0.9324,
-    "impact_pts": -0.064
+    "pct": -0.9412,
+    "impact_pts": -0.0637
    },
    {
-    "ticker": "BDMS",
-    "sector": "HELTH",
-    "close": 20.25,
-    "prev_close": 20.35,
-    "chg": -0.1,
-    "pct": -0.4914,
-    "impact_pts": -0.1269
+    "ticker": "TFG",
+    "sector": "FOOD",
+    "close": 9.66,
+    "prev_close": 9.8,
+    "chg": -0.14,
+    "pct": -1.4286,
+    "impact_pts": -0.0662
    },
    {
-    "ticker": "PTT",
+    "ticker": "SCGP",
+    "sector": "PKG",
+    "close": 23.45,
+    "prev_close": 23.65,
+    "chg": -0.2,
+    "pct": -0.8457,
+    "impact_pts": -0.0682
+   },
+   {
+    "ticker": "BCP",
     "sector": "ENERG",
-    "close": 38,
-    "prev_close": 38.2,
-    "chg": -0.2,
-    "pct": -0.5236,
-    "impact_pts": -0.4524
+    "close": 38.7,
+    "prev_close": 39.3,
+    "chg": -0.6,
+    "pct": -1.5267,
+    "impact_pts": -0.0702
+   },
+   {
+    "ticker": "OSP",
+    "sector": "FOOD",
+    "close": 20.05,
+    "prev_close": 20.35,
+    "chg": -0.3,
+    "pct": -1.4742,
+    "impact_pts": -0.0716
+   },
+   {
+    "ticker": "THAI",
+    "sector": "TRANS",
+    "close": 4.92,
+    "prev_close": 4.96,
+    "chg": -0.04,
+    "pct": -0.8065,
+    "impact_pts": -0.0899
+   },
+   {
+    "ticker": "BGRIM",
+    "sector": "ENERG",
+    "close": 18.85,
+    "prev_close": 19.3,
+    "chg": -0.45,
+    "pct": -2.3316,
+    "impact_pts": -0.0932
+   },
+   {
+    "ticker": "OR",
+    "sector": "ENERG",
+    "close": 12.25,
+    "prev_close": 12.35,
+    "chg": -0.1,
+    "pct": -0.8097,
+    "impact_pts": -0.0953
+   },
+   {
+    "ticker": "SCC",
+    "sector": "CONMAT",
+    "close": 233,
+    "prev_close": 234,
+    "chg": -1,
+    "pct": -0.4273,
+    "impact_pts": -0.0953
+   },
+   {
+    "ticker": "IVL",
+    "sector": "PETRO",
+    "close": 22.5,
+    "prev_close": 22.8,
+    "chg": -0.3,
+    "pct": -1.3158,
+    "impact_pts": -0.1338
+   },
+   {
+    "ticker": "TRUE",
+    "sector": "ICT",
+    "close": 13.1,
+    "prev_close": 13.15,
+    "chg": -0.05,
+    "pct": -0.3802,
+    "impact_pts": -0.1373
+   },
+   {
+    "ticker": "PTTGC",
+    "sector": "PETRO",
+    "close": 36.6,
+    "prev_close": 37,
+    "chg": -0.4,
+    "pct": -1.0811,
+    "impact_pts": -0.1433
+   },
+   {
+    "ticker": "CRC",
+    "sector": "COMM",
+    "close": 29.7,
+    "prev_close": 30,
+    "chg": -0.3,
+    "pct": -1,
+    "impact_pts": -0.1438
+   },
+   {
+    "ticker": "TTB",
+    "sector": "BANK",
+    "close": 2.6,
+    "prev_close": 2.62,
+    "chg": -0.02,
+    "pct": -0.7634,
+    "impact_pts": -0.155
+   },
+   {
+    "ticker": "GPSC",
+    "sector": "ENERG",
+    "close": 47.8,
+    "prev_close": 48.5,
+    "chg": -0.7,
+    "pct": -1.4433,
+    "impact_pts": -0.1568
+   },
+   {
+    "ticker": "CPALL",
+    "sector": "COMM",
+    "close": 50.75,
+    "prev_close": 51,
+    "chg": -0.25,
+    "pct": -0.4902,
+    "impact_pts": -0.1784
+   },
+   {
+    "ticker": "GULF",
+    "sector": "ENERG",
+    "close": 59.5,
+    "prev_close": 59.75,
+    "chg": -0.25,
+    "pct": -0.4184,
+    "impact_pts": -0.2967
+   },
+   {
+    "ticker": "KTB",
+    "sector": "BANK",
+    "close": 44,
+    "prev_close": 44.3,
+    "chg": -0.3,
+    "pct": -0.6772,
+    "impact_pts": -0.3331
+   },
+   {
+    "ticker": "ADVANC",
+    "sector": "ICT",
+    "close": 340,
+    "prev_close": 342,
+    "chg": -2,
+    "pct": -0.5848,
+    "impact_pts": -0.4726
+   },
+   {
+    "ticker": "AOT",
+    "sector": "TRANS",
+    "close": 53.5,
+    "prev_close": 54,
+    "chg": -0.5,
+    "pct": -0.9259,
+    "impact_pts": -0.5675
    }
   ],
   "sectors": [
    {
     "sector": "ETRON",
-    "impact_pts": 4.9724,
+    "impact_pts": 6.6817,
     "n": 4
    },
    {
-    "sector": "BANK",
-    "impact_pts": 2.0306,
-    "n": 8
+    "sector": "HELTH",
+    "impact_pts": 0.1107,
+    "n": 5
    },
    {
-    "sector": "ICT",
-    "impact_pts": 1.1132,
-    "n": 4
-   },
-   {
-    "sector": "TRANS",
-    "impact_pts": 0.7288,
-    "n": 8
-   },
-   {
-    "sector": "COMM",
-    "impact_pts": 0.5685,
-    "n": 10
-   },
-   {
-    "sector": "ENERG",
-    "impact_pts": 0.5021,
-    "n": 18
-   },
-   {
-    "sector": "PROP",
-    "impact_pts": 0.3636,
-    "n": 9
-   },
-   {
-    "sector": "MEDIA",
-    "impact_pts": 0.0514,
-    "n": 2
+    "sector": "FASHION",
+    "impact_pts": 0.0213,
+    "n": 1
    },
    {
     "sector": "AGRI",
-    "impact_pts": 0.0328,
+    "impact_pts": -0.0021,
+    "n": 2
+   },
+   {
+    "sector": "INSUR",
+    "impact_pts": -0.0136,
     "n": 2
    },
    {
     "sector": "PERSON",
-    "impact_pts": 0.0092,
+    "impact_pts": -0.0137,
     "n": 1
-   },
-   {
-    "sector": "INSUR",
-    "impact_pts": 0.0068,
-    "n": 2
    },
    {
     "sector": "FIN",
-    "impact_pts": 0.0012,
+    "impact_pts": -0.0231,
     "n": 7
    },
    {
-    "sector": "PETRO",
-    "impact_pts": 0,
+    "sector": "MEDIA",
+    "impact_pts": -0.0292,
     "n": 2
    },
    {
-    "sector": "PKG",
-    "impact_pts": 0,
-    "n": 1
-   },
-   {
-    "sector": "TOURISM",
-    "impact_pts": -0.0119,
-    "n": 3
-   },
-   {
-    "sector": "CONMAT",
-    "impact_pts": -0.016,
-    "n": 3
+    "sector": "PROP",
+    "impact_pts": -0.0378,
+    "n": 9
    },
    {
     "sector": "CONS",
-    "impact_pts": -0.0189,
+    "impact_pts": -0.0511,
     "n": 2
    },
    {
-    "sector": "FASHION",
-    "impact_pts": -0.0214,
+    "sector": "TOURISM",
+    "impact_pts": -0.0625,
+    "n": 3
+   },
+   {
+    "sector": "PKG",
+    "impact_pts": -0.0682,
     "n": 1
    },
    {
+    "sector": "CONMAT",
+    "impact_pts": -0.1016,
+    "n": 3
+   },
+   {
     "sector": "FOOD",
-    "impact_pts": -0.0465,
+    "impact_pts": -0.1948,
     "n": 8
    },
    {
-    "sector": "HELTH",
-    "impact_pts": -0.1457,
-    "n": 5
+    "sector": "BANK",
+    "impact_pts": -0.2165,
+    "n": 8
+   },
+   {
+    "sector": "PETRO",
+    "impact_pts": -0.2771,
+    "n": 2
+   },
+   {
+    "sector": "COMM",
+    "impact_pts": -0.3976,
+    "n": 10
+   },
+   {
+    "sector": "ICT",
+    "impact_pts": -0.6017,
+    "n": 4
+   },
+   {
+    "sector": "ENERG",
+    "impact_pts": -0.655,
+    "n": 18
+   },
+   {
+    "sector": "TRANS",
+    "impact_pts": -0.7271,
+    "n": 8
    }
   ]
  },
  "investor_type": {
-  "date": "2026-12-24",
-  "snapshot_at": "2026-12-24T18:15:17+07:00",
+  "date": "2026-12-25",
+  "snapshot_at": "2026-12-25T18:07:35+07:00",
   "unit": "million_thb",
   "groups": [
    {
     "type": "institution",
     "label_th": "สถาบัน",
-    "buy": 4309.84,
-    "sell": 3298.22,
-    "net": 1011.61
+    "buy": 4771.87,
+    "sell": 3700.11,
+    "net": 1071.76
    },
    {
     "type": "foreign",
     "label_th": "ต่างประเทศ",
-    "buy": 12659.63,
-    "sell": 11612.61,
-    "net": 1047.02
+    "buy": 7312.1,
+    "sell": 8966.21,
+    "net": -1654.11
    },
    {
     "type": "proprietary",
     "label_th": "บัญชีบล.",
-    "buy": 8239.44,
-    "sell": 7162.62,
-    "net": 1076.82
+    "buy": 6137.06,
+    "sell": 6177.3,
+    "net": -40.24
    },
    {
     "type": "individual",
     "label_th": "รายย่อย",
-    "buy": 8071,
-    "sell": 11206.46,
-    "net": -3135.46
+    "buy": 8647.04,
+    "sell": 8024.45,
+    "net": 622.59
    }
   ]
  }

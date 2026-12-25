@@ -1,8 +1,236 @@
 {
-  "generated_at": "2026-12-25T09:46:24+07:00",
+  "generated_at": "2026-12-25T18:08:31+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "68afdcd3-4ff0-4090-b4d3-5749c3b8ddd2",
+      "title": "Reduce by KSS | AEON THANA SINSAP (THAILAND) PUBLIC COMPANY LIMITED (AEONTS) | Research as of 25 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131786-reduce-kss-aeonts",
+      "tickers": [
+        "AEONTS"
+      ],
+      "symbolId": "2601",
+      "broker": "KSS",
+      "rating": "Reduce",
+      "companyName": "AEON THANA SINSAP (THAILAND) PUBLIC COMPANY LIMITED",
+      "date": "2026-12-25T15:17:30+07:00",
+      "ts": 1798186650000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261225_AEONTS_EP-(E).pdf"
+    },
+    {
+      "uuid": "50a17eae-dd05-43ff-8993-6bdfd573dd87",
+      "title": "BUY by KSS | INDORAMA VENTURES PUBLIC COMPANY LIMITED (IVL) | Research as of 25 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131784-buy-kss-ivl",
+      "tickers": [
+        "IVL"
+      ],
+      "symbolId": "12722",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "INDORAMA VENTURES PUBLIC COMPANY LIMITED",
+      "date": "2026-12-25T15:14:06+07:00",
+      "ts": 1798186446000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261225-IVL_QC-(E).pdf"
+    },
+    {
+      "uuid": "1abb4ad3-4468-4808-b60f-530766fef9e5",
+      "title": "BUY โดย ASL | บริษัท โรงแรมเซ็นทรัลพลาซา จำกัด (มหาชน) (CENTEL) | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131773-buy-asl-centel",
+      "tickers": [
+        "CENTEL"
+      ],
+      "symbolId": "506",
+      "broker": "ASL",
+      "rating": "BUY",
+      "companyName": "บริษัท โรงแรมเซ็นทรัลพลาซา จำกัด (มหาชน)",
+      "date": "2026-12-25T13:25:54+07:00",
+      "ts": 1798179954000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/CENTEL-Initial-25122026.pdf"
+    },
+    {
+      "uuid": "c1336484-5b28-4803-82cd-6c13fadb0466",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131772-lhs-trading-ideas",
+      "tickers": [
+        "ERW",
+        "TU"
+      ],
+      "symbolId": "324,1247",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-25T13:10:56+07:00",
+      "ts": 1798179056000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Trading-Ideas_20261225.pdf"
+    },
+    {
+      "uuid": "f357ae58-f200-4a3d-9a91-97ed5689d71a",
+      "title": "BUY by ASP | CH. KARNCHANG PUBLIC COMPANY LIMITED (CK) | Research as of 25 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131768-buy-asp-ck",
+      "tickers": [
+        "CK"
+      ],
+      "symbolId": "1357",
+      "broker": "ASP",
+      "rating": "BUY",
+      "companyName": "CH. KARNCHANG PUBLIC COMPANY LIMITED",
+      "date": "2026-12-25T13:01:11+07:00",
+      "ts": 1798178471000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Ck20261224.pdf"
+    },
+    {
+      "uuid": "93e1d34e-74b7-4ef7-a129-c80e20df15b6",
+      "title": "Top Pick โดย SBITO | บริษัท เอ็มเค เรสโตรองต์ กรุ๊ป จำกัด (มหาชน) (M) | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131755-top-pick-sbito-m",
+      "tickers": [
+        "M"
+      ],
+      "symbolId": "19017",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัท เอ็มเค เรสโตรองต์ กรุ๊ป จำกัด (มหาชน)",
+      "date": "2026-12-25T11:38:10+07:00",
+      "ts": 1798173490000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-251269--M.pdf"
+    },
+    {
+      "uuid": "7d142566-b422-46a2-97ac-85b7a627fdc7",
+      "title": "Gradual buying โดย PST | ธนาคารกสิกรไทย จำกัด (มหาชน) (KBANK) | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131751-gradual-buying-pst-kbank",
+      "tickers": [
+        "KBANK"
+      ],
+      "symbolId": "41",
+      "broker": "PST",
+      "rating": "Gradual buying",
+      "companyName": "ธนาคารกสิกรไทย จำกัด (มหาชน)",
+      "date": "2026-12-25T11:15:31+07:00",
+      "ts": 1798172131000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/KBANK122526_t.pdf"
+    },
+    {
+      "uuid": "fd5e8d2e-d02b-4669-a773-e3392b59d6ee",
+      "title": "BUY โดย PST | บริษัท ทรู คอร์ปอเรชั่น จำกัด (มหาชน) (TRUE) | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131750-buy-pst-true",
+      "tickers": [
+        "TRUE"
+      ],
+      "symbolId": "115875",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท ทรู คอร์ปอเรชั่น จำกัด (มหาชน)",
+      "date": "2026-12-25T11:14:30+07:00",
+      "ts": 1798172070000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/TRUE122526_t.pdf"
+    },
+    {
+      "uuid": "a4179edf-d245-4474-b206-288b5452875b",
+      "title": "BUY โดย PST | บริษัท โรงพยาบาลบำรุงราษฎร์ จำกัด (มหาชน) (BH) | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131749-buy-pst-bh",
+      "tickers": [
+        "BH"
+      ],
+      "symbolId": "478",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "บริษัท โรงพยาบาลบำรุงราษฎร์ จำกัด (มหาชน)",
+      "date": "2026-12-25T11:14:30+07:00",
+      "ts": 1798172070000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BH122526_t.pdf"
+    },
+    {
+      "uuid": "705953f3-6567-4b64-b434-d92d95c0d236",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131744-trinity-quick-win---moring-stock",
+      "tickers": [
+        "CRC",
+        "NSL"
+      ],
+      "symbolId": "95745,101651",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-25T11:11:49+07:00",
+      "ts": 1798171909000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs25DEC26-crc;nsl.pdf"
+    },
+    {
+      "uuid": "f8d67196-2bb2-43d7-a3de-f60005611b34",
+      "title": "Reduce โดย KSS | บริษัท อิออน ธนสินทรัพย์ (ไทยแลนด์) จำกัด (มหาชน) (AEONTS) | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131738-reduce-kss-aeonts",
+      "tickers": [
+        "AEONTS"
+      ],
+      "symbolId": "2601",
+      "broker": "KSS",
+      "rating": "Reduce",
+      "companyName": "บริษัท อิออน ธนสินทรัพย์ (ไทยแลนด์) จำกัด (มหาชน)",
+      "date": "2026-12-25T10:56:21+07:00",
+      "ts": 1798170981000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261225_AEONTS_EP.pdf"
+    },
+    {
+      "uuid": "2485f09a-523b-4204-9219-c729b4844287",
+      "title": "BUY โดย KSS | บริษัท อินโดรามา เวนเจอร์ส จำกัด (มหาชน) (IVL) | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131730-buy-kss-ivl",
+      "tickers": [
+        "IVL"
+      ],
+      "symbolId": "12722",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท อินโดรามา เวนเจอร์ส จำกัด (มหาชน)",
+      "date": "2026-12-25T10:48:33+07:00",
+      "ts": 1798170513000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261225-IVL_QC.pdf"
+    },
+    {
+      "uuid": "dc362459-abeb-4fc8-b30c-0d9d2908e269",
+      "title": "Outperform (Maintained) โดย KGI | บริษัท จีเอฟพีที จำกัด (มหาชน) (GFPT) | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131725-outperform-maintained-kgi-gfpt",
+      "tickers": [
+        "GFPT"
+      ],
+      "symbolId": "815",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "บริษัท จีเอฟพีที จำกัด (มหาชน)",
+      "date": "2026-12-25T10:45:30+07:00",
+      "ts": 1798170330000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_GFPT_2026_12_25_th.pdf"
+    },
+    {
+      "uuid": "49cd368d-7bf0-41eb-94dd-7c2ad0bbc6a5",
+      "title": "Outperform (Maintained) by KGI | GFPT PUBLIC COMPANY LIMITED (GFPT) | Research as of 25 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131724-outperform-maintained-kgi-gfpt",
+      "tickers": [
+        "GFPT"
+      ],
+      "symbolId": "815",
+      "broker": "KGI",
+      "rating": "Outperform (Maintained)",
+      "companyName": "GFPT PUBLIC COMPANY LIMITED",
+      "date": "2026-12-25T10:45:30+07:00",
+      "ts": 1798170330000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Daily-Story_GFPT_2026_12_25_e_th.pdf"
+    },
+    {
+      "uuid": "61f0993b-32a0-4710-8ae7-d5f9435a26d1",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 25 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131717-trinity-block-trade--moring-stock",
+      "tickers": [
+        "KTC",
+        "TU"
+      ],
+      "symbolId": "3182,1247",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-12-25T09:54:50+07:00",
+      "ts": 1798167290000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-25DEC26;KTC,TU.pdf"
+    },
     {
       "uuid": "f8b8863b-0230-403f-8086-e3701b1bb365",
       "title": "TRINITY | Block Trade  AFTERNOON Stock | บทวิเคราะห์ประจำวันที่ 24 ธันวาคม 2569",

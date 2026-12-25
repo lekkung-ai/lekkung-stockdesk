@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T18:13:37+07:00",
+  "generated_at": "2026-12-25T18:06:28+07:00",
   "series_days": 180,
   "zones": {
     "energy": "พลังงาน",
@@ -35,10 +35,10 @@
       },
       "latest": {
         "date": "2026-12-24",
-        "close": 88.26
+        "close": 88.22
       },
-      "pct_1d": -0.21,
-      "pct_1m": -2.63,
+      "pct_1d": -0.26,
+      "pct_1m": -2.67,
       "series": [
         {
           "date": "2026-04-17",
@@ -758,7 +758,7 @@
         },
         {
           "date": "2026-12-24",
-          "close": 88.26
+          "close": 88.22
         }
       ],
       "last_success_date": "2026-12-24",
@@ -775,16 +775,12 @@
       "tickers": [],
       "ticker_impacts": {},
       "latest": {
-        "date": "2026-12-22",
-        "close": 84.34
+        "date": "2026-12-23",
+        "close": 81.29
       },
-      "pct_1d": 3.27,
-      "pct_1m": 1.11,
+      "pct_1d": -3.62,
+      "pct_1m": 1.4,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 94.41
-        },
         {
           "date": "2026-04-09",
           "close": 97.87
@@ -1500,9 +1496,13 @@
         {
           "date": "2026-12-22",
           "close": 84.34
+        },
+        {
+          "date": "2026-12-23",
+          "close": 81.29
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -1526,16 +1526,12 @@
         "GPSC": "cost"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 3.579
+        "date": "2026-12-23",
+        "close": 3.543
       },
-      "pct_1d": 2.29,
-      "pct_1m": 4.93,
+      "pct_1d": -1.01,
+      "pct_1m": 11.28,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 2.724
-        },
         {
           "date": "2026-04-09",
           "close": 2.67
@@ -2251,9 +2247,13 @@
         {
           "date": "2026-12-22",
           "close": 3.579
+        },
+        {
+          "date": "2026-12-23",
+          "close": 3.543
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -2283,16 +2283,12 @@
         "III": "cost"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 3.429
+        "date": "2026-12-23",
+        "close": 3.2949
       },
-      "pct_1d": 2.92,
-      "pct_1m": -11.32,
+      "pct_1d": -3.91,
+      "pct_1m": -9.64,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 3.8751
-        },
         {
           "date": "2026-04-09",
           "close": 3.9438
@@ -3008,9 +3004,13 @@
         {
           "date": "2026-12-22",
           "close": 3.429
+        },
+        {
+          "date": "2026-12-23",
+          "close": 3.2949
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -3036,16 +3036,12 @@
         "PTG": "margin"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 2.5055
+        "date": "2026-12-23",
+        "close": 2.4803
       },
-      "pct_1d": 1.39,
-      "pct_1m": 1.08,
+      "pct_1d": -1.01,
+      "pct_1m": 3.64,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 3.0059
-        },
         {
           "date": "2026-04-09",
           "close": 3.0007
@@ -3761,9 +3757,13 @@
         {
           "date": "2026-12-22",
           "close": 2.5055
+        },
+        {
+          "date": "2026-12-23",
+          "close": 2.4803
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -3789,16 +3789,12 @@
         "MILL": "revenue"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 1414.0
+        "date": "2026-12-23",
+        "close": 1416.0
       },
-      "pct_1d": 0.0,
-      "pct_1m": 4.59,
+      "pct_1d": 0.14,
+      "pct_1m": 4.73,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 1046.0
-        },
         {
           "date": "2026-04-09",
           "close": 1046.0
@@ -4514,9 +4510,13 @@
         {
           "date": "2026-12-22",
           "close": 1414.0
+        },
+        {
+          "date": "2026-12-23",
+          "close": 1416.0
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -4540,16 +4540,12 @@
         "SVI": "cost"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 5.454
+        "date": "2026-12-23",
+        "close": 5.4715
       },
-      "pct_1d": -0.52,
-      "pct_1m": -0.57,
+      "pct_1d": 0.32,
+      "pct_1m": -2.88,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 5.777
-        },
         {
           "date": "2026-04-09",
           "close": 5.7645
@@ -5265,9 +5261,13 @@
         {
           "date": "2026-12-22",
           "close": 5.454
+        },
+        {
+          "date": "2026-12-23",
+          "close": 5.4715
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -5287,16 +5287,12 @@
         "OSP": "cost"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 2737.75
+        "date": "2026-12-23",
+        "close": 2655.75
       },
-      "pct_1d": -1.44,
-      "pct_1m": -1.86,
+      "pct_1d": -3.0,
+      "pct_1m": -5.88,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 3361.75
-        },
         {
           "date": "2026-04-09",
           "close": 3359.0
@@ -6012,9 +6008,13 @@
         {
           "date": "2026-12-22",
           "close": 2737.75
+        },
+        {
+          "date": "2026-12-23",
+          "close": 2655.75
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -6790,10 +6790,10 @@
       },
       "latest": {
         "date": "2026-12-24",
-        "close": 262.8
+        "close": 260.8
       },
-      "pct_1d": 0.42,
-      "pct_1m": 9.5,
+      "pct_1d": -0.19,
+      "pct_1m": 8.67,
       "series": [
         {
           "date": "2026-01-20",
@@ -7509,11 +7509,11 @@
         },
         {
           "date": "2026-12-23",
-          "close": 261.7
+          "close": 261.3
         },
         {
           "date": "2026-12-24",
-          "close": 262.8
+          "close": 260.8
         }
       ],
       "last_success_date": "2026-12-24",
@@ -7540,13 +7540,13 @@
         "TEGH": "revenue"
       },
       "latest": {
-        "date": "2026-12-23",
-        "close": 20085.0
+        "date": "2026-12-24",
+        "close": 20265.0
       },
-      "pct_1d": 0.25,
+      "pct_1d": 0.9,
       "pct_1m": null,
       "series": [],
-      "last_success_date": "2026-12-23",
+      "last_success_date": "2026-12-24",
       "never_fetched": false,
       "series_empty": true,
       "source": "TradingView scanner",
@@ -7581,10 +7581,10 @@
       },
       "latest": {
         "date": "2026-12-24",
-        "close": 17.67
+        "close": 17.5
       },
-      "pct_1d": 0.0,
-      "pct_1m": 0.06,
+      "pct_1d": -0.96,
+      "pct_1m": -0.91,
       "series": [
         {
           "date": "2026-04-10",
@@ -8304,7 +8304,7 @@
         },
         {
           "date": "2026-12-24",
-          "close": 17.67
+          "close": 17.5
         }
       ],
       "last_success_date": "2026-12-24",
@@ -8331,16 +8331,12 @@
         "GFPT": "cost"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 442.75
+        "date": "2026-12-23",
+        "close": 447.0
       },
-      "pct_1d": -1.34,
-      "pct_1m": 1.9,
+      "pct_1d": 0.96,
+      "pct_1m": 2.94,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 447.25
-        },
         {
           "date": "2026-04-09",
           "close": 444.0
@@ -9056,9 +9052,13 @@
         {
           "date": "2026-12-22",
           "close": 442.75
+        },
+        {
+          "date": "2026-12-23",
+          "close": 447.0
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -9084,16 +9084,12 @@
         "GFPT": "cost"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 1266.5
+        "date": "2026-12-23",
+        "close": 1284.25
       },
-      "pct_1d": -2.14,
-      "pct_1m": 3.75,
+      "pct_1d": 1.4,
+      "pct_1m": 4.52,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 1162.0
-        },
         {
           "date": "2026-04-09",
           "close": 1165.25
@@ -9809,9 +9805,13 @@
         {
           "date": "2026-12-22",
           "close": 1266.5
+        },
+        {
+          "date": "2026-12-23",
+          "close": 1284.25
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -9837,16 +9837,12 @@
         "GFPT": "cost"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 341.4
+        "date": "2026-12-23",
+        "close": 346.6
       },
-      "pct_1d": -2.6,
-      "pct_1m": 0.32,
+      "pct_1d": 1.52,
+      "pct_1m": 0.61,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 314.1
-        },
         {
           "date": "2026-04-09",
           "close": 317.6
@@ -10562,9 +10558,13 @@
         {
           "date": "2026-12-22",
           "close": 341.4
+        },
+        {
+          "date": "2026-12-23",
+          "close": 346.6
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -10588,16 +10588,12 @@
         "TFM": "cost"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 547.5
+        "date": "2026-12-23",
+        "close": 553.25
       },
-      "pct_1d": -1.79,
-      "pct_1m": -7.52,
+      "pct_1d": 1.05,
+      "pct_1m": -7.09,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 580.25
-        },
         {
           "date": "2026-04-09",
           "close": 574.5
@@ -11313,9 +11309,13 @@
         {
           "date": "2026-12-22",
           "close": 547.5
+        },
+        {
+          "date": "2026-12-23",
+          "close": 553.25
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -12086,16 +12086,12 @@
         "BTG": "revenue"
       },
       "latest": {
-        "date": "2026-12-22",
-        "close": 57.925
+        "date": "2026-12-23",
+        "close": 60.1
       },
-      "pct_1d": -2.65,
-      "pct_1m": 1.67,
+      "pct_1d": 3.75,
+      "pct_1m": 4.93,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 104.65
-        },
         {
           "date": "2026-04-09",
           "close": 104.125
@@ -12811,9 +12807,13 @@
         {
           "date": "2026-12-22",
           "close": 57.925
+        },
+        {
+          "date": "2026-12-23",
+          "close": 60.1
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -12836,10 +12836,10 @@
       },
       "latest": {
         "date": "2026-12-24",
-        "close": 293.85
+        "close": 293.15
       },
-      "pct_1d": -0.54,
-      "pct_1m": 11.9,
+      "pct_1d": -0.78,
+      "pct_1m": 11.63,
       "series": [
         {
           "date": "2026-04-10",
@@ -13559,7 +13559,7 @@
         },
         {
           "date": "2026-12-24",
-          "close": 293.85
+          "close": 293.15
         }
       ],
       "last_success_date": "2026-12-24",
@@ -13576,16 +13576,12 @@
       "tickers": [],
       "ticker_impacts": {},
       "latest": {
-        "date": "2026-12-22",
-        "close": 58.47
+        "date": "2026-12-23",
+        "close": 58.49
       },
-      "pct_1d": -1.18,
-      "pct_1m": -2.57,
+      "pct_1d": 0.03,
+      "pct_1m": -1.78,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 67.42
-        },
         {
           "date": "2026-04-09",
           "close": 67.7
@@ -14301,9 +14297,13 @@
         {
           "date": "2026-12-22",
           "close": 58.47
+        },
+        {
+          "date": "2026-12-23",
+          "close": 58.49
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -14317,16 +14317,12 @@
       "tickers": [],
       "ticker_impacts": {},
       "latest": {
-        "date": "2026-12-22",
-        "close": 3607.3
+        "date": "2026-12-23",
+        "close": 3618.6
       },
-      "pct_1d": -0.79,
-      "pct_1m": 2.61,
+      "pct_1d": 0.31,
+      "pct_1m": -0.9,
       "series": [
-        {
-          "date": "2026-04-08",
-          "close": 4777.2
-        },
         {
           "date": "2026-04-09",
           "close": 4818.0
@@ -15042,9 +15038,13 @@
         {
           "date": "2026-12-22",
           "close": 3607.3
+        },
+        {
+          "date": "2026-12-23",
+          "close": 3618.6
         }
       ],
-      "last_success_date": "2026-12-22",
+      "last_success_date": "2026-12-23",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -15072,16 +15072,12 @@
         "AOT": "cost"
       },
       "latest": {
-        "date": "2026-12-24",
-        "close": 33.92
+        "date": "2026-12-25",
+        "close": 34.02
       },
-      "pct_1d": -0.35,
-      "pct_1m": -0.31,
+      "pct_1d": 0.37,
+      "pct_1m": 0.04,
       "series": [
-        {
-          "date": "2026-04-17",
-          "close": 31.89
-        },
         {
           "date": "2026-04-20",
           "close": 31.957
@@ -15796,10 +15792,14 @@
         },
         {
           "date": "2026-12-24",
-          "close": 33.92
+          "close": 33.895
+        },
+        {
+          "date": "2026-12-25",
+          "close": 34.02
         }
       ],
-      "last_success_date": "2026-12-24",
+      "last_success_date": "2026-12-25",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
@@ -15822,10 +15822,10 @@
       },
       "latest": {
         "date": "2026-12-24",
-        "close": 106.277
+        "close": 106.123
       },
-      "pct_1d": -0.07,
-      "pct_1m": 2.49,
+      "pct_1d": -0.22,
+      "pct_1m": 2.34,
       "series": [
         {
           "date": "2026-04-17",
@@ -16545,7 +16545,7 @@
         },
         {
           "date": "2026-12-24",
-          "close": 106.277
+          "close": 106.123
         }
       ],
       "last_success_date": "2026-12-24",
@@ -16581,10 +16581,10 @@
       },
       "latest": {
         "date": "2026-12-24",
-        "close": 5.032
+        "close": 5.028
       },
-      "pct_1d": 0.28,
-      "pct_1m": 2.11,
+      "pct_1d": 0.2,
+      "pct_1m": 2.03,
       "series": [
         {
           "date": "2026-04-08",
@@ -17304,7 +17304,7 @@
         },
         {
           "date": "2026-12-24",
-          "close": 5.032
+          "close": 5.028
         }
       ],
       "last_success_date": "2026-12-24",
@@ -17327,16 +17327,12 @@
         "TTA": "revenue"
       },
       "latest": {
-        "date": "2026-12-23",
-        "close": 14.83
+        "date": "2026-12-24",
+        "close": 14.86
       },
-      "pct_1d": -0.13,
-      "pct_1m": 17.1,
+      "pct_1d": 0.2,
+      "pct_1m": 17.47,
       "series": [
-        {
-          "date": "2026-04-09",
-          "close": 10.3
-        },
         {
           "date": "2026-04-10",
           "close": 10.7
@@ -18052,9 +18048,13 @@
         {
           "date": "2026-12-23",
           "close": 14.83
+        },
+        {
+          "date": "2026-12-24",
+          "close": 14.86
         }
       ],
-      "last_success_date": "2026-12-23",
+      "last_success_date": "2026-12-24",
       "never_fetched": false,
       "series_empty": false,
       "source": "TradingView continuous",
