@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-24T21:01:55+07:00",
- "as_of": "2026-12-24",
+ "generated_at": "2026-12-25T09:02:24+07:00",
+ "as_of": "2026-12-25",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 28,
-   "fetched_now": 0,
+   "headlines": 26,
+   "fetched_now": 1,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 5
  },
  "counts": {
-  "board": 8,
+  "board": 6,
   "listing": 12,
   "XW": 2,
   "ro_result": 2,
@@ -22,79 +22,6 @@
  },
  "warnings": [],
  "events": [
-  {
-   "id": "BOARD:KGEN:108246001",
-   "kind": "board",
-   "ticker": "KGEN",
-   "date": "2026-11-24",
-   "tags": [
-    "W"
-   ],
-   "title": "แจ้งมติคณะกรรมการบริษัทครั้งที่ 8/2569 การเลื่อนวันกำหนดรายชื่อผู้ถือหุ้นที่ได้รับสิทธิซื้อ KGEN-W3 (Record Date) เป็นวันที่ 17 ธันวาคม 2569 (แก้ไข)",
-   "origin": {
-    "source": "set-news",
-    "news_id": "108246001",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108246001&symbol=KGEN"
-   }
-  },
-  {
-   "id": "BOARD:SOLAR:108255101",
-   "kind": "board",
-   "ticker": "SOLAR",
-   "date": "2026-11-24",
-   "tags": [
-    "CB"
-   ],
-   "title": "แจ้งมติแต่งตั้งกรรมการใหม่ ปรับโครงสร้างเป็น Holding Company จัดตั้งบริษัทย่อยเพื่อรับโอนกิจการ (PBT) ออกหุ้นกู้แปลงสภาพ เพิ่มทุนและจัดสรรหุ้นเพิ่มทุน ก่อหนี้และภาระผูกพัน และเรียกประชุม EGM ครั้งที่ 1/2569 (แก้ไข)",
-   "origin": {
-    "source": "set-news",
-    "news_id": "108255101",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108255101&symbol=SOLAR"
-   }
-  },
-  {
-   "id": "LIST:SOLAR:2026-11-25:108241101",
-   "kind": "listing",
-   "ticker": "SOLAR",
-   "announce_date": "2026-11-24",
-   "date": "2026-11-25",
-   "source_type": "PP",
-   "shares": {
-    "old": 1307120744,
-    "new": 130712000,
-    "total": 1437832744,
-    "basis": "actual"
-   },
-   "price": 0.32,
-   "prices": null,
-   "ratio": null,
-   "allottees": [
-    {
-     "name": "นายแสงชัย อภิชาติธนพัฒน์",
-     "shares": 60000000
-    },
-    {
-     "name": "นางสาวพิศมัย วงศ์สามารถ",
-     "shares": 60000000
-    },
-    {
-     "name": "นางสาวเนาวรัตน์ ธรรมรัตน์",
-     "shares": 10712000
-    }
-   ],
-   "subscription": [
-    "2026-11-13",
-    "2026-12-30"
-   ],
-   "par": 1.0,
-   "note": "บุคคลเฉพาะเจาะจงทั้ง 3 รายจองซื้อและชำระค่าหุ้นทั้งจำนวนแล้ว โดยบริษัทได้จดทะเบียนเปลี่ยนแปลงทุนชำระแล้วเมื่อวันที่ 19 พฤศจิกายน 2569",
-   "origin": {
-    "source": "set-news",
-    "news_id": "108241101",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108241101&symbol=SOLAR",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/0831NWS241120260800027210T.pdf"
-   }
-  },
   {
    "id": "BOARD:TSI:108279601",
    "kind": "board",
@@ -648,21 +575,53 @@
    }
   },
   {
+   "id": "LIST:PEER:2026-12-28:108612401",
+   "kind": "listing",
+   "ticker": "PEER",
+   "announce_date": "2026-12-25",
+   "date": "2026-12-28",
+   "source_type": "W",
+   "shares": {
+    "old": 1054926479,
+    "new": 560,
+    "total": 1054927039,
+    "basis": "actual"
+   },
+   "price": 1.3,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 1.0
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-12-17"
+   ],
+   "par": 1.0,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108612401",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108612401&symbol=PEER",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/1164NWS251220260800027340T.pdf"
+   }
+  },
+  {
    "id": "XR:NOBLE:2026-12-29",
    "kind": "XR",
    "ticker": "NOBLE",
    "date": "2026-12-29",
    "record_date": "2026-12-30",
    "subscription": {
-    "begin": null,
-    "end": null
+    "begin": "2027-01-15",
+    "end": "2027-01-22"
    },
    "ratio": {
     "old": 2.29,
     "new": 1.0,
     "text": "2.29 : 1"
    },
-   "price": null,
+   "price": 1.35,
    "rights_for": "หุ้นสามัญ",
    "allot_share": 597997245,
    "shares": {
@@ -1304,6 +1263,36 @@
     "note": null
    },
    "pdf": "https://weblink.set.or.th/dat/news/202612/8000NWS241220260800022440T.pdf"
+  },
+  "108612401": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "PEER",
+   "date": "2026-12-25",
+   "data": {
+    "ticker": "PEER",
+    "date": "2026-12-28",
+    "source_type": "W",
+    "shares": {
+     "old": 1054926479,
+     "new": 560,
+     "total": 1054927039,
+     "basis": "actual"
+    },
+    "price": 1.3,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 1.0
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-12-17"
+    ],
+    "par": 1.0,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/1164NWS251220260800027340T.pdf"
   }
  }
 }
