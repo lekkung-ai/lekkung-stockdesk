@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-25T21:01:52+07:00",
- "as_of": "2026-12-25",
+ "generated_at": "2026-12-26T09:01:59+07:00",
+ "as_of": "2026-12-26",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 27,
+   "headlines": 26,
    "fetched_now": 0,
    "pending": 0
   },
@@ -14,29 +14,14 @@
   "requests": 4
  },
  "counts": {
-  "board": 6,
   "listing": 12,
-  "XW": 2,
+  "board": 5,
   "ro_result": 2,
-  "XR": 2
+  "XR": 2,
+  "XW": 1
  },
  "warnings": [],
  "events": [
-  {
-   "id": "BOARD:TSI:108279601",
-   "kind": "board",
-   "ticker": "TSI",
-   "date": "2026-11-25",
-   "tags": [
-    "CB"
-   ],
-   "title": "แจ้งมติคณะกรรมการบริษัทให้จัดประชุม EGM ครั้งที่ 1/2569 เพื่อพิจารณา การออกและเสนอขายตราสารแปลงสภาพด้อยสิทธิ การแก้ไขข้อบังคับ การเพิ่มทุนจดทะเบียน การแก้ไขหนังสือบริคณห์สนธิ การจัดสรรหุ้นเพิ่มทุน การขอผ่อนผันการทำคำเสนอซื้อหลักทรัพย์  (แก้ไข)",
-   "origin": {
-    "source": "set-news",
-    "news_id": "108279601",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108279601&symbol=TSI"
-   }
-  },
   {
    "id": "LIST:AJA:2026-11-27:108287801",
    "kind": "listing",
@@ -195,34 +180,6 @@
     "news_id": "108446701",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108446701&symbol=TURBO",
     "pdf": "https://weblink.set.or.th/dat/news/202612/1890NWS111220260906181460T.pdf"
-   }
-  },
-  {
-   "id": "XW:KGEN:2026-12-15",
-   "kind": "XW",
-   "ticker": "KGEN",
-   "date": "2026-12-15",
-   "record_date": "2026-12-17",
-   "subscription": {
-    "begin": "2027-01-12",
-    "end": "2027-01-18"
-   },
-   "ratio": {
-    "old": 5.0,
-    "new": 1.0,
-    "text": "5 : 1"
-   },
-   "price": 0.05,
-   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
-   "allot_share": 548316763,
-   "shares": {
-    "old": 2741583815,
-    "new": 548316763,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
    }
   },
   {
@@ -762,134 +719,6 @@
     "note": "บุคคลเฉพาะเจาะจงทั้ง 3 รายจองซื้อและชำระค่าหุ้นทั้งจำนวนแล้ว โดยบริษัทได้จดทะเบียนเปลี่ยนแปลงทุนชำระแล้วเมื่อวันที่ 19 พฤศจิกายน 2569"
    },
    "pdf": "https://weblink.set.or.th/dat/news/202611/0831NWS241120260800027210T.pdf"
-  },
-  "108204001": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "CAZ",
-   "date": "2026-11-20",
-   "data": {
-    "ticker": "CAZ",
-    "date": "2026-11-23",
-    "source_type": "W",
-    "shares": {
-     "old": 309367339,
-     "new": 440000,
-     "total": 309807339,
-     "basis": "actual"
-    },
-    "price": 0.8,
-    "prices": null,
-    "ratio": {
-     "a": 1.0,
-     "b": 1.0
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-11-13"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/8000NWS201120260800048570T.pdf"
-  },
-  "108203901": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "AJA",
-   "date": "2026-11-20",
-   "data": {
-    "ticker": "AJA",
-    "date": "2026-11-23",
-    "source_type": "CB",
-    "shares": {
-     "old": 5743212607,
-     "new": 12626262,
-     "total": 5755838869,
-     "basis": "actual"
-    },
-    "price": 0.099,
-    "prices": null,
-    "ratio": {
-     "a": 1.0,
-     "b": 10101.01
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-11-12"
-    ],
-    "par": 0.1,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS201120260800040200T.pdf"
-  },
-  "108203801": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "KGEN",
-   "date": "2026-11-20",
-   "data": {
-    "ticker": "KGEN",
-    "date": "2026-11-23",
-    "source_type": "PP",
-    "shares": {
-     "old": 2225726175,
-     "new": 200000000,
-     "total": 2425726175,
-     "basis": "actual"
-    },
-    "price": 1.35,
-    "prices": null,
-    "ratio": null,
-    "allottees": [
-     {
-      "name": "บริษัท ระยองไวร์ อินดัสตรีส์ จำกัด (มหาชน)",
-      "shares": 185185185
-     },
-     {
-      "name": "นาย จินดาสร แสงฤทธิ์",
-      "shares": 14814815
-     }
-    ],
-    "subscription": [
-     "2026-11-09",
-     "2026-11-13"
-    ],
-    "par": 0.5,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/8000NWS201120260800031740T.pdf"
-  },
-  "108203701": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "STPI",
-   "date": "2026-11-20",
-   "data": {
-    "ticker": "STPI",
-    "date": "2026-11-23",
-    "source_type": "RO",
-    "shares": {
-     "old": 1812272387,
-     "new": 27374050,
-     "total": 1839646437,
-     "basis": "actual"
-    },
-    "price": 5.55,
-    "prices": null,
-    "ratio": {
-     "a": 11.0,
-     "b": 1.0
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-10-29",
-     "2026-11-04"
-    ],
-    "par": 0.25,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/0566NWS201120260800018880T.pdf"
   },
   "108306601": {
    "status": "ok",
