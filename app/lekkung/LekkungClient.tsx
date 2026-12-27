@@ -33,6 +33,7 @@ import { markersFromSetupStarts } from '@/lib/scanMarkers';
 import { pctFromFirstDay, displayedPrice, compareFirstDayPct } from '@/lib/firstDay';
 import FirstDayCell, { FIRST_DAY_TIP, buildFirstDayMap } from '@/components/FirstDayCell';
 import { quarterShort, fyShort } from '@/lib/growthPeriod';
+import { adtvText, ema10Diff, lowLiquidity, mcapText, npGood, npPeriodTitle, npText, revGood, revText, roeGood, roeText } from '@/lib/lekkungColumns';
 import rawIncomplete from '@/data/scans/lekkung_incomplete.json';
 import React from 'react';
 
@@ -170,7 +171,7 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
         <tbody>
           {displayRows.map((s, i) => {
             const isActive = activeTicker === s.Ticker;
-            const isLowLiquidity = (s.ADTV_MB || 0) < 5;
+            const isLowLiquidity = lowLiquidity(s), ema = ema10Diff(s);
             return (
               <React.Fragment key={s.Ticker}>
               <tr
@@ -208,21 +209,21 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
                 </Td>
                 <Td right mono>{formatPE(s.PE_Ratio)}</Td>
                 <Td right mono>
-                  <span className={(s.ROE ?? 0) > 0.15 ? 'text-[#1D9E75]' : 'text-white'}>
-                    {s.ROE ? (s.ROE * 100).toFixed(1) + '%' : '-'}
+                  <span className={roeGood(s) ? 'text-[#1D9E75]' : 'text-white'}>
+                    {roeText(s)}
                   </span>
                 </Td>
                 <Td right mono className="hidden min-[1201px]:table-cell">
-                  <span className={(s.Revenue_Growth_YoY ?? 0) > 20 ? 'text-[#1D9E75]' : 'text-white'}>
-                    {s.Revenue_Growth_YoY?.toFixed(1) || '-'}%
+                  <span className={revGood(s) ? 'text-[#1D9E75]' : 'text-white'}>
+                    {revText(s)}
                   </span>
                   {fyShort(s.Rev_Growth_Period_End) && <span className="text-white/35 text-[10.5px] ml-1" title="งวดงบที่ใช้คำนวณ">· {fyShort(s.Rev_Growth_Period_End)}</span>}
                 </Td>
                 <Td right mono className="hidden min-[1201px]:table-cell">
-                  <span className={(s.NetProfit_Growth_QoQY ?? 0) > 20 ? 'text-[#1D9E75]' : 'text-white'}>
-                    {s.NetProfit_Growth_QoQY != null ? s.NetProfit_Growth_QoQY.toFixed(1) + '%' : '-'}
+                  <span className={npGood(s) ? 'text-[#1D9E75]' : 'text-white'}>
+                    {npText(s)}
                   </span>
-                  {quarterShort(s.Growth_Quarter_End) && <span className="text-white/35 text-[10.5px] ml-1" title={`ไตรมาสที่ใช้คำนวณ (เทียบไตรมาสเดียวกันปีก่อน)${s.growth_source ? ' · แหล่ง ' + s.growth_source : ''}`}>· {quarterShort(s.Growth_Quarter_End)}</span>}
+                  {quarterShort(s.Growth_Quarter_End) && <span className="text-white/35 text-[10.5px] ml-1" title={npPeriodTitle(s)}>· {quarterShort(s.Growth_Quarter_End)}</span>}
                 </Td>
                 <Td right mono>
                   <div className="flex flex-col items-end leading-tight text-label">
@@ -231,25 +232,21 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
                   </div>
                 </Td>
                 <Td right mono>
-                  {(s.EMA_10 != null && s.Close != null) ? (
+                  {ema ? (
                     <div className="flex flex-col items-end leading-tight text-label">
-                      <span className={s.Close >= s.EMA_10 ? 'text-[#1D9E75]' : 'text-[#3B9EFF]'}>
-                        {(s.Close - s.EMA_10 >= 0 ? '+' : '') + (s.Close - s.EMA_10).toFixed(2)}
-                      </span>
-                      <span className={s.Close >= s.EMA_10 ? 'text-[#1D9E75]' : 'text-[#3B9EFF]'}>
-                        {(((s.Close - s.EMA_10) / s.EMA_10) * 100 >= 0 ? '+' : '') + (((s.Close - s.EMA_10) / s.EMA_10) * 100).toFixed(1) + '%'}
-                      </span>
+                      <span className={ema.up ? 'text-[#1D9E75]' : 'text-[#3B9EFF]'}>{ema.bahtText}</span>
+                      <span className={ema.up ? 'text-[#1D9E75]' : 'text-[#3B9EFF]'}>{ema.pctText}</span>
                     </div>
                   ) : <span className="text-white/30">—</span>}
                 </Td>
                 <Td right mono className="hidden min-[1201px]:table-cell">
                   <span className="text-white/70">
-                    {s.Market_Cap ? (s.Market_Cap / 1e6).toLocaleString(undefined, { maximumFractionDigits: 0 }) : '-'}
+                    {mcapText(s)}
                   </span>
                 </Td>
                 <Td right mono className="hidden min-[1201px]:table-cell">
                   <span className={isLowLiquidity ? 'text-amber-400 font-semibold' : 'text-white/70'} title={isLowLiquidity ? 'สภาพคล่องต่ำกว่า 5 ลบ./วัน' : undefined}>
-                    {s.ADTV_MB?.toFixed(0) || '-'} {isLowLiquidity && '⚠️'}
+                    {adtvText(s)} {isLowLiquidity && '⚠️'}
                   </span>
                 </Td>
               </tr>

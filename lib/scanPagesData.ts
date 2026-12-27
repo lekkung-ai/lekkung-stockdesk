@@ -9,6 +9,11 @@ import { readOverview } from '@/lib/overviewData';
 import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
 import { isObj, num, reportCardsFromRaw, rowsOf, str } from '@/lib/quantScannerInputs';
 import { readByLight } from '@/lib/reportCardLight';
+import type { LkData } from '@/lib/lekkungColumns';
+import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
+import { daysInScan } from '@/lib/scanDays';
+import { tickerToSector } from '@/lib/sectorData';
+import type { LekkungEntry } from '@/lib/strategyData/lekkung';
 import { buildDesk } from '@/lib/scanDesk';
 import { buildPages, type PageId, type ScanPageData } from '@/lib/scanPages';
 import type { ScanHistoryData } from '@/lib/scanHistory';
@@ -25,6 +30,18 @@ function newFromDiff(d: unknown, scanDate: string | null): Set<string> | null {
 function firstPrices(file: unknown): Map<string, number> {
   if (!isObj(file) || !Array.isArray(file.tickers)) return new Map();
   return new Map([...buildFirstDayMap(file as unknown as ScanHistoryData)].flatMap(([t, f]) => (f ? [[t, f.price] as const] : [])));
+}
+
+/** แถวของตาราง Lekkung Growth ใน /scan-desk */
+function lekkungTable(lekkung: unknown, history: unknown, incomplete: unknown, diff: unknown): LkData {
+  const first = isObj(history) && Array.isArray(history.tickers) ? buildFirstDayMap(history as unknown as ScanHistoryData) : new Map();
+  const rows = (rowsOf(lekkung) as unknown as LekkungEntry[]).filter(r => str(r.Ticker));
+  return {
+    rows: Object.fromEntries(rows.map(r => [r.Ticker, { ...r, days: daysInScan('lekkung', r.Ticker), first: first.get(r.Ticker) ?? null, sector: tickerToSector[r.Ticker]?.sector ?? null }])),
+    generatedAt: getScanGeneratedAt('lekkung'),
+    incomplete: rowsOf(incomplete).flatMap(r => { const Ticker = str(r.Ticker); return Ticker ? [{ Ticker, Reason: str(r.Reason) ?? '' }] : []; }),
+    dropped: isObj(diff) && Array.isArray(diff.droppedTickers) ? diff.droppedTickers.length : 0,
+  };
 }
 
 export function loadScanPage(page: PageId): ScanPageData {
@@ -101,6 +118,7 @@ export function loadScanPage(page: PageId): ScanPageData {
     light: ov.light, overviewAsOf: ov.asOf, generatedAt, scanDate,
     tradeDate: tvDesk?.tradeDate ?? null, dates: tvDesk?.dates ?? [],
     set: set[0] != null && set[1] != null ? [set[0], set[1]] : null,
+    ...(page === 'desk' ? { lk: lekkungTable(lekkung, lekkungHist, readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json'))) } : {}),
   };
 }
 

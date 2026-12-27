@@ -4,7 +4,7 @@ import type { QsTab } from './quantScanner';
 import { DEFAULT_MIN_ADTV_MB, inMinAdtv, parseAdtv } from './liquidity';
 import { formulaFamilies, type PageId, type ScanStock } from './scanPages';
 import { ALL_STAGES, parseStages } from './scannerQuery';
-import { DEFAULT_SORT, hasFirstDay, isDefaultSort, naturalDir, SORT_KEYS, type SortDir, type SortKey } from './scanSort';
+import { canSort, defaultSort, isDefaultSort, naturalDir, SORT_KEYS, type SortDir, type SortKey } from './scanSort';
 import { hasEntry, isPlanKey, planState } from './strategyPage';
 
 export type StateKey = QsTab | 'all';
@@ -30,7 +30,12 @@ export interface ScanView {
   ticker: string | null;
   sort: SortKey;
   dir: SortDir;
+  /** สูตร Lekkung Growth: เฉพาะเข้าใหม่ / หลุดวันนี้ / ย้อนหลัง · hist = หุ้นที่เปิดย้อนหลัง */
+  lk: LkMode | null;
+  hist: string | null;
 }
+const LK_MODES = ['new', 'dropped', 'history'] as const;
+export type LkMode = (typeof LK_MODES)[number];
 
 type Saved = ReadonlySet<string>;
 
@@ -49,7 +54,7 @@ export const hasPick = (r: Pick<ScanStock, 'keys'>, sel: string) => (sel === ANY
 export const stateOf = (r: Pick<ScanStock, 'chips'>, sel: string): QsTab => planState(sel === ANY ? r.chips : r.chips.filter(c => c.key === sel));
 
 export function listOf(rows: ScanStock[], v: ScanView, saved: Saved): ScanStock[] {
-  return poolOf(rows, v, saved).filter(r => hasPick(r, v.sel) && (v.state === 'all' || stateOf(r, v.sel) === v.state));
+  return poolOf(rows, v, saved).filter(r => hasPick(r, v.sel) && (v.state === 'all' || stateOf(r, v.sel) === v.state) && (v.lk !== 'new' || r.fresh.includes('lekkung')));
 }
 
 export const pickCount = (pool: ScanStock[], sel: string) => pool.filter(r => hasPick(r, sel)).length;
@@ -60,8 +65,16 @@ export const toggleStage = (v: ScanView, s: string): ScanView => {
   if (!stages.delete(s)) stages.add(s);
   return { ...v, stages };
 };
-/** เรียงด้วยค่าที่ปุ่มที่เลือกไม่มี → กลับค่าเริ่มต้น */
-export const fitSort = (v: ScanView, rows: ScanStock[]): ScanView => (v.sort === 'first' && !hasFirstDay(rows, v.sel) ? { ...v, ...DEFAULT_SORT } : v);
+/** ค่าที่ปุ่มที่เลือกไม่มี (การเรียง / โหมดของ Lekkung Growth) → กลับค่าเริ่มต้น */
+export const fitSort = (v: ScanView, rows: ScanStock[]): ScanView => {
+  const out = canSort(v.sort, rows, v.sel) ? v : { ...v, ...defaultSort(v.sel) };
+  return out.sel === 'lekkung' || (!out.lk && !out.hist) ? out : { ...out, lk: null, hist: null };
+};
+/** กดปุ่มเลือก: ถ้ากำลังเรียงแบบค่าเริ่มต้น → ใช้ค่าเริ่มต้นของปุ่มใหม่ */
+export const repick = (v: ScanView, key: string, rows: ScanStock[]): ScanView => {
+  const next = { ...choose(v, key), lk: null, hist: null };
+  return fitSort(isDefaultSort(v) ? { ...next, ...defaultSort(next.sel) } : next, rows);
+};
 /** มีสถานะให้เลือกไหม: กลยุทธ์ที่ยังไม่มีจุดเข้า (SEPA / Kell / CAN SLIM) ไม่มี */
 export const hasStates = (page: PageId, sel: string) => page === 'scanner' && (!isPlanKey(sel) || hasEntry(sel));
 
@@ -80,7 +93,8 @@ export function viewFromUrl(page: PageId, sp: Params, rows: ScanStock[], keys: s
   const stage = sp.get('stage'), sub = sp.get('sub'), ticker = sp.get('ticker')?.toUpperCase() ?? null;
   const sortKey = SORT_KEYS.find(k => k === sp.get('sort')), dir = sp.get('dir');
   const v: ScanView = fitSort({
-    ...(sortKey ? { sort: sortKey, dir: dir === 'asc' || dir === 'desc' ? dir : naturalDir(sortKey) } : DEFAULT_SORT),
+    ...(sortKey ? { sort: sortKey, dir: dir === 'asc' || dir === 'desc' ? dir : naturalDir(sortKey) } : defaultSort(sel)),
+    lk: LK_MODES.find(m => m === sp.get('lk')) ?? null, hist: sp.get('h')?.toUpperCase() ?? null,
     sel, state: hasStates(page, sel) ? STATE_KEYS.find(t => t === sp.get('tab')) ?? 'all' : 'all',
     view: (['table', 'wall'] as const).find(x => x === sp.get('view')) ?? 'desk',
     need: [...new Set(list('need').map(k => k.toLowerCase()))].filter(k => allKeys.includes(k)), mine: list('filter').includes('saved'),
@@ -105,6 +119,8 @@ export function viewToQuery(page: PageId, v: ScanView): string {
   if (v.stages.size) q.set('stage', ALL_STAGES.filter(s => v.stages.has(s)).join(','));
   if (v.subsector) q.set('sub', v.subsector);
   if (!isDefaultSort(v)) { q.set('sort', v.sort); if (v.dir !== naturalDir(v.sort)) q.set('dir', v.dir); }
+  if (v.lk) q.set('lk', v.lk);
+  if (v.lk === 'history' && v.hist) q.set('h', v.hist);
   if (v.ticker) q.set('ticker', v.ticker);
   return q.toString().replace(/%2C/g, ',');
 }

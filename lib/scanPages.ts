@@ -5,6 +5,7 @@
 import type { SeenBySource, SeenInfo } from './firstSeen';
 import { whyOf, type Cond, type WhyRaw } from './formulaWhy';
 import type { OvLight } from './overviewData';
+import type { LkData } from './lekkungColumns';
 import { breakoutChip, QS_MIN_PRICE, type QsInputs } from './quantScanner';
 import { num, RC_KEY, rowsOf, str, type QsReportCard, type RcKey } from './quantScannerInputs';
 import type { LightTable } from './reportCardLight';
@@ -88,6 +89,8 @@ export interface ScanPageData {
   tradeDate: string | null;
   dates: string[];
   set: [number, number] | null;
+  /** ตาราง Lekkung Growth (เฉพาะ /scan-desk) */
+  lk?: LkData;
 }
 
 // ── 9 สูตรของโต๊ะคัดหุ้น ──

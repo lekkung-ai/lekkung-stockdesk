@@ -2,7 +2,7 @@
 
 // ปุ่ม "เรียง: … ▾" ของรายชื่อ · แผงตัวเลือกกางในเนื้อหา (ไม่ลอย จึงไม่โดนกล่องรายชื่อตัด)
 import type { PageId } from '@/lib/scanPages';
-import { isDefaultSort, sortLabel, type Sort, type SortKey } from '@/lib/scanSort';
+import { isServerOrder, sortLabel, type Sort, type SortKey } from '@/lib/scanSort';
 
 export interface SortProps { page: PageId; sort: Sort; options: SortKey[]; open: boolean; onToggle: () => void; onSort: (k: SortKey) => void }
 
@@ -12,7 +12,7 @@ export function SortButton({ page, sort, open, onToggle, className = '' }: Omit<
   return (
     <button type="button" aria-expanded={open} onClick={onToggle} data-testid="qs-sort" data-pop-btn="sort"
       className={`-my-[11px] inline-flex min-h-11 min-w-11 items-center justify-end whitespace-nowrap text-label text-[#6fb1f5] hover:underline ${className}`}>
-      เรียง: {sortLabel(page, sort.sort)}{!isDefaultSort(sort) && ` ${arrow(sort)}`} ▾
+      เรียง: {sortLabel(page, sort.sort)}{!isServerOrder(sort) && ` ${arrow(sort)}`} ▾
     </button>
   );
 }

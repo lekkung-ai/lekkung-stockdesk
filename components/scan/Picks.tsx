@@ -44,7 +44,10 @@ export function PickRow({ items, fixed, pool, sel, menuName, open, onToggle, onP
     const measure = () => {
       const w = [...r.children].map(c => (c as HTMLElement).offsetWidth), menuW = w.pop()!;
       const at = items.findIndex(i => i.key === sel);
-      setFit(fitCount(w, el.clientWidth, n => (at >= n ? w[at] + ARROW : menuW), GAP));
+      const menu = (n: number) => (at >= n ? w[at] + ARROW : menuW);
+      const n = fitCount(w, el.clientWidth, menu, GAP);
+      // มือถือ + เลือก Lekkung Growth จากเมนู → เหลือ "ทั้งหมด" ปุ่มเดียว ไม่ให้ล้นจอ (สูตรอื่นคงเดิม)
+      setFit(sel === 'lekkung' && n === 2 && w[0] + w[1] + 2 * GAP + menu(2) > el.clientWidth ? 1 : n);
     };
     measure();
     const watch = new ResizeObserver(measure);
@@ -86,7 +89,7 @@ export function About({ data, pool, v }: { data: ScanPageData; pool: ScanStock[]
     <p className="text-label leading-[18px] text-meta" data-testid="qs-about">
       {v.sel === MULTI ? <>ติดตั้งแต่ 2 สูตร (eFin กับ Lekkung Growth นับเป็น 1) · {freshText}</>
         : !p ? <>{scanner ? 'ผ่านอย่างน้อย 1 กลยุทธ์' : 'ติดอย่างน้อย 1 สูตร'} · {freshText} · เลือก{scanner ? 'กลยุทธ์' : 'สูตร'}เพื่อดูผลย้อนหลัง</>
-          : <>{d(p.about)}{PAGE_HREF[p.key] && <> · <Link href={PAGE_HREF[p.key]} className={`${LINK} -my-3 inline-block py-3`} data-testid="qs-full-table">ดูตารางเต็ม →</Link></>} · {freshText} · {p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}</>}
+          : <>{d(p.about)}{PAGE_HREF[p.key] && <> · <Link href={PAGE_HREF[p.key]} className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-full-table">ดูตารางเต็ม →</Link></>} · {p.key === 'lekkung' && data.lk ? null : <>{freshText} · </>}{p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}</>}
     </p>
   );
 }

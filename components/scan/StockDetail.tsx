@@ -5,6 +5,8 @@ import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { Cond } from '@/lib/formulaWhy';
 import { pctFromFirstDay, shortThaiDate } from '@/lib/firstDay';
+import { fyShort, quarterShort } from '@/lib/growthPeriod';
+import { mcapText, npText, revText, roeText, type LkRow } from '@/lib/lekkungColumns';
 import { currentRound, pickSeen, type SeenInfo } from '@/lib/firstSeen';
 import { lightKeyOf } from '@/lib/reportCardLight';
 import { fmt, signed } from '@/lib/scanDesk';
@@ -136,7 +138,7 @@ function SeenItem({ label, info, price, main }: { label: string; info: SeenInfo 
 }
 
 const mb = (v: number) => `${fmt(v, 1)} ลบ.`;
-function Facts({ s, day, warned, high, adj }: { s: ScanStock; day: string | null; warned: boolean; high: number | null; adj: boolean }) {
+function Facts({ s, day, warned, high, adj, lk }: { s: ScanStock; day: string | null; warned: boolean; high: number | null; adj: boolean; lk?: LkRow }) {
   const all: [string, ReactNode | null][] = [
     ['บริษัท', s.name || null],
     ['Subsector', s.subsector],
@@ -148,6 +150,10 @@ function Facts({ s, day, warned, high, adj }: { s: ScanStock; day: string | null
     ['P/E', s.pe != null ? fmt(s.pe, 1) : null],
     [`ห่างจากสูงสุด 52 สัปดาห์${adj ? ' (ปรับปันผล)' : ''}`, s.price != null && high ? signed((s.price / high - 1) * 100, 1) : null],
     ['เทียบ SET ใน 3 เดือน', s.vsSet != null ? signed(s.vsSet, 1) : null],
+    ['ROE', lk?.ROE != null ? roeText(lk) : null],
+    [`รายได้โต${fyShort(lk?.Rev_Growth_Period_End) ? ` (${fyShort(lk?.Rev_Growth_Period_End)})` : ''}`, lk?.Revenue_Growth_YoY != null ? revText(lk) : null],
+    [`กำไรโต${quarterShort(lk?.Growth_Quarter_End) ? ` (${quarterShort(lk?.Growth_Quarter_End)})` : ''}`, lk?.NetProfit_Growth_QoQY != null ? npText(lk) : null],
+    ['Market Cap', lk?.Market_Cap ? `${mcapText(lk)} ลบ.` : null],
   ];
   return (
     <dl className="grid gap-x-9 md:grid-cols-2" data-testid="qs-facts">
@@ -237,7 +243,7 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
             </>
           )}
         </Fold>
-        <Fold id="facts" title="ตัวเลขอื่น" sub={s.rs != null ? `RS ${s.rs}` : ''} open={folds.facts} onToggle={onFold}>{() => <Facts s={s} day={data.tradeDate ? formatShortThaiDate(data.tradeDate) : null} warned={!!warn} high={high52} adj={adj} />}</Fold>
+        <Fold id="facts" title="ตัวเลขอื่น" sub={s.rs != null ? `RS ${s.rs}` : ''} open={folds.facts} onToggle={onFold}>{() => <Facts s={s} day={data.tradeDate ? formatShortThaiDate(data.tradeDate) : null} warned={!!warn} high={high52} adj={adj} lk={sel === 'lekkung' ? data.lk?.rows[s.ticker] : undefined} />}</Fold>
         {s.cross.length > 0 && (
           <div className="flex min-h-11 items-center border-t border-white/[0.08] text-body" data-testid="qs-cross">
             {s.crossListed
