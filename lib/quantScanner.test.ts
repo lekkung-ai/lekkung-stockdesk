@@ -4,7 +4,7 @@ import {
 } from './quantScanner';
 
 describe('chip colours', () => {
-  it('SEPA 🎯 พร้อมยิง (VCP หดตัว ≥2T, ถึง pivot 0–5%) = เหลือง', () => {
+  it('SEPA 🎯 ใกล้ pivot (VCP หดตัว ≥2T, ถึง pivot 0–5%) = เหลือง', () => {
     const c = sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 4.9, VCP_Pivot: 11 });
     expect(c.color).toBe('yellow');
     expect(c.entry).toBe(11);
@@ -33,10 +33,10 @@ describe('chip colours', () => {
     expect(cutNote(none)).toBe('ไม่มี pivot · ยังไม่มีคัท');
     const below = sepaChip({ Ticker: 'A', VCP_Pivot: 19.69, VCP_ToPivot: 3.8, VCP_Stop: 18.3 });
     expect(below.status).toBe('รอฐาน');
-    expect(nextStepText(below)).toBe('รอทะลุ pivot 19.69');
+    expect(nextStepText(below)).toBe('จุดเข้าตามตำรา 19.69 · ผลย้อนหลังยังไม่ดี');
     const readyBelow = sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 2, VCP_Pivot: 150, VCP_Stop: 139.5 });
     expect(readyBelow.color).toBe('yellow');                        // ป้ายสีไม่เปลี่ยน
-    expect(nextStepText(readyBelow)).toBe('รอทะลุ pivot 150');
+    expect(nextStepText(readyBelow)).toBe('จุดเข้าตามตำรา 150 · ผลย้อนหลังยังไม่ดี');
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 0, VCP_Pivot: 11 }))).toBe('ใกล้ pivot');
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_ToPivot: -3, VCP_Pivot: 11 }))).toBe('เลยจุดเข้า · อย่าไล่');
   });

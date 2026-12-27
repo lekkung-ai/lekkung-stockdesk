@@ -31,7 +31,7 @@ export default function SepaTab({ sp, market }: { sp: SepaSection | null; market
       <TabHead title="SEPA Trend Template" date={sp.date} ts={sp.generated_at} compared={sp.compared_to} href={sp.page} />
       <Verdict text={sepaHeadline(ranked)} />
       <CountLine parts={[
-        { label: 'ผ่าน', value: ranked.length }, { label: 'พร้อมยิง', value: ready.length },
+        { label: 'ผ่าน', value: ranked.length }, { label: 'ใกล้ pivot', value: ready.length },
         { label: 'เข้าใหม่', value: nNew }, { label: 'หลุด', value: nDrop },
       ]} />
       {market?.condition && (
@@ -49,7 +49,7 @@ export default function SepaTab({ sp, market }: { sp: SepaSection | null; market
           note={drops.length > 0 && drops.map(d => <div key={d.ticker}>{d.ticker}: {d.days_before_drop === 1 ? 'อยู่รอบนี้แค่วันเดียว' : <>อยู่มา <N>{d.days_before_drop}</N> วัน</>}</div>)} />
       </div>
 
-      <h3 className={s.sectionH}>พรุ่งนี้ดูตัวไหน<small>🎯 พร้อมยิง เรียงจากใกล้ Pivot ที่สุด</small></h3>
+      <h3 className={s.sectionH}>พรุ่งนี้ดูตัวไหน<small>🎯 ใกล้ pivot เรียงจากใกล้ Pivot ที่สุด</small></h3>
       <WatchGrid testid="sepa-watch" empty={ready.length === 0}>
         {ready.map(x => {
           const r = x.row;
@@ -72,7 +72,7 @@ export default function SepaTab({ sp, market }: { sp: SepaSection | null; market
 
       <FullListLink href={sp.page} n={ranked.length} label="หน้า SEPA Trend Template" />
       <Fold title="วิธีอ่าน · เกณฑ์">
-        <p><b>พร้อมยิง:</b> VCP หดตัวเป็นขั้น ≥ 2 ครั้ง และราคาต่ำกว่า Pivot 0–5% (เกณฑ์เดียวกับหน้า /sepa) · เรียงระยะถึง Pivot ใกล้ → ไกล</p>
+        <p><b>ใกล้ pivot:</b> VCP หดตัวเป็นขั้น ≥ 2 ครั้ง และราคาต่ำกว่า Pivot 0–5% (เกณฑ์เดียวกับหน้า /sepa) · เรียงระยะถึง Pivot ใกล้ → ไกล</p>
         <p><b>Score:</b> สูตรเดียวกับหน้า /sepa (RS 50% · งบ 20% · ใกล้ High 30%) · <b>เข้าใหม่ (NEW) / หลุด:</b> ตามหน้า /sepa</p>
       </Fold>
     </section>

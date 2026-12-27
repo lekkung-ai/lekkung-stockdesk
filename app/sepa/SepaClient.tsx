@@ -124,17 +124,17 @@ const SCORES = new Map(sepaData.map(s => [s.Ticker, sepaCompositeScore(s)]));
 const FUND_PASS_COUNT = sepaData.filter(s => s.Fundamental_Pass === true).length;
 
 // ชั้น Shortlist (lib/sepaTier) — ผูกกับ ?tier= · ค่าเริ่มต้น all ไม่ใส่ใน URL · เกณฑ์อยู่ใน lib/sepaTier
-const TIER_LABELS: Record<TierFilter, string> = { all: 'ทั้งหมด', ready: '🎯 พร้อมยิง', watch: '👀 เฝ้าดู' };
+const TIER_LABELS: Record<TierFilter, string> = { all: 'ทั้งหมด', ready: '🎯 ใกล้ pivot', watch: '👀 เฝ้าดู' };
 const TIER_TITLES: Record<TierFilter, string> = {
   all: 'ไม่กรองตามชั้น',
   ready: `VCP กำลังหดตัว · หดตัว ≥ ${READY_MIN_T} ครั้ง · ราคาต่ำกว่า pivot 0–${READY_MAX_TO_PIVOT}%`,
-  watch: `ยังไม่พร้อมยิง แต่ RS ≥ ${WATCH_MIN_RS} และห่าง 52W High ไม่เกิน ${WATCH_MAX_FROM_HIGH}%`,
+  watch: `ไม่เข้าชั้น 🎯 แต่ RS ≥ ${WATCH_MIN_RS} และห่าง 52W High ไม่เกิน ${WATCH_MAX_FROM_HIGH}%`,
 };
 const vcp = (s: SepaEntry) => s as SepaEntry & SepaTierFields;
 const TIERS = new Map(sepaData.map(s => [s.Ticker, tierOf(vcp(s))]));
 
 function TierBadge({ tier }: { tier: Tier | undefined }) {
-  if (tier === 'ready') return <span title={`พร้อมยิง — ${TIER_TITLES.ready}`} className="ml-1.5 text-[11px] align-middle">🎯</span>;
+  if (tier === 'ready') return <span title={`ใกล้ pivot — ${TIER_TITLES.ready}`} className="ml-1.5 text-[11px] align-middle">🎯</span>;
   if (tier === 'watch') return <span title={`เฝ้าดู — ${TIER_TITLES.watch}`} className="ml-1.5 text-[11px] align-middle">👀</span>;
   return null;
 }

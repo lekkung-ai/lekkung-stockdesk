@@ -54,7 +54,7 @@ const fromChip = (key: PlanKey, c: QsChip, o: Partial<PlanChip> = {}): PlanChip 
 
 function vcpPlan(r: QsSepaIn): PlanChip {
   const c = sepaChip(r), d = c.toEntryPct;
-  const status = isReady(r) ? '🎯 พร้อมยิง' : d == null ? 'ยังไม่มีระยะถึง pivot' : d < 0 ? 'ราคาอยู่เหนือ pivot แล้ว' : 'ยังห่าง pivot';
+  const status = isReady(r) ? '🎯 ใกล้ pivot' : d == null ? 'ยังไม่มีระยะถึง pivot' : d < 0 ? 'ราคาอยู่เหนือ pivot แล้ว' : 'ยังห่าง pivot';
   return fromChip('vcp', c, { status, short: status, cutNote: cutNote(c), note: vcpTooltip(r) });
 }
 

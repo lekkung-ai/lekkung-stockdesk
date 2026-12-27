@@ -304,7 +304,7 @@ export function sepaHeadline(ranked: RankedSepa<SepaRow>[]): string {
   const withPivot = (xs: RankedSepa<SepaRow>[]) =>
     xs.map(x => ({ x, p: toNum(x.row.VCP_ToPivot) })).filter((o): o is { x: RankedSepa<SepaRow>; p: number } => o.p != null && o.p >= 0)
       .sort((a, b) => a.p - b.p);
-  const parts: string[] = [ready.length ? `พร้อมยิง ${ready.length} ตัว` : 'ยังไม่มีตัวพร้อมยิง'];
+  const parts: string[] = [ready.length ? `ใกล้ pivot ${ready.length} ตัว` : 'ยังไม่มีตัวใกล้ pivot'];
   const near = withPivot(ready)[0] ?? withPivot(ranked)[0];
   if (near) parts.push(near.p < 0.05 ? `${near.x.row.Ticker} อยู่ที่ Pivot พอดี` : `${near.x.row.Ticker} ห่าง Pivot แค่ ${pct1(near.p)}`);
   const top = ranked[0];
@@ -325,7 +325,7 @@ export function sepaWatch(x: RankedSepa<SepaRow>): string[] {
   }
   else if (toPivot != null && toPivot < 0) out.push(`ผ่าน Pivot ไปแล้ว ${pct1(toPivot)} — ไม่ไล่ รอฐานใหม่`);
   else if (vcpFootprint(x.row) == null) out.push('ยังไม่มีฐาน — เฝ้าดู');
-  else if (toPivot != null) out.push(`ห่าง Pivot ${price2(pivot)} อีก ${pct1(toPivot)} — ยังไม่เข้าเกณฑ์พร้อมยิง`);
+  else if (toPivot != null) out.push(`ห่าง Pivot ${price2(pivot)} อีก ${pct1(toPivot)} — ยังไม่เข้าเกณฑ์ 🎯`);
   if (x.fromHigh != null && x.fromHigh >= -NEAR_HIGH_PCT) out.push('ชิด High รอบปี');
   return out.slice(0, 2);
 }
@@ -355,7 +355,7 @@ export function growthWatchlist(rows: GrowthRow[]): { row: GrowthRow; reasons: G
   return out;
 }
 
-/** SEPA: เฉพาะพร้อมยิงของมุมมองที่ส่งเข้ามา (rankSepa แล้ว) เรียงระยะถึง Pivot ใกล้ → ไกล (ผ่าน Pivot แล้ว/ไม่มี Pivot ท้ายสุด) */
+/** SEPA: เฉพาะใกล้ pivotของมุมมองที่ส่งเข้ามา (rankSepa แล้ว) เรียงระยะถึง Pivot ใกล้ → ไกล (ผ่าน Pivot แล้ว/ไม่มี Pivot ท้ายสุด) */
 export function sepaReadyList(ranked: RankedSepa<SepaRow>[]): RankedSepa<SepaRow>[] {
   return ranked.filter(x => x.tier === 'ready').sort((a, b) => comparePivot(a.row.VCP_ToPivot, b.row.VCP_ToPivot) || a.rank - b.rank);
 }

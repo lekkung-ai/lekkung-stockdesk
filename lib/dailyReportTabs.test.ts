@@ -72,14 +72,14 @@ describe('SEPA sentences (rule-based)', () => {
   it('headline: ready count · nearest pivot among ready · rank 1 with score', () => {
     const ranked = rankSepa([readyRow('AAA', 3.2, 99), readyRow('BBB', 1.5, 80), row('CCC', {})], 0);
     const h = sepaHeadline(ranked);
-    expect(h.startsWith('พร้อมยิง 2 ตัว · BBB ห่าง Pivot แค่ 1.5% · อันดับ 1 ')).toBe(true);
+    expect(h.startsWith('ใกล้ pivot 2 ตัว · BBB ห่าง Pivot แค่ 1.5% · อันดับ 1 ')).toBe(true);
     expect(h).toContain(`Score ${Math.round(ranked[0].score)}`);
     expect(h).toContain(`อันดับ 1 ${ranked[0].row.Ticker}`);
   });
 
   it('headline when nothing is ready / empty view', () => {
     const ranked = rankSepa([row('CCC', {})], 0);
-    expect(sepaHeadline(ranked).startsWith('ยังไม่มีตัวพร้อมยิง · อันดับ 1 CCC')).toBe(true);
+    expect(sepaHeadline(ranked).startsWith('ยังไม่มีตัวใกล้ pivot · อันดับ 1 CCC')).toBe(true);
     expect(sepaHeadline([])).toBe('วันนี้ไม่มีหุ้นผ่าน SEPA ในมุมมองนี้');
   });
 
@@ -124,7 +124,7 @@ describe('tomorrow watchlist rules', () => {
     const rows = [
       raw('P', 90, '-5%', 10), raw('Q', 90, '-5%', 10), raw('R', 90, '-5%', 10), raw('S', 90, '-5%', 10),
     ].map((r, i) => ({ ...r, status: 'stay', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: [4, 1, -2, 2][i] }) as unknown as SepaRow);
-    rows[3] = { ...rows[3], VCP_Contracting: false } as SepaRow; // S ไม่พร้อมยิง
+    rows[3] = { ...rows[3], VCP_Contracting: false } as SepaRow; // S ไม่ใกล้ pivot
     const ranked = rankSepa(rows, 0);
     expect(sepaReadyList(ranked).map(x => x.row.Ticker)).toEqual(['Q', 'P']); // R ติดลบไม่ใช่ ready (ต้อง 0–5%)
     expect(sepaReadyList([])).toEqual([]);

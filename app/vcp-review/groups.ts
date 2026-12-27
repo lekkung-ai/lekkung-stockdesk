@@ -74,7 +74,7 @@ interface GroupSpec {
 
 const SPECS: GroupSpec[] = [
   {
-    id: 'G1', name: 'Textbook พร้อมยิง',
+    id: 'G1', name: 'Textbook ใกล้ pivot',
     question: 'กราฟเป็น VCP จริงไหม · จำนวนครั้งที่หดตัว (T) ตรงกับที่ตาเห็นไหม',
     picks: [[r => tightBase(r) && lt(r.VolRatio, 1.0), 5]],
   },

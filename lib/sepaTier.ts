@@ -1,4 +1,4 @@
-// Pure logic for the /sepa shortlist tiers (🎯 พร้อมยิง / 👀 เฝ้าดู), the VCP columns and the
+// Pure logic for the /sepa shortlist tiers (🎯 ใกล้ pivot / 👀 เฝ้าดู), the VCP columns and the
 // market-stage strip. No React, no JSON import — the page passes rows / breadth.json in.
 
 /** ready: VCP contraction count at least this. */

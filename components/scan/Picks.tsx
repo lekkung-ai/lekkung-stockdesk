@@ -8,6 +8,7 @@ import { rcView } from '@/lib/scanRc';
 import { hasPick, isNewFor, MULTI, pickCount, type ScanView } from '@/lib/scannerView';
 import { useDated } from './day';
 import { MENU_PANEL, Pop } from './parts';
+import VcpStudyNote from './VcpStudyNote';
 
 export const rcText = (rc: PickInfo['rc']) => (rc ? `วัดช่วง ${fmtRcRange(rc.from, rc.to) ?? '—'} จาก ${rc.n.toLocaleString('en-US')} ครั้ง${isSmallN(rc.n) ? ' (ตัวอย่างน้อย)' : ''}${rc.kind === 'event' ? ` · ${RS7_MEASURE_NOTE}` : ''}` : 'ยังไม่มีผลย้อนหลัง');
 
@@ -82,7 +83,7 @@ export function About({ data, pool, v }: { data: ScanPageData; pool: ScanStock[]
     <p className="text-label leading-[18px] text-meta" data-testid="qs-about">
       {v.sel === MULTI ? <>ติดตั้งแต่ 2 สูตร (eFin กับ Lekkung Growth นับเป็น 1) · {freshText}</>
         : !p ? <>{scanner ? 'ผ่านอย่างน้อย 1 กลยุทธ์' : 'ติดอย่างน้อย 1 สูตร'} · {freshText} · เลือก{scanner ? 'กลยุทธ์' : 'สูตร'}เพื่อดูผลย้อนหลัง</>
-          : <>{d(p.about)} · {freshText} · <RcText p={p} light={light} /></>}
+          : <>{d(p.about)} · {freshText} · {p.key === 'vcp' ? <VcpStudyNote /> : <RcText p={p} light={light} />}</>}
     </p>
   );
 }
@@ -99,7 +100,7 @@ export function Sources({ data, pool, v }: { data: ScanPageData; pool: ScanStock
             {low > 0 && <> − ซื้อขายเฉลี่ยไม่ถึง {v.minAdtv} ลบ. <b data-lost>{low}</b></>}
             {p.excluded > 0 && <> − ราคาต่ำกว่า 2 บาทหรือกองทุน <b data-lost>{p.excluded}</b></>}
             {other > 0 && <> − ตัวกรองอื่นที่เลือก <b data-lost>{other}</b></>}
-            {' '}= แสดง <b className="text-white/85">{shown}</b> · ผล 10 วัน: {rcText(p.rc)}
+            {' '}= แสดง <b className="text-white/85">{shown}</b> · {p.key === 'vcp' ? <VcpStudyNote /> : <>ผล 10 วัน: {rcText(p.rc)}</>}
           </li>
         );
       })}

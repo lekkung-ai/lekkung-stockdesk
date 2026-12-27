@@ -59,8 +59,8 @@ const fin = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
 
 // ── ป้ายต่อกลยุทธ์ ─────────────────────────────────────────────────────────
 
-/** SEPA: อยู่ใน sepa.json = ผ่าน · ชั้น 🎯 พร้อมยิงของหน้า SEPA (lib/sepaTier) = เหลือง · อื่น = เทา
- *  สถานะ: 🎯 พร้อมยิง · ไม่มี pivot = "ยังไม่มีฐาน" · อื่น = "รอฐาน" · คัท = VCP_Stop จากไฟล์ (เว็บไม่คิดเอง) */
+/** SEPA: อยู่ใน sepa.json = ผ่าน · ชั้น 🎯 ใกล้ pivotของหน้า SEPA (lib/sepaTier) = เหลือง · อื่น = เทา
+ *  สถานะ: 🎯 ใกล้ pivot · ไม่มี pivot = "ยังไม่มีฐาน" · อื่น = "รอฐาน" · คัท = VCP_Stop จากไฟล์ (เว็บไม่คิดเอง) */
 export function sepaChip(r: QsSepaIn): QsChip {
   const ready = tierOf(r) === 'ready';
   const p = toNum(r.VCP_Pivot);
@@ -68,7 +68,7 @@ export function sepaChip(r: QsSepaIn): QsChip {
   const s = toNum(r.VCP_Stop);
   return {
     key: 'sepa', color: ready ? 'yellow' : 'gray',
-    status: ready ? '🎯 พร้อมยิง' : pivot == null ? SEPA_NO_BASE : 'รอฐาน',
+    status: ready ? '🎯 ใกล้ pivot' : pivot == null ? SEPA_NO_BASE : 'รอฐาน',
     entry: pivot, entryField: 'VCP_Pivot', toEntryPct: toNum(r.VCP_ToPivot),
     stop: s != null && s > 0 ? s : null,
   };
@@ -153,9 +153,9 @@ export function applyExperimental<T extends Pick<QsChip, 'color' | 'status'>>(ch
 export function nextStepText(c: QsChip): string {
   const passed = c.toEntryPct != null && c.toEntryPct < 0;
   if (c.key === 'sepa') {
-    // ไม่มี pivot → ยังไม่มีฐาน · ราคาปิดสแกนต่ำกว่า pivot (VCP_ToPivot > 0) → รอทะลุ · ถึง / เลย pivot → สถานะเดิมของหน้า SEPA
+    // ไม่มี pivot → ยังไม่มีฐาน · ราคาปิดสแกนต่ำกว่า pivot (VCP_ToPivot > 0) → บอกจุดเข้าตามตำรา + ผลย้อนหลัง (lib/vcpStudy) · ถึง / เลย pivot → สถานะเดิมของหน้า SEPA
     if (c.entry == null) return SEPA_NO_BASE;
-    if (c.toEntryPct != null && c.toEntryPct > 0) return `รอทะลุ pivot ${fmtPx(c.entry)}`;
+    if (c.toEntryPct != null && c.toEntryPct > 0) return `จุดเข้าตามตำรา ${fmtPx(c.entry)} · ผลย้อนหลังยังไม่ดี`;
     if (c.color === 'yellow') return 'ใกล้ pivot';
     return passed ? 'เลยจุดเข้า · อย่าไล่' : 'รอฐาน';
   }
