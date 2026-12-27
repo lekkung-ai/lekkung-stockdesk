@@ -12,7 +12,7 @@ vi.mock('@/lib/useLivePrices', () => ({ useLivePrices: () => ({ priceMap: {}, ch
 
 const stock = (ticker: string, o: Partial<ScanStock> = {}): ScanStock => ({
   ticker, name: '', price: 10, chg: 1, stage: 'Bull', stageDays: 1, pending: null, rs: 80, adtv: 9, pe: null, high52: null, valueMb: null, subsector: null, vsSet: null, efinDays: null,
-  keys: ['sepa', 'kell'], fresh: [], cross: [], crossListed: false, chips: [], why: {}, seen: {}, chart: 'none', closes: [], ema50: [], ...o,
+  keys: ['sepa', 'kell'], fresh: [], cross: [], crossListed: false, chips: [], why: {}, seen: {}, chart: 'none', first: {}, closes: [], ema50: [], ...o,
 });
 const data = (o: Partial<ScanPageData> = {}): ScanPageData => ({
   page: 'scanner', rows: [stock('AAA'), stock('BBB', { keys: ['sepa'], adtv: 1 })], picks: [], labels: { sepa: 'SEPA', kell: 'Kell' }, elsewhere: ['ZZZ'], light: null, overviewAsOf: null,

@@ -26,7 +26,7 @@ vi.mock('./StockDetail', () => ({ default: ({ s }: { s: { ticker: string } }) =>
 const chip = (color: PlanChip['color']): PlanChip => ({ key: 'rs7', color, status: 'x', short: 'x', entry: 10, toEntryPct: 2, stop: null, cutNote: null, next: '', note: null });
 const stock = (ticker: string, color: PlanChip['color']): ScanStock => ({
   ticker, name: '', price: 10, chg: 1, stage: 'Bull', stageDays: 1, pending: null, rs: 80, adtv: 9, pe: null, high52: null, valueMb: null, subsector: null, vsSet: null, efinDays: null,
-  keys: ['rs7'], fresh: [], cross: [], crossListed: false, chips: [chip(color)], why: {}, seen: {}, chart: 'none', closes: [], ema50: [],
+  keys: ['rs7'], fresh: [], cross: [], crossListed: false, chips: [chip(color)], why: {}, seen: {}, chart: 'none', first: {}, closes: [], ema50: [],
 });
 const data: ScanPageData = {
   page: 'scanner', rows: [stock('NEAR', 'yellow'), stock('W1', 'gray'), stock('W2', 'gray'), stock('W3', 'gray')], picks: [], labels: { rs7: 'RS-7' }, elsewhere: [], light: null, overviewAsOf: null,

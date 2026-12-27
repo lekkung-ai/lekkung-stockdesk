@@ -5,26 +5,36 @@ import type { ReactNode } from 'react';
 import { fmt, signed } from '@/lib/scanDesk';
 import type { ScanPageData, ScanStock } from '@/lib/scanPages';
 import { isNewFor } from '@/lib/scannerView';
+import { firstPctOf, hasFirstDay, type Sort, type SortKey } from '@/lib/scanSort';
 import { selFirst } from '@/lib/scanNotes';
 import { CARD, FormulaTag, New, PlanTag, priceCls, StageBadge, Trend, upDown, type LivePrice } from './parts';
 
-interface Props { data: ScanPageData; list: ScanStock[]; sel: string; saved: ReadonlySet<string>; live: (r: ScanStock) => LivePrice; second: (r: ScanStock) => ReactNode; onOpen: (ticker: string) => void }
+interface Props { data: ScanPageData; list: ScanStock[]; sel: string; saved: ReadonlySet<string>; live: (r: ScanStock) => LivePrice; second: (r: ScanStock) => ReactNode; onOpen: (ticker: string) => void; sort: Sort; onSort: (k: SortKey) => void }
 
 const TH = 'sticky top-0 z-10 bg-[#1a1f2c] px-2.5 py-2.5 text-label font-semibold text-white/75 shadow-[0_1px_0_rgba(255,255,255,0.1)] first:rounded-tl-xl last:rounded-tr-xl';
 
-export default function TableView({ data, list, sel, saved, live, second, onOpen }: Props) {
-  const scanner = data.page === 'scanner';
+export default function TableView({ data, list, sel, saved, live, second, onOpen, sort, onSort }: Props) {
+  const scanner = data.page === 'scanner', first = hasFirstDay(data.rows, sel);
+  /** หัวคอลัมน์ที่กดเรียงได้ */
+  const th = (k: SortKey, content: ReactNode, cls = '', title?: string) => (
+    <th className={`${TH} ${cls}`} title={title} aria-sort={sort.sort === k ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+      <button type="button" onClick={() => onSort(k)} data-sort={k} className={`-my-2.5 inline-flex min-h-11 min-w-11 items-center gap-1 hover:text-white ${cls.includes('text-right') ? 'justify-end' : ''}`}>
+        {content}{sort.sort === k && <span aria-hidden="true">{sort.dir === 'asc' ? '↑' : '↓'}</span>}
+      </button>
+    </th>
+  );
   return (
     <div className={CARD} data-testid="qs-table">
       <table className="w-full border-separate border-spacing-0 text-left">
         <thead>
           <tr>
-            <th className={TH}>หุ้น <span className="font-normal text-meta">{list.length} ตัว</span></th>
-            <th className={`${TH} text-right`}>ราคา</th>
-            <th className={`${TH} text-right`}>RS</th>
-            <th className={`${TH} text-right max-md:hidden`} title="มูลค่าซื้อขายเฉลี่ยต่อวัน (ล้านบาท)">ADTV (ลบ.)</th>
+            {th('name', <>หุ้น <span className="font-normal text-meta">{list.length} ตัว</span></>)}
+            {th('chg', 'ราคา', 'text-right', 'เรียงตาม % วันนี้')}
+            {th('rs', 'RS', 'text-right')}
+            {th('adtv', 'ADTV (ลบ.)', 'text-right max-md:hidden', 'มูลค่าซื้อขายเฉลี่ยต่อวัน (ล้านบาท)')}
+            {first && th('first', 'จากวันแรก', 'text-right')}
             <th className={`${TH} max-md:hidden`}>{scanner ? 'กลยุทธ์ที่ผ่าน' : 'สูตรที่ติด'}</th>
-            <th className={`${TH} max-md:hidden`}>{scanner ? 'จุดเข้า / สถานะ' : 'จำนวนสูตร'}</th>
+            {th('count', scanner ? 'จุดเข้า / สถานะ' : 'จำนวนสูตร', 'max-md:hidden', scanner ? 'ลำดับเริ่มต้น' : undefined)}
             <th className={`${TH} max-xl:hidden`}>แนวโน้ม 3 เดือน</th>
           </tr>
         </thead>
@@ -43,6 +53,7 @@ export default function TableView({ data, list, sel, saved, live, second, onOpen
                 <td className={`${td} text-right`} title={l.title}><div className={`text-body ${priceCls(l)}`}>{fmt(l.price)}</div><div className={`text-label ${upDown(l.chg)}`}>{signed(l.chg)}</div></td>
                 <td className={`${td} text-right text-body`}>{r.rs ?? '—'}</td>
                 <td className={`${td} text-right text-body text-meta max-md:hidden`}>{fmt(r.adtv, 1)}</td>
+                {first && (() => { const p = firstPctOf(r, sel, l.price); return <td className={`${td} text-right text-body ${upDown(p)}`}>{p == null ? '—' : signed(p)}</td>; })()}
                 <td className={`${td} max-md:hidden`}>
                   <span className="flex flex-wrap gap-1">{scanner
                     ? selFirst(r.chips, c => c.key, sel).map(c => <PlanTag key={c.key} c={c} />)

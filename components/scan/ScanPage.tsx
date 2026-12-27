@@ -17,7 +17,8 @@ import { fmt, miniChart, signed } from '@/lib/scanDesk';
 import { groupsOf, listHeight, noEntryHeader, noOwnEntry, orderOf, pickOrder, secondOf, STATE_LABEL, type Second } from '@/lib/scanList';
 import { PAGE_NAME, PAGE_PATH, type ScanPageData, type ScanStock } from '@/lib/scanPages';
 import { ALL_STAGES } from '@/lib/scannerQuery';
-import { ANY, choose, isNewFor, listOf, poolOf, receiveQuery, stateOf, toggleStage, viewFromUrl, viewToQuery, type ScanView } from '@/lib/scannerView';
+import { ANY, choose, fitSort, isNewFor, listOf, poolOf, receiveQuery, stateOf, toggleStage, viewFromUrl, viewToQuery, type ScanView } from '@/lib/scannerView';
+import { firstPctOf, isDefaultSort, nextSort, sortOptions, sortRows, sortValue, type SortKey } from '@/lib/scanSort';
 import { dated } from '@/lib/dataDay';
 import { priceTime } from '@/lib/scanNotes';
 import { signalNote } from '@/lib/strategyPage';
@@ -26,6 +27,7 @@ import { formatShortThaiDate } from '@/lib/utils';
 import { BTN, CARD, LINK, MAIN_BTN, MENU_PANEL, New, ON_BTN, Pop, priceCls, StageBadge, upDown, type LivePrice } from './parts';
 import { About, PickRow, Sources } from './Picks';
 import { EMA_COLOR, PRICE_COLOR } from './PriceChart';
+import { SortButton, SortPanel, type SortProps } from './SortMenu';
 import StockDetail, { type FoldId, type Folds } from './StockDetail';
 import TableView from './TableView';
 import { DayProvider, useDated, useDayLabel } from './day';
@@ -148,7 +150,8 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   };
   const update = (next: ScanView) => write(next);
   const pick = (ticker: string) => update({ ...v, ticker });
-  const onPick = (key: string) => { setWatchOpen(false); setPop(null); update({ ...choose(v, key), ticker: null }); };
+  const onPick = (key: string) => { setWatchOpen(false); setPop(null); update(fitSort({ ...choose(v, key), ticker: null }, rows)); };
+  const onSort = (k: SortKey) => { setPop(null); update({ ...v, ...nextSort(v, k), ticker: null }); };
   /** จากรายชื่อ / ตาราง / กราฟรวม */
   const open = (ticker: string) => {
     if (!phone) { update({ ...v, view: 'desk', ticker }); if (v.view !== 'desk') scroller()?.scrollTo(0, 0); return; }
@@ -169,8 +172,13 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     const price = priceMap[r.ticker];
     return price != null ? { price, chg: changePctMap[r.ticker] ?? r.chg, faded: false, title, real: fetchedAt ? { price, at: fetchedAt } : null } : { price: r.price, chg: r.chg, faded: fetchDone, title };
   };
+  // ราคาที่ใช้เรียง = ชุดที่แช่ไว้ตอนกดเรียง / เปลี่ยนตัวกรอง / โหลดหน้า · ราคาสดเปลี่ยนระหว่างดู แถวไม่สลับเอง
+  const sig = `${fetchDone}|${viewToQuery(page, { ...v, ticker: null, view: 'desk' })}`;
+  const [frozen, setFrozen] = useState(() => ({ sig, priceMap, changePctMap }));
+  if (frozen.sig !== sig) setFrozen({ sig, priceMap, changePctMap });
   const secondFor = (r: ScanStock): Second => secondOf(r.chips, v.sel, r.price, live(r).real?.price ?? null, fetchedAt ? priceTime(fetchedAt).replace(' น.', '') : '');
   const second = (r: ScanStock): ReactNode => {
+    if (v.sort === 'first') { const p = firstPctOf(r, v.sel, live(r).price); return `จากวันแรก ${p == null ? '—' : signed(p)}`; }
     if (!scanner) return `ติด ${r.keys.length} สูตร`;
     const s = secondFor(r);
     return s.passed ? <span className="whitespace-nowrap text-amber-300" data-testid="qs-passed-short">{s.text}</span> : d(s.text);
@@ -178,7 +186,9 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
 
   const pool = useMemo(() => poolOf(rows, v, saved), [rows, v, saved]);
   const matched = useMemo(() => listOf(rows, v, saved), [rows, v, saved]);
-  const list = useMemo(() => orderOf(page, matched, v.sel, v.state), [page, matched, v.sel, v.state]);
+  // เรียงเอง = รายชื่อเดียวไม่แบ่งกลุ่ม · ค่าเริ่มต้น = ลำดับเดิม (scanner แบ่งกลุ่มสถานะ)
+  const list = useMemo(() => (isDefaultSort(v) ? orderOf(page, matched, v.sel, v.state)
+    : sortRows(matched, v, (r, i) => sortValue(page, v.sel, v.sort, r, i, { price: frozen.priceMap[r.ticker] ?? r.price, chg: frozen.changePctMap[r.ticker] ?? r.chg }))), [page, matched, v, frozen]);
   const at = Math.max(0, list.findIndex(r => r.ticker === v.ticker));
   const cur = list.at(at);
   const step = (n: number) => { if (list.length) pick(list[(at + n + list.length) % list.length].ticker); };
@@ -296,6 +306,8 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     </>
   );
 
+  const sortProps: SortProps = { page, sort: v, options: sortOptions(rows, v.sel), open: pop === 'sort', onToggle: () => togglePop('sort'), onSort };
+
   const detailBox = cur && (
     <StockDetail data={data} s={cur} sel={v.sel} live={live(cur)} actions={actions} folds={folds} onFold={(id: FoldId) => setFolds(f => ({ ...f, [id]: !f[id] }))} next={list.length > 1 ? list[(at + 1) % list.length].ticker : null} />
   );
@@ -339,11 +351,11 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       {alerts}
 
       {!list.length ? <div className={`${CARD} p-8 text-center text-body text-meta`} data-testid="qs-empty">{empty}</div>
-      : v.view === 'table' ? <TableView data={data} list={list} sel={v.sel} saved={saved} live={live} second={second} onOpen={open} />
-      : v.view === 'wall' ? <Wall list={list} sel={v.sel} saved={saved} live={live} onOpen={open} second={second} />
+      : v.view === 'table' ? <TableView data={data} list={list} sel={v.sel} sort={v} onSort={onSort} saved={saved} live={live} second={second} onOpen={open} />
+      : v.view === 'wall' ? <Wall sortProps={sortProps} list={list} sel={v.sel} saved={saved} live={live} onOpen={open} second={second} />
       : (
         <div className="grid items-start gap-4 md:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
-          <StockList data={data} list={list} cur={cur} v={v} saved={saved} live={live} second={second} secondFor={secondFor} phone={phone}
+          <StockList sortProps={sortProps} data={data} list={list} cur={cur} v={v} saved={saved} live={live} second={second} secondFor={secondFor} phone={phone}
             watchOpen={watchOpen} onWatch={setWatchOpen} onPick={open} onStep={pick} />
           {!phone && detailBox}
         </div>
@@ -387,12 +399,12 @@ function SubsectorSelect({ rows, value, onChange }: { rows: ScanStock[]; value: 
 interface ListProps {
   data: ScanPageData; list: ScanStock[]; cur: ScanStock | undefined; v: ScanView; saved: ReadonlySet<string>; live: (r: ScanStock) => LivePrice;
   second: (r: ScanStock) => ReactNode; secondFor: (r: ScanStock) => Second; phone: boolean; watchOpen: boolean; onWatch: (open: boolean) => void;
-  onPick: (t: string) => void; onStep: (t: string) => void;
+  onPick: (t: string) => void; onStep: (t: string) => void; sortProps: SortProps;
 }
 const HEAD = 'flex w-full flex-wrap items-center gap-x-2 border-b border-white/[0.06] bg-[#181c26] px-3.5 py-1 text-left text-label';
 const GROUP_COLOR = { today: 'text-[#2fd3b3]', near: 'text-[#f0c04f]', watch: 'text-ink' };
 
-function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, watchOpen, onWatch, onPick, onStep }: ListProps) {
+function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, watchOpen, onWatch, onPick, onStep, sortProps }: ListProps) {
   const card = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null);
   const d = useDated(), scanner = data.page === 'scanner', sel = v.sel;
 
@@ -430,20 +442,47 @@ function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, 
     <Row key={r.ticker} r={r} on={!phone && r === cur} sel={sel} saved={saved.has(r.ticker)} live={live(r)} second={second(r)} onPick={onPick} />
   );
 
+  const sortButton = <SortButton {...sortProps} className="ml-auto" />;
+  /** หัวรายชื่อ + แผงเลือกเรียงใต้หัว */
+  const head = (content: ReactNode, testId?: string) => (
+    <div data-pop-root="sort">
+      <div className={`${HEAD} min-h-[30px] text-meta`} data-testid={testId}>{content}{sortButton}</div>
+      <SortPanel {...sortProps} />
+    </div>
+  );
+
   let body: ReactNode;
-  if (!scanner) {
-    body = <><p className={`${HEAD} min-h-[30px] text-meta`} data-testid="qs-count">{list.length} ตัว · เรียงตามจำนวนสูตร (eFin กับ Lekkung Growth นับเป็น 1)</p>{list.map(item)}</>;
+  if (!scanner || !isDefaultSort(v)) {
+    body = <>{head(<span>{list.length} ตัว</span>, 'qs-count')}{list.map(item)}</>;
   } else if (noOwnEntry(sel)) {
-    body = <><p className={`${HEAD} min-h-[30px] text-meta`} data-testid="qs-count"><b className="text-ink">เฝ้าดู {list.length}</b>{noEntryHeader(sel, list.map(secondFor))}</p>{list.map(item)}</>;
+    // ข้อความยาว 2 บรรทัด: ปุ่มลอยขวาในบรรทัดแรก ไม่เพิ่มบรรทัด
+    body = (
+      <>
+        <div data-pop-root="sort">
+          <div className="border-b border-white/[0.06] bg-[#181c26] px-3.5 py-1 text-label text-meta" data-testid="qs-count">
+            <span className="float-right ml-2 flex h-[18px] items-center"><SortButton {...sortProps} /></span>
+            <b className="mr-2 text-ink">เฝ้าดู {list.length}</b>{noEntryHeader(sel, list.map(secondFor))}
+          </div>
+          <SortPanel {...sortProps} />
+        </div>
+        {list.map(item)}
+      </>
+    );
   } else {
     const groups = groupsOf(list, sel, v.state), only = !groups.some(g => g.key !== 'watch' && g.rows.length);
-    body = groups.map(({ key, rows }) => {
+    // ปุ่มเรียงอยู่ในหัวกลุ่มแรก (ไม่เพิ่มบรรทัด) · กลุ่มแรกเป็น "เฝ้าดู" (หัวเป็นปุ่มอยู่แล้ว) → หัวแยก
+    body = groups.map(({ key, rows }, gi) => {
       const name = d(key === 'today' ? 'เข้าได้วันนี้' : STATE_LABEL[key]);
-      if (!rows.length) return <p key={key} className={`${HEAD} min-h-[30px] text-meta`} data-group={key} data-n="0"><b className={GROUP_COLOR[key]}>{name} 0</b><span>· {key === 'today' ? 'ยังไม่มีตัวไหนให้สัญญาณซื้อ' : 'ไม่มี'}</span></p>;
+      const lead = gi === 0 && key !== 'watch';
+      if (!rows.length) {
+        const text = <><b className={GROUP_COLOR[key]}>{name} 0</b><span>· {key === 'today' ? (lead ? 'ยังไม่มีสัญญาณ' : 'ยังไม่มีตัวไหนให้สัญญาณซื้อ') : 'ไม่มี'}</span></>;
+        return <div key={key} data-group={key} data-n="0">{lead ? head(text) : <p className={`${HEAD} min-h-[30px] text-meta`}>{text}</p>}</div>;
+      }
       if (key !== 'watch') {
+        const text = <><b className={GROUP_COLOR[key]}>{name} {rows.length}</b>{key === 'near' ? <span>· {d('ระยะจากราคาปิด')} {data.scanDate ? formatShortThaiDate(data.scanDate) : '—'}</span> : data.light?.nPass === 0 && <span>· ไม้ทดลอง</span>}</>;
         return (
           <div key={key} data-group={key} data-n={rows.length}>
-            <p className={`${HEAD} min-h-[30px] text-meta`}><b className={GROUP_COLOR[key]}>{name} {rows.length}</b>{key === 'near' ? <span>· {d('ระยะจากราคาปิด')} {data.scanDate ? formatShortThaiDate(data.scanDate) : '—'}</span> : data.light?.nPass === 0 && <span>· ไม้ทดลอง</span>}</p>
+            {lead ? head(text) : <p className={`${HEAD} min-h-[30px] text-meta`}>{text}</p>}
             {rows.map(item)}
           </div>
         );
@@ -456,6 +495,7 @@ function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, 
       };
       return (
         <div key={key} data-group={key} data-n={rows.length}>
+          {gi === 0 && head(<span>{list.length} ตัว</span>, 'qs-count')}
           <button type="button" aria-expanded={open} onClick={toggle} className={`${HEAD} min-h-11 text-body hover:bg-[#1f2431]`} data-testid="qs-watch-toggle">
             <b className={GROUP_COLOR[key]}>{name} {rows.length}</b><span className="text-label text-meta">ยังไม่ใช่จังหวะ</span><span aria-hidden="true" className="ml-auto text-label text-meta">{open ? '▲' : '▼'}</span>
           </button>
@@ -499,10 +539,13 @@ function MiniChart({ r }: { r: ScanStock }) {
   );
 }
 
-function Wall({ list, sel, saved, live, onOpen, second }: Pick<ListProps, 'list' | 'saved' | 'live' | 'second'> & { sel: string; onOpen: (t: string) => void }) {
+function Wall({ list, sel, saved, live, onOpen, second, sortProps }: Pick<ListProps, 'list' | 'saved' | 'live' | 'second' | 'sortProps'> & { sel: string; onOpen: (t: string) => void }) {
   return (
     <div className="space-y-2.5" data-testid="qs-wall">
-      <p className="text-label text-meta">{list.length} ตัว · กราฟ 3 เดือนพร้อม EMA50 (สีเหลือง) · ตัวที่เขียนว่ากราฟย่อมีราคาราว 30 วัน · กดการ์ดเพื่อดูรายละเอียด · กรอบม่วง = อยู่ใน My Stocks</p>
+      <div data-pop-root="sort">
+        <p className="flex flex-wrap items-center gap-x-3 py-1 text-label text-meta"><SortButton {...sortProps} />{list.length} ตัว · กราฟ 3 เดือนพร้อม EMA50 (สีเหลือง) · ตัวที่เขียนว่ากราฟย่อมีราคาราว 30 วัน · กดการ์ดเพื่อดูรายละเอียด · กรอบม่วง = อยู่ใน My Stocks</p>
+        <SortPanel {...sortProps} />
+      </div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(250px,100%),1fr))] gap-3">
         {list.map(r => {
           const l = live(r);

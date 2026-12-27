@@ -1,5 +1,6 @@
 // แถวเลือก (ชื่อ + จำนวน แถวเดียว) + บรรทัดอธิบายใต้แถว + ที่มาของเลข · เลขบนปุ่ม = จำนวนที่จะเห็นเมื่อกด
 import { useLayoutEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { fmtRcRange, isSmallN, RS7_MEASURE_NOTE } from '@/lib/reportCardMeta';
 import { lightKeyOf, type LightKey } from '@/lib/reportCardLight';
 import { fitCount, type PickItem } from '@/lib/scanList';
@@ -7,7 +8,8 @@ import type { PickInfo, ScanPageData, ScanStock } from '@/lib/scanPages';
 import { rcView } from '@/lib/scanRc';
 import { hasPick, isNewFor, MULTI, pickCount, type ScanView } from '@/lib/scannerView';
 import { useDated } from './day';
-import { MENU_PANEL, Pop } from './parts';
+import { LINK, MENU_PANEL, Pop } from './parts';
+import { PAGE_HREF } from './links';
 import Rs7StudyNote from './Rs7StudyNote';
 import VcpStudyNote from './VcpStudyNote';
 
@@ -84,7 +86,7 @@ export function About({ data, pool, v }: { data: ScanPageData; pool: ScanStock[]
     <p className="text-label leading-[18px] text-meta" data-testid="qs-about">
       {v.sel === MULTI ? <>ติดตั้งแต่ 2 สูตร (eFin กับ Lekkung Growth นับเป็น 1) · {freshText}</>
         : !p ? <>{scanner ? 'ผ่านอย่างน้อย 1 กลยุทธ์' : 'ติดอย่างน้อย 1 สูตร'} · {freshText} · เลือก{scanner ? 'กลยุทธ์' : 'สูตร'}เพื่อดูผลย้อนหลัง</>
-          : <>{d(p.about)} · {freshText} · {p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}</>}
+          : <>{d(p.about)}{PAGE_HREF[p.key] && <> · <Link href={PAGE_HREF[p.key]} className={`${LINK} -my-3 inline-block py-3`} data-testid="qs-full-table">ดูตารางเต็ม →</Link></>} · {freshText} · {p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}</>}
     </p>
   );
 }

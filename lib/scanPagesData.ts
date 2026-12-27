@@ -2,6 +2,7 @@
 // ไม่ import JSON ตรง: ไฟล์ไหนไม่มี / อ่านไม่ได้ → ถือว่าว่าง แล้ว build ยังผ่าน · อ่านทีละฟิลด์ ไม่ cast ทั้งไฟล์
 // ทุกไฟล์อ่านด้วย path literal (lib/quantScannerFiles.ts อธิบายเหตุผล) · ห้ามอ่าน data/history/ (ใช้ data/generated/scan_hits.json)
 import path from 'path';
+import { buildFirstDayMap } from '@/lib/firstDayMap';
 import { buildSeen, newFromHits, type HitsToday } from '@/lib/firstSeen';
 import { readScanHits } from '@/lib/historySummary/scanHits';
 import { readOverview } from '@/lib/overviewData';
@@ -10,6 +11,7 @@ import { isObj, num, reportCardsFromRaw, rowsOf, str } from '@/lib/quantScannerI
 import { readByLight } from '@/lib/reportCardLight';
 import { buildDesk } from '@/lib/scanDesk';
 import { buildPages, type PageId, type ScanPageData } from '@/lib/scanPages';
+import type { ScanHistoryData } from '@/lib/scanHistory';
 import { scanDateOf } from '@/lib/staleScan';
 import { isVcpRow, planMap } from '@/lib/strategyPage';
 
@@ -17,6 +19,12 @@ import { isVcpRow, planMap } from '@/lib/strategyPage';
 function newFromDiff(d: unknown, scanDate: string | null): Set<string> | null {
   if (!scanDate || !isObj(d) || d.currentDate !== scanDate || !str(d.previousDate) || !Array.isArray(d.newTickers)) return null;
   return new Set(d.newTickers.filter((t): t is string => typeof t === 'string'));
+}
+
+/** ราคาปิดวันแรกของไม้ปัจจุบันต่อหุ้น จากไฟล์ประวัติของสแกน */
+function firstPrices(file: unknown): Map<string, number> {
+  if (!isObj(file) || !Array.isArray(file.tickers)) return new Map();
+  return new Map([...buildFirstDayMap(file as unknown as ScanHistoryData)].flatMap(([t, f]) => (f ? [[t, f.price] as const] : [])));
 }
 
 export function loadScanPage(page: PageId): ScanPageData {
@@ -52,7 +60,13 @@ export function loadScanPage(page: PageId): ScanPageData {
 
   const rowsBy = (x: unknown) => new Map(rowsOf(x).flatMap(r => { const t = str(r.Ticker); return t ? [[t, r] as const] : []; }));
   const sameDay = isObj(tv) && tv.trade_date === scanDate;
+  const sepaHist = readJsonFile(path.join(cwd, 'data', 'scans', 'sepa_history.json'));
+  const kellHist = readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell_history.json'));
+  const breakoutHist = readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_history.json'));
+  const lekkungHist = readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_history.json'));
+  const oneilHist = readJsonFile(path.join(cwd, 'data', 'scans', 'oneil_history.json'));
   const built = buildPages({
+    first: { sepa: firstPrices(sepaHist), kell: firstPrices(kellHist), breakout: firstPrices(breakoutHist), lekkung: firstPrices(lekkungHist), oneil: firstPrices(oneilHist) },
     inputs, plans, desk, sepa, oneil, combined,
     // scan_values ใช้คู่กับไฟล์สแกนของวันเดียวกันเท่านั้น
     why: { tv: isObj(tv) && !sameDay ? { ...tv, scan_values: null } : tv, lekkung: rowsBy(lekkung), daytrade: rowsBy(daytrade), breakout: rowsBy(breakout), ppbp: rowsBy(ppbp) },
@@ -70,11 +84,11 @@ export function loadScanPage(page: PageId): ScanPageData {
       ...Object.fromEntries(Object.entries(today).map(([k, t]) => [k, newFromHits(hits[k], t, scanDate)])),
     },
     seen: buildSeen({
-      sepa: readJsonFile(path.join(cwd, 'data', 'scans', 'sepa_history.json')),
-      kell: readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell_history.json')),
-      breakout: readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_history.json')),
-      lekkung: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_history.json')),
-      oneil: readJsonFile(path.join(cwd, 'data', 'scans', 'oneil_history.json')),
+      sepa: sepaHist,
+      kell: kellHist,
+      breakout: breakoutHist,
+      lekkung: lekkungHist,
+      oneil: oneilHist,
       daytrade: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_daytrade_history.json')),
       formulas: history, reportCard,
     }, desk, scanDate, hits, today),

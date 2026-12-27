@@ -4,6 +4,7 @@ import type { QsTab } from './quantScanner';
 import { DEFAULT_MIN_ADTV_MB, inMinAdtv, parseAdtv } from './liquidity';
 import { formulaFamilies, type PageId, type ScanStock } from './scanPages';
 import { ALL_STAGES, parseStages } from './scannerQuery';
+import { DEFAULT_SORT, hasFirstDay, isDefaultSort, naturalDir, SORT_KEYS, type SortDir, type SortKey } from './scanSort';
 import { hasEntry, isPlanKey, planState } from './strategyPage';
 
 export type StateKey = QsTab | 'all';
@@ -27,6 +28,8 @@ export interface ScanView {
   stages: ReadonlySet<string>;
   subsector: string | null;
   ticker: string | null;
+  sort: SortKey;
+  dir: SortDir;
 }
 
 type Saved = ReadonlySet<string>;
@@ -57,6 +60,8 @@ export const toggleStage = (v: ScanView, s: string): ScanView => {
   if (!stages.delete(s)) stages.add(s);
   return { ...v, stages };
 };
+/** เรียงด้วยค่าที่ปุ่มที่เลือกไม่มี → กลับค่าเริ่มต้น */
+export const fitSort = (v: ScanView, rows: ScanStock[]): ScanView => (v.sort === 'first' && !hasFirstDay(rows, v.sel) ? { ...v, ...DEFAULT_SORT } : v);
 /** มีสถานะให้เลือกไหม: กลยุทธ์ที่ยังไม่มีจุดเข้า (SEPA / Kell / CAN SLIM) ไม่มี */
 export const hasStates = (page: PageId, sel: string) => page === 'scanner' && (!isPlanKey(sel) || hasEntry(sel));
 
@@ -73,13 +78,15 @@ export function viewFromUrl(page: PageId, sp: Params, rows: ScanStock[], keys: s
   const known = [...keys, ANY, ...(page === 'desk' ? [MULTI] : [])];
   const sel = list(SEL_PARAM[page]).find(k => known.includes(k)) ?? ANY;   // ลิงก์เก่าที่มีหลายปุ่ม = ใช้ตัวแรกที่รู้จัก
   const stage = sp.get('stage'), sub = sp.get('sub'), ticker = sp.get('ticker')?.toUpperCase() ?? null;
-  const v: ScanView = {
+  const sortKey = SORT_KEYS.find(k => k === sp.get('sort')), dir = sp.get('dir');
+  const v: ScanView = fitSort({
+    ...(sortKey ? { sort: sortKey, dir: dir === 'asc' || dir === 'desc' ? dir : naturalDir(sortKey) } : DEFAULT_SORT),
     sel, state: hasStates(page, sel) ? STATE_KEYS.find(t => t === sp.get('tab')) ?? 'all' : 'all',
     view: (['table', 'wall'] as const).find(x => x === sp.get('view')) ?? 'desk',
     need: [...new Set(list('need').map(k => k.toLowerCase()))].filter(k => allKeys.includes(k)), mine: list('filter').includes('saved'),
     minAdtv: parseAdtv(sp.get('adtv'), DEFAULT_MIN_ADTV_MB), stages: stage == null ? new Set() : parseStages(stage),
     subsector: sub && rows.some(r => r.subsector === sub) ? sub : null, ticker,
-  };
+  }, rows);
   // ลิงก์ที่ระบุหุ้น: โดนสภาพคล่องเริ่มต้นตัดออก → เปิดกว้างให้เห็น
   const target = ticker ? rows.find(r => r.ticker === ticker) : undefined;
   return target && sp.get('adtv') == null && !inMinAdtv(target.adtv, v.minAdtv) ? { ...v, minAdtv: 0 } : v;
@@ -97,6 +104,7 @@ export function viewToQuery(page: PageId, v: ScanView): string {
   if (v.minAdtv !== DEFAULT_MIN_ADTV_MB) q.set('adtv', String(v.minAdtv));
   if (v.stages.size) q.set('stage', ALL_STAGES.filter(s => v.stages.has(s)).join(','));
   if (v.subsector) q.set('sub', v.subsector);
+  if (!isDefaultSort(v)) { q.set('sort', v.sort); if (v.dir !== naturalDir(v.sort)) q.set('dir', v.dir); }
   if (v.ticker) q.set('ticker', v.ticker);
   return q.toString().replace(/%2C/g, ',');
 }

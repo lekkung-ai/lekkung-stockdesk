@@ -50,6 +50,8 @@ export interface ScanStock {
   why: Record<string, Cond[]>;
   seen: Record<string, SeenInfo>;
   chart: ChartKind;
+  /** ราคาปิดวันแรกของไม้ปัจจุบัน (lib/firstDay) ของกลยุทธ์ / สูตรที่ติด · ไม่มีข้อมูล = ไม่มี key */
+  first: Record<string, number>;
   closes: (number | null)[];
   ema50: (number | null)[];
 }
@@ -142,6 +144,7 @@ export interface PagesRaw {
   seen: SeenBySource;
   reportCard: Partial<Record<RcKey, QsReportCard>>;
   byLight?: Record<string, LightTable>;
+  first?: Record<string, Map<string, number>>;
 }
 
 const known = (a: (number | null)[]) => a.filter(v => v != null).length;
@@ -179,6 +182,7 @@ export function buildPages(raw: PagesRaw) {
       cross: page === 'scanner' ? formulas : planKeys, crossListed: inPage[page === 'scanner' ? 'desk' : 'scanner'].has(t),
       chips: page === 'scanner' ? chips : [], why: page === 'desk' ? Object.fromEntries(formulas.map(k => [k, whyOf(k, t, raw.why)])) : {},
       seen: Object.fromEntries(keys.flatMap(k => { const s = raw.seen[k]?.get(t); return s ? [[k, s]] : []; })),
+      first: Object.fromEntries(keys.flatMap(k => { const p = raw.first?.[k]?.get(t); return p != null ? [[k, p]] : []; })),
       chart, closes: chart === 'full' ? d!.closes : chart === 'short' ? short : [], ema50: chart === 'full' ? d!.ema50 : [],
     };
   };
