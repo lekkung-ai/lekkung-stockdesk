@@ -17,6 +17,9 @@ export const upDown = (v: number | null) => (v == null || v === 0 ? 'text-meta' 
 export interface LivePrice { price: number | null; chg: number | null; faded: boolean; title: string; /** ราคาสดที่ดึงได้จริง + เวลา · ดึงไม่ได้ = null */ real?: { price: number; at: string } | null }
 export const priceCls = (l: LivePrice) => `font-semibold ${l.faded ? 'text-[#7dd3fc]/60' : 'text-[#7dd3fc]'}`;
 
+/** หัวคอลัมน์ราคา (กดแล้วเรียงตาม % วันนี้) */
+export const PriceHead = () => <><span className="max-md:hidden">ราคา · % วันนี้</span><span className="md:hidden">ราคา · %</span></>;
+
 export function New() {
   const d = useDated();
   return <span className="text-label font-semibold text-emerald-400" title={d('เพิ่งติดวันนี้ ไม่ติดในวันก่อนหน้า')}>NEW</span>;

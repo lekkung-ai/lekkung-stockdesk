@@ -15,7 +15,8 @@ export interface LekkungEntry {
   Growth_Quarter_End?: string | null;
   Rev_Growth_Period_End?: string | null;
   growth_source?: string | null;
-  ADTV_MB: number;
+  /** ในไฟล์ = Close × Volume ของวันล่าสุดวันเดียว · ห้ามแสดงตรง ๆ ให้ผ่าน withAvgAdtv (lib/lekkungColumns) ก่อน → ค่าเฉลี่ย 50 วัน */
+  ADTV_MB: number | null;
   Market_Cap: number | null;
   '52W_High': number | null;
   '52W_Low': number | null;

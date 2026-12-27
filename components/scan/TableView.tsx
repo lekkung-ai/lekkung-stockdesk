@@ -7,7 +7,7 @@ import type { ScanPageData, ScanStock } from '@/lib/scanPages';
 import { isNewFor } from '@/lib/scannerView';
 import { firstPctOf, hasFirstDay, type Sort, type SortKey } from '@/lib/scanSort';
 import { selFirst } from '@/lib/scanNotes';
-import { CARD, FormulaTag, New, PlanTag, priceCls, StageBadge, Trend, upDown, type LivePrice } from './parts';
+import { CARD, FormulaTag, New, PlanTag, priceCls, PriceHead, StageBadge, Trend, upDown, type LivePrice } from './parts';
 
 interface Props { data: ScanPageData; list: ScanStock[]; sel: string; saved: ReadonlySet<string>; live: (r: ScanStock) => LivePrice; second: (r: ScanStock) => ReactNode; onOpen: (ticker: string) => void; sort: Sort; onSort: (k: SortKey) => void }
 
@@ -29,7 +29,7 @@ export default function TableView({ data, list, sel, saved, live, second, onOpen
         <thead>
           <tr>
             {th('name', <>หุ้น <span className="font-normal text-meta">{list.length} ตัว</span></>)}
-            {th('chg', 'ราคา', 'text-right', 'เรียงตาม % วันนี้')}
+            {th('chg', <PriceHead />, 'text-right', 'เรียงตาม % วันนี้')}
             {th('rs', 'RS', 'text-right')}
             {th('adtv', 'ADTV (ลบ.)', 'text-right max-md:hidden', 'มูลค่าซื้อขายเฉลี่ยต่อวัน (ล้านบาท)')}
             {first && th('first', 'จากวันแรก', 'text-right')}
@@ -44,7 +44,7 @@ export default function TableView({ data, list, sel, saved, live, second, onOpen
             return (
               <tr key={r.ticker} onClick={() => onOpen(r.ticker)} data-row={r.ticker} className="group h-[50px] cursor-pointer">
                 <td className={td}>
-                  <button type="button" onClick={ev => { ev.stopPropagation(); onOpen(r.ticker); }} className="flex min-h-11 items-center gap-1.5 whitespace-nowrap text-left">
+                  <button type="button" onClick={ev => { ev.stopPropagation(); onOpen(r.ticker); }} className="flex min-h-11 items-center gap-1.5 whitespace-nowrap text-left max-md:flex-wrap max-md:content-center max-md:gap-y-0">
                     <strong className="text-body font-semibold text-white">{r.ticker}</strong><StageBadge stage={r.stage} />{isNewFor(r, sel) && <New />}
                     {saved.has(r.ticker) && <span className="text-label text-[#a9abff]" aria-label="เก็บไว้แล้ว">★</span>}
                   </button>

@@ -33,7 +33,7 @@ import { markersFromSetupStarts } from '@/lib/scanMarkers';
 import { pctFromFirstDay, displayedPrice, compareFirstDayPct } from '@/lib/firstDay';
 import FirstDayCell, { FIRST_DAY_TIP, buildFirstDayMap } from '@/components/FirstDayCell';
 import { quarterShort, fyShort } from '@/lib/growthPeriod';
-import { adtvText, ema10Diff, lowLiquidity, mcapText, npGood, npPeriodTitle, npText, revGood, revText, roeGood, roeText } from '@/lib/lekkungColumns';
+import { ADTV_TIP, adtvText, ema10Diff, lowLiquidity, mcapText, npGood, npPeriodTitle, npText, revGood, revText, roeGood, roeText, withAvgAdtv } from '@/lib/lekkungColumns';
 import rawIncomplete from '@/data/scans/lekkung_incomplete.json';
 import React from 'react';
 
@@ -42,7 +42,8 @@ const incompleteItems = Array.isArray(rawIncomplete) ? rawIncomplete : [];
 // ราคาปิด + วันที่เริ่มไม้ปัจจุบัน (จาก setupStarts ใน history ที่หน้านี้โหลดอยู่แล้ว) — คิดครั้งเดียว
 const firstDayByTicker = buildFirstDayMap(lekkungHistory);
 
-export default function LekkungClient({ reportBar }: { reportBar: ReportBarData | null }) {
+export default function LekkungClient({ reportBar, avgAdtv }: { reportBar: ReportBarData | null; avgAdtv: Record<string, number> }) {
+  const rows = useMemo(() => withAvgAdtv(lekkungData, avgAdtv), [avgAdtv]);
   const [selectedTicker, setSelectedTicker] = useState<string | null>(null);
   const [sortConfig, setSortConfig] = useState<SortConfig>(null);
   const [mode, setMode] = useState<'today' | 'history'>('today');
@@ -67,7 +68,7 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
   ), [priceMap, fetchDone]);
 
   const filtered = useMemo(() => {
-    let result = lekkungData
+    let result = rows
       .filter(s => diffFilter !== 'new' || newSet.has(s.Ticker));
 
     if (sortConfig) {
@@ -83,6 +84,7 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
           const bVal = (b.Close != null && b.EMA_10 != null) ? (b.Close - b.EMA_10) : -Infinity;
           return sortConfig.dir === 'asc' ? aVal - bVal : bVal - aVal;
         }
+        if (sortConfig.key === 'ADTV_MB') return compareNullLast(a.ADTV_MB, b.ADTV_MB, sortConfig.dir);
         const aVal = (a as any)[sortConfig.key];
         const bVal = (b as any)[sortConfig.key];
         if (typeof aVal === 'string' && typeof bVal === 'string') {
@@ -94,7 +96,7 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
       result = result.sort((a, b) => (b.NetProfit_Growth_QoQY ?? -Infinity) - (a.NetProfit_Growth_QoQY ?? -Infinity));
     }
     return result;
-  }, [sortConfig, diffFilter, newSet, firstDayPct]);
+  }, [rows, sortConfig, diffFilter, newSet, firstDayPct]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
@@ -123,7 +125,7 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
         />
         <div className="flex items-center gap-3">
           <ReportCardButton scanKey="lekkung_growth" />
-          <ExportCSVButton data={filtered} filename="lekkung_growth.csv" />
+          <ExportCSVButton data={filtered.map(s => ({ ...s, ADTV_MB: s.ADTV_MB ?? '' }))} filename="lekkung_growth.csv" />
           <IncompletePopover items={incompleteItems} />
           <ModeToggle mode={mode} onChange={setMode} />
         </div>
@@ -165,7 +167,7 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
             <SortableTh right sortKey="52W_High" currentSort={sortConfig} onSort={handleSort}>52w H/L</SortableTh>
             <SortableTh right sortKey="__ema10diff" currentSort={sortConfig} onSort={handleSort}>vs EMA10</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="Market_Cap" currentSort={sortConfig} onSort={handleSort}>Market Cap (MB)</SortableTh>
-            <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="ADTV_MB" currentSort={sortConfig} onSort={handleSort}>ADTV (MB)</SortableTh>
+            <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="ADTV_MB" currentSort={sortConfig} onSort={handleSort} title={ADTV_TIP}>ADTV (MB)</SortableTh>
           </tr>
         </thead>
         <tbody>
@@ -284,7 +286,7 @@ export default function LekkungClient({ reportBar }: { reportBar: ReportBarData 
                         <span className="text-white/40">Rev Gr (YoY): <span className={`tabular-nums font-semibold ${(s.Revenue_Growth_YoY ?? 0) > 20 ? 'text-[#1D9E75]' : 'text-white/80'}`}>{s.Revenue_Growth_YoY != null ? s.Revenue_Growth_YoY.toFixed(1) + '%' : '-'}</span>{fyShort(s.Rev_Growth_Period_End) && <span className="text-white/35"> · {fyShort(s.Rev_Growth_Period_End)}</span>}</span>
                         <span className="text-white/40">Profit Gr (QoQY): <span className={`tabular-nums font-semibold ${(s.NetProfit_Growth_QoQY ?? 0) > 20 ? 'text-[#1D9E75]' : 'text-white/80'}`}>{s.NetProfit_Growth_QoQY != null ? s.NetProfit_Growth_QoQY.toFixed(1) + '%' : '-'}</span>{quarterShort(s.Growth_Quarter_End) && <span className="text-white/35"> · {quarterShort(s.Growth_Quarter_End)}</span>}</span>
                         <span className="text-white/40">Mkt Cap: <span className="tabular-nums font-semibold text-white/80">{s.Market_Cap != null ? (s.Market_Cap / 1e6).toLocaleString(undefined, { maximumFractionDigits: 0 }) + ' MB' : '-'}</span></span>
-                        <span className="text-white/40">ADTV: <span className={`tabular-nums font-semibold ${isLowLiquidity ? 'text-amber-400' : 'text-white/80'}`}>{s.ADTV_MB != null ? s.ADTV_MB.toFixed(0) + ' ลบ.' : '-'}{isLowLiquidity && ' ⚠️'}</span></span>
+                        <span className="text-white/40" title={ADTV_TIP}>ADTV: <span className={`tabular-nums font-semibold ${isLowLiquidity ? 'text-amber-400' : 'text-white/80'}`}>{s.ADTV_MB != null ? s.ADTV_MB.toFixed(0) + ' ลบ.' : '—'}{isLowLiquidity && ' ⚠️'}</span></span>
                       </div>
                       <StockChart
                         ticker={s.Ticker}

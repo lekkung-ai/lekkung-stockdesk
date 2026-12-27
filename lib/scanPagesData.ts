@@ -9,7 +9,7 @@ import { readOverview } from '@/lib/overviewData';
 import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
 import { isObj, num, reportCardsFromRaw, rowsOf, str } from '@/lib/quantScannerInputs';
 import { readByLight } from '@/lib/reportCardLight';
-import type { LkData } from '@/lib/lekkungColumns';
+import { avgAdtvMap, withAvgAdtv, type LkData } from '@/lib/lekkungColumns';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { daysInScan } from '@/lib/scanDays';
 import { tickerToSector } from '@/lib/sectorData';
@@ -33,9 +33,10 @@ function firstPrices(file: unknown): Map<string, number> {
 }
 
 /** แถวของตาราง Lekkung Growth ใน /scan-desk */
-function lekkungTable(lekkung: unknown, history: unknown, incomplete: unknown, diff: unknown): LkData {
+function lekkungTable(lekkung: unknown, history: unknown, incomplete: unknown, diff: unknown, marketStage: unknown): LkData {
   const first = isObj(history) && Array.isArray(history.tickers) ? buildFirstDayMap(history as unknown as ScanHistoryData) : new Map();
-  const rows = (rowsOf(lekkung) as unknown as LekkungEntry[]).filter(r => str(r.Ticker));
+  const raw = (rowsOf(lekkung) as unknown as LekkungEntry[]).filter(r => str(r.Ticker));
+  const rows = withAvgAdtv(raw, avgAdtvMap(marketStage, raw.map(r => r.Ticker)));
   return {
     rows: Object.fromEntries(rows.map(r => [r.Ticker, { ...r, days: daysInScan('lekkung', r.Ticker), first: first.get(r.Ticker) ?? null, sector: tickerToSector[r.Ticker]?.sector ?? null }])),
     generatedAt: getScanGeneratedAt('lekkung'),
@@ -82,13 +83,14 @@ export function loadScanPage(page: PageId): ScanPageData {
   const breakoutHist = readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_history.json'));
   const lekkungHist = readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_history.json'));
   const oneilHist = readJsonFile(path.join(cwd, 'data', 'scans', 'oneil_history.json'));
+  const marketStage = readJsonFile(path.join(cwd, 'data', 'scans', 'market_stage.json'));
   const built = buildPages({
     first: { sepa: firstPrices(sepaHist), kell: firstPrices(kellHist), breakout: firstPrices(breakoutHist), lekkung: firstPrices(lekkungHist), oneil: firstPrices(oneilHist) },
     inputs, plans, desk, sepa, oneil, combined,
     // scan_values ใช้คู่กับไฟล์สแกนของวันเดียวกันเท่านั้น
     why: { tv: isObj(tv) && !sameDay ? { ...tv, scan_values: null } : tv, lekkung: rowsBy(lekkung), daytrade: rowsBy(daytrade), breakout: rowsBy(breakout), ppbp: rowsBy(ppbp) },
     missing: new Set(Object.entries({ lekkung, breakout, ppbp }).filter(([, x]) => x == null).map(([k]) => k)),
-    marketStage: readJsonFile(path.join(cwd, 'data', 'scans', 'market_stage.json')),
+    marketStage,
     checklist: readJsonFile(path.join(cwd, 'data', 'scans', 'sepa_checklist.json')),
     sparklines: isObj(sparklines) && isObj(sparklines.data) ? sparklines.data : {},
     fresh: {
@@ -118,7 +120,7 @@ export function loadScanPage(page: PageId): ScanPageData {
     light: ov.light, overviewAsOf: ov.asOf, generatedAt, scanDate,
     tradeDate: tvDesk?.tradeDate ?? null, dates: tvDesk?.dates ?? [],
     set: set[0] != null && set[1] != null ? [set[0], set[1]] : null,
-    ...(page === 'desk' ? { lk: lekkungTable(lekkung, lekkungHist, readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json'))) } : {}),
+    ...(page === 'desk' ? { lk: lekkungTable(lekkung, lekkungHist, readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')), marketStage) } : {}),
   };
 }
 

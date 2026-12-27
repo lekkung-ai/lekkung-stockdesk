@@ -3,7 +3,9 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import LekkungClient from '@/app/lekkung/LekkungClient';
+import LekkungPage from '@/app/lekkung/page';
+import marketStage from '@/data/scans/market_stage.json';
+import { adtvText, avgAdtvMap, lowLiquidity, withAvgAdtv } from '@/lib/lekkungColumns';
 import { loadScanPage } from '@/lib/scanPagesData';
 import { defaultSort, isServerOrder, SORT_KEYS, sortRows, sortValue, type SortKey } from '@/lib/scanSort';
 import LekkungTable from './LekkungTable';
@@ -17,7 +19,7 @@ const ordered = (k: SortKey, dir: 'asc' | 'desc') => sortRows(rows, { sort: k, d
 const doc = (html: string) => new DOMParser().parseFromString(html, 'text/html');
 const flat = (e: Element | null | undefined) => (e?.textContent ?? '').replace(/[\s·]/g, '');
 
-const old = doc(renderToStaticMarkup(createElement(LekkungClient, { reportBar: null })));
+const old = doc(renderToStaticMarkup(LekkungPage())); // ผ่าน page จริง = ได้ ADTV เฉลี่ยจากจุดเตรียมข้อมูลเดียวกับเว็บ
 const oldRows = [...old.querySelectorAll('tbody tr')].map(tr => [...tr.querySelectorAll('td')]);
 const next = doc(renderToStaticMarkup(createElement(LekkungTable, {
   lk, list: ordered('np', 'desc'), saved: new Set<string>(), live: r => ({ price: r.price, chg: r.chg, faded: false, title: '', real: null }),
@@ -46,6 +48,22 @@ describe('ตาราง Lekkung Growth เทียบ /lekkung', () => {
       for (const [k, a, b] of pairs) if (a !== b) diff.push(`${t} ${k}: ${a} ≠ ${b}`);
     }
     expect(diff).toEqual([]);
+  });
+  it('ADTV = ค่าเฉลี่ย 50 วันของ market_stage ทั้ง 2 หน้า (ไม่ใช่ยอดวันเดียวใน lekkung.json)', () => {
+    const avg = new Map((marketStage as unknown as Record<string, unknown>[]).map(r => [r.Ticker as string, r['ADTV(MB)'] as number]));
+    for (const r of rows) {
+      expect(lk.rows[r.ticker].ADTV_MB, r.ticker).toBe(avg.get(r.ticker) ?? null);
+      expect(r.adtv, r.ticker).toBe(avg.get(r.ticker) ?? null); // ชุดเดียวกับตัวกรอง ซื้อขาย ≥5
+    }
+  });
+  it('ไม่มีค่าเฉลี่ย = "—" ไม่ขึ้น ⚠️ ไม่ใช้ยอดวันเดียวแทน · เรียงอยู่ท้าย', () => {
+    const t = rows[0].ticker;
+    const [s] = withAvgAdtv([{ ...lk.rows[t], ADTV_MB: 999 }], avgAdtvMap([{ Ticker: t, 'ADTV(MB)': null }], [t]));
+    expect([s.ADTV_MB, adtvText(s), lowLiquidity(s)]).toEqual([null, '—', false]);
+    for (const dir of ['asc', 'desc'] as const) {
+      const list = sortRows(rows, { sort: 'adtv', dir }, (r, i) => sortValue('desk', 'lekkung', 'adtv', r, i, { price: r.price, chg: r.chg }, r.ticker === t ? s : lk.rows[r.ticker]));
+      expect(list.at(-1)!.ticker, dir).toBe(t);
+    }
   });
   it('เรียงได้ทุกคอลัมน์ 2 ทิศ · ค่าว่างท้าย', () => {
     for (const k of SORT_KEYS) for (const dir of ['asc', 'desc'] as const) {

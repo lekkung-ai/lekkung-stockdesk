@@ -38,16 +38,20 @@ export function PickRow({ items, fixed, pool, sel, menuName, open, onToggle, onP
   const count = (i: PickItem) => (i.ok ? pickCount(pool, i.key) : null);
   const labels = items.map(i => `${i.label} ${count(i) ?? 'ดึงไม่สำเร็จ'}`).join('|');
   useLayoutEffect(() => {
-    if (fixed != null) return;
     const el = box.current, r = ruler.current;
     if (!el || !r) return;
     const measure = () => {
       const w = [...r.children].map(c => (c as HTMLElement).offsetWidth), menuW = w.pop()!;
       const at = items.findIndex(i => i.key === sel);
       const menu = (n: number) => (at >= n ? w[at] + ARROW : menuW);
-      const n = fitCount(w, el.clientWidth, menu, GAP);
-      // มือถือ + เลือก Lekkung Growth จากเมนู → เหลือ "ทั้งหมด" ปุ่มเดียว ไม่ให้ล้นจอ (สูตรอื่นคงเดิม)
-      setFit(sel === 'lekkung' && n === 2 && w[0] + w[1] + 2 * GAP + menu(2) > el.clientWidth ? 1 : n);
+      const width = (n: number) => w.slice(0, n).reduce((a, x) => a + x, 0) + GAP * (n - 1) + (n < w.length ? GAP + menu(n) : 0);
+      let n = fixed ?? fitCount(w, el.clientWidth, menu, GAP);
+      // ยังล้น (ชื่อที่เลือกจากเมนูยาว บนมือถือ) → ย้ายปุ่มเข้าเมนูจนเหลือ "ทั้งหมด" · ยังล้นอีก ปุ่มเมนูย่อชื่อเอง
+      // ที่ว่างนับถึงขอบจอ (ล้นเข้าแค่ขอบว่างของหน้า = จอไม่เลื่อน คงแบบเดิม)
+      const page = document.getElementById('app-scroll');
+      const room = page ? page.getBoundingClientRect().left + page.clientWidth - el.getBoundingClientRect().left : el.clientWidth;
+      while (n > 1 && width(n) > room) n--;
+      setFit(n);
     };
     measure();
     const watch = new ResizeObserver(measure);
@@ -56,8 +60,14 @@ export function PickRow({ items, fixed, pool, sel, menuName, open, onToggle, onP
     return () => watch.disconnect();
   }, [labels, fixed, sel, items]);
 
-  const shown = fixed ?? fit ?? items.length, rest = items.slice(shown), picked = rest.find(i => i.key === sel);
+  const shown = fit ?? fixed ?? items.length, rest = items.slice(shown), picked = rest.find(i => i.key === sel);
   const text = (i: PickItem) => <>{i.label} <span className={i.ok ? 'ml-0.5 opacity-70' : 'ml-0.5 text-amber-400'}>{count(i) ?? 'ดึงไม่สำเร็จ'}</span></>;
+  // ปุ่มเมนูที่แสดงชื่อที่เลือก: ที่ไม่พอ = ย่อชื่อด้วย … จำนวนเห็นเสมอ
+  const menuText = (i: PickItem) => (
+    <span className="flex min-w-0 items-center justify-center gap-1">
+      <span className="truncate">{i.label}</span>{' '}<span className={`flex-none ${i.ok ? 'ml-0.5 opacity-70' : 'ml-0.5 text-amber-400'}`}>{count(i) ?? 'ดึงไม่สำเร็จ'}</span>{' '}<span className="flex-none">▾</span>
+    </span>
+  );
   const button = (i: PickItem, cls: string) => {
     const n = count(i), on = sel === i.key;
     return (
@@ -72,7 +82,7 @@ export function PickRow({ items, fixed, pool, sel, menuName, open, onToggle, onP
       </div>
       {items.slice(0, shown).map(i => button(i, pill(sel === i.key, count(i) === 0)))}
       {rest.length > 0 && (
-        <Pop name="more" open={open} onToggle={onToggle} testId="qs-more-btn" label={picked ? <>{text(picked)} ▾</> : `${menuName} ▾`} cls={pill(!!picked, false)} panelCls={`${MENU_PANEL} right-0 flex w-64 flex-col p-2 max-md:w-auto`}>
+        <Pop name="more" open={open} onToggle={onToggle} testId="qs-more-btn" label={picked ? menuText(picked) : `${menuName} ▾`} cls={`${pill(!!picked, false).replace('flex-none', 'max-w-full min-w-0')}`} className={shown === 1 ? 'min-w-0 !shrink' : ''} panelCls={`${MENU_PANEL} right-0 flex w-64 flex-col p-2 max-md:w-auto`}>
           {rest.map(i => button(i, `flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-left text-body ${sel === i.key ? 'bg-white/[0.14] font-semibold' : 'hover:bg-white/[0.06]'}`))}
         </Pop>
       )}

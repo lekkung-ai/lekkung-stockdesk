@@ -7,12 +7,12 @@ import FirstDayCell from '@/components/FirstDayCell';
 import { formatPE } from '@/components/StrategyTable';
 import { pctFromFirstDay } from '@/lib/firstDay';
 import { fyShort, quarterShort } from '@/lib/growthPeriod';
-import { adtvText, ema10Diff, GOOD, lowLiquidity, mcapText, npGood, npPeriodTitle, npText, revGood, revText, roeGood, roeText, type LkData, type LkRow } from '@/lib/lekkungColumns';
+import { ADTV_TIP, adtvText, ema10Diff, GOOD, lowLiquidity, mcapText, npGood, npPeriodTitle, npText, revGood, revText, roeGood, roeText, type LkData, type LkRow } from '@/lib/lekkungColumns';
 import { fmt, signed } from '@/lib/scanDesk';
 import type { ScanStock } from '@/lib/scanPages';
 import type { Sort, SortKey } from '@/lib/scanSort';
 import { isNewFor } from '@/lib/scannerView';
-import { CARD, New, priceCls, StageBadge, upDown, type LivePrice } from './parts';
+import { CARD, New, priceCls, PriceHead, StageBadge, upDown, type LivePrice } from './parts';
 
 interface Props { lk: LkData; list: ScanStock[]; saved: ReadonlySet<string>; live: (r: ScanStock) => LivePrice; sort: Sort; onSort: (k: SortKey) => void; onOpen: (t: string) => void; onHistory: (t: string) => void; sortMenu: ReactNode }
 
@@ -22,9 +22,9 @@ const two = (a: ReactNode, b: ReactNode) => <div className="leading-tight">{a}<d
 
 /** ราคาเดียวกับ /lekkung: ราคาสดถ้ามี ไม่งั้นราคาปิดใน lekkung.json */
 const shownPrice = (s: LkRow, l: LivePrice) => l.real?.price ?? s.Close;
-interface Col { key: SortKey; head: string; title?: string; tier: 'main' | 'core' | 'side'; cell: (s: LkRow, r: ScanStock, l: LivePrice) => ReactNode }
+interface Col { key: SortKey; head: ReactNode; title?: string; tier: 'main' | 'core' | 'side'; cell: (s: LkRow, r: ScanStock, l: LivePrice) => ReactNode }
 const COLS: Col[] = [
-  { key: 'chg', head: 'ราคา', tier: 'main', title: 'เรียงตาม % วันนี้', cell: (s, _r, l) => two(<span className={priceCls(l)} data-v="price">{fmt(shownPrice(s, l))}</span>, <span className={upDown(l.chg)}>{signed(l.chg)}</span>) },
+  { key: 'chg', head: <PriceHead />, tier: 'main', title: 'เรียงตาม % วันนี้', cell: (s, _r, l) => two(<span className={priceCls(l)} data-v="price">{fmt(shownPrice(s, l))}</span>, <span className={upDown(l.chg)}>{signed(l.chg)}</span>) },
   { key: 'count', head: 'ติดสูตร', tier: 'side', cell: (_s, r) => r.keys.length },
   { key: 'days', head: 'Days', tier: 'core', title: 'วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ · กดเลขเพื่อดูย้อนหลัง', cell: s => s.days ?? '—' },
   { key: 'first', head: 'จากวันแรก', tier: 'core', cell: (s, _r, l) => <FirstDayCell first={s.first} pct={pctFromFirstDay(shownPrice(s, l), s.first)} /> },
@@ -35,7 +35,7 @@ const COLS: Col[] = [
   { key: 'high52', head: '52W H/L', tier: 'side', cell: s => <div className="text-label leading-tight"><div className="text-[#E24B4A]">{s['52W_High']?.toFixed(2) || '-'}</div><div className={GOOD}>{s['52W_Low']?.toFixed(2) || '-'}</div></div> },
   { key: 'ema10', head: 'vs EMA10', tier: 'side', cell: s => { const e = ema10Diff(s); return e ? <div className={`text-label leading-tight ${e.up ? GOOD : 'text-[#3B9EFF]'}`}><div>{e.bahtText}</div><div>{e.pctText}</div></div> : <span className="text-meta">—</span>; } },
   { key: 'mcap', head: 'Mkt Cap', tier: 'side', title: 'Market Cap (ล้านบาท)', cell: s => mcapText(s) },
-  { key: 'adtv', head: 'ADTV', tier: 'side', title: 'มูลค่าซื้อขายเฉลี่ยต่อวัน (ล้านบาท)', cell: s => <span className={lowLiquidity(s) ? 'font-semibold text-amber-400' : ''} title={lowLiquidity(s) ? 'สภาพคล่องต่ำกว่า 5 ลบ./วัน' : undefined}>{adtvText(s)}{lowLiquidity(s) && ' ⚠️'}</span> },
+  { key: 'adtv', head: 'ADTV', tier: 'side', title: ADTV_TIP, cell: s => <span className={lowLiquidity(s) ? 'font-semibold text-amber-400' : ''} title={lowLiquidity(s) ? 'สภาพคล่องต่ำกว่า 5 ลบ./วัน' : undefined}>{adtvText(s)}{lowLiquidity(s) && ' ⚠️'}</span> },
 ];
 const HIDE = { main: '', core: 'max-md:hidden', side: 'max-[1359px]:hidden' };
 
