@@ -6,7 +6,7 @@ import type { SeenBySource, SeenInfo } from './firstSeen';
 import { whyOf, type Cond, type WhyRaw } from './formulaWhy';
 import type { OvLight } from './overviewData';
 import type { FormulaData, TableId } from './formulaTable';
-import { breakoutHiddenWhy } from './breakoutColumns';
+import { breakoutHiddenWhy, listableWhy } from './breakoutColumns';
 import { breakoutChip, QS_MIN_PRICE, type QsInputs } from './quantScanner';
 import { num, RC_KEY, rowsOf, str, type QsReportCard, type RcKey } from './quantScannerInputs';
 import type { LightTable } from './reportCardLight';
@@ -90,8 +90,8 @@ export interface ScanPageData {
   tradeDate: string | null;
   dates: string[];
   set: [number, number] | null;
-  /** ตาราง Lekkung Growth (เฉพาะ /scan-desk) */
-  tables?: Record<TableId, FormulaData>;
+  /** ตารางของสูตร / กลยุทธ์ที่อยู่ในหน้านี้ (lib/formulaTable) */
+  tables?: Partial<Record<TableId, FormulaData>>;
 }
 
 // ── 9 สูตรของ Lekkung Stock Scanner ──
@@ -199,6 +199,16 @@ export function buildPages(raw: PagesRaw) {
     const all = [...new Set(list)].filter((t): t is string => typeof t === 'string');
     return { key, label, about, ok, hasFresh: raw.fresh[key] != null, total: all.length, excluded: PLAN_ORDER.some(k => k === key) ? all.filter(t => !listable(t)).length : 0, rc: raw.reportCard[key as RcKey] ?? null, byLight: raw.byLight?.[RC_KEY[key as RcKey] ?? ''] ?? null };
   };
+  // แถวของตาราง "อีก N ตัว": หุ้นในไฟล์ที่ไม่ขึ้นปุ่ม · ไม่ต้องมีกราฟ
+  const other = (page: PageId, key: string, t: string, why: string) => {
+    const s = row(page, t), first = raw.first?.[key]?.get(t);
+    return {
+      stock: { ...s, chart: 'none' as const, closes: [], ema50: [], fresh: raw.fresh[key]?.has(t) && !s.fresh.includes(key) ? [...s.fresh, key] : s.fresh, first: first != null ? { ...s.first, [key]: first } : s.first },
+      why,
+    };
+  };
+  const unlisted = (key: 'kell' | 'oneil') => [...new Set(files[key].filter((t): t is string => typeof t === 'string'))]
+    .filter(t => !listable(t)).map(t => other('scanner', key, t, listableWhy(base.get(t))));
   return {
     labels: { ...PLAN_LABEL, ...Object.fromEntries(ids.map(id => [id, labelOf(id)])) } as Record<string, string>,
     scanner: {
@@ -211,13 +221,10 @@ export function buildPages(raw: PagesRaw) {
       picks: ids.map(id => pick(id, labelOf(id), OWN[id]?.about ?? tvScans.get(id)?.rule ?? '', [...hits.get(id)!], okOf(id))),
       elsewhere: tickers.scanner.filter(t => !inPage.desk.has(t)),
     },
-    // หุ้นในไฟล์ Breakout ที่ไม่ขึ้นปุ่ม (ตาราง "อีก N ตัว") · ไม่ต้องมีกราฟ
-    breakoutOthers: inputs.breakout.filter(b => !hits.get('breakout')!.has(b.Ticker)).map(b => {
-      const s = row('desk', b.Ticker), first = raw.first?.breakout?.get(b.Ticker);
-      return {
-        stock: { ...s, chart: 'none' as const, closes: [], ema50: [], fresh: raw.fresh.breakout?.has(b.Ticker) ? [...s.fresh, 'breakout'] : s.fresh, first: first != null ? { ...s.first, breakout: first } : s.first },
-        why: breakoutHiddenWhy(b.toBreak, b.boxWidth, base.get(b.Ticker)),
-      };
-    }),
+    others: {
+      breakout: inputs.breakout.filter(b => !hits.get('breakout')!.has(b.Ticker)).map(b => other('desk', 'breakout', b.Ticker, breakoutHiddenWhy(b.toBreak, b.boxWidth, base.get(b.Ticker)))),
+      kell: unlisted('kell'),
+      oneil: unlisted('oneil'),
+    },
   };
 }

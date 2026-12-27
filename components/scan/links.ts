@@ -2,7 +2,7 @@ import { tableHref } from '@/lib/formulaTable';
 
 // หน้าของแต่ละกลยุทธ์ / สูตร และ Report Card ของมัน (ไม่มี = ไม่มีลิงก์)
 export const PAGE_HREF: Record<string, string> = {
-  sepa: '/sepa', vcp: '/sepa', kell: '/kell', rs7: '/rs-leaders', oneil: '/oneil',
+  sepa: '/sepa', vcp: '/sepa', kell: tableHref('kell'), rs7: '/rs-leaders', oneil: tableHref('oneil'),
   lekkung: tableHref('lekkung'), lekkung_daytrade: tableHref('lekkung_daytrade'), breakout: tableHref('breakout'),
 };
 export const RC_HREF: Record<string, string> = {

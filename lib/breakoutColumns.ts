@@ -41,9 +41,15 @@ export function breakoutHiddenWhy(toBreak: number | null, boxWidth: number | nul
   else if (boxWidth > BREAKOUT_BOX_WIDTH_MAX_DEFAULT) why.push(`กรอบกว้าง ${two(boxWidth)}% (เกิน ${BREAKOUT_BOX_WIDTH_MAX_DEFAULT}%)`);
   if (toBreak == null) why.push('ไม่มีระยะถึงขอบบน');
   else if (toBreak > BREAKOUT_TO_BREAK_MAX_DEFAULT) why.push(`ห่างขอบบน ${two(toBreak)}% (เกิน ${BREAKOUT_TO_BREAK_MAX_DEFAULT}%)`);
-  if (!base) why.push('ไม่มีในข้อมูลหุ้นหลัก');
-  else if (base.isFund) why.push('กองทุน / REIT');
-  else if (base.price == null) why.push('ไม่มีราคา');
-  else if (base.price < QS_MIN_PRICE) why.push(`ราคา ${two(base.price)} ต่ำกว่า ${QS_MIN_PRICE} บาท`);
+  const unlisted = listableWhy(base);
+  if (unlisted) why.push(unlisted);
   return why.join(' · ');
+}
+
+/** เหตุที่หุ้นไม่ขึ้นปุ่มเพราะไม่ใช่หุ้นสามัญราคา ≥ 2 บาท (ตรงกับ isListable) · ขึ้นได้ = '' */
+export function listableWhy(base: { isFund?: boolean; price: number | null } | undefined): string {
+  if (!base) return 'ไม่มีในข้อมูลหุ้นหลัก';
+  if (base.isFund) return 'กองทุน / REIT';
+  if (base.price == null) return 'ไม่มีราคา';
+  return base.price < QS_MIN_PRICE ? `ราคา ${two(base.price)} ต่ำกว่า ${QS_MIN_PRICE} บาท` : '';
 }

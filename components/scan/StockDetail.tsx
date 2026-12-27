@@ -139,7 +139,7 @@ function SeenItem({ label, info, price, main }: { label: string; info: SeenInfo 
 
 /** ตัวเลขของสูตรที่มีตารางของตัวเอง (ว่าง = สูตรอื่น / หุ้นนี้ไม่อยู่ในไฟล์) */
 function factsOf(data: ScanPageData, sel: string, ticker: string): [string, ReactNode | null][] {
-  const row = isTableId(sel) ? data.tables?.[sel].rows[ticker] : undefined;
+  const row = isTableId(sel) ? data.tables?.[sel]?.rows[ticker] : undefined;
   return row && isTableId(sel) ? FORMULA_SPECS[sel].facts(row as never) : [];
 }
 

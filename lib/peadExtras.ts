@@ -28,10 +28,10 @@ export type ScanKey = 'sepa' | 'lekkung' | 'kell' | 'breakout' | 'ppbp' | 'oneil
 export const SCAN_META: Record<ScanKey, { label: string; href: string }> = {
   sepa: { label: 'SEPA', href: '/sepa' },
   lekkung: { label: 'Lekkung Growth', href: tableHref('lekkung') },
-  kell: { label: 'Oliver Kell', href: '/kell' },
+  kell: { label: 'Oliver Kell', href: tableHref('kell') },
   breakout: { label: 'Breakout', href: tableHref('breakout') },
   ppbp: { label: 'PPBP', href: '/scan-desk?filter=ppbp' },
-  oneil: { label: 'CAN SLIM', href: '/oneil' },
+  oneil: { label: 'CAN SLIM', href: tableHref('oneil') },
 };
 
 /** Same palette the stock tables already use for Market Stage. */

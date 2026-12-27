@@ -47,7 +47,7 @@ describe('การเรียงใน URL', () => {
     }
   });
   it('คีย์เรียงของแต่ละสูตร: ทุกคีย์ใช้ได้อย่างน้อย 1 สูตร · ของสูตรอื่น = ค่าเริ่มต้น', () => {
-    for (const k of SORT_KEYS.filter(k => k !== 'first')) expect(canSort(k, rows, 'lekkung') || canSort(k, rows, 'lekkung_daytrade') || canSort(k, rows, 'breakout'), k).toBe(true);
+    for (const k of SORT_KEYS.filter(k => k !== 'first')) expect(canSort(k, rows, 'lekkung') || canSort(k, rows, 'lekkung_daytrade') || canSort(k, rows, 'breakout') || canSort(k, rows, 'kell') || canSort(k, rows, 'oneil'), k).toBe(true);
     expect(isDefaultSort(read('filter=lekkung&sort=vol'))).toBe(true);
     expect(isDefaultSort(read('filter=breakout&sort=tech'))).toBe(true);
     expect(viewFromUrl('desk', new URLSearchParams('filter=lekkung_daytrade'), rows, ['lekkung_daytrade'])).toMatchObject({ sort: 'chg', dir: 'desc' });
@@ -56,6 +56,12 @@ describe('การเรียงใน URL', () => {
     expect(read('filter=breakout')).toMatchObject({ sort: 'tobreak', dir: 'asc' });
     expect(viewToQuery('desk', { ...read('filter=breakout'), dir: 'desc' })).toContain('sort=tobreak&dir=desc');
     for (const k of ['tobreak', 'boxwidth', 'days'] as const) expect(sortOptions(rows, 'breakout')).toContain(k);
+    // ตารางใน /scanner: Kell เริ่มที่ระยะห่าง EMA10 น้อย→มาก · CAN SLIM เริ่มที่ RS มาก→น้อย · ไม่มี "ค่าเริ่มต้น (จำนวน)"
+    expect(viewFromUrl('scanner', new URLSearchParams('strategy=kell'), rows, ['kell'])).toMatchObject({ sort: 'dist', dir: 'asc' });
+    expect(viewFromUrl('scanner', new URLSearchParams('strategy=oneil'), rows, ['oneil'])).toMatchObject({ sort: 'rs', dir: 'desc' });
+    expect(viewFromUrl('scanner', new URLSearchParams('strategy=kell&sort=count'), rows, ['kell'])).toMatchObject({ sort: 'dist' });
+    expect(sortOptions(rows, 'kell')).not.toContain('count');
+    expect(viewFromUrl('scanner', new URLSearchParams('strategy=sepa'), rows, ['sepa'])).toMatchObject({ sort: 'count', dir: 'desc' });
   });
   it('ค่าที่ไม่รู้จัก = ค่าเริ่มต้น', () => {
     for (const q of ['sort=zzz', 'sort=zzz&dir=asc', 'dir=asc', 'sort=first', 'filter=any&sort=first']) expect(isDefaultSort(read(q))).toBe(true);

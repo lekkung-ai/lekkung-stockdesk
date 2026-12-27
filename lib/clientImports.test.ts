@@ -51,7 +51,7 @@ const clients = ['app', 'components', 'lib', 'context'].map(d => path.join(ROOT,
 describe('ไฟล์ข้อมูลใน browser', () => {
   it('ตัวไล่ import ใช้ได้จริง (เจอไฟล์ที่รู้ว่ามี)', () => {
     expect(clients.length).toBeGreaterThan(50);
-    expect(chain(reach([path.join(ROOT, 'app/kell/KellClient.tsx')]), 'data/scans/oliver_kell.json')).toContain('lib/strategyData/kell.ts');
+    expect(chain(reach([path.join(ROOT, 'app/sepa/SepaClient.tsx')]), 'data/scans/sepa.json')).toContain('lib/strategyData/sepa.ts');
   });
 
   it("ไฟล์ 'use client' (รวมที่ import ต่อ) ไม่พา report_card.json", () => {

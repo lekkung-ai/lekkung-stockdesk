@@ -8,7 +8,9 @@ const nextConfig: NextConfig = {
     const formula = '(?:th_[a-z0-9_]+|lekkung|lekkung_daytrade|breakout|ppbp|any|multi)';
     return [
       { source: '/sector-rotation', destination: '/sector-flow', permanent: false },
-      // หน้าแยกของ 3 สูตรย้ายเข้าตารางใน /scan-desk (query เดิม เช่น ?adtv= ส่งต่อไปเอง) (ตรงกับ tableHref ใน lib/formulaTable.ts)
+      // หน้าแยกของสูตร / กลยุทธ์ย้ายเข้าตารางใน /scanner และ /scan-desk (query เดิม เช่น ?adtv= ส่งต่อไปเอง) (ตรงกับ tableHref ใน lib/formulaTable.ts)
+      { source: '/kell', destination: '/scanner?strategy=kell&view=table', permanent: false },
+      { source: '/oneil', destination: '/scanner?strategy=oneil&view=table', permanent: false },
       { source: '/breakout', destination: '/scan-desk?filter=breakout&view=table', permanent: false },
       { source: '/lekkung', destination: '/scan-desk?filter=lekkung&view=table', permanent: false },
       { source: '/lekkung-daytrade', destination: '/scan-desk?filter=lekkung_daytrade&view=table', permanent: false },

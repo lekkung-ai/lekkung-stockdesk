@@ -11,6 +11,8 @@ import { isObj, num, reportCardsFromRaw, rowsOf, str } from '@/lib/quantScannerI
 import { readByLight } from '@/lib/reportCardLight';
 import type { FormulaData, TableId } from '@/lib/formulaTable';
 import type { BoRow } from '@/lib/breakoutColumns';
+import type { KellRow } from '@/lib/kellColumns';
+import type { OneilRow } from '@/lib/oneilColumns';
 import { avgAdtvMap, withAvgAdtv } from '@/lib/lekkungColumns';
 import { pct } from '@/lib/strategyData/pct';
 import type { DtRow, LekkungDaytradeEntry } from '@/lib/lekkungDaytradeColumns';
@@ -43,7 +45,7 @@ const sectorName = (t: string) => tickerToSector[t]?.sector ?? null;
 interface TableFiles { lekkung: unknown; lekkungHistory: unknown; incomplete: unknown; lekkungDiff: unknown; marketStage: unknown; daytrade: unknown; daytradeDiff: unknown; breakout: unknown; breakoutHistory: unknown; breakoutDiff: unknown; breakoutOthers: FormulaData['others'] }
 
 /** แถวของตารางสูตรใน /scan-desk (Lekkung Growth · Lekkung Daytrade · Breakout) */
-function formulaTables(f: TableFiles): Record<TableId, FormulaData> {
+function formulaTables(f: TableFiles): Partial<Record<TableId, FormulaData>> {
   const first = isObj(f.lekkungHistory) && Array.isArray(f.lekkungHistory.tickers) ? buildFirstDayMap(f.lekkungHistory as unknown as ScanHistoryData) : new Map();
   const raw = (rowsOf(f.lekkung) as unknown as LekkungEntry[]).filter(r => str(r.Ticker));
   const growth = withAvgAdtv(raw, avgAdtvMap(f.marketStage, raw.map(r => r.Ticker)));
@@ -66,6 +68,25 @@ function formulaTables(f: TableFiles): Record<TableId, FormulaData> {
       rows: Object.fromEntries(dt.map((r): [string, DtRow] => [r.Ticker, { ...r, days: daysInScan('lekkung_daytrade', r.Ticker), sector: sectorName(r.Ticker) }])),
       generatedAt: str(dtFile.generated_at), universe: num(dtFile.universe_count), incomplete: [], dropped: droppedOf(f.daytradeDiff),
     },
+  };
+}
+
+/** แถวของไฟล์สแกน + จำนวนวัน / ราคาวันแรกของไม้ / กลุ่มธุรกิจ */
+function scanRows<R>(file: unknown, history: unknown, scan: 'kell' | 'oneil'): Record<string, R> {
+  const first = isObj(history) && Array.isArray(history.tickers) ? buildFirstDayMap(history as unknown as ScanHistoryData) : new Map();
+  return Object.fromEntries(rowsOf(file).flatMap(r => {
+    const t = str(r.Ticker);
+    return t ? [[t, { ...r, days: daysInScan(scan, t), first: first.get(t) ?? null, sector: sectorName(t) } as R]] : [];
+  }));
+}
+
+interface ScannerFiles { kell: unknown; kellHistory: unknown; kellDiff: unknown; oneil: unknown; oneilHistory: unknown; oneilDiff: unknown; others: { kell: FormulaData['others']; oneil: FormulaData['others'] } }
+
+/** แถวของตารางกลยุทธ์ใน /scanner (Oliver Kell · CAN SLIM) */
+function scannerTables(f: ScannerFiles): Partial<Record<TableId, FormulaData>> {
+  return {
+    kell: { rows: scanRows<KellRow>(f.kell, f.kellHistory, 'kell'), generatedAt: getScanGeneratedAt('oliver_kell'), incomplete: [], dropped: droppedOf(f.kellDiff), others: f.others.kell },
+    oneil: { rows: scanRows<OneilRow>(f.oneil, f.oneilHistory, 'oneil'), generatedAt: getScanGeneratedAt('oneil'), incomplete: [], dropped: droppedOf(f.oneilDiff), others: f.others.oneil },
   };
 }
 
@@ -139,17 +160,21 @@ export function loadScanPage(page: PageId): ScanPageData {
     byLight: readByLight(reportCard)?.scans,
   });
   const set = (tvDesk?.setClose ?? []).slice(-2).map(num);
-  const { breakoutOthers, ...own } = { breakoutOthers: built.breakoutOthers, ...built[page] };
+  const own = built[page];
   return {
     page, ...own, labels: built.labels,
     light: ov.light, overviewAsOf: ov.asOf, generatedAt, scanDate,
     tradeDate: tvDesk?.tradeDate ?? null, dates: tvDesk?.dates ?? [],
     set: set[0] != null && set[1] != null ? [set[0], set[1]] : null,
     ...(page === 'desk' ? { tables: formulaTables({
-      lekkung, lekkungHistory: lekkungHist, marketStage, daytrade, daytradeDiff, breakout, breakoutHistory: breakoutHist, breakoutOthers,
+      lekkung, lekkungHistory: lekkungHist, marketStage, daytrade, daytradeDiff, breakout, breakoutHistory: breakoutHist, breakoutOthers: built.others.breakout,
       breakoutDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_diff.json')),
       incomplete: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), lekkungDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')),
-    }) } : {}),
+    }) } : { tables: scannerTables({
+      kell: readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell.json')), kellHistory: kellHist, kellDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell_diff.json')),
+      oneil: oneilFile, oneilHistory: oneilHist, oneilDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'oneil_diff.json')),
+      others: { kell: built.others.kell, oneil: built.others.oneil },
+    }) }),
   };
 }
 

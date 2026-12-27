@@ -10,7 +10,7 @@ import daytradeDiff from '@/data/scans/lekkung_daytrade_diff.json';
 import lekkungFile from '@/data/scans/lekkung.json';
 import marketStage from '@/data/scans/market_stage.json';
 import scanDays from '@/data/scans/scan_days.json';
-import { breakoutButtonCount } from '@/lib/breakoutCount';
+import { breakoutButtonCount } from '@/lib/buttonCounts';
 import type { BoRow } from '@/lib/breakoutColumns';
 import { formatPE } from '@/components/StrategyTable';
 import type { TableId } from '@/lib/formulaTable';
@@ -25,7 +25,7 @@ import { FORMULA_SPECS } from './formulaTables';
 
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(), usePathname: () => '/scan-desk', useRouter: () => ({ push: () => {}, replace: () => {} }) }));
 
-const data = loadScanPage('desk'), tables = data.tables!;
+const data = loadScanPage('desk'), tables = data.tables as Required<NonNullable<typeof data.tables>>;
 const lk = tables.lekkung as { rows: Record<string, LkRow> } & typeof tables.lekkung;
 const dt = tables.lekkung_daytrade.rows as Record<string, DtRow>;
 const rowsFor = (id: TableId) => data.rows.filter(r => r.keys.includes(id));

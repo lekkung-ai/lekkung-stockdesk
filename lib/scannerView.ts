@@ -1,7 +1,7 @@
 // สถานะของ /scanner และ /scan-desk (ปุ่มที่เลือก / สถานะ / ตัวกรอง) ↔ URL และการนับเลขบนปุ่ม — ฟังก์ชันล้วน ใช้กติกาเดียวกันทั้ง 2 หน้า
 // เลขบนปุ่ม = จำนวนหุ้นที่จะเห็นเมื่อกดปุ่มนั้น · เลือกได้ทีละปุ่ม · กดซ้ำ = กลับไป "ทั้งหมด"
 import type { QsTab } from './quantScanner';
-import { isTableId } from './formulaTable';
+import { HAS_OTHERS, isTableId } from './formulaTable';
 import { DEFAULT_MIN_ADTV_MB, inMinAdtv, parseAdtv } from './liquidity';
 import { formulaFamilies, type PageId, type ScanStock } from './scanPages';
 import { ALL_STAGES, parseStages } from './scannerQuery';
@@ -69,7 +69,7 @@ export const toggleStage = (v: ScanView, s: string): ScanView => {
 /** ค่าที่ปุ่มที่เลือกไม่มี (การเรียง / โหมดของตารางสูตร) → กลับค่าเริ่มต้น */
 export const fitSort = (v: ScanView, rows: ScanStock[]): ScanView => {
   const out = canSort(v.sort, rows, v.sel) ? v : { ...v, ...defaultSort(v.sel) };
-  const ok = isTableId(out.sel) ? out.lk !== 'others' || out.sel === 'breakout' : !out.lk && !out.hist;
+  const ok = isTableId(out.sel) ? out.lk !== 'others' || HAS_OTHERS.has(out.sel) : !out.lk && !out.hist;
   return ok ? out : { ...out, lk: null, hist: null };
 };
 /** กดปุ่มเลือก: ถ้ากำลังเรียงแบบค่าเริ่มต้น → ใช้ค่าเริ่มต้นของปุ่มใหม่ */

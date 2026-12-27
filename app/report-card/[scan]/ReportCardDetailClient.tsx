@@ -56,9 +56,9 @@ const CHART_MARK = 'rgba(255,255,255,0.75)';
 const SCAN_ROUTE_MAP: Record<string, string> = {
   lekkung_growth: tableHref('lekkung'),
   sepa: '/sepa',
-  kell: '/kell',
+  kell: tableHref('kell'),
   breakout: tableHref('breakout'),
-  oneil: '/oneil',
+  oneil: tableHref('oneil'),
   ppbp: '/scan-desk?filter=ppbp',
 };
 

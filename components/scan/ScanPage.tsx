@@ -174,13 +174,14 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     update({ ...v, ticker: null });
   };
 
-  // สูตรที่มีตารางของตัวเอง (Lekkung Growth / Daytrade): ข้อมูลแถว + คอลัมน์
+  // สูตร / กลยุทธ์ที่มีตารางของตัวเอง: ข้อมูลแถว + คอลัมน์
   const tableId = isTableId(v.sel) ? v.sel : null;
-  const ft = tableId && data.tables ? { id: tableId, data: data.tables[tableId], spec: FORMULA_SPECS[tableId] } : null;
+  const tableData = tableId ? data.tables?.[tableId] : undefined;
+  const ft = tableId && tableData ? { id: tableId, data: tableData, spec: FORMULA_SPECS[tableId] } : null;
   const ftRow = (t: string) => ft?.data.rows[t] as Parameters<NonNullable<typeof ft>['spec']['chg']>[0] | undefined;
   // หุ้นในตาราง "อีก N ตัว" บางตัวไม่อยู่ในรายชื่อของหน้า → ขอราคาสดด้วย
   const others = ft?.data.others;
-  const { priceMap, changePctMap, fetchDone, fetchedAt } = useLivePrices(useMemo(() => [...new Set([...rows.map(r => r.ticker), ...(data.tables?.breakout.others ?? []).map(o => o.stock.ticker)])], [rows, data.tables]));
+  const { priceMap, changePctMap, fetchDone, fetchedAt } = useLivePrices(useMemo(() => [...new Set([...rows.map(r => r.ticker), ...Object.values(data.tables ?? {}).flatMap(t => t.others ?? []).map(o => o.stock.ticker)])], [rows, data.tables]));
   const title = livePriceTitle(fetchedAt);
   const day = useDayLabel(data.scanDate), d = (text: string) => dated(text, day);
   const live = (r: ScanStock): LivePrice => {
@@ -198,10 +199,13 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       // ค่าที่กำลังเรียง (ที่ยังไม่เห็นในแถว)
       const s = ftRow(r.ticker);
       const extra = v.sort === 'first' ? firstText() : v.sort === 'rs' ? `RS ${r.rs ?? '—'}` : v.sort === 'adtv' ? `ซื้อขาย ${fmt(v.sel === 'lekkung' && s ? (s as { ADTV_MB?: number | null }).ADTV_MB ?? null : r.adtv, 1)} ลบ.`
-        : ft && s ? ft.spec.second(v.sort, s) : null;
+        : ft && s ? ft.spec.second(v.sort, s, r) : null;
       return `ติด ${r.keys.length} สูตร${extra ? ` · ${extra}` : ''}`;
     }
     if (v.sort === 'first') return firstText();
+    // กลยุทธ์ที่มีตาราง: ค่าที่กำลังเรียง
+    const own = ftRow(r.ticker), extra = ft && own ? ft.spec.second(v.sort, own, r) : null;
+    if (extra) return extra;
     const s = secondFor(r);
     return s.passed ? <span className="whitespace-nowrap text-amber-300" data-testid="qs-passed-short">{s.text}</span> : d(s.text);
   };
@@ -211,7 +215,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   // เรียงเอง = รายชื่อเดียวไม่แบ่งกลุ่ม · ค่าเริ่มต้น = ลำดับเดิม (scanner แบ่งกลุ่มสถานะ)
   const list = useMemo(() => (isServerOrder(v) ? orderOf(page, matched, v.sel, v.state)
     : sortRows(matched, v, (r, i) => {
-      const s = data.tables && isTableId(v.sel) ? data.tables[v.sel].rows[r.ticker] : undefined;
+      const s = isTableId(v.sel) ? data.tables?.[v.sel]?.rows[r.ticker] : undefined;
       const fileChg = s && isTableId(v.sel) ? FORMULA_SPECS[v.sel].chg(s as never) : null;
       return sortValue(page, v.sel, v.sort, r, i, { price: frozen.priceMap[r.ticker] ?? r.price, chg: frozen.changePctMap[r.ticker] ?? fileChg ?? r.chg }, s as never);
     })), [page, matched, v, frozen, data.tables]);
@@ -228,19 +232,21 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const order = useMemo(() => pickOrder(page, data.picks, phone), [page, data.picks, phone]);
 
   // สูตรที่มีตาราง: ต่อท้ายทุกคอลัมน์ของไฟล์สแกน (ค่าว่าง = '' ไม่งั้น exportToCSV ตัดคอลัมน์ทิ้ง)
-  const rowCsv = (t: string) => Object.fromEntries(Object.entries(ft?.data.rows[t] ?? {}).filter(([k]) => !['days', 'first', 'sector'].includes(k)).map(([k, x]) => [k, x ?? '']));
+  const rowCsv = (t: string) => Object.fromEntries(Object.entries(ft?.data.rows[t] ?? {}).filter(([k]) => !['days', 'first', 'sector'].includes(k)).map(([k, x]) => [ft?.spec.csvNames?.[k] ?? k, x ?? '']));
   const csv = () => exportToCSV((v.lk === 'others' ? otherList : list).map(r => ({
     ticker: r.ticker, stage: r.stage, price: r.price, rs: r.rs, adtv_mb: r.adtv, tab: scanner ? stateOf(r, ANY) : '',
     strategies: scanner ? r.chips.map(c => `${labels[c.key]}:${c.status}`).join(' | ') : r.cross.map(k => labels[k]).join(' | '),
     formulas: (scanner ? r.cross : r.keys).map(k => labels[k]).join(' | '),
     ...(ft ? rowCsv(r.ticker) : {}),
-  })), scanner ? 'quant_scanner.csv' : 'scan_desk.csv');
+  })), ft?.spec.file ?? (scanner ? 'quant_scanner.csv' : 'scan_desk.csv'));
 
   const cleared: ScanView = { ...v, lk: null, hist: null, state: 'all', need: [], mine: false, stages: new Set(), subsector: null, minAdtv: DEFAULT_MIN_ADTV_MB };
   const reset = <button type="button" onClick={() => update({ ...repick({ ...v, sel: ANY }, ANY, rows), state: 'all', need: [], mine: false, stages: new Set(), subsector: null, minAdtv: 0 })} className={`${BTN} mt-3`}>ล้างตัวกรองทั้งหมด</button>;
   const empty: ReactNode = v.state !== 'all' && listOf(rows, { ...v, state: 'all' }, saved).length > 0
     ? <>{d(`วันนี้ไม่มีหุ้น “${STATE_LABEL[v.state]}”`)}<br /><button type="button" onClick={() => update({ ...v, state: 'all' })} className={`${BTN} mt-3`} data-testid="qs-empty-all">ดูทุกสถานะ {listOf(rows, { ...v, state: 'all' }, saved).length} ตัว</button></>
-    : <>{v.mine ? 'ไม่มีหุ้นใน My Stocks ที่ตรงกับที่เลือก' : 'ไม่มีหุ้นตามที่เลือก'}<br />{reset}</>;
+    // สแกนของตารางนี้ไม่เจอเลย ≠ โดนตัวกรองซ่อน
+    : ft && Object.keys(ft.data.rows).length === 0 ? 'วันนี้ไม่มีหุ้นผ่าน'
+      : <>{v.mine ? 'ไม่มีหุ้นใน My Stocks ที่ตรงกับที่เลือก' : 'ไม่มีหุ้นตามที่เลือก'}<br />{reset}</>;
 
   const actions = cur && (
     <>
@@ -275,7 +281,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
           'เลขบนปุ่ม = จำนวนหุ้นที่จะเห็นเมื่อกด · กดซ้ำเพื่อกลับไป “ทั้งหมด”', 'ลูกศรในกราฟ: ส้ม = เจอครั้งแรก · เขียว = เจอใหม่หลังหลุดไป 5 วัน · เทา = ติดตั้งแต่เริ่มเก็บข้อมูล',
           'แท่งวอลุ่มสีม่วง = วันขึ้นที่วอลุ่มมากกว่าทุกวันลงใน 10 วันก่อน (PPBP)', `${tvPriceNote(fetchedAt)} · ตัวเลขสีจาง = ราคาปิดของสแกน`,
         ]).map(x => <li key={x}>{d(x)}</li>)}
-        {v.sel === 'lekkung_daytrade' && [criteriaText(data.tables?.lekkung_daytrade.universe ?? null), `คอลัมน์: Vol = ${DT_TIPS.vol} · Rel Vol = ${DT_TIPS.relvol} · Mkt Cap = ${DT_TIPS.mcap} · EPS = ${DT_TIPS.eps} · EPS โต = ${DT_TIPS.epsg} · % เหนือ EMA200 = ${DT_TIPS.ema200}`, `Tech Rating = ${DT_TIPS.tech}`, DT_SOURCE].map(x => <li key={x} data-testid="qs-how-daytrade">{x}</li>)}
+        {v.sel === 'lekkung_daytrade' && [criteriaText(data.tables?.lekkung_daytrade?.universe ?? null), `คอลัมน์: Vol = ${DT_TIPS.vol} · Rel Vol = ${DT_TIPS.relvol} · Mkt Cap = ${DT_TIPS.mcap} · EPS = ${DT_TIPS.eps} · EPS โต = ${DT_TIPS.epsg} · % เหนือ EMA200 = ${DT_TIPS.ema200}`, `Tech Rating = ${DT_TIPS.tech}`, DT_SOURCE].map(x => <li key={x} data-testid="qs-how-daytrade">{x}</li>)}
         {v.sel === 'breakout' && <li data-testid="qs-how-breakout">% To Break: {TO_BREAK_TIP} · ตัวที่อยู่ในสแกนแต่ไม่ขึ้นปุ่ม ดูที่ “อีก N ตัว”</li>}
       </ul>
     </Pop>
@@ -382,7 +388,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       <PickRow items={order.items} fixed={order.fixed} pool={pool} sel={v.sel} menuName={scanner ? 'อื่น ๆ' : 'สูตรอื่น'} open={pop === 'more'} onToggle={() => togglePop('more')} onPick={onPick} />
       {scanner && <p className="text-label text-meta md:hidden">{dateText}</p>}
       <About data={data} pool={pool} v={v} />
-      {ft && <FormulaBar data={ft.data} mode={v.lk} onMode={m => setLk(m)} fresh={pool.filter(r => r.fresh.includes(ft.id)).length}
+      {ft && <FormulaBar data={ft.data} mode={v.lk} onMode={m => setLk(m)} fresh={scanner && data.picks.find(x => x.key === ft.id)?.hasFresh === false ? '—' : pool.filter(r => r.fresh.includes(ft.id)).length}
         hidden={rows.filter(r => r.keys.includes(ft.id) && (r.adtv != null ? r.adtv < v.minAdtv : v.minAdtv > 0)).length} minAdtv={v.minAdtv} onShowHidden={() => update({ ...v, minAdtv: 0 })} />}
       {alerts}
 

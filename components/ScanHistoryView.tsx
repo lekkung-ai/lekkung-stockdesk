@@ -251,7 +251,7 @@ export default function ScanHistoryView({
           </p>
 
           {totalPages > 1 && (
-            <div className="flex items-center gap-1.5">
+            <div className="flex max-w-full flex-wrap items-center justify-center gap-1.5">
               <button
                 onClick={() => setCurrentPage(p => Math.max(p - 1, 1))}
                 disabled={safePage === 1}
@@ -260,7 +260,7 @@ export default function ScanHistoryView({
                 ‹ ก่อนหน้า
               </button>
 
-              <div className="flex items-center gap-1 px-1">
+              <div className="flex min-w-0 flex-wrap items-center justify-center gap-1 px-1">
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => (
                   <button
                     key={p}

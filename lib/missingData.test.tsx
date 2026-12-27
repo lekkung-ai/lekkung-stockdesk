@@ -27,10 +27,10 @@ describe('1 จำนวนวันในสแกน', () => {
   });
 
   it('ไม่มีหน้าไหนใส่ 1 แทนเอง', () => {
-    for (const p of ['sepa/SepaClient', 'kell/KellClient', 'oneil/OneilClient']) {
+    for (const p of ['sepa/SepaClient']) {
       expect(fs.readFileSync(`app/${p}.tsx`, 'utf-8')).not.toMatch(/daysInScan\([^)]*\)\s*\?\?\s*-?\d/);
     }
-    // ตารางสูตรใน /scan-desk (แทน /lekkung, /lekkung-daytrade, /breakout)
+    // ตารางสูตรใน /scan-desk (แทน /lekkung, /lekkung-daytrade, /breakout) และ /scanner (แทน /kell, /oneil)
     for (const p of ['lib/scanPagesData.ts', 'components/scan/FormulaTable.tsx', 'components/scan/formulaTables.tsx']) {
       expect(fs.readFileSync(p, 'utf-8')).not.toMatch(/daysInScan\([^)]*\)\s*\?\?\s*-?\d/);
     }

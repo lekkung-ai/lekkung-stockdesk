@@ -4,11 +4,13 @@
 import type { ReactNode } from 'react';
 import FirstDayCell, { FIRST_DAY_TIP } from '@/components/FirstDayCell';
 import NewsFlagBadges from '@/components/NewsFlagBadges';
-import { formatPE } from '@/components/StrategyTable';
+import { formatPE, rsColor } from '@/components/StrategyTable';
 import { boxHighText, boxWidthCls, boxWidthText, sma150Cls, sma150Text, TO_BREAK_TIP, toBreakCls, toBreakText, toEdgeText, type BoRow } from '@/lib/breakoutColumns';
 import { isBreakoutBroke } from '@/lib/breakoutRules';
 import { pctFromFirstDay } from '@/lib/firstDay';
 import type { TableId } from '@/lib/formulaTable';
+import { ema10Text, KELL_CSV_NAMES, KELL_DIST_TIP, kellDistColor, kellDistText, type KellRow } from '@/lib/kellColumns';
+import { fromHighText, nearHigh, oneilMcapText, oneilRoeGood, oneilRoeText, price2, profitGood, profitText, type OneilRow } from '@/lib/oneilColumns';
 import { fyShort, quarterShort } from '@/lib/growthPeriod';
 import { ADTV_TIP, adtvText, ema10Diff, GOOD, lowLiquidity, mcapText, npGood, npPeriodTitle, npText, revGood, revText, roeGood, roeText, type LkRow } from '@/lib/lekkungColumns';
 import { analystCls, analystRatingLabel, divText, DT_TIPS, epsGrowthCls, fmt as dtFmt, fmtSigned, mcapMbText, relVolHot, relVolText, techCls, techRatingLabel, volText, type DtRow } from '@/lib/lekkungDaytradeColumns';
@@ -26,13 +28,16 @@ export interface FormulaSpec<R extends { days: number | null; sector: string | n
   /** % วันนี้ของแถวเมื่อไม่มีราคาสด (ใช้เรียง) */
   chg: (s: R) => number | null | undefined;
   /** ข้อความค่าที่กำลังเรียง บรรทัดรองของรายชื่อ */
-  second: (k: SortKey, s: R) => string | null;
+  second: (k: SortKey, s: R, r: ScanStock) => string | null;
   /** ตัวเลขเพิ่มในแถบ "ตัวเลขอื่น" ของมุมมองทีละตัว (ชื่อซ้ำกับของเดิม = แทนของเดิม) */
   facts: (s: R) => [string, ReactNode | null][];
   /** ป้ายต่อท้ายชื่อหุ้น (ในปุ่ม) */
   tags?: (s: R) => ReactNode;
   /** ใต้ชื่อหุ้น นอกปุ่ม (ป้ายข่าวมีลิงก์ของตัวเอง) */
   below?: (ticker: string) => ReactNode;
+  /** ชื่อไฟล์ CSV (ไม่มี = ชื่อไฟล์ของหน้า) · ชื่อคอลัมน์ที่เปลี่ยนใน CSV */
+  file?: string;
+  csvNames?: Record<string, string>;
 }
 
 const two = (a: ReactNode, b: ReactNode) => <div className="leading-tight">{a}<div className="text-label text-meta">{b}</div></div>;
@@ -136,6 +141,61 @@ const breakout: FormulaSpec<BoRow> = {
   facts: s => [['SMA150 Chg', s.SMA150_Chg != null ? <span className={sma150Cls(s.SMA150_Chg)}>{sma150Text(s.SMA150_Chg)}</span> : null]],
 };
 
+const ADTV50 = 'มูลค่าซื้อขายเฉลี่ย 50 วัน (ล้านบาท/วัน)';
+const passed: Col<unknown> = { key: 'passed', head: 'ผ่านกลยุทธ์', tier: 'side', cell: (_s, r) => r.keys.length };
+const rsCell: Col<unknown> = { key: 'rs', head: 'RS', tier: 'core', cell: (_s, r) => (r.rs == null ? <span className="text-meta">—</span> : <span className="font-semibold" style={{ color: rsColor(r.rs) }}>{r.rs}</span>) };
+const adtv50: Col<unknown> = { key: 'adtv', head: 'ADTV', tier: 'side', title: ADTV50, cell: (_s, r) => r.adtv?.toFixed(0) ?? '—' };
+/** ค่าที่อยู่ในข้อมูลหุ้นหลัก (ไม่ได้อยู่ในแถวของไฟล์สแกน) */
+const common = (k: SortKey, r: ScanStock) => (k === 'rs' ? `RS ${r.rs ?? '—'}` : k === 'adtv' ? `ซื้อขาย ${r.adtv?.toFixed(1) ?? '—'} ลบ.` : k === 'passed' ? `ผ่าน ${r.keys.length} กลยุทธ์` : null);
+
+const kell: FormulaSpec<KellRow> = {
+  phoneFallback: 'dist',
+  chg: () => null,
+  below: ticker => <NewsFlagBadges ticker={ticker} />,
+  file: 'kell_emac.csv',
+  csvNames: KELL_CSV_NAMES,
+  cols: [
+    { key: 'signal', head: 'Signal', tier: 'core', cell: s => <span className={`rounded px-1.5 text-label font-semibold ${s.Signal === 'EMAC Buy' ? 'bg-[#EAF3DE] text-[#27500A]' : 'bg-[#E6F1FB] text-[#0C447C]'}`}>{s.Signal}</span> },
+    { key: 'chg', head: <PriceHead />, tier: 'main', title: 'เรียงตาม % วันนี้', cell: (s, _r, l) => price(l.real?.price ?? s.Price, l, l.chg) },
+    passed,
+    days<KellRow>('วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ · กดเลขเพื่อดูย้อนหลัง'),
+    { key: 'first', head: 'จากวันแรก', tier: 'core', title: FIRST_DAY_TIP, cell: (s, _r, l) => <FirstDayCell first={s.first} pct={pctFromFirstDay(l.real?.price ?? s.Price, s.first)} /> },
+    { key: 'emaval', head: 'EMA10', tier: 'side', cell: s => ema10Text(s.EMA10) },
+    { key: 'dist', head: 'ห่าง EMA10', tier: 'core', title: KELL_DIST_TIP, cell: s => <span className="font-semibold" style={s['Dist_EMA10_%'] == null ? undefined : { color: kellDistColor(s['Dist_EMA10_%']) }}>{kellDistText(s['Dist_EMA10_%'])}</span> },
+    rsCell,
+    adtv50,
+  ],
+  second: (k, s, r) => k === 'dist' ? `ห่าง EMA10 ${kellDistText(s['Dist_EMA10_%'])}` : k === 'signal' ? s.Signal : k === 'days' ? `Days ${s.days ?? '—'}` : k === 'emaval' ? `EMA10 ${ema10Text(s.EMA10)}` : common(k, r),
+  facts: s => [['Signal', s.Signal]],
+};
+
+const oneil: FormulaSpec<OneilRow> = {
+  phoneFallback: 'rs',
+  chg: () => null,
+  file: 'oneil_canslim.csv',
+  cols: [
+    { key: 'chg', head: <PriceHead />, tier: 'main', title: 'เรียงตาม % วันนี้', cell: (s, _r, l) => price(l.real?.price ?? s.Price, l, l.chg) },
+    passed,
+    days<OneilRow>('วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ · กดเลขเพื่อดูย้อนหลัง'),
+    { key: 'first', head: 'จากวันแรก', tier: 'core', title: FIRST_DAY_TIP, cell: (s, _r, l) => <FirstDayCell first={s.first} pct={pctFromFirstDay(l.real?.price ?? s.Price, s.first)} /> },
+    { key: 'high52', head: '52W H/L', tier: 'side', cell: s => <div className="text-label leading-tight"><div className="text-[#E24B4A]">{price2(s['52W_High'])}</div><div className={GOOD}>{price2(s['52W_Low'])}</div></div> },
+    { key: 'from52', head: 'จาก 52W High', tier: 'core', cell: s => <span className={nearHigh(s['%_From_52W_High']) ? GOOD : ''}>{fromHighText(s['%_From_52W_High'])}</span> },
+    { key: 'pe', head: 'P/E', tier: 'core', cell: s => formatPE(s.PE_Ratio) },
+    { key: 'roe', head: 'ROE', tier: 'core', cell: s => <span className={oneilRoeGood(s.ROE) ? GOOD : ''}>{oneilRoeText(s.ROE)}</span> },
+    { key: 'np', head: 'กำไรโต YoY', tier: 'core', cell: s => <span className={profitGood(s.Profit_Growth_YoY) ? GOOD : ''}>{profitText(s.Profit_Growth_YoY)}</span> },
+    { key: 'mcap', head: 'Mkt Cap', tier: 'side', title: 'Market Cap (ล้านบาท)', cell: s => oneilMcapText(s.Market_Cap) },
+    adtv50,
+    rsCell,
+  ],
+  second: (k, s, r) => k === 'from52' ? `จาก 52W High ${fromHighText(s['%_From_52W_High'])}` : k === 'high52' ? `สูงสุด 52 สัปดาห์ ${price2(s['52W_High'])}` : k === 'pe' ? `P/E ${s.PE_Ratio == null ? '—' : s.PE_Ratio.toFixed(1)}`
+    : k === 'roe' ? `ROE ${oneilRoeText(s.ROE)}` : k === 'np' ? `กำไรโต ${profitText(s.Profit_Growth_YoY)}` : k === 'mcap' ? `Mkt Cap ${oneilMcapText(s.Market_Cap)}` : k === 'days' ? `Days ${s.days ?? '—'}` : common(k, r),
+  facts: s => [
+    ['ROE', s.ROE != null ? oneilRoeText(s.ROE) : null],
+    ['กำไรโต YoY', s.Profit_Growth_YoY != null ? profitText(s.Profit_Growth_YoY) : null],
+    ['Market Cap', s.Market_Cap ? `${oneilMcapText(s.Market_Cap)} ลบ.` : null],
+  ],
+};
+
 /** เพิ่มสูตรใหม่: เพิ่ม id ใน lib/formulaTable, ข้อมูลใน lib/scanPagesData, คีย์เรียงใน lib/scanSort และรายการที่นี่ */
-export const FORMULA_SPECS = { lekkung, lekkung_daytrade: daytrade, breakout } as unknown as Record<TableId, FormulaSpec>;
-export const FORMULA_WARN: Partial<Record<TableId, { scanKey: string; label: string }>> = { lekkung: { scanKey: 'lekkung', label: 'Lekkung Growth' }, breakout: { scanKey: 'breakout', label: 'Breakout Setup' } };
+export const FORMULA_SPECS = { lekkung, lekkung_daytrade: daytrade, breakout, kell, oneil } as unknown as Record<TableId, FormulaSpec>;
+export const FORMULA_WARN: Partial<Record<TableId, { scanKey: string; label: string }>> = { lekkung: { scanKey: 'lekkung', label: 'Lekkung Growth' }, breakout: { scanKey: 'breakout', label: 'Breakout Setup' }, kell: { scanKey: 'kell', label: 'Oliver Kell' }, oneil: { scanKey: 'oneil', label: 'CAN SLIM' } };

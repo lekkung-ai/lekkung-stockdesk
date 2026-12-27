@@ -12,12 +12,14 @@ const HISTORY = {
   lekkung: dynamic(() => import('./LekkungHistory'), { ssr: false, loading: Loading }),
   lekkung_daytrade: dynamic(() => import('./DaytradeHistory'), { ssr: false, loading: Loading }),
   breakout: dynamic(() => import('./BreakoutHistory'), { ssr: false, loading: Loading }),
+  kell: dynamic(() => import('@/components/KellHistoryView'), { ssr: false, loading: Loading }),
+  oneil: dynamic(() => import('./OneilHistory'), { ssr: false, loading: Loading }),
 };
 const Dropped = dynamic(() => import('@/components/DroppedTickersList'), { ssr: false, loading: Loading });
 
 const BTN = '-my-2.5 inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap rounded-lg px-1 text-label';
 
-export function FormulaBar({ data, fresh, mode, onMode, hidden, minAdtv, onShowHidden }: { data: FormulaData; fresh: number; mode: LkMode | null; onMode: (m: LkMode | null) => void; hidden: number; minAdtv: number; onShowHidden: () => void }) {
+export function FormulaBar({ data, fresh, mode, onMode, hidden, minAdtv, onShowHidden }: { data: FormulaData; fresh: number | string; mode: LkMode | null; onMode: (m: LkMode | null) => void; hidden: number; minAdtv: number; onShowHidden: () => void }) {
   const item = (m: LkMode, label: string) => (
     <button type="button" aria-pressed={mode === m} onClick={() => onMode(mode === m ? null : m)} data-lk={m} className={`${BTN} ${mode === m ? 'font-semibold text-white underline underline-offset-4' : 'text-[#6fb1f5] hover:underline'}`}>{label}</button>
   );

@@ -7,9 +7,7 @@ import { shownStage } from './stageConfirm';
 export function navCounts() {
   return {
     sepa: scanData.filter(s => s.sepa).length,
-    kell: scanData.filter(s => s.kell).length,
     uptrend: scanData.filter(s => { const st = shownStage(s); return st === 'Bull' || st === 'S.Bull'; }).length,
-    oneil: scanData.filter(s => s.oneil).length,
     weinstein: scanData.filter(s => (s as { weinstein?: boolean }).weinstein).length,
     funds: fundTickers('SET').length,
   };
