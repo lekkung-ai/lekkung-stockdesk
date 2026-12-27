@@ -25,8 +25,26 @@ describe('ระยะถึงจุดเข้า', () => {
   });
   it('ราคาสดถึงจุดเข้าแต่ราคาปิดยังต่ำกว่า → ข้อความผ่านจุดเข้า แทนระยะ', () => {
     const html = rows(4.96);
-    expect(html).toContain('ราคาสดผ่านจุดเข้า VCP 4.96 แล้ว · รอสแกนเย็นยืนยัน');
+    expect(html).toContain('ราคาสดผ่านจุดเข้า VCP 4.96 แล้ว · รอสแกนเย็นยืนยัน · ผลย้อนหลังยังไม่ดี');
     expect(html).not.toContain('0.80%');
+  });
+});
+
+describe('ต่ำกว่า / เท่ากับ / สูงกว่า pivot', () => {
+  const at = (VCP_ToPivot: number) => renderToStaticMarkup(createElement(PlanRows, {
+    chips: planMap({ sepa: [{ ...sepa, VCP_ToPivot }], oneil: [], kell: [], rs7: [] }, 3).get('KGI')!, cols: '', date: '23 ธ.ค.', close: 4.96, live: null,
+  }));
+  it('ต่ำกว่า', () => expect(at(1.6)).toContain('จุดเข้าตามตำรา 4.96 · ผลย้อนหลังยังไม่ดี'));
+  it('เท่ากับ', () => {
+    const html = at(0);
+    expect(html).toContain('ถึงจุดเข้าตามตำรา 4.96 แล้ว · ผลย้อนหลังยังไม่ดี');
+    expect(html).toContain('ราคาเท่ากับจุดเข้า');
+    expect(html).not.toContain('0.00%');
+  });
+  it('สูงกว่า = ข้อความเดิม', () => {
+    const html = at(-7);
+    expect(html).toContain('เลยจุดเข้า · อย่าไล่');
+    expect(html).toContain('ราคาสูงกว่า 7.00%');
   });
 });
 

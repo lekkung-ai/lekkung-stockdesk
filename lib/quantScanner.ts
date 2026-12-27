@@ -2,6 +2,7 @@
 // หลัก: ใช้กติกาที่หน้ากลยุทธ์นั้นมีอยู่แล้วเท่านั้น (import จาก lib ของกลยุทธ์) · ไม่มีข้อมูล = null ("—")
 // ห้ามคิดเกณฑ์ / จุดคัทใหม่ที่นี่ · สภาวะตลาดไม่ตัดหุ้นออก
 
+import { VCP_STUDY_WARN } from './vcpStudy';
 import { tierOf, toNum, type SepaTierFields } from './sepaTier';
 import { isBuyStatus, patternName, statusTh } from './rcNames';
 import { statusGroup, GROUP_RANK } from './rs7';
@@ -151,13 +152,13 @@ export function applyExperimental<T extends Pick<QsChip, 'color' | 'status'>>(ch
 
 /** ข้อความสั้น "ทำอะไรต่อ" ของ VCP (แถว SEPA) และ RS-7 — สร้างจากสถานะของป้ายเท่านั้น (ไม่มีคำแนะนำใหม่) */
 export function nextStepText(c: QsChip): string {
-  const passed = c.toEntryPct != null && c.toEntryPct < 0;
   if (c.key === 'sepa') {
-    // ไม่มี pivot → ยังไม่มีฐาน · ราคาปิดสแกนต่ำกว่า pivot (VCP_ToPivot > 0) → บอกจุดเข้าตามตำรา + ผลย้อนหลัง (lib/vcpStudy) · ถึง / เลย pivot → สถานะเดิมของหน้า SEPA
+    // ไม่มี pivot → ยังไม่มีฐาน · ราคาปิดสแกนต่ำกว่า / เท่ากับ pivot → จุดเข้าตามตำรา + ผลย้อนหลัง (lib/vcpStudy) · เลย pivot → อย่าไล่
     if (c.entry == null) return SEPA_NO_BASE;
-    if (c.toEntryPct != null && c.toEntryPct > 0) return `จุดเข้าตามตำรา ${fmtPx(c.entry)} · ผลย้อนหลังยังไม่ดี`;
-    if (c.color === 'yellow') return 'ใกล้ pivot';
-    return passed ? 'เลยจุดเข้า · อย่าไล่' : 'รอฐาน';
+    if (c.toEntryPct == null) return 'รอฐาน';
+    if (c.toEntryPct > 0) return `จุดเข้าตามตำรา ${fmtPx(c.entry)} · ${VCP_STUDY_WARN}`;
+    if (c.toEntryPct === 0) return `ถึงจุดเข้าตามตำรา ${fmtPx(c.entry)} แล้ว · ${VCP_STUDY_WARN}`;
+    return 'เลยจุดเข้า · อย่าไล่';
   }
   if (c.color === 'green') return 'จุดซื้อวันนี้';
   if (c.color === 'yellow') return 'ใกล้ pivot';

@@ -37,7 +37,7 @@ describe('chip colours', () => {
     const readyBelow = sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 2, VCP_Pivot: 150, VCP_Stop: 139.5 });
     expect(readyBelow.color).toBe('yellow');                        // ป้ายสีไม่เปลี่ยน
     expect(nextStepText(readyBelow)).toBe('จุดเข้าตามตำรา 150 · ผลย้อนหลังยังไม่ดี');
-    expect(nextStepText(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 0, VCP_Pivot: 11 }))).toBe('ใกล้ pivot');
+    expect(nextStepText(sepaChip({ Ticker: 'A', VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: 0, VCP_Pivot: 11 }))).toBe('ถึงจุดเข้าตามตำรา 11.00 แล้ว · ผลย้อนหลังยังไม่ดี');
     expect(nextStepText(sepaChip({ Ticker: 'A', VCP_ToPivot: -3, VCP_Pivot: 11 }))).toBe('เลยจุดเข้า · อย่าไล่');
   });
   it('RS-7 วิ่งไปแล้ว: ยังต่ำกว่า pivot ห้ามเขียน "เลยจุดเข้า"', () => {

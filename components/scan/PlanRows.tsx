@@ -4,7 +4,7 @@
 import type { ReactNode } from 'react';
 import { fmt } from '@/lib/scanDesk';
 import { px } from '@/lib/scanList';
-import { livePassed, PLAN_LABEL, PLAN_ORDER, type PlanChip, type PlanKey } from '@/lib/strategyPage';
+import { livePassed, passedText, PLAN_LABEL, PLAN_ORDER, type PlanChip, type PlanKey } from '@/lib/strategyPage';
 import { useDated } from './day';
 import { PlanTag } from './parts';
 
@@ -35,8 +35,8 @@ export default function PlanRows({ chips, cols, date, close, live, below, hideNo
             <div><PlanTag c={c} /></div>
             <div>{d(c.status)}{c.note && !hideNote?.(c.key) && <span className="block text-label text-meta">{d(c.note)}</span>}</div>
             <div>
-              {c.entry != null && <><span className="text-label text-meta">{c.color === 'gray' ? 'pivot' : 'เข้า'}</span> {px(c.entry)}{!passed && c.toEntryPct != null && <span className="text-label text-meta" data-testid="plan-away"> {c.toEntryPct > 0 ? 'ราคายังต่ำกว่า' : 'ราคาสูงกว่า'} {fmt(Math.abs(c.toEntryPct))}%{date && ` จากราคาปิด ${date}`}</span>}</>}
-              {passed && <div className="text-label text-amber-300" data-testid="plan-passed">ราคาสดผ่านจุดเข้า {passed} แล้ว · รอสแกนเย็นยืนยัน</div>}
+              {c.entry != null && <><span className="text-label text-meta">{c.color === 'gray' ? 'pivot' : 'เข้า'}</span> {px(c.entry)}{!passed && c.toEntryPct != null && <span className="text-label text-meta" data-testid="plan-away"> {c.toEntryPct === 0 ? 'ราคาเท่ากับจุดเข้า' : `${c.toEntryPct > 0 ? 'ราคายังต่ำกว่า' : 'ราคาสูงกว่า'} ${fmt(Math.abs(c.toEntryPct))}%`}{date && ` จากราคาปิด ${date}`}</span>}</>}
+              {passed && <div className="text-label text-amber-300" data-testid="plan-passed">{passedText(passed)}</div>}
               {c.stop != null && <div><span className="text-label text-meta">คัท</span> <span className="text-[#f09595]">{px(c.stop)}</span></div>}
               {c.cutNote && <div className="text-label text-meta">{c.cutNote}</div>}
             </div>

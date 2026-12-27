@@ -13,7 +13,8 @@ import { priceTime, selFirst, stageWarning } from '@/lib/scanNotes';
 import { isTvFormula, PAGE_NAME, PAGE_PATH, type ScanPageData, type ScanStock } from '@/lib/scanPages';
 import { isNewFor, stateOf } from '@/lib/scannerView';
 import { pendingLabel } from '@/lib/stageConfirm';
-import { livePassed, PLAN_LABEL, PLAN_ORDER } from '@/lib/strategyPage';
+import { VCP_STUDY_WARN } from '@/lib/vcpStudy';
+import { livePassed, passedText, PLAN_LABEL, PLAN_ORDER } from '@/lib/strategyPage';
 import PlanRows from './PlanRows';
 import { formatShortThaiDate } from '@/lib/utils';
 import { useDated } from './day';
@@ -173,6 +174,7 @@ function PlanBox({ s, sel, passed, date }: { s: ScanStock; sel: string; passed: 
       </span>
       {b.test && <span className="text-label font-semibold text-[#5eead4]">ไม้ทดลอง</span>}
       {b.distance && <span className="text-label text-meta" data-testid="qs-away">{b.distance} จากราคาปิด {date}</span>}
+      {b.key === 'vcp' && <span className="text-label text-amber-300" data-testid="qs-vcp-warn">{VCP_STUDY_WARN}</span>}
     </p>
   );
 }
@@ -216,7 +218,7 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
       {(warn || passed) && (
         <div className="mt-1.5 flex flex-wrap gap-x-4 text-label leading-5 text-amber-300">
           {warn && <span data-testid="qs-stagewarn">⚠ {warn}</span>}
-          {passed && <span data-testid="qs-passed">ราคาสดผ่านจุดเข้า {passed} แล้ว · รอสแกนเย็นยืนยัน · ราคา ณ {priceTime(live.real!.at)}</span>}
+          {passed && <span data-testid="qs-passed">{passedText(passed)} · ราคา ณ {priceTime(live.real!.at)}</span>}
         </div>
       )}
       <StockGraph key={s.ticker} stock={s} dates={data.dates} label={label} seen={seen?.info ?? null} levels={levels} next={next} onYearHigh={onYearHigh} />

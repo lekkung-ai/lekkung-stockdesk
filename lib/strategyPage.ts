@@ -1,6 +1,7 @@
 // /scanner (Quant Scanner): ป้าย / แผนของ 5 กลยุทธ์ SEPA · VCP · Kell · RS-7 · CAN SLIM — ฟังก์ชันล้วน ไม่มี I/O
 // สถานะและจุดเข้ามาจากกติกาเดิมใน lib/quantScanner / lib/sepaTier (VCP = ฐานของแถว SEPA) ไม่มีเกณฑ์ใหม่ที่นี่
 // /stock และ /market-stage ใช้ป้ายชุดนี้ด้วย
+import { VCP_STUDY_WARN } from './vcpStudy';
 import {
   applyExperimental, cutNote, kellChip, nearestEntryPct, nextStepText, rs7Chip, sepaChip, tabOf,
   type ChipColor, type QsChip, type QsKellIn, type QsRs7In, type QsSepaIn, type QsTab,
@@ -120,6 +121,12 @@ export function livePassed(all: PlanChip[], sel: string, scanClose: number | nul
   if (scanClose == null || livePrice == null) return null;
   const c = scoped(all, sel).filter(x => x.color === 'yellow' && x.entry != null && scanClose < x.entry && livePrice >= x.entry).sort((a, b) => dist(a) - dist(b))[0];
   return c ? `${PLAN_LABEL[c.key]} ${px(c.entry!)}` : null;
+}
+
+/** ป้าย "ราคาสดผ่าน" (passed = ผลของ livePassed) · VCP ต่อท้ายผลย้อนหลัง */
+export function passedText(passed: string): string {
+  const warn = passed.startsWith(`${PLAN_LABEL.vcp} `) ? ` · ${VCP_STUDY_WARN}` : '';
+  return `ราคาสดผ่านจุดเข้า ${passed} แล้ว · รอสแกนเย็นยืนยัน${warn}`;
 }
 
 /** คำกำกับของสถานะ "เข้าได้วันนี้" — สร้างจาก COLORS ข้างบน */

@@ -4,7 +4,7 @@ import { bkkToday, dated, dayLabel } from './dataDay';
 import { priceTime, selFirst, stageWarning } from './scanNotes';
 import { BADGE_FLAG, BADGE_SMALL, RC_NO_LIGHT, RC_NONE, rcView } from './scanRc';
 import { readLightTable } from './reportCardLight';
-import { livePassed, type PlanChip } from './strategyPage';
+import { livePassed, passedText, type PlanChip } from './strategyPage';
 
 const rc = { n: 100, winPct: 37, avgPct: -0.82, from: null, to: null, kind: 'scan' as const };
 const cell = (n: number, n_days: number, n_flagged = 0) => ({ d10: { avg: -2, win_pct: 31, n, n_days, n_flagged } });
@@ -31,6 +31,10 @@ describe('ราคาสดผ่านจุดเข้า', () => {
   it('เทา (แบบ CBG) = ไม่มี', () => expect(livePassed([chip({ color: 'gray' })], 'any', 9.8, 11)).toBeNull());
   it('ดึงราคาสดไม่ได้ / ยังไม่ถึง / ราคาปิดผ่านแล้ว = ไม่มี', () => {
     expect([livePassed([chip({})], 'any', 9.8, null), livePassed([chip({})], 'any', 9.8, 9.9), livePassed([chip({})], 'any', 10.2, 10.3)]).toEqual([null, null, null]);
+  });
+  it('VCP ต่อท้ายผลย้อนหลัง · RS-7 เหมือนเดิม', () => {
+    expect(passedText('VCP 10.00')).toBe('ราคาสดผ่านจุดเข้า VCP 10.00 แล้ว · รอสแกนเย็นยืนยัน · ผลย้อนหลังยังไม่ดี');
+    expect(passedText(livePassed([chip({ key: 'rs7' })], 'any', 9.8, 10)!)).toBe('ราคาสดผ่านจุดเข้า RS-7 10.00 แล้ว · รอสแกนเย็นยืนยัน');
   });
   it('เวลาของราคาเป็นเวลาไทย', () => expect(priceTime('2026-12-23T03:45:00Z')).toBe('10:45 น.'));
 });
