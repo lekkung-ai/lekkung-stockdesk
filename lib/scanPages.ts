@@ -31,6 +31,8 @@ export interface ScanStock {
   pending: StagePending | null;
   rs: number | null;
   adtv: number | null;
+  /** ผ่านเกณฑ์งบของ SEPA (Fundamental_Pass) · เฉพาะหน้า scanner */
+  fp?: boolean;
   pe: number | null;
   high52: number | null;
   /** high52 มาจาก sepa_checklist (ราคาปรับปันผล) */
@@ -165,6 +167,7 @@ export function buildPages(raw: PagesRaw) {
   const okOf = (id: string) => (own[id] ? !raw.missing.has(id) : tvScans.get(id)?.ok === true);
 
   const tickers: Record<PageId, string[]> = { scanner: [...plans.keys()].filter(listable), desk: [...new Set(ids.flatMap(id => [...hits.get(id)!]))] };
+  const fundPass = new Set(raw.sepa.filter(r => r.Fundamental_Pass === true).map(r => str(r.Ticker)));
   const inPage = { scanner: new Set(tickers.scanner), desk: new Set(tickers.desk) };
   const deskBy = new Map((desk?.stocks ?? []).map(s => [s.ticker, s]));
 
@@ -184,6 +187,7 @@ export function buildPages(raw: PagesRaw) {
       subsector: inputs.subsector[t] ?? null, vsSet: chart === 'full' && desk ? relativeToSet(d!, desk.setClose) : null, efinDays: desk ? d?.efinDays.length ?? 0 : null,
       keys, fresh: keys.filter(k => raw.fresh[k]?.has(t)),
       cross: page === 'scanner' ? formulas : planKeys, crossListed: inPage[page === 'scanner' ? 'desk' : 'scanner'].has(t),
+      ...(page === 'scanner' && fundPass.has(t) ? { fp: true } : {}),
       chips: page === 'scanner' ? chips : [], why: page === 'desk' ? Object.fromEntries(formulas.map(k => [k, whyOf(k, t, raw.why)])) : {},
       seen: Object.fromEntries(keys.flatMap(k => { const s = raw.seen[k]?.get(t); return s ? [[k, s]] : []; })),
       first: Object.fromEntries(keys.flatMap(k => { const p = raw.first?.[k]?.get(t); return p != null ? [[k, p]] : []; })),
@@ -207,7 +211,7 @@ export function buildPages(raw: PagesRaw) {
       why,
     };
   };
-  const unlisted = (key: 'kell' | 'oneil') => [...new Set(files[key].filter((t): t is string => typeof t === 'string'))]
+  const unlisted = (key: 'sepa' | 'kell' | 'oneil') => [...new Set(files[key].filter((t): t is string => typeof t === 'string'))]
     .filter(t => !listable(t)).map(t => other('scanner', key, t, listableWhy(base.get(t))));
   return {
     labels: { ...PLAN_LABEL, ...Object.fromEntries(ids.map(id => [id, labelOf(id)])) } as Record<string, string>,
@@ -223,6 +227,7 @@ export function buildPages(raw: PagesRaw) {
     },
     others: {
       breakout: inputs.breakout.filter(b => !hits.get('breakout')!.has(b.Ticker)).map(b => other('desk', 'breakout', b.Ticker, breakoutHiddenWhy(b.toBreak, b.boxWidth, base.get(b.Ticker)))),
+      sepa: unlisted('sepa'),
       kell: unlisted('kell'),
       oneil: unlisted('oneil'),
     },

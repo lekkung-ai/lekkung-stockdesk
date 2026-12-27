@@ -3,10 +3,10 @@
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import {
-  Globe, LayoutDashboard, Map, ScanLine, ListFilter, TrendingUp, BarChart2,
+  Globe, LayoutDashboard, Map, ScanLine, ListFilter, BarChart2,
   Layers, Newspaper, Activity, Fuel,
   X, FileText, Package, CalendarDays, Calculator, BookOpen, Award, FileBarChart, Settings, RotateCw,
-  Scale, Coins, CircleDollarSign, ListOrdered, ClipboardCheck, Building2, CandlestickChart,
+  Scale, Coins, CircleDollarSign, ListOrdered, Building2, CandlestickChart,
   ClipboardList, Trophy, Crosshair,
 } from 'lucide-react';
 import type { NavCounts } from '@/lib/navCounts';
@@ -16,7 +16,6 @@ interface NavItem {
   href: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
   indent?: boolean;
-  indent2?: boolean; // เมนูย่อยของเมนูที่ indent อยู่แล้ว (เช่น VCP Review ใต้ SEPA)
   count?: keyof NavCounts; // ตัวเลขจริงมาจาก server ผ่าน prop counts
   exact?: boolean;
   // Highlight for any path under this prefix (e.g. both /set-index/set50 and /set-index/set100)
@@ -63,8 +62,6 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Lekkung Stock Scanner', href: '/scan-desk', icon: ListFilter },
       { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy, indent: true },
       { label: 'Martin Luk', href: '/luk', icon: Crosshair, indent: true },
-      { label: 'SEPA Trend Template', href: '/sepa', icon: TrendingUp, indent: true, count: 'sepa' },
-      { label: 'VCP Review', href: '/vcp-review', icon: ClipboardCheck, indent: true, indent2: true },
       { label: 'Stage Analysis', href: '/stage-analysis', icon: Layers, indent: true, count: 'weinstein' },
       { label: 'Market Stage', href: '/market-stage', icon: Layers, indent: true, count: 'uptrend' },
     ],
@@ -157,9 +154,7 @@ export default function Sidebar({ open, desktopOpen, onClose, counts }: SidebarP
                   'py-2.5 md:py-[6px]',
                   open ? 'justify-start' : 'justify-center',
                   'md:justify-start',
-                  item.indent2
-                    ? `${open ? 'pl-11 pr-2' : 'px-2'} md:pl-11 md:pr-2`
-                    : item.indent
+                  item.indent
                     ? `${open ? 'pl-7 pr-2' : 'px-2'} md:pl-7 md:pr-2`
                     : 'px-2',
                   active

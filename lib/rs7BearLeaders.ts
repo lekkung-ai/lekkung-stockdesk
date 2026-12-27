@@ -1,10 +1,10 @@
-// ป้าย "ผู้นำตอนตลาดลง" ในหน้า /sepa — อ่าน data/scans/rs7_bear_leaders.json (data_engine build_rs7_bear_leaders.py)
+// ป้าย "ผู้นำตอนตลาดลง" ในตาราง SEPA ของ /scanner — อ่าน data/scans/rs7_bear_leaders.json (data_engine build_rs7_bear_leaders.py)
 // หุ้นที่ติด RS-7 แบบ 1/4/7 ระหว่างช่วง A รอบล่าสุดอย่างน้อยครึ่งหนึ่งของวันทำการในช่วง (badge = true)
 //
 // ไฟล์มาจาก pipeline ทุกเย็น → อ่านแบบ unknown ตรวจทีละฟิลด์ (เหมือน lib/overviewData.ts) ห้ามผูก type ตรง ๆ:
 // ถ้า shape เปลี่ยนแล้ว tsc ในด่าน type-check ของ pipeline ล้ม ข้อมูลทั้งคืนจะไม่ขึ้น
 // window = null / ไม่มีไฟล์ / อ่านไม่ได้ → ไม่มีป้ายและไม่มีคำอธิบาย (ห้ามพัง)
-// pure (ไม่มี I/O) — ตัวไฟล์ถูก import เป็น JSON โดยหน้า /sepa
+// pure (ไม่มี I/O) — ตัวไฟล์ถูก import เป็น JSON โดย lib/scanPagesData
 
 import { PATTERN_NAME_FALLBACK } from './rs7';
 
@@ -89,11 +89,7 @@ export function badgeNote(bl: BearLeaders): string {
     (bl.minDays != null ? ` · ขั้นต่ำ ${bl.minDays}/${bl.tradingDays} วัน` : '');
 }
 
-/** ลำดับเริ่มต้น: มีป้ายก่อน (days มาก→น้อย) แล้วคงลำดับเดิม (sort เสถียร) */
+/** จำนวนวันของป้าย (ไม่มีป้าย = 0) · ใช้จัดอันดับตอนเรียงตาม Score */
 export function badgeDays(bl: BearLeaders | null, ticker: string): number {
   return bl?.badges.get(ticker.toUpperCase())?.days ?? 0;
-}
-export function sortBadgeFirst<T>(rows: T[], bl: BearLeaders | null, getTicker: (r: T) => string): T[] {
-  if (!bl || bl.badges.size === 0) return rows;
-  return rows.sort((a, b) => badgeDays(bl, getTicker(b)) - badgeDays(bl, getTicker(a)));
 }

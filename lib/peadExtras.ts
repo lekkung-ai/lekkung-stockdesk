@@ -26,7 +26,7 @@ export type ScanKey = 'sepa' | 'lekkung' | 'kell' | 'breakout' | 'ppbp' | 'oneil
 
 /** scan file -> label shown on the page and the page it links to */
 export const SCAN_META: Record<ScanKey, { label: string; href: string }> = {
-  sepa: { label: 'SEPA', href: '/sepa' },
+  sepa: { label: 'SEPA', href: '/scanner?strategy=sepa&view=table' },
   lekkung: { label: 'Lekkung Growth', href: tableHref('lekkung') },
   kell: { label: 'Oliver Kell', href: tableHref('kell') },
   breakout: { label: 'Breakout', href: tableHref('breakout') },

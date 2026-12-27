@@ -54,7 +54,7 @@ export default function FormulaTable({ id, data, list, saved, live, sort, onSort
                       {s.sector && <span className="block max-w-[150px] truncate text-label text-meta" title={s.sector}>{s.sector}</span>}
                       {why && <span className="block max-w-[140px] text-label text-amber-300 md:hidden">{why[r.ticker]}</span>}
                     </button>
-                    {spec.below?.(r.ticker)}
+                    {spec.below?.(r.ticker, s)}
                   </td>
                   {why && <td data-col="why" className={`${TD} text-label text-amber-300 max-md:hidden`}>{why[r.ticker]}</td>}
                   {spec.cols.map(c => (

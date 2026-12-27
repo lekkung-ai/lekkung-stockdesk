@@ -7,13 +7,19 @@ import type { ScanPageData, ScanStock } from '@/lib/scanPages';
 import { isNewFor } from '@/lib/scannerView';
 import { firstPctOf, hasFirstDay, type Sort, type SortKey } from '@/lib/scanSort';
 import { selFirst } from '@/lib/scanNotes';
+import { fmtOrDash, toNum } from '@/lib/sepaTier';
+import { fromHighCls, HIGH52_TIP, type SepaRow } from '@/lib/sepaColumns';
+import { VcpCell } from './sepaCells';
 import { CARD, FormulaTag, New, PlanTag, priceCls, PriceHead, StageBadge, Trend, upDown, type LivePrice } from './parts';
 
-interface Props { data: ScanPageData; list: ScanStock[]; sel: string; saved: ReadonlySet<string>; live: (r: ScanStock) => LivePrice; second: (r: ScanStock) => ReactNode; onOpen: (ticker: string) => void; sort: Sort; onSort: (k: SortKey) => void }
+interface Props { data: ScanPageData; list: ScanStock[]; sel: string; saved: ReadonlySet<string>; live: (r: ScanStock) => LivePrice; second: (r: ScanStock) => ReactNode; onOpen: (ticker: string) => void; sort: Sort; onSort: (k: SortKey) => void;
+  /** ปุ่ม VCP: แถวของ sepa.json (คอลัมน์รูปแบบ VCP / จาก 52W High) */
+  vcpRows?: Record<string, SepaRow>;
+}
 
 const TH = 'sticky top-0 z-10 bg-[#1a1f2c] px-2.5 py-2.5 text-label font-semibold text-white/75 shadow-[0_1px_0_rgba(255,255,255,0.1)] first:rounded-tl-xl last:rounded-tr-xl';
 
-export default function TableView({ data, list, sel, saved, live, second, onOpen, sort, onSort }: Props) {
+export default function TableView({ data, list, sel, saved, live, second, onOpen, sort, onSort, vcpRows }: Props) {
   const scanner = data.page === 'scanner', first = hasFirstDay(data.rows, sel);
   /** หัวคอลัมน์ที่กดเรียงได้ */
   const th = (k: SortKey, content: ReactNode, cls = '', title?: string) => (
@@ -33,6 +39,8 @@ export default function TableView({ data, list, sel, saved, live, second, onOpen
             {th('rs', 'RS', 'text-right')}
             {th('adtv', 'ADTV (ลบ.)', 'text-right max-md:hidden', 'มูลค่าซื้อขายเฉลี่ยต่อวัน (ล้านบาท)')}
             {first && th('first', 'จากวันแรก', 'text-right')}
+            {vcpRows && <th className={`${TH} max-lg:hidden`} title="รูปแบบ VCP · วอลุ่มแห้ง">รูปแบบ VCP</th>}
+            {vcpRows && <th className={`${TH} text-right max-lg:hidden`} title={HIGH52_TIP}>จาก 52W High</th>}
             <th className={`${TH} max-md:hidden`}>{scanner ? 'กลยุทธ์ที่ผ่าน' : 'สูตรที่ติด'}</th>
             {th('count', scanner ? 'จุดเข้า / สถานะ' : 'จำนวนสูตร', 'max-md:hidden', scanner ? 'ลำดับเริ่มต้น' : undefined)}
             <th className={`${TH} max-xl:hidden`}>แนวโน้ม 3 เดือน</th>
@@ -54,6 +62,8 @@ export default function TableView({ data, list, sel, saved, live, second, onOpen
                 <td className={`${td} text-right text-body`}>{r.rs ?? '—'}</td>
                 <td className={`${td} text-right text-body text-meta max-md:hidden`}>{fmt(r.adtv, 1)}</td>
                 {first && (() => { const p = firstPctOf(r, sel, l.price); return <td className={`${td} text-right text-body ${upDown(p)}`}>{p == null ? '—' : signed(p)}</td>; })()}
+                {vcpRows && <td className={`${td} text-body max-lg:hidden`} data-col="vcp">{vcpRows[r.ticker] ? <VcpCell row={vcpRows[r.ticker]} /> : '—'}</td>}
+                {vcpRows && <td className={`${td} text-right text-body max-lg:hidden ${fromHighCls(toNum(vcpRows[r.ticker]?.['%_From_High']))}`} data-col="from52">{fmtOrDash(vcpRows[r.ticker]?.['%_From_High'], 1, '%')}</td>}
                 <td className={`${td} max-md:hidden`}>
                   <span className="flex flex-wrap gap-1">{scanner
                     ? selFirst(r.chips, c => c.key, sel).map(c => <PlanTag key={c.key} c={c} />)

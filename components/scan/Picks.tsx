@@ -100,7 +100,7 @@ export function About({ data, pool, v }: { data: ScanPageData; pool: ScanStock[]
     <p className="text-label leading-[18px] text-meta" data-testid="qs-about">
       {v.sel === MULTI ? <>ติดตั้งแต่ 2 สูตร (eFin กับ Lekkung Growth นับเป็น 1) · {freshText}</>
         : !p ? <>{scanner ? 'ผ่านอย่างน้อย 1 กลยุทธ์' : 'ติดอย่างน้อย 1 สูตร'} · {freshText} · เลือก{scanner ? 'กลยุทธ์' : 'สูตร'}เพื่อดูผลย้อนหลัง</>
-          : <>{d(p.about)}{PAGE_HREF[p.key] && !isTableId(p.key) && <> · <Link href={PAGE_HREF[p.key]} className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-full-table">ดูตารางเต็ม →</Link></>} · {isTableId(p.key) && data.tables ? null : <>{freshText} · </>}{p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}</>}
+          : <>{d(p.about)}{p.key === 'vcp' && <> · <Link href="/vcp-review" className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-vcp-review">ตรวจรูปแบบ VCP →</Link></>}{PAGE_HREF[p.key] && !isTableId(p.key) && p.key !== 'vcp' && <> · <Link href={PAGE_HREF[p.key]} className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-full-table">ดูตารางเต็ม →</Link></>} · {isTableId(p.key) && data.tables ? null : <>{freshText} · </>}{p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}</>}
     </p>
   );
 }

@@ -1,4 +1,4 @@
-// Pure logic for the /sepa shortlist tiers (🎯 ใกล้ pivot / 👀 เฝ้าดู), the VCP columns and the
+// Pure logic for the SEPA shortlist tiers (🎯 ใกล้ pivot / 👀 เฝ้าดู), the VCP columns and the
 // market-stage strip. No React, no JSON import — the page passes rows / breadth.json in.
 
 /** ready: VCP contraction count at least this. */
@@ -11,8 +11,6 @@ export const WATCH_MIN_RS = 80;
 export const WATCH_MAX_FROM_HIGH = 15;
 
 export type Tier = 'ready' | 'watch' | 'rest';
-export type TierFilter = 'all' | 'ready' | 'watch';
-export const TIER_FILTERS: TierFilter[] = ['all', 'ready', 'watch'];
 
 /** The scan fields tierOf / the VCP columns read. Values come straight from sepa.json, so any may be null. */
 export interface SepaTierFields {
@@ -63,14 +61,6 @@ export function tierOf(r: SepaTierFields): Tier {
   if (isReady(r)) return 'ready';
   if (isWatchCandidate(r)) return 'watch';
   return 'rest';
-}
-
-export function parseTierFilter(v: string | null | undefined): TierFilter {
-  return v === 'ready' || v === 'watch' ? v : 'all';
-}
-
-export function inTier(r: SepaTierFields, f: TierFilter): boolean {
-  return f === 'all' || tierOf(r) === f;
 }
 
 /** "9W 13/4 2T" for the VCP column; "no base" / missing → null (shown as —). */

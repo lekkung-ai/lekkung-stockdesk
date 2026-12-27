@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  tierOf, toNum, fmtOrDash, parseTierFilter, inTier, vcpFootprint, vcpTooltip, isVolumeDry, compareNullLast, readMarketStage,
+  tierOf, toNum, fmtOrDash, vcpFootprint, vcpTooltip, isVolumeDry, compareNullLast, readMarketStage,
   READY_MIN_T, READY_MAX_TO_PIVOT, WATCH_MIN_RS, WATCH_MAX_FROM_HIGH, type SepaTierFields,
 } from './sepaTier';
 
@@ -74,23 +74,6 @@ describe('tierOf — watch / rest', () => {
     expect(tierOf(row({ ...noBase, '%_From_High': null }))).toBe('rest');
     expect(tierOf(row({ ...noBase, '%_From_High': 'n/a' }))).toBe('rest');
     expect(tierOf({})).toBe('rest');
-  });
-});
-
-describe('parseTierFilter / inTier', () => {
-  it('only ready / watch are kept; missing or invalid → all', () => {
-    expect(parseTierFilter('ready')).toBe('ready');
-    expect(parseTierFilter('watch')).toBe('watch');
-    expect(parseTierFilter('xyz')).toBe('all');
-    expect(parseTierFilter('READY')).toBe('all');
-    expect(parseTierFilter(null)).toBe('all');
-    expect(parseTierFilter(undefined)).toBe('all');
-  });
-  it('all keeps every row; ready / watch keep only that tier', () => {
-    expect(inTier(row({ ...noBase, RS_Rating: 1 }), 'all')).toBe(true);
-    expect(inTier(row(), 'ready')).toBe(true);
-    expect(inTier(row(), 'watch')).toBe(false);
-    expect(inTier(row({ ...noBase }), 'watch')).toBe(true);
   });
 });
 

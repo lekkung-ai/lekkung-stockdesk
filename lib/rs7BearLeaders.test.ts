@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { badgeNote, badgeTitle, badgeText, readBearLeaders, shareWord, sortBadgeFirst } from './rs7BearLeaders';
+import { badgeNote, badgeTitle, badgeText, readBearLeaders, shareWord } from './rs7BearLeaders';
 
 const FILE = {
   generated_at: '2026-11-29T22:00:00+07:00', as_of: '2026-11-27', rule_version: 'v1', future_field: { x: 1 },
@@ -54,17 +54,5 @@ describe('badge text', () => {
     expect(shareWord(0.5)).toBe('ครึ่งหนึ่ง');
     expect(shareWord(0.4)).toBe('40%');
     expect(shareWord(null)).toBe('ตามเกณฑ์');
-  });
-});
-
-describe('sortBadgeFirst', () => {
-  const bl = readBearLeaders(FILE)!;
-  it('badge rows first by days desc, others keep their order (stable)', () => {
-    const rows = ['AAA', 'SCB', 'BBB', 'KLINIQ', 'CCC'].map(Ticker => ({ Ticker }));
-    expect(sortBadgeFirst(rows, bl, r => r.Ticker).map(r => r.Ticker)).toEqual(['KLINIQ', 'SCB', 'AAA', 'BBB', 'CCC']);
-  });
-  it('no file → unchanged', () => {
-    const rows = [{ Ticker: 'B' }, { Ticker: 'A' }];
-    expect(sortBadgeFirst(rows, null, r => r.Ticker).map(r => r.Ticker)).toEqual(['B', 'A']);
   });
 });

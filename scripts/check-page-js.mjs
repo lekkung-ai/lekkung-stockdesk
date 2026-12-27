@@ -3,17 +3,15 @@
 // ที่มา: /kell /sepa ฯลฯ เคยพา report_card.json ทั้งไฟล์ (2.8 MB) เข้า browser — หน้าละ ~5 MB โดยไม่มีใครเห็น (2026-12-24)
 //   npm run check:page-js              หน้าที่มีเพดาน
 //   npm run check:page-js -- --all     ทุกหน้า
-// เกินเพดาน = มีไฟล์ข้อมูลหลุดเข้า client: ให้ server component ตัดเฉพาะที่ใช้แล้วส่งเป็น prop (ดู app/sepa/page.tsx)
+// เกินเพดาน = มีไฟล์ข้อมูลหลุดเข้า client: ให้ server component ตัดเฉพาะที่ใช้แล้วส่งเป็น prop (ดู app/rs-leaders/page.tsx)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 
-const STRATEGY = { kb: 1850, gz: 430 };
 export const BUDGET = {
   // หน้า / = ส่วนที่ทุกหน้าโหลด (เมนู, ช่องค้นหา) — ค่าจริง ~650 KB หลังเลิกพา combined + sector_map
   '/': { kb: 700, gz: 220 },
-  '/sepa': STRATEGY,
   // หน้าที่เคยพา combined.json ทั้งไฟล์ (2026-12-24): เพดาน ~8% เหนือค่าจริง
   '/market-stage': { kb: 1430, gz: 365 },
   '/stage-analysis': { kb: 1310, gz: 360 },

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { buildPeerGroup, type PeerCombined } from './peerGroup';
-import { reportBarFrom } from './reportCardBar';
 import { parseSetNews } from './historySummary/listing';
 
 const c = (ticker: string, over: Partial<PeerCombined> = {}): PeerCombined => ({ ticker, price: 10, stage: 'Bull', rs_score: 50, sepa: false, kell: false, breakout: false, ...over });
@@ -27,16 +26,6 @@ describe('buildPeerGroup', () => {
     expect(g.peers.map(p => p.ticker)).toEqual(['KTB', 'TISCO', 'KBANK', 'BLA']);
   });
   it('ไม่มี sector → ว่าง', () => expect(buildPeerGroup(data, null, null).peers).toEqual([]));
-});
-
-describe('reportBarFrom', () => {
-  it('ตัดเฉพาะ D+10 + ช่วงที่วัดของสแกนนั้น', () => {
-    const d10 = { n: 5, avg_return_pct: 1, win_rate_pct: 40, n_win: 2, n_flat: 0, n_loss: 3 };
-    const raw = { scans: { kell: { horizons: { '5': {}, '10': { ...d10, hist: [1] } }, scan_range: { first_date: 'a', last_date: 'b' }, setups: [1] } } };
-    expect(reportBarFrom(raw, 'kell')).toEqual({ d10, first_date: 'a', last_date: 'b' });
-    expect(reportBarFrom(raw, 'oneil')).toBeNull();
-    expect(reportBarFrom(null, 'kell')).toBeNull();
-  });
 });
 
 describe('parseSetNews', () => {

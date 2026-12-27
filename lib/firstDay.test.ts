@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  firstDayOfCurrentSetup, pctFromFirstDay, displayedPrice, shortThaiDate, compareFirstDayPct,
+  firstDayOfCurrentSetup, pctFromFirstDay, displayedPrice, shortThaiDate,
 } from './firstDay';
 
 // setupStarts are what scripts/scan_setups.py split_setups writes (a setup ends after
@@ -63,15 +63,10 @@ describe('displayedPrice (same choice as LivePriceCell)', () => {
   });
 });
 
-describe('shortThaiDate / compareFirstDayPct', () => {
+describe('shortThaiDate', () => {
   it('formats day + short Thai month', () => {
     expect(shortThaiDate('2026-09-17')).toBe('17 ก.ย.');
     expect(shortThaiDate('2026-12-04')).toBe('4 ธ.ค.');
     expect(shortThaiDate('bad')).toBe('bad');
-  });
-  it('rows without a % sort last in both directions', () => {
-    const vals: (number | null)[] = [5, null, -2, 12, null];
-    expect([...vals].sort((a, b) => compareFirstDayPct(a, b, 'desc'))).toEqual([12, 5, -2, null, null]);
-    expect([...vals].sort((a, b) => compareFirstDayPct(a, b, 'asc'))).toEqual([-2, 5, 12, null, null]);
   });
 });

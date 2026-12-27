@@ -48,7 +48,7 @@ const LINKB = 'inline-flex min-h-11 min-w-11 items-center text-[#6fb1f5] hover:u
 function Links({ keys, labels }: { keys: string[]; labels: Record<string, string> }) {
   const uniq = (map: Record<string, string>) => [...new Map(keys.filter(k => map[k]).map(k => [map[k], k])).entries()];
   const rc = uniq(RC_HREF), pages = uniq(PAGE_HREF);
-  const name = (href: string, k: string) => (href === '/sepa' ? 'SEPA' : labels[k]);
+  const name = (_href: string, k: string) => labels[k];
   if (!rc.length && !pages.length) return null;
   return (
     <div className="flex flex-wrap items-center gap-x-3.5 border-t border-white/[0.08] text-label text-meta" data-testid="qs-links">

@@ -31,6 +31,8 @@ export interface ScanView {
   ticker: string | null;
   sort: SortKey;
   dir: SortDir;
+  /** เฉพาะหุ้นงบผ่าน (F+) · เฉพาะปุ่ม SEPA */
+  fund: boolean;
   /** สูตรที่มีตารางของตัวเอง: เฉพาะเข้าใหม่ / หลุดวันนี้ / ย้อนหลัง · hist = หุ้นที่เปิดย้อนหลัง */
   lk: LkMode | null;
   hist: string | null;
@@ -55,7 +57,7 @@ export const hasPick = (r: Pick<ScanStock, 'keys'>, sel: string) => (sel === ANY
 export const stateOf = (r: Pick<ScanStock, 'chips'>, sel: string): QsTab => planState(sel === ANY ? r.chips : r.chips.filter(c => c.key === sel));
 
 export function listOf(rows: ScanStock[], v: ScanView, saved: Saved): ScanStock[] {
-  return poolOf(rows, v, saved).filter(r => hasPick(r, v.sel) && (v.state === 'all' || stateOf(r, v.sel) === v.state) && (v.lk !== 'new' || r.fresh.includes(v.sel)));
+  return poolOf(rows, v, saved).filter(r => hasPick(r, v.sel) && (v.state === 'all' || stateOf(r, v.sel) === v.state) && (v.lk !== 'new' || r.fresh.includes(v.sel)) && (!v.fund || !!r.fp));
 }
 
 export const pickCount = (pool: ScanStock[], sel: string) => pool.filter(r => hasPick(r, sel)).length;
@@ -70,11 +72,12 @@ export const toggleStage = (v: ScanView, s: string): ScanView => {
 export const fitSort = (v: ScanView, rows: ScanStock[]): ScanView => {
   const out = canSort(v.sort, rows, v.sel) ? v : { ...v, ...defaultSort(v.sel) };
   const ok = isTableId(out.sel) ? out.lk !== 'others' || HAS_OTHERS.has(out.sel) : !out.lk && !out.hist;
-  return ok ? out : { ...out, lk: null, hist: null };
+  const fit = ok ? out : { ...out, lk: null, hist: null };
+  return fit.fund && fit.sel !== 'sepa' ? { ...fit, fund: false } : fit;
 };
 /** กดปุ่มเลือก: ถ้ากำลังเรียงแบบค่าเริ่มต้น → ใช้ค่าเริ่มต้นของปุ่มใหม่ */
 export const repick = (v: ScanView, key: string, rows: ScanStock[]): ScanView => {
-  const next = { ...choose(v, key), lk: null, hist: null };
+  const next = { ...choose(v, key), lk: null, hist: null, fund: false };
   return fitSort(isDefaultSort(v) ? { ...next, ...defaultSort(next.sel) } : next, rows);
 };
 /** มีสถานะให้เลือกไหม: กลยุทธ์ที่ยังไม่มีจุดเข้า (SEPA / Kell / CAN SLIM) ไม่มี */
@@ -96,6 +99,7 @@ export function viewFromUrl(page: PageId, sp: Params, rows: ScanStock[], keys: s
   const sortKey = SORT_KEYS.find(k => k === sp.get('sort')), dir = sp.get('dir');
   const v: ScanView = fitSort({
     ...(sortKey ? { sort: sortKey, dir: dir === 'asc' || dir === 'desc' ? dir : naturalDir(sortKey) } : defaultSort(sel)),
+    fund: sp.get('fund') === '1',
     lk: LK_MODES.find(m => m === sp.get('lk')) ?? null, hist: sp.get('h')?.toUpperCase() ?? null,
     sel, state: hasStates(page, sel) ? STATE_KEYS.find(t => t === sp.get('tab')) ?? 'all' : 'all',
     view: (['table', 'wall'] as const).find(x => x === sp.get('view')) ?? 'desk',
@@ -121,6 +125,7 @@ export function viewToQuery(page: PageId, v: ScanView): string {
   if (v.stages.size) q.set('stage', ALL_STAGES.filter(s => v.stages.has(s)).join(','));
   if (v.subsector) q.set('sub', v.subsector);
   if (!isDefaultSort(v)) { q.set('sort', v.sort); if (v.dir !== naturalDir(v.sort)) q.set('dir', v.dir); }
+  if (v.fund) q.set('fund', '1');
   if (v.lk) q.set('lk', v.lk);
   if (v.lk === 'history' && v.hist) q.set('h', v.hist);
   if (v.ticker) q.set('ticker', v.ticker);

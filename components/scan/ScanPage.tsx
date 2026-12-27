@@ -21,6 +21,7 @@ import { ANY, isNewFor, listOf, poolOf, receiveQuery, repick, stateOf, toggleSta
 import { isTableId } from '@/lib/formulaTable';
 import { criteriaText, DT_SOURCE, DT_TIPS } from '@/lib/lekkungDaytradeColumns';
 import { TO_BREAK_TIP } from '@/lib/breakoutColumns';
+import { SCORE_TIP, TREND_TEMPLATE, type SepaRow } from '@/lib/sepaColumns';
 import ScanWarningBanner from '@/components/ScanWarningBanner';
 import { firstPctOf, isServerOrder, nextSort, sortOptions, sortRows, sortValue, type SortKey } from '@/lib/scanSort';
 import { dated } from '@/lib/dataDay';
@@ -232,7 +233,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const order = useMemo(() => pickOrder(page, data.picks, phone), [page, data.picks, phone]);
 
   // สูตรที่มีตาราง: ต่อท้ายทุกคอลัมน์ของไฟล์สแกน (ค่าว่าง = '' ไม่งั้น exportToCSV ตัดคอลัมน์ทิ้ง)
-  const rowCsv = (t: string) => Object.fromEntries(Object.entries(ft?.data.rows[t] ?? {}).filter(([k]) => !['days', 'first', 'sector'].includes(k)).map(([k, x]) => [ft?.spec.csvNames?.[k] ?? k, x ?? '']));
+  const rowCsv = (t: string) => (ft?.spec.csvRow && ft.data.rows[t] ? ft.spec.csvRow(ft.data.rows[t] as never) : Object.fromEntries(Object.entries(ft?.data.rows[t] ?? {}).filter(([k]) => !['days', 'first', 'sector'].includes(k)).map(([k, x]) => [ft?.spec.csvNames?.[k] ?? k, x ?? ''])));
   const csv = () => exportToCSV((v.lk === 'others' ? otherList : list).map(r => ({
     ticker: r.ticker, stage: r.stage, price: r.price, rs: r.rs, adtv_mb: r.adtv, tab: scanner ? stateOf(r, ANY) : '',
     strategies: scanner ? r.chips.map(c => `${labels[c.key]}:${c.status}`).join(' | ') : r.cross.map(k => labels[k]).join(' | '),
@@ -240,7 +241,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     ...(ft ? rowCsv(r.ticker) : {}),
   })), ft?.spec.file ?? (scanner ? 'quant_scanner.csv' : 'scan_desk.csv'));
 
-  const cleared: ScanView = { ...v, lk: null, hist: null, state: 'all', need: [], mine: false, stages: new Set(), subsector: null, minAdtv: DEFAULT_MIN_ADTV_MB };
+  const cleared: ScanView = { ...v, lk: null, hist: null, fund: false, state: 'all', need: [], mine: false, stages: new Set(), subsector: null, minAdtv: DEFAULT_MIN_ADTV_MB };
   const reset = <button type="button" onClick={() => update({ ...repick({ ...v, sel: ANY }, ANY, rows), state: 'all', need: [], mine: false, stages: new Set(), subsector: null, minAdtv: 0 })} className={`${BTN} mt-3`}>ล้างตัวกรองทั้งหมด</button>;
   const empty: ReactNode = v.state !== 'all' && listOf(rows, { ...v, state: 'all' }, saved).length > 0
     ? <>{d(`วันนี้ไม่มีหุ้น “${STATE_LABEL[v.state]}”`)}<br /><button type="button" onClick={() => update({ ...v, state: 'all' })} className={`${BTN} mt-3`} data-testid="qs-empty-all">ดูทุกสถานะ {listOf(rows, { ...v, state: 'all' }, saved).length} ตัว</button></>
@@ -282,6 +283,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
           'แท่งวอลุ่มสีม่วง = วันขึ้นที่วอลุ่มมากกว่าทุกวันลงใน 10 วันก่อน (PPBP)', `${tvPriceNote(fetchedAt)} · ตัวเลขสีจาง = ราคาปิดของสแกน`,
         ]).map(x => <li key={x}>{d(x)}</li>)}
         {v.sel === 'lekkung_daytrade' && [criteriaText(data.tables?.lekkung_daytrade?.universe ?? null), `คอลัมน์: Vol = ${DT_TIPS.vol} · Rel Vol = ${DT_TIPS.relvol} · Mkt Cap = ${DT_TIPS.mcap} · EPS = ${DT_TIPS.eps} · EPS โต = ${DT_TIPS.epsg} · % เหนือ EMA200 = ${DT_TIPS.ema200}`, `Tech Rating = ${DT_TIPS.tech}`, DT_SOURCE].map(x => <li key={x} data-testid="qs-how-daytrade">{x}</li>)}
+        {v.sel === 'sepa' && [`Trend Template ครบ 8 ข้อ (เงื่อนไขเข้าสแกน): ${TREND_TEMPLATE.map(([, l]) => l).join(' · ')}`, `Score: ${SCORE_TIP}`, 'ป้ายจากข่าวแจ้งตลาด (SET) · “งบออก ~X วัน” เป็นค่าทำนายจากรอบเดียวกันของปีก่อน'].map(x => <li key={x} data-testid="qs-how-sepa">{x}</li>)}
         {v.sel === 'breakout' && <li data-testid="qs-how-breakout">% To Break: {TO_BREAK_TIP} · ตัวที่อยู่ในสแกนแต่ไม่ขึ้นปุ่ม ดูที่ “อีก N ตัว”</li>}
       </ul>
     </Pop>
@@ -389,7 +391,9 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       {scanner && <p className="text-label text-meta md:hidden">{dateText}</p>}
       <About data={data} pool={pool} v={v} />
       {ft && <FormulaBar data={ft.data} mode={v.lk} onMode={m => setLk(m)} fresh={scanner && data.picks.find(x => x.key === ft.id)?.hasFresh === false ? '—' : pool.filter(r => r.fresh.includes(ft.id)).length}
-        hidden={rows.filter(r => r.keys.includes(ft.id) && (r.adtv != null ? r.adtv < v.minAdtv : v.minAdtv > 0)).length} minAdtv={v.minAdtv} onShowHidden={() => update({ ...v, minAdtv: 0 })} />}
+        hidden={rows.filter(r => r.keys.includes(ft.id) && (r.adtv != null ? r.adtv < v.minAdtv : v.minAdtv > 0)).length} minAdtv={v.minAdtv} onShowHidden={() => update({ ...v, minAdtv: 0 })}
+        fund={ft.id === 'sepa' ? { n: pool.filter(r => r.fp && r.keys.includes('sepa')).length, on: v.fund, toggle: () => update({ ...v, fund: !v.fund, lk: null, hist: null, ticker: null }) } : undefined} />}
+      {ft?.data.note && <p className="text-label text-meta" data-testid="sepa-bear-note">{ft.data.note}</p>}
       {alerts}
 
       {ft && v.lk === 'others' && others ? (
@@ -400,7 +404,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       : !list.length ? <div className={`${CARD} p-8 text-center text-body text-meta`} data-testid="qs-empty">{empty}</div>
       : v.view === 'table' && ft ? <FormulaTable id={ft.id} data={ft.data} list={list} saved={saved} live={live} sort={v} onSort={onSort} onOpen={open} onHistory={t => setLk('history', t)}
           sortMenu={<div data-pop-root="sort"><div className="flex justify-end py-1"><SortButton {...sortProps} /></div><SortPanel {...sortProps} options={sortOptions(rows, v.sel, v.sort, true)} /></div>} />
-      : v.view === 'table' ? <TableView data={data} list={list} sel={v.sel} sort={v} onSort={onSort} saved={saved} live={live} second={second} onOpen={open} />
+      : v.view === 'table' ? <TableView data={data} list={list} sel={v.sel} vcpRows={v.sel === 'vcp' ? data.tables?.sepa?.rows as Record<string, SepaRow> | undefined : undefined} sort={v} onSort={onSort} saved={saved} live={live} second={second} onOpen={open} />
       : v.view === 'wall' ? <Wall sortProps={sortProps} list={list} sel={v.sel} saved={saved} live={live} onOpen={open} second={second} />
       : (
         <div className="grid items-start gap-4 md:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">

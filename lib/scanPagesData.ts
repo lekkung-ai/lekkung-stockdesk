@@ -13,6 +13,9 @@ import type { FormulaData, TableId } from '@/lib/formulaTable';
 import type { BoRow } from '@/lib/breakoutColumns';
 import type { KellRow } from '@/lib/kellColumns';
 import type { OneilRow } from '@/lib/oneilColumns';
+import { sepaCompositeScore } from '@/lib/compositeScore';
+import { badgeDays, badgeNote, badgeText, badgeTitle, readBearLeaders } from '@/lib/rs7BearLeaders';
+import type { SepaRow } from '@/lib/sepaColumns';
 import { avgAdtvMap, withAvgAdtv } from '@/lib/lekkungColumns';
 import { pct } from '@/lib/strategyData/pct';
 import type { DtRow, LekkungDaytradeEntry } from '@/lib/lekkungDaytradeColumns';
@@ -72,7 +75,7 @@ function formulaTables(f: TableFiles): Partial<Record<TableId, FormulaData>> {
 }
 
 /** แถวของไฟล์สแกน + จำนวนวัน / ราคาวันแรกของไม้ / กลุ่มธุรกิจ */
-function scanRows<R>(file: unknown, history: unknown, scan: 'kell' | 'oneil'): Record<string, R> {
+function scanRows<R>(file: unknown, history: unknown, scan: 'sepa' | 'kell' | 'oneil'): Record<string, R> {
   const first = isObj(history) && Array.isArray(history.tickers) ? buildFirstDayMap(history as unknown as ScanHistoryData) : new Map();
   return Object.fromEntries(rowsOf(file).flatMap(r => {
     const t = str(r.Ticker);
@@ -80,11 +83,28 @@ function scanRows<R>(file: unknown, history: unknown, scan: 'kell' | 'oneil'): R
   }));
 }
 
-interface ScannerFiles { kell: unknown; kellHistory: unknown; kellDiff: unknown; oneil: unknown; oneilHistory: unknown; oneilDiff: unknown; others: { kell: FormulaData['others']; oneil: FormulaData['others'] } }
+/** แถวของตาราง SEPA: คอลัมน์ของไฟล์ + คะแนนรวม + ป้ายผู้นำตอนตลาดลง */
+function sepaTable(f: ScannerFiles): FormulaData {
+  const bear = readBearLeaders(f.bear);
+  const rows = scanRows<SepaRow>(f.sepa, f.sepaHistory, 'sepa');
+  for (const [t, r] of Object.entries(rows)) {
+    const b = bear?.badges.get(t.toUpperCase());
+    r['%_From_High'] = pct(r['%_From_High']);
+    r.score = sepaCompositeScore({ RS_Rating: r.RS_Rating, Fundamental_Pass: r.Fundamental_Pass, '%_From_High': r['%_From_High'] as number });
+    r.bear = bear && b ? { text: badgeText(b, bear), title: badgeTitle(b, bear), days: badgeDays(bear, t) } : null;
+  }
+  return {
+    rows, generatedAt: getScanGeneratedAt('sepa'), incomplete: [], dropped: droppedOf(f.sepaDiff), others: f.others.sepa,
+    note: bear && Object.values(rows).some(r => r.bear) ? badgeNote(bear) : null,
+  };
+}
 
-/** แถวของตารางกลยุทธ์ใน /scanner (Oliver Kell · CAN SLIM) */
+interface ScannerFiles { sepa: unknown; sepaHistory: unknown; sepaDiff: unknown; bear: unknown; kell: unknown; kellHistory: unknown; kellDiff: unknown; oneil: unknown; oneilHistory: unknown; oneilDiff: unknown; others: { sepa: FormulaData['others']; kell: FormulaData['others']; oneil: FormulaData['others'] } }
+
+/** แถวของตารางกลยุทธ์ใน /scanner (SEPA · Oliver Kell · CAN SLIM) */
 function scannerTables(f: ScannerFiles): Partial<Record<TableId, FormulaData>> {
   return {
+    sepa: sepaTable(f),
     kell: { rows: scanRows<KellRow>(f.kell, f.kellHistory, 'kell'), generatedAt: getScanGeneratedAt('oliver_kell'), incomplete: [], dropped: droppedOf(f.kellDiff), others: f.others.kell },
     oneil: { rows: scanRows<OneilRow>(f.oneil, f.oneilHistory, 'oneil'), generatedAt: getScanGeneratedAt('oneil'), incomplete: [], dropped: droppedOf(f.oneilDiff), others: f.others.oneil },
   };
@@ -171,9 +191,10 @@ export function loadScanPage(page: PageId): ScanPageData {
       breakoutDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_diff.json')),
       incomplete: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), lekkungDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')),
     }) } : { tables: scannerTables({
+      sepa: sepaFile, sepaHistory: sepaHist, sepaDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'sepa_diff.json')), bear: readJsonFile(path.join(cwd, 'data', 'scans', 'rs7_bear_leaders.json')),
       kell: readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell.json')), kellHistory: kellHist, kellDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'oliver_kell_diff.json')),
       oneil: oneilFile, oneilHistory: oneilHist, oneilDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'oneil_diff.json')),
-      others: { kell: built.others.kell, oneil: built.others.oneil },
+      others: { sepa: built.others.sepa, kell: built.others.kell, oneil: built.others.oneil },
     }) }),
   };
 }

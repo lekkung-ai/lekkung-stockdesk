@@ -10,6 +10,12 @@ export function breakoutButtonCount(): number {
   return counted([...formulaBook(inputs, null).hits.get('breakout')!], inputs.adtv);
 }
 
+/** หุ้นที่อยู่บนปุ่ม SEPA ตอนเปิดหน้า · การ์ด Overview นับทั้งจำนวนและ "ใหม่" จากชุดนี้ */
+export function sepaButtonTickers(): Set<string> {
+  const inputs = loadQsInputs(), base = new Map(inputs.base.map(b => [b.ticker, b]));
+  return new Set(inputs.sepa.map(r => r.Ticker).filter(t => isListable(base.get(t)) && inMinAdtv(inputs.adtv[t] ?? null, DEFAULT_MIN_ADTV_MB)));
+}
+
 export function kellButtonCount(): number {
   const inputs = loadQsInputs(), base = new Map(inputs.base.map(b => [b.ticker, b]));
   return counted([...new Set(inputs.kell.map(r => r.Ticker))].filter(t => isListable(base.get(t))), inputs.adtv);

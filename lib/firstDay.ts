@@ -59,11 +59,3 @@ export function shortThaiDate(iso: string): string {
   if (!m) return iso;
   return `${Number(m[3])} ${MONTHS_TH[Number(m[2]) - 1] ?? ''}`.trim();
 }
-
-/** Comparator for the column: rows without a % always go last, whichever way it sorts. */
-export function compareFirstDayPct(a: number | null, b: number | null, dir: 'asc' | 'desc'): number {
-  if (a == null && b == null) return 0;
-  if (a == null) return 1;
-  if (b == null) return -1;
-  return dir === 'asc' ? a - b : b - a;
-}

@@ -15,6 +15,9 @@ import { fyShort, quarterShort } from '@/lib/growthPeriod';
 import { ADTV_TIP, adtvText, ema10Diff, GOOD, lowLiquidity, mcapText, npGood, npPeriodTitle, npText, revGood, revText, roeGood, roeText, type LkRow } from '@/lib/lekkungColumns';
 import { analystCls, analystRatingLabel, divText, DT_TIPS, epsGrowthCls, fmt as dtFmt, fmtSigned, mcapMbText, relVolHot, relVolText, techCls, techRatingLabel, volText, type DtRow } from '@/lib/lekkungDaytradeColumns';
 import { fmt, signed } from '@/lib/scanDesk';
+import { F_PLUS_TIP, fromHighCls, HIGH52_TIP, maCls, SCORE_TIP, scoreColor, scoreTitle, sepaCsv, TREND_TEMPLATE, trendFailed, trendPassed, type SepaRow } from '@/lib/sepaColumns';
+import { fmtOrDash, toNum } from '@/lib/sepaTier';
+import { ToPivotCell, VcpCell } from './sepaCells';
 import type { ScanStock } from '@/lib/scanPages';
 import type { SortKey } from '@/lib/scanSort';
 import { priceCls, PriceHead, upDown, type LivePrice } from './parts';
@@ -34,7 +37,9 @@ export interface FormulaSpec<R extends { days: number | null; sector: string | n
   /** ป้ายต่อท้ายชื่อหุ้น (ในปุ่ม) */
   tags?: (s: R) => ReactNode;
   /** ใต้ชื่อหุ้น นอกปุ่ม (ป้ายข่าวมีลิงก์ของตัวเอง) */
-  below?: (ticker: string) => ReactNode;
+  below?: (ticker: string, s: R) => ReactNode;
+  /** แถว CSV แบบกำหนดเอง (ไม่มี = ทุกคอลัมน์ของแถว) */
+  csvRow?: (s: R) => Record<string, unknown>;
   /** ชื่อไฟล์ CSV (ไม่มี = ชื่อไฟล์ของหน้า) · ชื่อคอลัมน์ที่เปลี่ยนใน CSV */
   file?: string;
   csvNames?: Record<string, string>;
@@ -196,6 +201,46 @@ const oneil: FormulaSpec<OneilRow> = {
   ],
 };
 
+const score = (s: SepaRow) => <span className="font-semibold" style={{ color: scoreColor(s.score.total) }} title={scoreTitle(s.score)}>{Math.round(s.score.total)}</span>;
+const sepa: FormulaSpec<SepaRow> = {
+  phoneFallback: 'rs',
+  chg: () => null,
+  file: 'sepa_trend_template.csv',
+  csvRow: sepaCsv,
+  tags: s => <>
+    {s.Fundamental_Pass === true && <span className="rounded bg-[#7F77DD]/25 px-1 text-label font-bold text-[#b6b0ff]" title={F_PLUS_TIP}>F+</span>}
+    {trendPassed(s) < TREND_TEMPLATE.length && <span className="rounded bg-amber-500/20 px-1 text-label font-semibold text-amber-300" title={`ไม่ผ่าน: ${trendFailed(s).join(' · ')}`}>ผ่าน {trendPassed(s)}/{TREND_TEMPLATE.length}</span>}
+  </>,
+  below: (ticker, s) => <>
+    {s.bear && <span className="block w-fit whitespace-nowrap rounded-md border border-[#e76624]/35 bg-[#e76624]/15 px-1.5 text-label font-semibold text-[#fdba74] max-md:whitespace-normal" title={s.bear.title} data-testid="sepa-bear-badge">{s.bear.text}</span>}
+    <NewsFlagBadges ticker={ticker} />
+  </>,
+  cols: [
+    { key: 'chg', head: <PriceHead />, tier: 'main', title: 'เรียงตาม % วันนี้', cell: (s, _r, l) => price(l.real?.price ?? s.Price, l, l.chg) },
+    passed,
+    days<SepaRow>('วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ · กดเลขเพื่อดูย้อนหลัง'),
+    { key: 'first', head: 'จากวันแรก', tier: 'core', title: FIRST_DAY_TIP, cell: (s, _r, l) => <FirstDayCell first={s.first} pct={pctFromFirstDay(l.real?.price ?? s.Price, s.first)} /> },
+    { key: 'rs', head: 'RS', tier: 'core', cell: s => <span className="font-semibold" style={{ color: rsColor(s.RS_Rating) }}>{s.RS_Rating}</span> },
+    { key: 'from52', head: 'จาก 52W High', tier: 'core', title: HIGH52_TIP, cell: s => <span className={fromHighCls(toNum(s['%_From_High']))}>{fmtOrDash(s['%_From_High'], 1, '%')}</span> },
+    { key: 'high52', head: '52W High', tier: 'side', title: HIGH52_TIP, cell: s => fmtOrDash(s['52W_High']) },
+    { key: 'sma50', head: 'SMA50', tier: 'side', cell: s => <span className={maCls(s.Price, s.SMA_50)}>{fmtOrDash(s.SMA_50)}</span> },
+    { key: 'sma200', head: 'SMA200', tier: 'side', cell: s => <span className={maCls(s.Price, s.SMA_200)}>{fmtOrDash(s.SMA_200)}</span> },
+    { key: 'vcp', head: 'VCP', tier: 'core', title: 'รูปแบบ VCP · วอลุ่มแห้ง', cell: s => <VcpCell row={s} /> },
+    { key: 'topivot', head: 'ถึง Pivot', tier: 'core', cell: s => <ToPivotCell value={s.VCP_ToPivot} /> },
+    { key: 'score', head: 'Score', tier: 'extra', title: SCORE_TIP, cell: score },
+    { ...adtv50, cell: (_s, r) => r.adtv?.toFixed(1) ?? '—' },
+  ],
+  second: (k, s, r) => k === 'from52' ? `จาก 52W High ${fmtOrDash(s['%_From_High'], 1, '%')}` : k === 'topivot' ? `ถึง Pivot ${fmtOrDash(s.VCP_ToPivot, 1, '%')}` : k === 'days' ? `Days ${s.days ?? '—'}`
+    : k === 'score' ? `Score ${Math.round(s.score.total)}` : k === 'high52' ? `สูงสุด 52 สัปดาห์ ${fmtOrDash(s['52W_High'])}` : k === 'sma50' ? `SMA50 ${fmtOrDash(s.SMA_50)}` : k === 'sma200' ? `SMA200 ${fmtOrDash(s.SMA_200)}`
+    : k === 'vcp' ? `หดตัว ${toNum(s.VCP_T) ?? '—'} ครั้ง` : k === 'rs' ? `RS ${s.RS_Rating}` : common(k, r),
+  facts: s => [
+    ['Score', score(s)],
+    ['SMA50', s.SMA_50 != null ? <span className={maCls(s.Price, s.SMA_50)}>{fmtOrDash(s.SMA_50)}</span> : null],
+    ['SMA200', s.SMA_200 != null ? <span className={maCls(s.Price, s.SMA_200)}>{fmtOrDash(s.SMA_200)}</span> : null],
+    ['ถึง Pivot', s.VCP_ToPivot != null ? <ToPivotCell value={s.VCP_ToPivot} /> : null],
+  ],
+};
+
 /** เพิ่มสูตรใหม่: เพิ่ม id ใน lib/formulaTable, ข้อมูลใน lib/scanPagesData, คีย์เรียงใน lib/scanSort และรายการที่นี่ */
-export const FORMULA_SPECS = { lekkung, lekkung_daytrade: daytrade, breakout, kell, oneil } as unknown as Record<TableId, FormulaSpec>;
-export const FORMULA_WARN: Partial<Record<TableId, { scanKey: string; label: string }>> = { lekkung: { scanKey: 'lekkung', label: 'Lekkung Growth' }, breakout: { scanKey: 'breakout', label: 'Breakout Setup' }, kell: { scanKey: 'kell', label: 'Oliver Kell' }, oneil: { scanKey: 'oneil', label: 'CAN SLIM' } };
+export const FORMULA_SPECS = { lekkung, lekkung_daytrade: daytrade, breakout, sepa, kell, oneil } as unknown as Record<TableId, FormulaSpec>;
+export const FORMULA_WARN: Partial<Record<TableId, { scanKey: string; label: string }>> = { lekkung: { scanKey: 'lekkung', label: 'Lekkung Growth' }, breakout: { scanKey: 'breakout', label: 'Breakout Setup' }, sepa: { scanKey: 'sepa', label: 'SEPA' }, kell: { scanKey: 'kell', label: 'Oliver Kell' }, oneil: { scanKey: 'oneil', label: 'CAN SLIM' } };
