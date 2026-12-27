@@ -232,7 +232,7 @@ export function StrategyPlanCard({ plan, vcp, livePrice, isFund }: { plan: Stock
         {formulas.length ? (
           <>
             {formulas.map(f => <FormulaTag key={f.key} label={f.label} />)}
-            <Link href={`/scan-desk?ticker=${q}`} className={link}>ดูที่โต๊ะคัดหุ้น →</Link>
+            <Link href={`/scan-desk?ticker=${q}`} className={link}>ดูที่ Lekkung Stock Scanner →</Link>
           </>
         ) : <span className={META}>ไม่ติดสูตรใด</span>}
       </div>

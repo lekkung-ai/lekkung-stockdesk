@@ -6,7 +6,7 @@ import {
   Globe, LayoutDashboard, Map, ScanLine, ListFilter, TrendingUp, BarChart2,
   Layers, Zap, Newspaper, Activity, Fuel,
   X, FileText, Package, CalendarDays, Calculator, BookOpen, Award, FileBarChart, Settings, RotateCw,
-  Scale, Coins, CircleDollarSign, ListOrdered, ClipboardCheck, Building2, CandlestickChart, Flame,
+  Scale, Coins, CircleDollarSign, ListOrdered, ClipboardCheck, Building2, CandlestickChart,
   ClipboardList, Trophy, Crosshair,
 } from 'lucide-react';
 import type { NavCounts } from '@/lib/navCounts';
@@ -60,9 +60,7 @@ const NAV_GROUPS: NavGroup[] = [
     section: 'Scanner',
     items: [
       { label: 'Quant Scanner', href: '/scanner', icon: ScanLine },
-      { label: 'โต๊ะคัดหุ้น', href: '/scan-desk', icon: ListFilter },
-      { label: 'Lekkung Growth', href: '/lekkung', icon: Activity, indent: true, count: 'lekkung' },
-      { label: 'Lekkung Daytrade Scan', href: '/lekkung-daytrade', icon: Flame, indent: true, count: 'lekkungDaytrade' },
+      { label: 'Lekkung Stock Scanner', href: '/scan-desk', icon: ListFilter },
       { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy, indent: true },
       { label: 'Martin Luk', href: '/luk', icon: Crosshair, indent: true },
       { label: 'CAN SLIM (O\'Neil)', href: '/oneil', icon: TrendingUp, indent: true, count: 'oneil' },

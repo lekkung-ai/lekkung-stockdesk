@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ScanStock } from './scanPages';
-import { isDefaultSort, naturalDir, nextSort, SORT_KEYS, sortOptions, sortRows, sortValue } from './scanSort';
+import { canSort, isDefaultSort, naturalDir, nextSort, SORT_KEYS, sortOptions, sortRows, sortValue } from './scanSort';
 import { fitSort, viewFromUrl, viewToQuery } from './scannerView';
 
 const stock = (ticker: string, o: Partial<ScanStock> = {}) => ({ ticker, keys: ['lekkung'], fresh: [], cross: [], chips: [], rs: null, adtv: 10, chg: null, price: null, stage: null, subsector: null, first: {}, ...o }) as unknown as ScanStock;
@@ -38,13 +38,20 @@ describe('การเรียง', () => {
 describe('การเรียงใน URL', () => {
   const read = (q: string, page: 'desk' | 'scanner' = 'desk') => viewFromUrl(page, new URLSearchParams(q), rows, ['lekkung', 'breakout']);
   it('ไป-กลับทุกตัว', () => {
-    for (const sort of SORT_KEYS) for (const dir of ['asc', 'desc'] as const) {
-      const v = { ...read('filter=lekkung'), sort, dir };
+    for (const id of ['lekkung', 'lekkung_daytrade']) for (const sort of SORT_KEYS.filter(k => canSort(k, rows, id))) for (const dir of ['asc', 'desc'] as const) {
+      const v = { ...viewFromUrl('desk', new URLSearchParams(`filter=${id}`), rows, [id]), sort, dir };
       const q = viewToQuery('desk', v);
-      expect(read(q)).toEqual(v);
+      expect(viewFromUrl('desk', new URLSearchParams(q), rows, [id])).toEqual(v);
       expect(q.includes('sort=')).toBe(!isDefaultSort(v));
       expect(q.includes('dir=')).toBe(!isDefaultSort(v) && dir !== naturalDir(sort));
     }
+  });
+  it('คีย์เรียงของแต่ละสูตร: ทุกคีย์ใช้ได้อย่างน้อย 1 สูตร · ของสูตรอื่น = ค่าเริ่มต้น', () => {
+    for (const k of SORT_KEYS.filter(k => k !== 'first')) expect(canSort(k, rows, 'lekkung') || canSort(k, rows, 'lekkung_daytrade'), k).toBe(true);
+    expect(isDefaultSort(read('filter=lekkung&sort=vol'))).toBe(true);
+    expect(isDefaultSort(read('filter=breakout&sort=tech'))).toBe(true);
+    expect(viewFromUrl('desk', new URLSearchParams('filter=lekkung_daytrade'), rows, ['lekkung_daytrade'])).toMatchObject({ sort: 'chg', dir: 'desc' });
+    for (const k of ['vol', 'relvol', 'tech', 'days'] as const) expect(sortOptions(rows, 'lekkung_daytrade')).toContain(k);
   });
   it('ค่าที่ไม่รู้จัก = ค่าเริ่มต้น', () => {
     for (const q of ['sort=zzz', 'sort=zzz&dir=asc', 'dir=asc', 'sort=first', 'filter=any&sort=first']) expect(isDefaultSort(read(q))).toBe(true);

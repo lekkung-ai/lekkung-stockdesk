@@ -1,5 +1,6 @@
 'use client';
 
+import { tableHref } from '@/lib/formulaTable';
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
@@ -53,7 +54,7 @@ const CARD = 'bg-[#13161e] border border-white/[0.07] rounded-xl';
 const CHART_MARK = 'rgba(255,255,255,0.75)';
 
 const SCAN_ROUTE_MAP: Record<string, string> = {
-  lekkung_growth: '/lekkung',
+  lekkung_growth: tableHref('lekkung'),
   sepa: '/sepa',
   kell: '/kell',
   breakout: '/breakout',

@@ -1,5 +1,6 @@
 'use client';
 
+import { currentHref } from '@/lib/formulaTable';
 import React, { useMemo } from 'react';
 import { shortDate, fmtNum } from '@/lib/dailyReport';
 import { fyShort, quarterShort } from '@/lib/growthPeriod';
@@ -18,7 +19,7 @@ export default function GrowthTab({ g }: { g: GrowthSection | null }) {
   const notes = g.change_notes;
   return (
     <section data-testid="dr-growth">
-      <TabHead title="Lekkung Growth" date={g.date} ts={g.generated_at} compared={g.compared_to} href={g.page} />
+      <TabHead title="Lekkung Growth" date={g.date} ts={g.generated_at} compared={g.compared_to} href={currentHref(g.page)} />
       <Verdict text={g.headline} />
       <CountLine parts={[{ label: 'ผ่าน', value: g.counts.total }, { label: 'เข้าใหม่', value: g.counts.new }, { label: 'หลุด', value: g.counts.dropped }]} />
 
@@ -52,10 +53,10 @@ export default function GrowthTab({ g }: { g: GrowthSection | null }) {
         ))}
       </WatchGrid>
 
-      <FullListLink href={g.page} n={g.counts.total} label="หน้า Lekkung Growth" />
+      <FullListLink href={currentHref(g.page)} n={g.counts.total} label="Lekkung Growth ใน Lekkung Stock Scanner" />
       <Fold title="วิธีอ่าน · เกณฑ์">
         <p><b>พรุ่งนี้ดูตัวไหน:</b> ตัวที่ห่าง High รอบปีไม่เกิน 3% หรือเหนือ EMA10 ไม่ถึง 1% หรือเพิ่งเข้าสแกนวันนี้ (ตัวเดียวเข้าหลายเกณฑ์แสดงครั้งเดียว)</p>
-        <p><b>เข้าใหม่ (NEW) / หลุด:</b> ตามหน้า /lekkung · ตัวเล็กสีเทา &ldquo;เคยอยู่ล่าสุด&rdquo; = ข้อมูลเสริมจากประวัติ {g.lookback_days} วันทำการ</p>
+        <p><b>เข้าใหม่ (NEW) / หลุด:</b> ตาม Lekkung Growth ใน Lekkung Stock Scanner · ตัวเล็กสีเทา &ldquo;เคยอยู่ล่าสุด&rdquo; = ข้อมูลเสริมจากประวัติ {g.lookback_days} วันทำการ</p>
         <p><b>รายได้:</b> {fyShort(g.rows[0]?.rev_gr_period) ?? '—'} · <b>กำไรไตรมาสล่าสุด:</b> {quarterShort(g.rows[0]?.growth_quarter_end) ?? '—'} · ราคาปิดวันสแกน {shortDate(g.date)} <N>{fmtNum(g.rows[0]?.close)}</N> (ตัวอย่างแถวแรก)</p>
       </Fold>
     </section>

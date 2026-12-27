@@ -5,8 +5,6 @@ import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { Cond } from '@/lib/formulaWhy';
 import { pctFromFirstDay, shortThaiDate } from '@/lib/firstDay';
-import { fyShort, quarterShort } from '@/lib/growthPeriod';
-import { mcapText, npText, revText, roeText, type LkRow } from '@/lib/lekkungColumns';
 import { currentRound, pickSeen, type SeenInfo } from '@/lib/firstSeen';
 import { lightKeyOf } from '@/lib/reportCardLight';
 import { fmt, signed } from '@/lib/scanDesk';
@@ -21,6 +19,8 @@ import { livePassed, passedText, PLAN_LABEL, PLAN_ORDER } from '@/lib/strategyPa
 import PlanRows from './PlanRows';
 import { formatShortThaiDate } from '@/lib/utils';
 import { useDated } from './day';
+import { isTableId } from '@/lib/formulaTable';
+import { FORMULA_SPECS } from './formulaTables';
 import { PAGE_HREF, RC_HREF } from './links';
 import { CARD, FormulaTag, New, priceCls, StageBadge, upDown, type LivePrice } from './parts';
 import { RcText } from './Picks';
@@ -137,9 +137,15 @@ function SeenItem({ label, info, price, main }: { label: string; info: SeenInfo 
   );
 }
 
+/** ตัวเลขของสูตรที่มีตารางของตัวเอง (ว่าง = สูตรอื่น / หุ้นนี้ไม่อยู่ในไฟล์) */
+function factsOf(data: ScanPageData, sel: string, ticker: string): [string, ReactNode | null][] {
+  const row = isTableId(sel) ? data.tables?.[sel].rows[ticker] : undefined;
+  return row && isTableId(sel) ? FORMULA_SPECS[sel].facts(row as never) : [];
+}
+
 const mb = (v: number) => `${fmt(v, 1)} ลบ.`;
-function Facts({ s, day, warned, high, adj, lk }: { s: ScanStock; day: string | null; warned: boolean; high: number | null; adj: boolean; lk?: LkRow }) {
-  const all: [string, ReactNode | null][] = [
+function Facts({ s, day, warned, high, adj, extra }: { s: ScanStock; day: string | null; warned: boolean; high: number | null; adj: boolean; extra: [string, ReactNode | null][] }) {
+  const base: [string, ReactNode | null][] = [
     ['บริษัท', s.name || null],
     ['Subsector', s.subsector],
     ['RS Rating', s.rs],
@@ -150,11 +156,10 @@ function Facts({ s, day, warned, high, adj, lk }: { s: ScanStock; day: string | 
     ['P/E', s.pe != null ? fmt(s.pe, 1) : null],
     [`ห่างจากสูงสุด 52 สัปดาห์${adj ? ' (ปรับปันผล)' : ''}`, s.price != null && high ? signed((s.price / high - 1) * 100, 1) : null],
     ['เทียบ SET ใน 3 เดือน', s.vsSet != null ? signed(s.vsSet, 1) : null],
-    ['ROE', lk?.ROE != null ? roeText(lk) : null],
-    [`รายได้โต${fyShort(lk?.Rev_Growth_Period_End) ? ` (${fyShort(lk?.Rev_Growth_Period_End)})` : ''}`, lk?.Revenue_Growth_YoY != null ? revText(lk) : null],
-    [`กำไรโต${quarterShort(lk?.Growth_Quarter_End) ? ` (${quarterShort(lk?.Growth_Quarter_End)})` : ''}`, lk?.NetProfit_Growth_QoQY != null ? npText(lk) : null],
-    ['Market Cap', lk?.Market_Cap ? `${mcapText(lk)} ลบ.` : null],
   ];
+  // ค่าจากไฟล์ของสูตรที่เลือก: ชื่อซ้ำกับของเดิม = แทนของเดิม (ไม่แสดงซ้ำ)
+  const over = new Map(extra.filter(([, v]) => v != null));
+  const all: [string, ReactNode | null][] = [...base.map(([k, v]): [string, ReactNode | null] => [k, over.get(k) ?? v]), ...[...over].filter(([k]) => !base.some(([b]) => b === k))];
   return (
     <dl className="grid gap-x-9 md:grid-cols-2" data-testid="qs-facts">
       {all.filter(([, v]) => v != null).map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-1 text-body"><dt className="text-meta">{k}</dt><dd className="text-right font-medium text-ink">{v}</dd></div>)}
@@ -243,7 +248,7 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
             </>
           )}
         </Fold>
-        <Fold id="facts" title="ตัวเลขอื่น" sub={s.rs != null ? `RS ${s.rs}` : ''} open={folds.facts} onToggle={onFold}>{() => <Facts s={s} day={data.tradeDate ? formatShortThaiDate(data.tradeDate) : null} warned={!!warn} high={high52} adj={adj} lk={sel === 'lekkung' ? data.lk?.rows[s.ticker] : undefined} />}</Fold>
+        <Fold id="facts" title="ตัวเลขอื่น" sub={s.rs != null ? `RS ${s.rs}` : ''} open={folds.facts} onToggle={onFold}>{() => <Facts s={s} day={data.tradeDate ? formatShortThaiDate(data.tradeDate) : null} warned={!!warn} high={high52} adj={adj} extra={factsOf(data, sel, s.ticker)} />}</Fold>
         {s.cross.length > 0 && (
           <div className="flex min-h-11 items-center border-t border-white/[0.08] text-body" data-testid="qs-cross">
             {s.crossListed

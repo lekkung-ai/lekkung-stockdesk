@@ -1,5 +1,6 @@
 'use client';
 
+import { tableHref } from '@/lib/formulaTable';
 import { useState, useEffect, useRef, useCallback, useMemo, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Clock, X, CandlestickChart, Flame } from 'lucide-react';
@@ -36,7 +37,7 @@ function ListingStatusTag({ status }: { status: ListingStatus | undefined }) {
 // ดัชนีคีย์บอร์ด: [tickers…][Survivor ถ้ามี][ทางลัดหน้า…]
 const PAGE_SHORTCUTS = [
   {
-    href: '/lekkung-daytrade',
+    href: tableHref('lekkung_daytrade'),
     label: 'Lekkung Daytrade Scan',
     desc: 'สแกนโมเมนตัม TradingView',
     keywords: ['LEKKUNG DAYTRADE SCAN', 'LEKKUNG DAYTRADE', 'DAYTRADE', 'DAY TRADE', 'เดย์เทรด', 'เดย์'],

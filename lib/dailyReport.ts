@@ -129,7 +129,7 @@ export interface DailyReport {
 
 // ─── ตัวกรอง ─────────────────────────────────────────────────────────────
 
-// สถานะตามหน้าสแกน: NEW (ป้ายเดียวกับ /lekkung-daytrade) / อยู่ต่อ — ไม่มี 'กลับเข้า' แยกแล้ว
+// สถานะตามหน้าสแกน: NEW (ป้ายเดียวกับตาราง Lekkung Daytrade) / อยู่ต่อ — ไม่มี 'กลับเข้า' แยกแล้ว
 export type DtFilter = 'all' | DtStatus | 'rv-hi' | 'rv-mid' | 'rv-lo';
 export const DT_FILTERS: DtFilter[] = ['all', 'new', 'stay', 'rv-hi', 'rv-mid', 'rv-lo'];
 export const DT_FILTER_LABELS: Record<DtFilter, string> = {

@@ -4,6 +4,7 @@
 // ที่ import ตอน build → หน้า static · ประโยคอธิบายสร้างจากกติกาในสคริปต์ (SEPA: lib/dailyReportTabs) ไม่มี AI
 // ห้ามมีชื่อหุ้น วันที่ หรือจำนวนตายตัวในไฟล์นี้
 
+import { currentHref } from '@/lib/formulaTable';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import rawReport from '@/data/scans/daily_report.json';
@@ -154,7 +155,7 @@ function DaytradeTab({ rep }: { rep: DailyReport }) {
   const notes = dt.change_notes;
   return (
     <section data-testid="dr-daytrade">
-      <TabHead title="Lekkung Daytrade Scan" date={dt.date} ts={dt.generated_at} compared={dt.compared_to} href={dt.page} />
+      <TabHead title="Lekkung Daytrade Scan" date={dt.date} ts={dt.generated_at} compared={dt.compared_to} href={currentHref(dt.page)} />
       <Verdict text={dt.headline} />
       <CountLine parts={[{ label: 'ผ่าน', value: dt.counts.total }, { label: 'เข้าใหม่', value: dt.counts.new }, { label: 'หลุด', value: dt.counts.dropped }]} />
 
@@ -195,12 +196,12 @@ function DaytradeTab({ rep }: { rep: DailyReport }) {
         ))}
       </WatchGrid>
 
-      <FullListLink href={dt.page} n={dt.counts.total} label="หน้า Lekkung Daytrade Scan" />
+      <FullListLink href={currentHref(dt.page)} n={dt.counts.total} label="Lekkung Daytrade ใน Lekkung Stock Scanner" />
       <Fold title="วิธีอ่าน · เกณฑ์สแกน">
         <p><b>เกณฑ์สแกน:</b> {dt.criteria.map(c => c.label).join(' · ')}</p>
         <p><b>วอลุ่มเทียบเฉลี่ย:</b> วอลุ่มวันนี้ ÷ ค่าเฉลี่ย 10 วัน · ≥ 1.5 เท่า = มาจริง · 1.0–1.5 = เกือบมา · ต่ำกว่า 1.0 = ยังไม่มา</p>
         <p><b>ซื้อเมื่อผ่าน:</b> High วัน ถ้าปิดต่ำกว่า High · ปิดที่ High ใช้ High 5 วัน → 30 วัน ที่สูงกว่าราคาปิด · <b>ทิ้งเมื่อหลุด:</b> Low วัน หรือราคาปิดวันก่อน ตัวที่ต่ำกว่าราคาปิดและใกล้กว่า · <b>วอลุ่มถึง 10:30:</b> 30% ของเฉลี่ย 10 วัน</p>
-        <p><b>เข้าใหม่ (NEW) / หลุด:</b> ตามหน้า /lekkung-daytrade · ราคา: กราฟ 30 วันของ StockDesk · ⚠️ ราคาค้าง = ไม่มีแท่งของวันสแกน</p>
+        <p><b>เข้าใหม่ (NEW) / หลุด:</b> ตาม Lekkung Daytrade ใน Lekkung Stock Scanner · ราคา: กราฟ 30 วันของ StockDesk · ⚠️ ราคาค้าง = ไม่มีแท่งของวันสแกน</p>
         <p>กฎหน้างาน: เปิดโดดไม่ไล่ · รอดิฟวอลุ่มแห้ง 10:15–10:30 · เช้าไม่วิ่ง ขาย · เสีย 2 ได้ 8 คัท 1–2 ช่อง</p>
       </Fold>
     </section>

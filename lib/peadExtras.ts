@@ -5,6 +5,7 @@
 // every source is optional - a missing file or a missing stock simply gives no badge.
 // ⚡ / PEAD / bucket rules stay in earningsMetrics.ts.
 
+import { tableHref } from './formulaTable';
 import { PEAD_MIN_ADTV_MB } from './earningsMetrics';
 import { shownStage, type StageConfirmFields } from './stageConfirm';
 
@@ -26,7 +27,7 @@ export type ScanKey = 'sepa' | 'lekkung' | 'kell' | 'breakout' | 'ppbp' | 'oneil
 /** scan file -> label shown on the page and the page it links to */
 export const SCAN_META: Record<ScanKey, { label: string; href: string }> = {
   sepa: { label: 'SEPA', href: '/sepa' },
-  lekkung: { label: 'Lekkung Growth', href: '/lekkung' },
+  lekkung: { label: 'Lekkung Growth', href: tableHref('lekkung') },
   kell: { label: 'Oliver Kell', href: '/kell' },
   breakout: { label: 'Breakout', href: '/breakout' },
   ppbp: { label: 'PPBP', href: '/scan-desk?filter=ppbp' },

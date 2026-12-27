@@ -3,7 +3,7 @@ export interface ScanMarkers {
   reentries: string[];
 }
 
-// Old rule, kept ONLY for /lekkung-daytrade (it is not on the 5-day setup rule):
+// Old rule, kept ONLY for Lekkung Daytrade (it is not on the 5-day setup rule):
 // re-entry = a hit more than 7 calendar days after the previous hit.
 // hitDates = ISO ascending.
 export function computeScanMarkers(hitDates: string[] | undefined): ScanMarkers {

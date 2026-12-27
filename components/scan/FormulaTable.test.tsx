@@ -1,0 +1,127 @@
+// @vitest-environment jsdom
+// ตารางสูตรใน /scan-desk ต้องตรงกับไฟล์ข้อมูลทุกหุ้นทุกคอลัมน์ (data/scans จริง · ไม่มีราคาสด)
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+import daytradeFile from '@/data/scans/lekkung_daytrade.json';
+import daytradeDiff from '@/data/scans/lekkung_daytrade_diff.json';
+import lekkungFile from '@/data/scans/lekkung.json';
+import marketStage from '@/data/scans/market_stage.json';
+import scanDays from '@/data/scans/scan_days.json';
+import { formatPE } from '@/components/StrategyTable';
+import type { TableId } from '@/lib/formulaTable';
+import { fyShort, quarterShort } from '@/lib/growthPeriod';
+import { adtvText, avgAdtvMap, ema10Diff, lowLiquidity, mcapText, npText, revText, roeText, withAvgAdtv, type LkRow } from '@/lib/lekkungColumns';
+import type { DtRow } from '@/lib/lekkungDaytradeColumns';
+import { loadScanPage } from '@/lib/scanPagesData';
+import { defaultSort, isServerOrder, SORT_KEYS, sortRows, sortValue, type SortKey } from '@/lib/scanSort';
+import FormulaTable from './FormulaTable';
+import { FORMULA_SPECS } from './formulaTables';
+
+vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(), usePathname: () => '/scan-desk', useRouter: () => ({ push: () => {}, replace: () => {} }) }));
+
+const data = loadScanPage('desk'), tables = data.tables!;
+const lk = tables.lekkung as { rows: Record<string, LkRow> } & typeof tables.lekkung;
+const dt = tables.lekkung_daytrade.rows as Record<string, DtRow>;
+const rowsFor = (id: TableId) => data.rows.filter(r => r.keys.includes(id));
+const rows = rowsFor('lekkung');
+const ordered = (id: TableId, k: SortKey, dir: 'asc' | 'desc') => sortRows(rowsFor(id), { sort: k, dir }, (r, i) => sortValue('desk', id, k, r, i, { price: r.price, chg: r.chg }, tables[id].rows[r.ticker] as LkRow));
+const table = (id: TableId) => new DOMParser().parseFromString(renderToStaticMarkup(createElement(FormulaTable, {
+  id, data: tables[id], list: ordered(id, defaultSort(id).sort, 'desc'), saved: new Set<string>(), live: r => ({ price: r.price, chg: r.chg, faded: false, title: '', real: null }),
+  sort: defaultSort(id), onSort: () => {}, onOpen: () => {}, onHistory: () => {}, sortMenu: null,
+})), 'text/html');
+const flat = (v: unknown) => String(v ?? '').replace(/[\s·]/g, '');
+const cellText = (doc: Document, t: string, k: string) => flat(doc.querySelector(`tbody tr[data-row="${t}"] td[data-col="${k}"]`)?.textContent);
+const n2 = (v: number | null, nd = 2) => (v == null ? '—' : v.toLocaleString('en-US', { minimumFractionDigits: nd, maximumFractionDigits: nd }));
+const peCell = (v: number | null | undefined) => new DOMParser().parseFromString(renderToStaticMarkup(createElement('b', null, formatPE(v))), 'text/html').body.textContent!;
+const signedPct = (v: number | null, nd: number) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(nd)}%`);
+const days = scanDays as unknown as Record<string, Record<string, number>>;
+const avg = new Map((marketStage as unknown as Record<string, unknown>[]).map(r => [r.Ticker as string, r['ADTV(MB)'] as number]));
+
+describe('ตาราง Lekkung Daytrade เทียบ lekkung_daytrade.json', () => {
+  const file = daytradeFile.data as unknown as DtRow[];
+  const doc = table('lekkung_daytrade');
+  const RATING = (v: number) => (v > 0.5 ? 'Strong Buy' : v >= 0.1 ? 'Buy' : v > -0.1 ? 'Neutral' : v >= -0.5 ? 'Sell' : 'Strong Sell');
+  const ANALYST: Record<string, string> = { StrongBuy: 'Strong Buy', Buy: 'Buy', Neutral: 'Neutral', Sell: 'Sell', StrongSell: 'Strong Sell' };
+
+  it('หุ้นครบตามไฟล์ เรียง % วันนี้ มาก→น้อย · เข้าใหม่ตาม diff', () => {
+    const list = [...doc.querySelectorAll('tbody tr')].map(tr => tr.getAttribute('data-row')!);
+    expect([...list].sort()).toEqual(file.map(r => r.Ticker).sort());
+    expect(list).toEqual([...file].sort((a, b) => (b.Change_Pct ?? -Infinity) - (a.Change_Pct ?? -Infinity)).map(r => r.Ticker));
+    expect(list.filter(t => cellText(doc, t, 'name').includes('NEW')).sort()).toEqual([...daytradeDiff.newTickers].sort());
+  });
+  it('ทุกหุ้นทุกคอลัมน์ ต่าง 0', () => {
+    for (const r of file) {
+      const want: Record<string, string> = {
+        days: String(days.lekkung_daytrade[r.Ticker] ?? '—'),
+        vol: r.Volume == null ? '—' : r.Volume.toLocaleString('en-US', { maximumFractionDigits: 0 }),
+        relvol: r.Rel_Volume == null ? '—' : `${r.Rel_Volume.toFixed(2)}x`,
+        tech: r.Tech_Rating == null ? '—' : RATING(r.Tech_Rating) + r.Tech_Rating.toFixed(2),
+        rsi: n2(r.RSI7, 1), adx: n2(r.ADX, 1), ema200: signedPct(r.Pct_Above_EMA200, 1),
+        mcap: r.Market_Cap == null ? '—' : Math.round(r.Market_Cap / 1e6).toLocaleString('en-US'),
+        pe: peCell(r.PE_Ratio), eps: n2(r.EPS_TTM), epsg: signedPct(r.EPS_Growth_YoY, 1),
+        div: r.Div_Yield == null ? '—' : `${r.Div_Yield.toFixed(2)}%`,
+        analyst: ANALYST[r.Analyst_Rating ?? ''] ?? '—',
+      };
+      for (const [k, v] of Object.entries(want)) expect(cellText(doc, r.Ticker, k), `${r.Ticker} ${k}`).toBe(flat(v));
+      expect(cellText(doc, r.Ticker, 'chg').replace('−', '-'), `${r.Ticker} chg`).toContain(signedPct(r.Change_Pct, 2));
+      const row = dt[r.Ticker];
+      for (const [k, v] of Object.entries(r)) expect(row[k as keyof DtRow], `${r.Ticker} ${k}`).toEqual(v); // ค่าใน CSV = ค่าในไฟล์
+    }
+    expect(tables.lekkung_daytrade.universe).toBe(daytradeFile.universe_count);
+    expect(tables.lekkung_daytrade.generatedAt).toBe(daytradeFile.generated_at);
+  });
+  it('แถบ "ตัวเลขอื่น" มีคอลัมน์ที่ซ่อนบนจอแคบครบ (RSI, ADX, EPS, Analyst)', () => {
+    const facts = FORMULA_SPECS.lekkung_daytrade.facts(dt[file[0].Ticker]).map(f => f[0]);
+    expect(facts).toEqual(expect.arrayContaining(['RSI(7)', 'ADX (14)', 'EPS (TTM)', 'Analyst Rating']));
+  });
+});
+
+describe('ตาราง Lekkung Growth เทียบ lekkung.json', () => {
+  const file = lekkungFile as unknown as LkRow[];
+  const doc = table('lekkung');
+  it('หุ้นครบตามไฟล์ เรียงกำไรโต มาก→น้อย', () => {
+    const list = [...doc.querySelectorAll('tbody tr')].map(tr => tr.getAttribute('data-row')!);
+    expect([...list].sort()).toEqual(file.map(r => r.Ticker).sort());
+    const g = list.map(t => lk.rows[t].NetProfit_Growth_QoQY ?? -Infinity);
+    expect(g).toEqual([...g].sort((a, b) => b - a));
+  });
+  it('ทุกหุ้นทุกคอลัมน์ ต่าง 0', () => {
+    for (const r of file) {
+      const s = { ...r, ADTV_MB: avg.get(r.Ticker) ?? null } as LkRow, e = ema10Diff(s);
+      const want: Record<string, string> = {
+        days: String(days.lekkung[r.Ticker] ?? '—'), pe: peCell(s.PE_Ratio), roe: roeText(s),
+        rev: revText(s) + (fyShort(s.Rev_Growth_Period_End) ?? ''), np: npText(s) + (quarterShort(s.Growth_Quarter_End) ?? ''),
+        high52: (s['52W_High']?.toFixed(2) || '-') + (s['52W_Low']?.toFixed(2) || '-'), ema10: e ? e.bahtText + e.pctText : '—',
+        mcap: mcapText(s), adtv: adtvText(s) + (lowLiquidity(s) ? ' ⚠️' : ''),
+      };
+      for (const [k, v] of Object.entries(want)) expect(cellText(doc, r.Ticker, k), `${r.Ticker} ${k}`).toBe(flat(v));
+      expect(doc.querySelector(`tbody tr[data-row="${r.Ticker}"] [data-v="price"]`)!.textContent, `${r.Ticker} price`).toBe(n2(r.Close));
+      for (const [k, v] of Object.entries(r)) if (k !== 'ADTV_MB') expect(lk.rows[r.Ticker][k as keyof LkRow], `${r.Ticker} ${k}`).toEqual(v);
+    }
+  });
+  it('ADTV = ค่าเฉลี่ย 50 วันของ market_stage ทั้ง 2 หน้า (ไม่ใช่ยอดวันเดียวใน lekkung.json)', () => {
+    for (const r of rows) {
+      expect(lk.rows[r.ticker].ADTV_MB, r.ticker).toBe(avg.get(r.ticker) ?? null);
+      expect(r.adtv, r.ticker).toBe(avg.get(r.ticker) ?? null); // ชุดเดียวกับตัวกรอง ซื้อขาย ≥5
+    }
+  });
+  it('ไม่มีค่าเฉลี่ย = "—" ไม่ขึ้น ⚠️ ไม่ใช้ยอดวันเดียวแทน · เรียงอยู่ท้าย', () => {
+    const t = rows[0].ticker;
+    const [s] = withAvgAdtv([{ ...lk.rows[t], ADTV_MB: 999 }], avgAdtvMap([{ Ticker: t, 'ADTV(MB)': null }], [t]));
+    expect([s.ADTV_MB, adtvText(s), lowLiquidity(s)]).toEqual([null, '—', false]);
+    for (const dir of ['asc', 'desc'] as const) {
+      const list = sortRows(rows, { sort: 'adtv', dir }, (r, i) => sortValue('desk', 'lekkung', 'adtv', r, i, { price: r.price, chg: r.chg }, r.ticker === t ? s : lk.rows[r.ticker]));
+      expect(list.at(-1)!.ticker, dir).toBe(t);
+    }
+  });
+  it.each(['lekkung', 'lekkung_daytrade'] as const)('%s: เรียงได้ทุกคอลัมน์ 2 ทิศ · ค่าว่างท้าย', id => {
+    for (const k of SORT_KEYS) for (const dir of ['asc', 'desc'] as const) {
+      if (isServerOrder({ sort: k, dir })) continue;
+      const values = ordered(id, k, dir).map((r, i) => sortValue('desk', id, k, r, i, { price: r.price, chg: r.chg }, tables[id].rows[r.ticker] as LkRow));
+      const have = values.filter(v => v != null);
+      expect(values.slice(0, have.length), `${k} ${dir}`).toEqual(have);
+      expect(have, `${k} ${dir}`).toEqual([...have].sort((a, b) => (typeof a === 'string' ? a.localeCompare(b as string) : (a as number) - (b as number)) * (dir === 'asc' ? 1 : -1)));
+    }
+  });
+});

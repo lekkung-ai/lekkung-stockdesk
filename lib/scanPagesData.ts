@@ -9,7 +9,9 @@ import { readOverview } from '@/lib/overviewData';
 import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
 import { isObj, num, reportCardsFromRaw, rowsOf, str } from '@/lib/quantScannerInputs';
 import { readByLight } from '@/lib/reportCardLight';
-import { avgAdtvMap, withAvgAdtv, type LkData } from '@/lib/lekkungColumns';
+import type { FormulaData, TableId } from '@/lib/formulaTable';
+import { avgAdtvMap, withAvgAdtv } from '@/lib/lekkungColumns';
+import type { DtRow, LekkungDaytradeEntry } from '@/lib/lekkungDaytradeColumns';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { daysInScan } from '@/lib/scanDays';
 import { tickerToSector } from '@/lib/sectorData';
@@ -32,16 +34,28 @@ function firstPrices(file: unknown): Map<string, number> {
   return new Map([...buildFirstDayMap(file as unknown as ScanHistoryData)].flatMap(([t, f]) => (f ? [[t, f.price] as const] : [])));
 }
 
-/** แถวของตาราง Lekkung Growth ใน /scan-desk */
-function lekkungTable(lekkung: unknown, history: unknown, incomplete: unknown, diff: unknown, marketStage: unknown): LkData {
-  const first = isObj(history) && Array.isArray(history.tickers) ? buildFirstDayMap(history as unknown as ScanHistoryData) : new Map();
-  const raw = (rowsOf(lekkung) as unknown as LekkungEntry[]).filter(r => str(r.Ticker));
-  const rows = withAvgAdtv(raw, avgAdtvMap(marketStage, raw.map(r => r.Ticker)));
+const incompleteOf = (x: unknown) => rowsOf(x).flatMap(r => { const Ticker = str(r.Ticker); return Ticker ? [{ Ticker, Reason: str(r.Reason) ?? '' }] : []; });
+const droppedOf = (diff: unknown) => (isObj(diff) && Array.isArray(diff.droppedTickers) ? diff.droppedTickers.length : 0);
+const sectorName = (t: string) => tickerToSector[t]?.sector ?? null;
+
+interface TableFiles { lekkung: unknown; lekkungHistory: unknown; incomplete: unknown; lekkungDiff: unknown; marketStage: unknown; daytrade: unknown; daytradeDiff: unknown }
+
+/** แถวของตารางสูตรใน /scan-desk (Lekkung Growth · Lekkung Daytrade) */
+function formulaTables(f: TableFiles): Record<TableId, FormulaData> {
+  const first = isObj(f.lekkungHistory) && Array.isArray(f.lekkungHistory.tickers) ? buildFirstDayMap(f.lekkungHistory as unknown as ScanHistoryData) : new Map();
+  const raw = (rowsOf(f.lekkung) as unknown as LekkungEntry[]).filter(r => str(r.Ticker));
+  const growth = withAvgAdtv(raw, avgAdtvMap(f.marketStage, raw.map(r => r.Ticker)));
+  const dtFile = isObj(f.daytrade) ? f.daytrade : {};
+  const dt = (Array.isArray(dtFile.data) ? (dtFile.data as LekkungDaytradeEntry[]) : []).filter(r => str(r.Ticker));
   return {
-    rows: Object.fromEntries(rows.map(r => [r.Ticker, { ...r, days: daysInScan('lekkung', r.Ticker), first: first.get(r.Ticker) ?? null, sector: tickerToSector[r.Ticker]?.sector ?? null }])),
-    generatedAt: getScanGeneratedAt('lekkung'),
-    incomplete: rowsOf(incomplete).flatMap(r => { const Ticker = str(r.Ticker); return Ticker ? [{ Ticker, Reason: str(r.Reason) ?? '' }] : []; }),
-    dropped: isObj(diff) && Array.isArray(diff.droppedTickers) ? diff.droppedTickers.length : 0,
+    lekkung: {
+      rows: Object.fromEntries(growth.map(r => [r.Ticker, { ...r, days: daysInScan('lekkung', r.Ticker), first: first.get(r.Ticker) ?? null, sector: sectorName(r.Ticker) }])),
+      generatedAt: getScanGeneratedAt('lekkung'), incomplete: incompleteOf(f.incomplete), dropped: droppedOf(f.lekkungDiff),
+    },
+    lekkung_daytrade: {
+      rows: Object.fromEntries(dt.map((r): [string, DtRow] => [r.Ticker, { ...r, days: daysInScan('lekkung_daytrade', r.Ticker), sector: sectorName(r.Ticker) }])),
+      generatedAt: str(dtFile.generated_at), universe: num(dtFile.universe_count), incomplete: [], dropped: droppedOf(f.daytradeDiff),
+    },
   };
 }
 
@@ -120,7 +134,10 @@ export function loadScanPage(page: PageId): ScanPageData {
     light: ov.light, overviewAsOf: ov.asOf, generatedAt, scanDate,
     tradeDate: tvDesk?.tradeDate ?? null, dates: tvDesk?.dates ?? [],
     set: set[0] != null && set[1] != null ? [set[0], set[1]] : null,
-    ...(page === 'desk' ? { lk: lekkungTable(lekkung, lekkungHist, readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')), marketStage) } : {}),
+    ...(page === 'desk' ? { tables: formulaTables({
+      lekkung, lekkungHistory: lekkungHist, marketStage, daytrade, daytradeDiff,
+      incomplete: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), lekkungDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')),
+    }) } : {}),
   };
 }
 

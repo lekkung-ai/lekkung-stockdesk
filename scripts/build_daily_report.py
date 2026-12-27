@@ -231,7 +231,7 @@ def rv_tier(rel):
 
 
 def tech_label(score):
-    """เกณฑ์เดียวกับ techRatingLabel ใน lib/lekkungDaytradeData.ts (หน้า /lekkung-daytrade)"""
+    """เกณฑ์เดียวกับ techRatingLabel ใน lib/lekkungDaytradeColumns.ts (ตาราง Daytrade ใน /scan-desk)"""
     if score is None:
         return None
     if score > 0.5:

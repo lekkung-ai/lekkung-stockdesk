@@ -1,11 +1,11 @@
 // ข้อมูลของ 2 หน้าที่หน้าตาเดียวกัน — ฟังก์ชันล้วน: ผลสแกน → หุ้นละ 1 แถวของแต่ละหน้า
 //   scanner = /scanner (Quant Scanner): หุ้นที่ผ่าน ≥ 1 ใน 5 กลยุทธ์ (lib/strategyPage) · หุ้นสามัญราคา ≥ 2 บาท
-//   desk    = /scan-desk (โต๊ะคัดหุ้น): หุ้นที่ติด ≥ 1 ใน 9 สูตร
+//   desk    = /scan-desk (Lekkung Stock Scanner): หุ้นที่ติด ≥ 1 ใน 9 สูตร
 // เลขของหน้าหนึ่งไม่ขึ้นกับอีกหน้า · แต่ละแถวบอกแค่ว่าอีกหน้าติดอะไรบ้าง (cross)
 import type { SeenBySource, SeenInfo } from './firstSeen';
 import { whyOf, type Cond, type WhyRaw } from './formulaWhy';
 import type { OvLight } from './overviewData';
-import type { LkData } from './lekkungColumns';
+import type { FormulaData, TableId } from './formulaTable';
 import { breakoutChip, QS_MIN_PRICE, type QsInputs } from './quantScanner';
 import { num, RC_KEY, rowsOf, str, type QsReportCard, type RcKey } from './quantScannerInputs';
 import type { LightTable } from './reportCardLight';
@@ -15,7 +15,7 @@ import { comparePlans, isVcpRow, PLAN_ABOUT, PLAN_LABEL, PLAN_ORDER, type PlanCh
 
 export type PageId = 'scanner' | 'desk';
 export const PAGE_PATH: Record<PageId, string> = { scanner: '/scanner', desk: '/scan-desk' };
-export const PAGE_NAME: Record<PageId, string> = { scanner: 'Quant Scanner', desk: 'โต๊ะคัดหุ้น' };
+export const PAGE_NAME: Record<PageId, string> = { scanner: 'Quant Scanner', desk: 'Lekkung Stock Scanner' };
 
 /** full = ราคา 6 เดือน + EMA50 จาก tv_scans.json (ตรงกับ dates) · short = กราฟย่อจาก sparklines.json · none = ไม่มีราคา */
 export type ChartKind = 'full' | 'short' | 'none';
@@ -90,10 +90,10 @@ export interface ScanPageData {
   dates: string[];
   set: [number, number] | null;
   /** ตาราง Lekkung Growth (เฉพาะ /scan-desk) */
-  lk?: LkData;
+  tables?: Record<TableId, FormulaData>;
 }
 
-// ── 9 สูตรของโต๊ะคัดหุ้น ──
+// ── 9 สูตรของ Lekkung Stock Scanner ──
 export const FORMULA_ORDER = [EFIN_ID, 'th_quality_uptrend', 'th_fin_and_volume', 'lekkung', LEKKUNG_ID, 'breakout', 'ppbp', 'th_top_gainer_daytrade', 'th_52w_high'];
 const OWN: Record<string, { label: string; about: string }> = {
   lekkung: { label: 'Lekkung Growth', about: 'รายได้และกำไรโต ROE เกิน 15% ราคาเหนือ EMA10' },

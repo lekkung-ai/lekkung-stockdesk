@@ -9,14 +9,6 @@ export interface LkRow extends LekkungEntry {
   sector: string | null;
 }
 
-export interface LkData {
-  rows: Record<string, LkRow>;
-  generatedAt: string | null;
-  incomplete: { Ticker: string; Reason: string }[];
-  /** จำนวนที่หลุดจากสแกนวันนี้ (lekkung_diff.json) */
-  dropped: number;
-}
-
 export const ADTV_TIP = 'มูลค่าซื้อขายเฉลี่ย 50 วัน (ล้านบาท)';
 
 /** ค่าเฉลี่ยมูลค่าซื้อขาย 50 วันจาก market_stage.json "ADTV(MB)" (ชุดเดียวกับตัวกรอง ซื้อขาย ≥5) เฉพาะหุ้นที่ขอ · คิดฝั่ง server ไม่ส่งทั้งไฟล์เข้า browser */

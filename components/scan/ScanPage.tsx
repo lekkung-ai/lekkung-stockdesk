@@ -1,6 +1,6 @@
 'use client';
 
-// หน้าเดียวกันของ /scanner (Quant Scanner) และ /scan-desk (โต๊ะคัดหุ้น): แถวบน → แถวเลือก → รายชื่อซ้าย + รายละเอียดขวา · ตาราง · กราฟรวม · มือถือ = รายชื่อ → รายละเอียด
+// หน้าเดียวกันของ /scanner (Quant Scanner) และ /scan-desk (Lekkung Stock Scanner): แถวบน → แถวเลือก → รายชื่อซ้าย + รายละเอียดขวา · ตาราง · กราฟรวม · มือถือ = รายชื่อ → รายละเอียด
 // กติกากลยุทธ์อยู่ใน lib/strategyPage · สูตรและการรวมข้อมูลใน lib/scanPages · ตัวกรอง / เลข / URL ใน lib/scannerView · ข้อความและกลุ่มใน lib/scanList
 // "เก็บไว้ดู" = My Stocks เดิม (lib/myStocks)
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
@@ -18,7 +18,8 @@ import { groupsOf, listHeight, noEntryHeader, noOwnEntry, orderOf, pickOrder, se
 import { PAGE_NAME, PAGE_PATH, type ScanPageData, type ScanStock } from '@/lib/scanPages';
 import { ALL_STAGES } from '@/lib/scannerQuery';
 import { ANY, isNewFor, listOf, poolOf, receiveQuery, repick, stateOf, toggleStage, viewFromUrl, viewToQuery, type LkMode, type ScanView } from '@/lib/scannerView';
-import { mcapText, npText, revText, roeText } from '@/lib/lekkungColumns';
+import { isTableId } from '@/lib/formulaTable';
+import { criteriaText, DT_SOURCE, DT_TIPS } from '@/lib/lekkungDaytradeColumns';
 import ScanWarningBanner from '@/components/ScanWarningBanner';
 import { firstPctOf, isServerOrder, nextSort, sortOptions, sortRows, sortValue, type SortKey } from '@/lib/scanSort';
 import { dated } from '@/lib/dataDay';
@@ -29,8 +30,9 @@ import { formatShortThaiDate } from '@/lib/utils';
 import { BTN, CARD, LINK, MAIN_BTN, MENU_PANEL, New, ON_BTN, Pop, priceCls, StageBadge, upDown, type LivePrice } from './parts';
 import { About, PickRow, Sources } from './Picks';
 import { EMA_COLOR, PRICE_COLOR } from './PriceChart';
-import { LekkungBar, LekkungPanel } from './LekkungBar';
-import LekkungTable from './LekkungTable';
+import { FormulaBar, FormulaPanel } from './FormulaBar';
+import FormulaTable from './FormulaTable';
+import { FORMULA_SPECS, FORMULA_WARN } from './formulaTables';
 import { SortButton, SortPanel, type SortProps } from './SortMenu';
 import StockDetail, { type FoldId, type Folds } from './StockDetail';
 import TableView from './TableView';
@@ -170,7 +172,10 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     update({ ...v, ticker: null });
   };
 
-  const lk = v.sel === 'lekkung' ? data.lk ?? null : null;
+  // สูตรที่มีตารางของตัวเอง (Lekkung Growth / Daytrade): ข้อมูลแถว + คอลัมน์
+  const tableId = isTableId(v.sel) ? v.sel : null;
+  const ft = tableId && data.tables ? { id: tableId, data: data.tables[tableId], spec: FORMULA_SPECS[tableId] } : null;
+  const ftRow = (t: string) => ft?.data.rows[t] as Parameters<NonNullable<typeof ft>['spec']['chg']>[0] | undefined;
   const { priceMap, changePctMap, fetchDone, fetchedAt } = useLivePrices(useMemo(() => rows.map(r => r.ticker), [rows]));
   const title = livePriceTitle(fetchedAt);
   const day = useDayLabel(data.scanDate), d = (text: string) => dated(text, day);
@@ -187,9 +192,9 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     const firstText = () => { const p = firstPctOf(r, v.sel, live(r).price); return `จากวันแรก ${p == null ? '—' : signed(p)}`; };
     if (!scanner) {
       // ค่าที่กำลังเรียง (ที่ยังไม่เห็นในแถว)
-      const s = lk?.rows[r.ticker];
-      const extra = v.sort === 'first' ? firstText() : v.sort === 'rs' ? `RS ${r.rs ?? '—'}` : v.sort === 'adtv' ? `ซื้อขาย ${fmt(s ? s.ADTV_MB : r.adtv, 1)} ลบ.`
-        : !s ? null : v.sort === 'np' ? `กำไรโต ${npText(s)}` : v.sort === 'rev' ? `รายได้โต ${revText(s)}` : v.sort === 'roe' ? `ROE ${roeText(s)}` : v.sort === 'pe' ? `P/E ${s.PE_Ratio == null ? '—' : s.PE_Ratio.toFixed(1)}` : v.sort === 'days' ? `Days ${s.days ?? '—'}` : v.sort === 'mcap' ? `Mkt Cap ${mcapText(s)}` : null;
+      const s = ftRow(r.ticker);
+      const extra = v.sort === 'first' ? firstText() : v.sort === 'rs' ? `RS ${r.rs ?? '—'}` : v.sort === 'adtv' ? `ซื้อขาย ${fmt(v.sel === 'lekkung' && s ? (s as { ADTV_MB?: number | null }).ADTV_MB ?? null : r.adtv, 1)} ลบ.`
+        : ft && s ? ft.spec.second(v.sort, s) : null;
       return `ติด ${r.keys.length} สูตร${extra ? ` · ${extra}` : ''}`;
     }
     if (v.sort === 'first') return firstText();
@@ -201,7 +206,11 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const matched = useMemo(() => listOf(rows, v, saved), [rows, v, saved]);
   // เรียงเอง = รายชื่อเดียวไม่แบ่งกลุ่ม · ค่าเริ่มต้น = ลำดับเดิม (scanner แบ่งกลุ่มสถานะ)
   const list = useMemo(() => (isServerOrder(v) ? orderOf(page, matched, v.sel, v.state)
-    : sortRows(matched, v, (r, i) => sortValue(page, v.sel, v.sort, r, i, { price: frozen.priceMap[r.ticker] ?? r.price, chg: frozen.changePctMap[r.ticker] ?? r.chg }, lk?.rows[r.ticker]))), [page, matched, v, frozen, lk]);
+    : sortRows(matched, v, (r, i) => {
+      const s = data.tables && isTableId(v.sel) ? data.tables[v.sel].rows[r.ticker] : undefined;
+      const fileChg = s && isTableId(v.sel) ? FORMULA_SPECS[v.sel].chg(s as never) : null;
+      return sortValue(page, v.sel, v.sort, r, i, { price: frozen.priceMap[r.ticker] ?? r.price, chg: frozen.changePctMap[r.ticker] ?? fileChg ?? r.chg }, s as never);
+    })), [page, matched, v, frozen, data.tables]);
   const at = Math.max(0, list.findIndex(r => r.ticker === v.ticker));
   const cur = list.at(at);
   const step = (n: number) => { if (list.length) pick(list[(at + n + list.length) % list.length].ticker); };
@@ -212,13 +221,13 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const dirty = Number(v.minAdtv !== DEFAULT_MIN_ADTV_MB) + Number(v.stages.size > 0) + Number(!!v.subsector) + Number(v.mine);
   const order = useMemo(() => pickOrder(page, data.picks, phone), [page, data.picks, phone]);
 
-  // สูตร Lekkung Growth: ต่อท้ายทุกคอลัมน์งบของ lekkung.json (ค่าว่าง = '' ไม่งั้น exportToCSV ตัดคอลัมน์ทิ้ง)
-  const lkCsv = (t: string) => Object.fromEntries(Object.entries(lk?.rows[t] ?? {}).filter(([k]) => !['days', 'first', 'sector'].includes(k)).map(([k, x]) => [k, x ?? '']));
+  // สูตรที่มีตาราง: ต่อท้ายทุกคอลัมน์ของไฟล์สแกน (ค่าว่าง = '' ไม่งั้น exportToCSV ตัดคอลัมน์ทิ้ง)
+  const rowCsv = (t: string) => Object.fromEntries(Object.entries(ft?.data.rows[t] ?? {}).filter(([k]) => !['days', 'first', 'sector'].includes(k)).map(([k, x]) => [k, x ?? '']));
   const csv = () => exportToCSV(list.map(r => ({
     ticker: r.ticker, stage: r.stage, price: r.price, rs: r.rs, adtv_mb: r.adtv, tab: scanner ? stateOf(r, ANY) : '',
     strategies: scanner ? r.chips.map(c => `${labels[c.key]}:${c.status}`).join(' | ') : r.cross.map(k => labels[k]).join(' | '),
     formulas: (scanner ? r.cross : r.keys).map(k => labels[k]).join(' | '),
-    ...(lk ? lkCsv(r.ticker) : {}),
+    ...(ft ? rowCsv(r.ticker) : {}),
   })), scanner ? 'quant_scanner.csv' : 'scan_desk.csv');
 
   const cleared: ScanView = { ...v, lk: null, hist: null, state: 'all', need: [], mine: false, stages: new Set(), subsector: null, minAdtv: DEFAULT_MIN_ADTV_MB };
@@ -260,6 +269,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
           'เลขบนปุ่ม = จำนวนหุ้นที่จะเห็นเมื่อกด · กดซ้ำเพื่อกลับไป “ทั้งหมด”', 'ลูกศรในกราฟ: ส้ม = เจอครั้งแรก · เขียว = เจอใหม่หลังหลุดไป 5 วัน · เทา = ติดตั้งแต่เริ่มเก็บข้อมูล',
           'แท่งวอลุ่มสีม่วง = วันขึ้นที่วอลุ่มมากกว่าทุกวันลงใน 10 วันก่อน (PPBP)', `${tvPriceNote(fetchedAt)} · ตัวเลขสีจาง = ราคาปิดของสแกน`,
         ]).map(x => <li key={x}>{d(x)}</li>)}
+        {v.sel === 'lekkung_daytrade' && [criteriaText(data.tables?.lekkung_daytrade.universe ?? null), `คอลัมน์: Vol = ${DT_TIPS.vol} · Rel Vol = ${DT_TIPS.relvol} · Mkt Cap = ${DT_TIPS.mcap} · EPS = ${DT_TIPS.eps} · EPS โต = ${DT_TIPS.epsg} · % เหนือ EMA200 = ${DT_TIPS.ema200}`, `Tech Rating = ${DT_TIPS.tech}`, DT_SOURCE].map(x => <li key={x} data-testid="qs-how-daytrade">{x}</li>)}
       </ul>
     </Pop>
   );
@@ -301,8 +311,8 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
 
   const alerts = (
     <>
-      <StaleDataBanner generatedAt={lk?.generatedAt && data.generatedAt && lk.generatedAt < data.generatedAt ? lk.generatedAt : data.generatedAt} missing={!!lk && !lk.generatedAt} />
-      {lk && <ScanWarningBanner scanKey="lekkung" label="Lekkung Growth" />}
+      <StaleDataBanner generatedAt={ft?.data.generatedAt && data.generatedAt && ft.data.generatedAt < data.generatedAt ? ft.data.generatedAt : data.generatedAt} missing={!!ft && !ft.data.generatedAt} />
+      {tableId && FORMULA_WARN[tableId] && <ScanWarningBanner {...FORMULA_WARN[tableId]} />}
       {mismatch && <Notice testId="qs-date-mismatch">ผลสูตร TradingView เป็นของวันที่ {thaiDate(data.tradeDate!)} แต่ราคาและสแกนอื่นเป็นของวันที่ {thaiDate(data.scanDate!)}</Notice>}
       {failed.length > 0 && <Notice testId="qs-failed">ดึงไม่สำเร็จในรอบนี้: {failed.map(p => p.label).join(', ')} (ไม่ได้แปลว่าไม่มีหุ้นติด)</Notice>}
       {v.need.length > 0 && (
@@ -348,7 +358,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   return (
     <DayProvider value={day}>
     <FullWidthPage className="space-y-1.5 tabular-nums !pt-2.5 md:!pt-2.5">
-      <nav className="grid grid-cols-2 rounded-lg border border-white/[0.14] md:hidden" aria-label="สลับหน้า">
+      <nav className="grid grid-cols-[2fr_3fr] rounded-lg border border-white/[0.14] md:hidden" aria-label="สลับหน้า">
         {(['scanner', 'desk'] as const).map(p => <Link key={p} href={PAGE_PATH[p]} aria-current={p === page ? 'page' : undefined} className={`flex min-h-11 items-center justify-center rounded-lg text-body ${p === page ? 'bg-white/[0.13] font-semibold text-white' : 'text-meta'}`}>{PAGE_NAME[p]}</Link>)}
       </nav>
       <header className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
@@ -365,14 +375,14 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       <PickRow items={order.items} fixed={order.fixed} pool={pool} sel={v.sel} menuName={scanner ? 'อื่น ๆ' : 'สูตรอื่น'} open={pop === 'more'} onToggle={() => togglePop('more')} onPick={onPick} />
       {scanner && <p className="text-label text-meta md:hidden">{dateText}</p>}
       <About data={data} pool={pool} v={v} />
-      {lk && <LekkungBar lk={lk} mode={v.lk} onMode={m => setLk(m)} fresh={pool.filter(r => r.fresh.includes('lekkung')).length}
-        hidden={rows.filter(r => r.keys.includes('lekkung') && r.adtv != null ? r.adtv < v.minAdtv : r.keys.includes('lekkung') && v.minAdtv > 0).length} minAdtv={v.minAdtv} onShowHidden={() => update({ ...v, minAdtv: 0 })} />}
+      {ft && <FormulaBar data={ft.data} mode={v.lk} onMode={m => setLk(m)} fresh={pool.filter(r => r.fresh.includes(ft.id)).length}
+        hidden={rows.filter(r => r.keys.includes(ft.id) && (r.adtv != null ? r.adtv < v.minAdtv : v.minAdtv > 0)).length} minAdtv={v.minAdtv} onShowHidden={() => update({ ...v, minAdtv: 0 })} />}
       {alerts}
 
-      {lk && (v.lk === 'dropped' || v.lk === 'history') ? <LekkungPanel mode={v.lk} ticker={v.hist} onBack={() => setLk(null)} />
+      {ft && (v.lk === 'dropped' || v.lk === 'history') ? <FormulaPanel id={ft.id} mode={v.lk} ticker={v.hist} onBack={() => setLk(null)} />
       : !list.length ? <div className={`${CARD} p-8 text-center text-body text-meta`} data-testid="qs-empty">{empty}</div>
-      : v.view === 'table' && lk ? <LekkungTable lk={lk} list={list} saved={saved} live={live} sort={v} onSort={onSort} onOpen={open} onHistory={t => setLk('history', t)}
-          sortMenu={<div data-pop-root="sort"><div className="flex justify-end py-1"><SortButton {...sortProps} /></div><SortPanel {...sortProps} /></div>} />
+      : v.view === 'table' && ft ? <FormulaTable id={ft.id} data={ft.data} list={list} saved={saved} live={live} sort={v} onSort={onSort} onOpen={open} onHistory={t => setLk('history', t)}
+          sortMenu={<div data-pop-root="sort"><div className="flex justify-end py-1"><SortButton {...sortProps} /></div><SortPanel {...sortProps} options={sortOptions(rows, v.sel, v.sort, true)} /></div>} />
       : v.view === 'table' ? <TableView data={data} list={list} sel={v.sel} sort={v} onSort={onSort} saved={saved} live={live} second={second} onOpen={open} />
       : v.view === 'wall' ? <Wall sortProps={sortProps} list={list} sel={v.sel} saved={saved} live={live} onOpen={open} second={second} />
       : (

@@ -216,7 +216,7 @@ export default function StageRecentView({
       <p className="text-[13px] text-white/45">
         วันใน Stage = Bar_Count ของสแกนวันนี้ (นับวันที่อยู่ใน Stage ปัจจุบัน) · ป้ายกลยุทธ์ = กฎเดียวกับหน้า{' '}
         <Link href="/scanner" className="text-[#338ced] hover:underline">Quant Scanner</Link> · ป้ายเส้นประ = สูตรคัดหุ้นของ{' '}
-        <Link href="/scan-desk" className="text-[#338ced] hover:underline">โต๊ะคัดหุ้น</Link>
+        <Link href="/scan-desk" className="text-[#338ced] hover:underline">Lekkung Stock Scanner</Link>
       </p>
     </div>
   );
