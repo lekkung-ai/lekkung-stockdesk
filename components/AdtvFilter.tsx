@@ -2,7 +2,7 @@
 
 import { ADTV_URL_VALUES, adtvLabel } from '@/lib/liquidity';
 
-/** ตัวเลือก ADTV ขั้นต่ำ (ทั้งหมด / ≥2 / ≥5 / ≥10 ลบ.) — ใช้ที่ /sepa /kell /breakout · ผูก ?adtv= ที่หน้าเรียก */
+/** ตัวเลือก ADTV ขั้นต่ำ (ทั้งหมด / ≥2 / ≥5 / ≥10 ลบ.) — ใช้ที่ /sepa /kell · ผูก ?adtv= ที่หน้าเรียก */
 export default function AdtvFilter({
   value,
   counts,

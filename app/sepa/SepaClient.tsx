@@ -120,7 +120,7 @@ function AdtvCaption({ adtvMb }: { adtvMb: number | null | undefined }) {
 // Composite score คำนวณครั้งเดียวต่อ row (sepaData คงที่ตลอด session) — ไม่ persist ลง JSON
 const SCORES = new Map(sepaData.map(s => [s.Ticker, sepaCompositeScore(s)]));
 
-// ตัวเลือก ADTV ขั้นต่ำ (?adtv=) — ค่าคงที่ร่วมกับ /scanner /kell /sepa /breakout ใน lib/liquidity
+// ตัวเลือก ADTV ขั้นต่ำ (?adtv=) — ค่าคงที่ร่วมกับ /scanner /kell /sepa ใน lib/liquidity
 const FUND_PASS_COUNT = sepaData.filter(s => s.Fundamental_Pass === true).length;
 
 // ชั้น Shortlist (lib/sepaTier) — ผูกกับ ?tier= · ค่าเริ่มต้น all ไม่ใส่ใน URL · เกณฑ์อยู่ใน lib/sepaTier

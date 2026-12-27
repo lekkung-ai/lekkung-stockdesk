@@ -10,7 +10,9 @@ import { loadQsInputs, readJsonFile } from '@/lib/quantScannerFiles';
 import { isObj, num, reportCardsFromRaw, rowsOf, str } from '@/lib/quantScannerInputs';
 import { readByLight } from '@/lib/reportCardLight';
 import type { FormulaData, TableId } from '@/lib/formulaTable';
+import type { BoRow } from '@/lib/breakoutColumns';
 import { avgAdtvMap, withAvgAdtv } from '@/lib/lekkungColumns';
+import { pct } from '@/lib/strategyData/pct';
 import type { DtRow, LekkungDaytradeEntry } from '@/lib/lekkungDaytradeColumns';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { daysInScan } from '@/lib/scanDays';
@@ -38,16 +40,24 @@ const incompleteOf = (x: unknown) => rowsOf(x).flatMap(r => { const Ticker = str
 const droppedOf = (diff: unknown) => (isObj(diff) && Array.isArray(diff.droppedTickers) ? diff.droppedTickers.length : 0);
 const sectorName = (t: string) => tickerToSector[t]?.sector ?? null;
 
-interface TableFiles { lekkung: unknown; lekkungHistory: unknown; incomplete: unknown; lekkungDiff: unknown; marketStage: unknown; daytrade: unknown; daytradeDiff: unknown }
+interface TableFiles { lekkung: unknown; lekkungHistory: unknown; incomplete: unknown; lekkungDiff: unknown; marketStage: unknown; daytrade: unknown; daytradeDiff: unknown; breakout: unknown; breakoutHistory: unknown; breakoutDiff: unknown; breakoutOthers: FormulaData['others'] }
 
-/** แถวของตารางสูตรใน /scan-desk (Lekkung Growth · Lekkung Daytrade) */
+/** แถวของตารางสูตรใน /scan-desk (Lekkung Growth · Lekkung Daytrade · Breakout) */
 function formulaTables(f: TableFiles): Record<TableId, FormulaData> {
   const first = isObj(f.lekkungHistory) && Array.isArray(f.lekkungHistory.tickers) ? buildFirstDayMap(f.lekkungHistory as unknown as ScanHistoryData) : new Map();
   const raw = (rowsOf(f.lekkung) as unknown as LekkungEntry[]).filter(r => str(r.Ticker));
   const growth = withAvgAdtv(raw, avgAdtvMap(f.marketStage, raw.map(r => r.Ticker)));
   const dtFile = isObj(f.daytrade) ? f.daytrade : {};
   const dt = (Array.isArray(dtFile.data) ? (dtFile.data as LekkungDaytradeEntry[]) : []).filter(r => str(r.Ticker));
+  const boFirst = isObj(f.breakoutHistory) && Array.isArray(f.breakoutHistory.tickers) ? buildFirstDayMap(f.breakoutHistory as unknown as ScanHistoryData) : new Map();
+  const bo = rowsOf(f.breakout).filter(r => str(r.Ticker)).map((r): [string, BoRow] => {
+    const Ticker = str(r.Ticker)!;
+    return [Ticker, { ...(r as unknown as BoRow), To_Break: pct(r.To_Break), Box_Width: pct(r.Box_Width), days: daysInScan('breakout', Ticker), first: boFirst.get(Ticker) ?? null, sector: sectorName(Ticker) }];
+  });
   return {
+    breakout: {
+      rows: Object.fromEntries(bo), generatedAt: getScanGeneratedAt('breakout'), incomplete: [], dropped: droppedOf(f.breakoutDiff), others: f.breakoutOthers,
+    },
     lekkung: {
       rows: Object.fromEntries(growth.map(r => [r.Ticker, { ...r, days: daysInScan('lekkung', r.Ticker), first: first.get(r.Ticker) ?? null, sector: sectorName(r.Ticker) }])),
       generatedAt: getScanGeneratedAt('lekkung'), incomplete: incompleteOf(f.incomplete), dropped: droppedOf(f.lekkungDiff),
@@ -129,13 +139,15 @@ export function loadScanPage(page: PageId): ScanPageData {
     byLight: readByLight(reportCard)?.scans,
   });
   const set = (tvDesk?.setClose ?? []).slice(-2).map(num);
+  const { breakoutOthers, ...own } = { breakoutOthers: built.breakoutOthers, ...built[page] };
   return {
-    page, ...built[page], labels: built.labels,
+    page, ...own, labels: built.labels,
     light: ov.light, overviewAsOf: ov.asOf, generatedAt, scanDate,
     tradeDate: tvDesk?.tradeDate ?? null, dates: tvDesk?.dates ?? [],
     set: set[0] != null && set[1] != null ? [set[0], set[1]] : null,
     ...(page === 'desk' ? { tables: formulaTables({
-      lekkung, lekkungHistory: lekkungHist, marketStage, daytrade, daytradeDiff,
+      lekkung, lekkungHistory: lekkungHist, marketStage, daytrade, daytradeDiff, breakout, breakoutHistory: breakoutHist, breakoutOthers,
+      breakoutDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_diff.json')),
       incomplete: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), lekkungDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')),
     }) } : {}),
   };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ADTV_URL_VALUES, DEFAULT_MIN_ADTV_MB, adtvCounts, adtvLabel, inMinAdtv, parseAdtv } from './liquidity';
 
-describe('ADTV filter (/sepa /kell /breakout /scanner)', () => {
+describe('ADTV filter (/sepa /kell /scanner)', () => {
   it('default is the single shared constant (5) and is one of the options', () => {
     expect(DEFAULT_MIN_ADTV_MB).toBe(5);
     expect(ADTV_URL_VALUES).toContain(DEFAULT_MIN_ADTV_MB);

@@ -29,7 +29,7 @@ export const SCAN_META: Record<ScanKey, { label: string; href: string }> = {
   sepa: { label: 'SEPA', href: '/sepa' },
   lekkung: { label: 'Lekkung Growth', href: tableHref('lekkung') },
   kell: { label: 'Oliver Kell', href: '/kell' },
-  breakout: { label: 'Breakout', href: '/breakout' },
+  breakout: { label: 'Breakout', href: tableHref('breakout') },
   ppbp: { label: 'PPBP', href: '/scan-desk?filter=ppbp' },
   oneil: { label: 'CAN SLIM', href: '/oneil' },
 };

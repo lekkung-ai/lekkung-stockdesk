@@ -25,7 +25,6 @@ export const BUDGET = {
   '/calculator': { kb: 690, gz: 212 },
   '/settings': { kb: 780, gz: 225 },
   '/calendar': { kb: 720, gz: 222 },
-  '/breakout': STRATEGY,
   '/oneil': STRATEGY,
   '/stock/[ticker]': { kb: 1200, gz: 350 },
 };

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { OvLight } from '@/lib/overviewData';
 
-// แถบสภาวะตลาดแบบกะทัดรัด — ใช้ร่วมกันที่หน้ากลยุทธ์ (/sepa /kell /breakout /rs-leaders)
+// แถบสภาวะตลาดแบบกะทัดรัด — ใช้ร่วมกันที่หน้ากลยุทธ์ (/sepa /kell /rs-leaders)
 // ข้อมูลแหล่งเดียว = overview.json (ไฟสัญญาณ Overview) · ไม่มีคำแนะนำเพิ่ม · light = null → ไม่แสดงแถบ
 const LIGHT_CLS: Record<string, string> = { red: 'bg-[#e5484d]', yellow: 'bg-[#e9b93a]', green: 'bg-[#00a888]' };
 const LIGHT_BORDER: Record<string, string> = { red: 'border-l-[#e5484d]', yellow: 'border-l-[#e9b93a]', green: 'border-l-[#00a888]' };

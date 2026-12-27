@@ -9,7 +9,6 @@ export function navCounts() {
     sepa: scanData.filter(s => s.sepa).length,
     kell: scanData.filter(s => s.kell).length,
     uptrend: scanData.filter(s => { const st = shownStage(s); return st === 'Bull' || st === 'S.Bull'; }).length,
-    breakout: scanData.filter(s => s.breakout).length,
     oneil: scanData.filter(s => s.oneil).length,
     weinstein: scanData.filter(s => (s as { weinstein?: boolean }).weinstein).length,
     funds: fundTickers('SET').length,

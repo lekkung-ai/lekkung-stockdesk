@@ -1,6 +1,6 @@
 'use client';
 
-// แถวใต้คำอธิบายสูตรที่มีตารางของตัวเอง: เข้าใหม่ · หลุดวันนี้ · ย้อนหลัง · งบไม่ครบ · หุ้นที่ตัวกรองซื้อขายซ่อน
+// แถวใต้คำอธิบายสูตรที่มีตารางของตัวเอง: เข้าใหม่ · หลุดวันนี้ · ย้อนหลัง · อีก N ตัว · งบไม่ครบ · หุ้นที่ตัวกรองซื้อขายซ่อน
 import dynamic from 'next/dynamic';
 import IncompletePopover from '@/components/IncompletePopover';
 import type { FormulaData, TableId } from '@/lib/formulaTable';
@@ -11,6 +11,7 @@ const Loading = () => <p className="py-8 text-center text-body text-meta">กำ
 const HISTORY = {
   lekkung: dynamic(() => import('./LekkungHistory'), { ssr: false, loading: Loading }),
   lekkung_daytrade: dynamic(() => import('./DaytradeHistory'), { ssr: false, loading: Loading }),
+  breakout: dynamic(() => import('./BreakoutHistory'), { ssr: false, loading: Loading }),
 };
 const Dropped = dynamic(() => import('@/components/DroppedTickersList'), { ssr: false, loading: Loading });
 
@@ -25,6 +26,7 @@ export function FormulaBar({ data, fresh, mode, onMode, hidden, minAdtv, onShowH
       {item('new', `เข้าใหม่ ${fresh}`)}
       {item('dropped', `หลุดวันนี้ ${data.dropped}`)}
       {item('history', 'ย้อนหลัง')}
+      {!!data.others?.length && item('others', `อีก ${data.others.length} ตัว`)}
       {data.incomplete.length > 0 && <IncompletePopover items={data.incomplete} label={`งบไม่ครบ ${data.incomplete.length}`} buttonCls={`${BTN} text-amber-300 hover:underline`} align="left-0" />}
       {hidden > 0 && (
         <span data-testid="lk-hidden">ซ่อน {hidden} ตัว ซื้อขายต่ำกว่า {minAdtv} ลบ. · <button type="button" onClick={onShowHidden} className={`${BTN} text-[#6fb1f5] hover:underline`}>แสดง</button></span>

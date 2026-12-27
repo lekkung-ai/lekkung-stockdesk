@@ -20,6 +20,7 @@ import { ALL_STAGES } from '@/lib/scannerQuery';
 import { ANY, isNewFor, listOf, poolOf, receiveQuery, repick, stateOf, toggleStage, viewFromUrl, viewToQuery, type LkMode, type ScanView } from '@/lib/scannerView';
 import { isTableId } from '@/lib/formulaTable';
 import { criteriaText, DT_SOURCE, DT_TIPS } from '@/lib/lekkungDaytradeColumns';
+import { TO_BREAK_TIP } from '@/lib/breakoutColumns';
 import ScanWarningBanner from '@/components/ScanWarningBanner';
 import { firstPctOf, isServerOrder, nextSort, sortOptions, sortRows, sortValue, type SortKey } from '@/lib/scanSort';
 import { dated } from '@/lib/dataDay';
@@ -32,6 +33,7 @@ import { About, PickRow, Sources } from './Picks';
 import { EMA_COLOR, PRICE_COLOR } from './PriceChart';
 import { FormulaBar, FormulaPanel } from './FormulaBar';
 import FormulaTable from './FormulaTable';
+import OthersPanel from './OthersPanel';
 import { FORMULA_SPECS, FORMULA_WARN } from './formulaTables';
 import { SortButton, SortPanel, type SortProps } from './SortMenu';
 import StockDetail, { type FoldId, type Folds } from './StockDetail';
@@ -176,7 +178,9 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const tableId = isTableId(v.sel) ? v.sel : null;
   const ft = tableId && data.tables ? { id: tableId, data: data.tables[tableId], spec: FORMULA_SPECS[tableId] } : null;
   const ftRow = (t: string) => ft?.data.rows[t] as Parameters<NonNullable<typeof ft>['spec']['chg']>[0] | undefined;
-  const { priceMap, changePctMap, fetchDone, fetchedAt } = useLivePrices(useMemo(() => rows.map(r => r.ticker), [rows]));
+  // หุ้นในตาราง "อีก N ตัว" บางตัวไม่อยู่ในรายชื่อของหน้า → ขอราคาสดด้วย
+  const others = ft?.data.others;
+  const { priceMap, changePctMap, fetchDone, fetchedAt } = useLivePrices(useMemo(() => [...new Set([...rows.map(r => r.ticker), ...(data.tables?.breakout.others ?? []).map(o => o.stock.ticker)])], [rows, data.tables]));
   const title = livePriceTitle(fetchedAt);
   const day = useDayLabel(data.scanDate), d = (text: string) => dated(text, day);
   const live = (r: ScanStock): LivePrice => {
@@ -211,6 +215,8 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       const fileChg = s && isTableId(v.sel) ? FORMULA_SPECS[v.sel].chg(s as never) : null;
       return sortValue(page, v.sel, v.sort, r, i, { price: frozen.priceMap[r.ticker] ?? r.price, chg: frozen.changePctMap[r.ticker] ?? fileChg ?? r.chg }, s as never);
     })), [page, matched, v, frozen, data.tables]);
+  // "อีก N ตัว": หุ้นในไฟล์ของสูตรที่ไม่ขึ้นปุ่ม · เรียงแบบเดียวกับตารางหลัก
+  const otherList = useMemo(() => (v.lk !== 'others' || !ft?.data.others ? [] : sortRows(ft.data.others.map(o => o.stock), v, (r, i) => sortValue(page, v.sel, v.sort, r, i, { price: frozen.priceMap[r.ticker] ?? r.price, chg: frozen.changePctMap[r.ticker] ?? r.chg }, ft.data.rows[r.ticker] as never))), [page, v, frozen, ft?.data]);
   const at = Math.max(0, list.findIndex(r => r.ticker === v.ticker));
   const cur = list.at(at);
   const step = (n: number) => { if (list.length) pick(list[(at + n + list.length) % list.length].ticker); };
@@ -223,7 +229,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
 
   // สูตรที่มีตาราง: ต่อท้ายทุกคอลัมน์ของไฟล์สแกน (ค่าว่าง = '' ไม่งั้น exportToCSV ตัดคอลัมน์ทิ้ง)
   const rowCsv = (t: string) => Object.fromEntries(Object.entries(ft?.data.rows[t] ?? {}).filter(([k]) => !['days', 'first', 'sector'].includes(k)).map(([k, x]) => [k, x ?? '']));
-  const csv = () => exportToCSV(list.map(r => ({
+  const csv = () => exportToCSV((v.lk === 'others' ? otherList : list).map(r => ({
     ticker: r.ticker, stage: r.stage, price: r.price, rs: r.rs, adtv_mb: r.adtv, tab: scanner ? stateOf(r, ANY) : '',
     strategies: scanner ? r.chips.map(c => `${labels[c.key]}:${c.status}`).join(' | ') : r.cross.map(k => labels[k]).join(' | '),
     formulas: (scanner ? r.cross : r.keys).map(k => labels[k]).join(' | '),
@@ -270,6 +276,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
           'แท่งวอลุ่มสีม่วง = วันขึ้นที่วอลุ่มมากกว่าทุกวันลงใน 10 วันก่อน (PPBP)', `${tvPriceNote(fetchedAt)} · ตัวเลขสีจาง = ราคาปิดของสแกน`,
         ]).map(x => <li key={x}>{d(x)}</li>)}
         {v.sel === 'lekkung_daytrade' && [criteriaText(data.tables?.lekkung_daytrade.universe ?? null), `คอลัมน์: Vol = ${DT_TIPS.vol} · Rel Vol = ${DT_TIPS.relvol} · Mkt Cap = ${DT_TIPS.mcap} · EPS = ${DT_TIPS.eps} · EPS โต = ${DT_TIPS.epsg} · % เหนือ EMA200 = ${DT_TIPS.ema200}`, `Tech Rating = ${DT_TIPS.tech}`, DT_SOURCE].map(x => <li key={x} data-testid="qs-how-daytrade">{x}</li>)}
+        {v.sel === 'breakout' && <li data-testid="qs-how-breakout">% To Break: {TO_BREAK_TIP} · ตัวที่อยู่ในสแกนแต่ไม่ขึ้นปุ่ม ดูที่ “อีก N ตัว”</li>}
       </ul>
     </Pop>
   );
@@ -379,7 +386,11 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
         hidden={rows.filter(r => r.keys.includes(ft.id) && (r.adtv != null ? r.adtv < v.minAdtv : v.minAdtv > 0)).length} minAdtv={v.minAdtv} onShowHidden={() => update({ ...v, minAdtv: 0 })} />}
       {alerts}
 
-      {ft && (v.lk === 'dropped' || v.lk === 'history') ? <FormulaPanel id={ft.id} mode={v.lk} ticker={v.hist} onBack={() => setLk(null)} />
+      {ft && v.lk === 'others' && others ? (
+        <OthersPanel onBack={() => setLk(null)} id={ft.id} data={ft.data} list={otherList} saved={saved} live={live} sort={v} onSort={onSort} why={Object.fromEntries(others.map(o => [o.stock.ticker, o.why]))}
+          onHistory={t => setLk('history', t)}
+          sortMenu={<div><div className="flex justify-end px-1 py-[11px]"><SortButton {...sortProps} /></div><SortPanel {...sortProps} options={sortOptions(rows, v.sel, v.sort, true)} /></div>} />
+      ) : ft && (v.lk === 'dropped' || v.lk === 'history') ? <FormulaPanel id={ft.id} mode={v.lk} ticker={v.hist} onBack={() => setLk(null)} />
       : !list.length ? <div className={`${CARD} p-8 text-center text-body text-meta`} data-testid="qs-empty">{empty}</div>
       : v.view === 'table' && ft ? <FormulaTable id={ft.id} data={ft.data} list={list} saved={saved} live={live} sort={v} onSort={onSort} onOpen={open} onHistory={t => setLk('history', t)}
           sortMenu={<div data-pop-root="sort"><div className="flex justify-end py-1"><SortButton {...sortProps} /></div><SortPanel {...sortProps} options={sortOptions(rows, v.sel, v.sort, true)} /></div>} />

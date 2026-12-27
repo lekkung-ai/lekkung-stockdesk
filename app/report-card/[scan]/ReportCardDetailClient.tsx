@@ -57,7 +57,7 @@ const SCAN_ROUTE_MAP: Record<string, string> = {
   lekkung_growth: tableHref('lekkung'),
   sepa: '/sepa',
   kell: '/kell',
-  breakout: '/breakout',
+  breakout: tableHref('breakout'),
   oneil: '/oneil',
   ppbp: '/scan-desk?filter=ppbp',
 };

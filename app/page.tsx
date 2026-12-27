@@ -3,7 +3,8 @@ import rawStageDefault from '@/data/scans/market_stage.json';
 import rawCombinedDefault from '@/data/scans/combined.json';
 import rawSepaDefault from '@/data/scans/sepa.json';
 import rawKellDefault from '@/data/scans/oliver_kell.json';
-import rawBreakoutDefault from '@/data/scans/breakout.json';
+import { breakoutButtonCount } from '@/lib/breakoutCount';
+import { tableHref } from '@/lib/formulaTable';
 import rawBreadth from '@/data/scans/breadth.json';
 import path from 'path';
 import SetIndexCard from '@/components/SetIndexCard';
@@ -79,7 +80,6 @@ export default function OverviewPage() {
   const rawCombined = rawCombinedDefault;
   const rawSepa = rawSepaDefault as { Ticker?: string }[];
   const rawKell = rawKellDefault as { ticker?: string }[];
-  const rawBreakout = rawBreakoutDefault as { ticker?: string }[];
 
   const stageData = rawStage as StageEntry[];
   const _c = rawCombined as ScanEntry[] | { generated_at?: string; data: ScanEntry[] };
@@ -89,7 +89,7 @@ export default function OverviewPage() {
   // ── Signal counts ─────────────────────────────────────────────────────
   const sepaCount = rawSepa.length;
   const kellCount = rawKell.length;
-  const breakoutCount = rawBreakout.length;
+  const breakoutCount = breakoutButtonCount(); // เลขเดียวกับปุ่ม Breakout ที่การ์ดลิงก์ไป
   const dualPass = combinedData.filter(s => s.sepa && s.kell).length;
   // Stage 2 = Stage ยืนยัน (แบบ D) นับใน data_engine build_overview → overview.json · หน้าเว็บไม่นับเอง · ไม่มีค่า = "—"
   const stage2Count = OV.scannerCount.stage2 ?? null;
@@ -131,7 +131,7 @@ export default function OverviewPage() {
   const signals = [
     { key: 'sepa' as ScannerKey, label: 'SEPA Pass',      count: sepaCount,     href: '/sepa',         color: '#1D9E75', bg: 'bg-[#1D9E75]/[0.08] border-[#1D9E75]/20 hover:border-[#1D9E75]/40', newCount: newSepaCount },
     { key: 'kell' as ScannerKey, label: 'Oliver Kell',    count: kellCount,     href: '/kell',         color: '#378ADD', bg: 'bg-[#378ADD]/[0.08] border-[#378ADD]/20 hover:border-[#378ADD]/40', newCount: 0 },
-    { key: 'breakout' as ScannerKey, label: 'Breakout Setup', count: breakoutCount, href: '/breakout',     color: '#EF9F27', bg: 'bg-[#EF9F27]/[0.08] border-[#EF9F27]/20 hover:border-[#EF9F27]/40', newCount: 0 },
+    { key: 'breakout' as ScannerKey, label: 'Breakout Setup', count: breakoutCount, href: tableHref('breakout'), color: '#EF9F27', bg: 'bg-[#EF9F27]/[0.08] border-[#EF9F27]/20 hover:border-[#EF9F27]/40', newCount: 0 },
     { key: 'dual' as ScannerKey, label: 'Dual Pass',      count: dualPass,      href: '/scanner?tab=all&need=sepa,kell&adtv=0&stage=all', color: '#7F77DD', bg: 'bg-[#7F77DD]/[0.08] border-[#7F77DD]/20 hover:border-[#7F77DD]/40', newCount: 0 },
     { key: 'stage2' as ScannerKey, label: 'Stage 2 (Bull)', count: stage2Count,   href: '/market-stage', color: '#27AE60', bg: 'bg-[#27AE60]/[0.08] border-[#27AE60]/20 hover:border-[#27AE60]/40', newCount: 0 },
   ];
@@ -249,7 +249,8 @@ export default function OverviewPage() {
                 <span className="text-[22px] font-bold tabular-nums leading-none" style={{ color: sig.color }}>
                   {sig.count ?? '—'}
                 </span>
-                {OV.scannerDelta[sig.key] != null && (
+                {/* ผลต่างของ Breakout ใน overview.json นับทั้งไฟล์ ไม่ใช่ชุดบนปุ่ม → ไม่แสดง */}
+                {sig.key !== 'breakout' && OV.scannerDelta[sig.key] != null && (
                   <span
                     className={`text-[12px] font-semibold tabular-nums mt-0.5 ${(OV.scannerDelta[sig.key] ?? 0) > 0 ? 'text-[#86efac]' : (OV.scannerDelta[sig.key] ?? 0) < 0 ? 'text-[#fca5a5]' : 'text-white/35'}`}
                     data-testid={`home-signal-delta-${sig.key}`}

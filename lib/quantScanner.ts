@@ -114,7 +114,7 @@ export function rs7Chip(s: QsRs7In): QsChip | null {
   return { key: 'rs7', color, status, entry: fin(s.pivot), entryField: 'pivot', toEntryPct: tp == null ? null : -tp * 100, codes: pats.map(p => p.status) };
 }
 
-/** Breakout: ผ่านตัวกรองเริ่มต้นของหน้า /breakout เท่านั้น · BROKE = เขียว · อื่น = เทา */
+/** Breakout: ผ่านเกณฑ์ใน lib/breakoutRules เท่านั้น · BROKE = เขียว · อื่น = เทา */
 export function breakoutChip(b: QsBreakoutIn): QsChip | null {
   if (!inBreakoutDefaultView(b.toBreak, b.boxWidth)) return null;
   const broke = isBreakoutBroke(b.toBreak);

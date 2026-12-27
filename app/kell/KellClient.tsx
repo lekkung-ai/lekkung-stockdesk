@@ -61,7 +61,7 @@ function AdtvCaption({ adtvMb }: { adtvMb: number | null | undefined }) {
 // ตรวจแล้ว rs_score ครบทุก ticker ใน Kell และตรงกับ RS_Rating ของ SEPA 100%)
 const KellHistoryView = dynamic(() => import('@/components/KellHistoryView'), { loading: () => <ScanHistoryLoading /> });
 
-// ตัวเลือก ADTV ขั้นต่ำ (?adtv=) — ค่าคงที่ร่วมกับ /scanner /kell /sepa /breakout ใน lib/liquidity
+// ตัวเลือก ADTV ขั้นต่ำ (?adtv=) — ค่าคงที่ร่วมกับ /scanner /kell /sepa ใน lib/liquidity
 
 // Kell ไม่มีเกณฑ์ RS ในสแกน (RS ของหุ้นใน Kell มีตั้งแต่ 30 กว่าถึง 99 และเปลี่ยนทุกวัน) — ค่าต่ำสุด
 // ของ slider = ค่าเริ่มต้น = RS ต่ำสุดในข้อมูลวันนี้ (ปัดลง) → เปิดหน้ามาไม่ซ่อนหุ้นตัวไหน · ไม่มี RS เลย → 0

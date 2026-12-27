@@ -6,6 +6,7 @@ import type { SeenBySource, SeenInfo } from './firstSeen';
 import { whyOf, type Cond, type WhyRaw } from './formulaWhy';
 import type { OvLight } from './overviewData';
 import type { FormulaData, TableId } from './formulaTable';
+import { breakoutHiddenWhy } from './breakoutColumns';
 import { breakoutChip, QS_MIN_PRICE, type QsInputs } from './quantScanner';
 import { num, RC_KEY, rowsOf, str, type QsReportCard, type RcKey } from './quantScannerInputs';
 import type { LightTable } from './reportCardLight';
@@ -210,5 +211,13 @@ export function buildPages(raw: PagesRaw) {
       picks: ids.map(id => pick(id, labelOf(id), OWN[id]?.about ?? tvScans.get(id)?.rule ?? '', [...hits.get(id)!], okOf(id))),
       elsewhere: tickers.scanner.filter(t => !inPage.desk.has(t)),
     },
+    // หุ้นในไฟล์ Breakout ที่ไม่ขึ้นปุ่ม (ตาราง "อีก N ตัว") · ไม่ต้องมีกราฟ
+    breakoutOthers: inputs.breakout.filter(b => !hits.get('breakout')!.has(b.Ticker)).map(b => {
+      const s = row('desk', b.Ticker), first = raw.first?.breakout?.get(b.Ticker);
+      return {
+        stock: { ...s, chart: 'none' as const, closes: [], ema50: [], fresh: raw.fresh.breakout?.has(b.Ticker) ? [...s.fresh, 'breakout'] : s.fresh, first: first != null ? { ...s.first, breakout: first } : s.first },
+        why: breakoutHiddenWhy(b.toBreak, b.boxWidth, base.get(b.Ticker)),
+      };
+    }),
   };
 }

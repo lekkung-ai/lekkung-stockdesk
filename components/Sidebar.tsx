@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import {
   Globe, LayoutDashboard, Map, ScanLine, ListFilter, TrendingUp, BarChart2,
-  Layers, Zap, Newspaper, Activity, Fuel,
+  Layers, Newspaper, Activity, Fuel,
   X, FileText, Package, CalendarDays, Calculator, BookOpen, Award, FileBarChart, Settings, RotateCw,
   Scale, Coins, CircleDollarSign, ListOrdered, ClipboardCheck, Building2, CandlestickChart,
   ClipboardList, Trophy, Crosshair,
@@ -69,7 +69,6 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Oliver Kell EMAC', href: '/kell', icon: BarChart2, indent: true, count: 'kell' },
       { label: 'Stage Analysis', href: '/stage-analysis', icon: Layers, indent: true, count: 'weinstein' },
       { label: 'Market Stage', href: '/market-stage', icon: Layers, indent: true, count: 'uptrend' },
-      { label: 'Breakout Setup', href: '/breakout', icon: Zap, indent: true, count: 'breakout' },
     ],
   },
   {

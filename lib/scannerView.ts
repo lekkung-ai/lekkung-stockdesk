@@ -35,7 +35,7 @@ export interface ScanView {
   lk: LkMode | null;
   hist: string | null;
 }
-const LK_MODES = ['new', 'dropped', 'history'] as const;
+const LK_MODES = ['new', 'dropped', 'history', 'others'] as const;
 export type LkMode = (typeof LK_MODES)[number];
 
 type Saved = ReadonlySet<string>;
@@ -69,7 +69,8 @@ export const toggleStage = (v: ScanView, s: string): ScanView => {
 /** ค่าที่ปุ่มที่เลือกไม่มี (การเรียง / โหมดของตารางสูตร) → กลับค่าเริ่มต้น */
 export const fitSort = (v: ScanView, rows: ScanStock[]): ScanView => {
   const out = canSort(v.sort, rows, v.sel) ? v : { ...v, ...defaultSort(v.sel) };
-  return isTableId(out.sel) || (!out.lk && !out.hist) ? out : { ...out, lk: null, hist: null };
+  const ok = isTableId(out.sel) ? out.lk !== 'others' || out.sel === 'breakout' : !out.lk && !out.hist;
+  return ok ? out : { ...out, lk: null, hist: null };
 };
 /** กดปุ่มเลือก: ถ้ากำลังเรียงแบบค่าเริ่มต้น → ใช้ค่าเริ่มต้นของปุ่มใหม่ */
 export const repick = (v: ScanView, key: string, rows: ScanStock[]): ScanView => {

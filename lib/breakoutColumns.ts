@@ -1,0 +1,49 @@
+// คอลัมน์ สี และเหตุผล "ไม่ขึ้นปุ่ม" ของตาราง Breakout ใน /scan-desk (ยกมาจากหน้า /breakout เดิม) · data/scans/breakout.json
+// เกณฑ์ขึ้นปุ่ม / ป้าย BROKE อยู่ใน lib/breakoutRules ที่เดียว
+import { BREAKOUT_BOX_WIDTH_MAX_DEFAULT, BREAKOUT_TO_BREAK_MAX_DEFAULT } from './breakoutRules';
+import type { FirstDay } from './firstDay';
+import { QS_MIN_PRICE } from './quantScanner';
+
+/** แถวในไฟล์ (To_Break / Box_Width แปลง "%"-string เป็นตัวเลขแล้ว) + Days, วันแรกของไม้, กลุ่มธุรกิจ */
+export interface BoRow {
+  Ticker: string;
+  Price: number | null;
+  Box_Low: number | null;
+  'Box_High(Break)': number | null;
+  To_Break: number | null;
+  'ADTV(MB)': number | null;
+  Box_Width: number | null;
+  SMA150_Chg: number | null;
+  days: number | null;
+  first: FirstDay | null;
+  sector: string | null;
+}
+
+export const TO_BREAK_NEAR = 3;
+export const BOX_TIGHT = 8;
+export const TO_BREAK_TIP = 'ยิ่งน้อยยิ่งใกล้ขอบบนกรอบ · 0 หรือติดลบ = ถึงหรือผ่านแล้ว';
+
+export const boxHighText = (v: number | null) => (v == null ? '—' : v.toFixed(2));
+export const toBreakText = (v: number | null) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`);
+export const toBreakCls = (v: number | null) => (v == null ? '' : v <= 0 ? 'font-semibold text-[#1D9E75]' : v <= TO_BREAK_NEAR ? 'font-semibold text-[#EF9F27]' : 'font-semibold');
+export const boxWidthText = (v: number | null) => (v == null ? '—' : `${v.toFixed(1)}%`);
+export const boxWidthCls = (v: number | null) => (v != null && v <= BOX_TIGHT ? 'text-[#1D9E75]' : '');
+export const sma150Text = (v: number | null) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(2)}%`);
+export const sma150Cls = (v: number | null) => (v == null ? '' : v >= 0 ? 'text-[#1D9E75]' : 'text-[#E24B4A]');
+/** บรรทัดรองของรายชื่อ */
+export const toEdgeText = (v: number | null) => (v == null ? 'ไม่มีระยะถึงขอบบน' : v > 0 ? `อีก ${v.toFixed(1)}% ถึงขอบบน` : v === 0 ? 'ถึงขอบบนแล้ว' : `ผ่านขอบบนแล้ว ${Math.abs(v).toFixed(1)}%`);
+
+const two = (v: number) => v.toFixed(2).replace(/\.?0+$/, '');
+/** ทำไมหุ้นในไฟล์ไม่ขึ้นปุ่ม Breakout · base = ข้อมูลหุ้นตัวเดียวกับที่ isListable ใช้ */
+export function breakoutHiddenWhy(toBreak: number | null, boxWidth: number | null, base: { isFund?: boolean; price: number | null } | undefined): string {
+  const why: string[] = [];
+  if (boxWidth == null) why.push('ไม่มีความกว้างกรอบ');
+  else if (boxWidth > BREAKOUT_BOX_WIDTH_MAX_DEFAULT) why.push(`กรอบกว้าง ${two(boxWidth)}% (เกิน ${BREAKOUT_BOX_WIDTH_MAX_DEFAULT}%)`);
+  if (toBreak == null) why.push('ไม่มีระยะถึงขอบบน');
+  else if (toBreak > BREAKOUT_TO_BREAK_MAX_DEFAULT) why.push(`ห่างขอบบน ${two(toBreak)}% (เกิน ${BREAKOUT_TO_BREAK_MAX_DEFAULT}%)`);
+  if (!base) why.push('ไม่มีในข้อมูลหุ้นหลัก');
+  else if (base.isFund) why.push('กองทุน / REIT');
+  else if (base.price == null) why.push('ไม่มีราคา');
+  else if (base.price < QS_MIN_PRICE) why.push(`ราคา ${two(base.price)} ต่ำกว่า ${QS_MIN_PRICE} บาท`);
+  return why.join(' · ');
+}

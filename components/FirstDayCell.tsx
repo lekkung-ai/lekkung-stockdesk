@@ -1,6 +1,6 @@
 import { shortThaiDate, type FirstDay } from '@/lib/firstDay';
 
-// "จากวันแรก" column shared by /lekkung /sepa /kell /breakout /oneil.
+// "จากวันแรก" column shared by /lekkung /sepa /kell /oneil.
 // The math lives in lib/firstDay.ts; this file only holds the cell and the tooltip
 // so the five tables cannot drift apart.
 
