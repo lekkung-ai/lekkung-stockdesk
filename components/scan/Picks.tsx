@@ -8,6 +8,7 @@ import { rcView } from '@/lib/scanRc';
 import { hasPick, isNewFor, MULTI, pickCount, type ScanView } from '@/lib/scannerView';
 import { useDated } from './day';
 import { MENU_PANEL, Pop } from './parts';
+import Rs7StudyNote from './Rs7StudyNote';
 import VcpStudyNote from './VcpStudyNote';
 
 export const rcText = (rc: PickInfo['rc']) => (rc ? `วัดช่วง ${fmtRcRange(rc.from, rc.to) ?? '—'} จาก ${rc.n.toLocaleString('en-US')} ครั้ง${isSmallN(rc.n) ? ' (ตัวอย่างน้อย)' : ''}${rc.kind === 'event' ? ` · ${RS7_MEASURE_NOTE}` : ''}` : 'ยังไม่มีผลย้อนหลัง');
@@ -83,7 +84,7 @@ export function About({ data, pool, v }: { data: ScanPageData; pool: ScanStock[]
     <p className="text-label leading-[18px] text-meta" data-testid="qs-about">
       {v.sel === MULTI ? <>ติดตั้งแต่ 2 สูตร (eFin กับ Lekkung Growth นับเป็น 1) · {freshText}</>
         : !p ? <>{scanner ? 'ผ่านอย่างน้อย 1 กลยุทธ์' : 'ติดอย่างน้อย 1 สูตร'} · {freshText} · เลือก{scanner ? 'กลยุทธ์' : 'สูตร'}เพื่อดูผลย้อนหลัง</>
-          : <>{d(p.about)} · {freshText} · {p.key === 'vcp' ? <VcpStudyNote /> : <RcText p={p} light={light} />}</>}
+          : <>{d(p.about)} · {freshText} · {p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}</>}
     </p>
   );
 }

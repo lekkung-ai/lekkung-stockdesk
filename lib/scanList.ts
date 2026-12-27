@@ -2,7 +2,7 @@
 import type { QsTab } from './quantScanner';
 import type { PageId, ScanStock } from './scanPages';
 import { MULTI, ANY, stateOf } from './scannerView';
-import { hasEntry, isPlanKey, livePassed, PLAN_LABEL, PLAN_ORDER, planChip, type PlanChip, type PlanKey } from './strategyPage';
+import { hasEntry, isPlanKey, livePassed, PLAN_LABEL, PLAN_ORDER, planChip, rs7LimitOf, type PlanChip, type PlanKey } from './strategyPage';
 
 export const STATE_LABEL: Record<QsTab, string> = { today: 'เข้าได้วันนี้', near: 'ใกล้จุดเข้า', watch: 'เฝ้าดู' };
 export const STATE_GROUPS: QsTab[] = ['today', 'near', 'watch'];
@@ -55,7 +55,7 @@ export function noEntryHeader(sel: PlanKey, seconds: Second[]): string {
 }
 
 export type PlanBox =
-  | { kind: 'plan'; key: PlanKey; green: boolean; test: boolean; entry: number; stop: number | null; risk: number | null; distance: string | null }
+  | { kind: 'plan'; key: PlanKey; green: boolean; test: boolean; entry: number; stop: number | null; risk: number | null; distance: string | null; limit: number | null }
   | { kind: 'status'; key: PlanKey | null; text: string; next: string | null };
 
 /** กล่องบนหัวรายละเอียด (หน้า scanner) · ราคาสดผ่านจุดเข้าของกลยุทธ์เดียวกันแล้ว = ไม่เขียนระยะ */
@@ -64,7 +64,7 @@ export function planBoxOf(chips: PlanChip[], sel: string, passed: string | null)
   if (c?.entry != null) {
     return {
       kind: 'plan', key: c.key, green: c.color === 'green', test: c.color === 'green' && c.short.includes('ไม้ทดลอง'), entry: c.entry, stop: c.stop,
-      risk: c.stop != null ? ((c.entry - c.stop) / c.entry) * 100 : null,
+      risk: c.stop != null ? ((c.entry - c.stop) / c.entry) * 100 : null, limit: rs7LimitOf(c),
       distance: c.toEntryPct == null || passed?.startsWith(`${PLAN_LABEL[c.key]} `) ? null : away(c.toEntryPct),
     };
   }

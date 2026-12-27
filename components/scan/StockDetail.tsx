@@ -13,6 +13,7 @@ import { priceTime, selFirst, stageWarning } from '@/lib/scanNotes';
 import { isTvFormula, PAGE_NAME, PAGE_PATH, type ScanPageData, type ScanStock } from '@/lib/scanPages';
 import { isNewFor, stateOf } from '@/lib/scannerView';
 import { pendingLabel } from '@/lib/stageConfirm';
+import { RS7_LIMIT_LABEL, RS7_LIMIT_NOTE } from '@/lib/rs7Study';
 import { VCP_STUDY_WARN } from '@/lib/vcpStudy';
 import { livePassed, passedText, PLAN_LABEL, PLAN_ORDER } from '@/lib/strategyPage';
 import PlanRows from './PlanRows';
@@ -170,11 +171,12 @@ function PlanBox({ s, sel, passed, date }: { s: ScanStock; sel: string; passed: 
       <b className="text-body font-semibold text-white">{PLAN_LABEL[b.key]}</b>
       <span className="contents" data-testid="qs-planline">
         {item('เข้า', px(b.entry))}
-        {b.stop != null ? <>{item('คัท', px(b.stop), 'text-[#f09595]')}{item('เสี่ยง', `${b.risk!.toFixed(1)}%`)}</> : <span className="text-meta">ยังไม่มีจุดคัท</span>}
+        {b.stop != null ? <>{item('คัท', px(b.stop), 'text-[#f09595]')}{item('เสี่ยง', `${b.risk!.toFixed(1)}%`)}</> : b.limit != null ? <span className="text-[#c4b5fd]" data-testid="qs-limit"><span className="mr-1.5 text-label">{RS7_LIMIT_LABEL}</span><b className="text-section font-semibold">{px(b.limit)}</b></span> : <span className="text-meta">ยังไม่มีจุดคัท</span>}
       </span>
       {b.test && <span className="text-label font-semibold text-[#5eead4]">ไม้ทดลอง</span>}
       {b.distance && <span className="text-label text-meta" data-testid="qs-away">{b.distance} จากราคาปิด {date}</span>}
       {b.key === 'vcp' && <span className="text-label text-amber-300" data-testid="qs-vcp-warn">{VCP_STUDY_WARN}</span>}
+      {b.limit != null && <span className="text-label text-meta" data-testid="qs-limit-note">{RS7_LIMIT_NOTE}</span>}
     </p>
   );
 }

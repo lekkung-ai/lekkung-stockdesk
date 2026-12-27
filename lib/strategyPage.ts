@@ -1,6 +1,7 @@
 // /scanner (Quant Scanner): ป้าย / แผนของ 5 กลยุทธ์ SEPA · VCP · Kell · RS-7 · CAN SLIM — ฟังก์ชันล้วน ไม่มี I/O
 // สถานะและจุดเข้ามาจากกติกาเดิมใน lib/quantScanner / lib/sepaTier (VCP = ฐานของแถว SEPA) ไม่มีเกณฑ์ใหม่ที่นี่
 // /stock และ /market-stage ใช้ป้ายชุดนี้ด้วย
+import { rs7LimitPrice } from './rs7Study';
 import { VCP_STUDY_WARN } from './vcpStudy';
 import {
   applyExperimental, cutNote, kellChip, nearestEntryPct, nextStepText, rs7Chip, sepaChip, tabOf,
@@ -14,7 +15,7 @@ export const PLAN_ORDER: PlanKey[] = ['sepa', 'vcp', 'kell', 'rs7', 'oneil'];
 export const PLAN_LABEL: Record<PlanKey, string> = { sepa: 'SEPA', vcp: 'VCP', kell: 'Kell', rs7: 'RS-7', oneil: 'CAN SLIM' };
 export const PLAN_ABOUT: Record<PlanKey, string> = {
   sepa: 'ขาขึ้นเต็มตัว ผ่าน Trend Template ครบ 8 ข้อ', vcp: 'หุ้น SEPA ที่ฐานแกว่งแคบลง มีจุดเข้าและจุดคัท',
-  kell: 'ขาขึ้นและราคาเกาะเส้น EMA10 / EMA20', rs7: 'แข็งกว่าตลาดช่วงตลาดย่อ ดู 7 รูปแบบ', oneil: 'กำไรโตแรง ROE สูง เป็นหุ้นนำตลาด',
+  kell: 'ขาขึ้นและราคาเกาะเส้น EMA10 / EMA20', rs7: 'แข็งกว่าตลาดช่วงตลาดย่อ', oneil: 'กำไรโตแรง ROE สูง เป็นหุ้นนำตลาด',
 };
 
 /** สีที่แต่ละกลยุทธ์ให้ได้: เขียว = มีสัญญาณซื้อ · เหลือง = มีจุดเข้าให้เตรียม · มีแต่เทา = ยังไม่มีจุดเข้า */
@@ -128,6 +129,10 @@ export function passedText(passed: string): string {
   const warn = passed.startsWith(`${PLAN_LABEL.vcp} `) ? ` · ${VCP_STUDY_WARN}` : '';
   return `ราคาสดผ่านจุดเข้า ${passed} แล้ว · รอสแกนเย็นยืนยัน${warn}`;
 }
+
+/** เส้นจำกัดขาดทุนของ RS-7 (lib/rs7Study) · เฉพาะป้ายเขียว / เหลืองที่มีจุดเข้า · ไม่ใช่ stop จึงไม่ขึ้นกราฟ */
+export const rs7LimitOf = (c: Pick<PlanChip, 'key' | 'color' | 'entry'>): number | null =>
+  (c.key === 'rs7' && c.color !== 'gray' && c.entry != null ? rs7LimitPrice(c.entry) : null);
 
 /** คำกำกับของสถานะ "เข้าได้วันนี้" — สร้างจาก COLORS ข้างบน */
 export function signalNote(sel: string): string {
