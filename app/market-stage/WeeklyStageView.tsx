@@ -141,7 +141,7 @@ export default function WeeklyStageView() {
         />
         <div className="flex items-center gap-3">
           <ExportCSVButton data={filtered.map(s => ({ ...s, Daily_Stage: DAILY.get(s.Ticker) ?? '' }))} filename="stage_analysis.csv" />
-          <ModeToggle mode={mode} onChange={setMode} onHistoryIntent={preloadHistoryView} />
+          <ModeToggle mode={mode} onChange={setMode} onHistoryIntent={preloadHistoryView} todayLabel="ทั้งหมด" />
         </div>
       </div>
       <TimeframeSwitch tf="week" />

@@ -7,7 +7,9 @@ export default function ModeToggle({
   mode,
   onChange,
   onHistoryIntent,
+  todayLabel = 'วันนี้',
 }: {
+  todayLabel?: string;
   mode: 'today' | 'history';
   onChange: (mode: 'today' | 'history') => void;
   /** Fired when the pointer/finger/focus reaches the "ย้อนหลัง" button, before the click - lets a page warm up lazily-loaded history data. */
@@ -21,7 +23,7 @@ export default function ModeToggle({
           mode === 'today' ? 'bg-white/10 text-white' : 'text-white/40 hover:text-white/70'
         }`}
       >
-        วันนี้
+        {todayLabel}
       </button>
       <button
         onClick={() => onChange('history')}
