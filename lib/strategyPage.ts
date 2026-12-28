@@ -42,6 +42,12 @@ export interface PlanChip {
 /** แถว sepa.json ที่เป็น VCP: หดตัว ≥ 2 ครั้งและแคบลงเป็นขั้น (เงื่อนไขเดียวกับ scan_hits ใน scripts/build-history-summary.mjs) */
 export const isVcpRow = (r: Record<string, unknown>) => (toNum(r.VCP_T) ?? 0) >= READY_MIN_T && r.VCP_Contracting === true;
 
+/** จุดคัทของ VCP จากป้ายเดิม (ค่าเดียวกับมุมมองทีละตัว) + % ที่ห่างจากจุดเข้า · ไม่มีค่า = null */
+export function vcpCut(chips: Pick<PlanChip, 'key' | 'entry' | 'stop'>[]): { stop: number; pct: number | null } | null {
+  const c = chips.find(x => x.key === 'vcp');
+  return c?.stop == null ? null : { stop: c.stop, pct: c.entry ? (c.stop / c.entry - 1) * 100 : null };
+}
+
 /** ข้อความสรุปว่าจุดคัทมีที่ไหนบ้าง (หน้า /stock ใต้แผนตามกลยุทธ์) · ต้องตรงกับ vcpPlan */
 export const CUT_AVAILABILITY_NOTE = 'จุดคัทมีเฉพาะ VCP (pivot × 0.93)';
 

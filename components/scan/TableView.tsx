@@ -10,6 +10,8 @@ import { selFirst } from '@/lib/scanNotes';
 import { fmtOrDash, toNum } from '@/lib/sepaTier';
 import { fromHighCls, HIGH52_TIP, type SepaRow } from '@/lib/sepaColumns';
 import { VcpCell } from './sepaCells';
+import { px } from '@/lib/scanList';
+import { vcpCut } from '@/lib/strategyPage';
 import { CARD, FormulaTag, New, PlanTag, priceCls, PriceHead, StageBadge, Trend, upDown, type LivePrice } from './parts';
 
 interface Props { data: ScanPageData; list: ScanStock[]; sel: string; saved: ReadonlySet<string>; live: (r: ScanStock) => LivePrice; second: (r: ScanStock) => ReactNode; onOpen: (ticker: string) => void; sort: Sort; onSort: (k: SortKey) => void;
@@ -18,6 +20,13 @@ interface Props { data: ScanPageData; list: ScanStock[]; sel: string; saved: Rea
 }
 
 const TH = 'sticky top-0 z-10 bg-[#1a1f2c] px-2.5 py-2.5 text-label font-semibold text-white/75 shadow-[0_1px_0_rgba(255,255,255,0.1)] first:rounded-tl-xl last:rounded-tr-xl';
+
+/** จุดคัทจากป้าย VCP เดิม + % ห่างจากจุดเข้า */
+function cutCell(r: ScanStock) {
+  const c = vcpCut(r.chips);
+  if (!c) return <span className="text-meta">—</span>;
+  return <><span className="text-[#f09595]">{px(c.stop)}</span>{c.pct != null && <span className="ml-1 text-label text-meta">{c.pct.toFixed(1)}%</span>}</>;
+}
 
 export default function TableView({ data, list, sel, saved, live, second, onOpen, sort, onSort, vcpRows }: Props) {
   const scanner = data.page === 'scanner', first = hasFirstDay(data.rows, sel);
@@ -43,6 +52,7 @@ export default function TableView({ data, list, sel, saved, live, second, onOpen
             {vcpRows && <th className={`${TH} text-right max-lg:hidden`} title={HIGH52_TIP}>จาก 52W High</th>}
             <th className={`${TH} max-md:hidden`}>{scanner ? 'กลยุทธ์ที่ผ่าน' : 'สูตรที่ติด'}</th>
             {th('count', scanner ? 'จุดเข้า / สถานะ' : 'จำนวนสูตร', 'max-md:hidden', scanner ? 'ลำดับเริ่มต้น' : undefined)}
+            {sel === 'vcp' && <th className={`${TH} text-right max-[1359px]:hidden`} title="จุดคัทของ VCP และระยะจากจุดเข้า">จุดคัท</th>}
             <th className={`${TH} max-xl:hidden`}>แนวโน้ม 3 เดือน</th>
           </tr>
         </thead>
@@ -70,6 +80,7 @@ export default function TableView({ data, list, sel, saved, live, second, onOpen
                     : selFirst(r.keys, k => k, sel).map(k => <FormulaTag key={k} label={data.labels[k]} />)}</span>
                 </td>
                 <td className={`${td} text-label text-white/85 max-md:hidden`} data-testid="qs-table-nearest">{second(r)}</td>
+                {sel === 'vcp' && <td className={`${td} whitespace-nowrap text-right text-body max-[1359px]:hidden`} data-col="cut">{cutCell(r)}</td>}
                 <td className={`${td} w-24 max-xl:hidden`}><Trend closes={r.closes} /></td>
               </tr>
             );

@@ -21,6 +21,7 @@ import { ANY, isNewFor, listOf, poolOf, receiveQuery, repick, stateOf, toggleSta
 import { isTableId } from '@/lib/formulaTable';
 import { criteriaText, DT_SOURCE, DT_TIPS } from '@/lib/lekkungDaytradeColumns';
 import { TO_BREAK_TIP } from '@/lib/breakoutColumns';
+import { vcpCut } from '@/lib/strategyPage';
 import { SCORE_TIP, TREND_TEMPLATE, type SepaRow } from '@/lib/sepaColumns';
 import ScanWarningBanner from '@/components/ScanWarningBanner';
 import { firstPctOf, isServerOrder, nextSort, sortOptions, sortRows, sortValue, type SortKey } from '@/lib/scanSort';
@@ -239,6 +240,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     strategies: scanner ? r.chips.map(c => `${labels[c.key]}:${c.status}`).join(' | ') : r.cross.map(k => labels[k]).join(' | '),
     formulas: (scanner ? r.cross : r.keys).map(k => labels[k]).join(' | '),
     ...(ft ? rowCsv(r.ticker) : {}),
+    ...(v.sel === 'vcp' ? (c => ({ vcp_cut: c?.stop ?? '', vcp_cut_from_entry_pct: c?.pct != null ? c.pct.toFixed(1) : '' }))(vcpCut(r.chips)) : {}),
   })), ft?.spec.file ?? (scanner ? 'quant_scanner.csv' : 'scan_desk.csv'));
 
   const cleared: ScanView = { ...v, lk: null, hist: null, fund: false, state: 'all', need: [], mine: false, stages: new Set(), subsector: null, minAdtv: DEFAULT_MIN_ADTV_MB };
