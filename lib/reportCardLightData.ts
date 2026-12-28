@@ -15,9 +15,10 @@ export interface ReportCardLightData {
 }
 
 /** rc = report_card.json ทั้งไฟล์ที่หน้า import อยู่แล้ว · ไม่มี by_light → null (หน้าเหมือนเดิม) */
-export function loadReportCardLight(rc: unknown): ReportCardLightData | null {
-  const byLight = readByLight(rc);
-  if (!byLight) return null;
+export function loadReportCardLight(rc: unknown, scan?: string): ReportCardLightData | null {
+  const all = readByLight(rc);
+  if (!all) return null;
+  const byLight = { ...all, days: (scan && all.scanDays?.[scan]) || all.days }; // หน้าของสแกน = ช่วงวันที่ของสแกนนั้น
   const cwd = process.cwd();
   const ov = readOverview(readJsonFile(path.join(cwd, 'data', 'scans', 'overview.json')));
   const regime = readJsonFile(path.join(cwd, 'data', 'scans', 'market_regime_history.json'));

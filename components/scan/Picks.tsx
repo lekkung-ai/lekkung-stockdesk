@@ -18,7 +18,7 @@ export const rcText = (rc: PickInfo['rc']) => (rc ? `วัดช่วง ${fmt
 
 /** ผลย้อนหลังตามไฟตลาด + ผลรวม + ป้ายเตือน (ห้ามตัดป้ายเตือน) */
 export function RcText({ p, light }: { p: PickInfo; light: LightKey | null }) {
-  const x = rcView(p.rc, p.byLight, light);
+  const x = rcView(p.rc, p.byLight, light, p.rcExtra);
   return (
     <span title={p.rc ? rcText(p.rc) : undefined} data-testid="qs-rc">
       <span className="text-white/90" data-rc="main">{x.main}</span>
@@ -122,7 +122,7 @@ export function Sources({ data, pool, v }: { data: ScanPageData; pool: ScanStock
             {low > 0 && <> − ซื้อขายเฉลี่ยไม่ถึง {v.minAdtv} ลบ. <b data-lost>{low}</b></>}
             {p.excluded > 0 && <> − ราคาต่ำกว่า 2 บาทหรือกองทุน <b data-lost>{p.excluded}</b></>}
             {other > 0 && <> − ตัวกรองอื่นที่เลือก <b data-lost>{other}</b></>}
-            {' '}= แสดง <b className="text-white/85">{shown}</b> · {p.key === 'vcp' ? <VcpStudyNote /> : <>ผล 10 วัน: {rcText(p.rc)}</>}
+            {' '}= แสดง <b className="text-white/85">{shown}</b> · {p.key === 'vcp' ? <VcpStudyNote /> : <>ผล 10 วัน: {p.rc || !p.rcExtra?.since ? rcText(p.rc) : rcView(null, null, null, { since: p.rcExtra.since, nextDay: null }).main}</>}
           </li>
         );
       })}

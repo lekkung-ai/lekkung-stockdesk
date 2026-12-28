@@ -98,6 +98,19 @@ SCANNERS = {
     "oneil": "oneil",
 }
 
+# สแกนที่เพิ่ม 2026-12-28 · วันติดสแกนมาจากแหล่งอื่น แต่วัดด้วยฟังก์ชันชุดเดียวกับ SCANNERS ทุกตัว
+# ไม่อยู่ในผลรวม by_light / ช่วงวันที่ของไฟล์ / drop guard · ตัวใดพัง = ข้ามตัวนั้น สแกนเดิมต้องออกครบ
+TV_SCANS = {
+    "efin": "th_efin_formula",
+    "runtrend": "th_quality_uptrend",
+    "fin_vol": "th_fin_and_volume",
+    "top_gainer": "th_top_gainer_daytrade",
+    "high52": "th_52w_high",
+}
+EXTRA_SCANS = (*TV_SCANS, "lekkung_daytrade", "vcp")
+NEXT_DAY_SCANS = ("top_gainer", "lekkung_daytrade")
+VCP_MIN_T = 2  # = READY_MIN_T ของ lib/strategyPage.ts (isVcpRow) · test_report_card.py เทียบกับ TypeScript
+
 
 def load_json(path):
     try:
@@ -119,8 +132,86 @@ def tickers_of(data) -> set:
     return out
 
 
+def is_vcp_row(r) -> bool:
+    """กติกาเดียวกับ isVcpRow ใน lib/strategyPage.ts"""
+    try:
+        t = float(r.get("VCP_T") or 0)
+    except (TypeError, ValueError):
+        t = 0.0
+    return math.isfinite(t) and t >= VCP_MIN_T and r.get("VCP_Contracting") is True
+
+
+def tv_scan_days(history, today, scan_id):
+    """วันสแกนของสูตร TradingView 1 ตัว → {วันที่: (src, set(ticker))}
+    history = tv_scans_history.json (มีวันที่ = ดึงสำเร็จ) · today = tv_scans.json (ใช้เฉพาะเมื่อ ok)
+    วันที่ไม่มีในไฟล์ / ล้มเหลว = ไม่ใช่วันสแกน (ไม่ใช่ "ไม่มีหุ้นติด")"""
+    out = {}
+    scans = history.get("scans") if isinstance(history, dict) else None
+    for d, x in ((scans or {}).get(scan_id) or {}).items():
+        if isinstance(x, dict) and isinstance(x.get("tickers"), list) and x.get("ok") is not False:
+            out[d] = (x.get("src") or "tv", {t for t in x["tickers"] if isinstance(t, str) and t})
+    if isinstance(today, dict) and isinstance(today.get("trade_date"), str):
+        now = (today.get("scans") or {}).get(scan_id)
+        if isinstance(now, dict) and now.get("ok") is True and isinstance(now.get("tickers"), list):
+            out[today["trade_date"]] = ("tv", {t for t in now["tickers"] if isinstance(t, str) and t})
+    return out
+
+
+def file_scan_days(hist_dir, dates, fname, keep=None, needs=None):
+    """วันสแกนจาก data/history/<วัน>/<fname>.json → {วันที่: (None, set(ticker))}
+    ไฟล์ไม่มี / อ่านไม่ได้ = ไม่ใช่วันสแกน · [] = สแกนได้แต่ไม่มีหุ้นติด · keep = ตัวกรองแถว
+    needs = ฟิลด์ที่ต้องมีในไฟล์ (ก่อนมีฟิลด์นี้ยังไม่มีสแกน) · ไฟล์ว่างนับเมื่อเคยมีฟิลด์นี้แล้ว"""
+    out, started = {}, needs is None
+    for d in valid_dates(hist_dir, fname, dates):
+        data = load_json(os.path.join(hist_dir, d, f"{fname}.json"))
+        rows = data if isinstance(data, list) else data.get("data") if isinstance(data, dict) else None
+        if not isinstance(rows, list):
+            continue
+        rows = [x for x in rows if isinstance(x, dict)]
+        if needs is not None and rows:
+            if not any(needs in x for x in rows):
+                continue
+            started = True
+        if started:
+            out[d] = (None, tickers_of([x for x in rows if keep is None or keep(x)]))
+    return out
+
+
+def load_extra_days(scan_key, hist_dir, dates, history, today):
+    if scan_key in TV_SCANS:
+        return tv_scan_days(history, today, TV_SCANS[scan_key])
+    if scan_key == "lekkung_daytrade":
+        return file_scan_days(hist_dir, dates, "lekkung_daytrade")
+    if scan_key == "vcp":
+        return file_scan_days(hist_dir, dates, "sepa", keep=is_vcp_row, needs="VCP_T")
+    raise KeyError(scan_key)
+
+
+def scan_input_of(days):
+    """{วันที่: (src, set)} → ชุดเดียวกับที่ main ใช้: (วันสแกน, date_sets, ticker_hits, ปฏิทินวันธรรมดา)"""
+    cal = [d for d in sorted(days) if date.fromisoformat(d).weekday() < 5]
+    date_sets = {d: days[d][1] for d in cal}
+    hits = {}
+    for d in cal:
+        for t in date_sets[d]:
+            hits.setdefault(t, []).append(d)
+    return cal, date_sets, sorted(hits.items()), cal
+
+
+def source_ranges(days, cal):
+    """ช่วงวันที่ของแต่ละแหล่ง (src) · ไม่มี src = []"""
+    out = {}
+    for d in cal:
+        src = days[d][0]
+        if src:
+            x = out.setdefault(src, {"src": src, "first_date": d, "last_date": d, "n_days": 0})
+            x["last_date"] = d
+            x["n_days"] += 1
+    return list(out.values())
+
+
 def load_ticker_prices(ticker: str, start_date: str):
-    """Returns a sorted list of (date_str, close_float, volume_float, high_float, low_float)
+    """Returns a sorted list of (date_str, close_float, volume_float, high_float, low_float, open_float)
     for one ticker from Yahoo Finance Chart API, from start_date (YYYY-MM-DD) to now, or [] if missing."""
     sym = f"{ticker}.BK"
     period1 = int(datetime.strptime(start_date, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
@@ -146,6 +237,7 @@ def load_ticker_prices(ticker: str, start_date: str):
             volumes = quote.get("volume", [])
             highs = quote.get("high", [])
             lows = quote.get("low", [])
+            opens = quote.get("open", [])
             meta = res.get("meta", {})
             gmtoffset = meta.get("gmtoffset", 25200)
             tz = timezone(timedelta(seconds=gmtoffset))
@@ -160,6 +252,7 @@ def load_ticker_prices(ticker: str, start_date: str):
                 v = volumes[i] if i < len(volumes) and volumes[i] is not None else 0.0
                 h = highs[i] if i < len(highs) and highs[i] is not None else None
                 l = lows[i] if i < len(lows) and lows[i] is not None else None
+                o = opens[i] if i < len(opens) and opens[i] is not None else None
                 dt = datetime.fromtimestamp(ts, tz=tz)
                 date_str = dt.strftime("%Y-%m-%d")
                 out.append((
@@ -168,6 +261,7 @@ def load_ticker_prices(ticker: str, start_date: str):
                     float(v),
                     float(h) if h is not None else None,
                     float(l) if l is not None else None,
+                    float(o) if o is not None else None,
                 ))
 
             # One row per date (Yahoo can append a live duplicate of the last day); keep the latest.
@@ -995,6 +1089,53 @@ def days_by_light_of(regime, first, last):
     return {k: sum(1 for n, _ in days if str(n) == k) for k in LIGHT_KEYS}, sum(1 for _, f in days if f)
 
 
+def next_day_summary(entries, get_series, market_days):
+    """ผลวันถัดไปของสแกน daytrade: ซื้อราคาเปิด D+1 → ขายราคาปิด D+1 และเปิด → สูงสุดของวัน (ไม่หักค่าคอมมิชชัน)
+    entries = first_appearances (ชุดเดียวกับ horizons) · D+1 = วันทำการถัดไปของตลาด (ไม่ใช่วันที่หุ้นกลับมาซื้อขาย)
+    หุ้นไม่มีซื้อขายวันนั้น → ไม่นับ (n_no_trade) · ยังไม่ถึง D+1 → n_pending"""
+    rows, highs, no_trade, pending = [], [], 0, 0
+    for ticker, d in entries:
+        i = bisect.bisect_right(market_days, d)
+        if i >= len(market_days):
+            pending += 1
+            continue
+        series, index = get_series(ticker)
+        at = index.get(market_days[i])
+        bar = series[at] if at is not None else None
+        o = bar[5] if bar is not None and len(bar) > 5 else None
+        if bar is None or not bar[2] or bar[2] <= 0 or not _finite(o) or o <= 0 or not _finite(bar[1]):
+            no_trade += 1
+            continue
+        rows.append(((bar[1] / o - 1.0) * 100.0, d, False))
+        if _finite(bar[3]):
+            highs.append((max(bar[3], o) / o - 1.0) * 100.0)
+    cell = light_cell(rows)
+    return {
+        "n": cell["n"], "n_days": cell["n_days"], "avg_return_pct": cell["avg"],
+        "median_return_pct": _r2(_median([r for r, _, _ in rows])), "win_rate_pct": cell["win_pct"], "se": cell["se"],
+        "avg_high_pct": _r2(_mean(highs)), "median_high_pct": _r2(_median(highs)),
+        "n_no_trade": no_trade, "n_pending": pending,
+    }
+
+
+def with_set_counts(horizons, horizon_rows):
+    """สแกนใหม่มีช่วงก่อน SET ใน breadth.json: บอกจำนวนไม้ที่เทียบ SET ได้ (n_set) และเทียบเฉพาะไม้ชุดนั้น
+    (ไม่งั้นค่าเฉลี่ยของทุกไม้จะถูกลบด้วย SET ของไม้บางส่วน)"""
+    out = {}
+    for h, cell in horizons.items():
+        same = summarize_horizon([r for r in horizon_rows[int(h)] if r["set_return_pct"] is not None])
+        out[h] = {**cell, "n_set": same["n"], "avg_return_same_set_pct": same["avg_return_pct"],
+                  "avg_set_return_pct": same["avg_set_return_pct"], "excess_return_pct": same["excess_return_pct"]}
+    return out
+
+
+def core_only(report):
+    """เฉพาะสแกนเดิม (SCANNERS) — drop guard ห้ามแกว่งเพราะสแกนใหม่เข้า / หาย"""
+    if not isinstance(report, dict):
+        return report
+    return {**report, "scans": {k: v for k, v in (report.get("scans") or {}).items() if k not in EXTRA_SCANS}}
+
+
 def total_setups(report):
     if not isinstance(report, dict):
         return 0
@@ -1097,15 +1238,35 @@ def main(argv=None):
         ticker_hits = sorted(hits_by_ticker.items())
         scan_inputs[scan_key] = (vdates, date_sets, ticker_hits, cal)
 
+    extra_inputs, extra_days = {}, {}
+    tv_history = load_json(os.path.join(SCANS_DIR, "tv_scans_history.json"))
+    tv_today = load_json(os.path.join(SCANS_DIR, "tv_scans.json"))
+    for scan_key in EXTRA_SCANS:
+        try:
+            days = load_extra_days(scan_key, HIST_DIR, dates, tv_history, tv_today)
+            if not days:
+                print(f"[report-card] WARNING: {scan_key}: no scan days found - skipped")
+                continue
+            extra_inputs[scan_key] = scan_input_of(days)
+            extra_days[scan_key] = days
+        except Exception as e:
+            print(f"[report-card] WARNING: {scan_key}: cannot read scan days ({type(e).__name__}: {e}) - skipped")
+
     signal_dates = [d for vdates, *_ in scan_inputs.values() for d in vdates]
     first_signal = min(signal_dates) if signal_dates else dates[0]
     price_start = (date.fromisoformat(first_signal) - timedelta(days=PRICE_LOOKBACK_BUFFER_DAYS)).isoformat()
     tickers = sorted(
         {t for _, date_sets, *_ in scan_inputs.values() for d_set in date_sets.values() for t in d_set}
     )
-    print(f"[report-card] First signal {first_signal} - fetching prices from {price_start} for {len(tickers)} tickers")
+    # สแกนใหม่เริ่มก่อน / มีหุ้นเพิ่ม: ขอ Yahoo ครั้งเดียวต่อหุ้นด้วยช่วงที่ยาวสุด แล้วสแกนเดิมใช้เฉพาะช่วงเดิม + หุ้นเดิม
+    first_extra = min((c[0] for c, *_ in extra_inputs.values() if c), default=first_signal)
+    fetch_start = min(price_start, (date.fromisoformat(first_extra) - timedelta(days=PRICE_LOOKBACK_BUFFER_DAYS)).isoformat())
+    extra_tickers = sorted({t for *_, hits, _ in extra_inputs.values() for t, _ in hits} - set(tickers))
+    print(f"[report-card] First signal {first_signal} (new scans {first_extra}) - fetching prices from {fetch_start} "
+          f"for {len(tickers)} + {len(extra_tickers)} tickers")
 
-    raw_prices = {t: load_ticker_prices(t, price_start) for t in tickers}
+    all_prices = {t: load_ticker_prices(t, fetch_start) for t in [*tickers, *extra_tickers]}
+    raw_prices = {t: [row for row in all_prices[t] if row[0] >= price_start] for t in tickers}
     fetched_ok = sum(1 for s in raw_prices.values() if s)
     fetched_fail = len(raw_prices) - fetched_ok
 
@@ -1144,26 +1305,29 @@ def main(argv=None):
     total_missing_price_file = 0
     total_excluded_outliers = 0
 
-    for scan_key, (vdates, date_sets, ticker_hits, cal) in scan_inputs.items():
+    def run_scan(inputs, get_series, holidays, set_series, set_index):
+        """ไม้ + horizons ของสแกน 1 ตัว — วิธีวัดเดียวของทุกสแกน (เดิมและใหม่)"""
         # Snapshots written on a non-trading day were scanned off Yahoo's
         # holiday bar — not a scan day: a pick that is still listed on the next
         # trading day gets that day as D (entry = its D+1 close).
+        vdates, date_sets, ticker_hits, cal = inputs
         vdates = [d for d in vdates if d not in holidays]
         cal = [d for d in cal if d not in holidays]
         entries = first_appearances(vdates, date_sets)
         horizon_rows = {h: [] for h in HORIZONS}
+        n_missing = n_outliers = 0
 
         for ticker, entry_date in entries:
-            series, tdate_index = get_price_series(ticker)
+            series, tdate_index = get_series(ticker)
             if not series:
-                total_missing_price_file += 1
+                n_missing += 1
                 continue
             for h in HORIZONS:
                 ret, is_outlier = forward_return(series, tdate_index, entry_date, h)
                 if ret is None:
                     continue
                 if is_outlier:
-                    total_excluded_outliers += 1
+                    n_outliers += 1
                     continue
                 set_ret, _ = forward_return(set_series, set_index, entry_date, h) if set_series else (None, False)
                 horizon_rows[h].append({
@@ -1177,7 +1341,7 @@ def main(argv=None):
         for ticker, hit_dates in ticker_hits:
             if not ticker or not hit_dates:
                 continue
-            series, _ = get_price_series(ticker)
+            series, _ = get_series(ticker)
             if not series:
                 continue
             t_setups = compute_setups(hit_dates, series, valid_scan_dates=cal)
@@ -1197,7 +1361,7 @@ def main(argv=None):
         for st in scan_setups:
             st.pop("_what_if", None)
 
-        result_scans[scan_key] = {
+        card = {
             "total_picks": len(entries),
             "horizons": {str(h): summarize_horizon(horizon_rows[h]) for h in HORIZONS},
             "setups": scan_setups,
@@ -1212,6 +1376,13 @@ def main(argv=None):
             "what_if": what_if,
             **closed_highlights(counted, cal[-1] if cal else None),
         }
+        return card, horizon_rows, entries, cal, n_missing, n_outliers
+
+    for scan_key, inputs in scan_inputs.items():
+        result_scans[scan_key], horizon_rows, entries, _, n_missing, n_outliers = run_scan(
+            inputs, get_price_series, holidays, set_series, set_index)
+        total_missing_price_file += n_missing
+        total_excluded_outliers += n_outliers
         if regime is not None:
             result_scans[scan_key]["by_light"], no_light_by_scan[scan_key] = by_light_of(horizon_rows, regime)
             if scan_key in LIGHT_ALL_SCANS:
@@ -1221,6 +1392,44 @@ def main(argv=None):
         n_closed = result_scans[scan_key]["setup_summary"]["n_closed"]
         n_open = result_scans[scan_key]["setup_summary"]["n_open"]
         print(f"  {scan_key}: {len(entries)} unique entries, D+5 computable for {n5}, setups: {n_closed} closed, {n_open} open")
+
+    # สแกนใหม่: ราคาเต็มช่วง · วันหยุดคิดจากหุ้นทุกตัวในช่วงนั้น · แยกจากสแกนเดิมทั้งหมด
+    extra_scans = {}
+    if extra_inputs:
+        try:
+            x_holidays = non_trading_dates({t: x for t, x in all_prices.items() if x})
+            x_cache = {}
+            for t, series in all_prices.items():
+                series = drop_dates(series, x_holidays)
+                x_cache[t] = (series, build_date_index(series))
+            x_get = lambda t: x_cache.get(t, ([], {}))  # noqa: E731
+            market_days = sorted({row[0] for series, _ in x_cache.values() for row in series})
+            x_set = drop_dates(load_set_index_series(), x_holidays)
+            x_set_index = build_date_index(x_set)
+        except Exception as e:
+            print(f"[report-card] WARNING: new scans skipped - price preparation failed ({type(e).__name__}: {e})")
+            extra_inputs = {}
+    for scan_key, inputs in extra_inputs.items():
+        try:
+            card, horizon_rows, entries, cal, n_missing, n_outliers = run_scan(inputs, x_get, x_holidays, x_set, x_set_index)
+            card["horizons"] = with_set_counts(card["horizons"], horizon_rows)
+            card["sources"] = source_ranges(extra_days[scan_key], cal)
+            card["n_no_price"] = n_missing
+            card["n_outliers"] = n_outliers
+            if regime is not None:
+                card["by_light"], card["n_no_light"] = by_light_of(horizon_rows, regime)
+                rng = card["scan_range"]  # ช่วงของสแกนนี้เอง (eFin เริ่มก่อนสแกนเดิม)
+                counts, n_flag = days_by_light_of(regime, rng["first_date"], rng["last_date"])
+                card["days_by_light"] = {**counts, "n_flagged": n_flag, "first_date": rng["first_date"], "last_date": rng["last_date"]}
+            if scan_key in NEXT_DAY_SCANS:
+                card["next_day"] = next_day_summary(entries, x_get, market_days)
+            json.dumps(card, allow_nan=False)  # NaN ของสแกนใหม่ต้องไม่ทำให้ทั้งไฟล์เขียนไม่ได้
+            extra_scans[scan_key] = card
+            x = card["setup_summary"]
+            print(f"  {scan_key}: {len(entries)} unique entries over {len(cal)} scan days, "
+                  f"setups: {x['n_closed']} closed, {x['n_open']} open")
+        except Exception as e:
+            print(f"[report-card] WARNING: {scan_key}: skipped ({type(e).__name__}: {e})")
 
     print(f"[report-card] Price fetch summary: {fetched_ok} succeeded, {fetched_fail} failed out of {len(raw_prices)} unique tickers")
     if total_missing_price_file:
@@ -1267,7 +1476,7 @@ def main(argv=None):
         "history_range": {"first_date": dates[0], "last_date": dates[-1], "n_dates": len(dates)},
         "price_range": {"first_date": price_start, "first_signal_date": first_signal},
         "non_trading_dates": sorted(holidays),
-        "scans": result_scans,
+        "scans": {**result_scans, **extra_scans},
         # ช่วงที่มี Stage ยืนยันจริง (stage_at_entry_confirmed) · ก่อน from ของแต่ละหุ้น = null (นับใน n_no_confirmed)
         "stage_confirmed_range": stage_confirmed_range_of(confirmed_from),
     }
@@ -1308,7 +1517,7 @@ def main(argv=None):
     # Drop guard: compare against the file being replaced (or the real report
     # card when writing a fresh scratch file).
     prev_path = out_file if os.path.exists(out_file) else OUT_FILE
-    ok, prev_total, new_total = drop_guard_ok(output, load_json(prev_path))
+    ok, prev_total, new_total = drop_guard_ok(core_only(output), core_only(load_json(prev_path)))
     if not ok:
         print(
             f"[report-card] ERROR: total setups dropped {prev_total} -> {new_total} "

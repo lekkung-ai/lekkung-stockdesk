@@ -2,15 +2,29 @@
 // Every field added in the 2026-11 "ตามไม้" redesign is optional: an older report_card.json
 // (or a run without the stage file) leaves it out / null, and the page hides that part.
 
-export const SCAN_ORDER = ['sepa', 'kell', 'breakout', 'lekkung_growth', 'ppbp', 'oneil'];
+/** กลุ่มและลำดับ = ปุ่มใน /scanner และ /scan-desk (RS-7 / Martin Luk มีหน้าของตัวเอง) */
+export const SCAN_GROUPS = [
+  { title: 'Quant Scanner', keys: ['sepa', 'vcp', 'kell', 'oneil'] },
+  { title: 'Lekkung Stock Scanner', keys: ['efin', 'runtrend', 'fin_vol', 'lekkung_growth', 'lekkung_daytrade', 'breakout', 'ppbp', 'top_gainer', 'high52'] },
+] as const;
+export const SCAN_ORDER: string[] = SCAN_GROUPS.flatMap(g => [...g.keys]);
+/** สแกนเล่นสั้น: ผลหลัก = วันถัดไป (next_day) */
+export const DAYTRADE_SCANS: readonly string[] = ['lekkung_daytrade', 'top_gainer'];
 
 export const SCAN_LABELS: Record<string, string> = {
   sepa: 'SEPA',
-  kell: 'Oliver Kell',
+  vcp: 'VCP',
+  kell: 'Kell',
+  efin: 'eFin',
+  runtrend: 'Runtrend',
+  fin_vol: 'Fin&Vol',
+  lekkung_daytrade: 'Lekkung Daytrade',
+  top_gainer: 'Top gainer',
+  high52: '52W high',
   breakout: 'Breakout',
   lekkung_growth: 'Lekkung Growth',
   ppbp: 'PPBP',
-  oneil: "CAN SLIM (O'Neil)",
+  oneil: 'CAN SLIM',
 };
 
 export const SCAN_COLORS: Record<string, string> = {
@@ -20,6 +34,13 @@ export const SCAN_COLORS: Record<string, string> = {
   lekkung_growth: '#7F77DD',
   ppbp: '#E24B4A',
   oneil: '#06B6D4',
+  vcp: '#B57EDC',
+  efin: '#4FB3BF',
+  runtrend: '#9CCC65',
+  fin_vol: '#D4A373',
+  lekkung_daytrade: '#F06292',
+  top_gainer: '#FFB74D',
+  high52: '#90A4AE',
 };
 
 export const SCAN_DESC: Record<string, string> = {
@@ -28,6 +49,13 @@ export const SCAN_DESC: Record<string, string> = {
   breakout: 'ราคาทะลุกรอบหรือจุดสูงสุดเดิม พร้อมวอลุ่มยืนยัน',
   lekkung_growth: 'หุ้นกำไรโตและแนวโน้ม EMA10/50/200 เรียงตัวขึ้น พร้อมสภาพคล่องพอ',
   ppbp: 'จุดซื้อ Pocket Pivot / Buyable Pullback บนแนวโน้มขาขึ้น',
+  vcp: 'หุ้น SEPA ที่ฐานแกว่งแคบลง (VCP ≥ 2 ขา และแคบลงจริง) วัดจากวันที่ติดรายชื่อ',
+  efin: 'รายได้และกำไรโต ROE เกิน 15% ราคาเหนือ EMA10',
+  runtrend: 'กำไรโต ROE เกิน 15% ราคาเหนือ SMA200 และ EMA10 (TradingView)',
+  fin_vol: 'รายได้โตเกิน 5% กำไรโต SMA150 เหนือ SMA200 (TradingView)',
+  lekkung_daytrade: 'ราคาเหนือ EMA200 RSI 7 วันเกิน 50 ADX เกิน 20 สำหรับเล่นสั้น',
+  top_gainer: 'บวกเกิน 3.5% และซื้อขายเกิน 1 ล้านหุ้น สำหรับเล่นสั้น (TradingView)',
+  high52: 'แตะราคาสูงสุดในรอบ 52 สัปดาห์ (TradingView)',
   oneil: 'เกณฑ์ CAN SLIM ของ O’Neil: กำไรเร่งตัว ผู้นำกลุ่ม ราคาแข็งแรง',
 };
 
@@ -50,6 +78,9 @@ export interface HorizonMetric {
   win_rate_pct: number | null;
   avg_set_return_pct: number | null;
   excess_return_pct: number | null;
+  /** สแกนที่เพิ่ม 28 ธ.ค. 2026: จำนวนไม้ที่มี SET ให้เทียบ · avg_set / excess คิดเฉพาะไม้ชุดนี้ */
+  n_set?: number;
+  avg_return_same_set_pct?: number | null;
   n_win?: number;
   n_flat?: number;
   n_loss?: number;
@@ -197,6 +228,22 @@ export interface DateRange {
   n_days?: number;
 }
 
+/** ซื้อราคาเปิดวันถัดไป (D+1) → ขายราคาปิดวันเดียวกัน · ไม่หักค่าคอมมิชชัน */
+export interface NextDay {
+  n: number;
+  n_days: number;
+  avg_return_pct: number | null;
+  median_return_pct: number | null;
+  win_rate_pct: number | null;
+  se: number | null;
+  avg_high_pct: number | null;
+  median_high_pct: number | null;
+  n_no_trade: number;
+  n_pending: number;
+}
+/** ช่วงวันที่ของแต่ละแหล่งรายชื่อ (eFin: efin = ไฟล์ของผู้ใช้ · tv = TradingView) */
+export interface ScanSource { src: string; first_date: string; last_date: string; n_days: number }
+
 export interface ScanReport {
   total_picks: number;
   horizons: Record<string, HorizonMetric>;
@@ -209,6 +256,8 @@ export interface ScanReport {
   best3?: ClosedBrief[];
   worst3?: ClosedBrief[];
   last30?: Last30;
+  next_day?: NextDay;
+  sources?: ScanSource[];
 }
 
 export interface ReportMeta {
@@ -227,6 +276,11 @@ export interface StageConfirmedRange { first_date: string; typical_first_date: s
 export interface ReportCardFile extends ReportMeta {
   scans: Record<string, ScanReport>;
 }
+
+/** ยังไม่มีไม้ที่ปิดเลย → หน้าเว็บเขียน "กำลังเก็บข้อมูล" แทนตัวเลข */
+export const isCollecting = (s: Pick<ScanReport, 'setup_summary'>): boolean => (s.setup_summary?.n_closed ?? 0) === 0;
+export const collectingText = (r: { first_date?: string | null; n_days?: number } | null | undefined): string =>
+  r?.first_date ? `กำลังเก็บข้อมูล ตั้งแต่ ${fmtShortDate(r.first_date)} · มี ${r.n_days ?? 0} วัน` : 'กำลังเก็บข้อมูล';
 
 export const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 

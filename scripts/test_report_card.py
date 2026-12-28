@@ -13,6 +13,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import json  # noqa: E402
 import tempfile  # noqa: E402
+from datetime import date, timedelta  # noqa: E402
+from unittest import mock  # noqa: E402
+
+import calculate_report_card as rc  # noqa: E402
 
 from calculate_report_card import (  # noqa: E402
     LIGHT_KEYS,
@@ -683,6 +687,124 @@ class ByLightTest(unittest.TestCase):
         counts, n_flag = days_by_light_of(reg, "2026-01-02", "2026-01-05")
         self.assertEqual(counts, {"0": 2, "1": 0, "2": 0, "3": 0})
         self.assertEqual(n_flag, 1)
+
+
+class ExtraScanDaysTest(unittest.TestCase):
+    """สแกนที่เพิ่ม 2026-12-28: วันล้มเหลว / ไม่มีไฟล์ = ไม่ใช่วันสแกน"""
+    HIST = {"scans": {"s": {"2026-12-21": {"src": "efin", "tickers": ["A"]},
+                            "2026-12-22": {"src": "tv", "tickers": []},          # สแกนได้ ไม่มีหุ้นติด
+                            "2026-12-23": {"src": "tv", "tickers": None}}}}      # ข้อมูลเสีย
+
+    def test_tv_days(self):
+        self.assertEqual(rc.tv_scan_days(self.HIST, None, "s"), {"2026-12-21": ("efin", {"A"}), "2026-12-22": ("tv", set())})
+        self.assertEqual(rc.tv_scan_days(None, None, "s"), {})
+        self.assertEqual(rc.tv_scan_days(self.HIST, None, "other"), {})
+
+    def test_tv_today_only_when_ok(self):
+        today = lambda ok: {"trade_date": "2026-12-24", "scans": {"s": {"ok": ok, "tickers": ["B"]}}}  # noqa: E731
+        self.assertEqual(rc.tv_scan_days(self.HIST, today(True), "s")["2026-12-24"], ("tv", {"B"}))
+        self.assertNotIn("2026-12-24", rc.tv_scan_days(self.HIST, today(False), "s"))
+
+    def test_failed_day_does_not_close_or_restart(self):
+        # วันที่หายไประหว่างทางไม่ทำให้หุ้นเดิมกลายเป็นตัวใหม่
+        days = {"2026-12-21": ("tv", {"A"}), "2026-12-23": ("tv", {"A"})}
+        cal, sets, hits, _ = rc.scan_input_of(days)
+        self.assertEqual(first_appearances(cal, sets), [("A", "2026-12-21")])
+        self.assertEqual(hits, [("A", ["2026-12-21", "2026-12-23"])])
+
+    def test_file_days(self):
+        with tempfile.TemporaryDirectory() as root:
+            def put(d, text):
+                os.makedirs(os.path.join(root, d))
+                if text is not None:
+                    with open(os.path.join(root, d, "sepa.json"), "w", encoding="utf-8") as fh:
+                        fh.write(text)
+            ok = json.dumps([{"Ticker": "A", "VCP_T": 3, "VCP_Contracting": True}, {"Ticker": "B", "VCP_T": 3, "VCP_Contracting": False}])
+            put("2026-09-21", json.dumps([{"Ticker": "A"}]))   # ก่อนมีฟิลด์ VCP
+            put("2026-09-22", "[]")                            # ยังไม่เริ่มเก็บ
+            put("2026-09-24", ok)
+            put("2026-09-25", None)                            # ไม่มีไฟล์
+            put("2026-09-28", "{bad")
+            put("2026-09-29", "[]")                            # สแกนได้ ไม่มีหุ้นติด
+            dates = sorted(os.listdir(root))
+            got = rc.file_scan_days(root, dates, "sepa", keep=rc.is_vcp_row, needs="VCP_T")
+            self.assertEqual(got, {"2026-09-24": (None, {"A"}), "2026-09-29": (None, set())})
+
+    def test_sources(self):
+        days = {"2026-12-17": ("efin", set()), "2026-12-21": ("tv", set()), "2026-12-22": ("tv", set())}
+        self.assertEqual(rc.source_ranges(days, sorted(days)), [
+            {"src": "efin", "first_date": "2026-12-17", "last_date": "2026-12-17", "n_days": 1},
+            {"src": "tv", "first_date": "2026-12-21", "last_date": "2026-12-22", "n_days": 2}])
+
+
+class NextDayTest(unittest.TestCase):
+    def test_open_to_close_and_high(self):
+        # (วัน, ปิด, วอลุ่ม, สูง, ต่ำ, เปิด)
+        prices = {
+            "A": [("2026-12-21", 9, 5, 9, 9, 9), ("2026-12-22", 11, 5, 12, 10, 10)],   # +10% · สูงสุด +20%
+            "B": [("2026-12-21", 9, 5, 9, 9, 9), ("2026-12-22", 19, 5, 20, 19, 20)],   # −5% · สูงสุด 0
+            "C": [("2026-12-21", 9, 5, 9, 9, 9), ("2026-12-22", 9, 0, 9, 9, 9)],       # ไม่มีซื้อขาย
+            "D": [("2026-12-21", 9, 5, 9, 9, 9), ("2026-12-23", 9, 5, 9, 9, 8)],       # หยุดพักวันถัดไป ห้ามข้ามไปวันที่ 23
+        }
+        get = lambda t: (prices.get(t, []), build_date_index(prices.get(t, [])))  # noqa: E731
+        days = ["2026-12-21", "2026-12-22", "2026-12-23"]
+        x = rc.next_day_summary([(t, "2026-12-21") for t in "ABCDE"] + [("A", "2026-12-23")], get, days)
+        self.assertEqual((x["n"], x["n_days"], x["n_no_trade"], x["n_pending"]), (2, 1, 3, 1))
+        self.assertEqual((x["avg_return_pct"], x["median_return_pct"], x["win_rate_pct"]), (2.5, 2.5, 50.0))
+        self.assertEqual(x["avg_high_pct"], 10.0)
+
+    def test_empty(self):
+        x = rc.next_day_summary([], lambda t: ([], {}), [])
+        self.assertEqual((x["n"], x["avg_return_pct"], x["win_rate_pct"]), (0, None, None))
+
+
+class SetCountsTest(unittest.TestCase):
+    def test_excess_only_on_rows_with_set(self):
+        rows = [{"ticker": "A", "entry_date": "2026-01-05", "return_pct": 30.0, "set_return_pct": None},
+                {"ticker": "B", "entry_date": "2026-07-01", "return_pct": 4.0, "set_return_pct": 1.0}]
+        x = rc.with_set_counts({"5": summarize_horizon(rows)}, {5: rows})["5"]
+        self.assertEqual((x["n"], x["avg_return_pct"]), (2, 17.0))
+        self.assertEqual((x["n_set"], x["avg_return_same_set_pct"], x["excess_return_pct"]), (1, 4.0, 3.0))
+
+
+class ExtraScansNeverBreakOldTest(unittest.TestCase):
+    """รัน main ทั้งตัวกับไฟล์สแกนจริง + ราคาสมมติ: สแกนใหม่พัง / ไฟล์หาย → สแกนเดิมต้องเหมือนเดิมทุกฟิลด์"""
+    def run_main(self, **patches):
+        start = date(2025, 12, 1)
+        days = [d for d in ((start + timedelta(days=i)).isoformat() for i in range(420)) if date.fromisoformat(d).weekday() < 5]
+
+        def price(t, since):
+            k = sum(map(ord, t)) % 7 + 3
+            return [(d, 10 + (i * k) % 11, 100.0, 22.0, 9.0, 10 + (i * k + 1) % 11) for i, d in enumerate(days) if d >= since]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("builtins.print"):
+            out = os.path.join(tmp, "rc.json")
+            with mock.patch.object(rc, "load_ticker_prices", price), mock.patch.object(rc, "drop_guard_ok", lambda a, b: (True, 0, 0)):
+                ctx = [mock.patch.object(rc, k, v) for k, v in patches.items()]
+                for c in ctx:
+                    c.start()
+                try:
+                    rc.main(["--out", out])
+                finally:
+                    for c in ctx:
+                        c.stop()
+            with open(out, encoding="utf-8") as fh:
+                return json.load(fh)
+
+    def test_one_broken_scan_and_missing_files(self):
+        full = self.run_main()
+        core = lambda r: json.dumps({**rc.core_only(r), "generated_at": 0}, sort_keys=True)  # noqa: E731
+        self.assertEqual(set(full["scans"]), set(rc.SCANNERS) | set(rc.EXTRA_SCANS))
+
+        def boom(*a):
+            raise RuntimeError("x")
+        broken = self.run_main(next_day_summary=boom)
+        self.assertEqual(set(full["scans"]) - set(broken["scans"]), set(rc.NEXT_DAY_SCANS))
+        self.assertEqual(core(broken), core(full))
+
+        real = rc.load_json
+        gone = self.run_main(load_json=lambda p: None if "tv_scans" in os.path.basename(p) else real(p))
+        self.assertEqual(set(full["scans"]) - set(gone["scans"]), set(rc.TV_SCANS))
+        self.assertEqual(core(gone), core(full))
 
 
 if __name__ == "__main__":

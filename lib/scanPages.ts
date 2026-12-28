@@ -8,7 +8,7 @@ import type { OvLight } from './overviewData';
 import type { FormulaData, TableId } from './formulaTable';
 import { breakoutHiddenWhy, listableWhy } from './breakoutColumns';
 import { breakoutChip, QS_MIN_PRICE, type QsInputs } from './quantScanner';
-import { num, RC_KEY, rowsOf, str, type QsReportCard, type RcKey } from './quantScannerInputs';
+import { num, RC_KEY, rowsOf, str, type QsReportCard, type RcExtra, type RcKey } from './quantScannerInputs';
 import type { LightTable } from './reportCardLight';
 import { buildDesk, EFIN_ID, LEKKUNG_ID, relativeToSet, type DeskData, type DeskScan } from './scanDesk';
 import { pendingOf, shownDays, shownStage, type StagePending } from './stageConfirm';
@@ -72,6 +72,8 @@ export interface PickInfo {
   total: number;
   excluded: number;
   rc: QsReportCard | null;
+  /** ช่วงที่เก็บผล / ผลวันถัดไปของสแกนเล่นสั้น */
+  rcExtra?: RcExtra | null;
   /** ผลตามไฟตลาดของปุ่มนี้ (report_card.json by_light) · null = ไม่มี */
   byLight: LightTable | null;
 }
@@ -149,6 +151,7 @@ export interface PagesRaw {
   fresh: Record<string, ReadonlySet<string> | null | undefined>;
   seen: SeenBySource;
   reportCard: Partial<Record<RcKey, QsReportCard>>;
+  rcExtra?: Partial<Record<RcKey, RcExtra>>;
   byLight?: Record<string, LightTable>;
   first?: Record<string, Map<string, number>>;
 }
@@ -201,7 +204,7 @@ export function buildPages(raw: PagesRaw) {
   };
   const pick = (key: string, label: string, about: string, list: unknown[], ok = true): PickInfo => {
     const all = [...new Set(list)].filter((t): t is string => typeof t === 'string');
-    return { key, label, about, ok, hasFresh: raw.fresh[key] != null, total: all.length, excluded: PLAN_ORDER.some(k => k === key) ? all.filter(t => !listable(t)).length : 0, rc: raw.reportCard[key as RcKey] ?? null, byLight: raw.byLight?.[RC_KEY[key as RcKey] ?? ''] ?? null };
+    return { key, label, about, ok, hasFresh: raw.fresh[key] != null, total: all.length, excluded: PLAN_ORDER.some(k => k === key) ? all.filter(t => !listable(t)).length : 0, rc: raw.reportCard[key as RcKey] ?? null, rcExtra: raw.rcExtra?.[key as RcKey] ?? null, byLight: raw.byLight?.[RC_KEY[key as RcKey] ?? ''] ?? null };
   };
   // แถวของตาราง "อีก N ตัว": หุ้นในไฟล์ที่ไม่ขึ้นปุ่ม · ไม่ต้องมีกราฟ
   const other = (page: PageId, key: string, t: string, why: string) => {

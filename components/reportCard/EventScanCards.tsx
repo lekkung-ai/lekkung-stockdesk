@@ -1,4 +1,4 @@
-// ส่วน "สแกนแบบเหตุการณ์" ในหน้า /report-card (ใต้การ์ดสแกนเดิม) — การ์ด RS Leaders + Martin Luk
+// การ์ดของสแกนแบบ "เหตุการณ์" ในหน้า /report-card: RS-7 (กลุ่ม Quant Scanner) · Martin Luk (กลุ่มอื่นๆ)
 import Link from 'next/link';
 import type { RcEventsData } from '@/lib/rcEvents';
 import { fmtInt, fmtRate, lukPullback, rs7Summary } from '@/lib/rcEvents';
@@ -14,7 +14,7 @@ function Stat({ k, children }: { k: string; children: React.ReactNode }) {
   );
 }
 
-export default function EventScanCards({ data }: { data: RcEventsData | null }) {
+export default function EventScanCards({ data, only }: { data: RcEventsData | null; only: 'rs7' | 'luk' }) {
   const rs7 = data ? rs7Summary(data) : null;
   const lp = data ? lukPullback(data) : null;
   // ช่วงที่วัด = วันแรก–วันสุดท้ายของจุดซื้อจริงที่นับใน n นั้น (events ใน report_card_events.json) · ไม่ตรงกับ n → "—"
@@ -22,22 +22,12 @@ export default function EventScanCards({ data }: { data: RcEventsData | null }) 
   const lukSpan = measuredSpan(data?.luk.events, e => e.setup === lp?.setup && e.r10 != null, lp?.r10.n);
   const rs7Range = fmtRcRange(rs7Span?.from, rs7Span?.to);
   const lukRange = fmtRcRange(lukSpan?.from, lukSpan?.to);
-  return (
-    <section className="space-y-3" data-testid="rce-section">
-      <div>
-        <h2 className="text-[15px] font-extrabold text-white">สแกนแบบ &ldquo;เหตุการณ์&rdquo;</h2>
-        <p className="mt-0.5 text-[13px] text-white/55">
-          นับจากวันที่เกิดจุดซื้อ ไม่ใช่ &ldquo;อยู่ใน list = ถือ&rdquo; · ผลถือครบกำหนด ไม่มีกฎขาย · ใช้ราคาและ SET จาก pipeline
-        </p>
-      </div>
-      {!data ? (
-        <div className={`${CARD} p-5 text-[14px] text-white/60`} data-testid="rce-empty">
-          ยังไม่มีข้อมูล Report Card แบบเหตุการณ์ · จะมาในรอบสแกนถัดไป
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+  if (!data) {
+    return <div className={`${CARD} p-5 text-[14px] text-white/60`} data-testid="rce-empty">{only === 'rs7' ? 'RS-7' : 'Martin Luk'}: ยังไม่มีข้อมูล · จะมาในรอบสแกนถัดไป</div>;
+  }
+  return only === 'rs7' ? (
           <Link href="/report-card/rs7" className={`${CARD} block p-4 hover:border-white/20 transition-colors`} data-testid="rce-card-rs7">
-            <div className="text-[16px] font-bold text-white">RS Leaders (Minervini 7)</div>
+            <div className="text-[16px] font-bold text-white">RS-7 <span className="text-[13px] font-normal text-white/50">RS Leaders (Minervini)</span></div>
             {data.rs7.summary && <div className="mt-1 text-[14px] font-semibold text-white/90" data-testid="rce-card-verdict">{data.rs7.summary.verdict}</div>}
             <div className="text-[13px] text-white/50">สัญญาณซื้อ = BREAKOUT / PIVOT_RECLAIM / BASE_BREAKOUT · {fmtInt(rs7?.n)} ครั้ง</div>
             {rs7 ? (
@@ -60,6 +50,7 @@ export default function EventScanCards({ data }: { data: RcEventsData | null }) 
             ) : <div className="mt-3 text-[13px] text-white/50">ยังไม่มีสัญญาณซื้อที่วัดผลได้</div>}
             <div className="mt-3 text-right text-[13px] text-[#7dd3fc]">ดูรายหุ้น →</div>
           </Link>
+  ) : (
           <Link href="/report-card/luk" className={`${CARD} block p-4 hover:border-white/20 transition-colors`} data-testid="rce-card-luk">
             <div className="text-[16px] font-bold text-white">Martin Luk</div>
             {data.luk.summary && <div className="mt-1 text-[14px] font-semibold text-white/90" data-testid="rce-card-verdict">{data.luk.summary.verdict}</div>}
@@ -81,8 +72,5 @@ export default function EventScanCards({ data }: { data: RcEventsData | null }) 
             ) : <div className="mt-3 text-[13px] text-white/50">ยังไม่มีรายการที่วัดผลได้</div>}
             <div className="mt-3 text-right text-[13px] text-[#7dd3fc]">ดูรายหุ้น →</div>
           </Link>
-        </div>
-      )}
-    </section>
   );
 }

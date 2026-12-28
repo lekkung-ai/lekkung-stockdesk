@@ -147,7 +147,7 @@ function SectionCard({ title, sub, children }: { title: string; sub?: string; ch
 
 /** ตารางรายกลยุทธ์ × ไฟ (D+20 · เฉลี่ย ± SE · n) */
 function StrategyByLight({ data }: { data: ByLight }) {
-  const keys = SCAN_ORDER.filter(k => data.scans[k]);
+  const keys = SCAN_ORDER.filter(k => data.scans[k] && LIGHT_KEYS.some(l => (data.scans[k][l].d20?.n ?? 0) > 0));
   if (keys.length === 0) return null;
   const cellOf = (scan: string, k: LightKey) => data.scans[scan][k].d20;
   const excluded = (scan: string) => data.allScans != null && !data.allScans.includes(scan);

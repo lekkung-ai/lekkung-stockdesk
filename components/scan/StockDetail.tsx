@@ -107,7 +107,7 @@ function Why({ s, data, sel }: { s: ScanStock; data: ScanPageData; sel: string }
             <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-2.5 py-1 text-label text-meta [&::-webkit-details-marker]:hidden">
               <FormulaTag label={data.labels[k]} />{condSummary(s.why[k])}<span aria-hidden="true" className="ml-auto group-open:hidden">▼</span><span aria-hidden="true" className="ml-auto hidden group-open:inline">▲</span>
             </summary>
-            <p className="pb-1 text-label text-meta">{info?.rc ? <RcText p={info} light={light} /> : d(info?.about ?? '')}</p>
+            <p className="pb-1 text-label text-meta">{info && (info.rc || info.rcExtra) ? <RcText p={info} light={light} /> : d(info?.about ?? '')}</p>
             <Conds list={s.why[k]} />
           </details>
         );

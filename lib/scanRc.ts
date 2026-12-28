@@ -1,6 +1,7 @@
 // ผลย้อนหลังบนการ์ดกลยุทธ์ / กล่อง "ติดเพราะอะไร": ตามไฟตลาดปัจจุบัน (D+10) + ผลรวมทุกสภาวะ
 import { fmt } from './scanDesk';
-import type { QsReportCard } from './quantScannerInputs';
+import { fmtShortDate } from './reportCard';
+import type { QsReportCard, RcExtra } from './quantScannerInputs';
 import { isSmallCell } from './reportCardMeta';
 import { LIGHT_KEYS, signedPctText, type LightKey, type LightTable } from './reportCardLight';
 
@@ -11,8 +12,11 @@ export const BADGE_FLAG = 'ข้อมูลไฟช่วงนั้นค�
 
 export interface RcView { main: string; sub: string | null; badges: string[] }
 
-export function rcView(rc: QsReportCard | null, table: LightTable | null, light: LightKey | null): RcView {
-  if (!rc) return { main: RC_NONE, sub: null, badges: [] };
+export function rcView(rc: QsReportCard | null, table: LightTable | null, light: LightKey | null, extra?: RcExtra | null): RcView {
+  // สแกนเล่นสั้น: ผลวันถัดไปคือผลหลัก (ถือ 5–20 วันอยู่ในหน้า Report Card)
+  const nd = extra?.nextDay;
+  if (nd) return { main: `เปิด→ปิดวันถัดไป: ชนะ ${fmt(nd.winPct, 0)}% · ${signedPctText(nd.avgPct)} · ${nd.n.toLocaleString('en-US')} ครั้ง`, sub: null, badges: isSmallCell(nd.n, nd.nDays) ? [BADGE_SMALL] : [] };
+  if (!rc) return { main: extra?.since ? `เก็บผลตั้งแต่ ${fmtShortDate(extra.since.from)} (${extra.since.days} วัน)` : RC_NONE, sub: null, badges: [] };
   const total = `ชนะ ${fmt(rc.winPct, 0)}% · ${signedPctText(rc.avgPct)}`;
   if (light == null || !LIGHT_KEYS.includes(light)) return { main: `10 วัน ${total}`, sub: null, badges: [] };
   const cell = table?.[light]?.d10, sub = `รวม: ${total}`;

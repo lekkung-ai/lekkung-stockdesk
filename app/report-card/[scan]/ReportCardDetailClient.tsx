@@ -1,6 +1,6 @@
 'use client';
 
-import { tableHref } from '@/lib/formulaTable';
+import { SCAN_ROUTE_MAP } from '@/components/reportCard/scanRoutes';
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
@@ -42,6 +42,7 @@ import {
   fmtPct,
   fmtShortDate,
   formatGenerated,
+  isCollecting,
   isNum,
   openDaysOut,
   returnColor,
@@ -53,14 +54,6 @@ const CARD = 'bg-[#13161e] border border-white/[0.07] rounded-xl';
 // which would read as loss / profit (green/red are kept for returns only).
 const CHART_MARK = 'rgba(255,255,255,0.75)';
 
-const SCAN_ROUTE_MAP: Record<string, string> = {
-  lekkung_growth: tableHref('lekkung'),
-  sepa: tableHref('sepa'),
-  kell: tableHref('kell'),
-  breakout: tableHref('breakout'),
-  oneil: tableHref('oneil'),
-  ppbp: '/scan-desk?filter=ppbp',
-};
 
 /* ---------- small pieces ---------- */
 
@@ -237,7 +230,7 @@ function StageTable({ sum, meta }: { sum: SetupSummary; meta: ReportMeta }) {
 
 function HorizonTable({ data }: { data: ScanReport }) {
   const H = ['5', '10', '20'].filter(h => data.horizons[h]);
-  if (H.length === 0) return null;
+  if (H.length === 0 || !H.some(h => data.horizons[h].n > 0)) return null;
   const cell = (h: string, f: (m: ScanReport['horizons'][string]) => React.ReactNode, color?: (m: ScanReport['horizons'][string]) => string) => {
     const m = data.horizons[h];
     if (!m || !(m.n > 0)) return <td key={h} className={`px-3 py-2 ${TS.tableCell} text-right text-white/30`}>—</td>;
@@ -253,6 +246,8 @@ function HorizonTable({ data }: { data: ScanReport }) {
     ['ค่ากลาง', h => cell(h, m => fmtPct(m.median_return_pct), m => returnColor(m.median_return_pct))],
     ['ไม้ที่กำไร', h => cell(h, m => (isNum(m.win_rate_pct) ? `${m.win_rate_pct.toFixed(0)}%` : '—'))],
     ['SET ช่วงเดียวกัน', h => cell(h, m => fmtPct(m.avg_set_return_pct), m => returnColor(m.avg_set_return_pct))],
+    ...(H.some(h => data.horizons[h].n_set != null && data.horizons[h].n_set !== data.horizons[h].n)
+      ? [['ไม้ที่เทียบ SET ได้', (h: string) => cell(h, m => fmtInt(m.n_set ?? m.n))] as [string, (h: string) => React.ReactNode]] : []),
     ['ชนะ SET', h => cell(h, m => fmtPct(m.excess_return_pct), m => returnColor(m.excess_return_pct))],
   ];
   return (
@@ -614,6 +609,7 @@ export default function ReportCardDetailClient({
   scanData,
   meta,
   lightSlot,
+  topSlot,
 }: {
   scanKey: string;
   scanLabel: string;
@@ -623,6 +619,8 @@ export default function ReportCardDetailClient({
   meta: ReportMeta;
   /** ส่วน "แยกตามไฟสัญญาณตลาด" (server component) — วางใต้หัวหน้า · ไม่มี = ไม่แสดง */
   lightSlot?: React.ReactNode;
+  /** ผลวันถัดไป / ที่มาของข้อมูล (server component) — บนสุดใต้หัวหน้า */
+  topSlot?: React.ReactNode;
 }) {
   const setups = scanData.setups ?? [];
   const sum: SetupSummary = scanData.setup_summary ?? {
@@ -668,9 +666,10 @@ export default function ReportCardDetailClient({
       </div>
 
       {/* 2-6. สรุปผล · 3 คำถาม · ถืออะไรอยู่ / ปิดแล้ว · ถ้าเปลี่ยนวิธีขาย · วิธีวัด */}
+      {topSlot}
       {lightSlot}
 
-      <ReportCardTop scan={scanData} sum={sum} setups={setups} color={scanColor} />
+      {!isCollecting(scanData) && <ReportCardTop scan={scanData} sum={sum} setups={setups} color={scanColor} />}
 
       {/* 7. สรุป 4 กลุ่ม (MFE vs ผลตอนขาย) + การกระจาย */}
       {hasScatter && (

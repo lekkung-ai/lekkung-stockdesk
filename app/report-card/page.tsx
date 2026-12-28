@@ -11,10 +11,14 @@ import { ReportCardLightA } from '@/components/reportCard/LightSection';
 import {
   NEUTRAL,
   ReportCardFile,
+  DAYTRADE_SCANS,
   SCAN_COLORS,
+  SCAN_GROUPS,
   SCAN_LABELS,
   SCAN_ORDER,
   ScanReport,
+  collectingText,
+  isCollecting,
   fmtInt,
   fmtPct,
   isNum,
@@ -37,11 +41,11 @@ function Measure({ kind }: { kind: 'setup' | 'dn' }) {
   );
 }
 
-function CardStat({ value, label, color }: { value: string; label: string; color: string }) {
+function CardStat({ value, label, color, cls = TS.caption }: { value: string; label: string; color: string; cls?: string }) {
   return (
     <div className="min-w-0">
       <div className="text-[22px] font-bold tabular-nums leading-tight" style={{ color }}>{value}</div>
-      <div className={`${TS.caption} text-white/45 mt-0.5`}>{label}</div>
+      <div className={`${cls} text-white/45 mt-0.5`}>{label}</div>
     </div>
   );
 }
@@ -51,6 +55,8 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
   const d5 = card.horizons['5'];
   const color = SCAN_COLORS[scanKey] ?? '#7F77DD';
   const hasD5 = d5 && d5.n > 0;
+  const collecting = isCollecting(card);
+  const nextDay = DAYTRADE_SCANS.includes(scanKey) && (card.next_day?.n ?? 0) > 0 ? card.next_day! : null;
   const isSmallSample = sum != null && isSmallN(sum.n_closed);
   const range = fmtRcRange(card.scan_range?.first_date, card.scan_range?.last_date);
 
@@ -83,7 +89,20 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
         </div>
       </div>
 
-      {sum && (
+      {nextDay && (
+        <div className="mt-3.5" data-testid="rc-card-nextday">
+          <div className={`${TS.body} text-white/55 mb-1.5`}>วันถัดไป: ซื้อเปิด ขายปิด · {fmtInt(nextDay.n)} ครั้ง{isSmallN(nextDay.n) && <span className="text-amber-400"> (ตัวอย่างน้อย)</span>}</div>
+          <div className="grid grid-cols-3 gap-3">
+            <CardStat value={fmtPct(nextDay.avg_return_pct)} cls={TS.body} label="ผลเฉลี่ย" color={returnColor(nextDay.avg_return_pct)} />
+            <CardStat value={isNum(nextDay.win_rate_pct) ? `${nextDay.win_rate_pct.toFixed(0)}%` : '—'} cls={TS.body} label="ครั้งที่กำไร" color={NEUTRAL} />
+            <CardStat value={fmtPct(nextDay.avg_high_pct)} cls={TS.body} label="เปิด → สูงสุด" color={NEUTRAL} />
+          </div>
+        </div>
+      )}
+      {collecting && <p className={`${TS.tableCell} text-white/75 mt-3.5`} data-testid="rc-collecting">{nextDay ? 'ผลถือ 5–20 วัน: ' : ''}{collectingText(card.scan_range)}</p>}
+
+      {nextDay && !collecting && <div className={`${TS.body} text-white/55 mt-3 -mb-2`}>ข้อมูลประกอบ: ถือจนหลุดสแกน</div>}
+      {sum && !collecting && (
         <div className="grid grid-cols-3 gap-3 mt-3.5">
           <CardStat value={fmtPct(sum.avg_return_pct)} label="ผลเฉลี่ยต่อไม้" color={returnColor(sum.avg_return_pct)} />
           <CardStat value={isNum(sum.win_rate_pct) ? `${sum.win_rate_pct.toFixed(0)}%` : '—'} label="ไม้ที่กำไร" color={NEUTRAL} />
@@ -97,7 +116,7 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
             <div className="whitespace-nowrap">
               ชนะ SET ที่ D+5{' '}
               <b className="tabular-nums" style={{ color: returnColor(d5.excess_return_pct) }}>{fmtPct(d5.excess_return_pct)}</b>
-              <span className={`${TS.caption} text-white/45 tabular-nums`}> · n={fmtInt(d5.n)}</span>
+              <span className={`${TS.caption} text-white/45 tabular-nums`}> · n={fmtInt(d5.n_set ?? d5.n)}</span>
             </div>
             <div className={`${TS.caption} text-white/40 mt-1 flex items-center gap-1.5 whitespace-nowrap`}>
               <Measure kind="dn" /> ถือตายตัว
@@ -107,6 +126,16 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
         </div>
       )}
       <div className={`${TS.body} text-[#7dd3fc] mt-3 text-right`}>ดูรายหุ้น →</div>
+    </Link>
+  );
+}
+
+/** สแกนที่เพิ่งเพิ่ม ยังไม่มีในไฟล์ */
+function WaitingCard({ scanKey }: { scanKey: string }) {
+  return (
+    <Link href={`/report-card/${scanKey}`} className="bg-[#13161e] border border-white/[0.07] hover:border-white/20 rounded-xl p-4 transition-all block border-t-[3px]" style={{ borderTopColor: SCAN_COLORS[scanKey] }} data-testid="rc-waiting">
+      <h3 className={`${TS.sectionTitle} text-white`}>{SCAN_LABELS[scanKey]}</h3>
+      <p className={`${TS.body} text-white/60 mt-2`}>ยังไม่มีผล · จะขึ้นหลังสแกนรอบถัดไป</p>
     </Link>
   );
 }
@@ -157,7 +186,7 @@ function ComparisonTable({ horizon }: { horizon: string }) {
             const card = data.scans[key];
             if (!card) return null;
             const m = card.horizons[horizon];
-            if (!m) return null;
+            if (!m || !(m.n > 0)) return null;
             const isSmallSample = isSmallN(m.n);
             return (
               <tr key={key}>
@@ -186,7 +215,7 @@ function ComparisonTable({ horizon }: { horizon: string }) {
                 <td className={`px-3 py-2.5 ${TS.tableCell} text-white/40 text-right tabular-nums`}>
                   {m.flat_pct != null ? `${m.flat_pct.toFixed(0)}%` : '—'}
                 </td>
-                <td className={`px-3 py-2.5 ${TS.tableCell} text-white/40 text-right tabular-nums`}>{fmtPct(m.avg_set_return_pct)}</td>
+                <td className={`px-3 py-2.5 ${TS.tableCell} text-white/40 text-right tabular-nums`}>{fmtPct(m.avg_set_return_pct)}{m.n_set != null && m.n_set !== m.n && <span className={`block ${TS.body} text-white/55`}>เทียบได้ {fmtInt(m.n_set)}</span>}</td>
                 <td className={`px-3 py-2.5 ${TS.tableCell} text-right tabular-nums font-medium`} style={{ color: returnColor(m.excess_return_pct) }}>
                   {fmtPct(m.excess_return_pct)}
                 </td>
@@ -200,6 +229,7 @@ function ComparisonTable({ horizon }: { horizon: string }) {
 }
 
 export default function ReportCardPage() {
+  const events = loadRcEvents();
   const isShortHistory = data.history_range.n_dates < SHORT_HISTORY_THRESHOLD;
   // the days the scans really have data (history_range counts every snapshot folder, from 1 Jan)
   const scanFirst = data.scan_range?.first_date ?? data.history_range.first_date;
@@ -230,21 +260,28 @@ export default function ReportCardPage() {
 
       {light && <ReportCardLightA data={light.byLight} nPass={light.nPass} extras={light.extras} />}
 
-      {/* ── Scan cards (ตามไม้) ── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-        {SCAN_ORDER.map(key => {
-          const card = data.scans[key];
-          if (!card) return null;
-          return <ScanSummaryCard key={key} scanKey={key} card={card} />;
-        })}
-      </div>
+      {/* ── การ์ดสแกน (ตามไม้) · กลุ่มและชื่อเดียวกับปุ่มในหน้าสแกน ── */}
+      {SCAN_GROUPS.map((g, i) => (
+        <section key={g.title} className="space-y-3" data-testid="rc-group">
+          <h2 className={`${TS.sectionTitle} text-white`}>{g.title}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+            {g.keys.map(key => {
+              const card = data.scans[key];
+              return card ? <ScanSummaryCard key={key} scanKey={key} card={card} /> : <WaitingCard key={key} scanKey={key} />;
+            })}
+            {i === 0 && <EventScanCards data={events} only="rs7" />}
+          </div>
+        </section>
+      ))}
+      <section className="space-y-3" data-testid="rc-group">
+        <h2 className={`${TS.sectionTitle} text-white`}>อื่นๆ</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"><EventScanCards data={events} only="luk" /></div>
+        <p className={`${TS.body} text-white/55 ${READABLE}`}>RS-7 และ Martin Luk นับจากวันที่เกิดจุดซื้อ ไม่ใช่ &ldquo;อยู่ใน list = ถือ&rdquo; · ผลถือครบกำหนด ไม่มีกฎขาย</p>
+      </section>
       <p className={`${TS.body} text-white/45 leading-relaxed ${READABLE}`}>
         &ldquo;ได้ ÷ เสีย&rdquo; = กำไรเฉลี่ยของไม้ที่ชนะ ÷ ขาดทุนเฉลี่ยของไม้ที่แพ้ ถ้ามากกว่า 1 แปลว่าชนะทีได้มากกว่าแพ้ทีเสีย win rate ต่ำก็ยังคุ้มได้
         · เส้นเล็กมุมขวา = ผลเฉลี่ยถ้าถือตายตัว 5 / 10 / 20 วันทำการ (วิธีวัดแบบ D+N) · กดการ์ดเพื่อดูรายละเอียดของสแกนนั้น
       </p>
-
-      {/* ── สแกนแบบเหตุการณ์ (RS-7 + Martin Luk) — ไฟล์แยก report_card_events.json อ่านตอน build ไม่มีไฟล์ = ข้อความรอ ── */}
-      <EventScanCards data={loadRcEvents()} />
 
       <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4 space-y-2">
         <p className={`${TS.tableCell} font-semibold text-ink leading-relaxed ${READABLE}`}>

@@ -95,8 +95,26 @@ export interface QsReportCard {
 
 // Report Card SEPA ยังวัดจากวันแรกที่ติดสแกน (ไม่ใช่จุดซื้อที่ pivot · มัธยฐานต่ำกว่า pivot 4.6%) → รอ refactor: วัด SEPA จากวันทะลุ pivot
 /** กลยุทธ์ / สูตรที่มี Report Card · oneil = CAN SLIM */
-export type RcKey = StrategyKey | 'lekkung' | 'ppbp' | 'oneil';
-export const RC_KEY: Partial<Record<RcKey, string>> = { sepa: 'sepa', kell: 'kell', oneil: 'oneil', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp' };
+export type RcKey = StrategyKey | 'lekkung' | 'ppbp' | 'oneil' | 'lekkung_daytrade' | 'th_efin_formula' | 'th_quality_uptrend' | 'th_fin_and_volume' | 'th_top_gainer_daytrade' | 'th_52w_high';
+export const RC_KEY: Partial<Record<RcKey, string>> = { sepa: 'sepa', kell: 'kell', oneil: 'oneil', breakout: 'breakout', lekkung: 'lekkung_growth', ppbp: 'ppbp',
+  lekkung_daytrade: 'lekkung_daytrade', th_efin_formula: 'efin', th_quality_uptrend: 'runtrend', th_fin_and_volume: 'fin_vol', th_top_gainer_daytrade: 'top_gainer', th_52w_high: 'high52' };
+
+/** เพิ่มเติมของสแกนใหม่: เริ่มเก็บเมื่อไร กี่วัน · ผลวันถัดไป (สแกนเล่นสั้น) */
+export interface RcExtra { since: { from: string; days: number } | null; nextDay: { n: number; nDays: number | null; winPct: number | null; avgPct: number | null } | null }
+export function rcExtrasFromRaw(rc: unknown): Partial<Record<RcKey, RcExtra>> {
+  const scans = isObj(rc) && isObj(rc.scans) ? rc.scans : {}, out: Partial<Record<RcKey, RcExtra>> = {};
+  for (const [k, key] of Object.entries(RC_KEY) as [RcKey, string][]) {
+    const s = scans[key];
+    if (!isObj(s)) continue;
+    const range = isObj(s.scan_range) ? s.scan_range : null, from = range ? str(range.first_date) : null;
+    const nd = isObj(s.next_day) ? s.next_day : null, n = nd ? num(nd.n) : null;
+    out[k] = {
+      since: from ? { from, days: num(range!.n_days) ?? 0 } : null,
+      nextDay: nd && n ? { n, nDays: num(nd.n_days), winPct: num(nd.win_rate_pct), avgPct: num(nd.avg_return_pct) } : null,
+    };
+  }
+  return out;
+}
 
 /**
  * report_card.json scans[k].horizons["10"] + scan_range (SEPA / Kell / Breakout / Lekkung / PPBP)

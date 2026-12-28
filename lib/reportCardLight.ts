@@ -40,6 +40,8 @@ export interface ByLight {
   /** สแกนที่นับรวมใน "ทุกกลยุทธ์รวม" (null = ไฟล์ไม่บอก) */
   allScans: string[] | null;
   days: DaysByLight | null;
+  /** ช่วงของสแกนเอง (สแกนที่เพิ่ม 28 ธ.ค. 2026 เริ่มคนละวันกับ days) */
+  scanDays?: Record<string, DaysByLight>;
 }
 /** จาก market_regime_history.json (ช่วงเดียวกับ days_by_light) — ไม่มีไฟล์ = null */
 export interface RegimeExtras {
@@ -98,14 +100,16 @@ export function readByLight(rc: unknown): ByLight | null {
   if (!root) return null;
   const bl = obj(root.by_light);
   const all = readLightTable(bl?.all);
-  const scans: Record<string, LightTable> = {};
+  const scans: Record<string, LightTable> = {}, scanDays: Record<string, DaysByLight> = {};
   for (const [k, v] of Object.entries(obj(root.scans) ?? {})) {
     const t = readLightTable(obj(v)?.by_light);
     if (t) scans[k] = t;
+    const sd = readDaysByLight(obj(v)?.days_by_light);
+    if (sd) scanDays[k] = sd;
   }
   if (!all && Object.keys(scans).length === 0) return null;
   const al = Array.isArray(bl?.all_scans) ? (bl!.all_scans as unknown[]).filter((s): s is string => typeof s === 'string') : null;
-  return { all, scans, allScans: al && al.length ? al : null, days: readDaysByLight(root.days_by_light) };
+  return { all, scans, allScans: al && al.length ? al : null, days: readDaysByLight(root.days_by_light), scanDays };
 }
 
 /** market_regime_history.json → ช่วงวันติดธง + จำนวนรอบที่ไฟ 3 (เฉพาะวัน from..to ที่ days_by_light ใช้) */
