@@ -32,6 +32,11 @@ import AssetTypeToggle from '@/components/AssetTypeToggle';
 import { compareNullLast } from '@/lib/sepaTier';
 import { parseAssetType, matchesAssetType, countByAssetType, DEFAULT_ASSET_TYPE, type AssetType } from '@/lib/fundFilter';
 import React from 'react';
+import { isBothUp } from '@/lib/stageCompare';
+import { BothUpButton, parseTf, TimeframeSwitch } from './StageSwitches';
+
+// รายสัปดาห์ (และ weinstein.json) โหลดเมื่อกดเท่านั้น
+const WeeklyStageView = dynamic(() => import('./WeeklyStageView'), { loading: () => <ScanHistoryLoading /> });
 
 // IPO = ข้อมูลยังไม่พอคำนวณ stage (หุ้นจดทะเบียนใหม่) · ท้ายสุด
 // Stage-change history (data/scans/*_transitions.json) is only needed by the "ย้อนหลัง" tab: it lives in
@@ -56,7 +61,7 @@ const STAGE_ORDER: Record<string, number> = {
 const PAGE_SIZE = 20;
 const SORT_KEYS = ['Ticker', 'Price', 'Stage', 'Bar_Count', 'EMA50', 'EMA200', '52W_FromHigh', 'ADTV(MB)'];
 
-// 52W H/L comes from the same weinstein.json the /stage-analysis page reads (engine: rolling 252-day
+// 52W H/L comes from the same weinstein.json the weekly view reads (engine: rolling 252-day
 // max High / min Low) · the server cuts it to [high, low] per ticker (lib/week52Data.ts)
 const WEEK52_SORT_KEY = '52W_FromHigh';
 const pctFromHigh = (week52: Week52, ticker: string, price: number): number | null => {
@@ -90,15 +95,21 @@ function ModeTabs({ mode, onChange }: { mode: MsMode; onChange: (m: MsMode) => v
   );
 }
 
-export default function MarketStageClient({ recent, week52 }: { recent: MarketStageRecentData; week52: Week52 }) {
+interface Props { recent: MarketStageRecentData; week52: Week52; weekly: Record<string, string> }
+
+export default function MarketStageClient(props: Props) {
   return (
     <Suspense fallback={null}>
-      <MarketStageContent recent={recent} week52={week52} />
+      <TimeframeView {...props} />
     </Suspense>
   );
 }
 
-// Same layout/colors as the 52w H/L cell on /stage-analysis: High (red) over Low (green).
+function TimeframeView(props: Props) {
+  return parseTf(useSearchParams().get('tf')) === 'week' ? <WeeklyStageView /> : <MarketStageContent {...props} />;
+}
+
+// Same layout/colors as the 52w H/L cell of the weekly view: High (red) over Low (green).
 function Week52Cell({ week52, ticker, price }: { week52: Week52; ticker: string; price: number }) {
   const w = week52[ticker];
   if (!w) return <span className="text-white/40">—</span>;
@@ -114,7 +125,7 @@ function Week52Cell({ week52, ticker, price }: { week52: Week52; ticker: string;
   );
 }
 
-function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData; week52: Week52 }) {
+function MarketStageContent({ recent, week52, weekly }: Props) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const rawStage = searchParams.get('stage');
@@ -146,7 +157,7 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
 
   // stage + page live in the URL (?stage=&page=) so a refresh / shared link
   // lands on the same view; defaults are dropped to keep the URL clean.
-  function setParams(next: { stage?: string; page?: number; sort?: SortConfig; type?: AssetType }) {
+  function setParams(next: { stage?: string; page?: number; sort?: SortConfig; type?: AssetType; up?: boolean }) {
     const params = new URLSearchParams(searchParams.toString());
     if (next.sort !== undefined) {
       if (next.sort) {
@@ -165,6 +176,10 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
       if (next.type === DEFAULT_ASSET_TYPE) params.delete('type');
       else params.set('type', next.type);
     }
+    if (next.up !== undefined) {
+      if (next.up) params.set('up', '1');
+      else params.delete('up');
+    }
     if (next.page !== undefined) {
       if (next.page <= 1) params.delete('page');
       else params.set('page', String(next.page));
@@ -182,9 +197,13 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
   const handleStage = (s: string) => setParams({ stage: s, page: 1 });
   const handleAssetType = (t: AssetType) => setParams({ type: t, page: 1 });
 
-  const diffRows = msRows;
-  // หุ้น / กองทุน & REIT / ทั้งหมด: counts after the new/dropped + stage filters;
-  // stage counts after new/dropped + type, so both dropdowns match what they'd show.
+  const bothUp = searchParams.get('up') === '1';
+  const upRows = useMemo(() => msRows.filter(s => isBothUp(s.Stage, weekly[s.Ticker])), [msRows, weekly]);
+  const diffRows = bothUp ? upRows : msRows;
+  // N นับหลังตัวกรองอื่น (ประเภท + Stage)
+  const bothUpCount = upRows.filter(s => matchesAssetType(s.Ticker, assetType) && (stage === STAGE_ALL || s.Stage === stage)).length;
+  // หุ้น / กองทุน & REIT / ทั้งหมด: counts after the both-up + stage filters;
+  // stage counts after both-up + type, so both dropdowns match what they'd show.
   const typeRows = useMemo(() => diffRows.filter(s => matchesAssetType(s.Ticker, assetType)), [diffRows, assetType]);
   const typeCounts = useMemo(
     () => countByAssetType(diffRows.filter(s => stage === STAGE_ALL || s.Stage === stage).map(s => s.Ticker)),
@@ -256,7 +275,7 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [stage, sortConfig, assetType]
+    [stage, sortConfig, assetType, bothUp]
   );
   const displayRows = isMobile ? visibleRows : pageRows;
   const rowOffset = isMobile ? 0 : pageStart;
@@ -272,10 +291,11 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
           total={stageData.length}
         />
         <div className="flex items-center gap-3">
-          {mode === 'today' && <ExportCSVButton data={filtered} filename="market_stage.csv" />}
+          {mode === 'today' && <ExportCSVButton data={filtered.map(s => ({ ...s, Weekly_Stage: weekly[s.Ticker] ?? '' }))} filename="market_stage.csv" />}
           <ModeTabs mode={mode} onChange={setMode} />
         </div>
       </div>
+      <TimeframeSwitch tf="day" />
       <StaleDataBanner generatedAt={getScanGeneratedAt('market_stage')} missing={!hasScanKey('market_stage')} />
 
       {mode === 'history' ? (
@@ -286,6 +306,7 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
       <>
       <FilterBar>
         <AssetTypeToggle value={assetType} counts={typeCounts} onChange={handleAssetType} />
+        <BothUpButton n={bothUpCount} on={bothUp} onToggle={() => setParams({ up: !bothUp, page: 1 })} />
         <span className="text-[10px] text-white/20 uppercase tracking-wider flex-shrink-0">Stage</span>
         <StageSelect
           stages={ALL_STAGES}
@@ -315,6 +336,7 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
             <SortableTh right sortKey="Price" currentSort={sortConfig} onSort={handleSort} title={livePriceTitle(pricesAt)}>Price</SortableTh>
             <Th right>Trend</Th>
             <SortableTh sortKey="Stage" currentSort={sortConfig} onSort={handleSort}>Stage</SortableTh>
+            <Th>รายสัปดาห์</Th>
             <SortableTh right sortKey="Bar_Count" currentSort={sortConfig} onSort={handleSort}>Days In Stage</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="EMA50" currentSort={sortConfig} onSort={handleSort}>EMA50</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="EMA200" currentSort={sortConfig} onSort={handleSort}>EMA200</SortableTh>
@@ -352,6 +374,9 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
                 </span>
                 <StagePendingBadge pending={pendingOf(s)} className="ml-1" />
               </Td>
+              <Td>
+                <span className="text-[13px] text-white/70 whitespace-nowrap" data-col="other-tf">{weekly[s.Ticker] ?? '—'}</span>
+              </Td>
               <Td right mono>
                 <span className="text-white/60">{s.Bar_Count != null ? s.Bar_Count : '-'} วัน</span>
               </Td>
@@ -372,7 +397,7 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
             </tr>
             {selectedTicker === s.Ticker && (
               <tr key={`${s.Ticker}-chart`} className="bg-black/20 border-b border-white/[0.04]">
-                <td colSpan={9} className="p-4">
+                <td colSpan={10} className="p-4">
                   <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4 shadow-lg relative">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-baseline gap-2">
@@ -407,14 +432,14 @@ function MarketStageContent({ recent, week52 }: { recent: MarketStageRecentData;
           ))}
           {isMobile && visibleCount < totalCount && (
             <tr ref={sentinelRef}>
-              <td colSpan={9} className="py-3 text-center text-[11px] text-white/25">
+              <td colSpan={10} className="py-3 text-center text-[11px] text-white/25">
                 กำลังโหลดเพิ่ม…
               </td>
             </tr>
           )}
           {filtered.length === 0 && (
             <tr>
-              <td colSpan={9} className="py-12 text-center text-[13px] text-white/25">
+              <td colSpan={10} className="py-12 text-center text-[13px] text-white/25">
                 ไม่พบหุ้นที่ตรงกับ filter
               </td>
             </tr>

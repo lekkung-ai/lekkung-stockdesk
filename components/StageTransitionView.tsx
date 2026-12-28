@@ -7,7 +7,7 @@ import { formatThaiDate } from '@/lib/utils';
 import { TS } from '@/lib/typeScale';
 import type { StageDef, StageTransitionData } from '@/lib/stageTransitions';
 
-// "ย้อนหลัง" view of /market-stage and /stage-analysis: which tickers changed
+// "ย้อนหลัง" view of /market-stage (daily and weekly): which tickers changed
 // stage lately, from what, and how long ago. Layout follows
 // mockups/stage_history_mock.html (dashboard repo).
 

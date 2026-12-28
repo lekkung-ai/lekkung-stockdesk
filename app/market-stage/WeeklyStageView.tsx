@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useMemo, Suspense } from 'react';
+// มุมมองรายสัปดาห์ของ /market-stage (เนื้อหาเดิมของ /stage-analysis) · โหลดเป็น chunk แยกพร้อม weinstein.json ตอนกดรายสัปดาห์
+import { useState, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { weinsteinData } from '@/lib/strategyData/weinstein';
 import { getScanGeneratedAt, hasScanKey } from '@/lib/scanGeneratedAt';
@@ -29,6 +30,11 @@ import AssetTypeToggle from '@/components/AssetTypeToggle';
 import { parseAssetType, matchesAssetType, countByAssetType, DEFAULT_ASSET_TYPE, type AssetType } from '@/lib/fundFilter';
 import { compareNullLast } from '@/lib/sepaTier';
 import NewListingBadge from '@/components/NewListingBadge';
+import { stageData } from '@/lib/strategyData/stage';
+import { shownStage } from '@/lib/stageConfirm';
+import { stageCls } from '@/components/StrategyTable';
+import { isBothUp } from '@/lib/stageCompare';
+import { BothUpButton, TimeframeSwitch } from './StageSwitches';
 import React from 'react';
 
 // Stage-change history (data/scans/*_transitions.json) is only needed by the "ย้อนหลัง" tab: it lives in
@@ -36,25 +42,26 @@ import React from 'react';
 const StageAnalysisHistoryView = dynamic(() => import('@/components/StageAnalysisHistoryView'), { loading: () => <ScanHistoryLoading /> });
 const preloadHistoryView = () => { void import('@/components/StageAnalysisHistoryView'); };
 
-export default function StageAnalysisPage() {
-  return (
-    <Suspense fallback={null}>
-      <StageAnalysisContent />
-    </Suspense>
-  );
-}
+const DAILY = new Map(stageData.map(s => [s.Ticker, shownStage(s) ?? s.Stage]));
 
-function StageAnalysisContent() {
+export default function WeeklyStageView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   // ?type=stock|fund|all (default stock = ไม่แสดงกองทุน/REIT) — อยู่ใน URL ให้ refresh / แชร์ลิงก์แล้วยังอยู่
   const assetType = parseAssetType(searchParams.get('type'));
+  const bothUp = searchParams.get('up') === '1';
+  const replace = (params: URLSearchParams) => router.replace(`/market-stage?${params.toString()}`, { scroll: false });
+  const toggleBothUp = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (bothUp) params.delete('up');
+    else params.set('up', '1');
+    replace(params);
+  };
   const setAssetType = (t: AssetType) => {
     const params = new URLSearchParams(searchParams.toString());
     if (t === DEFAULT_ASSET_TYPE) params.delete('type');
     else params.set('type', t);
-    const qs = params.toString();
-    router.replace(qs ? `/stage-analysis?${qs}` : '/stage-analysis', { scroll: false });
+    replace(params);
   };
   const [stageFilter, setStageFilter] = useState<string>('All');
   const [rsMin, setRsMin] = useState(0);
@@ -76,10 +83,13 @@ function StageAnalysisContent() {
     .filter(s => rsMin === 0 || (s.RS_Rating != null && s.RS_Rating >= rsMin))
     .filter(s => diffFilter !== 'new' || newSet.has(s.Ticker)),
   [stageFilter, rsMin, diffFilter, newSet]);
-  const typeCounts = useMemo(() => countByAssetType(preFiltered.map(s => s.Ticker)), [preFiltered]);
+  const upOnly = useMemo(() => preFiltered.filter(s => isBothUp(DAILY.get(s.Ticker), s.Stage)), [preFiltered]);
+  const base = bothUp ? upOnly : preFiltered;
+  const bothUpCount = upOnly.filter(s => matchesAssetType(s.Ticker, assetType)).length;
+  const typeCounts = useMemo(() => countByAssetType(base.map(s => s.Ticker)), [base]);
 
   const filtered = useMemo(() => {
-    let result = preFiltered.filter(s => matchesAssetType(s.Ticker, assetType));
+    let result = base.filter(s => matchesAssetType(s.Ticker, assetType));
 
     if (sortConfig?.key === 'RS_Rating') {
       // RS null (กองทุน/REIT) อยู่ท้ายเสมอทั้ง asc/desc
@@ -111,11 +121,11 @@ function StageAnalysisContent() {
       });
     }
     return result;
-  }, [preFiltered, assetType, sortConfig]);
+  }, [base, assetType, sortConfig]);
 
   const { isMobile, visibleRows, visibleCount, totalCount, sentinelRef } = useInfiniteRows(
     filtered,
-    [stageFilter, rsMin, sortConfig, diffFilter, newSet, assetType]
+    [stageFilter, rsMin, sortConfig, diffFilter, newSet, assetType, bothUp]
   );
   const displayRows = isMobile ? visibleRows : filtered;
 
@@ -123,17 +133,18 @@ function StageAnalysisContent() {
     <div className="p-4 md:p-6 space-y-4">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <PageHeader
-          title="Stage Analysis"
+          title="Market Stage"
           subtitle="Stan Weinstein's Market Stages (Weekly 30-MA & 10-MA)"
           count={filtered.length}
           updatedAt={formatThaiDate(getScanGeneratedAt('weinstein'))}
           total={weinsteinData.length}
         />
         <div className="flex items-center gap-3">
-          <ExportCSVButton data={filtered} filename="stage_analysis.csv" />
+          <ExportCSVButton data={filtered.map(s => ({ ...s, Daily_Stage: DAILY.get(s.Ticker) ?? '' }))} filename="stage_analysis.csv" />
           <ModeToggle mode={mode} onChange={setMode} onHistoryIntent={preloadHistoryView} />
         </div>
       </div>
+      <TimeframeSwitch tf="week" />
       <StaleDataBanner generatedAt={getScanGeneratedAt('weinstein')} missing={!hasScanKey('weinstein')} />
 
       {mode === 'history' ? (
@@ -142,6 +153,7 @@ function StageAnalysisContent() {
       <>
       <FilterBar>
         <AssetTypeToggle value={assetType} counts={typeCounts} onChange={setAssetType} />
+        <BothUpButton n={bothUpCount} on={bothUp} onToggle={toggleBothUp} />
         <Divider />
         <div className="flex flex-col gap-1.5 min-w-[120px]">
           <span className="text-label text-white/40 font-medium tracking-wide uppercase">Stage</span>
@@ -178,6 +190,7 @@ function StageAnalysisContent() {
             <SortableTh right sortKey="Close" currentSort={sortConfig} onSort={handleSort} title={livePriceTitle(pricesAt)}>Price</SortableTh>
             <Th right>Trend</Th>
             <SortableTh right sortKey="Stage" currentSort={sortConfig} onSort={handleSort}>Stage</SortableTh>
+            <Th right>รายวัน</Th>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="MA30" currentSort={sortConfig} onSort={handleSort}>30-W MA</SortableTh>
             <SortableTh right sortKey="Slope_4W_%" currentSort={sortConfig} onSort={handleSort}>Slope %</SortableTh>
             <SortableTh right className="hidden min-[1201px]:table-cell" sortKey="Vol10" currentSort={sortConfig} onSort={handleSort}>10-W Vol Avg</SortableTh>
@@ -216,6 +229,11 @@ function StageAnalysisContent() {
                 <span className={s.Stage.includes('2A') ? 'text-[#00BFFF] font-bold' : s.Stage.includes('Stage 2') ? 'text-[#1D9E75]' : s.Stage.includes('Stage 4') ? 'text-[#E24B4A]' : 'text-white/60'}>
                   {s.Stage}
                 </span>
+              </Td>
+              <Td right>
+                {DAILY.has(s.Ticker)
+                  ? <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[13px] font-semibold ${stageCls(DAILY.get(s.Ticker)!)}`} data-col="other-tf">{DAILY.get(s.Ticker)}</span>
+                  : <span className="text-white/40" data-col="other-tf">—</span>}
               </Td>
               <Td right mono className="hidden min-[1201px]:table-cell">{s.MA30?.toFixed(2) || '-'}</Td>
               <Td right mono>

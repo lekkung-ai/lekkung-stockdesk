@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
     return [
       { source: '/sector-rotation', destination: '/sector-flow', permanent: false },
       // หน้าแยกของสูตร / กลยุทธ์ย้ายเข้าตารางใน /scanner และ /scan-desk (query เดิม เช่น ?adtv= ส่งต่อไปเอง) (ตรงกับ tableHref ใน lib/formulaTable.ts)
+      { source: '/stage-analysis', destination: '/market-stage?tf=week', permanent: false },
       { source: '/sepa', destination: '/scanner?strategy=sepa&view=table', permanent: false },
       { source: '/kell', destination: '/scanner?strategy=kell&view=table', permanent: false },
       { source: '/oneil', destination: '/scanner?strategy=oneil&view=table', permanent: false },

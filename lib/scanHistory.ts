@@ -7,7 +7,7 @@
 // of all scans here: it would pull every history file into every page that
 // imports it. To extend the /history view to another scan, add a module there
 // and pass its data to <ScanHistoryView data={...} />. (/market-stage and
-// /stage-analysis use stage-change runs instead, see lib/stageTransitions.ts.)
+// the weekly view use stage-change runs instead, see lib/stageTransitions.ts.)
 
 export interface ScanHistoryTicker {
   ticker: string;

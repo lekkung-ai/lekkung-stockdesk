@@ -62,7 +62,6 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Lekkung Stock Scanner', href: '/scan-desk', icon: ListFilter },
       { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy, indent: true },
       { label: 'Martin Luk', href: '/luk', icon: Crosshair, indent: true },
-      { label: 'Stage Analysis', href: '/stage-analysis', icon: Layers, indent: true, count: 'weinstein' },
       { label: 'Market Stage', href: '/market-stage', icon: Layers, indent: true, count: 'uptrend' },
     ],
   },

@@ -20,7 +20,7 @@ const STAGES: StageDef[] = [
   { name: 'IPO', rank: null, color: 'rgba(255,255,255,0.14)', badgeCls: 'text-white/60' },
 ];
 
-// Loaded on demand (next/dynamic in app/stage-analysis/page.tsx): only the "ย้อนหลัง" tab needs it.
+// Loaded on demand (next/dynamic in app/market-stage/WeeklyStageView.tsx): only the "ย้อนหลัง" tab needs it.
 export default function StageAnalysisHistoryView() {
   return <StageTransitionView data={stageAnalysisTransitions} stages={STAGES} />;
 }
