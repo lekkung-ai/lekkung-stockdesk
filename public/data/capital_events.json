@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-28T09:02:06+07:00",
+ "generated_at": "2026-12-28T11:01:59+07:00",
  "as_of": "2026-12-28",
  "schema_version": 1,
  "sources": {
   "set_news": {
    "headlines": 25,
-   "fetched_now": 1,
+   "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 5
+  "requests": 4
  },
  "counts": {
   "listing": 10,
@@ -20,9 +20,7 @@
   "XR": 2,
   "XW": 1
  },
- "warnings": [
-  "FORTH 108627401: dropped - PP allottees do not add up to the new shares"
- ],
+ "warnings": [],
  "events": [
   {
    "id": "LIST:BTS:2026-12-03:108362101",
