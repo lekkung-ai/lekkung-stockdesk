@@ -247,7 +247,7 @@ function HorizonTable({ data }: { data: ScanReport }) {
     ['ไม้ที่กำไร', h => cell(h, m => (isNum(m.win_rate_pct) ? `${m.win_rate_pct.toFixed(0)}%` : '—'))],
     ['SET ช่วงเดียวกัน', h => cell(h, m => fmtPct(m.avg_set_return_pct), m => returnColor(m.avg_set_return_pct))],
     ...(H.some(h => data.horizons[h].n_set != null && data.horizons[h].n_set !== data.horizons[h].n)
-      ? [['ไม้ที่เทียบ SET ได้', (h: string) => cell(h, m => fmtInt(m.n_set ?? m.n))] as [string, (h: string) => React.ReactNode]] : []),
+      ? [['ครั้งที่เทียบ SET ได้', (h: string) => cell(h, m => `${fmtInt(m.n_set ?? m.n)} จาก ${fmtInt(m.n)}`)] as [string, (h: string) => React.ReactNode]] : []),
     ['ชนะ SET', h => cell(h, m => fmtPct(m.excess_return_pct), m => returnColor(m.excess_return_pct))],
   ];
   return (

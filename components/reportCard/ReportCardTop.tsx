@@ -24,6 +24,7 @@ import {
   returnColor,
 } from '@/lib/reportCard';
 import { GRADE_LABEL, GRADE_RULES, Grade, ScanGrade, gradeScan, verdictFor, whatIfLines } from '@/lib/reportCardGrade';
+import { setCountText } from '@/lib/reportCardPeriods';
 
 const CARD = 'bg-[#13161e] border border-white/[0.07] rounded-xl';
 const AMBER = '#EF9F27';
@@ -152,6 +153,7 @@ function PickCard({ scan, g }: { scan: ScanReport; g: ScanGrade }) {
                 สแกน {fmtPct(m.avg_return_pct)}
                 <br />
                 SET {fmtPct(m.avg_set_return_pct)}
+                {setCountText(m) && <><br />{setCountText(m)}</>}
               </div>
             </div>
           );

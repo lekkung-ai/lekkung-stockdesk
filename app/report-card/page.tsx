@@ -18,12 +18,14 @@ import {
   SCAN_ORDER,
   ScanReport,
   collectingText,
+  fmtShortDate,
   isCollecting,
   fmtInt,
   fmtPct,
   isNum,
   returnColor,
 } from '@/lib/reportCard';
+import { allText, comparePeriods, isLongHistory, setCountText, sinceLabel } from '@/lib/reportCardPeriods';
 
 const data = rawReportCard as unknown as ReportCardFile;
 // แยกตามไฟสัญญาณตลาด (ขั้น 3) — report_card.json ที่ยังไม่มี by_light = null → หน้าเหมือนเดิม
@@ -57,7 +59,12 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
   const hasD5 = d5 && d5.n > 0;
   const collecting = isCollecting(card);
   const nextDay = DAYTRADE_SCANS.includes(scanKey) && (card.next_day?.n ?? 0) > 0 ? card.next_day! : null;
-  const isSmallSample = sum != null && isSmallN(sum.n_closed);
+  // สูตรที่ยาวกว่าสูตรอื่น (eFin): ตัวใหญ่ = ช่วงเดียวกับสูตรอื่น
+  const periods = collecting ? null : comparePeriods(card);
+  const big = periods
+    ? { avg: periods.since.avg, win: periods.since.winPct, payoff: periods.since.payoff }
+    : { avg: sum?.avg_return_pct ?? null, win: sum?.win_rate_pct ?? null, payoff: sum?.payoff_ratio ?? null };
+  const isSmallSample = sum != null && isSmallN(periods ? periods.since.n : sum.n_closed);
   const range = fmtRcRange(card.scan_range?.first_date, card.scan_range?.last_date);
 
   return (
@@ -80,7 +87,7 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
           {isSmallSample && (
             <span
               className={`${TS.caption} font-medium px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20`}
-              title={`ไม้ที่ปิดแล้วมีเพียง ${sum!.n_closed} ไม้ (< 30) ตัวเลขยังไม่นิ่ง`}
+              title={`ไม้ที่ปิดแล้วมีเพียง ${periods ? periods.since.n : sum!.n_closed} ไม้ (< 30) ตัวเลขยังไม่นิ่ง`}
             >
               ไม้น้อย
             </span>
@@ -102,13 +109,15 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
       {collecting && <p className={`${TS.tableCell} text-white/75 mt-3.5`} data-testid="rc-collecting">{nextDay ? 'ผลถือ 5–20 วัน: ' : ''}{collectingText(card.scan_range)}</p>}
 
       {nextDay && !collecting && <div className={`${TS.body} text-white/55 mt-3 -mb-2`}>ข้อมูลประกอบ: ถือจนหลุดสแกน</div>}
+      {periods && <div className={`${TS.body} text-white/75 mt-3 -mb-2`} data-testid="rc-card-since">{sinceLabel()} · {fmtInt(periods.since.n)} ไม้</div>}
       {sum && !collecting && (
         <div className="grid grid-cols-3 gap-3 mt-3.5">
-          <CardStat value={fmtPct(sum.avg_return_pct)} label="ผลเฉลี่ยต่อไม้" color={returnColor(sum.avg_return_pct)} />
-          <CardStat value={isNum(sum.win_rate_pct) ? `${sum.win_rate_pct.toFixed(0)}%` : '—'} label="ไม้ที่กำไร" color={NEUTRAL} />
-          <CardStat value={isNum(sum.payoff_ratio) ? sum.payoff_ratio.toFixed(2) : '—'} label="ได้ ÷ เสีย ต่อไม้" color={NEUTRAL} />
+          <CardStat value={fmtPct(big.avg)} label="ผลเฉลี่ยต่อไม้" color={returnColor(big.avg)} />
+          <CardStat value={isNum(big.win) ? `${big.win.toFixed(0)}%` : '—'} label="ไม้ที่กำไร" color={NEUTRAL} />
+          <CardStat value={isNum(big.payoff) ? big.payoff.toFixed(2) : '—'} label="ได้ ÷ เสีย ต่อไม้" color={NEUTRAL} />
         </div>
       )}
+      {periods && <p className={`${TS.body} text-white/55 mt-2`} data-testid="rc-card-all">{allText(periods)}</p>}
 
       {hasD5 && (
         <div className="flex items-center justify-between gap-3 mt-3.5 pt-3 border-t border-white/[0.06]">
@@ -116,10 +125,11 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
             <div className="whitespace-nowrap">
               ชนะ SET ที่ D+5{' '}
               <b className="tabular-nums" style={{ color: returnColor(d5.excess_return_pct) }}>{fmtPct(d5.excess_return_pct)}</b>
-              <span className={`${TS.caption} text-white/45 tabular-nums`}> · n={fmtInt(d5.n_set ?? d5.n)}</span>
+              {!setCountText(d5) && <span className={`${TS.caption} text-white/45 tabular-nums`}> · n={fmtInt(d5.n)}</span>}
             </div>
+            {setCountText(d5) && <div className={`${TS.body} text-white/55 tabular-nums`}>{setCountText(d5)}</div>}
             <div className={`${TS.caption} text-white/40 mt-1 flex items-center gap-1.5 whitespace-nowrap`}>
-              <Measure kind="dn" /> ถือตายตัว
+              <Measure kind="dn" /> ถือตายตัว{periods && ` · ตั้งแต่ ${fmtShortDate(periods.allFrom)}`}
             </div>
           </div>
           <HorizonSpark horizons={card.horizons} color={color} />
@@ -203,6 +213,7 @@ function ComparisonTable({ horizon }: { horizon: string }) {
                     )}
                   </span>
                   <span className={`block ${TS.caption} font-normal text-white/40 tabular-nums`}>{fmtRcRange(card.scan_range?.first_date, card.scan_range?.last_date) ?? ''}</span>
+                  {isLongHistory(card.scan_range?.first_date) && <span className={`block ${TS.body} font-normal text-[#EF9F27]`} data-testid="rc-long-note">ช่วงยาวกว่าสูตรอื่น</span>}
                 </td>
                 <td className={`px-3 py-2.5 ${TS.tableCell} text-white/50 text-right tabular-nums`}>{fmtInt(m.n)}</td>
                 <td className={`px-3 py-2.5 ${TS.tableCell} text-right tabular-nums font-medium`} style={{ color: returnColor(m.avg_return_pct) }}>
@@ -215,7 +226,7 @@ function ComparisonTable({ horizon }: { horizon: string }) {
                 <td className={`px-3 py-2.5 ${TS.tableCell} text-white/40 text-right tabular-nums`}>
                   {m.flat_pct != null ? `${m.flat_pct.toFixed(0)}%` : '—'}
                 </td>
-                <td className={`px-3 py-2.5 ${TS.tableCell} text-white/40 text-right tabular-nums`}>{fmtPct(m.avg_set_return_pct)}{m.n_set != null && m.n_set !== m.n && <span className={`block ${TS.body} text-white/55`}>เทียบได้ {fmtInt(m.n_set)}</span>}</td>
+                <td className={`px-3 py-2.5 ${TS.tableCell} text-white/40 text-right tabular-nums`}>{fmtPct(m.avg_set_return_pct)}{setCountText(m) && <span className={`block ${TS.body} text-white/55`}>{setCountText(m)}</span>}</td>
                 <td className={`px-3 py-2.5 ${TS.tableCell} text-right tabular-nums font-medium`} style={{ color: returnColor(m.excess_return_pct) }}>
                   {fmtPct(m.excess_return_pct)}
                 </td>

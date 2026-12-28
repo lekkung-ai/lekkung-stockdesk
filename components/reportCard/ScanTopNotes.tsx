@@ -4,6 +4,7 @@ import { collectingText, DAYTRADE_SCANS, fmtInt, fmtPct, fmtShortDate, isCollect
 import { isSmallCell } from '@/lib/reportCardMeta';
 import { READABLE, TS } from '@/lib/typeScale';
 import { VCP_STUDY_TEXT } from '@/lib/vcpStudy';
+import { allText, comparePeriods, sinceText } from '@/lib/reportCardPeriods';
 
 const BOX = 'rounded-xl border border-white/[0.07] bg-[#13161e] p-5';
 /** วันที่แก้สูตรฐาน VCP (F1') · รายชื่อก่อนวันนี้มาจากสูตรเดิม */
@@ -38,8 +39,16 @@ export default function ScanTopNotes({ scanKey, scan }: { scanKey: string; scan:
   const src = (id: string) => scan.sources?.find(s => s.src === id);
   const mine = scanKey === 'efin' ? src('efin') : undefined, tv = scanKey === 'efin' ? src('tv') : undefined;
   const from = scan.scan_range?.first_date;
+  const periods = isCollecting(scan) ? null : comparePeriods(scan);
   return (
     <>
+      {periods && (
+        <div className={BOX} data-testid="rc-periods">
+          <p className={`${TS.sectionTitle} text-white tabular-nums`}>{sinceText(periods)}</p>
+          <p className={`${TS.tableCell} mt-1 text-white/70 tabular-nums`}>{allText(periods)}</p>
+          <p className={`${TS.body} mt-2 text-white/55 ${READABLE}`}>สูตรอื่นเริ่มเก็บตั้งแต่ปลาย มิ.ย. เป็นต้นมา จึงเทียบกันด้วยบรรทัดบน · ตัวเลขส่วนอื่นของหน้านี้นับทั้งหมดตั้งแต่ {fmtShortDate(periods.allFrom)}</p>
+        </div>
+      )}
       {nd && <NextDayCard x={nd} />}
       {daytrade && <p className={`${TS.tableCell} text-white/75 ${READABLE}`} data-testid="rc-daytrade-note">สแกนนี้ใช้เล่นสั้น ผลวันถัดไปคือผลหลัก · ส่วนถือ 5–20 วันด้านล่างเป็นข้อมูลประกอบ</p>}
       {isCollecting(scan) && (

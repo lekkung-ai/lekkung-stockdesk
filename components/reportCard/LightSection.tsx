@@ -4,7 +4,8 @@
 import type { ReactNode } from 'react';
 import { TS, READABLE } from '@/lib/typeScale';
 import { isSmallCell, RC_SMALL_DAYS, RC_SMALL_N } from '@/lib/reportCardMeta';
-import { SCAN_LABELS, SCAN_ORDER } from '@/lib/reportCard';
+import { fmtShortDate, SCAN_LABELS, SCAN_ORDER } from '@/lib/reportCard';
+import { isLongHistory } from '@/lib/reportCardPeriods';
 import {
   HORIZON_LABEL, LIGHT_DOT, LIGHT_KEYS, LIGHT_NAME, LIGHT_NEG, LIGHT_POS, LIGHT_TABLE_NOTE, SEPA_SCORE_NOTE,
   lightKeyOf, lightSentence, lightWarnings, signedPctText, toneOf,
@@ -151,6 +152,10 @@ function StrategyByLight({ data }: { data: ByLight }) {
   if (keys.length === 0) return null;
   const cellOf = (scan: string, k: LightKey) => data.scans[scan][k].d20;
   const excluded = (scan: string) => data.allScans != null && !data.allScans.includes(scan);
+  const longNote = (scan: string) => {
+    const first = data.scanDays?.[scan]?.first;
+    return isLongHistory(first) ? <span className={`block ${TS.body} font-normal text-[#EF9F27]`} data-testid="rc-light-long">ตั้งแต่ {fmtShortDate(first!)} · ยาวกว่าสูตรอื่น</span> : null;
+  };
   const body = (scan: string, k: LightKey) => {
     const c = cellOf(scan, k);
     if (!c || c.n <= 0) return <span className="text-white/40">—</span>;
@@ -176,7 +181,7 @@ function StrategyByLight({ data }: { data: ByLight }) {
             {keys.map(scan => (
               <tr key={scan} data-strat={scan}>
                 <th scope="row" className={`px-2 py-2.5 text-left ${TS.tableCell} font-medium`}>
-                  {SCAN_LABELS[scan] ?? scan}{excluded(scan) && <span className={`ml-1 ${TS.body} font-normal text-white/55`}>(ไม่รวมในผลรวม)</span>}
+                  {SCAN_LABELS[scan] ?? scan}{excluded(scan) && <span className={`ml-1 ${TS.body} font-normal text-white/55`}>(ไม่รวมในผลรวม)</span>}{longNote(scan)}
                 </th>
                 {LIGHT_KEYS.map(k => <td key={k} data-light={k} className={`px-2 py-2.5 text-right ${TS.tableCell}`}>{body(scan, k)}</td>)}
               </tr>
@@ -188,7 +193,7 @@ function StrategyByLight({ data }: { data: ByLight }) {
         {keys.map(scan => (
           <div key={scan} data-strat={scan} className="rounded-xl border border-white/[0.07] p-3">
             <div className={`${TS.tableCell} font-semibold`}>
-              {SCAN_LABELS[scan] ?? scan}{excluded(scan) && <span className={`ml-1 ${TS.body} font-normal text-white/55`}>(ไม่รวมในผลรวม)</span>}
+              {SCAN_LABELS[scan] ?? scan}{excluded(scan) && <span className={`ml-1 ${TS.body} font-normal text-white/55`}>(ไม่รวมในผลรวม)</span>}{longNote(scan)}
             </div>
             {LIGHT_KEYS.map(k => (
               <div key={k} data-light={k} className={`mt-1.5 ${TS.body}`}>
