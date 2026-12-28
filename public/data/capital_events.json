@@ -1,59 +1,29 @@
 {
- "generated_at": "2026-12-27T21:01:45+07:00",
- "as_of": "2026-12-27",
+ "generated_at": "2026-12-28T09:02:06+07:00",
+ "as_of": "2026-12-28",
  "schema_version": 1,
  "sources": {
   "set_news": {
    "headlines": 25,
-   "fetched_now": 0,
+   "fetched_now": 1,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 5
  },
  "counts": {
-  "listing": 11,
+  "listing": 10,
   "board": 5,
   "ro_result": 2,
   "XR": 2,
   "XW": 1
  },
- "warnings": [],
+ "warnings": [
+  "FORTH 108627401: dropped - PP allottees do not add up to the new shares"
+ ],
  "events": [
-  {
-   "id": "LIST:B:2026-11-30:108306601",
-   "kind": "listing",
-   "ticker": "B",
-   "announce_date": "2026-11-27",
-   "date": "2026-11-30",
-   "source_type": "W",
-   "shares": {
-    "old": 8074009105,
-    "new": 10124,
-    "total": 8074019229,
-    "basis": "actual"
-   },
-   "price": 0.3,
-   "prices": null,
-   "ratio": {
-    "a": 1.0,
-    "b": 1.0
-   },
-   "allottees": [],
-   "subscription": [
-    "2026-11-13"
-   ],
-   "par": 2.04,
-   "note": null,
-   "origin": {
-    "source": "set-news",
-    "news_id": "108306601",
-    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108306601&symbol=B",
-    "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS271120260808049280T.pdf"
-   }
-  },
   {
    "id": "LIST:BTS:2026-12-03:108362101",
    "kind": "listing",
@@ -1097,6 +1067,13 @@
    "ticker": "SOLAR",
    "date": "2026-12-25",
    "reason": "not a rights offering of common shares (หุ้นสามัญ / จำนวนหุ้นที่จัดสรร (หุ้น))"
+  },
+  "108627401": {
+   "status": "invalid",
+   "kind": "listing",
+   "ticker": "FORTH",
+   "date": "2026-12-28",
+   "reason": "PP allottees do not add up to the new shares"
   }
  }
 }
