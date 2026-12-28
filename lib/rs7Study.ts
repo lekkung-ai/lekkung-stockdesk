@@ -35,7 +35,7 @@ export const RS7_LIMIT_NOTE = 'คิดจากราคาที่ซื้�
 export function rs7StudyText(light: LightKey | null): { text: string; small: boolean } {
   const c = light == null ? null : RS7_STUDY.byLight[light];
   return c
-    ? { text: `ตลาดแบบนี้ (ไฟ ${light}/3): เฉลี่ย ${signed(c.avgPct)} ใน ${RS7_STUDY.holdDays} วัน · ${c.n} ครั้ง ${studied}`, small: isSmallCell(c.n, c.days) }
+    ? { text: `ไฟวันนี้ ${light}/3: เฉลี่ย ${signed(c.avgPct)} ใน ${RS7_STUDY.holdDays} วัน · ${c.n} ครั้ง ${studied}`, small: isSmallCell(c.n, c.days) }
     : { text: `ทุกไฟรวมกัน: เฉลี่ย ${signed(RS7_STUDY.noStop.avgPct)} ใน ${RS7_STUDY.holdDays} วัน · ${RS7_STUDY.n} ครั้ง ${studied}`, small: false };
 }
 

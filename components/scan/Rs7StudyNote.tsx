@@ -11,5 +11,5 @@ import StudyNote from './StudyNote';
 export default function Rs7StudyNote({ light, rc }: { light: LightKey | null; rc: QsReportCard | null }) {
   const x = rs7StudyText(light);
   return <StudyNote id="rs7" text={x.text} how={RS7_STUDY_HOW} badge={x.small ? BADGE_SMALL : null}
-    after={rc && <span data-testid="rs7-rc" title="ผลรวมจาก Report Card · ถือ 10 วัน"> · ทุกสภาวะ ถือ 10 วัน (คนละวิธี): ชนะ {fmt(rc.winPct, 0)}% · {signedPctText(rc.avgPct)}</span>} />;
+    after={rc && <span data-testid="rs7-rc" title="ผลรวมจาก Report Card · ถือ 10 วัน"> · รวม 10 วัน (คนละวิธี): ชนะ {fmt(rc.winPct, 0)}% · {signedPctText(rc.avgPct)}</span>} />;
 }

@@ -30,7 +30,7 @@ export default function Rs7ReportCardPage() {
   return (
     <div className="p-4 md:p-6 space-y-4">
       <div>
-        <BackLink />
+        <BackLink scanHref="/scanner?strategy=rs7" scanLabel="RS-7" />
         <h1 className="mt-1 text-[22px] font-extrabold text-white">Report Card · RS Leaders (Minervini 7)</h1>
         <p className="mt-1 text-[13px] text-white/60">
           ราคาเข้า = ราคาปิดวันที่เกิดจุดซื้อ · วัดผล 5 / 10 / 20 วันทำการ · ไม่มีกฎขาย (ดูผลถือครบกำหนด) · MFE/MAE ภายใน 20 วัน

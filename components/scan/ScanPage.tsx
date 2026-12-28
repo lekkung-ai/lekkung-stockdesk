@@ -161,6 +161,8 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const update = (next: ScanView) => write(next);
   const pick = (ticker: string) => update({ ...v, ticker });
   const onPick = (key: string) => { setWatchOpen(false); setPop(null); update({ ...repick(v, key, rows), ticker: null }); };
+  /** ป้ายสูตรในรายละเอียดหุ้น: เลือกสูตรนั้น หุ้นเดิมยังเปิดอยู่ */
+  const onTag = (key: string) => { if (key === v.sel) return; setWatchOpen(false); setPop(null); update({ ...repick(v, key, rows), ticker: cur?.ticker ?? null }); };
   const setLk = (lk: LkMode | null, hist: string | null = null) => { setPop(null); setDetail(false); update({ ...v, lk, hist }); scroller()?.scrollTo(0, 0); };
   const onSort = (k: SortKey) => { setPop(null); update({ ...v, ...nextSort(v, k), ticker: null }); };
   /** จากรายชื่อ / ตาราง / กราฟรวม */
@@ -353,7 +355,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
   const sortProps: SortProps = { page, sort: v, options: sortOptions(rows, v.sel, v.sort), open: pop === 'sort', onToggle: () => togglePop('sort'), onSort };
 
   const detailBox = cur && (
-    <StockDetail data={data} s={cur} sel={v.sel} live={live(cur)} actions={actions} folds={folds} onFold={(id: FoldId) => setFolds(f => ({ ...f, [id]: !f[id] }))} next={list.length > 1 ? list[(at + 1) % list.length].ticker : null} />
+    <StockDetail data={data} s={cur} sel={v.sel} live={live(cur)} actions={actions} folds={folds} onTag={onTag} onFold={(id: FoldId) => setFolds(f => ({ ...f, [id]: !f[id] }))} next={list.length > 1 ? list[(at + 1) % list.length].ticker : null} />
   );
 
   if (showDetail) {

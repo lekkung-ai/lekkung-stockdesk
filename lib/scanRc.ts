@@ -15,10 +15,10 @@ export function rcView(rc: QsReportCard | null, table: LightTable | null, light:
   if (!rc) return { main: RC_NONE, sub: null, badges: [] };
   const total = `ชนะ ${fmt(rc.winPct, 0)}% · ${signedPctText(rc.avgPct)}`;
   if (light == null || !LIGHT_KEYS.includes(light)) return { main: `10 วัน ${total}`, sub: null, badges: [] };
-  const cell = table?.[light]?.d10, sub = `ทุกสภาวะ: ${total}`;
+  const cell = table?.[light]?.d10, sub = `รวม: ${total}`;
   if (!cell || cell.n <= 0) return { main: RC_NO_LIGHT, sub, badges: [] };
   return {
-    main: `ตลาดแบบนี้ (ไฟ ${light}/3): ชนะ ${fmt(cell.winPct, 0)}% · ${signedPctText(cell.avg)} · ${cell.n.toLocaleString('en-US')} ครั้ง`,
+    main: `ไฟวันนี้ ${light}/3: ชนะ ${fmt(cell.winPct, 0)}% · ${signedPctText(cell.avg)} · ${cell.n.toLocaleString('en-US')} ครั้ง`,
     sub,
     badges: [...(isSmallCell(cell.n, cell.nDays) ? [BADGE_SMALL] : []), ...(cell.nFlagged * 2 > cell.n ? [BADGE_FLAG] : [])],
   };

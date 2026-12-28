@@ -20,9 +20,11 @@ interface Props {
   /** บรรทัดเสริมใต้แถว · แถวที่กล่องข้างล่างบอกแทน note แล้ว → hideNote */
   below?: (key: PlanKey) => ReactNode;
   hideNote?: (key: PlanKey) => boolean;
+  /** กดป้ายกลยุทธ์ = เลือกกลยุทธ์นั้น (/scanner) */
+  onTag?: (key: PlanKey) => void;
 }
 
-export default function PlanRows({ chips, cols, date, close, live, below, hideNote }: Props) {
+export default function PlanRows({ chips, cols, date, close, live, below, hideNote, onTag }: Props) {
   const d = useDated();
   const off = PLAN_ORDER.filter(k => !chips.some(c => c.key === k));
   return (
@@ -33,7 +35,7 @@ export default function PlanRows({ chips, cols, date, close, live, below, hideNo
         return (
         <div key={c.key} className="border-t border-white/[0.06] py-2 first:border-t-0" data-plan-row={c.key}>
           <div className={`grid gap-x-4 gap-y-1 text-body text-white/85 ${cols}`}>
-            <div><PlanTag c={c} /></div>
+            <div>{onTag ? <button type="button" onClick={() => onTag(c.key)} data-tag={c.key} title={`เลือก ${PLAN_LABEL[c.key]}`} className="-my-2.5 inline-flex min-h-11 min-w-11 items-center rounded-md hover:brightness-125"><PlanTag c={c} /></button> : <PlanTag c={c} />}</div>
             <div>{d(c.status)}{c.note && !hideNote?.(c.key) && <span className="block text-label text-meta">{d(c.note)}</span>}</div>
             <div>
               {c.entry != null && <><span className="text-label text-meta">{c.color === 'gray' ? 'pivot' : 'เข้า'}</span> {px(c.entry)}{!passed && c.toEntryPct != null && <span className="text-label text-meta" data-testid="plan-away"> {c.toEntryPct === 0 ? 'ราคาเท่ากับจุดเข้า' : `${c.toEntryPct > 0 ? 'ราคายังต่ำกว่า' : 'ราคาสูงกว่า'} ${fmt(Math.abs(c.toEntryPct))}%`}{date && ` จากราคาปิด ${date}`}</span>}</>}

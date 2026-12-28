@@ -11,14 +11,14 @@ const cell = (n: number, n_days: number, n_flagged = 0) => ({ d10: { avg: -2, wi
 const table = readLightTable({ '0': cell(542, 44), '1': cell(283, 22, 270), '2': cell(11, 9), '3': cell(198, 9) });
 
 describe('ผลตามไฟ', () => {
-  it('ปกติ', () => expect(rcView(rc, table, '0')).toEqual({ main: 'ตลาดแบบนี้ (ไฟ 0/3): ชนะ 31% · −2.00% · 542 ครั้ง', sub: 'ทุกสภาวะ: ชนะ 37% · −0.82%', badges: [] }));
+  it('ปกติ', () => expect(rcView(rc, table, '0')).toEqual({ main: 'ไฟวันนี้ 0/3: ชนะ 31% · −2.00% · 542 ครั้ง', sub: 'รวม: ชนะ 37% · −0.82%', badges: [] }));
   it('ตัวอย่างน้อย (n < 30 หรือ < 10 วัน)', () => {
     expect(rcView(rc, table, '2').badges).toEqual([BADGE_SMALL]);
     expect(rcView(rc, table, '3').badges).toEqual([BADGE_SMALL]);
   });
   it('คลาดได้ (ติดธงเกินครึ่ง)', () => expect(rcView(rc, table, '1').badges).toEqual([BADGE_FLAG]));
   it('ไม่มีข้อมูล / ไม่รู้ไฟ', () => {
-    expect(rcView(rc, null, '0')).toEqual({ main: RC_NO_LIGHT, sub: 'ทุกสภาวะ: ชนะ 37% · −0.82%', badges: [] });
+    expect(rcView(rc, null, '0')).toEqual({ main: RC_NO_LIGHT, sub: 'รวม: ชนะ 37% · −0.82%', badges: [] });
     expect(rcView(null, table, '0')).toEqual({ main: RC_NONE, sub: null, badges: [] });
     expect(rcView(rc, table, null)).toEqual({ main: '10 วัน ชนะ 37% · −0.82%', sub: null, badges: [] });
   });

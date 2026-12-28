@@ -27,7 +27,7 @@ export default function LukReportCardPage() {
   return (
     <div className="p-4 md:p-6 space-y-4">
       <div>
-        <BackLink />
+        <BackLink scanHref="/luk" scanLabel="Martin Luk" />
         <h1 className="mt-1 text-[22px] font-extrabold text-white">Report Card · Martin Luk</h1>
         <p className="mt-1 text-[13px] text-white/60">
           วัดจากกราฟรายวันแทนกราฟ 1 นาที/5 นาทีที่ Luk ใช้จริง → ใช้ดูทิศทาง ไม่ใช่ผลเทรดจริง

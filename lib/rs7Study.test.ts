@@ -3,7 +3,7 @@ import { RS7_LIMIT_LABEL, RS7_LIMIT_NOTE, RS7_STUDY_HOW, rs7LimitPrice, rs7Study
 
 describe('ผลย้อนหลัง RS-7', () => {
   it('ข้อความตามไฟ ตรงกับผลคู่ "ไม่มี + ถือ 20"', () => {
-    expect(rs7StudyText('1')).toEqual({ text: 'ตลาดแบบนี้ (ไฟ 1/3): เฉลี่ย −1.8% ใน 20 วัน · 45 ครั้ง (ศึกษาครั้งเดียว 27 ธ.ค. 69)', small: false });
+    expect(rs7StudyText('1')).toEqual({ text: 'ไฟวันนี้ 1/3: เฉลี่ย −1.8% ใน 20 วัน · 45 ครั้ง (ศึกษาครั้งเดียว 27 ธ.ค. 69)', small: false });
     expect(rs7StudyText('2').text).toContain('+3.9% ใน 20 วัน · 70 ครั้ง');
     expect(rs7StudyText('3').text).toContain('+4.6% ใน 20 วัน · 42 ครั้ง');
   });
@@ -11,7 +11,7 @@ describe('ผลย้อนหลัง RS-7', () => {
   it('ไม่รู้ไฟ = ผลรวมเท่านั้น', () => {
     const x = rs7StudyText(null);
     expect(x.text).toBe('ทุกไฟรวมกัน: เฉลี่ย +2.1% ใน 20 วัน · 176 ครั้ง (ศึกษาครั้งเดียว 27 ธ.ค. 69)');
-    expect(x.text).not.toContain('ตลาดแบบนี้');
+    expect(x.text).not.toContain('ไฟวันนี้');
   });
   it('วิธีวัด: มี/ไม่มีเส้น และข้อจำกัด', () => {
     expect(RS7_STUDY_HOW).toContain('ไม่มีเส้นจำกัดขาดทุน: เฉลี่ย +2.1% · เสียเกิน 10% 10 ครั้ง · เสียมากสุด −30.7%');

@@ -10,7 +10,7 @@ import { hasPick, isNewFor, MULTI, pickCount, type ScanView } from '@/lib/scanne
 import { useDated } from './day';
 import { LINK, MENU_PANEL, Pop } from './parts';
 import { isTableId } from '@/lib/formulaTable';
-import { PAGE_HREF } from './links';
+import { PAGE_HREF, RC_HREF } from './links';
 import Rs7StudyNote from './Rs7StudyNote';
 import VcpStudyNote from './VcpStudyNote';
 
@@ -91,6 +91,11 @@ export function PickRow({ items, fixed, pool, sel, menuName, open, onToggle, onP
   );
 }
 
+/** ลิงก์ Report Card ต่อท้ายผลย้อนหลัง · สูตรที่ยังไม่มีหน้า = ไม่มีลิงก์ */
+function RcLink({ href, all = false }: { href: string | undefined; all?: boolean }) {
+  return href ? <> · <Link href={href} className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-rc-link">Report Card{all && ' ทั้งหมด'} →</Link></> : null;
+}
+
 export function About({ data, pool, v }: { data: ScanPageData; pool: ScanStock[]; v: ScanView }) {
   const d = useDated(), light = lightKeyOf(data.light?.nPass), scanner = data.page === 'scanner';
   const p = data.picks.find(x => x.key === v.sel);
@@ -98,9 +103,9 @@ export function About({ data, pool, v }: { data: ScanPageData; pool: ScanStock[]
   const freshText = <>{d('ใหม่วันนี้')} {p && !p.hasFresh ? '—' : `${fresh} ตัว`}</>;
   return (
     <p className="text-label leading-[18px] text-meta" data-testid="qs-about">
-      {v.sel === MULTI ? <>ติดตั้งแต่ 2 สูตร (eFin กับ Lekkung Growth นับเป็น 1) · {freshText}</>
-        : !p ? <>{scanner ? 'ผ่านอย่างน้อย 1 กลยุทธ์' : 'ติดอย่างน้อย 1 สูตร'} · {freshText} · เลือก{scanner ? 'กลยุทธ์' : 'สูตร'}เพื่อดูผลย้อนหลัง</>
-          : <>{d(p.about)}{p.key === 'vcp' && <> · <Link href="/vcp-review" className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-vcp-review">ตรวจรูปแบบ VCP →</Link></>}{PAGE_HREF[p.key] && !isTableId(p.key) && p.key !== 'vcp' && <> · <Link href={PAGE_HREF[p.key]} className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-full-table">ดูตารางเต็ม →</Link></>} · {isTableId(p.key) && data.tables ? null : <>{freshText} · </>}{p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}</>}
+      {v.sel === MULTI ? <>ติดตั้งแต่ 2 สูตร (eFin + Growth นับเป็น 1) · {freshText} · เลือกสูตรเพื่อดูผลย้อนหลัง<RcLink href="/report-card" all /></>
+        : !p ? <>{scanner ? 'ผ่านอย่างน้อย 1 กลยุทธ์' : 'ติดอย่างน้อย 1 สูตร'} · {freshText} · เลือก{scanner ? 'กลยุทธ์' : 'สูตร'}เพื่อดูผลย้อนหลัง<RcLink href="/report-card" all /></>
+          : <>{d(p.about)}{p.key === 'vcp' && <> · <Link href="/vcp-review" className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-vcp-review">ตรวจรูปแบบ VCP →</Link></>}{PAGE_HREF[p.key] && !isTableId(p.key) && p.key !== 'vcp' && <> · <Link href={PAGE_HREF[p.key]} className={`${LINK} -my-[13px] inline-block py-[13px]`} data-testid="qs-full-table">ดูตารางเต็ม →</Link></>} · {isTableId(p.key) && data.tables ? null : <>{freshText} · </>}{p.key === 'vcp' ? <VcpStudyNote /> : p.key === 'rs7' ? <Rs7StudyNote light={light} rc={p.rc} /> : <RcText p={p} light={light} />}<RcLink href={RC_HREF[p.key]} /></>}
     </p>
   );
 }

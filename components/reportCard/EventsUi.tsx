@@ -65,8 +65,15 @@ export function Warnings({ warnings }: { warnings: string[] }) {
   );
 }
 
-export function BackLink() {
-  return <Link href="/report-card" className="text-[13px] text-[#93c5fd] hover:underline">← Report Card ทั้งหมด</Link>;
+/** กลับหน้ารวม + ไปปุ่มสแกนของตัวเอง */
+export function BackLink({ scanHref, scanLabel }: { scanHref: string; scanLabel: string }) {
+  const cls = 'inline-flex min-h-11 items-center text-[13px] text-[#93c5fd] hover:underline';
+  return (
+    <div className="-my-3 flex flex-wrap gap-x-5">
+      <Link href="/report-card" className={cls}>← Report Card ทั้งหมด</Link>
+      <Link href={scanHref} className={cls} data-testid="rc-scan-link">ไปหน้าสแกน {scanLabel} →</Link>
+    </div>
+  );
 }
 
 export function Section({ title, sub, children, testid }: { title: string; sub?: ReactNode; children: ReactNode; testid?: string }) {

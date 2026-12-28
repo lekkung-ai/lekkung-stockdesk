@@ -61,10 +61,10 @@ function Links({ keys, labels }: { keys: string[]; labels: Record<string, string
 }
 
 /** แผนของกลยุทธ์ที่ผ่าน · ที่ไม่ผ่านรวมเป็นบรรทัดเดียว */
-function Plan({ s, labels, date, live }: { s: ScanStock; labels: Record<string, string>; date: string | null; live: number | null }) {
+function Plan({ s, labels, date, live, onTag }: { onTag: (key: string) => void; s: ScanStock; labels: Record<string, string>; date: string | null; live: number | null }) {
   return (
     <div data-testid="qs-plan">
-      <PlanRows chips={s.chips} date={date} close={s.price} live={live} cols="md:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" />
+      <PlanRows onTag={onTag} chips={s.chips} date={date} close={s.price} live={live} cols="md:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" />
       <Links keys={s.keys} labels={labels} />
     </div>
   );
@@ -192,9 +192,9 @@ function PlanBox({ s, sel, passed, date }: { s: ScanStock; sel: string; passed: 
   );
 }
 
-interface Props { data: ScanPageData; s: ScanStock; sel: string; live: LivePrice; actions: ReactNode; folds: Folds; onFold: (id: FoldId) => void; /** ตัวถัดไปในรายชื่อ (โหลดกราฟล่วงหน้า) */ next: string | null }
+interface Props { data: ScanPageData; s: ScanStock; sel: string; live: LivePrice; actions: ReactNode; folds: Folds; onFold: (id: FoldId) => void; /** กดป้ายสูตร / กลยุทธ์ = เลือกอันนั้นโดยคงหุ้นตัวนี้ไว้ */ onTag: (key: string) => void; /** ตัวถัดไปในรายชื่อ (โหลดกราฟล่วงหน้า) */ next: string | null }
 
-export default function StockDetail({ data, s, sel, live, actions, folds, onFold, next }: Props) {
+export default function StockDetail({ data, s, sel, live, actions, folds, onFold, onTag, next }: Props) {
   const scanner = data.page === 'scanner';
   const passed = scanner ? livePassed(s.chips, sel, s.price, live.real?.price ?? null) : null;
   const warn = stageWarning(scanner ? stateOf(s, sel) : 'today', s.stage, s.pending);
@@ -225,7 +225,7 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
       {scanner ? <PlanBox s={s} sel={sel} passed={passed} date={date} /> : (
         <div className="mt-2 flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 rounded-[10px] border border-white/[0.16] bg-white/[0.03] px-3.5 py-1.5" data-testid="qs-planbox">
           <span className="text-label text-white/70">ติด {s.keys.length} สูตร</span>
-          <span className="flex flex-wrap gap-1.5" data-testid="qs-tags">{selFirst(s.keys, k => k, sel).map(k => <span key={k} className={`whitespace-nowrap rounded-md border px-2 py-0.5 text-label text-[#dcdcff] ${k === sel ? 'border-[#8e90ff] bg-[#8e90ff]/20 font-semibold' : 'border-dashed border-[#8e90ff]/60'}`}>{data.labels[k]}</span>)}</span>
+          <span className="flex flex-wrap gap-x-1.5 gap-y-3" data-testid="qs-tags">{selFirst(s.keys, k => k, sel).map(k => <button key={k} type="button" aria-pressed={k === sel} onClick={() => onTag(k)} data-tag={k} title={`เลือกสูตร ${data.labels[k]}`} className="group -my-1.5 inline-flex min-h-11 min-w-11 items-center justify-center"><span className={`whitespace-nowrap rounded-md border px-2 py-0.5 text-label text-[#dcdcff] group-hover:bg-[#8e90ff]/30 ${k === sel ? 'border-[#8e90ff] bg-[#8e90ff]/20 font-semibold' : 'border-dashed border-[#8e90ff]/60'}`}>{data.labels[k]}</span></button>)}</span>
         </div>
       )}
       {(warn || passed) && (
@@ -237,7 +237,7 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
       <StockGraph key={s.ticker} stock={s} dates={data.dates} label={label} seen={seen?.info ?? null} levels={levels} next={next} onYearHigh={onYearHigh} />
       <div className="mt-2">
         {scanner
-          ? <Fold id="why" title="แผนตามกลยุทธ์" sub={`ผ่าน ${s.keys.length} จาก ${PLAN_ORDER.length}`} open={folds.why} onToggle={onFold}>{() => <Plan s={s} labels={data.labels} date={data.scanDate ? date : null} live={live.real?.price ?? null} />}</Fold>
+          ? <Fold id="why" title="แผนตามกลยุทธ์" sub={`ผ่าน ${s.keys.length} จาก ${PLAN_ORDER.length}`} open={folds.why} onToggle={onFold}>{() => <Plan onTag={onTag} s={s} labels={data.labels} date={data.scanDate ? date : null} live={live.real?.price ?? null} />}</Fold>
           : <Fold id="why" title="ติดเพราะอะไร" sub={`เงื่อนไขของ ${s.keys.length} สูตร`} open={folds.why} onToggle={onFold}>{() => <Why s={s} data={data} sel={sel} />}</Fold>}
         <Fold id="seen" title="ประวัติที่เจอ" open={folds.seen} onToggle={onFold}
           sub={seen?.info && cur ? <>{label} {seen.info.rounds.length > 1 ? 'รอบนี้เริ่ม' : seen.info.since ? 'ติดตั้งแต่เริ่มเก็บ' : 'เจอครั้งแรก'} {shortThaiDate(cur.date)}{curPct != null && ` · ${signed(curPct, 1)}`}</> : ''}>

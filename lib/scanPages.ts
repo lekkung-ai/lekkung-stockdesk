@@ -102,7 +102,7 @@ const OWN: Record<string, { label: string; about: string }> = {
   lekkung: { label: 'Lekkung Growth', about: 'รายได้และกำไรโต ROE เกิน 15% ราคาเหนือ EMA10' },
   [LEKKUNG_ID]: { label: 'Lekkung Daytrade', about: 'ราคาเหนือ EMA200 RSI 7 วันเกิน 50 ADX เกิน 20' },
   breakout: { label: 'Breakout', about: 'พักในกรอบไม่เกิน 20% และอยู่ใกล้ขอบบนกรอบ' },
-  ppbp: { label: 'PPBP', about: 'วันขึ้นที่วอลุ่มมากกว่าทุกวันลงใน 10 วันก่อน' },
+  ppbp: { label: 'PPBP', about: 'วอลุ่มวันขึ้นชนะวันลง 10 วัน' },
 };
 /** ชื่อสำรองเมื่อไม่มี tv_scans.json */
 const TV_NAME: Record<string, string> = { [EFIN_ID]: 'eFin', th_quality_uptrend: 'Runtrend', th_fin_and_volume: 'Fin&Vol', th_top_gainer_daytrade: 'Top gainer', th_52w_high: '52W high' };

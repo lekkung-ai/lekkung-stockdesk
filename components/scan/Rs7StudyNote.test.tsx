@@ -12,12 +12,12 @@ const note = (light: '0' | '1' | null) => renderToStaticMarkup(createElement(Rs7
 describe('RS-7 ผลตามไฟ', () => {
   it('ไฟ 1 + ทุกสภาวะ คนละวิธีวัด', () => {
     const html = note('1');
-    expect(html).toContain('ตลาดแบบนี้ (ไฟ 1/3): เฉลี่ย −1.8% ใน 20 วัน · 45 ครั้ง');
-    expect(html).toContain('ถือ 10 วัน (คนละวิธี)');
+    expect(html).toContain('ไฟวันนี้ 1/3: เฉลี่ย −1.8% ใน 20 วัน · 45 ครั้ง');
+    expect(html).toContain('รวม 10 วัน (คนละวิธี)');
     expect(html).not.toContain('ตัวอย่างน้อย');
   });
   it('ไฟ 0 = ป้ายตัวอย่างน้อย', () => expect(note('0')).toContain('ตัวอย่างน้อย'));
-  it('ไม่รู้ไฟ = ผลรวมเท่านั้น', () => expect(note(null)).not.toContain('ตลาดแบบนี้'));
+  it('ไม่รู้ไฟ = ผลรวมเท่านั้น', () => expect(note(null)).not.toContain('ไฟวันนี้'));
 });
 
 describe('เส้นจำกัดขาดทุนบนแถวแผน RS-7', () => {

@@ -645,7 +645,7 @@ export default function ReportCardDetailClient({
           กลับ Report Card
         </Link>
         {SCAN_ROUTE_MAP[scanKey] && (
-          <Link href={SCAN_ROUTE_MAP[scanKey]} className={`inline-flex items-center gap-1 ${TS.body} text-white/45 hover:text-white/75 transition-colors`}>
+          <Link href={SCAN_ROUTE_MAP[scanKey]} data-testid="rc-scan-link" className={`-my-3 inline-flex min-h-11 items-center gap-1 ${TS.body} text-white/45 hover:text-white/75 transition-colors`}>
             <ChevronLeft size={14} />
             ไปหน้าสแกน {scanLabel}
           </Link>
