@@ -1,8 +1,251 @@
 {
-  "generated_at": "2026-12-29T09:46:11+07:00",
+  "generated_at": "2026-12-29T18:08:05+07:00",
   "source": "SETTrade IAA (ศูนย์รวมบทวิเคราะห์)",
   "note": "ข้อมูลจาก settrade.com/th/research/analyst-research - ไม่มีการดาวน์โหลด/เก็บไฟล์ PDF ใดๆ มีแค่ลิงก์ไปต้นทาง",
   "items": [
+    {
+      "uuid": "cba9b4ff-a531-4c6e-ab84-628b257a9dc2",
+      "title": "WBUY โดย LHS | บริษัท ไมเนอร์ อินเตอร์เนชั่นแนล จำกัด (มหาชน) (MINT) | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131996-wbuy-lhs-mint",
+      "tickers": [
+        "MINT"
+      ],
+      "symbolId": "343",
+      "broker": "LHS",
+      "rating": "WBUY",
+      "companyName": "บริษัท ไมเนอร์ อินเตอร์เนชั่นแนล จำกัด (มหาชน)",
+      "date": "2026-12-29T16:50:21+07:00",
+      "ts": 1798537821000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MINT_20261229.pdf"
+    },
+    {
+      "uuid": "0d5ea150-6e30-46c2-826c-cc53f0ccf63b",
+      "title": "BUY by ASP | DELTA ELECTRONICS (THAILAND) PUBLIC COMPANY LIMITED (DELTA) | Research as of 29 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131993-buy-asp-delta",
+      "tickers": [
+        "DELTA"
+      ],
+      "symbolId": "1353",
+      "broker": "ASP",
+      "rating": "BUY",
+      "companyName": "DELTA ELECTRONICS (THAILAND) PUBLIC COMPANY LIMITED",
+      "date": "2026-12-29T13:54:08+07:00",
+      "ts": 1798527248000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/DELTA20261229.pdf"
+    },
+    {
+      "uuid": "8c1efbc6-4eec-4d8c-9a17-150fa50d84f9",
+      "title": "BUY by KSS | SANSIRI PUBLIC COMPANY LIMITED (SIRI) | Research as of 29 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131992-buy-kss-siri",
+      "tickers": [
+        "SIRI"
+      ],
+      "symbolId": "1530",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "SANSIRI PUBLIC COMPANY LIMITED",
+      "date": "2026-12-29T13:54:07+07:00",
+      "ts": 1798527247000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261229_SIRI_QC-(E).pdf"
+    },
+    {
+      "uuid": "01351251-b447-475c-8c4a-00980ba990ad",
+      "title": "LHS | Trading Ideas | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131988-lhs-trading-ideas",
+      "tickers": [
+        "EGCO",
+        "OSP"
+      ],
+      "symbolId": "1283,88769",
+      "broker": "LHS",
+      "rating": null,
+      "companyName": "Trading Ideas",
+      "date": "2026-12-29T13:10:52+07:00",
+      "ts": 1798524652000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Trading-Ideas_20261229.pdf"
+    },
+    {
+      "uuid": "4a8bc0da-3a73-4ee7-a128-57619b8b3105",
+      "title": "BBB- โดย TRIS | บริษัท ดุสิตธานี จำกัด (มหาชน) (DUSIT) | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131985-bbb--tris-dusit",
+      "tickers": [
+        "DUSIT"
+      ],
+      "symbolId": "20",
+      "broker": "TRIS",
+      "rating": "BBB-",
+      "companyName": "บริษัท ดุสิตธานี จำกัด (มหาชน)",
+      "date": "2026-12-29T12:29:54+07:00",
+      "ts": 1798522194000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/DUSIT29Dec26-t.pdf"
+    },
+    {
+      "uuid": "c4886e46-d3ff-4acf-b523-74895c7a04be",
+      "title": "BBB- by TRIS | DUSIT THANI PUBLIC COMPANY LIMITED (DUSIT) | Research as of 29 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131984-bbb--tris-dusit",
+      "tickers": [
+        "DUSIT"
+      ],
+      "symbolId": "20",
+      "broker": "TRIS",
+      "rating": "BBB-",
+      "companyName": "DUSIT THANI PUBLIC COMPANY LIMITED",
+      "date": "2026-12-29T11:56:03+07:00",
+      "ts": 1798520163000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/DUSIT29Dec26-e.pdf"
+    },
+    {
+      "uuid": "4c28b013-e62e-430a-aaef-850eb2028c77",
+      "title": "A+ โดย TRIS | บริษัท บ้านปู จำกัด (มหาชน) (BANPU) | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131983-a-tris-banpu",
+      "tickers": [
+        "BANPU"
+      ],
+      "symbolId": "133031",
+      "broker": "TRINITY",
+      "rating": "A+",
+      "companyName": "บริษัท บ้านปู จำกัด (มหาชน)",
+      "date": "2026-12-29T11:56:03+07:00",
+      "ts": 1798520163000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BANPU29Dec26-t.pdf"
+    },
+    {
+      "uuid": "117f5478-877c-4d19-bbac-70a0ef7c2ed0",
+      "title": "A+ by TRIS | BANPU PUBLIC COMPANY LIMITED (BANPU) | Research as of 29 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131982-a-tris-banpu",
+      "tickers": [
+        "BANPU"
+      ],
+      "symbolId": "133031",
+      "broker": "TRIS",
+      "rating": "A+",
+      "companyName": "BANPU PUBLIC COMPANY LIMITED",
+      "date": "2026-12-29T11:56:03+07:00",
+      "ts": 1798520163000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BANPU29Dec26-e.pdf"
+    },
+    {
+      "uuid": "ea2b8249-2b32-4913-be3b-f27f6ef7a0ca",
+      "title": "BUY by ASP | GFPT PUBLIC COMPANY LIMITED (GFPT) | Research as of 29 December 2026",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/market/131979-buy-asp-gfpt",
+      "tickers": [
+        "GFPT"
+      ],
+      "symbolId": "815",
+      "broker": "ASP",
+      "rating": "BUY",
+      "companyName": "GFPT PUBLIC COMPANY LIMITED",
+      "date": "2026-12-29T11:50:42+07:00",
+      "ts": 1798519842000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/GFPT20261229.pdf"
+    },
+    {
+      "uuid": "456f517f-8012-4844-af9d-6e4ab1e82bae",
+      "title": "BUY (Maintain) โดย YUANTA | บริษัท โรงพยาบาลบำรุงราษฎร์ จำกัด (มหาชน) (BH) | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131977-buy-maintain-yuanta-bh",
+      "tickers": [
+        "BH"
+      ],
+      "symbolId": "478",
+      "broker": "YUANTA",
+      "rating": "BUY (Maintain)",
+      "companyName": "บริษัท โรงพยาบาลบำรุงราษฎร์ จำกัด (มหาชน)",
+      "date": "2026-12-29T11:27:16+07:00",
+      "ts": 1798518436000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BH_Company_Update-291226.pdf"
+    },
+    {
+      "uuid": "7a855bc1-4bb1-416a-9076-b724bc51b8c9",
+      "title": "Top Pick โดย SBITO | บริษัทเดลต้า อีเลคโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน) (DELTA) | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131967-top-pick-sbito-delta",
+      "tickers": [
+        "DELTA"
+      ],
+      "symbolId": "1353",
+      "broker": "SBITO",
+      "rating": "Top Pick",
+      "companyName": "บริษัทเดลต้า อีเลคโทรนิคส์ (ประเทศไทย) จำกัด (มหาชน)",
+      "date": "2026-12-29T10:25:46+07:00",
+      "ts": 1798514746000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/Top-Pick-291269--DELTA.pdf"
+    },
+    {
+      "uuid": "5f3cfdd2-947d-4f5e-ada7-d6e5684f204f",
+      "title": "BUY โดย ASL | บริษัท ศรีตรังโกลฟส์ (ประเทศไทย) จำกัด (มหาชน) (STGT) | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131961-buy-asl-stgt",
+      "tickers": [
+        "STGT"
+      ],
+      "symbolId": "98047",
+      "broker": "ASL",
+      "rating": "BUY",
+      "companyName": "บริษัท ศรีตรังโกลฟส์ (ประเทศไทย) จำกัด (มหาชน)",
+      "date": "2026-12-29T10:23:01+07:00",
+      "ts": 1798514581000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/STGT-Initial-29122026.pdf"
+    },
+    {
+      "uuid": "20a7feae-acdf-46bb-95e7-59d2825822b6",
+      "title": "BUY โดย KSS | บริษัท แสนสิริ จำกัด (มหาชน) (SIRI) | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131944-buy-kss-siri",
+      "tickers": [
+        "SIRI"
+      ],
+      "symbolId": "1530",
+      "broker": "KSS",
+      "rating": "BUY",
+      "companyName": "บริษัท แสนสิริ จำกัด (มหาชน)",
+      "date": "2026-12-29T10:13:24+07:00",
+      "ts": 1798514004000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/261229_SIRI_QC.pdf"
+    },
+    {
+      "uuid": "eddac325-7f9f-4e54-a5b7-847b3e6effa7",
+      "title": "TRINITY | QUICK WIN - MORING Stock | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131939-trinity-quick-win---moring-stock",
+      "tickers": [
+        "IRPC",
+        "PSL"
+      ],
+      "symbolId": "1323,986",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "QUICK WIN - MORING Stock",
+      "date": "2026-12-29T09:39:21+07:00",
+      "ts": 1798511961000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/MORNING-STOCKs29DEC26-IRPC;PSL.pdf"
+    },
+    {
+      "uuid": "7c2e175c-583e-48b2-943f-696f01e743f4",
+      "title": "TRINITY | Block Trade  MORING Stock | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131938-trinity-block-trade--moring-stock",
+      "tickers": [
+        "DELTA",
+        "TU"
+      ],
+      "symbolId": "1353,1247",
+      "broker": "TRINITY",
+      "rating": null,
+      "companyName": "Block Trade  MORING Stock",
+      "date": "2026-12-29T09:39:21+07:00",
+      "ts": 1798511961000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/BlockTrade-Morning-29DEC26;delta,tu.pdf"
+    },
+    {
+      "uuid": "ec42d599-d267-43da-bb1e-b97a393b2a33",
+      "title": "BUY โดย PST | ธนาคารทหารไทยธนชาต จำกัด (มหาชน) (TTB) | บทวิเคราะห์ประจำวันที่ 29 ธันวาคม 2569",
+      "url": "https://www.settrade.com/th/research/analyst-research/stock/quote/131937-buy-pst-ttb",
+      "tickers": [
+        "TTB"
+      ],
+      "symbolId": "181",
+      "broker": "PST",
+      "rating": "BUY",
+      "companyName": "ธนาคารทหารไทยธนชาต จำกัด (มหาชน)",
+      "date": "2026-12-29T09:34:43+07:00",
+      "ts": 1798511683000,
+      "fileUrl": "https://media.settrade.com/settrade/Documents/2026/Dec/TTB122926_t.pdf"
+    },
     {
       "uuid": "260a06a0-bdd2-44b7-8959-09e26f6fec0e",
       "title": "BUY by KSS | THAI AIRWAYS INTERNATIONAL PUBLIC COMPANY LIMITED (THAI) | Research as of 28 December 2026",
