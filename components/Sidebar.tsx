@@ -2,25 +2,28 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useState, useSyncExternalStore } from 'react';
 import {
   Globe, LayoutDashboard, Map, ScanLine, ListFilter, BarChart2,
   Layers, Newspaper, Activity, Fuel,
   X, FileText, Package, CalendarDays, Calculator, BookOpen, Award, FileBarChart, Settings, RotateCw,
   Scale, Coins, CircleDollarSign, ListOrdered, Building2, CandlestickChart,
-  ClipboardList, Trophy, Crosshair,
+  ClipboardList, Trophy, Crosshair, ChevronDown,
 } from 'lucide-react';
 import type { NavCounts } from '@/lib/navCounts';
+import { readStore, writeStore } from '@/lib/safeStorage';
 
 interface NavItem {
   label: string;
   href: string;
   icon: React.ComponentType<{ size?: number; className?: string }>;
-  indent?: boolean;
   count?: keyof NavCounts; // ตัวเลขจริงมาจาก server ผ่าน prop counts
   exact?: boolean;
   // Highlight for any path under this prefix (e.g. both /set-index/set50 and /set-index/set100)
   activePrefix?: string;
   external?: boolean;
+  // หัวข้อที่พับได้: ชื่อ = ลิงก์ไปหน้าหลัก, ลูกศร = กาง/พับเมนูย่อย
+  group?: { id: string; children: NavItem[] };
 }
 
 interface NavGroup {
@@ -33,17 +36,31 @@ const NAV_GROUPS: NavGroup[] = [
     section: 'ภาพรวม',
     items: [
       { label: 'Overview', href: '/', icon: Globe },
-      { label: 'สรุปรายวัน', href: '/daily-report', icon: ClipboardList },
       { label: 'Market Breadth', href: '/breadth', icon: BarChart2 },
-      { label: 'Sector Map', href: '/sector', icon: Map },
-      { label: 'Sector Flow', href: '/sector-flow', icon: RotateCw },
+      {
+        label: 'Sector', href: '/sector', icon: Map,
+        group: {
+          id: 'sector',
+          children: [
+            { label: 'Sector Map', href: '/sector', icon: Map },
+            { label: 'Sector Flow', href: '/sector-flow', icon: RotateCw },
+          ],
+        },
+      },
       { label: 'SET50 / SET100', href: '/set-index/set100', icon: ListOrdered, activePrefix: '/set-index/' },
       { label: 'กองทุน & REIT', href: '/funds', icon: Building2, count: 'funds' },
       { label: 'Macro & Commodities', href: '/macro', icon: Fuel },
-      { label: 'Top Movers', href: '/top-movers', icon: Activity, exact: true },
-      { label: 'Big Lot', href: '/top-movers/biglot', icon: Package, indent: true },
-      { label: 'รายงาน 59-2', href: '/top-movers/r59', icon: FileText, indent: true },
-      { label: 'รายงาน 246-2', href: '/top-movers/r246', icon: FileText, indent: true },
+      {
+        label: 'Top Movers', href: '/top-movers', icon: Activity, exact: true,
+        group: {
+          id: 'top-movers',
+          children: [
+            { label: 'Big Lot', href: '/top-movers/biglot', icon: Package },
+            { label: 'รายงาน 59-2', href: '/top-movers/r59', icon: FileText },
+            { label: 'รายงาน 246-2', href: '/top-movers/r246', icon: FileText },
+          ],
+        },
+      },
       { label: 'Fund Flow (NVDR)', href: '/nvdr', icon: Activity },
       { label: 'ข่าว & บทวิเคราะห์', href: '/news', icon: Newspaper },
       { label: 'ประกาศงบ', href: '/earnings', icon: FileBarChart },
@@ -58,22 +75,34 @@ const NAV_GROUPS: NavGroup[] = [
   {
     section: 'Scanner',
     items: [
+      { label: 'สรุปสแกนรายวัน', href: '/daily-report', icon: ClipboardList },
       { label: 'Quant Scanner', href: '/scanner', icon: ScanLine },
       { label: 'Lekkung Stock Scanner', href: '/scan-desk', icon: ListFilter },
-      { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy, indent: true },
-      { label: 'Martin Luk', href: '/luk', icon: Crosshair, indent: true },
-      { label: 'Market Stage', href: '/market-stage', icon: Layers, indent: true, count: 'uptrend' },
+      { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy },
+      { label: 'Martin Luk', href: '/luk', icon: Crosshair },
+      { label: 'Market Stage', href: '/market-stage', icon: Layers, count: 'uptrend' },
     ],
   },
   {
     section: 'Valuation',
     items: [
       { label: 'PE / PBV Relative', href: '/valuation/pe-pbv', icon: Scale },
-      { label: 'DCF', href: '/valuation/dcf', icon: Coins, indent: true },
-      { label: 'DDM', href: '/valuation/ddm', icon: CircleDollarSign, indent: true },
+      { label: 'DCF', href: '/valuation/dcf', icon: Coins },
+      { label: 'DDM', href: '/valuation/ddm', icon: CircleDollarSign },
     ],
   },
 ];
+
+const GROUPS = NAV_GROUPS.flatMap(g => g.items).flatMap(i => (i.group ? [i.group] : []));
+
+const underPath = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + '/');
+
+// หน้านี้ (รวมหน้าลึก) อยู่ในกลุ่มไหนบ้าง
+const groupsAt = (pathname: string): Record<string, boolean> =>
+  Object.fromEntries(GROUPS.filter(g => g.children.some(c => underPath(pathname, c.href))).map(g => [g.id, true]));
+
+const storeKey = (id: string) => `sidebarGroup:${id}`;
+const noSubscribe = () => () => {};
 
 interface SidebarProps {
   open: boolean;
@@ -86,12 +115,29 @@ export default function Sidebar({ open, desktopOpen, onClose, counts }: SidebarP
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
+  // ค่าที่จำไว้: ฝั่ง server และตอน hydrate เป็น "พับ" เสมอ แล้วค่อยอ่านของจริง
+  const stored = useSyncExternalStore(
+    noSubscribe,
+    () => GROUPS.filter(g => readStore(storeKey(g.id)) === '1').map(g => g.id).join(),
+    () => '',
+  ).split(',');
+  // ค่าในรอบที่เปิดอยู่ (ชนะค่าที่จำไว้): เข้าหน้าในกลุ่มไหน กลุ่มนั้นกางเอง
+  const [session, setSession] = useState(() => ({ path: pathname, open: groupsAt(pathname) }));
+  if (session.path !== pathname) {
+    setSession({ path: pathname, open: { ...session.open, ...groupsAt(pathname) } });
+  }
+  const isOpen = (id: string) => session.open[id] ?? stored.includes(id);
+  const setGroupOpen = (id: string, value: boolean) => {
+    writeStore(storeKey(id), value ? '1' : '0');
+    setSession(s => ({ ...s, open: { ...s.open, [id]: value } }));
+  };
+
   function isActive(item: NavItem): boolean {
     if (item.activePrefix) return pathname.startsWith(item.activePrefix);
     const [hrefPath, hrefQs] = item.href.split('?');
     const matchesPath = item.exact
       ? pathname === hrefPath
-      : (hrefPath === '/' ? pathname === '/' : pathname === hrefPath || pathname.startsWith(hrefPath + '/'));
+      : (hrefPath === '/' ? pathname === '/' : underPath(pathname, hrefPath));
     if (!matchesPath) return false;
     if (!hrefQs) return true;
     const hrefParams = new URLSearchParams(hrefQs);
@@ -105,6 +151,71 @@ export default function Sidebar({ open, desktopOpen, onClose, counts }: SidebarP
   // current context — mobile drawer closed (open=false) or desktop
   // collapsed (desktopOpen=false).
   const labelCls = `${open ? 'block' : 'hidden'} ${desktopOpen ? 'md:block' : 'md:hidden'}`;
+  // แถวเมนู: มือถือสูง ≥ 44px
+  const rowCls = 'flex items-center gap-2 rounded-lg transition-colors min-h-[44px] md:min-h-0 py-2.5 md:py-[6px]';
+  const activeCls = 'bg-white/10 text-white font-medium';
+  const idleCls = 'text-white/45 hover:text-white/75 hover:bg-white/[0.05]';
+  const justifyCls = `${open ? 'justify-start' : 'justify-center'} md:justify-start`;
+
+  function renderLink(item: NavItem, cls: string, onClick: () => void = onClose) {
+    const Icon = item.icon;
+    const label = item.count !== undefined ? `${item.label} (${counts[item.count]})` : item.label;
+    const props = {
+      href: item.href,
+      onClick,
+      title: label,
+      className: `${rowCls} ${cls}`,
+      children: (
+        <>
+          <Icon size={14} className="flex-shrink-0" />
+          <span className={`truncate text-[13px] whitespace-nowrap ${labelCls}`}>{label}</span>
+        </>
+      ),
+    };
+    const key = item.href + item.label;
+    return item.external ? <a key={key} {...props} /> : <Link key={key} {...props} />;
+  }
+
+  const renderItem = (item: NavItem, child = false) =>
+    renderLink(item, [
+      justifyCls,
+      child ? `${open ? 'pl-7 pr-2' : 'px-2'} md:pl-7 md:pr-2` : 'px-2',
+      isActive(item) ? activeCls : idleCls,
+    ].join(' '));
+
+  function renderGroup(item: NavItem, { id, children }: NonNullable<NavItem['group']>) {
+    const expanded = isOpen(id);
+    const inGroup = id in groupsAt(pathname);
+    // ถ้ากางอยู่และมีเมนูย่อยชี้หน้าเดียวกัน (Sector Map) ให้แถบ active อยู่ที่เมนูย่อย
+    const selfActive = pathname === item.href && !(expanded && children.some(c => c.href === item.href));
+    const headCls = selfActive
+      ? (inGroup && !expanded ? 'bg-white/10 text-[#8b9cff] font-medium' : activeCls)
+      : inGroup ? 'text-[#8b9cff] font-medium hover:bg-white/[0.05]' : idleCls;
+    const panelId = `nav-group-${id}`;
+    return (
+      <div key={id}>
+        <div className="flex items-stretch gap-0.5">
+          {renderLink(item, `flex-1 min-w-0 px-2 ${justifyCls} ${headCls}`, () => {
+            setGroupOpen(id, true);
+            onClose();
+          })}
+          <button
+            type="button"
+            onClick={() => setGroupOpen(id, !expanded)}
+            aria-expanded={expanded}
+            aria-controls={panelId}
+            aria-label={`${expanded ? 'พับ' : 'กาง'}เมนูย่อย ${item.label}`}
+            className={`flex-shrink-0 items-center justify-center rounded-lg w-11 min-h-[44px] md:w-8 md:min-h-0 transition-colors ${idleCls} ${open ? 'flex' : 'hidden'} ${desktopOpen ? 'md:flex' : 'md:hidden'}`}
+          >
+            <ChevronDown size={14} className={`transition-transform ${expanded ? 'rotate-180' : ''}`} />
+          </button>
+        </div>
+        <div id={panelId} hidden={!expanded} className="mt-0.5 space-y-0.5">
+          {children.map(c => renderItem(c, true))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <aside
@@ -144,58 +255,7 @@ export default function Sidebar({ open, desktopOpen, onClose, counts }: SidebarP
               {group.section}
             </p>
             <div className="space-y-0.5">
-              {group.items.map(item => {
-                const Icon = item.icon;
-                const active = isActive(item);
-                const label = item.count !== undefined ? `${item.label} (${counts[item.count]})` : item.label;
-                const itemCls = [
-                  'flex items-center gap-2 rounded-lg transition-colors',
-                  'py-2.5 md:py-[6px]',
-                  open ? 'justify-start' : 'justify-center',
-                  'md:justify-start',
-                  item.indent
-                    ? `${open ? 'pl-7 pr-2' : 'px-2'} md:pl-7 md:pr-2`
-                    : 'px-2',
-                  active
-                    ? 'bg-white/10 text-white font-medium'
-                    : 'text-white/45 hover:text-white/75 hover:bg-white/[0.05]',
-                ].join(' ');
-
-                const content = (
-                  <>
-                    <Icon size={14} className="flex-shrink-0" />
-                    <span className={`truncate text-[12.5px] whitespace-nowrap ${labelCls}`}>
-                      {label}
-                    </span>
-                  </>
-                );
-
-                if (item.external) {
-                  return (
-                    <a
-                      key={item.href + item.label}
-                      href={item.href}
-                      onClick={onClose}
-                      title={label}
-                      className={itemCls}
-                    >
-                      {content}
-                    </a>
-                  );
-                }
-
-                return (
-                  <Link
-                    key={item.href + item.label}
-                    href={item.href}
-                    onClick={onClose}
-                    title={label}
-                    className={itemCls}
-                  >
-                    {content}
-                  </Link>
-                );
-              })}
+              {group.items.map(item => (item.group ? renderGroup(item, item.group) : renderItem(item)))}
             </div>
           </div>
         ))}
@@ -205,11 +265,8 @@ export default function Sidebar({ open, desktopOpen, onClose, counts }: SidebarP
         <Link
           href="/settings"
           title="Settings"
-          className={`flex items-center gap-2 px-2 py-2.5 md:py-[6px] rounded-lg text-[12.5px] transition-colors ${
-            pathname === '/settings'
-              ? 'bg-white/10 text-white font-medium'
-              : 'text-white/45 hover:text-white/75 hover:bg-white/[0.05]'
-          } ${open ? 'justify-start' : 'justify-center'} md:justify-start`}
+          onClick={onClose}
+          className={`${rowCls} px-2 text-[13px] ${pathname === '/settings' ? activeCls : idleCls} ${justifyCls}`}
         >
           <Settings size={13} className="flex-shrink-0" />
           <span className={`whitespace-nowrap ${labelCls}`}>Settings</span>
