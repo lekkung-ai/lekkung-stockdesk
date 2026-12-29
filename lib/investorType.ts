@@ -72,6 +72,12 @@ export async function fetchInvestorTypeSummary(): Promise<InvestorFetch> {
   }
 }
 
+/** วันที่ของตัวเลข oneday ('YYYY-MM-DD') ตามที่ Settrade ส่งมา · ไม่มี / อ่านไม่ออก = null */
+export function investorAsOf(json: unknown): string | null {
+  const raw = (json as { oneday?: { asOfDate?: unknown } } | null)?.oneday?.asOfDate;
+  return typeof raw === 'string' ? /^\d{4}-\d{2}-\d{2}(?=T|$)/.exec(raw)?.[0] ?? null : null;
+}
+
 /** oneday.investors → แถวตามลำดับคงที่ · ไม่มีข้อมูล = no_data · น้อยกว่า 3 กลุ่ม = incomplete_data */
 export function parseInvestorTypeSummary(json: unknown): { rows: InvestorRow[] } | { error: 'no_data' | 'incomplete_data' } {
   const investors: unknown = (json as { oneday?: { investors?: unknown } } | null)?.oneday?.investors ?? [];

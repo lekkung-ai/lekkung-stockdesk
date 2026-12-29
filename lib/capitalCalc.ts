@@ -282,7 +282,7 @@ export function isAfterMarketClose(now: Date): boolean {
 
 export const CARD_AHEAD_TRADING_DAYS = 10;
 export const CARD_BACK_TRADING_DAYS = 5;
-export const CARD_VISIBLE_ROWS = 2;
+export const CARD_VISIBLE_ROWS = 5;
 
 export interface CapitalCardRow {
   id: string;

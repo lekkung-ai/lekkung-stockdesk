@@ -13,7 +13,13 @@ import MarketSummaryBar from '@/components/MarketSummaryBar';
 import StrengthWeaknessCard from '@/components/StrengthWeaknessCard';
 import { readOverview, thaiShortDate, volumeRatioText, type ScannerKey } from '@/lib/overviewData';
 import IndexImpactSection from '@/components/IndexImpactSection';
-import OverviewTabs from '@/components/OverviewTabs';
+import CompanyNewsCard from '@/components/CompanyNewsCard';
+import ScanChanges from '@/components/plan/ScanChanges';
+import { companyNews, xdRows } from '@/lib/homeEvents';
+import type { NewsFlagsFile } from '@/lib/newsFlags';
+import { isObj } from '@/lib/quantScannerInputs';
+import { tickerToSector } from '@/lib/sectorData';
+import { loadAdtv, loadPlan } from '@/lib/tomorrowPlanData';
 import { getNewSepaTickers } from '@/lib/newSepaTickers';
 import { bangkokDateKey } from '@/lib/utils';
 import { readJsonFile } from '@/lib/quantScannerFiles';
@@ -133,6 +139,13 @@ export default function OverviewPage() {
     { key: 'stage2' as ScannerKey, label: 'Stage 2 (Bull)', count: stage2Count,   href: '/market-stage', color: '#27AE60', bg: 'bg-[#27AE60]/[0.08] border-[#27AE60]/20 hover:border-[#27AE60]/40', newCount: 0 },
   ];
 
+  // แผนพรุ่งนี้ (ชุดเดียวกับ /daily-report → จำนวนตรงกัน) + เครื่องหมาย / ข่าวจาก news_flags.json · ไฟล์หาย = ช่องนั้นขึ้นข้อความแทน
+  const plan = loadPlan();
+  const rawFlags = readJsonFile(path.join(process.cwd(), 'public', 'data', 'news_flags.json'));
+  const flagsFile = isObj(rawFlags) && isObj(rawFlags.flags) ? (rawFlags as NewsFlagsFile) : null;
+  const flagsAsOf = flagsFile?.as_of ?? bangkokDateKey();
+  const inMap = (t: string) => t in tickerToSector;
+
   return (
     <div className="p-4 md:p-6 space-y-6">
       <div>
@@ -140,8 +153,6 @@ export default function OverviewPage() {
         <p className="text-[12px] text-white/35 mt-0.5">SET · Universe: {total} stocks</p>
       </div>
 
-      <OverviewTabs
-        main={<>
       {/* ── 0. สรุปตลาด (ไฟสัญญาณ · overview.json) — แทนการ์ด "สภาพตลาด" เดิม ── */}
       <MarketSummaryBar light={OV.light} asOfLabel={OV_AS_OF} />
 
@@ -151,17 +162,40 @@ export default function OverviewPage() {
           <SetIndexCard large />
           <VolumeCard large subline={OV_VOLUME_LINE} />
         </div>
-        {/* SET50 / SET100: 2 การ์ดเต็มแถว (การ์ดเหตุการณ์ทุนย้ายไปแท็บรายวัน) */}
+        {/* SET50 / SET100: 2 การ์ดเต็มแถว  */}
         <div className="grid grid-cols-2 gap-3" data-testid="home-set50-100">
           <SetIndexCard label="SET50" symbol="^SET50.BK" href="/set-index/set50" />
           <SetIndexCard label="SET100" symbol="^SET100.BK" href="/set-index/set100" />
         </div>
       </div>
 
-      {/* ── 4. Strength / Weakness / ผู้นำ (ปิดตลาด · overview.json) — แทน "Sector วันนี้" (แบบสดอยู่ที่ Sector Map) ── */}
+      {/* ── 3. Index Impact | แรงซื้อขาย ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <IndexImpactSection />
+        <InvestorTypeSection />
+      </div>
+
+      {/* ── 4. กำลังจะขึ้นเครื่องหมาย | ข่าวบริษัท ── */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        <CapitalEventsCard prices={capitalPrices} xd={flagsFile && xdRows(flagsFile, inMap)} asOf={flagsAsOf} />
+        <CompanyNewsCard rows={flagsFile && companyNews(flagsFile, { today: flagsAsOf, inMap, adtv: loadAdtv() })} asOf={flagsAsOf} />
+      </div>
+
+      {/* ── 5. วันนี้สแกนเปลี่ยนอะไร (component เดียวกับแผนพรุ่งนี้) ── */}
+      <section className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4" data-testid="home-scan-changes">
+        <div className="mb-1 flex flex-wrap items-center justify-between gap-x-4">
+          <h2 className="text-[14px] font-semibold text-white">วันนี้สแกนเปลี่ยนอะไร{plan.date && <span className="font-normal text-[13px] text-white/45"> · จากสแกน {thaiShortDate(plan.date)}</span>}</h2>
+          <Link href="/daily-report" className="inline-flex items-center text-[14px] text-[#7dd3fc] hover:underline max-md:min-h-11" data-testid="home-plan-link">
+            ใกล้จุดเข้า {plan.rows.length} ตัว · ดูแผนพรุ่งนี้ →
+          </Link>
+        </div>
+        <ScanChanges changes={plan.changes} />
+      </section>
+
+      {/* ── 6. Strength / Weakness / ผู้นำ (ปิดตลาด · overview.json) — แทน "Sector วันนี้" (แบบสดอยู่ที่ Sector Map) ── */}
       <StrengthWeaknessCard groups={OV.groups} leaders={OV.leaders} asOfLabel={OV_AS_OF} />
 
-      {/* ── 5. Market Structure (SMA Breadth + Stage Distribution + Sector Breadth) ── */}
+      {/* ── 7. Market Structure (SMA Breadth + Stage Distribution + Sector Breadth) ── */}
       <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-5 space-y-6">
         <h2 className="text-[13px] font-semibold text-white">Market Structure</h2>
 
@@ -224,7 +258,7 @@ export default function OverviewPage() {
         </div>
       </div>
 
-      {/* ── 6. Scanner Signal Summary ── */}
+      {/* ── 8. Scanner Signal Summary ── */}
       <div className="bg-[#13161e] border border-white/[0.07] rounded-xl p-4">
         <p className="text-[10px] font-semibold uppercase tracking-wider text-white/25 mb-3">
           Scanner Signals
@@ -266,19 +300,6 @@ export default function OverviewPage() {
           ))}
         </div>
       </div>
-        </>}
-        daily={<>
-      {/* ── รายวัน: Index Impact · แรงซื้อ-ขาย · เหตุการณ์ทุน (ย้ายมาทั้งก้อน) ── */}
-      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
-        {/* ── 2. Index Impact (รวม tab รายหุ้น/รายกลุ่ม) ── */}
-        <IndexImpactSection />
-
-        {/* ── 3. แรงซื้อ-ขาย ── */}
-        <InvestorTypeSection />
-      </div>
-      <CapitalEventsCard prices={capitalPrices} />
-        </>}
-      />
     </div>
   );
 }
