@@ -12,7 +12,7 @@ import { readStore, writeStore } from '@/lib/safeStorage';
 import { BAD, CARD, FOCUS, GOOD, H2, LINK, MUTED, PRICE, SOFT, WARN, stockHref, thaiDate } from './ui';
 
 const VERDICT_COLOR: Record<VerdictKey, string> = {
-  watch: GOOD, incomplete: WARN, trap: WARN, extended: WARN, below_ema50: SOFT, below_ema_long: SOFT, lagging: SOFT, no_history: SOFT,
+  watch: GOOD, incomplete: WARN, unordered: WARN, trap: WARN, extended: WARN, below_ema50: SOFT, below_ema_long: SOFT, lagging: SOFT, no_history: SOFT,
 };
 const CHECK_COLOR: Record<CheckStatus, string> = { pass: GOOD, fail: BAD, warn: WARN, none: MUTED, manual: WARN };
 
@@ -133,6 +133,7 @@ function Sizer({ stock: s, config: c }: { stock: LukStock; config: LukStrategyCo
   };
   const r = sizePosition({ port, entry, stop }, s.adr_pct, c);
   const k = r.calc;
+  const dim = k != null && !r.ok; // ยังไม่ผ่านเกณฑ์ → จำนวนหุ้น/ขนาดไม้/ขาดทุน เป็นแค่ตัวอย่าง
   return (
     <div className={`${CARD} flex flex-wrap gap-x-10 gap-y-5 px-5 py-5 md:px-6`} data-testid="luk-sizer">
       <div className="min-w-0 flex-[1_1_280px] md:flex-[1_1_420px]">
@@ -152,9 +153,9 @@ function Sizer({ stock: s, config: c }: { stock: LukStock; config: LukStrategyCo
           id="dist" label="ระยะ stop" value={k ? `${fmtNum(k.stopPct)}% · ${fmtInt(k.ticks)} ช่อง` : NONE}
           sub={`${s.adr_pct != null && s.adr_pct > 0 ? `ไม่เกิน ${c.max_stop_adr} ADR = ${fmtNum(c.max_stop_adr * s.adr_pct)}%` : 'ไม่มีค่า ADR'} · อย่างน้อย ${c.min_stop_ticks} ช่อง`}
         />
-        <Out id="shares" label="จำนวนหุ้น" value={k ? fmtInt(k.shares) : NONE} sub="ปัดลงทีละ 100 หุ้น" />
-        <Out id="size" label="ขนาดไม้" value={k ? `${fmtNum(k.sizePct, 1)}% ของพอร์ต` : NONE} sub={`เพดาน ${c.max_position_pct}% ของพอร์ต`} />
-        <Out id="loss" label="ถ้าโดน stop เสีย" value={k ? `${fmtInt(k.loss)} บาท` : NONE} sub={`ไม่เกิน ${c.risk_pct}% ยังไม่รวมค่าคอมและ gap`} />
+        <Out id="shares" label="จำนวนหุ้น" value={k ? fmtInt(k.shares) : NONE} sub={dim ? 'ตัวเลขตัวอย่าง ยังไม่ผ่านเกณฑ์' : 'ปัดลงทีละ 100 หุ้น'} dim={dim} />
+        <Out id="size" label="ขนาดไม้" value={k ? `${fmtNum(k.sizePct, 1)}% ของพอร์ต` : NONE} sub={`เพดาน ${c.max_position_pct}% ของพอร์ต`} dim={dim} />
+        <Out id="loss" label="ถ้าโดน stop เสีย" value={k ? `${fmtInt(k.loss)} บาท` : NONE} sub={`ไม่เกิน ${c.risk_pct}% ยังไม่รวมค่าคอมและ gap`} dim={dim} />
       </div>
     </div>
   );
@@ -172,11 +173,11 @@ function Field({ label, name, value, onChange }: { label: string; name: string; 
   );
 }
 
-function Out({ id, label, value, sub }: { id: string; label: string; value: string; sub: string }) {
+function Out({ id, label, value, sub, dim = false }: { id: string; label: string; value: string; sub: string; dim?: boolean }) {
   return (
-    <div className="min-w-0" data-out={id}>
+    <div className="min-w-0" data-out={id} data-dim={dim || undefined}>
       <div className={`text-[14px] ${MUTED}`}>{label}</div>
-      <div className="break-words text-[18px] font-bold tabular-nums md:text-[20px]">{value}</div>
+      <div className={`break-words text-[18px] tabular-nums md:text-[20px] ${dim ? `font-medium ${MUTED}` : 'font-bold'}`}>{value}</div>
       <div className={`text-[13px] ${MUTED}`}>{sub}</div>
     </div>
   );

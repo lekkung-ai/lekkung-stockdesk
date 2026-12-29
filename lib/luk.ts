@@ -260,15 +260,26 @@ export function defaultPick(stocks: LukStock[], c: LukStrategyConfig): string | 
 
 // ── 4. แผนรายตัว ────────────────────────────────────────────────────────────
 export type CheckStatus = 'pass' | 'fail' | 'warn' | 'none' | 'manual';
-export interface LukCheck { key: 'bucket' | 'group' | 'squeeze' | 'extended' | 'trap' | 'reclaim'; label: string; detail: string; status: CheckStatus }
+export interface LukCheck { key: 'bucket' | 'group' | 'squeeze' | 'order' | 'extended' | 'trap' | 'reclaim'; label: string; detail: string; status: CheckStatus }
 export const CHECK_TEXT: Record<CheckStatus, string> = { pass: '✓ ผ่าน', fail: '✗ ไม่ผ่าน', warn: 'ระวัง', none: 'ไม่มีข้อมูล', manual: 'ดูเอง' };
 
 const trapText = (s: LukStock, c: LukStrategyConfig): string =>
   `ขึ้นเป็นราว ${fmtNum(s.run, 1)} เท่าใน ${c.trap_win} วันทำการ แล้วร่วง ${s.drawdown_pct == null ? NONE : fmtNum(Math.abs(s.drawdown_pct), 0)}% จากยอด`;
 
+/** EMA9 > EMA21 > EMA50 (เท่ากัน = ยังไม่เรียง) · ขาดเส้นไหน → null */
+export const isOrdered = (s: LukStock): boolean | null =>
+  s.ema9 == null || s.ema21 == null || s.ema50 == null ? null : s.ema9 > s.ema21 && s.ema21 > s.ema50;
+/** ลำดับจริงจากบนลงล่าง เช่น "ตอนนี้ EMA50 > EMA9 > EMA21" */
+export function orderText(s: LukStock): string {
+  if (s.ema9 == null || s.ema21 == null || s.ema50 == null) return 'ขาดค่า EMA';
+  const lines = ([['EMA9', s.ema9], ['EMA21', s.ema21], ['EMA50', s.ema50]] as [string, number][]).sort((a, b) => b[1] - a[1]);
+  return `ตอนนี้ ${lines.map(([n, v], i) => (i ? `${v === lines[i - 1][1] ? '=' : '>'} ${n}` : n)).join(' ')}`;
+}
+
 /** เกณฑ์ตัดสินจากค่าในไฟล์ (ไม่ใช่ค่าที่ปัดแล้ว) */
 export function buildChecks(s: LukStock, c: LukStrategyConfig): LukCheck[] {
   const st = (x: number | null, ok: (v: number) => boolean): CheckStatus => (x == null ? 'none' : ok(x) ? 'pass' : 'fail');
+  const ordered = isOrdered(s);
   return [
     { key: 'bucket', label: 'อยู่ถังแข็ง', detail: `เหนือ EMA50 และ EMA${c.ema_long}`, status: s.bucket == null ? 'none' : s.bucket === 'leading' ? 'pass' : 'fail' },
     {
@@ -276,6 +287,7 @@ export function buildChecks(s: LukStock, c: LukStrategyConfig): LukCheck[] {
       detail: s.group_excess_1m == null ? 'ไม่มีผลตอบแทนของกลุ่มเทียบ SET' : `กลุ่ม ${fmtSigned(s.group_excess_1m, 2)}% เทียบกับ SET ใน 1 เดือน`,
     },
     { key: 'squeeze', label: 'EMA 9/21/50 บีบตัว', detail: `ห่างกัน ${fmtNum(s.squeeze_adr)} ADR (เกณฑ์ไม่เกิน ${c.squeeze_max_adr})`, status: st(s.squeeze_adr, v => v <= c.squeeze_max_adr) },
+    { key: 'order', label: 'เส้นเรียง 9 > 21 > 50', detail: orderText(s), status: ordered == null ? 'none' : ordered ? 'pass' : 'warn' },
     { key: 'extended', label: 'ราคาไม่ยืด', detail: `ห่าง EMA21 ${fmtSigned(s.ext_adr, 2)} ADR (เกณฑ์ไม่เกิน ${c.extended_max_adr})`, status: st(s.ext_adr, v => v <= c.extended_max_adr) },
     {
       key: 'trap', label: 'ไม่ใช่ฐานหลังพุ่งแรง', status: s.trap == null ? 'none' : s.trap ? 'warn' : 'pass',
@@ -285,7 +297,7 @@ export function buildChecks(s: LukStock, c: LukStrategyConfig): LukCheck[] {
   ];
 }
 
-export type VerdictKey = 'no_history' | 'lagging' | 'below_ema50' | 'below_ema_long' | 'extended' | 'trap' | 'incomplete' | 'watch';
+export type VerdictKey = 'no_history' | 'lagging' | 'below_ema50' | 'below_ema_long' | 'extended' | 'trap' | 'incomplete' | 'unordered' | 'watch';
 export interface LukVerdict { key: VerdictKey; text: string; short: string; reason: string }
 
 /** คำตัดสิน: เช็คตามลำดับ แถวแรกที่ตรงคือคำตอบ */
@@ -327,6 +339,9 @@ export function verdict(s: LukStock, c: LukStrategyConfig): LukVerdict {
         missing.length ? `ขาดข้อมูล: ${missing.map(x => x.label).join(', ')}` : '',
       ].filter(Boolean).join(' · '),
     };
+  }
+  if (isOrdered(s) === false) {
+    return { key: 'unordered', text: 'เฝ้าได้ แต่เส้นยังไม่เรียงตัว', short: 'เฝ้าได้ เส้นยังไม่เรียง', reason: `${orderText(s)} · Luk ชอบให้ EMA9 > EMA21 > EMA50` };
   }
   return {
     key: 'watch', text: 'เฝ้าหาจุดเข้าในกราฟ 5 นาที', short: 'เฝ้าหาจุดเข้า',

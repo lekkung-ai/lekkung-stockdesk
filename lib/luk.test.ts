@@ -15,7 +15,8 @@ const T = C.tick_table;
 const stock = (symbol: string): LukStock => S.stocks.find(s => s.symbol === symbol)!;
 /** หุ้นที่ผ่านครบทุกข้อ แล้วแก้ทีละช่อง */
 const good = (extra: Partial<LukStock> = {}): LukStock => ({
-  ...stock('KCE'), symbol: 'AAA', bucket: 'leading', squeeze_adr: 0.5, ext_adr: 0.5, trap: false, group_excess_1m: 1, ...extra,
+  ...stock('KCE'), symbol: 'AAA', bucket: 'leading', squeeze_adr: 0.5, ext_adr: 0.5, trap: false, group_excess_1m: 1,
+  ema9: 60, ema21: 59, ema50: 58, ...extra,
 });
 const clone = () => JSON.parse(JSON.stringify(fixture)) as Record<string, unknown> & { strategy: Record<string, unknown> };
 
@@ -172,6 +173,23 @@ describe('คำตัดสิน', () => {
     expect([mid.length, lag.length]).toEqual([5, 7]);
     expect(new Set(mid.map(s => verdict(s, C).text))).toEqual(new Set(['รอให้กลับขึ้นเหนือ EMA50 ก่อน']));
     expect(new Set(lag.map(s => verdict(s, C).text))).toEqual(new Set(['ยังไม่ดูตัวนี้']));
+  });
+  it('เรียงเส้น 9 > 21 > 50: ไม่เรียง = ระวัง ไม่ใช่ไม่ผ่าน', () => {
+    const order = (s: LukStock) => buildChecks(s, C).find(x => x.key === 'order')!;
+    expect(order(good())).toMatchObject({ status: 'pass', detail: 'ตอนนี้ EMA9 > EMA21 > EMA50' });
+    expect(order(stock('KCE'))).toMatchObject({ status: 'warn', detail: 'ตอนนี้ EMA50 > EMA9 > EMA21' });
+    expect(order(good({ ema21: 60 }))).toMatchObject({ status: 'warn', detail: 'ตอนนี้ EMA9 = EMA21 > EMA50' });
+    expect(order(good({ ema50: null })).status).toBe('none');
+    expect(verdict(good({ ema50: 61 }), C).key).toBe('unordered');
+    expect(verdict(good({ ema50: 61, trap: true }), C).key).toBe('trap');
+    expect(verdict(good({ ema50: 61, group_excess_1m: -1 }), C).key).toBe('incomplete');
+    expect(verdict(good({ ema50: null }), C).key).toBe('incomplete');
+    expect(verdict(good({ ema50: 61, trap: true, ext_adr: 1.5 }), C).key).toBe('extended');
+    expect(verdict(good(), C).key).toBe('watch');
+    expect(verdict(good({ ema50: 61 }), C)).toMatchObject({
+      text: 'เฝ้าได้ แต่เส้นยังไม่เรียงตัว', short: 'เฝ้าได้ เส้นยังไม่เรียง', reason: 'ตอนนี้ EMA50 > EMA9 > EMA21 · Luk ชอบให้ EMA9 > EMA21 > EMA50',
+    });
+    expect(verdict(stock('KCE'), C).text).toBe('เฝ้าได้ แต่ยังไม่รีบเข้า');
   });
   it('PLANB: บีบตัว 1.03 ไม่ผ่าน และแสดง 2 ตำแหน่ง', () => {
     const q = buildChecks(stock('PLANB'), C).find(x => x.key === 'squeeze')!;
