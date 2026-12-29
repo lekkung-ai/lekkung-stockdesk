@@ -16,6 +16,7 @@ export interface BreadthRow {
   pct_above_ma20: number | null;
   pct_above_ma50: number | null;
   pct_above_ma200: number | null;
+  denom_ma50?: number | null; // จำนวนหุ้นที่ใช้คิด % ของวันนั้น
   pct_new_52wh: number | null;
   pct_new_52wl: number | null;
   denom_52w?: number | null;
@@ -49,7 +50,6 @@ const b = (rawBreadth as any)?.default ?? rawBreadth ?? {};
 const breadth = b as unknown as BreadthJson;
 
 export const breadthGeneratedAt: string | null = breadth.generated_at || null; // null = ไม่ทราบเวลาข้อมูล
-export const breadthUniverse = breadth.universe || { count: 0, min_history_days: 0, note: '' };
 export const breadthConfig = breadth.config || { ma_periods: [], new_high_low_window: 252, dd_min_decline_pct: 0.2, ftd_min_gain_pct: 1.5, ftd_window_start_day: 4, ftd_window_end_day: 10 };
 export const marketStage: MarketStage | null = breadth.market_stage || null; // ไม่มี = ไม่แสดงป้าย (ไม่เดาว่า Uptrend)
 export const setIndexBars: SetIndexBar[] = breadth.set_index || [];

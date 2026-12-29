@@ -61,10 +61,10 @@ function KnowledgeInner() {
 
   return (
     <>
-      <div ref={rowRef} className="relative flex overflow-x-auto border-b border-white/[0.12]" role="group" aria-label="หัวข้อ" data-testid="kb-tabs">
+      <div ref={rowRef} className="relative flex overflow-x-auto overflow-y-hidden border-b border-white/[0.12]" role="group" aria-label="หัวข้อ" data-testid="kb-tabs">
         {tabs.map(t => (
           <button key={t.id} type="button" onClick={() => go(t.id, t.patterns[0].id)} aria-pressed={t.id === tab.id}
-            className={`-mb-px min-h-12 shrink-0 whitespace-nowrap border-b-[3px] px-4 text-[16px] font-bold ${t.id === tab.id ? 'border-[#338ced] text-white' : 'border-transparent text-white/60 hover:text-white'}`}>
+            className={`min-h-12 shrink-0 whitespace-nowrap border-b-[3px] px-4 text-[16px] font-bold ${t.id === tab.id ? 'border-[#338ced] text-white' : 'border-transparent text-white/60 hover:text-white'}`}>
             {t.label}
           </button>
         ))}

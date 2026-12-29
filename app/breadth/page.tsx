@@ -1,6 +1,6 @@
 // /breadth — หน้า static (○): server อ่าน breadth / overview / market_stage ตอน build แล้วส่งเฉพาะตัวเลขสรุปให้ client
 import path from 'path';
-import { breadthConfig, breadthGeneratedAt, breadthRows, breadthUniverse, marketStage, setIndexBars } from '@/lib/breadthData';
+import { breadthConfig, breadthGeneratedAt, breadthRows, marketStage, setIndexBars } from '@/lib/breadthData';
 import { tradableView } from '@/lib/breadthView';
 import { isFund } from '@/lib/fundFilter';
 import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
@@ -20,7 +20,6 @@ export default function BreadthPage() {
       bars={setIndexBars}
       stage={marketStage}
       config={breadthConfig}
-      universe={breadthUniverse.count}
       light={L && { color: L.color, nPass: L.nPass, nAll: L.checks.length, size: L.sizeLabel }}
       lastFtd={typeof ftd === 'string' ? ftd : null}
       tradable={tradableView(Array.isArray(stage) ? stage.filter(isObj) : [], DEFAULT_MIN_ADTV_MB, isFund)}

@@ -45,13 +45,12 @@ interface Props {
   bars: SetIndexBar[];
   stage: MarketStage | null;
   config: typeof breadthConfig;
-  universe: number;
   light: { color: keyof typeof LIGHT; nPass: number | null; nAll: number; size: string | null } | null;
   lastFtd: string | null;
   tradable: TradableView | null;
 }
 
-export default function BreadthClient({ generatedAt, rows, bars, stage, config, universe, light, lastFtd, tradable }: Props) {
+export default function BreadthClient({ generatedAt, rows, bars, stage, config, light, lastFtd, tradable }: Props) {
   const ranges = rangeOptions(rows.length);
   const [range, setRange] = useState(ranges.at(-1) ?? rows.length);
   const [on, setOn] = useState<string[]>(['pct_above_ma50', 'pct_above_ma200']);
@@ -95,7 +94,7 @@ export default function BreadthClient({ generatedAt, rows, bars, stage, config, 
         })}
       </section>
       <p className="text-[14px] text-white/60">
-        {universe > 0 && `หุ้นที่มีข้อมูลราคาครบ ${universe.toLocaleString('en-US')} ตัว · `}สีเขียว = ตั้งแต่ {HALF}% · ขีดขาว = {HALF}%{base && ` · เทียบ ${formatShortThaiDate(base)}`}
+        {last?.denom_ma50 != null && `คิดจากหุ้นที่มีราคาวันนี้ ${last.denom_ma50.toLocaleString('en-US')} ตัว · `}สีเขียว = ตั้งแต่ {HALF}% · ขีดขาว = {HALF}%{base && ` · เทียบ ${formatShortThaiDate(base)}`}
       </p>
 
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">

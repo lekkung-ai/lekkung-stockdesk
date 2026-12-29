@@ -63,6 +63,11 @@ describe('ไฟล์ข้อมูลใน browser', () => {
     expect(chain(reach(clients), 'data/scans/combined.json')).toBeNull();
   });
 
+  // SET + breadth 120 วัน และจะโตอีกเมื่อมี breadth_tradable — server ส่งเฉพาะค่าที่ใช้ (import type จาก lib/breadthData ได้)
+  it("ไฟล์ 'use client' (รวมที่ import ต่อ) ไม่พา breadth.json", () => {
+    expect(chain(reach(clients), 'data/scans/breadth.json')).toBeNull();
+  });
+
   it('หน้าที่ตัดข้อมูลแล้วไม่พาไฟล์เดิมกลับเข้า browser', () => {
     for (const [file, banned] of [
       ['app/top-movers/TopMoversClient.tsx', ['market_stage', 'weinstein']],

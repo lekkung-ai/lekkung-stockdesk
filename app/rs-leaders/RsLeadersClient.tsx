@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import FullWidthPage from '@/components/FullWidthPage';
 import { PHASE_NAME, PHASE_NOTE_NOT_MINERVINI, STATUS_INFO, STATUS_NOT_MINERVINI, STATUS_ORDER, isBuyStatus, patternHref, patternName as patternTh, statusLabel, statusTip } from '@/lib/rcNames';
-import { breadthConfig } from '@/lib/breadthData';
 import { formatShortThaiDate } from '@/lib/utils';
 import {
   GROUP_RANK, PHASE_INFO, actionSentence, cfgNum, cfgPair, filterStocks, fmtCfgPct, fmtPct, fmtPrice,
@@ -27,7 +26,10 @@ const STAGE_COLOR: Record<string, { color: string; bg: string }> = {
 
 const thaiDate = (iso: string | null | undefined): string => (iso ? `${formatShortThaiDate(iso)} ${Number(iso.slice(0, 4)) + 543}` : '-');
 
-export default function RsLeadersClient({ data }: { data: Rs7Data | null }) {
+/** เกณฑ์ FTD ของระบบ (breadth.json › config) — server ส่งมาเฉพาะ 3 ค่านี้ */
+interface FtdRule { minGainPct: number; startDay: number; endDay: number }
+
+export default function RsLeadersClient({ data, ftd }: { data: Rs7Data | null; ftd: FtdRule }) {
   return (
     <FullWidthPage className="space-y-4">
       <div>
@@ -45,7 +47,7 @@ export default function RsLeadersClient({ data }: { data: Rs7Data | null }) {
           <Warnings warnings={data.warnings} />
         </>
       )}
-      {data && data.phase && <Content data={data} />}
+      {data && data.phase && <Content data={data} ftd={ftd} />}
     </FullWidthPage>
   );
 }
@@ -65,7 +67,7 @@ function Warnings({ warnings }: { warnings: string[] }) {
   );
 }
 
-function Content({ data }: { data: Rs7Data }) {
+function Content({ data, ftd }: { data: Rs7Data; ftd: FtdRule }) {
   const phase = data.phase!;
   const key = phaseKey(phase);
   const [filterId, setFilterId] = useState<number | null>(null);
@@ -87,7 +89,7 @@ function Content({ data }: { data: Rs7Data }) {
       <PatternCards data={data} counts={counts} filterId={filterId} onFilter={setFilterId} />
       <StockTable data={data} rows={rows} filterId={filterId} phase={key} onClear={() => setFilterId(null)} />
       <div className="grid gap-4 lg:grid-cols-2">
-        <Criteria data={data} />
+        <Criteria data={data} ftd={ftd} />
         <StatusMeaning />
       </div>
       <Warnings warnings={data.warnings} />
@@ -416,7 +418,7 @@ const CONFIG_GROUPS: { title: string; prefixes: string[] }[] = [
 
 const fmtVal = (v: unknown): string => (Array.isArray(v) ? v.join('–') : String(v));
 
-function Criteria({ data }: { data: Rs7Data }) {
+function Criteria({ data, ftd }: { data: Rs7Data; ftd: FtdRule }) {
   const c = data.config;
   const bo = cfgPair(c, 'phase_b_bsl');
   const groups = CONFIG_GROUPS.map(g => ({
@@ -428,7 +430,7 @@ function Criteria({ data }: { data: Rs7Data }) {
       <ul className="mt-2 space-y-1.5 text-[13px] text-white/80 list-disc pl-5">
         <li><b className="text-white/85">ปรับฐาน</b> ดัชนีลงจาก high ≥ {fmtCfgPct(cfgNum(c, 'corr_th'))} · ช่วง A ใกล้ low ≤ {fmtCfgPct(cfgNum(c, 'near_low'))}</li>
         <li>
-          <b className="text-white/85">FTD</b> ใช้เกณฑ์เดิมของระบบ (≥ {breadthConfig.ftd_min_gain_pct}% วันที่ {breadthConfig.ftd_window_start_day}–{breadthConfig.ftd_window_end_day} ของการเด้ง)
+          <b className="text-white/85">FTD</b> ใช้เกณฑ์เดิมของระบบ (≥ {ftd.minGainPct}% วันที่ {ftd.startDay}–{ftd.endDay} ของการเด้ง)
           ไม่มี FTD ชุดที่สอง{bo ? ` · ช่วง B = ${bo[0]}–${bo[1]} วันหลัง low` : ''}
         </li>
         <li><b className="text-white/85">เบรก</b> ปิดเหนือ pivot {cfgNum(c, 'pivot_win') ?? '?'} วัน + วอลุ่ม ≥ {cfgNum(c, 'vol_mult') ?? '?'} × เฉลี่ย {cfgNum(c, 'vol_avg_win') ?? '?'} วัน</li>
