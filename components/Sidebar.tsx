@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useState, useSyncExternalStore } from 'react';
 import {
-  Globe, LayoutDashboard, Map, ScanLine, ListFilter, BarChart2,
+  Globe, Map, ScanLine, ListFilter, BarChart2,
   Layers, Newspaper, Activity, Fuel,
   X, FileText, Package, CalendarDays, Calculator, BookOpen, Award, FileBarChart, Settings, RotateCw,
   Scale, Coins, CircleDollarSign, ListOrdered, Building2, CandlestickChart,
@@ -62,11 +62,17 @@ const NAV_GROUPS: NavGroup[] = [
         },
       },
       { label: 'Fund Flow (NVDR)', href: '/nvdr', icon: Activity },
-      { label: 'ข่าว & บทวิเคราะห์', href: '/news', icon: Newspaper },
-      { label: 'ประกาศงบ', href: '/earnings', icon: FileBarChart },
-      { label: 'ปฏิทินหลักทรัพย์', href: '/calendar', icon: CalendarDays },
+      {
+        label: 'ข่าว & บทวิเคราะห์', href: '/news', icon: Newspaper,
+        group: {
+          id: 'news',
+          children: [
+            { label: 'ประกาศงบ', href: '/earnings', icon: FileBarChart },
+            { label: 'ปฏิทินหลักทรัพย์', href: '/calendar', icon: CalendarDays },
+          ],
+        },
+      },
       { label: 'เครื่องคำนวณ Warrant', href: '/calculator', icon: Calculator },
-      { label: 'My Stocks', href: '/my-stocks', icon: LayoutDashboard },
       { label: 'Knowledge Base', href: '/knowledge', icon: BookOpen },
       { label: 'Report Card', href: '/report-card', icon: Award },
       { label: 'Survivor', href: '/survivor.html', icon: CandlestickChart, external: true },
@@ -93,13 +99,13 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
-const GROUPS = NAV_GROUPS.flatMap(g => g.items).flatMap(i => (i.group ? [i.group] : []));
+const GROUPS = NAV_GROUPS.flatMap(g => g.items).flatMap(i => (i.group ? [{ ...i.group, href: i.href }] : []));
 
 const underPath = (pathname: string, href: string) => pathname === href || pathname.startsWith(href + '/');
 
-// หน้านี้ (รวมหน้าลึก) อยู่ในกลุ่มไหนบ้าง
+// หน้านี้ (หน้าหลักของกลุ่ม เมนูย่อย รวมหน้าลึก) อยู่ในกลุ่มไหนบ้าง
 const groupsAt = (pathname: string): Record<string, boolean> =>
-  Object.fromEntries(GROUPS.filter(g => g.children.some(c => underPath(pathname, c.href))).map(g => [g.id, true]));
+  Object.fromEntries(GROUPS.filter(g => [g, ...g.children].some(c => underPath(pathname, c.href))).map(g => [g.id, true]));
 
 const storeKey = (id: string) => `sidebarGroup:${id}`;
 const noSubscribe = () => () => {};

@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     const formula = '(?:th_[a-z0-9_]+|lekkung|lekkung_daytrade|breakout|ppbp|any|multi)';
     return [
       { source: '/sector-rotation', destination: '/sector-flow', permanent: false },
+      // หน้ารายการหุ้นที่เก็บไว้ถูกตัดออก → ตัวกรอง "หุ้นที่เก็บไว้" ของ /scanner
+      { source: '/my-stocks', destination: '/scanner?filter=saved', permanent: false },
       // หน้าแยกของสูตร / กลยุทธ์ย้ายเข้าตารางใน /scanner และ /scan-desk (query เดิม เช่น ?adtv= ส่งต่อไปเอง) (ตรงกับ tableHref ใน lib/formulaTable.ts)
       { source: '/stage-analysis', destination: '/market-stage?tf=week', permanent: false },
       { source: '/sepa', destination: '/scanner?strategy=sepa&view=table', permanent: false },

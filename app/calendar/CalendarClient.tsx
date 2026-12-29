@@ -321,7 +321,7 @@ function MonthGrid({
 export default function CalendarClient({ prices, priceDate }: { prices: Record<string, number>; priceDate: string | null }) {
   const [viewMode, setViewMode] = useState<'week' | 'month'>('week');
   const [eventFilter, setEventFilter] = useState<EventFilter>('all');
-  const [myOnly, setMyOnly] = useState(false); // "☆ เฉพาะ My Stocks" toggle (off = every stock)
+  const [myOnly, setMyOnly] = useState(false); // "☆ เฉพาะหุ้นที่เก็บไว้" toggle (off = every stock)
   const [myStocks, setMyStocks] = useState<Set<string>>(new Set());
 
   const [fromDate, setFromDate] = useState(todayISO());
@@ -343,7 +343,7 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
   const [capState, setCapState] = useState<'loading' | 'ok' | 'missing'>('loading');
   const [haltedSet, setHaltedSet] = useState<Set<string>>(new Set());
 
-  // My Stocks is localStorage-only - hydrate client-side after mount.
+  // Saved stocks are localStorage-only - hydrate client-side after mount.
   useEffect(() => { setMyStocks(new Set(loadMyStockSymbols())); }, []);
 
   // Choosing "หุ้นใหม่เข้า" moves the start back 10 trading days (listings already started would otherwise be out of range);
@@ -527,7 +527,7 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
     });
   }, [allEvents, eventFilter, myOnly, myStocks]);
 
-  // My Stocks holding an XR/XW within 14 days - dilution/warrant events are
+  // A saved stock with an XR/XW within 14 days - dilution/warrant events are
   // rare but high-impact, worth a standing warning regardless of filters.
   const dilutionWarnings = useMemo(() => {
     return allEvents.filter(e =>
@@ -576,7 +576,7 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
         <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl bg-[#A855F7]/10 border border-[#A855F7]/30 text-[12.5px] text-[#A855F7]">
           <AlertTriangle size={16} className="flex-shrink-0 mt-0.5" />
           <span>
-            หุ้นที่คุณถือกำลังจะเพิ่มทุน/แจกวอร์แรนต์:{' '}
+            หุ้นที่เก็บไว้กำลังจะเพิ่มทุน/แจกวอร์แรนต์:{' '}
             {dilutionWarnings.map((e, i) => (
               <span key={e.key}>
                 {i > 0 && ', '}
@@ -588,12 +588,12 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
         </div>
       )}
 
-      {/* My Stocks Status Banner */}
+      {/* Saved stocks status banner */}
       {myOnly && (
         <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-3.5 text-[12px] text-white/80 space-y-1 shadow-sm">
           <p className="font-semibold text-blue-300 flex items-center gap-1.5">
             <span>📌</span>
-            <span>My Stocks ของคุณมีทั้งหมด {myStocks.size} หุ้น:</span>
+            <span>หุ้นที่เก็บไว้มีทั้งหมด {myStocks.size} หุ้น:</span>
             <span className="text-white font-bold">{Array.from(myStocks).join(', ') || 'ไม่มีหุ้น'}</span>
           </p>
           <p className="text-white/60 text-[11.5px] leading-relaxed">
@@ -622,7 +622,7 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
         ))}
       </div>
 
-      {/* Event TYPE row (default "all" so rare XR events are never hidden) + one My Stocks toggle at its end. */}
+      {/* Event TYPE row (default "all" so rare XR events are never hidden) + one saved-stocks toggle at its end. */}
       <div className="space-y-1.5">
         <div className="flex flex-wrap gap-1.5 items-center">
           <span className="text-[12px] text-white/40 w-14 flex-shrink-0">ประเภท</span>
@@ -644,7 +644,7 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
               myOnly ? 'bg-white/15 text-white border-white/25' : 'bg-transparent text-white/45 border-white/15 hover:text-white/70'
             }`}
           >
-            {myOnly ? '★' : '☆'} เฉพาะ My Stocks
+            {myOnly ? '★' : '☆'} เฉพาะหุ้นที่เก็บไว้
           </button>
         </div>
       </div>

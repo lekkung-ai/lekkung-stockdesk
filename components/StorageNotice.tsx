@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { UNSAVED_EVENT } from '@/lib/myStocks';
 
-/** บอกสั้นๆ เมื่อกดเก็บ My Stocks แล้วเบราว์เซอร์ไม่ยอมให้เก็บ (รายการยังอยู่จนกว่าจะปิดหน้า) */
+/** บอกสั้นๆ เมื่อกดเก็บหุ้นไว้แล้วเบราว์เซอร์ไม่ยอมให้เก็บ (รายการยังอยู่จนกว่าจะปิดหน้า) */
 export default function StorageNotice() {
   const [shown, setShown] = useState(0);
   useEffect(() => {

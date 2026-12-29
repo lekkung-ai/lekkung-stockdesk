@@ -22,7 +22,7 @@ export function AddMyStockButton({ ticker }: { ticker: string }) {
         const nowAdded = toggleMyStockSymbol(ticker);
         setAdded(nowAdded);
       }}
-      title={added ? 'อยู่ใน My Stocks แล้ว (แตะเพื่อเอาออก)' : 'เพิ่มเข้า My Stocks'}
+      title={added ? 'อยู่ในหุ้นที่เก็บไว้แล้ว (แตะเพื่อเอาออก)' : 'เพิ่มเข้าหุ้นที่เก็บไว้'}
       className={`p-1 rounded-md transition-all ${
         added
           ? 'text-amber-400 bg-amber-400/10 hover:bg-amber-400/20'

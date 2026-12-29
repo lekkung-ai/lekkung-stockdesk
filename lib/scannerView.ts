@@ -87,7 +87,7 @@ export const hasStates = (page: PageId, sel: string) => page === 'scanner' && (!
 export const isNewFor = (r: Pick<ScanStock, 'fresh'>, sel: string) => (sel === ANY || sel === MULTI ? r.fresh.length > 0 : r.fresh.includes(sel));
 
 type Params = { get(name: string): string | null };
-/** ชื่อของปุ่มที่เลือกใน URL: /scanner?strategy= · /scan-desk?filter= (?filter=saved = My Stocks ทั้ง 2 หน้า) */
+/** ชื่อของปุ่มที่เลือกใน URL: /scanner?strategy= · /scan-desk?filter= (?filter=saved = หุ้นที่เก็บไว้ ทั้ง 2 หน้า) */
 const SEL_PARAM: Record<PageId, string> = { scanner: 'strategy', desk: 'filter' };
 
 /** keys = ปุ่มของหน้านี้ · allKeys = กลยุทธ์และสูตรของทั้ง 2 หน้า (ใช้กับ ?need=) */

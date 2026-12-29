@@ -2,7 +2,7 @@
 
 // หน้าเดียวกันของ /scanner (Quant Scanner) และ /scan-desk (Lekkung Stock Scanner): แถวบน → แถวเลือก → รายชื่อซ้าย + รายละเอียดขวา · ตาราง · กราฟรวม · มือถือ = รายชื่อ → รายละเอียด
 // กติกากลยุทธ์อยู่ใน lib/strategyPage · สูตรและการรวมข้อมูลใน lib/scanPages · ตัวกรอง / เลข / URL ใน lib/scannerView · ข้อความและกลุ่มใน lib/scanList
-// "เก็บไว้ดู" = My Stocks เดิม (lib/myStocks)
+// "เก็บไว้ดู" = หุ้นที่เก็บไว้ (lib/myStocks)
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -251,11 +251,11 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
     ? <>{d(`วันนี้ไม่มีหุ้น “${STATE_LABEL[v.state]}”`)}<br /><button type="button" onClick={() => update({ ...v, state: 'all' })} className={`${BTN} mt-3`} data-testid="qs-empty-all">ดูทุกสถานะ {listOf(rows, { ...v, state: 'all' }, saved).length} ตัว</button></>
     // สแกนของตารางนี้ไม่เจอเลย ≠ โดนตัวกรองซ่อน
     : ft && Object.keys(ft.data.rows).length === 0 ? 'วันนี้ไม่มีหุ้นผ่าน'
-      : <>{v.mine ? 'ไม่มีหุ้นใน My Stocks ที่ตรงกับที่เลือก' : 'ไม่มีหุ้นตามที่เลือก'}<br />{reset}</>;
+      : <>{v.mine ? 'ไม่มีหุ้นที่เก็บไว้ที่ตรงกับที่เลือก' : 'ไม่มีหุ้นตามที่เลือก'}<br />{reset}</>;
 
   const actions = cur && (
     <>
-      <button type="button" aria-pressed={saved.has(cur.ticker)} onClick={() => toggleMyStockSymbol(cur.ticker)} data-testid="qs-save" title={saved.has(cur.ticker) ? 'อยู่ใน My Stocks แล้ว (กดเพื่อเอาออก)' : 'เพิ่มเข้า My Stocks'}
+      <button type="button" aria-pressed={saved.has(cur.ticker)} onClick={() => toggleMyStockSymbol(cur.ticker)} data-testid="qs-save" title={saved.has(cur.ticker) ? 'อยู่ในหุ้นที่เก็บไว้แล้ว (กดเพื่อเอาออก)' : 'เพิ่มเข้าหุ้นที่เก็บไว้'}
         className={saved.has(cur.ticker) ? 'min-h-11 whitespace-nowrap rounded-lg border border-[#8e90ff] bg-[#8e90ff]/15 px-3 text-body text-[#c9caff]' : `${BTN} max-xl:!px-2.5`}>{saved.has(cur.ticker) ? '★ เก็บแล้ว' : 'เก็บไว้ดู'}</button>
       <button type="button" onClick={() => step(-1)} className={`${BTN} max-xl:!px-2.5`} data-testid="qs-prev">ก่อนหน้า</button>
       <button type="button" onClick={() => step(1)} className={`${MAIN_BTN} max-xl:!px-2.5`} data-testid="qs-next">ตัวถัดไป</button>
@@ -308,7 +308,7 @@ export default function ScanPage({ data }: { data: ScanPageData }) {
       </div>
       <div className={row}><SubsectorSelect rows={rows} value={v.subsector} onChange={subsector => update({ ...v, subsector })} /></div>
       <div className={row}>
-        <button type="button" aria-pressed={v.mine} onClick={() => update({ ...v, mine: !v.mine })} className={chipBtn(v.mine)} data-testid="qs-mine">เฉพาะ My Stocks <span className="opacity-70">{listOf(rows, { ...v, mine: true }, saved).length}</span></button>
+        <button type="button" aria-pressed={v.mine} onClick={() => update({ ...v, mine: !v.mine })} className={chipBtn(v.mine)} data-testid="qs-mine">เฉพาะหุ้นที่เก็บไว้ <span className="opacity-70">{listOf(rows, { ...v, mine: true }, saved).length}</span></button>
         <button type="button" onClick={csv} className={BTN} title="ดาวน์โหลดรายชื่อที่แสดงเป็นไฟล์ CSV" data-testid="qs-csv">ดาวน์โหลด CSV</button>
         <button type="button" onClick={() => update(cleared)} className={BTN} data-testid="qs-reset">ล้างตัวกรอง</button>
       </div>
@@ -575,7 +575,7 @@ function Row({ r, on, sel, saved, live, second, onPick }: { r: ScanStock; on: bo
       className={`grid min-h-[54px] w-full grid-cols-[minmax(0,1fr)_auto] content-center gap-x-2.5 border-b border-white/[0.05] px-3.5 py-1 text-left transition-colors ${on ? 'bg-[#8e90ff]/15 shadow-[inset_3px_0_#8e90ff]' : 'hover:bg-white/[0.04]'}`}>
       <span className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap" data-name>
         <strong className="text-body font-semibold text-white">{r.ticker}</strong><StageBadge stage={r.stage} />{isNewFor(r, sel) && <New />}
-        {saved && <span className="text-label text-[#a9abff]" title="อยู่ใน My Stocks" aria-label="เก็บไว้แล้ว">★</span>}
+        {saved && <span className="text-label text-[#a9abff]" title="อยู่ในหุ้นที่เก็บไว้" aria-label="เก็บไว้แล้ว">★</span>}
       </span>
       <span className={`text-right text-body ${priceCls(live)}`} title={live.title}>{fmt(live.price)}</span>
       <span className="min-w-0 truncate text-label text-meta" data-testid="qs-nearest">{second}</span>
@@ -600,7 +600,7 @@ function Wall({ list, sel, saved, live, onOpen, second, sortProps }: Pick<ListPr
   return (
     <div className="space-y-2.5" data-testid="qs-wall">
       <div data-pop-root="sort">
-        <p className="flex flex-wrap items-center gap-x-3 py-1 text-label text-meta"><SortButton {...sortProps} />{list.length} ตัว · กราฟ 3 เดือนพร้อม EMA50 (สีเหลือง) · ตัวที่เขียนว่ากราฟย่อมีราคาราว 30 วัน · กดการ์ดเพื่อดูรายละเอียด · กรอบม่วง = อยู่ใน My Stocks</p>
+        <p className="flex flex-wrap items-center gap-x-3 py-1 text-label text-meta"><SortButton {...sortProps} />{list.length} ตัว · กราฟ 3 เดือนพร้อม EMA50 (สีเหลือง) · ตัวที่เขียนว่ากราฟย่อมีราคาราว 30 วัน · กดการ์ดเพื่อดูรายละเอียด · กรอบม่วง = อยู่ในหุ้นที่เก็บไว้</p>
         <SortPanel {...sortProps} />
       </div>
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(250px,100%),1fr))] gap-3">

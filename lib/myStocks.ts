@@ -1,6 +1,5 @@
-// Shared localStorage-backed "My Stocks" ticker list - used by the My
-// Stocks page itself and anywhere else that needs to know which tickers the
-// user holds (e.g. the calendar's "stocks you hold" filter/warning banner).
+// Shared localStorage-backed list of saved tickers ("หุ้นที่เก็บไว้") - the star /
+// "เก็บไว้ดู" buttons and the saved-only filters (scan pages, calendar).
 import { readStore, writeStore } from './safeStorage';
 
 const STORAGE_KEY = 'mystocks:symbols';
@@ -21,7 +20,7 @@ export function loadMyStockSymbols(): string[] {
 
 export function saveMyStockSymbols(symbols: string[]): void {
   if (typeof window === 'undefined') return;
-  // ไม่เปลี่ยน = ไม่ต้องเขียน (หน้า My Stocks บันทึกซ้ำตอนเปิด จะได้ไม่ขึ้นคำเตือนทั้งที่ผู้ใช้ยังไม่ได้ทำอะไร)
+  // ไม่เปลี่ยน = ไม่ต้องเขียน (จะได้ไม่ขึ้นคำเตือนทั้งที่ผู้ใช้ยังไม่ได้ทำอะไร)
   if (JSON.stringify(symbols) === JSON.stringify(loadMyStockSymbols())) return;
   if (!writeStore(STORAGE_KEY, JSON.stringify(symbols))) window.dispatchEvent(new Event(UNSAVED_EVENT));
   window.dispatchEvent(new Event('mystocks-updated'));
