@@ -26,11 +26,13 @@ export interface ShapeConfig {
   seed: number;
   startPrice: number;
   segments: Segment[];
+  warmup?: number; // แท่งแรกๆ ที่ใช้คำนวณเส้นค่าเฉลี่ยเท่านั้น ไม่วาด (atBar / zone นับจากแท่งแรกของชุดข้อมูลเสมอ)
 }
 
 export interface MarkerConfig {
   atBar: number; // absolute bar index (0-based) in the generated series
   label: string;
+  note?: string; // คำอธิบายใต้กราฟ
   color: string;
   position: 'aboveBar' | 'belowBar';
 }
@@ -130,4 +132,15 @@ export function calcEMA(bars: OhlcvBar[], period: number): { time: string; value
     result.push({ time: bars[i].time, value: round2(ema) });
   }
   return result;
+}
+
+/** ค่าเฉลี่ยธรรมดา */
+export function calcSMA(bars: OhlcvBar[], period: number): { time: string; value: number }[] {
+  const out: { time: string; value: number }[] = [];
+  let sum = 0;
+  bars.forEach((b, i) => {
+    sum += b.close - (i >= period ? bars[i - period].close : 0);
+    if (i >= period - 1) out.push({ time: b.time, value: round2(sum / period) });
+  });
+  return out;
 }
