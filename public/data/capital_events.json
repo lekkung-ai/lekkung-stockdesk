@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-29T09:02:23+07:00",
+ "generated_at": "2026-12-29T11:01:55+07:00",
  "as_of": "2026-12-29",
  "schema_version": 1,
  "sources": {
   "set_news": {
    "headlines": 28,
-   "fetched_now": 3,
+   "fetched_now": 0,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 7
+  "requests": 4
  },
  "counts": {
   "listing": 12,
@@ -20,9 +20,7 @@
   "XR": 3,
   "XW": 1
  },
- "warnings": [
-  "SOLAR 108642501: dropped - PP allottees do not add up to the new shares"
- ],
+ "warnings": [],
  "events": [
   {
    "id": "LIST:BTS:2026-12-03:108362101",
