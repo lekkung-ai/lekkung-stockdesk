@@ -15,7 +15,6 @@ export const BUDGET = {
   // หน้าที่เคยพา combined.json ทั้งไฟล์ (2026-12-24): เพดาน ~8% เหนือค่าจริง
   '/market-stage': { kb: 1430, gz: 365 },
   '/top-movers': { kb: 830, gz: 245 },
-  '/funds': { kb: 760, gz: 220 },
   '/set-index/[index]': { kb: 760, gz: 220 },
   '/sector/[slug]': { kb: 800, gz: 230 },
   '/calculator': { kb: 690, gz: 212 },

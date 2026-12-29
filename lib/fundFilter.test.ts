@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  FUND_TICKERS, parseAssetType, matchesAssetType, countByAssetType, compareValuesNullLast, rankTopRS,
+  FUND_TICKERS, parseAssetType, matchesAssetType, countByAssetType, rankTopRS,
   type CombinedFundFields,
 } from './fundFilter';
 
@@ -37,20 +37,6 @@ describe('matchesAssetType / countByAssetType', () => {
   it('stock + fund = all', () => {
     const c = countByAssetType(['PTT', 'WHART', 'AOT', 'CPNREIT', 'KBANK'], funds);
     expect(c).toEqual({ stock: 3, fund: 2, all: 5 });
-  });
-});
-
-describe('compareValuesNullLast', () => {
-  const sortBy = (vals: unknown[], dir: 'asc' | 'desc') => [...vals].sort((a, b) => compareValuesNullLast(a, b, dir));
-  it('puts null / undefined / NaN last in both directions', () => {
-    expect(sortBy([3, null, 1, NaN, 2, undefined], 'asc').slice(0, 3)).toEqual([1, 2, 3]);
-    expect(sortBy([3, null, 1, NaN, 2, undefined], 'desc').slice(0, 3)).toEqual([3, 2, 1]);
-    expect(sortBy([null, 5], 'asc')).toEqual([5, null]);
-    expect(sortBy([null, 5], 'desc')).toEqual([5, null]);
-  });
-  it('compares strings', () => {
-    expect(sortBy(['B', 'A', null], 'asc')).toEqual(['A', 'B', null]);
-    expect(sortBy(['B', 'A', null], 'desc')).toEqual(['B', 'A', null]);
   });
 });
 

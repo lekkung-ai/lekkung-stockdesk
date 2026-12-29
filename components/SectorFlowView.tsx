@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo } from 'react';
-import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { sectorToSlug, isFundSubsector, displayGroup } from '@/lib/sectorData';
+import RowLink from '@/components/RowLink';
 import ThinGroupBadge from '@/components/ThinGroupBadge';
 import { heatColor, heatTextColor } from '@/lib/heatColor';
 import { formatPct } from '@/lib/sectorChange';
@@ -50,9 +50,9 @@ export default function SectorFlowView({ subsectors, sectors, marketBenchmark = 
   const sortKey = parseSortKey(sp.get('sort'));
   const sortDir = parseSortDir(sp.get('dir'));
   // Row links carry from=flow + back=<this page's query> (+ sub=<subsector>) so /sector/[slug] can link back here
-  // Fund / REIT subsector row → /funds (it is not part of the Property sector page)
+  // Fund / REIT subsector row: no page of its own → null = plain text
   const rowHref = (sector: string, subsector?: string | null) =>
-    isFundSubsector(subsector) ? '/funds' : sectorLinkFromFlow(sectorToSlug(sector), subsector, sp.toString());
+    isFundSubsector(subsector) ? null : sectorLinkFromFlow(sectorToSlug(sector), subsector, sp.toString());
 
   const setParams = (upd: Record<string, string | null>) => {
     const p = new URLSearchParams(sp.toString());
@@ -120,10 +120,10 @@ export default function SectorFlowView({ subsectors, sectors, marketBenchmark = 
             const refPct = (1 / BAR_MAX) * 100;
             return (
               <div key={`${r.sector}/${r.subsector}`} className={`grid grid-cols-2 ${FLOW_COLS} gap-x-3 gap-y-1 items-center px-2 py-1.5 rounded-lg hover:bg-white/[0.03]${isThinGroup(r.n) ? ' opacity-50' : ''}`}>
-                <Link href={rowHref(r.sector, r.subsector)} className="min-w-0 col-span-2 md:col-span-1">
+                <RowLink href={rowHref(r.sector, r.subsector)} className="min-w-0 col-span-2 md:col-span-1">
                   <p className={`${TS.tableCell} font-bold text-white line-clamp-2 break-words`} title={r.subsector ?? undefined}>{r.subsector}<ThinGroupBadge n={r.n} /></p>
                   <p className={`${TS.caption} text-white/35 truncate`}>{displayGroup(r.sector, r.subsector)}</p>
-                </Link>
+                </RowLink>
                 <div className="relative h-4 bg-white/[0.04] rounded col-span-2 md:col-span-1">
                   <div className="absolute inset-y-0 left-0 rounded" style={{ width: `${pctBar}%`, background: f != null && f >= 1.3 ? '#3B82F6' : f != null && f <= 0.7 ? '#4B5060' : '#6B7280' }} />
                   <div className="absolute inset-y-[-2px] w-px bg-white/70" style={{ left: `${refPct}%` }} />
@@ -182,11 +182,11 @@ export default function SectorFlowView({ subsectors, sectors, marketBenchmark = 
               {strengthList.map(r => (
                 <tr
                   key={`${r.sector}/${r.subsector ?? ''}`}
-                  onClick={() => router.push(rowHref(r.sector, r.subsector))}
-                  className={`border-b border-white/[0.04] hover:bg-white/[0.04] cursor-pointer${isThinGroup(r.n) ? ' opacity-50' : ''}`}
+                  onClick={() => { const to = rowHref(r.sector, r.subsector); if (to) router.push(to); }}
+                  className={`border-b border-white/[0.04] hover:bg-white/[0.04]${isFundSubsector(r.subsector) ? '' : ' cursor-pointer'}${isThinGroup(r.n) ? ' opacity-50' : ''}`}
                 >
                   <td className="px-3 py-2">
-                    <Link href={rowHref(r.sector, r.subsector)} onClick={e => e.stopPropagation()} className="font-bold text-white hover:underline">{rowName(r)}</Link>
+                    <RowLink href={rowHref(r.sector, r.subsector)} onClick={e => e.stopPropagation()} className="font-bold text-white hover:underline">{rowName(r)}</RowLink>
                     <ThinGroupBadge n={r.n} />
                     {r.subsector && <span className={`ml-2 ${TS.caption} text-white/35`}>{displayGroup(r.sector, r.subsector)}</span>}
                   </td>

@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
     // ?strategy=sepa|kell|rs7 และ ?filter=saved ยังเป็นของ /scanner
     const formula = '(?:th_[a-z0-9_]+|lekkung|lekkung_daytrade|breakout|ppbp|any|multi)';
     return [
+      // หน้ากองทุน & REIT ถูกตัดออก (2026-12-29)
+      { source: '/funds', destination: '/sector', permanent: false },
       { source: '/sector-rotation', destination: '/sector-flow', permanent: false },
       // หน้ารายการหุ้นที่เก็บไว้ถูกตัดออก → ตัวกรอง "หุ้นที่เก็บไว้" ของ /scanner
       { source: '/my-stocks', destination: '/scanner?filter=saved', permanent: false },

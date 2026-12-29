@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { stockSectorEntries, slugToSector, sectorToSlug } from '@/lib/sectorData';
-import FundsLink from '@/components/FundsLink';
 import { scanData } from '@/lib/scanData';
 import { sanitizeFlowQuery } from '@/lib/sectorFlow';
 import { compareNullLast } from '@/lib/sepaTier';
@@ -63,7 +62,7 @@ export default async function SectorDetailPage({
   const sectorName = slugToSector(slug);
   if (!sectorName) notFound();
 
-  // Stocks only: funds / REITs (sectorData.isFundTicker) are not part of the sector — linked to /funds instead
+  // Stocks only: funds / REITs (sectorData.isFundTicker) are not part of the sector
   const subsectors = stockSectorEntries.filter(e => e.sector === sectorName && e.market === market);
   if (subsectors.length === 0) notFound();
 
@@ -133,7 +132,6 @@ export default async function SectorDetailPage({
           <h1 className="text-[20px] font-bold text-white">{sectorName}</h1>
           <p className="text-[12px] text-white/35 mt-0.5">{totalCount} หุ้น · {subsectors.length} subsectors</p>
           <SectorTodayChange tickers={subsectors.flatMap(e => e.tickers)} />
-          <FundsLink sector={sectorName} market={market} />
         </div>
       </div>
 

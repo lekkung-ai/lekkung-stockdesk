@@ -2,7 +2,7 @@
 
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { getSectorsGrouped, sectorToSlug, listedFundTickers, FUND_GROUP_LABEL, FUND_GROUP_SHORT_LABEL } from '@/lib/sectorData';
+import { getSectorsGrouped, sectorToSlug, FUND_GROUP_LABEL } from '@/lib/sectorData';
 import WarrantTable from '@/components/WarrantTable';
 import DataUpdatedBadge from '@/components/DataUpdatedBadge';
 import MarketHeatmap, { HeatmapLegend, type HeatGroup } from '@/components/MarketHeatmap';
@@ -171,27 +171,13 @@ export default function SectorClient({ rank, generatedAt, leaderCriteria }: { ra
         15,
         href,
       );
-    const groups: HeatGroup[] = sectors.map(({ sector, subsectors }) => ({
+    // sectors = หุ้นเท่านั้น (ไม่มีกองทุน / REIT)
+    return sectors.map(({ sector, subsectors }) => ({
       key: sector,
       label: sector,
       href: `/sector/${sectorToSlug(sector)}?market=${market}`,
       stocks: heatStocks(subsectors.flatMap(s => s.tickers), `/sector/${sectorToSlug(sector)}?market=${market}`),
     }));
-    // Funds / REITs: own group, never under Property (sectors above are stocks only) · count = /funds header
-    if (!isWarrantTab) {
-      const listed = listedFundTickers(quotes, market);
-      const funds = heatStocks(listed, '/funds');
-      if (funds.length > 0) {
-        groups.push({
-          key: 'funds',
-          label: `${FUND_GROUP_LABEL} (${listed.length})`,
-          shortLabel: `${FUND_GROUP_SHORT_LABEL} (${listed.length})`,
-          href: '/funds',
-          stocks: funds,
-        });
-      }
-    }
-    return groups;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [market, quotes]);
 

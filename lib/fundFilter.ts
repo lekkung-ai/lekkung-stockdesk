@@ -40,16 +40,6 @@ export function countByAssetType(
   return { stock: tickers.length - fund, fund, all: tickers.length };
 }
 
-// ── เรียงลำดับ: ค่าว่าง (null / undefined / NaN) อยู่ท้ายเสมอทั้ง asc และ desc ───────
-// ตัวเลขใช้ compareNullLast (sepaTier) · string เทียบด้วย localeCompare
-export function compareValuesNullLast(a: unknown, b: unknown, dir: 'asc' | 'desc'): number {
-  if (typeof a === 'string' && typeof b === 'string') {
-    const cmp = a.localeCompare(b);
-    return dir === 'asc' ? cmp : -cmp;
-  }
-  return compareNullLast(a, b, dir);
-}
-
 // ── Top RS Leaders (หน้าแรก) ────────────────────────────────────────────────
 // rs_score มาก→น้อย · เท่ากันใช้ RS_Raw มาก→น้อย (เดิมเท่ากันแล้วออกตามตัวอักษรจาก combined.json)
 // · กองทุนและแถวที่ไม่มี rs_score ไม่ติดอันดับ

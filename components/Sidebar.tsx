@@ -7,7 +7,7 @@ import {
   Globe, Map, ScanLine, ListFilter, BarChart2,
   Layers, Newspaper, Activity, Fuel,
   X, FileText, Package, CalendarDays, Calculator, BookOpen, Award, FileBarChart, Settings, RotateCw,
-  Scale, Coins, CircleDollarSign, ListOrdered, Building2, CandlestickChart,
+  Scale, Coins, CircleDollarSign, ListOrdered, CandlestickChart,
   ClipboardList, Trophy, Crosshair, ChevronDown,
 } from 'lucide-react';
 import type { NavCounts } from '@/lib/navCounts';
@@ -48,7 +48,6 @@ const NAV_GROUPS: NavGroup[] = [
         },
       },
       { label: 'SET50 / SET100', href: '/set-index/set100', icon: ListOrdered, activePrefix: '/set-index/' },
-      { label: 'กองทุน & REIT', href: '/funds', icon: Building2, count: 'funds' },
       { label: 'Macro & Commodities', href: '/macro', icon: Fuel },
       {
         label: 'Top Movers', href: '/top-movers', icon: Activity, exact: true,

@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { sectorToSlug, isFundSubsector, displayGroup } from '@/lib/sectorData';
+import RowLink from '@/components/RowLink';
 import ThinGroupBadge from '@/components/ThinGroupBadge';
 import { heatColor, heatTextColor } from '@/lib/heatColor';
 import { formatPct } from '@/lib/sectorChange';
@@ -72,9 +72,9 @@ export default function SectorFlowNewView({ subsectors, sectors, marketBenchmark
   const sortKey = parseSortKey(sp.get('sort'));
   const sortDir = parseSortDir(sp.get('dir'));
   // Same row links as the classic view: from=flow + back=<this page's query incl. layout> (+ sub=<subsector>)
-  // Fund / REIT subsector row → /funds (it is not part of the Property sector page)
+  // Fund / REIT subsector row: no page of its own → null = plain text
   const rowHref = (sector: string, subsector?: string | null) =>
-    isFundSubsector(subsector) ? '/funds' : sectorLinkFromFlow(sectorToSlug(sector), subsector, sp.toString());
+    isFundSubsector(subsector) ? null : sectorLinkFromFlow(sectorToSlug(sector), subsector, sp.toString());
 
   const setParams = (upd: Record<string, string | null>) => {
     const p = new URLSearchParams(sp.toString());
@@ -199,10 +199,10 @@ export default function SectorFlowNewView({ subsectors, sectors, marketBenchmark
                 className={`grid grid-cols-2 md:grid-cols-[minmax(210px,1.1fr)_2fr_130px_84px_90px] gap-x-3 gap-y-1 items-center px-2 py-1.5 rounded-lg hover:bg-white/[0.03]${isThinGroup(r.n) ? ' opacity-50' : ''}`}
                 data-testid="net-row"
               >
-                <Link href={rowHref(r.sector, r.subsector)} className="min-w-0 col-span-2 md:col-span-1">
+                <RowLink href={rowHref(r.sector, r.subsector)} className="min-w-0 col-span-2 md:col-span-1">
                   <p className="text-[15px] font-bold text-white line-clamp-2 break-words">{r.subsector}<ThinGroupBadge n={r.n} /></p>
                   <p className="text-[12px] text-white/35 truncate">{displayGroup(r.sector, r.subsector)}</p>
-                </Link>
+                </RowLink>
                 <div className="relative h-5 bg-white/[0.04] rounded col-span-2 md:col-span-1" aria-hidden>
                   <div className="absolute inset-y-[-2px] left-1/2 w-px bg-white/60" />
                   {net != null && net !== 0 && (
@@ -279,7 +279,7 @@ export default function SectorFlowNewView({ subsectors, sectors, marketBenchmark
                   <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
                     {boxes[k].map(r => (
                       <li key={`${r.sector}/${r.subsector ?? ''}`} className={`text-[15px]${isThinGroup(r.n) ? ' opacity-50' : ''}`}>
-                        <Link href={rowHref(r.sector, r.subsector)} className="font-bold text-white hover:underline">{rowName(r)}</Link>
+                        <RowLink href={rowHref(r.sector, r.subsector)} className="font-bold text-white hover:underline">{rowName(r)}</RowLink>
                         <ThinGroupBadge n={r.n} />
                         <span className="ml-1.5 text-[12px] font-mono" style={{ color: heatTextColor(r.excess_1m) ?? 'rgba(255,255,255,0.35)' }}>
                           {r.excess_1m == null ? '—' : formatPct(r.excess_1m)}
@@ -308,11 +308,11 @@ export default function SectorFlowNewView({ subsectors, sectors, marketBenchmark
                 {strengthList.map(r => (
                   <tr
                     key={`${r.sector}/${r.subsector ?? ''}`}
-                    onClick={() => router.push(rowHref(r.sector, r.subsector))}
-                    className={`border-b border-white/[0.04] hover:bg-white/[0.04] cursor-pointer${isThinGroup(r.n) ? ' opacity-50' : ''}`}
+                    onClick={() => { const to = rowHref(r.sector, r.subsector); if (to) router.push(to); }}
+                    className={`border-b border-white/[0.04] hover:bg-white/[0.04]${isFundSubsector(r.subsector) ? '' : ' cursor-pointer'}${isThinGroup(r.n) ? ' opacity-50' : ''}`}
                   >
                     <td className="px-3 py-2">
-                      <Link href={rowHref(r.sector, r.subsector)} onClick={e => e.stopPropagation()} className="font-bold text-white hover:underline">{rowName(r)}</Link>
+                      <RowLink href={rowHref(r.sector, r.subsector)} onClick={e => e.stopPropagation()} className="font-bold text-white hover:underline">{rowName(r)}</RowLink>
                       <ThinGroupBadge n={r.n} />
                       {r.subsector && <span className="ml-2 text-[12px] text-white/35">{displayGroup(r.sector, r.subsector)}</span>}
                     </td>

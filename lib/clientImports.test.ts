@@ -66,7 +66,6 @@ describe('ไฟล์ข้อมูลใน browser', () => {
   it('หน้าที่ตัดข้อมูลแล้วไม่พาไฟล์เดิมกลับเข้า browser', () => {
     for (const [file, banned] of [
       ['app/top-movers/TopMoversClient.tsx', ['market_stage', 'weinstein']],
-      ['app/funds/FundsClient.tsx', ['market_stage', 'weinstein']],
       ['components/IndexConstituents.tsx', ['market_stage']],
       ['app/market-stage/MarketStageClient.tsx', []],
       ['components/SectorViewToggle.tsx', ['stage_all', 'rs_ranking']],

@@ -21,9 +21,9 @@ vi.mock('next/link', () => ({
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-// ลิงก์ของเมนูก่อนจัดใหม่ (ตัด /my-stocks ออก)
+// ลิงก์ของเมนูก่อนจัดใหม่ (ตัด /my-stocks และหน้ากองทุนออก)
 const HREFS = [
-  '/', '/daily-report', '/breadth', '/sector', '/sector-flow', '/set-index/set100', '/funds', '/macro',
+  '/', '/daily-report', '/breadth', '/sector', '/sector-flow', '/set-index/set100', '/macro',
   '/top-movers', '/top-movers/biglot', '/top-movers/r59', '/top-movers/r246', '/nvdr', '/news', '/earnings',
   '/calendar', '/calculator', '/knowledge', '/report-card', '/survivor.html',
   '/scanner', '/scan-desk', '/rs-leaders', '/luk', '/market-stage',
@@ -35,7 +35,7 @@ let root: Root;
 const onClose = vi.fn();
 const show = (path: string) => {
   nav.path = path;
-  act(() => root.render(<Sidebar open desktopOpen onClose={onClose} counts={{ funds: 1, uptrend: 2 }} />));
+  act(() => root.render(<Sidebar open desktopOpen onClose={onClose} counts={{ uptrend: 2 }} />));
 };
 const arrow = (name: string) =>
   box.querySelector<HTMLButtonElement>(`button[aria-label$="เมนูย่อย ${name}"]`)!;
@@ -124,6 +124,17 @@ describe('Sidebar', () => {
     expect(await nextConfig.redirects!()).toContainEqual(
       { source: '/my-stocks', destination: '/scanner?filter=saved', permanent: false },
     );
+  });
+
+  it('หน้ากองทุนเดิมส่งต่อไป /sector (ชั่วคราว) และไม่มีลิงก์เหลือในโค้ด', async () => {
+    expect(await nextConfig.redirects!()).toContainEqual({ source: '/funds', destination: '/sector', permanent: false });
+    const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => {
+      const p = path.join(d, e.name);
+      return e.isDirectory() ? walk(p) : /\.tsx?$/.test(e.name) ? [p] : [];
+    });
+    const left = ['app', 'components', 'lib', 'context'].flatMap(walk)
+      .filter(f => !f.endsWith('Sidebar.test.tsx') && /\/funds\b/.test(fs.readFileSync(f, 'utf-8')));
+    expect(left).toEqual([]);
   });
 
   it('ไม่มีชื่อหน้าเดิมเหลือในโค้ดที่ขึ้นเว็บ', () => {

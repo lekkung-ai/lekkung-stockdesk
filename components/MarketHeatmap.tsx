@@ -27,13 +27,9 @@ export interface HeatStock {
 export interface HeatGroup {
   key: string;
   label: string;
-  shortLabel?: string; // used when the group box is too narrow for label (e.g. "กองทุน/REIT (55)")
   href?: string;
   stocks: HeatStock[];
 }
-
-// Rough header width needed: ~7px per character + room for the % on the right
-const fitsLabel = (label: string, w: number) => label.length * 7 + 64 <= w;
 
 const HEADER_H = 18;
 const GROUP_GAP = 3; // between sector/subsector groups
@@ -98,7 +94,7 @@ export default function MarketHeatmap({ groups, height = 600, large = false }: {
         stocks.map(s => ({ item: s, value: s.mcap })),
         0, hh, r.w, Math.max(0, r.h - hh),
       );
-      const label = g.shortLabel && !fitsLabel(g.label, r.w) ? g.shortLabel : g.label;
+      const label = g.label;
       return { rect: r, group: g, chg, showHeader, inner, label };
     });
   }, [groups, width, height]);
