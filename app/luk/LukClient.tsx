@@ -1,306 +1,272 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+// /luk — เฝ้าหุ้นผู้นำตอนย่อ (กลยุทธ์ Martin Luk): ตลาดเอื้อไหม → หุ้นตัวไหนเข้าเกณฑ์ → ถ้าจะเข้าใช้ไม้เท่าไร
+// หน้าเฝ้าหุ้น ไม่ใช่สัญญาณซื้อ · สูตรและข้อความทั้งหมดอยู่ใน lib/luk.ts
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import FullWidthPage from '@/components/FullWidthPage';
-import RegimeLabel from '@/components/reportCard/RegimeLabel';
-import { formatShortThaiDate } from '@/lib/utils';
 import {
-  MODE_INFO, MODE_ORDER, REGIME_NOTE, TAB_LABEL, TAB_ORDER, THEME_ADVICE, WEAK_HEADER,
-  fmtPct, fmtPrice, fmtRank, fmtSize, funnelSteps, gaugeRows, nextStep, regimeSentence, setupLabel, sizingNotes,
-  sortByScore, stopText, tabCandidates, tabCounts, themeBySymbol, themeSentence,
-  type GaugeRow, type LukCandidate, type LukData, type LukMode, type LukTab, type LukWeak,
+  MARKET_TEXT, NONE, STOP_STREAK, bucketStocks, defaultPick, fmtSigned, funnelText, groupRows, leadingClusters, leadingSentence,
+  midHeading, setSentence, verdict,
+  type LukData, type LukEarnings, type LukFlow, type LukMarket, type LukSignal, type LukStock, type LukStrategy, type LukStrategyConfig,
 } from '@/lib/luk';
+import { regimeTh } from '@/lib/rcNames';
+import { formatShortThaiDate } from '@/lib/utils';
+import PlanSection from './PlanSection';
+import RulesSection, { type FirstTest } from './RulesSection';
+import { BAD, CARD, FOCUS, GOOD, H2, LINK, MUTED, SOFT, WARN, signColor, stockHref, thaiDate } from './ui';
 
-const CARD = 'bg-[#13161e] border border-white/[0.07] rounded-xl';
+interface Props { data: LukData | null; earnings: Record<string, LukEarnings>; knowledge: string; firstTest: FirstTest | null }
 
-const MODE_STYLE: Record<LukMode, { name: string; on: string }> = {
-  LONG: { name: 'text-[#86efac]', on: 'bg-[#14352a] border-[#166534] text-[#bbf7d0]' },
-  MIXED: { name: 'text-[#fcd34d]', on: 'bg-[#2a2410] border-[#713f12] text-[#fde68a]' },
-  DEFENSIVE: { name: 'text-[#fdba74]', on: 'bg-[#33200d] border-[#7c3a0e] text-[#fed7aa]' },
-  SHORT: { name: 'text-[#fca5a5]', on: 'bg-[#3b1418] border-[#7f1d1d] text-[#fecaca]' },
-};
-
-const SETUP_CHIP: Record<string, string> = {
-  LONG_PULLBACK: 'bg-[#1e293b] text-[#93c5fd] border-[#1e3a8a]',
-  EPISODIC_PIVOT: 'bg-[#2e1065] text-[#c4b5fd] border-[#4c1d95]',
-  SHORT_WEAK_BOUNCE: 'bg-[#3b1418] text-[#fca5a5] border-[#7f1d1d]',
-  PARABOLIC_SHORT: 'bg-[#3b1418] text-[#fca5a5] border-[#7f1d1d]',
-};
-
-const thaiDate = (iso: string | null | undefined): string => (iso ? `${formatShortThaiDate(iso)} ${Number(iso.slice(0, 4)) + 543}` : '-');
-
-export default function LukClient({ data }: { data: LukData | null }) {
+export default function LukClient({ data, earnings, knowledge, firstTest }: Props) {
+  const s = data?.strategy ?? null;
+  const asOf = s?.asOf ?? data?.asOf ?? null;
   return (
-    <FullWidthPage className="space-y-4">
-      <div>
-        <div className="text-[13px] text-white/50">SCANNER › Martin Luk</div>
-        <h1 className="mt-1 text-[22px] font-extrabold text-white">Martin Luk · Momentum Watchlist</h1>
-        <p className="mt-1 text-[13px] text-white/60">
-          หุ้นผู้นำที่ย่อเข้าเส้น / Gap แรงวันนี้ → ลิสต์สำหรับพรุ่งนี้
-          {data?.asOf && <span className="ml-2 text-white/80 font-semibold" data-testid="luk-asof">ข้อมูลสแกน {thaiDate(data.asOf)}</span>}
-        </p>
-      </div>
-      {!data && <Empty text="ยังไม่มีข้อมูล Martin Luk · จะมาในรอบสแกนถัดไป" />}
-      {data && !data.regime && (
-        <>
-          <Empty text="คำนวณสภาพตลาดไม่สำเร็จในรอบสแกนล่าสุด · รอรอบสแกนถัดไป" />
-          <Warnings warnings={data.warnings} />
-        </>
+    <FullWidthPage className="space-y-8 text-[15px] leading-relaxed text-[#e8eaed]">
+      <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <div>
+          <div className={`text-[13px] ${MUTED}`}>กลยุทธ์ › Martin Luk</div>
+          <h1 className="mt-1 text-[26px] md:text-[32px] font-bold leading-snug text-white">เฝ้าหุ้นผู้นำตอนย่อ</h1>
+          {asOf && <div className={SOFT} data-testid="luk-asof">ข้อมูลสิ้นวัน {thaiDate(asOf)} สำหรับเฝ้าวันทำการถัดไป</div>}
+          <nav className="flex flex-wrap gap-x-5" aria-label="หน้าที่เกี่ยวข้อง">
+            <Link href={knowledge} className={`inline-flex min-h-[44px] items-center ${LINK} ${FOCUS}`}>อ่านวิธีใน Knowledge</Link>
+            <Link href="/report-card/luk" className={`inline-flex min-h-[44px] items-center ${LINK} ${FOCUS}`}>ผลย้อนหลังใน Report Card</Link>
+          </nav>
+        </div>
+        <div className="rounded-lg bg-[#33260c] px-4 py-2.5 font-medium text-[#fbd68a]" data-testid="luk-badge">
+          ใช้เฝ้าหุ้น ไม่ใช่สัญญาณซื้อ: ทดสอบกับหุ้นไทยแล้วไม่ผ่าน
+        </div>
+      </header>
+
+      {data && s
+        ? <Content data={data} s={s} earnings={earnings} firstTest={firstTest} />
+        : <div className={`${CARD} p-8 text-center text-[17px]`} data-testid="luk-empty">รอข้อมูลรอบสแกนถัดไป</div>}
+
+      {!!data?.warnings.length && (
+        <div className={`text-[13px] ${MUTED}`} data-testid="luk-warnings">
+          {data.warnings.map((w, i) => <div key={i}>⚠ {w}</div>)}
+        </div>
       )}
-      {data && data.regime && <Content data={data} />}
     </FullWidthPage>
   );
 }
 
-function Empty({ text }: { text: string }) {
-  return <div className={`${CARD} p-8 text-center text-[15px] text-white/70`} data-testid="luk-empty">{text}</div>;
-}
-
-function Warnings({ warnings }: { warnings: string[] }) {
-  if (!warnings.length) return null;
-  return (
-    <div className="text-[12px] text-white/40 space-y-0.5" data-testid="luk-warnings">
-      {warnings.map((w, i) => <div key={i}>⚠ {w}</div>)}
-    </div>
-  );
-}
-
-function Content({ data }: { data: LukData }) {
-  const [tab, setTab] = useState<LukTab>('buy');
-  const counts = useMemo(() => tabCounts(data), [data]);
-  const rows = useMemo(() => tabCandidates(data.candidates, tab), [data.candidates, tab]);
-  const weak = useMemo(() => sortByScore(data.weak), [data.weak]);
-  const themes = useMemo(() => themeBySymbol(data.themeAlerts), [data.themeAlerts]);
-  const buyTab = tab !== 'weak';
-
+function Content({ data, s, earnings, firstTest }: { data: LukData; s: LukStrategy; earnings: Props['earnings']; firstTest: FirstTest | null }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const symbol = picked ?? defaultPick(s.stocks, s.config);
+  const stock = s.stocks.find(x => x.symbol === symbol) ?? null;
   return (
     <>
-      {data.reminder && (
-        <div className="rounded-[10px] border border-[#5b3d0a] border-l-4 border-l-[#f59e0b] bg-[#1c1508] px-3.5 py-2.5 text-[14px] text-[#fde68a]" data-testid="luk-reminder">
-          ⏱ {data.reminder}
-        </div>
-      )}
-      <RegimeCard data={data} />
-      {data.funnel && <Funnel data={data} />}
-
-      <div className="flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="หมวด setup" data-testid="luk-tabs">
-        {TAB_ORDER.map(k => (
-          <button
-            key={k}
-            type="button"
-            role="tab"
-            aria-selected={tab === k}
-            data-tab={k}
-            onClick={() => setTab(k)}
-            className={`shrink-0 px-3.5 py-1.5 rounded-lg text-[14px] cursor-pointer transition-colors ${
-              tab === k ? 'bg-[#2a2f3d] text-white font-semibold' : 'bg-[#1a1e29] text-white/60 hover:bg-white/10'
-            }`}
-          >
-            {TAB_LABEL[k]} ({counts[k]})
-          </button>
-        ))}
-      </div>
-
-      {buyTab && data.themeAlerts.length > 0 && (
-        <div className="rounded-[10px] border border-[#78350f] bg-[#1c1508] px-3.5 py-2.5 text-[14px] text-[#fde68a]" data-testid="luk-theme-alerts">
-          {data.themeAlerts.map(a => (
-            <div key={a.subsector}>⚠ กลุ่มเดียวกันหลายตัว: {themeSentence(a)} · {THEME_ADVICE}</div>
-          ))}
-        </div>
-      )}
-
-      {buyTab && (
-        <section className={`${CARD} p-4`}>
-          <BuyTable rows={rows} themes={themes} />
-          <div className="mt-3 space-y-1 text-[13px] text-white/45" data-testid="luk-sizing-notes">
-            {sizingNotes(data.config, data.regime?.suggested_risk_pct ?? null).map(t => <div key={t}>{t}</div>)}
-          </div>
-        </section>
-      )}
-
-      {(tab === 'buy' || tab === 'weak') && <WeakBox rows={weak} />}
-      <Warnings warnings={data.warnings} />
+      <MarketSection data={data} s={s} />
+      {s.stocks.length > 0 && <GroupSection stocks={s.stocks} />}
+      <BucketSection data={data} s={s} symbol={symbol} onPick={setPicked} />
+      {stock && <PlanSection stock={stock} config={s.config} asOf={s.asOf} earnings={earnings[stock.symbol] ?? null} />}
+      <SignalSection data={data} s={s} />
+      <RulesSection config={s.config} firstTest={firstTest} />
     </>
   );
 }
 
-// ── Regime ─────────────────────────────────────────────────────────────────
-function RegimeCard({ data }: { data: LukData }) {
-  const r = data.regime!;
-  const style = MODE_STYLE[r.mode];
-  const gauges = gaugeRows(r, data.config);
+// ── 1. ตลาดวันนี้ ───────────────────────────────────────────────────────────
+const MARKET_COLOR: Record<LukMarket, string> = { strong: GOOD, mixed: WARN, weak: WARN, unknown: SOFT };
+const PARTS = [
+  { key: 'leading', name: 'แข็ง', bg: 'bg-[#2f8f5f]' },
+  { key: 'mediocre', name: 'กลางๆ', bg: 'bg-[#6b5a22]' },
+  { key: 'lagging', name: 'อ่อน', bg: 'bg-[#3a4150]' },
+] as const;
+
+function MarketSection({ data, s }: { data: LukData; s: LukStrategy }) {
+  const { title, action } = MARKET_TEXT[s.market];
+  const leading = leadingSentence(s.flow, s.config.flow_offsets);
+  const set = setSentence(data.regime);
+  const sameCount = new Set(s.flow.map(f => f.counted)).size <= 1;
   return (
-    <section className={`${CARD} p-4`} data-testid="luk-regime" data-mode={r.mode}>
-      <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
-        <div>
-          <div className="text-[12px] font-semibold text-white/50">สภาพตลาดของแท็บนี้ (Regime)</div>
-          <div className={`mt-0.5 text-[26px] font-bold ${style.name}`}><RegimeLabel code={r.mode} rule={r.rule} /></div>
-          <div className="mt-1 text-[15px] text-white">{regimeSentence(r)}</div>
-          <div className="mt-3 flex gap-1.5" data-testid="luk-modes">
-            {MODE_ORDER.map(m => (
-              <div
-                key={m}
-                data-on={r.mode === m}
-                className={`flex-1 rounded-lg border px-2.5 py-2 text-[12px] ${r.mode === m ? MODE_STYLE[m].on : 'bg-[#1a1e29] border-transparent text-white/55'}`}
-              >
-                <b className="block text-[14px] text-white"><RegimeLabel code={m} rule={r.rule} /></b>
-                {MODE_INFO[m].sub}
-              </div>
-            ))}
-          </div>
-          <div className="mt-2.5 text-[13px] text-white/45">{REGIME_NOTE}</div>
-        </div>
-        <div>
-          <div className="text-[12px] font-semibold text-white/50">
-            ผู้นำ {r.leaders_counted ?? data.leadersCount} ตัว (RS Rating สูงสุด)
-          </div>
-          <div className="mt-1" data-testid="luk-gauges">
-            {gauges.map(g => <Gauge key={g.key} g={g} />)}
-          </div>
-          {r.set && (
-            <div className="mt-2 text-[13px] text-white/70" data-testid="luk-set-status">
-              SET <span className="tabular-nums font-semibold text-white">{fmtPrice(r.set.close)}</span>
-              {' · '}เหนือ EMA9 {tick(r.set.above_ema9)}{' · '}เหนือ EMA21 {tick(r.set.above_ema21)}{' · '}EMA21 กำลังขึ้น {tick(r.set.ema21_rising)}
-            </div>
-          )}
-        </div>
+    <section className={`${CARD} flex flex-wrap items-center gap-x-14 gap-y-7 p-5 md:p-6`} data-testid="luk-market" data-market={s.market}>
+      <div className="min-w-0 flex-[1_1_280px] md:flex-[1_1_380px]">
+        <h2 className={`font-medium ${MUTED}`}>1. ตลาดวันนี้</h2>
+        <div className={`text-[26px] md:text-[34px] font-bold leading-snug ${MARKET_COLOR[s.market]}`}>{title}</div>
+        {leading && <div data-testid="luk-leading">{leading}</div>}
+        {set && <div data-testid="luk-set">{set}</div>}
+        {action && <div className={`mt-2.5 ${SOFT}`}><b className="text-[#e8eaed]">ทำอะไร:</b> {action} · {STOP_STREAK}</div>}
+        {data.regime && <div className={`mt-2.5 text-[13px] ${MUTED}`} data-testid="luk-old-regime">สูตรเดิมที่ Report Card ใช้: {regimeTh(data.regime.mode)} ({data.regime.mode})</div>}
       </div>
-    </section>
-  );
-}
-
-const tick = (b: boolean) => (b ? <span className="text-[#22c55e]">✓</span> : <span className="text-[#ef4444]">✗</span>);
-
-function Gauge({ g }: { g: GaugeRow }) {
-  const v = g.value == null ? 0 : Math.max(0, Math.min(100, g.value));
-  return (
-    <div className="my-1.5 grid grid-cols-[120px_1fr_52px] sm:grid-cols-[150px_1fr_56px] items-center gap-2.5 text-[13px]" data-gauge={g.key}>
-      <div className="text-white/70">
-        {g.label}
-        {g.markLabel && <div className="text-[12px] text-white/40">{g.markLabel}</div>}
-      </div>
-      <div className="relative h-2.5 rounded bg-[#1f2937]">
-        <div className="absolute inset-y-0 left-0 rounded bg-[#338ced]" style={{ width: `${v}%` }} />
-        {g.mark != null && <div className="absolute -top-[3px] -bottom-[3px] w-0.5 bg-[#e5e7eb]" style={{ left: `${g.mark}%` }} />}
-      </div>
-      <div className="text-right tabular-nums font-semibold text-white">{g.value == null ? '-' : `${Math.round(g.value)}%`}</div>
-    </div>
-  );
-}
-
-function Funnel({ data }: { data: LukData }) {
-  const steps = funnelSteps(data.funnel!, data.config, data.leadersCount);
-  return (
-    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-white/55" data-testid="luk-funnel">
-      {steps.map((s, i) => (
-        <span key={s.label} className="flex items-center gap-1.5">
-          {i > 0 && <span className="text-white/30">→</span>}
-          <span>{s.label} <b className="tabular-nums text-white">{s.n}</b></span>
-        </span>
-      ))}
-    </div>
-  );
-}
-
-// ── ตารางฝั่งซื้อ ──────────────────────────────────────────────────────────
-const TH = 'px-1.5 py-2 text-[12px] font-medium text-white/45 whitespace-nowrap border-b border-white/[0.07]';
-const TD = 'px-1.5 py-2.5 border-b border-white/[0.05] align-top';
-
-function BuyTable({ rows, themes }: { rows: LukCandidate[]; themes: Map<string, string> }) {
-  if (!rows.length) {
-    return <div className="py-8 text-center text-[14px] text-white/55" data-testid="luk-no-rows">วันนี้ไม่มีหุ้นเข้า setup นี้</div>;
-  }
-  return (
-    <div className="overflow-x-auto" data-testid="luk-table-wrap">
-      <table className="w-full min-w-[1000px] border-collapse text-[14px]" data-testid="luk-table">
-        <thead>
-          <tr className="text-right">
-            <th className={`${TH} text-left sticky left-0 z-10 bg-[#13161e]`}>หุ้น</th>
-            <th className={`${TH} text-left`}>Setup</th>
-            <th className={TH}>ราคา</th>
-            <th className={TH}>RS · อันดับผู้นำ</th>
-            <th className={`${TH} text-left`}>เข้าหาเส้น</th>
-            <th className={TH}>ห่างเส้น (ADR)</th>
-            <th className={TH}>จุดเข้า</th>
-            <th className={`${TH} text-left`}>Stop</th>
-            <th className={TH}>ขนาดไม้ (intraday · รายวัน)</th>
-            <th className={`${TH} text-left`}>ทำไมติด / ทำอะไรพรุ่งนี้</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(c => {
-            const theme = themes.get(c.symbol);
-            return (
-              <tr key={`${c.symbol}-${c.setup}`} data-ticker={c.symbol} className="hover:bg-white/[0.02]">
-                <td className={`${TD} sticky left-0 z-10 bg-[#13161e]`}>
-                  <Link href={`/stock/${encodeURIComponent(c.symbol)}`} className="font-bold text-[#60a5fa] hover:underline">{c.symbol}</Link>
-                  {theme && (
-                    <span data-testid="luk-theme-badge" title={theme} className="ml-1.5 whitespace-nowrap rounded-[5px] border border-[#78350f] bg-[#3f2a06] px-1.5 text-[12px] text-[#fcd34d]">กลุ่มซ้ำ</span>
-                  )}
-                  {(c.subsector || c.sector) && <div className="text-[12px] text-white/40">{c.subsector ?? c.sector}</div>}
-                </td>
-                <td className={TD}>
-                  <span className={`inline-block rounded-md border px-2 py-px text-[12px] font-bold whitespace-nowrap ${SETUP_CHIP[c.setup] ?? SETUP_CHIP.LONG_PULLBACK}`}>{setupLabel(c.setup)}</span>
-                </td>
-                <td className={`${TD} text-right tabular-nums font-semibold text-[#7dd3fc]`}>{fmtPrice(c.close)}</td>
-                <td className={`${TD} text-right tabular-nums`}>{c.rs_rating ?? '-'}{c.leader_rank != null && <> · {fmtRank(c.leader_rank)}</>}</td>
-                <td className={`${TD} whitespace-nowrap`}>{c.ref_name ?? '-'} <span className="tabular-nums text-white/70">{fmtPrice(c.ref_level)}</span></td>
-                <td className={`${TD} text-right tabular-nums`}>{c.dist_ref_adr != null ? c.dist_ref_adr.toFixed(2) : '-'}</td>
-                <td className={`${TD} text-right tabular-nums font-semibold text-white`}>{fmtPrice(c.entry_trigger)}</td>
-                <td className={`${TD} whitespace-nowrap tabular-nums text-white/80`}>{stopText(c)}</td>
-                <td className={`${TD} text-right tabular-nums`}>{fmtSize(c.size_pct_intraday_stop)} · {fmtSize(c.size_pct_daily_stop)}</td>
-                <td className={`${TD} min-w-[220px] max-w-[320px] text-[13px] text-white/65`}>
-                  {c.note}
-                  <div className="mt-0.5 text-white/50">{nextStep(c)}</div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-// ── กล่องหุ้นอ่อนแรง (ไม่มีจุดเข้า / stop / ขนาดไม้) ─────────────────────────
-function WeakBox({ rows }: { rows: LukWeak[] }) {
-  return (
-    <section className="rounded-xl border border-[#7f1d1d]/60 bg-[#13161e] p-4" data-testid="luk-weak">
-      <h2 className="text-[15px] font-extrabold text-[#fca5a5]">{WEAK_HEADER}</h2>
-      {rows.length === 0 ? (
-        <div className="py-6 text-center text-[14px] text-white/55" data-testid="luk-weak-empty">วันนี้ไม่มีหุ้นเข้า setup นี้</div>
-      ) : (
-        <div className="mt-2 overflow-x-auto" data-testid="luk-weak-wrap">
-          <table className="w-full min-w-[760px] border-collapse text-[14px]">
-            <thead>
-              <tr className="text-right">
-                <th className={`${TH} text-left`}>หุ้น</th>
-                <th className={`${TH} text-left`}>แบบ</th>
-                <th className={TH}>ราคา</th>
-                <th className={TH}>RS</th>
-                <th className={TH}>1 เดือน</th>
-                <th className={`${TH} text-left`}>ทำไมอ่อน</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map(w => (
-                <tr key={`${w.symbol}-${w.setup}`} data-weak={w.symbol}>
-                  <td className={TD}><Link href={`/stock/${encodeURIComponent(w.symbol)}`} className="font-bold text-[#60a5fa] hover:underline">{w.symbol}</Link></td>
-                  <td className={TD}><span className={`inline-block rounded-md border px-2 py-px text-[12px] font-bold whitespace-nowrap ${SETUP_CHIP[w.setup] ?? SETUP_CHIP.PARABOLIC_SHORT}`}>{setupLabel(w.setup)}</span></td>
-                  <td className={`${TD} text-right tabular-nums font-semibold text-[#7dd3fc]`}>{fmtPrice(w.close)}</td>
-                  <td className={`${TD} text-right tabular-nums`}>{w.rs_rating ?? '-'}</td>
-                  <td className={`${TD} text-right tabular-nums`}>{fmtPct(w.perf_1m == null ? null : w.perf_1m / 100)}</td>
-                  <td className={`${TD} min-w-[280px] text-[13px] text-white/65`}>{w.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      {s.flow.length > 0 && (
+        <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-2.5 md:flex-[1_1_440px]" data-testid="luk-flow">
+          {s.flow.map((f, i) => <FlowBar key={f.offset} f={f} now={i === s.flow.length - 1} showCount={!sameCount} />)}
+          <div className={`flex flex-wrap gap-x-4 gap-y-1 text-[13px] ${MUTED}`}>
+            <span><b className={GOOD}>เขียว</b> แข็ง</span><span><b className={WARN}>เหลือง</b> กลางๆ</span><span><b className={SOFT}>เทา</b> อ่อน</span>
+            <span>{sameCount ? `นับจากหุ้น ${s.flow[0].counted} ตัวชุดเดียวกัน` : 'หุ้นชุดเดียวกัน บางวันนับได้ไม่เท่ากันเพราะบางตัวไม่มีราคาหรือประวัติไม่พอ'}</span>
+          </div>
         </div>
       )}
-      <div className="mt-2 text-[13px] text-white/45">
-        เด้งอ่อน = อดีตผู้นำที่หลุด EMA21 พร้อมวอลุ่ม แล้วเด้งกลับวอลุ่มเบาเข้าหาเส้น · วิ่งแนวตั้ง = ขึ้นรวดจนห่างเหนือ EMA9 มาก มีโอกาสย่อแรง อย่าไล่
+    </section>
+  );
+}
+
+function FlowBar({ f, now, showCount }: { f: LukFlow; now: boolean; showCount: boolean }) {
+  const day = formatShortThaiDate(f.date);
+  return (
+    <div className="grid grid-cols-[84px_minmax(0,1fr)] items-center gap-3">
+      <span className={now ? 'font-semibold' : MUTED}>{day}{showCount && <span className={`block text-[13px] font-normal ${MUTED}`}>{f.counted} ตัว</span>}</span>
+      {f.counted > 0 ? (
+        <div className="flex gap-0.5 overflow-hidden rounded-md" role="img" aria-label={`${day}: ${PARTS.map(p => `${p.name} ${f[p.key]}`).join(' ')}`}>
+          {PARTS.filter(p => f[p.key] > 0).map(p => (
+            <div key={p.key} className={`${p.bg} min-w-0 overflow-hidden px-2 py-1 font-bold text-white`} style={{ flex: `${f[p.key]} 1 0` }}>{f[p.key]}</div>
+          ))}
+        </div>
+      ) : <span className={MUTED}>ไม่มีข้อมูล</span>}
+    </div>
+  );
+}
+
+// ── 2. กลุ่มไหนแข็ง ─────────────────────────────────────────────────────────
+const CELL = 'px-3 py-2.5 border-b border-[#252b38] text-left align-middle';
+
+function GroupSection({ stocks }: { stocks: LukStock[] }) {
+  const rows = groupRows(stocks);
+  const max = Math.max(...rows.map(r => Math.abs(r.excess ?? 0)), 0.01);
+  return (
+    <section className="space-y-4">
+      <div><h2 className={H2}>2. กลุ่มไหนแข็ง</h2><div className={SOFT}>ผลตอบแทน 1 เดือนของกลุ่ม เทียบกับ SET</div></div>
+      <div className={`${CARD} overflow-x-auto px-3 py-2`} tabIndex={0} role="region" aria-label="ตารางกลุ่ม">
+        <table className="w-full min-w-[620px] border-separate border-spacing-0" data-testid="luk-groups">
+          <thead>
+            <tr className={`text-[13px] ${MUTED}`}>
+              <th scope="col" className={`${CELL} w-[24%] font-medium`}>กลุ่ม</th>
+              <th scope="col" className={`${CELL} w-[46%] font-medium`}>แข็งหรืออ่อนกว่า SET</th>
+              <th scope="col" className={`${CELL} w-[30%] font-medium`}>หุ้นที่เฝ้า</th>
+            </tr>
+          </thead>
+          <tbody className="[&>tr:last-child>*]:border-b-0">
+            {rows.map(g => (
+              <tr key={g.key}>
+                <th scope="row" className={`${CELL} font-normal`}>{g.name}</th>
+                <td className={CELL}>
+                  {g.excess == null ? <span className={MUTED}>ไม่มีข้อมูล</span> : (
+                    <div className="flex items-center gap-3">
+                      <div className="relative h-2.5 flex-1 rounded-[3px] bg-[#1b2230]" aria-hidden>
+                        <div className={`absolute h-2.5 rounded-[3px] ${g.excess > 0 ? 'left-1/2 bg-[#6fd49a]' : 'right-1/2 bg-[#f2a07b]'}`} style={{ width: `${(Math.abs(g.excess) / max) * 49}%` }} />
+                      </div>
+                      <b className={`w-[60px] text-right tabular-nums ${signColor(g.excess)}`}>{fmtSigned(g.excess)}%</b>
+                    </div>
+                  )}
+                </td>
+                <td className={CELL}>{g.symbols.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
+  );
+}
+
+// ── 3. หุ้นอยู่ถังไหน ────────────────────────────────────────────────────────
+interface PickProps { symbol: string | null; onPick: (s: string) => void }
+
+function BucketSection({ data, s, symbol, onPick }: { data: LukData; s: LukStrategy } & PickProps) {
+  const mid = bucketStocks(s.stocks, 'mediocre');
+  const noHistory = bucketStocks(s.stocks, null);
+  const long = `EMA${s.config.ema_long}`;
+  const pick = { symbol, onPick, config: s.config };
+  return (
+    <section className="space-y-4" data-testid="luk-buckets">
+      <div>
+        <h2 className={H2}>3. หุ้นอยู่ถังไหน</h2>
+        <div className={SOFT}>
+          {data.funnel && <span data-testid="luk-funnel">{funnelText(data.funnel, data.screen)}</span>}
+          {s.stocks.length > 0 && <>{data.funnel && ' · '}ตัวเลขคือผลตอบแทน 1 เดือน กดชื่อหุ้นเพื่อดูแผน</>}
+        </div>
+      </div>
+      {!s.stocks.length ? <div className={`${CARD} p-8 text-center`} data-testid="luk-no-stocks">วันนี้ไม่มีหุ้นผ่านเกณฑ์คัด</div> : (
+        <>
+          <div className="grid items-start gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))]">
+            <Column {...pick} id="leading" bg="bg-[#14291f]" dot="bg-[#6fd49a]" title="แข็ง (Leading)" sub={`ราคาเหนือ EMA50 และ ${long}`} rows={bucketStocks(s.stocks, 'leading')} detail />
+            <Column {...pick} id="mediocre" bg="bg-[#28230f]" dot="bg-[#f9b64a]" title="กลางๆ (Mediocre)" sub={mid.length ? midHeading(mid) : 'เหนือเส้นเดียว'} rows={mid} />
+            <Column {...pick} id="lagging" bg="bg-[#1a1e27]" dot="bg-[#8b95a6]" title="อ่อน (Lagging)" sub="ไม่เหนือทั้งสองเส้น · ยังไม่ดู" rows={bucketStocks(s.stocks, 'lagging')} />
+          </div>
+          {noHistory.length > 0 && (
+            <div className="flex flex-wrap items-center gap-3" data-bucket="none">
+              <span className={SOFT}>ประวัติราคาไม่พอ</span>
+              {noHistory.map(r => <StockButton key={r.symbol} r={r} {...pick} />)}
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function Column({ id, bg, dot, title, sub, rows, detail = false, ...pick }: {
+  id: string; bg: string; dot: string; title: string; sub: string; rows: LukStock[]; detail?: boolean; config: LukStrategyConfig;
+} & PickProps) {
+  return (
+    <div className={`flex flex-col gap-2.5 rounded-xl p-4 ${bg}`} data-bucket={id}>
+      <div>
+        <h3 className="text-[17px] font-bold"><span className={`mr-2 inline-block h-2.5 w-2.5 rounded-full ${dot}`} />{title}</h3>
+        <div className={`text-[14px] ${SOFT}`}>{sub}</div>
+      </div>
+      {rows.length ? rows.map(r => <StockButton key={r.symbol} r={r} detail={detail} {...pick} />) : <div className={MUTED}>วันนี้ไม่มี</div>}
+    </div>
+  );
+}
+
+function StockButton({ r, config, symbol, onPick, detail = false }: { r: LukStock; config: LukStrategyConfig; detail?: boolean } & PickProps) {
+  const on = r.symbol === symbol;
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      data-symbol={r.symbol}
+      onClick={() => onPick(r.symbol)}
+      className={`flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-lg border-2 bg-[#0f131b] px-3.5 py-1.5 text-left ${FOCUS} ${on ? 'border-[#7cb8f7]' : 'border-transparent hover:border-white/20'}`}
+    >
+      <span>
+        <b className="text-[17px]">{r.symbol}</b>
+        {detail && <span className={`block text-[13px] ${MUTED}`}>{verdict(r, config).short}</span>}
+      </span>
+      <span className="whitespace-nowrap text-right">
+        <b className={`tabular-nums ${signColor(r.perf_1m)}`}>{r.perf_1m == null ? NONE : `${fmtSigned(r.perf_1m)}%`}</b>
+        {detail && <span className={`block text-[13px] ${MUTED}`}>1 เดือน</span>}
+      </span>
+    </button>
+  );
+}
+
+// ── 5. สัญญาณอื่นวันนี้ ──────────────────────────────────────────────────────
+function SignalSection({ data, s }: { data: LukData; s: LukStrategy }) {
+  const clusters = leadingClusters(s.stocks, s.config.cluster_min);
+  return (
+    <section className="space-y-3" data-testid="luk-signals">
+      <h2 className={H2}>5. สัญญาณอื่นวันนี้</h2>
+      <div className="grid gap-x-8 gap-y-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))]">
+        <Signal title="กระโดดแรงพร้อมวอลุ่ม" sub="หุ้นใหม่ที่ควรเก็บเข้ารายชื่อ" rows={data.gappers} />
+        <Signal title="เด้งอ่อนเข้าหาเส้น" sub="ถืออยู่ให้ลด ไม่มีของให้รอดูก่อน" rows={data.weakBounce} />
+        <Signal title="พุ่งชันเกินไป" sub="อย่าไล่ราคา" rows={data.parabolic} />
+        <div data-signal="cluster">
+          <b>หุ้นถังแข็งกระจุกกลุ่มเดียว{clusters.length ? '' : ': ไม่มี'}</b>
+          {clusters.map(c => <div key={c.name} className={BAD}>{c.name} {c.symbols.length} ตัว: {c.symbols.join(', ')}</div>)}
+          <div className={`text-[14px] ${SOFT}`}>เตือนเมื่อมี {s.config.cluster_min} ตัวขึ้นไป</div>
+        </div>
+      </div>
+      <div className={`text-[14px] ${SOFT}`}>
+        หน้านี้ไม่แสดง Long Pullback ดูได้ที่ <Link href="/report-card/luk" className={`${LINK} ${FOCUS}`}>Report Card ของ Martin Luk</Link>
+      </div>
+    </section>
+  );
+}
+
+function Signal({ title, sub, rows }: { title: string; sub: ReactNode; rows: LukSignal[] }) {
+  return (
+    <div data-signal={title}>
+      <b>{title}{rows.length ? `: ${rows.length} ตัว` : ': ไม่มี'}</b>
+      <div className={`text-[14px] ${SOFT}`}>{sub}</div>
+      {rows.map(r => (
+        <div key={r.symbol} className="mt-1.5 text-[14px]">
+          <Link href={stockHref(r.symbol)} className={`text-[15px] font-bold ${LINK} ${FOCUS}`}>{r.symbol}</Link>
+          {r.note && <span className={SOFT}> {r.note}</span>}
+        </div>
+      ))}
+    </div>
   );
 }

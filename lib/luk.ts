@@ -1,275 +1,457 @@
-// /luk — Martin Luk (SET): types + logic ล้วน (ไม่มี I/O) ของ data/scans/luk.json
-// data-engine tools/scanner/scan_luk.py เขียนไฟล์นี้ · เกณฑ์ตัวเลขทั้งหมดมาจาก config{} ในไฟล์ (ไม่พิมพ์ซ้ำในโค้ด)
-// ตัวโหลดไฟล์ (fs) อยู่ที่ lib/lukData.ts · ตัวจัดรูปแบบตัวเลขใช้ของ lib/rs7.ts
+// /luk — หน้าเฝ้าหุ้นตามกลยุทธ์ Martin Luk: types + สูตรล้วน (ไม่มี I/O)
+// ข้อมูล = data/scans/luk.json · key `strategy` (data-engine scan_luk.build_strategy) + funnel / regime / candidates / weak เดิม
+// เกณฑ์ทุกตัวอ่านจาก strategy.config (หน้านี้) และ config (เกณฑ์คัดหุ้น) ในไฟล์ — ไม่พิมพ์เลขซ้ำในโค้ด
+// ตัวโหลดไฟล์ (fs) อยู่ที่ lib/lukData.ts
 
-import { cfgNum, fmtCfgPct, fmtPct, fmtPrice, type Rs7Config } from './rs7';
+export type LukBucket = 'leading' | 'mediocre' | 'lagging';
+export type LukMarket = 'strong' | 'mixed' | 'weak' | 'unknown';
+export type TickTable = [number | null, number][];
 
-export type LukConfig = Rs7Config;
-export type LukMode = 'LONG' | 'MIXED' | 'DEFENSIVE' | 'SHORT';
-export type LukTab = 'buy' | 'LONG_PULLBACK' | 'EPISODIC_PIVOT' | 'weak';
-
-export interface LukRegime {
-  mode: LukMode;
-  suggested_risk_pct: number | null;
-  leaders_counted: number | null;
-  pct_above_ema9: number | null;
-  pct_above_ema21: number | null;
-  pct_ema9_over_ema21: number | null;
-  pct_gap_down_today: number | null;
-  pct_failed_breakout: number | null;
-  set: { close: number | null; above_ema9: boolean; above_ema21: boolean; ema21_rising: boolean } | null;
-  rule: string | null;
+export interface LukStrategyConfig {
+  ema_long: number; risk_pct: number; max_position_pct: number; max_stop_adr: number; min_stop_ticks: number;
+  squeeze_max_adr: number; extended_max_adr: number; trap_run: number; trap_drawdown_pct: number; trap_win: number;
+  market_min_counted: number; strong_min_leading_pct: number; flow_offsets: number[]; chart_bars: number; cluster_min: number;
+  tick_table: TickTable;
 }
-
-export interface LukCandidate {
-  symbol: string;
-  setup: string;
-  score: number;
-  close: number | null;
-  adr_pct: number | null;
-  ref_level: number | null;
-  ref_name: string | null;
-  dist_ref_adr: number | null;
-  perf_1m: number | null;
-  rs_rating: number | null;
-  leader_rank: number | null;
-  sector: string | null;
-  subsector: string | null;
-  entry_trigger: number | null;
-  stop_pct: number | null;
-  stop_price: number | null;
-  stop_ticks: number | null;
-  size_pct_daily_stop: number | null;
-  size_pct_intraday_stop: number | null;
-  note: string;
+export interface LukFlow { offset: number; date: string; counted: number; leading: number; mediocre: number; lagging: number }
+export interface LukBar {
+  date: string; open: number | null; high: number | null; low: number | null; close: number | null;
+  ema9: number | null; ema21: number | null; ema50: number | null;
 }
-
-// หุ้นอ่อนแรง: ไม่มีจุดเข้า / stop / ขนาดไม้ โดยตั้งใจ (ไม่ใช่สัญญาณชอร์ต)
-export interface LukWeak {
-  symbol: string;
-  setup: string;
-  score: number;
-  close: number | null;
-  ref_level: number | null;
-  ref_name: string | null;
-  perf_1m: number | null;
-  rs_rating: number | null;
-  sector: string | null;
-  subsector: string | null;
-  note: string;
+export interface LukStock {
+  symbol: string; sector: string | null; subsector: string | null; rs_rating: number | null; bucket: LukBucket | null;
+  bars: number | null; close: number | null; low: number | null; adr_pct: number | null; perf_1m: number | null;
+  ema9: number | null; ema21: number | null; ema50: number | null; ema150: number | null;
+  squeeze_adr: number | null; ext_adr: number | null; run: number | null; drawdown_pct: number | null; trap: boolean | null;
+  group_excess_1m: number | null; chart: LukBar[];
 }
+export interface LukStrategy { asOf: string; config: LukStrategyConfig; market: LukMarket; flow: LukFlow[]; stocks: LukStock[] }
 
-export interface LukThemeAlert { subsector: string; count: number; symbols: string[] }
+export interface LukSignal { symbol: string; setup: string; note: string }
 export interface LukFunnel { universe: number; price: number; value20: number; adr: number }
-
+/** เกณฑ์คัดหุ้นจาก config เดิมของสแกน */
+export interface LukScreen { minPrice: number | null; minValueMb: number | null; minAdr: number | null }
 export interface LukData {
-  generatedAt: string | null;
   asOf: string | null;
-  config: LukConfig;
-  regime: LukRegime | null; // null = คำนวณ regime ไม่ได้ (ดู warnings)
+  strategy: LukStrategy | null; // null = รอบสแกนนี้ไม่มี / คำนวณไม่ได้ (ดู warnings)
+  regime: { mode: string; setClose: number | null; setAboveEma21: boolean | null } | null;
   funnel: LukFunnel | null;
-  counts: Record<string, number>;
-  leadersCount: number;
-  candidates: LukCandidate[];
-  weak: LukWeak[];
-  themeAlerts: LukThemeAlert[];
+  screen: LukScreen;
+  gappers: LukSignal[];
+  weakBounce: LukSignal[];
+  parabolic: LukSignal[];
   warnings: string[];
-  reminder: string | null;
 }
+export interface LukEarnings { date: string; predicted: boolean; days: number }
 
-// ── parse (ข้อมูลเสียรูป → ทิ้งแถวนั้น ไม่ throw) ───────────────────────────
+// ── parse (ข้อมูลเสียรูป → ทิ้งส่วนนั้น ไม่ throw) ──────────────────────────
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const num = (x: unknown): number | null => (typeof x === 'number' && Number.isFinite(x) ? x : null);
-const str = (x: unknown): string | null => (typeof x === 'string' ? x : null);
+const str = (x: unknown): string | null => (typeof x === 'string' && x ? x : null);
+const isDay = (x: unknown): x is string => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
+const list = <T,>(x: unknown, f: (r: unknown) => T | null): T[] => (Array.isArray(x) ? x.map(f).filter((r): r is T => r !== null) : []);
 
-const MODES: LukMode[] = ['LONG', 'MIXED', 'DEFENSIVE', 'SHORT'];
+const CONFIG_NUMBERS = [
+  'ema_long', 'risk_pct', 'max_position_pct', 'max_stop_adr', 'min_stop_ticks', 'squeeze_max_adr', 'extended_max_adr', 'trap_run',
+  'trap_drawdown_pct', 'trap_win', 'market_min_counted', 'strong_min_leading_pct', 'chart_bars', 'cluster_min',
+] as const;
 
-function parseRegime(r: unknown): LukRegime | null {
-  if (!isObj(r) || !MODES.includes(r.mode as LukMode)) return null;
-  const s = isObj(r.set) ? r.set : null;
-  return {
-    mode: r.mode as LukMode,
-    suggested_risk_pct: num(r.suggested_risk_pct), leaders_counted: num(r.leaders_counted),
-    pct_above_ema9: num(r.pct_above_ema9), pct_above_ema21: num(r.pct_above_ema21),
-    pct_ema9_over_ema21: num(r.pct_ema9_over_ema21), pct_gap_down_today: num(r.pct_gap_down_today),
-    pct_failed_breakout: num(r.pct_failed_breakout),
-    set: s ? { close: num(s.close), above_ema9: s.above_ema9 === true, above_ema21: s.above_ema21 === true, ema21_rising: s.ema21_rising === true } : null,
-    rule: str(r.rule),
-  };
-}
-
-function parseCandidate(r: unknown): LukCandidate | null {
-  if (!isObj(r) || typeof r.symbol !== 'string' || typeof r.setup !== 'string') return null;
-  return {
-    symbol: r.symbol, setup: r.setup, score: num(r.score) ?? 0, close: num(r.close), adr_pct: num(r.adr_pct),
-    ref_level: num(r.ref_level), ref_name: str(r.ref_name), dist_ref_adr: num(r.dist_ref_adr), perf_1m: num(r.perf_1m),
-    rs_rating: num(r.rs_rating), leader_rank: num(r.leader_rank), sector: str(r.sector), subsector: str(r.subsector),
-    entry_trigger: num(r.entry_trigger), stop_pct: num(r.stop_pct), stop_price: num(r.stop_price), stop_ticks: num(r.stop_ticks),
-    size_pct_daily_stop: num(r.size_pct_daily_stop), size_pct_intraday_stop: num(r.size_pct_intraday_stop),
-    note: str(r.note) ?? '',
-  };
-}
-
-function parseWeak(r: unknown): LukWeak | null {
-  if (!isObj(r) || typeof r.symbol !== 'string' || typeof r.setup !== 'string') return null;
-  // ตั้งใจไม่อ่านฟิลด์จุดเข้า/stop/ขนาดไม้ แม้ไฟล์จะมี — ฝั่งนี้ไม่แสดงตัวเลขเหล่านั้น
-  return {
-    symbol: r.symbol, setup: r.setup, score: num(r.score) ?? 0, close: num(r.close), ref_level: num(r.ref_level),
-    ref_name: str(r.ref_name), perf_1m: num(r.perf_1m), rs_rating: num(r.rs_rating), sector: str(r.sector),
-    subsector: str(r.subsector), note: str(r.note) ?? '',
-  };
-}
-
-function parseTheme(r: unknown): LukThemeAlert | null {
-  if (!isObj(r) || typeof r.subsector !== 'string' || !Array.isArray(r.symbols)) return null;
-  const symbols = r.symbols.filter((s): s is string => typeof s === 'string');
-  return symbols.length ? { subsector: r.subsector, count: num(r.count) ?? symbols.length, symbols } : null;
-}
-
-/** raw JSON → LukData · ไม่ใช่ไฟล์ luk (ไม่มี config / candidates) → null (หน้าขึ้น "ยังไม่มีข้อมูล") */
-export function parseLuk(raw: unknown): LukData | null {
-  if (!isObj(raw) || !isObj(raw.config) || !Array.isArray(raw.candidates)) return null;
-  const f = isObj(raw.funnel) ? raw.funnel : null;
-  const counts: Record<string, number> = {};
-  if (isObj(raw.counts)) for (const [k, v] of Object.entries(raw.counts)) if (num(v) != null) counts[k] = v as number;
-  return {
-    generatedAt: str(raw.generated_at), asOf: str(raw.as_of), config: raw.config, regime: parseRegime(raw.regime),
-    funnel: f && num(f.universe) != null ? { universe: f.universe as number, price: num(f.price) ?? 0, value20: num(f.value20) ?? 0, adr: num(f.adr) ?? 0 } : null,
-    counts, leadersCount: Array.isArray(raw.leaders) ? raw.leaders.length : 0,
-    candidates: raw.candidates.map(parseCandidate).filter((c): c is LukCandidate => c !== null),
-    weak: Array.isArray(raw.weak) ? raw.weak.map(parseWeak).filter((c): c is LukWeak => c !== null) : [],
-    themeAlerts: Array.isArray(raw.theme_alerts) ? raw.theme_alerts.map(parseTheme).filter((c): c is LukThemeAlert => c !== null) : [],
-    warnings: Array.isArray(raw.warnings) ? raw.warnings.filter((w): w is string => typeof w === 'string') : [],
-    reminder: str(raw.reminder),
-  };
-}
-
-// ── regime ─────────────────────────────────────────────────────────────────
-export interface ModeInfo { name: string; meaning: string; sub: string }
-export const MODE_INFO: Record<LukMode, ModeInfo> = {
-  LONG: { name: 'LONG', meaning: 'เล่นฝั่งซื้อเต็ม risk', sub: 'risk เต็ม' },
-  MIXED: { name: 'MIXED', meaning: 'risk ครึ่ง', sub: 'risk ครึ่ง' },
-  DEFENSIVE: { name: 'DEFENSIVE', meaning: 'risk ครึ่ง ระวัง', sub: 'risk ครึ่ง · ระวัง' },
-  SHORT: { name: 'SHORT', meaning: 'ไม่เล่นฝั่งซื้อ', sub: 'ไม่เล่นฝั่งซื้อ' },
-};
-export const MODE_ORDER: LukMode[] = ['LONG', 'MIXED', 'DEFENSIVE', 'SHORT'];
-export const REGIME_NOTE = 'ป้ายนี้คือสภาพตลาดที่คิดจากหุ้นผู้นำ ไม่ใช่สัญญาณชอร์ต · คนละอย่างกับสถานะตลาดหน้า Overview และช่วง A/B/C ของ RS Leaders · ถ้าโดน stop ติดกันหลายไม้ ให้ลด risk เอง (หลักของ Luk)';
-
-/** ประโยคสรุปของโหมดปัจจุบัน — เลขจากไฟล์ (ผู้นำกี่ % เหนือ EMA21 · risk ต่อไม้) */
-export function regimeSentence(r: LukRegime): string {
-  const pct = r.pct_above_ema21 != null ? `${Math.round(r.pct_above_ema21)}%` : '-';
-  const risk = r.suggested_risk_pct != null ? `${r.suggested_risk_pct.toFixed(2)}%` : '-';
-  const setTrend = r.set ? (r.set.above_ema21 && r.set.ema21_rising ? 'SET เป็นขาขึ้น' : r.set.above_ema21 ? 'SET เหนือ EMA21 แต่ EMA21 ยังไม่ขึ้น' : 'SET ต่ำกว่า EMA21') : '';
-  const lead = `ผู้นำ ${pct} ยืนเหนือ EMA21${setTrend ? ` และ ${setTrend}` : ''}`;
-  switch (r.mode) {
-    case 'LONG': return `${MODE_INFO.LONG.meaning} · ${lead} → risk ต่อไม้ ${risk} ของพอร์ต`;
-    case 'MIXED': return `${MODE_INFO.MIXED.meaning} · ${lead} → risk ต่อไม้ ${risk} ของพอร์ต`;
-    case 'DEFENSIVE': return `${MODE_INFO.DEFENSIVE.meaning} · ${lead} → risk ต่อไม้ ${risk} ของพอร์ต`;
-    case 'SHORT': return `${MODE_INFO.SHORT.meaning} · ${lead} → ฝั่งซื้อพักไว้ ดูรายการหุ้นอ่อนแรงเป็นคำเตือน`;
+function parseTickTable(x: unknown): TickTable | null {
+  if (!Array.isArray(x) || !x.length) return null;
+  const rows: TickTable = [];
+  for (const r of x) {
+    if (!Array.isArray(r) || r.length !== 2) return null;
+    const size = num(r[1]);
+    const limit = r[0] === null ? null : num(r[0]);
+    if (size == null || size <= 0 || (r[0] !== null && limit == null)) return null;
+    const prev = rows.at(-1);
+    if (prev && (prev[0] == null || (limit != null && limit <= prev[0]))) return null;
+    rows.push([limit, size]);
   }
+  return rows.at(-1)![0] === null ? rows : null; // แถวสุดท้ายต้องครอบทุกราคา
 }
 
-export interface GaugeRow { key: string; label: string; value: number | null; mark: number | null; markLabel: string | null }
-
-/** แถบวัดของผู้นำ — ขีดเกณฑ์มาจาก config{} */
-export function gaugeRows(r: LukRegime, cfg: LukConfig): GaugeRow[] {
-  const longAbove = cfgNum(cfg, 'reg_long_above21');
-  const longStacked = cfgNum(cfg, 'reg_long_stacked');
-  const defFailed = cfgNum(cfg, 'reg_def_failed');
-  const shortAbove = cfgNum(cfg, 'reg_short_above21');
-  return [
-    { key: 'above21', label: 'เหนือ EMA21', value: r.pct_above_ema21, mark: longAbove, markLabel: longAbove != null ? `LONG ≥ ${longAbove}%` : null },
-    { key: 'above9', label: 'เหนือ EMA9', value: r.pct_above_ema9, mark: null, markLabel: null },
-    { key: 'stacked', label: 'EMA9 > EMA21', value: r.pct_ema9_over_ema21, mark: longStacked, markLabel: longStacked != null ? `LONG ≥ ${longStacked}%` : null },
-    { key: 'gapdn', label: 'Gap ลงวันนี้', value: r.pct_gap_down_today, mark: null, markLabel: null },
-    { key: 'failed', label: 'เบรกล้ม', value: r.pct_failed_breakout, mark: defFailed, markLabel: defFailed != null ? `DEFENSIVE ≥ ${defFailed}%` : null },
-  ].map(g => (g.key === 'above21' && shortAbove != null ? { ...g, markLabel: `${g.markLabel ?? ''}${g.markLabel ? ' · ' : ''}SHORT ≤ ${shortAbove}%` } : g));
+function parseConfig(c: unknown): LukStrategyConfig | null {
+  if (!isObj(c) || CONFIG_NUMBERS.some(k => num(c[k]) == null)) return null;
+  const tick_table = parseTickTable(c.tick_table);
+  const flow_offsets = list(c.flow_offsets, num);
+  if (!tick_table || !flow_offsets.length) return null;
+  return { ...(Object.fromEntries(CONFIG_NUMBERS.map(k => [k, c[k]])) as Record<(typeof CONFIG_NUMBERS)[number], number>), flow_offsets, tick_table };
 }
 
-export function funnelSteps(f: LukFunnel, cfg: LukConfig, leaders: number): { label: string; n: number }[] {
-  const minPrice = cfgNum(cfg, 'min_price');
-  const minVal = cfgNum(cfg, 'min_value20_mb');
-  const minAdr = cfgNum(cfg, 'min_adr_pct');
+function parseFlow(r: unknown): LukFlow | null {
+  if (!isObj(r) || !isDay(r.date)) return null;
+  const [offset, counted, leading, mediocre, lagging] = [r.offset, r.counted, r.leading, r.mediocre, r.lagging].map(num);
+  if (offset == null || counted == null || leading == null || mediocre == null || lagging == null) return null;
+  return { offset, date: r.date, counted, leading, mediocre, lagging };
+}
+
+function parseBar(r: unknown): LukBar | null {
+  if (!isObj(r) || !isDay(r.date)) return null;
+  return {
+    date: r.date, open: num(r.open), high: num(r.high), low: num(r.low), close: num(r.close),
+    ema9: num(r.ema9), ema21: num(r.ema21), ema50: num(r.ema50),
+  };
+}
+
+const BUCKETS: LukBucket[] = ['leading', 'mediocre', 'lagging'];
+const MARKETS: LukMarket[] = ['strong', 'mixed', 'weak', 'unknown'];
+
+function parseStock(r: unknown): LukStock | null {
+  if (!isObj(r) || !str(r.symbol)) return null;
+  return {
+    symbol: r.symbol as string, sector: str(r.sector), subsector: str(r.subsector), rs_rating: num(r.rs_rating),
+    bucket: BUCKETS.includes(r.bucket as LukBucket) ? (r.bucket as LukBucket) : null,
+    bars: num(r.bars), close: num(r.close), low: num(r.low), adr_pct: num(r.adr_pct), perf_1m: num(r.perf_1m),
+    ema9: num(r.ema9), ema21: num(r.ema21), ema50: num(r.ema50), ema150: num(r.ema150),
+    squeeze_adr: num(r.squeeze_adr), ext_adr: num(r.ext_adr), run: num(r.run), drawdown_pct: num(r.drawdown_pct),
+    trap: typeof r.trap === 'boolean' ? r.trap : null, group_excess_1m: num(r.group_excess_1m), chart: list(r.chart, parseBar),
+  };
+}
+
+/** key `strategy` → LukStrategy · ไม่มี / null / เสียรูป → null (หน้าขึ้น "รอข้อมูลรอบสแกนถัดไป" ไม่เดาจาก key เก่า) */
+export function parseStrategy(s: unknown): LukStrategy | null {
+  if (!isObj(s) || !isDay(s.as_of) || !MARKETS.includes(s.market as LukMarket) || !Array.isArray(s.flow) || !Array.isArray(s.stocks)) return null;
+  const config = parseConfig(s.config);
+  if (!config) return null;
+  return { asOf: s.as_of, config, market: s.market as LukMarket, flow: list(s.flow, parseFlow), stocks: list(s.stocks, parseStock) };
+}
+
+const signals = (x: unknown, setup: string): LukSignal[] =>
+  list(x, r => (isObj(r) && str(r.symbol) && r.setup === setup ? { symbol: r.symbol as string, setup, note: str(r.note) ?? '' } : null));
+
+/** raw luk.json → ข้อมูลของหน้า · ไม่ใช่ไฟล์ luk → null */
+export function parseLuk(raw: unknown): LukData | null {
+  if (!isObj(raw)) return null;
+  const f = isObj(raw.funnel) ? raw.funnel : {};
+  const [universe, price, value20, adr] = [f.universe, f.price, f.value20, f.adr].map(num);
+  const c = isObj(raw.config) ? raw.config : {};
+  const r = isObj(raw.regime) && str(raw.regime.mode) ? raw.regime : null;
+  const set = r && isObj(r.set) ? r.set : {};
+  return {
+    asOf: isDay(raw.as_of) ? raw.as_of : null,
+    strategy: parseStrategy(raw.strategy),
+    regime: r ? { mode: r.mode as string, setClose: num(set.close), setAboveEma21: typeof set.above_ema21 === 'boolean' ? set.above_ema21 : null } : null,
+    funnel: universe != null && price != null && value20 != null && adr != null ? { universe, price, value20, adr } : null,
+    screen: { minPrice: num(c.min_price), minValueMb: num(c.min_value20_mb), minAdr: num(c.min_adr_pct) },
+    gappers: signals(raw.candidates, 'EPISODIC_PIVOT'),
+    weakBounce: signals(raw.weak, 'SHORT_WEAK_BOUNCE'),
+    parabolic: signals(raw.weak, 'PARABOLIC_SHORT'),
+    warnings: list(raw.warnings, str),
+  };
+}
+
+// ── รูปแบบตัวเลข (ไม่มีข้อมูล = —) ─────────────────────────────────────────
+export const NONE = '—';
+const grouped = (x: number, d: number) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+export const fmtNum = (x: number | null, d = 2): string => (x == null ? NONE : grouped(x, d));
+export const fmtInt = (x: number): string => grouped(x, 0);
+/** มีเครื่องหมายเสมอ: +6.38 / −0.91 / 0.00 (ปัดแล้วเป็นศูนย์ = ไม่มีเครื่องหมาย) */
+export function fmtSigned(x: number | null, d = 1): string {
+  if (x == null) return NONE;
+  const s = grouped(Math.abs(x), d);
+  return Number(s.replace(/,/g, '')) === 0 ? s : `${x > 0 ? '+' : '−'}${s}`;
+}
+
+// ── ชื่อกลุ่มไทย (ทุก subsector ใน sector_flow.json · ไม่รู้จัก → ชื่ออังกฤษเดิม) ─────
+export const SUBSECTOR_TH: Record<string, string> = {
+  Agribusiness: 'ธุรกิจการเกษตร',
+  'Food & Beverage': 'อาหารและเครื่องดื่ม',
+  Fashion: 'แฟชั่น',
+  'Home & Office Products': 'ของใช้ในบ้านและสำนักงาน',
+  'Personal Products & Pharmaceuticals': 'ของใช้ส่วนตัวและเวชภัณฑ์',
+  Banking: 'ธนาคาร',
+  'Finance & Securities': 'เงินทุนและหลักทรัพย์',
+  Insurance: 'ประกันภัยและประกันชีวิต',
+  Automotive: 'ยานยนต์',
+  'Industrial Materials & Machinery': 'วัสดุอุตสาหกรรมและเครื่องจักร',
+  Packaging: 'บรรจุภัณฑ์',
+  'Paper & Printing Materials': 'กระดาษและวัสดุการพิมพ์',
+  'Petrochemicals & Chemicals': 'ปิโตรเคมี',
+  Steel: 'เหล็ก',
+  'Construction Materials': 'วัสดุก่อสร้าง',
+  'Construction Services': 'รับเหมาก่อสร้าง',
+  'Property Development': 'อสังหาริมทรัพย์',
+  'Property Fund & REITs': 'กองทุนอสังหาริมทรัพย์และ REIT',
+  'Energy & Utilities': 'พลังงาน',
+  Commerce: 'พาณิชย์',
+  'Health Care Services': 'การแพทย์',
+  'Media & Publishing': 'สื่อ',
+  'Professional Services': 'บริการเฉพาะกิจ',
+  'Tourism & Leisure': 'ท่องเที่ยวและสันทนาการ',
+  'Transportation & Logistics': 'ขนส่งและโลจิสติกส์',
+  'Electronic Components': 'ชิ้นส่วนอิเล็กทรอนิกส์',
+  'Information & Communication Technology': 'เทคโนโลยีสารสนเทศและการสื่อสาร',
+};
+export const NO_GROUP = 'ไม่มีข้อมูลกลุ่ม';
+export const groupTh = (subsector: string | null): string => (subsector ? (SUBSECTOR_TH[subsector] ?? subsector) : NO_GROUP);
+
+// ── 1. ตลาดวันนี้ ───────────────────────────────────────────────────────────
+export const MARKET_TEXT: Record<LukMarket, { title: string; action: string | null }> = {
+  weak: { title: 'ยังไม่ใช่เวลาบุก', action: 'เฝ้าให้น้อยลง ไม่เร่งเปิดหลายไม้ และขายเข้าแรงซื้อเร็วขึ้น' },
+  mixed: { title: 'เลือกเฉพาะตัวที่เข้าเกณฑ์', action: 'เริ่มจากไม้เล็ก รอให้ได้ผลก่อนเพิ่ม' },
+  strong: { title: 'ตลาดเอื้อ', action: 'เพิ่มไม้ได้เมื่อไม้ก่อนหน้าได้ผล' },
+  unknown: { title: 'หุ้นน้อยเกินไป อ่านตลาดจากหน้านี้ไม่ได้', action: null },
+};
+export const STOP_STREAK = 'ถ้าโดน stop ติดกันหลายไม้ ให้ลดความเสี่ยงเอง';
+
+const share = (f: LukFlow): string => `${f.leading} จาก ${f.counted} ตัว (${Math.round((f.leading / f.counted) * 100)}%)`;
+
+/** จำนวนหุ้นแข็งวันนี้เทียบจุดก่อนหน้าที่ใกล้สุด (5 วันทำการ) — ทิศทางตัดสินจากสัดส่วนที่ยังไม่ปัด ไม่ใช่จำนวนตัว */
+export function leadingSentence(flow: LukFlow[], offsets: number[]): string | null {
+  const now = flow.find(f => f.offset === 0);
+  if (!now || now.counted <= 0) return null;
+  const back = Math.min(...offsets.filter(o => o > 0));
+  const prev = flow.find(f => f.offset === back);
+  const head = `หุ้นแข็ง ${share(now)}`;
+  if (!prev || prev.counted <= 0) return head;
+  const d = now.leading * prev.counted - prev.leading * now.counted;
+  return `${head} ${d > 0 ? 'เพิ่มขึ้นจาก' : d < 0 ? 'ลดลงจาก' : 'เท่ากับ'} ${share(prev)} เมื่อ ${back} วันทำการก่อน`;
+}
+
+export function setSentence(r: LukData['regime']): string | null {
+  if (!r || r.setClose == null || r.setAboveEma21 == null) return null;
+  return `SET ${fmtNum(r.setClose)} อยู่${r.setAboveEma21 ? 'เหนือ' : 'ใต้'} EMA21`;
+}
+
+// ── 2. กลุ่มไหนแข็ง ─────────────────────────────────────────────────────────
+export interface LukGroup { key: string; name: string; excess: number | null; symbols: string[] }
+
+/** กลุ่มที่มีหุ้นในหน้านี้ · excess มาก→น้อย · ไม่มีค่าไว้ท้าย · หุ้นไม่มี subsector เป็นแถวสุดท้ายแถวเดียว */
+export function groupRows(stocks: LukStock[]): LukGroup[] {
+  const m = new Map<string, LukGroup>();
+  for (const s of stocks) {
+    const key = s.subsector ?? '';
+    const g = m.get(key) ?? { key, name: groupTh(s.subsector), excess: null, symbols: [] };
+    if (key) g.excess ??= s.group_excess_1m;
+    g.symbols.push(s.symbol);
+    m.set(key, g);
+  }
+  return [...m.values()].sort((a, b) =>
+    Number(a.key === '') - Number(b.key === '') || Number(a.excess == null) - Number(b.excess == null) || (b.excess ?? 0) - (a.excess ?? 0));
+}
+
+// ── 3. หุ้นอยู่ถังไหน ────────────────────────────────────────────────────────
+export function funnelText(f: LukFunnel, c: LukScreen): string {
+  const min = (x: number | null) => (x == null ? NONE : String(x));
+  return `สแกน ${fmtInt(f.universe)} ตัว → ราคา ${min(c.minPrice)} บาทขึ้นไป ${fmtInt(f.price)} → ซื้อขาย ${min(c.minValueMb)} ล้านบาทขึ้นไป ${fmtInt(f.value20)} → ADR ${min(c.minAdr)}% ขึ้นไป ${fmtInt(f.adr)} ตัว`;
+}
+
+/** หุ้นของถังนั้น เรียงผลตอบแทน 1 เดือนมาก→น้อย (ไม่มีค่าไว้ท้าย) · null = ประวัติราคาไม่พอ */
+export function bucketStocks(stocks: LukStock[], bucket: LukBucket | null): LukStock[] {
+  return stocks.filter(s => s.bucket === bucket)
+    .sort((a, b) => (b.perf_1m ?? -Infinity) - (a.perf_1m ?? -Infinity) || a.symbol.localeCompare(b.symbol));
+}
+
+const aboveEma50 = (s: LukStock): boolean => s.close != null && s.ema50 != null && s.close > s.ema50;
+
+export const midHeading = (mediocre: LukStock[]): string =>
+  `เหนือเส้นเดียว · รอกลับเหนือ${mediocre.some(aboveEma50) ? 'อีกเส้น' : ' EMA50'}`;
+
+const isExtended = (s: LukStock, c: LukStrategyConfig): boolean => s.ext_adr != null && s.ext_adr > c.extended_max_adr;
+
+/** ตัวที่เลือกตอนเปิดหน้า: ถังแข็งที่ไม่ยืด → ถังแข็ง → กลาง → อ่อน → ประวัติไม่พอ */
+export function defaultPick(stocks: LukStock[], c: LukStrategyConfig): string | null {
+  const lead = bucketStocks(stocks, 'leading');
+  const first = lead.find(s => s.ext_adr != null && !isExtended(s, c))
+    ?? lead[0] ?? bucketStocks(stocks, 'mediocre')[0] ?? bucketStocks(stocks, 'lagging')[0] ?? bucketStocks(stocks, null)[0];
+  return first?.symbol ?? null;
+}
+
+// ── 4. แผนรายตัว ────────────────────────────────────────────────────────────
+export type CheckStatus = 'pass' | 'fail' | 'warn' | 'none' | 'manual';
+export interface LukCheck { key: 'bucket' | 'group' | 'squeeze' | 'extended' | 'trap' | 'reclaim'; label: string; detail: string; status: CheckStatus }
+export const CHECK_TEXT: Record<CheckStatus, string> = { pass: '✓ ผ่าน', fail: '✗ ไม่ผ่าน', warn: 'ระวัง', none: 'ไม่มีข้อมูล', manual: 'ดูเอง' };
+
+const trapText = (s: LukStock, c: LukStrategyConfig): string =>
+  `ขึ้นเป็นราว ${fmtNum(s.run, 1)} เท่าใน ${c.trap_win} วันทำการ แล้วร่วง ${s.drawdown_pct == null ? NONE : fmtNum(Math.abs(s.drawdown_pct), 0)}% จากยอด`;
+
+/** เกณฑ์ตัดสินจากค่าในไฟล์ (ไม่ใช่ค่าที่ปัดแล้ว) */
+export function buildChecks(s: LukStock, c: LukStrategyConfig): LukCheck[] {
+  const st = (x: number | null, ok: (v: number) => boolean): CheckStatus => (x == null ? 'none' : ok(x) ? 'pass' : 'fail');
   return [
-    { label: 'หุ้นที่สแกน', n: f.universe },
-    { label: `ราคา ≥ ${minPrice ?? '?'} บาท`, n: f.price },
-    { label: `มูลค่า 20 วัน ≥ ${minVal ?? '?'} ลบ.`, n: f.value20 },
-    { label: `ADR ≥ ${minAdr ?? '?'}%`, n: f.adr },
-    { label: `ผู้นำ (RS Rating สูงสุด ${cfgNum(cfg, 'leader_top_n') ?? leaders} ตัว)`, n: leaders },
+    { key: 'bucket', label: 'อยู่ถังแข็ง', detail: `เหนือ EMA50 และ EMA${c.ema_long}`, status: s.bucket == null ? 'none' : s.bucket === 'leading' ? 'pass' : 'fail' },
+    {
+      key: 'group', label: 'กลุ่มแข็งกว่า SET', status: st(s.group_excess_1m, v => v > 0),
+      detail: s.group_excess_1m == null ? 'ไม่มีผลตอบแทนของกลุ่มเทียบ SET' : `กลุ่ม ${fmtSigned(s.group_excess_1m, 2)}% เทียบกับ SET ใน 1 เดือน`,
+    },
+    { key: 'squeeze', label: 'EMA 9/21/50 บีบตัว', detail: `ห่างกัน ${fmtNum(s.squeeze_adr)} ADR (เกณฑ์ไม่เกิน ${c.squeeze_max_adr})`, status: st(s.squeeze_adr, v => v <= c.squeeze_max_adr) },
+    { key: 'extended', label: 'ราคาไม่ยืด', detail: `ห่าง EMA21 ${fmtSigned(s.ext_adr, 2)} ADR (เกณฑ์ไม่เกิน ${c.extended_max_adr})`, status: st(s.ext_adr, v => v <= c.extended_max_adr) },
+    {
+      key: 'trap', label: 'ไม่ใช่ฐานหลังพุ่งแรง', status: s.trap == null ? 'none' : s.trap ? 'warn' : 'pass',
+      detail: s.trap == null ? 'ประวัติราคาไม่พอ' : s.trap ? trapText(s, c) : 'ไม่เข้าเงื่อนไขเตือน',
+    },
+    { key: 'reclaim', label: 'หลุดแล้วดึงกลับ', detail: 'เปิดกราฟ 5 นาทีดูเอง', status: 'manual' },
   ];
 }
 
-// ── รายการ / แท็บ ──────────────────────────────────────────────────────────
-export const LONG_SETUPS = ['LONG_PULLBACK', 'EPISODIC_PIVOT'] as const;
-export const WEAK_SETUPS = ['SHORT_WEAK_BOUNCE', 'PARABOLIC_SHORT'] as const;
-export const SETUP_LABEL: Record<string, string> = {
-  LONG_PULLBACK: 'Long Pullback', EPISODIC_PIVOT: 'Episodic Pivot',
-  SHORT_WEAK_BOUNCE: 'เด้งอ่อน (Weak bounce)', PARABOLIC_SHORT: 'วิ่งแนวตั้ง (Parabolic)',
-};
-export const setupLabel = (s: string): string => SETUP_LABEL[s] ?? s;
+export type VerdictKey = 'no_history' | 'lagging' | 'below_ema50' | 'below_ema_long' | 'extended' | 'trap' | 'incomplete' | 'watch';
+export interface LukVerdict { key: VerdictKey; text: string; short: string; reason: string }
 
-const bySetupThenScore = <T extends { score: number; symbol: string }>(a: T, b: T) => b.score - a.score || a.symbol.localeCompare(b.symbol);
-
-/** เรียง score มาก→น้อย (เสมอ → ชื่อหุ้น) */
-export const sortByScore = <T extends { score: number; symbol: string }>(rows: T[]): T[] => [...rows].sort(bySetupThenScore);
-
-export function tabCandidates(cands: LukCandidate[], tab: LukTab): LukCandidate[] {
-  if (tab === 'weak') return [];
-  return sortByScore(tab === 'buy' ? cands : cands.filter(c => c.setup === tab));
+/** คำตัดสิน: เช็คตามลำดับ แถวแรกที่ตรงคือคำตอบ */
+export function verdict(s: LukStock, c: LukStrategyConfig): LukVerdict {
+  const long = `EMA${c.ema_long}`;
+  const [close, e50, eLong] = [fmtNum(s.close), fmtNum(s.ema50), fmtNum(s.ema150)];
+  if (s.bucket == null) {
+    const short = s.bars != null && s.bars < c.ema_long;
+    return {
+      key: 'no_history', text: 'ประวัติราคาไม่พอ', short: 'ประวัติราคาไม่พอ',
+      reason: short ? `มีราคา ${s.bars} แท่ง ต้องมีอย่างน้อย ${c.ema_long} แท่งจึงคิด ${long} และจัดถังได้` : `ขาดข้อมูลราคาปิด EMA50 หรือ ${long} จึงจัดถังไม่ได้`,
+    };
+  }
+  if (s.bucket === 'lagging') {
+    return { key: 'lagging', text: 'ยังไม่ดูตัวนี้', short: 'ยังไม่ดู', reason: `ราคาปิด ${close} ไม่เหนือทั้ง EMA50 ที่ ${e50} และ ${long} ที่ ${eLong}` };
+  }
+  if (s.bucket === 'mediocre') {
+    return aboveEma50(s)
+      ? { key: 'below_ema_long', text: `รอให้กลับขึ้นเหนือ ${long} ก่อน`, short: `รอกลับเหนือ ${long}`, reason: `ราคาปิด ${close} เหนือ EMA50 ที่ ${e50} แต่ยังไม่เหนือ ${long} ที่ ${eLong}` }
+      : { key: 'below_ema50', text: 'รอให้กลับขึ้นเหนือ EMA50 ก่อน', short: 'รอกลับเหนือ EMA50', reason: `ราคาปิด ${close} ไม่เหนือ EMA50 ที่ ${e50} แต่ยังเหนือ ${long} ที่ ${eLong}` };
+  }
+  if (isExtended(s, c)) {
+    return {
+      key: 'extended', text: 'อย่าไล่ รอย่อเข้าหาเส้น', short: 'ยืดไปแล้ว รอย่อ',
+      reason: `ราคาอยู่เหนือ EMA21 ไป ${fmtNum(s.ext_adr)} เท่าของ ADR (เกณฑ์ไม่เกิน ${c.extended_max_adr}) Luk มักรอราว 2–3 สัปดาห์ให้ย่อเข้า EMA`,
+    };
+  }
+  if (s.trap === true) {
+    return { key: 'trap', text: 'เฝ้าได้ แต่ยังไม่รีบเข้า', short: 'เฝ้าได้ ระวังเบรกหลอก', reason: `${trapText(s, c)} ฐานแบบนี้ Luk เตือนว่าเบรกหลอกบ่อย` };
+  }
+  const checks = buildChecks(s, c);
+  const failed = checks.filter(x => x.status === 'fail');
+  const missing = checks.filter(x => x.status === 'none');
+  if (failed.length || missing.length) {
+    return {
+      key: 'incomplete', text: 'เฝ้าได้ ยังไม่ครบเกณฑ์', short: 'เฝ้าได้ ยังไม่ครบเกณฑ์',
+      reason: [
+        failed.length ? `ยังไม่ผ่าน: ${failed.map(x => `${x.label} (${x.detail})`).join(', ')}` : '',
+        missing.length ? `ขาดข้อมูล: ${missing.map(x => x.label).join(', ')}` : '',
+      ].filter(Boolean).join(' · '),
+    };
+  }
+  return {
+    key: 'watch', text: 'เฝ้าหาจุดเข้าในกราฟ 5 นาที', short: 'เฝ้าหาจุดเข้า',
+    reason: `ผ่านเกณฑ์รายวันครบ: กลุ่ม ${fmtSigned(s.group_excess_1m, 2)}% เทียบกับ SET · EMA ห่างกัน ${fmtNum(s.squeeze_adr)} ADR · ราคาห่าง EMA21 ${fmtSigned(s.ext_adr, 2)} ADR`,
+  };
 }
 
-/** จำนวนบนแท็บ — จาก counts{} ในไฟล์ (ไม่มีให้นับจากรายการ) */
-export function tabCounts(d: Pick<LukData, 'counts' | 'candidates' | 'weak'>): Record<LukTab, number> {
-  const c = (s: string, fallback: number) => d.counts[s] ?? fallback;
-  const lp = c('LONG_PULLBACK', d.candidates.filter(x => x.setup === 'LONG_PULLBACK').length);
-  const ep = c('EPISODIC_PIVOT', d.candidates.filter(x => x.setup === 'EPISODIC_PIVOT').length);
-  const weak = WEAK_SETUPS.reduce((n, s) => n + c(s, d.weak.filter(x => x.setup === s).length), 0);
-  return { buy: lp + ep, LONG_PULLBACK: lp, EPISODIC_PIVOT: ep, weak };
+// ── วันประกาศงบ ─────────────────────────────────────────────────────────────
+const BKK_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' });
+
+/** วันประกาศงบแรกหลังวันที่ข้อมูล ของหุ้นที่ขอเท่านั้น · days นับจากวันที่ข้อมูลตามวันที่ไทย */
+export function nextEarnings(calendar: unknown, symbols: string[], asOf: string): Record<string, LukEarnings> {
+  const want = new Set(symbols);
+  const out: Record<string, LukEarnings> = {};
+  for (const r of Array.isArray(calendar) ? calendar : []) {
+    if (!isObj(r) || typeof r.ticker !== 'string' || !want.has(r.ticker) || typeof r.date !== 'string') continue;
+    const at = new Date(r.date);
+    if (Number.isNaN(at.getTime())) continue;
+    const date = BKK_DAY.format(at);
+    if (date <= asOf || (out[r.ticker] && out[r.ticker].date <= date)) continue;
+    out[r.ticker] = { date, predicted: r.status === 'predicted', days: Math.round((Date.parse(date) - Date.parse(asOf)) / 86_400_000) };
+  }
+  return out;
 }
 
-export const TAB_LABEL: Record<LukTab, string> = {
-  buy: 'ฝั่งซื้อ', LONG_PULLBACK: 'Long Pullback', EPISODIC_PIVOT: 'Episodic Pivot', weak: 'หุ้นอ่อนแรง',
-};
-export const TAB_ORDER: LukTab[] = ['buy', 'LONG_PULLBACK', 'EPISODIC_PIVOT', 'weak'];
+// ── ช่องราคา (ตารางใหม่ของ SET จาก config.tick_table) ───────────────────────
+// คิดเป็นจำนวนเต็มหน่วย 0.0001 บาท กันเศษทศนิยม
+const UNIT = 10_000;
+const toInt = (p: number): number => Math.round(p * UNIT);
 
-// ── ธีมซ้ำ ─────────────────────────────────────────────────────────────────
-/** symbol → ชื่อกลุ่มที่แจ้งเตือน (ใช้แปะป้าย "กลุ่มซ้ำ") */
-export function themeBySymbol(alerts: LukThemeAlert[]): Map<string, string> {
-  const m = new Map<string, string>();
-  for (const a of alerts) for (const s of a.symbols) if (!m.has(s)) m.set(s, a.subsector);
-  return m;
+/** ช่องของราคาที่อยู่ใต้ p ลงไป (p ตรงเส้นแบ่ง → ช่องฝั่งล่าง) + ขอบล่างของช่วงนั้น */
+function band(p: number, table: TickTable): { size: number; floor: number } {
+  let floor = 0;
+  for (const [limit, size] of table) {
+    if (limit == null || p <= toInt(limit)) return { size: toInt(size), floor };
+    floor = toInt(limit);
+  }
+  return { size: toInt(table[table.length - 1][1]), floor };
 }
 
-export const themeSentence = (a: LukThemeAlert): string => `${a.subsector} ${a.count} ตัว (${a.symbols.join(', ')})`;
-export const THEME_ADVICE = 'ถ้าเข้าหลายตัวคือเสี่ยงก้อนเดียวกัน จำกัดน้ำหนักรวมของกลุ่ม';
-
-// ── ข้อความในแถว ───────────────────────────────────────────────────────────
-/** "ทำไมติด / ทำอะไรพรุ่งนี้" = note จากไฟล์ + ประโยคตายตัว (ไม่ใช้ AI) */
-export function nextStep(c: LukCandidate): string {
-  return `ผ่าน ${fmtPrice(c.entry_trigger)} ด้วย ORB/VWAP บนกราฟเล็กค่อยพิจารณา`;
+/** ราคาถัดลงไป 1 ช่อง · ราคาที่ไม่ตรงช่อง → ช่องที่ต่ำกว่าถัดไป · ไม่เหลือราคาบวก → null */
+export function tickDown(price: number, table: TickTable): number | null {
+  const p = toInt(price);
+  const { size } = band(p, table);
+  const next = (Math.ceil(p / size) - 1) * size;
+  return next > 0 ? next / UNIT : null;
 }
 
-export function stopText(c: LukCandidate): string {
-  if (c.stop_price == null) return '-';
-  const bits = [c.stop_pct != null ? `−${c.stop_pct.toFixed(2)}%` : '', c.stop_ticks != null ? `${c.stop_ticks} tick` : ''].filter(Boolean);
-  return `${fmtPrice(c.stop_price)}${bits.length ? ` (${bits.join(' · ')})` : ''}`;
+/** จำนวนช่องเมื่อเดินลงทีละช่องจาก from จนถึง (หรือต่ำกว่า) to */
+export function ticksBetween(from: number, to: number, table: TickTable): number {
+  let p = toInt(from);
+  const end = toInt(to);
+  let n = 0;
+  while (p > end) {
+    const { size, floor } = band(p, table);
+    // เดินทั้งช่วงที่ใช้ช่องขนาดเดียวกันในครั้งเดียว (ผลเท่ากับเดินทีละช่อง แต่ไม่ค้างเมื่อราคาสูงมาก)
+    const steps = Math.ceil(p / size) - Math.floor(Math.max(end, floor) / size);
+    n += steps;
+    p = Math.floor(Math.max(end, floor) / size) * size;
+  }
+  return n;
 }
 
-export const fmtSize = (x: number | null | undefined): string => (x == null || !Number.isFinite(x) ? '-' : `${x.toFixed(1)}%`);
-export const fmtRank = (x: number | null | undefined): string => (x == null ? '-' : `#${x}`);
-
-/** ข้อความใต้ตาราง (ตัวเลขจาก config{}) */
-export function sizingNotes(cfg: LukConfig, risk: number | null): string[] {
-  const maxPos = cfgNum(cfg, 'max_position_pct');
-  const ticks = cfgNum(cfg, 'min_stop_ticks');
-  const intraday = cfgNum(cfg, 'intraday_stop_pct');
-  const r = risk != null ? risk.toFixed(2) : (cfgNum(cfg, 'risk_pct') ?? 0).toFixed(2);
-  return [
-    `ขนาดไม้ = risk ${r}% ÷ ระยะ stop (เพดาน ${maxPos ?? '?'}% ของพอร์ต) · stop intraday = จุดเข้าลง ${intraday ?? '?'}% ส่วน stop รายวัน = ถึง low ของวันนี้`,
-    `stop ขั้นต่ำ ${ticks ?? '?'} tick เพราะหุ้นไทยราคา 5–25 บาท stop ${intraday ?? '?'}% = 1–2 tick เท่านั้น`,
-    'ราคาในระบบปรับปันผลแล้ว หุ้นที่เพิ่ง XD จุดเข้าอาจต่างจากราคาจริงเล็กน้อย',
-  ];
+/** ราคาบนช่องที่สูงสุดซึ่งไม่เกิน x */
+function floorToTick(x: number, table: TickTable): number {
+  const p = Math.floor(x * UNIT + 1e-6);
+  const { size } = band(p, table);
+  return (Math.floor(p / size) * size) / UNIT;
 }
 
-export const WEAK_HEADER = 'หุ้นอ่อนแรง (ไม่ใช่สัญญาณชอร์ต · อย่าซื้อ / ถืออยู่ให้ระวัง)';
-export { fmtCfgPct, fmtPct, fmtPrice };
+// ── คำนวณไม้ ────────────────────────────────────────────────────────────────
+export const DEFAULT_PORT = '100000';
+const LOT = 100;
+
+export interface SizeResult {
+  ok: boolean; // ผ่านทุกเกณฑ์และได้อย่างน้อย 1 ล็อต
+  messages: string[];
+  calc: { stopPct: number; ticks: number; shares: number; sizePct: number; loss: number; maxStopPct: number | null; maxEntry: number | null } | null; // null = ใส่เลขไม่ครบ/ผิด
+}
+
+/** ช่องกรอก → ตัวเลข (รับลูกน้ำคั่นหลัก) · ว่างหรือไม่ใช่ตัวเลข → null */
+export function parseInput(v: string): number | null {
+  const t = v.replace(/[,\s]/g, '').replace(/^−/, '-');
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(t) && Number.isFinite(Number(t)) ? Number(t) : null;
+}
+
+export function sizePosition(input: { port: string; entry: string; stop: string }, adrPct: number | null, c: LukStrategyConfig): SizeResult {
+  const bad = (message: string): SizeResult => ({ ok: false, messages: [message], calc: null });
+  const fields = [['พอร์ต', input.port], ['ราคาเข้า', input.entry], ['stop', input.stop]] as const;
+  for (const [name, raw] of fields) {
+    if (!raw.trim()) return bad(`ยังไม่ได้ใส่${name === 'stop' ? ' stop' : name}`);
+    const v = parseInput(raw);
+    if (v == null) return bad(`${name} ต้องเป็นตัวเลข`);
+    if (v <= 0) return bad(`${name} ต้องมากกว่า 0`);
+  }
+  const [port, entry, stop] = fields.map(([, raw]) => parseInput(raw)!);
+  const gap = (toInt(entry) - toInt(stop)) / UNIT;
+  if (gap <= 0) return bad('ราคาเข้าต้องสูงกว่า stop');
+
+  const table = c.tick_table;
+  const stopPct = (gap / entry) * 100;
+  const ticks = ticksBetween(entry, stop, table);
+  const raw = Math.min((port * c.risk_pct) / 100 / gap, (port * c.max_position_pct) / 100 / entry);
+  const shares = Math.floor(raw / LOT + 1e-9) * LOT;
+  const maxStopPct = adrPct != null && adrPct > 0 ? c.max_stop_adr * adrPct : null;
+
+  const messages: string[] = [];
+  let maxEntry: number | null = null;
+  if (maxStopPct == null) messages.push('หุ้นนี้ไม่มีค่า ADR จึงเช็คไม่ได้ว่า stop กว้างเกินเกณฑ์หรือไม่');
+  else if (stopPct > maxStopPct + 1e-9) {
+    const m = maxStopPct < 100 ? floorToTick(stop / (1 - maxStopPct / 100), table) : entry;
+    if (m > stop && ticksBetween(m, stop, table) >= c.min_stop_ticks) maxEntry = m;
+    messages.push(`Stop กว้างเกิน ${c.max_stop_adr} ADR ${maxEntry != null ? `ต้องเข้าไม่เกิน ${fmtNum(maxEntry)}` : '· stop นี้ไม่มีราคาเข้าที่ผ่านทั้งสองเกณฑ์'}`);
+  }
+  if (ticks < c.min_stop_ticks) messages.push(`Stop แคบกว่า ${c.min_stop_ticks} ช่อง ขยับนิดเดียวก็โดน`);
+  if (shares < LOT) messages.push(`พอร์ตนี้ได้ไม่ถึง ${LOT} หุ้นภายใต้ความเสี่ยง ${c.risk_pct}% และเพดาน ${c.max_position_pct}% ของพอร์ต`);
+  return {
+    ok: messages.length === 0, messages: messages.length ? messages : ['ระยะ stop ผ่านเกณฑ์'],
+    calc: { stopPct, ticks, shares, sizePct: ((shares * entry) / port) * 100, loss: shares * gap, maxStopPct, maxEntry },
+  };
+}
+
+// ── 5. หุ้นถังแข็งกระจุกกลุ่มเดียว ─────────────────────────────────────────
+export function leadingClusters(stocks: LukStock[], clusterMin: number): { name: string; symbols: string[] }[] {
+  const m = new Map<string, string[]>();
+  for (const s of bucketStocks(stocks, 'leading')) if (s.subsector) m.set(s.subsector, [...(m.get(s.subsector) ?? []), s.symbol]);
+  return [...m].filter(([, v]) => v.length >= clusterMin).map(([k, symbols]) => ({ name: groupTh(k), symbols }));
+}
