@@ -1,11 +1,10 @@
-// /daily-report — แท็บ Lekkung Growth · SEPA · Market Stage: types ของ daily_report.json + logic ล้วน
+// /daily-report — Lekkung Growth · SEPA · Market Stage: types ของ daily_report.json + logic ล้วน
 // อันดับ / Score / กลุ่ม SEPA ใช้ lib ตัวเดียวกับหน้า /sepa (compositeScore · sepaTier · liquidity) — ห้ามคิดสูตรเอง
 
 import { sepaCompositeScore } from './compositeScore';
 import { tierOf, toNum, type Tier } from './sepaTier';
 import { inMinAdtv } from './liquidity';
 import type { NewsFlag, ChangeNotes } from './dailyReport';
-import { vcpFootprint } from './sepaTier';
 
 export type ScanStatus = 'new' | 'reentry' | 'stay';
 
@@ -79,36 +78,6 @@ export interface GrowthSection {
   dropped_earlier: DroppedRow[];
   headline?: string;
   change_notes?: ChangeNotes;
-}
-
-export type GrowthFilter = 'all' | ScanStatus;
-export const GROWTH_FILTERS: GrowthFilter[] = ['all', 'new', 'stay'];
-
-export function growthCounts(rows: GrowthRow[]): Record<GrowthFilter, number> {
-  const c = { all: rows.length, new: 0, reentry: 0, stay: 0 } as Record<GrowthFilter, number>;
-  for (const r of rows) c[r.status]++;
-  return c;
-}
-
-/** ตัวที่ค่ามากสุดจากค่าจริง (null ไม่นับ) — ใช้กับ "ใกล้ 52W High สุด" / "เหนือ EMA10 มากสุด" */
-export function maxBy<T>(rows: T[], f: (r: T) => number | null | undefined): T | null {
-  let best: T | null = null;
-  let bv = -Infinity;
-  for (const r of rows) {
-    const v = f(r);
-    if (v != null && Number.isFinite(v) && v > bv) { bv = v; best = r; }
-  }
-  return best;
-}
-
-/** '2025-12-31' → 'FY68' · '2026Q3' → 'Q3/69' (ปี พ.ศ. 2 หลัก) */
-export function fyLabel(periodEnd: string | null | undefined): string | null {
-  const m = /^(\d{4})-/.exec(periodEnd ?? '');
-  return m ? `FY${String(Number(m[1]) + 543).slice(-2)}` : null;
-}
-export function quarterLabel(q: string | null | undefined): string | null {
-  const m = /^(\d{4})Q([1-4])$/.exec(q ?? '');
-  return m ? `Q${m[2]}/${String(Number(m[1]) + 543).slice(-2)}` : null;
 }
 
 // ─── SEPA ──────────────────────────────────────────────────────────────────
@@ -190,27 +159,6 @@ export function rankSepa<T extends SepaRawRow>(rows: T[], minAdtv: number): Rank
   return scored.map((x, i) => ({ ...x, rank: i + 1 }));
 }
 
-export type SepaFilter = 'all' | 'ready' | 'watch' | 'fplus' | 'new' | 'near_high';
-export const SEPA_FILTERS: SepaFilter[] = ['all', 'ready', 'watch', 'fplus', 'new', 'near_high'];
-export const NEAR_HIGH_PCT = 2;
-
-export function matchSepa(x: RankedSepa<SepaRow>, f: SepaFilter): boolean {
-  switch (f) {
-    case 'all': return true;
-    case 'ready': return x.tier === 'ready';
-    case 'watch': return x.tier === 'watch';
-    case 'fplus': return x.row.Fundamental_Pass === true;
-    case 'new': return x.row.status === 'new';
-    case 'near_high': return x.fromHigh != null && x.fromHigh >= -NEAR_HIGH_PCT;
-  }
-}
-
-export function sepaFilterCounts(rows: RankedSepa<SepaRow>[]): Record<SepaFilter, number> {
-  const c = {} as Record<SepaFilter, number>;
-  for (const f of SEPA_FILTERS) c[f] = rows.filter(x => matchSepa(x, f)).length;
-  return c;
-}
-
 /** เรียงตามระยะถึง Pivot: ค่า ≥ 0 น้อย→มาก · ค่าติดลบ (ผ่าน Pivot แล้ว) ต่อท้าย · ไม่มี Pivot ท้ายสุด */
 export function pivotSortKey(v: unknown): [number, number] {
   const n = toNum(v);
@@ -222,10 +170,6 @@ export function comparePivot(a: unknown, b: unknown): number {
   const [ga, va] = pivotSortKey(a);
   const [gb, vb] = pivotSortKey(b);
   return ga - gb || va - vb;
-}
-
-export function fplusLabel(v: boolean | null | undefined): string {
-  return v === true ? 'F+' : v === false ? 'ไม่มี F+' : 'ไม่มีข้อมูลงบ';
 }
 
 // ─── Market Stage ──────────────────────────────────────────────────────────
@@ -283,77 +227,9 @@ export interface StageSection {
   headline?: string;
 }
 
-export function sumStages(counts: Record<string, number> | undefined, stages: string[]): number {
-  return stages.reduce((s, k) => s + (counts?.[k] ?? 0), 0);
-}
-
-/** % ของยอดหุ้นสามัญ (ยอดเดียวกันทุกจุด) */
-export function shareOf(n: number, total: number): number {
-  return total > 0 ? (n / total) * 100 : 0;
-}
-
-// ─── SEPA: ประโยคจากกติกา (ฝั่งหน้าเว็บ เพราะอันดับ / Score / กลุ่ม / Pivot ต้องมาจาก lib เดียวกับ /sepa) ───
-
-const pct1 = (v: number) => `${Math.abs(v).toFixed(1)}%`;
-const price2 = (v: number | null) => (v == null ? '—' : v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-
-/** ประโยคเปิดแท็บ SEPA จากอันดับของมุมมองที่เลือก */
-export function sepaHeadline(ranked: RankedSepa<SepaRow>[]): string {
-  if (!ranked.length) return 'วันนี้ไม่มีหุ้นผ่าน SEPA ในมุมมองนี้';
-  const ready = ranked.filter(x => x.tier === 'ready');
-  const withPivot = (xs: RankedSepa<SepaRow>[]) =>
-    xs.map(x => ({ x, p: toNum(x.row.VCP_ToPivot) })).filter((o): o is { x: RankedSepa<SepaRow>; p: number } => o.p != null && o.p >= 0)
-      .sort((a, b) => a.p - b.p);
-  const parts: string[] = [ready.length ? `ใกล้ pivot ${ready.length} ตัว` : 'ยังไม่มีตัวใกล้ pivot'];
-  const near = withPivot(ready)[0] ?? withPivot(ranked)[0];
-  if (near) parts.push(near.p < 0.05 ? `${near.x.row.Ticker} อยู่ที่ Pivot พอดี` : `${near.x.row.Ticker} ห่าง Pivot แค่ ${pct1(near.p)}`);
-  const top = ranked[0];
-  parts.push(`อันดับ 1 ${top.row.Ticker} Score ${Math.round(top.score)}`);
-  return parts.join(' · ');
-}
-
-/** บรรทัด "จับตา" ของการ์ด SEPA (≤ 2 วลี เรียงตามความสำคัญ) */
-export function sepaWatch(x: RankedSepa<SepaRow>): string[] {
-  const out: string[] = [];
-  const toPivot = toNum(x.row.VCP_ToPivot);
-  const pivot = toNum(x.row.VCP_Pivot);
-  if (x.row.price_stale) out.push('⚠️ ราคาค้าง');
-  if (x.tier === 'ready' && toPivot != null) {
-    out.push(toPivot < 0.05
-      ? `อยู่ที่ Pivot ${price2(pivot)} พอดี — เบรคพร้อมวอลุ่ม = จุดซื้อ`
-      : `ห่าง Pivot ${price2(pivot)} อีก ${pct1(toPivot)} — เบรคพร้อมวอลุ่ม = จุดซื้อ`);
-  }
-  else if (toPivot != null && toPivot < 0) out.push(`ผ่าน Pivot ไปแล้ว ${pct1(toPivot)} — ไม่ไล่ รอฐานใหม่`);
-  else if (vcpFootprint(x.row) == null) out.push('ยังไม่มีฐาน — เฝ้าดู');
-  else if (toPivot != null) out.push(`ห่าง Pivot ${price2(pivot)} อีก ${pct1(toPivot)} — ยังไม่เข้าเกณฑ์ 🎯`);
-  if (x.fromHigh != null && x.fromHigh >= -NEAR_HIGH_PCT) out.push('ชิด High รอบปี');
-  return out.slice(0, 2);
-}
-
-// ─── "พรุ่งนี้ดูตัวไหน" — เกณฑ์เลือกหุ้นของแต่ละแท็บ (ฟังก์ชันล้วน มี test) ─────────────────────────
+// ─── เกณฑ์เลือกหุ้นของแผนพรุ่งนี้ (ฟังก์ชันล้วน มี test · ใช้ใน lib/tomorrowPlan) ───
 
 export const WATCH_NEAR_HIGH_PCT = 3; // Growth: ห่าง 52W High ≤ 3%
-export const WATCH_EMA10_THIN_PCT = 1; // Growth: เหนือ EMA10 < 1%
-
-export type GrowthWatchReason = 'near_high' | 'thin_ema10' | 'new';
-export const GROWTH_REASON_LABEL: Record<GrowthWatchReason, string> = {
-  near_high: 'ใกล้ High',
-  thin_ema10: 'เกาะ EMA10 บาง',
-  new: 'เข้าใหม่',
-};
-
-/** Growth: ตัวที่ ห่าง High ≤ 3% · เหนือ EMA10 < 1% · หรือ NEW วันนี้ — ตัวเดียวเข้าหลายเกณฑ์แสดงครั้งเดียว (reasons รวมให้) */
-export function growthWatchlist(rows: GrowthRow[]): { row: GrowthRow; reasons: GrowthWatchReason[] }[] {
-  const out: { row: GrowthRow; reasons: GrowthWatchReason[] }[] = [];
-  for (const row of rows) {
-    const reasons: GrowthWatchReason[] = [];
-    if (row.pct_from_52w_high != null && row.pct_from_52w_high >= -WATCH_NEAR_HIGH_PCT) reasons.push('near_high');
-    if (row.vs_ema10_pct != null && row.vs_ema10_pct < WATCH_EMA10_THIN_PCT) reasons.push('thin_ema10');
-    if (row.status === 'new') reasons.push('new');
-    if (reasons.length) out.push({ row, reasons });
-  }
-  return out;
-}
 
 /** SEPA: เฉพาะใกล้ pivotของมุมมองที่ส่งเข้ามา (rankSepa แล้ว) เรียงระยะถึง Pivot ใกล้ → ไกล (ผ่าน Pivot แล้ว/ไม่มี Pivot ท้ายสุด) */
 export function sepaReadyList(ranked: RankedSepa<SepaRow>[]): RankedSepa<SepaRow>[] {

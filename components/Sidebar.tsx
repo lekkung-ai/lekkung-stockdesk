@@ -81,7 +81,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     section: 'Scanner',
     items: [
-      { label: 'สรุปสแกนรายวัน', href: '/daily-report', icon: ClipboardList },
+      { label: 'แผนพรุ่งนี้', href: '/daily-report', icon: ClipboardList },
       { label: 'Quant Scanner', href: '/scanner', icon: ScanLine },
       { label: 'Lekkung Stock Scanner', href: '/scan-desk', icon: ListFilter },
       { label: 'RS Leaders', href: '/rs-leaders', icon: Trophy },

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { sepaCompositeScore } from './compositeScore';
 import {
-  rankSepa, comparePivot, fplusLabel, fyLabel, quarterLabel, maxBy, sumStages, sepaFilterCounts, matchSepa,
-  SEPA_FILTERS, sepaHeadline, sepaWatch, type SepaRawRow, type SepaRow,
+  rankSepa, comparePivot, sepaReadyList, stageWatchLists, type SepaRawRow, type SepaRow, type StageMove, type StageSection,
 } from './dailyReportTabs';
 
 const raw = (Ticker: string, RS_Rating: number, fromHigh: string, adtv: number | null, f: boolean | null = null): SepaRawRow =>
@@ -31,95 +30,7 @@ describe('pivot sort', () => {
   });
 });
 
-describe('labels', () => {
-  it('F+ wording', () => {
-    expect([fplusLabel(true), fplusLabel(false), fplusLabel(null)]).toEqual(['F+', 'ไม่มี F+', 'ไม่มีข้อมูลงบ']);
-  });
-  it('growth periods', () => {
-    expect(fyLabel('2025-12-31')).toBe('FY68');
-    expect(quarterLabel('2026Q3')).toBe('Q3/69');
-    expect(fyLabel(null)).toBeNull();
-  });
-  it('maxBy ignores null', () => {
-    expect(maxBy([{ v: null }, { v: -3 }, { v: -1 }], x => x.v)).toEqual({ v: -1 });
-  });
-  it('sumStages', () => {
-    expect(sumStages({ Bull: 2, 'S.Bull': 3 }, ['Bull', 'S.Bull', 'Bear'])).toBe(5);
-  });
-});
-
-describe('sepa filter counts', () => {
-  it('count = rows the filter shows', () => {
-    const rows = [
-      { ...raw('A', 90, '-1%', 10, true), status: 'new' },
-      { ...raw('B', 85, '-5%', 10), status: 'new' },
-      { ...raw('C', 70, '-20%', 10), status: 'stay' },
-    ] as unknown as SepaRow[];
-    const ranked = rankSepa(rows, 0);
-    const c = sepaFilterCounts(ranked);
-    for (const f of SEPA_FILTERS) expect(c[f]).toBe(ranked.filter(x => matchSepa(x, f)).length);
-    expect(c.near_high).toBe(1);
-    expect(c.fplus).toBe(1);
-  });
-});
-
-describe('SEPA sentences (rule-based)', () => {
-  const row = (t: string, o: Partial<SepaRow>) =>
-    ({ Ticker: t, RS_Rating: 90, '%_From_High': '-5%', 'ADTV(MB)': 10, Fundamental_Pass: true, status: 'stay', price_stale: false, ...o }) as unknown as SepaRow;
-  const readyRow = (t: string, toPivot: number, rs = 90) =>
-    row(t, { RS_Rating: rs, VCP_Contracting: true, VCP_T: 2, VCP_ToPivot: toPivot, VCP_Pivot: 20, VCP_Footprint: '9W 13/4 2T' });
-
-  it('headline: ready count · nearest pivot among ready · rank 1 with score', () => {
-    const ranked = rankSepa([readyRow('AAA', 3.2, 99), readyRow('BBB', 1.5, 80), row('CCC', {})], 0);
-    const h = sepaHeadline(ranked);
-    expect(h.startsWith('ใกล้ pivot 2 ตัว · BBB ห่าง Pivot แค่ 1.5% · อันดับ 1 ')).toBe(true);
-    expect(h).toContain(`Score ${Math.round(ranked[0].score)}`);
-    expect(h).toContain(`อันดับ 1 ${ranked[0].row.Ticker}`);
-  });
-
-  it('headline when nothing is ready / empty view', () => {
-    const ranked = rankSepa([row('CCC', {})], 0);
-    expect(sepaHeadline(ranked).startsWith('ยังไม่มีตัวใกล้ pivot · อันดับ 1 CCC')).toBe(true);
-    expect(sepaHeadline([])).toBe('วันนี้ไม่มีหุ้นผ่าน SEPA ในมุมมองนี้');
-  });
-
-  it('watch lines by priority (≤ 2)', () => {
-    const [r] = rankSepa([readyRow('A', 2.5)], 0);
-    expect(sepaWatch(r)[0]).toBe('ห่าง Pivot 20.00 อีก 2.5% — เบรคพร้อมวอลุ่ม = จุดซื้อ');
-    const [at] = rankSepa([readyRow('Z', 0)], 0);
-    expect(sepaWatch(at)[0]).toBe('อยู่ที่ Pivot 20.00 พอดี — เบรคพร้อมวอลุ่ม = จุดซื้อ');
-    expect(sepaHeadline([at])).toContain('Z อยู่ที่ Pivot พอดี');
-    const [p] = rankSepa([row('B', { VCP_ToPivot: -4, VCP_Pivot: 10, VCP_Footprint: '6W 10/3 2T' })], 0);
-    expect(sepaWatch(p)[0]).toBe('ผ่าน Pivot ไปแล้ว 4.0% — ไม่ไล่ รอฐานใหม่');
-    const [n] = rankSepa([row('C', { VCP_Footprint: 'no base', '%_From_High': '-1%' })], 0);
-    expect(sepaWatch(n)).toEqual(['ยังไม่มีฐาน — เฝ้าดู', 'ชิด High รอบปี']);
-    const [st] = rankSepa([row('D', { price_stale: true, VCP_Footprint: 'no base', '%_From_High': '-1%' })], 0);
-    expect(sepaWatch(st)).toEqual(['⚠️ ราคาค้าง', 'ยังไม่มีฐาน — เฝ้าดู']);
-  });
-});
-
-import { growthWatchlist, sepaReadyList, stageWatchLists, type GrowthRow, type StageMove, type StageSection } from './dailyReportTabs';
-
 describe('tomorrow watchlist rules', () => {
-  const g = (ticker: string, o: Partial<GrowthRow>) =>
-    ({ ticker, status: 'stay', pct_from_52w_high: -10, vs_ema10_pct: 3, ...o }) as unknown as GrowthRow;
-
-  it('Growth: near High ≤3% · EMA10 <1% · NEW — one entry per stock with all reasons', () => {
-    const list = growthWatchlist([
-      g('A', { pct_from_52w_high: -3 }),                       // ใกล้ High (ขอบ)
-      g('B', { vs_ema10_pct: 0.9 }),                           // เกาะ EMA10 บาง
-      g('C', { status: 'new' }),                               // เข้าใหม่
-      g('D', { pct_from_52w_high: -1, vs_ema10_pct: 0.2, status: 'new' }), // หลายเหตุผล
-      g('E', { pct_from_52w_high: -3.1, vs_ema10_pct: 1 }),     // ไม่เข้าเกณฑ์
-    ]);
-    expect(list.map(x => x.row.ticker)).toEqual(['A', 'B', 'C', 'D']);
-    expect(list[3].reasons).toEqual(['near_high', 'thin_ema10', 'new']);
-  });
-
-  it('Growth: nobody qualifies → empty', () => {
-    expect(growthWatchlist([g('E', {}), g('F', { pct_from_52w_high: null, vs_ema10_pct: null })])).toEqual([]);
-  });
-
   it('SEPA: ready only, nearest pivot first, passed/none last', () => {
     const rows = [
       raw('P', 90, '-5%', 10), raw('Q', 90, '-5%', 10), raw('R', 90, '-5%', 10), raw('S', 90, '-5%', 10),

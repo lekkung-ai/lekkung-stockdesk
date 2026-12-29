@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest';
+import fixture from './fixtures/tomorrowPlan.2026-12-29.json';
+import type { DailyReport } from './dailyReport';
+import { buildPlan, nextTradingDay, splitNames, toEntryPct, type PlanInputs } from './tomorrowPlan';
+
+const inMap = new Set(fixture.inMap), funds = new Set(fixture.funds);
+const REAL: PlanInputs = {
+  report: fixture.report as unknown as DailyReport,
+  sepaScan: fixture.sepaScan,
+  adtv: fixture.adtv,
+  isStock: t => inMap.has(t) && !funds.has(t),
+};
+
+describe('แผนพรุ่งนี้ จากสแกนจริง 29 ธ.ค. 2026', () => {
+  const plan = buildPlan(REAL);
+
+  it('ใกล้จุดเข้า 13 ตัว: ราคา / ต้องผ่าน / อีก / ออก / สูตรที่ให้ราคา', () => {
+    expect(plan.rows.map(r => [r.ticker, r.close, r.entry, r.away.toFixed(1), r.stop, r.from[0].key])).toEqual([
+      ['MAJOR', 9.8, 9.82, '0.2', 9.44, 'daytrade'],
+      ['NSL', 24.7, 24.8, '0.4', null, 'growth'],
+      ['CPALL', 51.75, 52, '0.5', 51, 'daytrade'],
+      ['BJC', 22.15, 22.35, '0.9', 21.25, 'daytrade'],
+      ['LH', 3.74, 3.78, '1.1', 3.7, 'daytrade'],
+      ['HANA', 45.4, 46.2, '1.7', 42.75, 'sepa'],
+      ['CBG', 66.25, 67.75, '2.2', null, 'growth'],
+      ['PSL', 8.9, 9.14, '2.6', 8.5, 'sepa'],
+      ['AAI', 4.2, 4.34, '3.2', 4.02, 'sepa'],
+      ['III', 4.62, 4.78, '3.3', 4.44, 'sepa'],
+      ['TKN', 5.28, 5.48, '3.6', 5.05, 'sepa'],
+      ['HTECH', 4.74, 4.94, '4.0', 4.58, 'sepa'],
+      ['BCH', 11.35, 11.95, '5.0', 11.1, 'sepa'],
+    ]);
+  });
+
+  it('ไม่มีกองทุน / ไม่มีจุดเข้า / สภาพคล่องต่ำ', () => {
+    for (const t of ['VAYU1', 'TTW', 'PLAT']) expect(plan.rows.some(r => r.ticker === t)).toBe(false);
+  });
+
+  it('เข้าใหม่ / หลุด และวันทำการถัดไป', () => {
+    expect([...plan.changes.sepa!.added].sort()).toEqual(['AAI', 'BCH', 'HANA', 'III', 'KCE', 'RCL']);
+    expect([...plan.changes.growth!.added].sort()).toEqual(['BDMS', 'CENTEL', 'COM7', 'CREDIT', 'MC', 'SIS', 'TFG']);
+    expect([...plan.changes.growth!.dropped].sort()).toEqual(['KCG', 'KGI', 'MGC']);
+    expect(plan.nextDay).toBe('2026-12-30');
+  });
+
+  it('ป้ายสูตร: ติดทั้ง SEPA + Growth · "ใหม่" ไม่ขึ้นกับ Daytrade', () => {
+    const cbg = plan.rows.find(r => r.ticker === 'CBG')!;
+    expect(cbg.from.map(f => f.key)).toEqual(['growth', 'sepa', 'daytrade']);
+    expect(cbg.both).toBe(true);
+    expect(plan.rows.find(r => r.ticker === 'HANA')!.from[0].isNew).toBe(true);
+    expect(plan.rows.flatMap(r => r.from).some(f => f.key === 'daytrade' && f.isNew)).toBe(false);
+    expect(plan.rows.find(r => r.ticker === 'MAJOR')!.relVol).toBeGreaterThan(1);
+  });
+});
+
+const dt = (o = {}) => ({ ticker: 'AAA', status: 'new', close: 10, trigger: 10.2, stop: 9.8, rel_vol: 2, rv_tier: 'hi', min_vol_1030: 1e6, price_stale: false, events: [], ...o });
+const se = (o = {}) => ({ Ticker: 'AAA', status: 'stay', Price: 10, RS_Rating: 90, '%_From_High': '-5%', 'ADTV(MB)': 20, VCP_Contracting: true, VCP_T: 2, VCP_Pivot: 10.4, VCP_ToPivot: 3.8, VCP_Footprint: '9W 13/4 2T', price_stale: false, events: [], ...o });
+const gr = (o = {}) => ({ ticker: 'AAA', status: 'stay', close: 10, high_52w: 10.1, pct_from_52w_high: -1, price_stale: false, events: [], ...o });
+const run = (o: { d?: object[]; s?: object[]; g?: object[]; adtv?: number; stock?: boolean; scan?: PlanInputs['sepaScan'] }) => buildPlan({
+  report: { date: '2026-12-30', daytrade: { page: '/x', rows: o.d ?? [], dropped: [] }, sepa: { page: '/x', rows: o.s ?? [], prev_rows: [], dropped: [] }, growth: { page: '/x', rows: o.g ?? [], dropped: [] } } as unknown as DailyReport,
+  sepaScan: o.scan ?? [{ Ticker: 'AAA', VCP_Pivot: 10.4, VCP_Stop: 9.67 }],
+  adtv: { AAA: o.adtv ?? 20 },
+  isStock: () => o.stock ?? true,
+}).rows;
+
+describe('กติกาการรวมแถว', () => {
+  it('อีก % = (ต้องผ่าน − ปิด) ÷ ต้องผ่าน', () => {
+    expect(toEntryPct(9.5, 10)).toBeCloseTo(5);
+    expect(toEntryPct(10, 10)).toBe(0);
+  });
+
+  it('หลายสูตร: ราคา SEPA → Daytrade → Growth หุ้นละแถวเดียว · จุดออกมาจากสูตรเดียวกับจุดเข้า', () => {
+    const [a, ...rest] = run({ s: [se()], d: [dt()], g: [gr()] });
+    expect(rest).toEqual([]);
+    expect([a.entry, a.stop, a.from.map(f => f.key)]).toEqual([10.4, 9.67, ['sepa', 'daytrade', 'growth']]);
+    const [b] = run({ d: [dt()], g: [gr()] });
+    expect([b.entry, b.stop]).toEqual([10.2, 9.8]);
+  });
+
+  it('สูตรที่ให้ราคาไม่มีจุดออก → "—" ไม่ยืมของสูตรอื่น', () => {
+    const [a] = run({ s: [se()], d: [dt()], scan: [] });
+    expect([a.entry, a.stop]).toEqual([10.4, null]);
+    const [b] = run({ s: [se()], scan: [{ Ticker: 'AAA', VCP_Pivot: 11, VCP_Stop: 10.2 }] }); // sepa.json คนละรอบ
+    expect(b.stop).toBeNull();
+    const [c] = run({ d: [dt({ rv_tier: 'mid' })], g: [gr()] }); // Daytrade ไม่เข้าเงื่อนไข → ราคา Growth ไม่มีจุดออก
+    expect([c.entry, c.stop, c.from.map(f => f.key)]).toEqual([10.1, null, ['growth', 'daytrade']]);
+  });
+
+  it('ตัดออก: ราคาค้าง · สภาพคล่อง · ไม่ใช่หุ้นใน sector_map · จุดเข้าต่ำกว่าราคาหรือไม่มี', () => {
+    expect(run({ d: [dt({ price_stale: true })] })).toEqual([]);
+    expect(run({ d: [dt()], adtv: 4.9 })).toEqual([]);
+    expect(run({ d: [dt()], stock: false })).toEqual([]);
+    expect(run({ d: [dt({ trigger: 9.9 })] })).toEqual([]);
+    expect(run({ d: [dt({ trigger: null })] })).toEqual([]);
+    expect(run({ g: [gr({ pct_from_52w_high: -3.1 })] })).toEqual([]);
+  });
+
+  it('ข้อมูลหายทั้งไฟล์หรือทั้งส่วนแล้วไม่พัง', () => {
+    const none = { sepaScan: [], adtv: {}, isStock: () => true };
+    const empty = buildPlan({ ...none, report: null });
+    expect([empty.rows, empty.date, empty.nextDay]).toEqual([[], null, null]);
+    expect(empty.changes).toEqual({ sepa: null, growth: null, daytrade: null, stage: null });
+    const nulls = { date: '2026-12-30', calendar: null, daytrade: null, growth: null, sepa: null, market_stage: null } as unknown as DailyReport;
+    expect(buildPlan({ ...none, report: nulls }).rows).toEqual([]);
+  });
+
+  it('ก่อนวันหยุดขึ้นวันทำการจริง: 30 ธ.ค. → 4 ม.ค.', () => {
+    expect(nextTradingDay('2026-12-30')).toBe('2027-01-04');
+    const report = { date: '2026-12-30', calendar: { next_trading_day: '2027-01-04' } } as unknown as DailyReport;
+    expect(buildPlan({ report, sepaScan: [], adtv: {}, isStock: () => true }).nextDay).toBe('2027-01-04');
+  });
+
+  it('เกิน 8 ชื่อย่อ', () => {
+    const n = Array.from({ length: 10 }, (_, i) => `T${i}`);
+    expect(splitNames(n).more).toEqual(['T8', 'T9']);
+    expect(splitNames(n.slice(0, 8)).more).toEqual([]);
+  });
+});
