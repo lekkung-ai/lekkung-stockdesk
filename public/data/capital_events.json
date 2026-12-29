@@ -1,26 +1,28 @@
 {
- "generated_at": "2026-12-28T21:01:54+07:00",
- "as_of": "2026-12-28",
+ "generated_at": "2026-12-29T09:02:23+07:00",
+ "as_of": "2026-12-29",
  "schema_version": 1,
  "sources": {
   "set_news": {
-   "headlines": 25,
-   "fetched_now": 0,
+   "headlines": 28,
+   "fetched_now": 3,
    "pending": 0
   },
   "settrade_calendar": {
    "ok": true
   },
-  "requests": 4
+  "requests": 7
  },
  "counts": {
-  "listing": 10,
+  "listing": 12,
   "board": 5,
   "ro_result": 2,
-  "XR": 2,
+  "XR": 3,
   "XW": 1
  },
- "warnings": [],
+ "warnings": [
+  "SOLAR 108642501: dropped - PP allottees do not add up to the new shares"
+ ],
  "events": [
   {
    "id": "LIST:BTS:2026-12-03:108362101",
@@ -528,6 +530,76 @@
    }
   },
   {
+   "id": "LIST:AJA:2026-12-30:108642601",
+   "kind": "listing",
+   "ticker": "AJA",
+   "announce_date": "2026-12-29",
+   "date": "2026-12-30",
+   "source_type": "CB",
+   "shares": {
+    "old": 5768465131,
+    "new": 13888888,
+    "total": 5782354019,
+    "basis": "actual"
+   },
+   "price": 0.09,
+   "prices": null,
+   "ratio": {
+    "a": 1.0,
+    "b": 11111.1104
+   },
+   "allottees": [],
+   "subscription": [
+    "2026-12-23"
+   ],
+   "par": 0.1,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108642601",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108642601&symbol=AJA",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS291220260800032450T.pdf"
+   }
+  },
+  {
+   "id": "LIST:TL:2026-12-30:108642701",
+   "kind": "listing",
+   "ticker": "TL",
+   "announce_date": "2026-12-29",
+   "date": "2026-12-30",
+   "source_type": "PP+RO",
+   "shares": {
+    "old": 5699252147,
+    "new": 1252262276,
+    "total": 6951514423,
+    "basis": "actual"
+   },
+   "price": 0.5,
+   "prices": null,
+   "ratio": {
+    "a": 9.0,
+    "b": 1.0
+   },
+   "allottees": [
+    {
+     "name": "นางสาวเจษฎาภรณ์ ใฝ่หาแสงธรรม",
+     "shares": 688200000
+    }
+   ],
+   "subscription": [
+    "2026-12-11",
+    "2026-12-18"
+   ],
+   "par": 1.0,
+   "note": null,
+   "origin": {
+    "source": "set-news",
+    "news_id": "108642701",
+    "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108642701&symbol=TL",
+    "pdf": "https://weblink.set.or.th/dat/news/202612/0282NWS291220260800041480T.pdf"
+   }
+  },
+  {
    "id": "XW:JAK:2027-01-07",
    "kind": "XW",
    "ticker": "JAK",
@@ -548,6 +620,34 @@
    "shares": {
     "old": 320000000,
     "new": 100000000,
+    "basis": "max"
+   },
+   "linked": null,
+   "origin": {
+    "source": "settrade-calendar"
+   }
+  },
+  {
+   "id": "XR:FTREIT:2027-01-19",
+   "kind": "XR",
+   "ticker": "FTREIT",
+   "date": "2027-01-19",
+   "record_date": "2027-01-20",
+   "subscription": {
+    "begin": null,
+    "end": null
+   },
+   "ratio": {
+    "old": null,
+    "new": null,
+    "text": null
+   },
+   "price": null,
+   "rights_for": "หุ้นสามัญ",
+   "allot_share": 182000000,
+   "shares": {
+    "old": null,
+    "new": 182000000,
     "basis": "max"
    },
    "linked": null,
@@ -1071,6 +1171,79 @@
    "kind": "listing",
    "ticker": "FORTH",
    "date": "2026-12-28",
+   "reason": "PP allottees do not add up to the new shares"
+  },
+  "108642701": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "TL",
+   "date": "2026-12-29",
+   "data": {
+    "ticker": "TL",
+    "date": "2026-12-30",
+    "source_type": "PP+RO",
+    "shares": {
+     "old": 5699252147,
+     "new": 1252262276,
+     "total": 6951514423,
+     "basis": "actual"
+    },
+    "price": 0.5,
+    "prices": null,
+    "ratio": {
+     "a": 9.0,
+     "b": 1.0
+    },
+    "allottees": [
+     {
+      "name": "นางสาวเจษฎาภรณ์ ใฝ่หาแสงธรรม",
+      "shares": 688200000
+     }
+    ],
+    "subscription": [
+     "2026-12-11",
+     "2026-12-18"
+    ],
+    "par": 1.0,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0282NWS291220260800041480T.pdf"
+  },
+  "108642601": {
+   "status": "ok",
+   "kind": "listing",
+   "ticker": "AJA",
+   "date": "2026-12-29",
+   "data": {
+    "ticker": "AJA",
+    "date": "2026-12-30",
+    "source_type": "CB",
+    "shares": {
+     "old": 5768465131,
+     "new": 13888888,
+     "total": 5782354019,
+     "basis": "actual"
+    },
+    "price": 0.09,
+    "prices": null,
+    "ratio": {
+     "a": 1.0,
+     "b": 11111.1104
+    },
+    "allottees": [],
+    "subscription": [
+     "2026-12-23"
+    ],
+    "par": 0.1,
+    "note": null
+   },
+   "pdf": "https://weblink.set.or.th/dat/news/202612/0000NWS291220260800032450T.pdf"
+  },
+  "108642501": {
+   "status": "invalid",
+   "kind": "listing",
+   "ticker": "SOLAR",
+   "date": "2026-12-29",
    "reason": "PP allottees do not add up to the new shares"
   }
  }
