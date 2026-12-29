@@ -128,7 +128,19 @@ function GroupSection({ stocks }: { stocks: LukStock[] }) {
   return (
     <section className="space-y-4">
       <div><h2 className={H2}>2. กลุ่มไหนแข็ง</h2><div className={SOFT}>ผลตอบแทน 1 เดือนของกลุ่ม เทียบกับ SET</div></div>
-      <div className={`${CARD} overflow-x-auto px-3 py-2`} tabIndex={0} role="region" aria-label="ตารางกลุ่ม">
+      <ul className={`${CARD} divide-y divide-[#252b38] px-4 md:hidden`} data-testid="luk-groups-list">
+        {rows.map(g => (
+          <li key={g.key} className="space-y-1.5 py-3">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="min-w-0">{g.name}</span>
+              {g.excess == null ? <span className={`whitespace-nowrap ${MUTED}`}>ไม่มีข้อมูล</span> : <ExcessValue excess={g.excess} />}
+            </div>
+            {g.excess != null && <div className="flex"><ExcessBar excess={g.excess} max={max} /></div>}
+            <div className={`break-words text-[14px] ${SOFT}`}>{g.symbols.join(', ')}</div>
+          </li>
+        ))}
+      </ul>
+      <div className={`${CARD} hidden overflow-x-auto px-3 py-2 md:block`} tabIndex={0} role="region" aria-label="ตารางกลุ่ม">
         <table className="w-full min-w-[620px] border-separate border-spacing-0" data-testid="luk-groups">
           <thead>
             <tr className={`text-[13px] ${MUTED}`}>
@@ -144,10 +156,8 @@ function GroupSection({ stocks }: { stocks: LukStock[] }) {
                 <td className={CELL}>
                   {g.excess == null ? <span className={MUTED}>ไม่มีข้อมูล</span> : (
                     <div className="flex items-center gap-3">
-                      <div className="relative h-2.5 flex-1 rounded-[3px] bg-[#1b2230]" aria-hidden>
-                        <div className={`absolute h-2.5 rounded-[3px] ${g.excess > 0 ? 'left-1/2 bg-[#6fd49a]' : 'right-1/2 bg-[#f2a07b]'}`} style={{ width: `${(Math.abs(g.excess) / max) * 49}%` }} />
-                      </div>
-                      <b className={`w-[60px] text-right tabular-nums ${signColor(g.excess)}`}>{fmtSigned(g.excess)}%</b>
+                      <ExcessBar excess={g.excess} max={max} />
+                      <ExcessValue excess={g.excess} />
                     </div>
                   )}
                 </td>
@@ -159,6 +169,18 @@ function GroupSection({ stocks }: { stocks: LukStock[] }) {
       </div>
     </section>
   );
+}
+
+function ExcessBar({ excess, max }: { excess: number; max: number }) {
+  return (
+    <div className="relative h-2.5 flex-1 rounded-[3px] bg-[#1b2230]" aria-hidden>
+      <div className={`absolute h-2.5 rounded-[3px] ${excess > 0 ? 'left-1/2 bg-[#6fd49a]' : 'right-1/2 bg-[#f2a07b]'}`} style={{ width: `${(Math.abs(excess) / max) * 49}%` }} />
+    </div>
+  );
+}
+
+function ExcessValue({ excess }: { excess: number }) {
+  return <b className={`w-[60px] shrink-0 text-right tabular-nums ${signColor(excess)}`}>{fmtSigned(excess)}%</b>;
 }
 
 // ── 3. หุ้นอยู่ถังไหน ────────────────────────────────────────────────────────
