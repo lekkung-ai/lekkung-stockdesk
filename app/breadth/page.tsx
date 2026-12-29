@@ -1,6 +1,6 @@
 // /breadth — หน้า static (○): server อ่าน breadth / overview / market_stage ตอน build แล้วส่งเฉพาะตัวเลขสรุปให้ client
 import path from 'path';
-import { breadthConfig, breadthGeneratedAt, breadthRows, marketStage, setIndexBars } from '@/lib/breadthData';
+import { breadthConfig, breadthGeneratedAt, breadthRows, marketStage, setIndexBars, tradableHistory } from '@/lib/breadthData';
 import { tradableView } from '@/lib/breadthView';
 import { isFund } from '@/lib/fundFilter';
 import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
@@ -17,6 +17,7 @@ export default function BreadthPage() {
     <BreadthClient
       generatedAt={breadthGeneratedAt}
       rows={breadthRows}
+      history={tradableHistory}
       bars={setIndexBars}
       stage={marketStage}
       config={breadthConfig}

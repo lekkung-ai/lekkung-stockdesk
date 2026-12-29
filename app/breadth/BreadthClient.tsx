@@ -2,13 +2,14 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import BreadthLineChart, { type BreadthSeriesSpec } from '@/components/breadth/BreadthLineChart';
-import NetHighLowChart from '@/components/breadth/NetHighLowChart';
+import BreadthLineChart, { type BreadthSeriesSpec, type MaRow } from '@/components/breadth/BreadthLineChart';
+import NetBarChart from '@/components/breadth/NetBarChart';
 import SetIndexChart from '@/components/breadth/SetIndexChart';
+import { CHART_H } from '@/components/breadth/chartBase';
 import FullWidthPage from '@/components/FullWidthPage';
-import type { BreadthRow, MarketStage, SetIndexBar, breadthConfig } from '@/lib/breadthData';
+import type { BreadthRow, MarketStage, SetIndexBar, TradableHistory, breadthConfig } from '@/lib/breadthData';
 import {
-  breadthSentence, changeOver, countOf, netHighLow, overHalf, parseStageRule, rangeOptions, sharePct,
+  breadthSentence, changeOver, countOf, netHighLow, overHalf, parseStageRule, rangeOptions, sharePct, upDownRows,
   CHANGE_DAYS, HALF, type Share, type TradableView,
 } from '@/lib/breadthView';
 import { formatThaiDay } from '@/lib/sectorFlow';
@@ -42,6 +43,7 @@ function Bar({ pct }: { pct: number | null }) {
 interface Props {
   generatedAt: string | null;
   rows: BreadthRow[];
+  history?: TradableHistory | null; // breadth_tradable ใน breadth.json · ไม่มี = ไม่มีปุ่มสลับและไม่มีกราฟหุ้นขึ้นลบลง
   bars: SetIndexBar[];
   stage: MarketStage | null;
   config: typeof breadthConfig;
@@ -50,19 +52,24 @@ interface Props {
   tradable: TradableView | null;
 }
 
-export default function BreadthClient({ generatedAt, rows, bars, stage, config, light, lastFtd, tradable }: Props) {
+export default function BreadthClient({ generatedAt, rows, history = null, bars, stage, config, light, lastFtd, tradable }: Props) {
   const ranges = rangeOptions(rows.length);
   const [range, setRange] = useState(ranges.at(-1) ?? rows.length);
   const [on, setOn] = useState<string[]>(['pct_above_ma50', 'pct_above_ma200']);
+  const [set, setSet] = useState<'liquid' | 'all'>(history ? 'liquid' : 'all');
   const [helpOpen, setHelpOpen] = useState(false);
 
   const last = rows.at(-1) ?? null;
   const shownRows = useMemo(() => rows.slice(-range), [rows, range]);
   const shownBars = useMemo(() => bars.slice(-range), [bars, range]);
+  const maRows = useMemo<MaRow[]>(() => (history && set === 'liquid' ? history.rows.slice(-range) : shownRows), [history, set, range, shownRows]);
+  const upDown = useMemo(() => (history ? upDownRows(history.rows.slice(-range), set) : []), [history, set, range]);
   const net = useMemo(() => netHighLow(shownRows), [shownRows]);
   const series = useMemo(() => SERIES.filter(s => on.includes(s.key)), [on]);
   const high = countOf(last?.pct_new_52wh, last?.denom_52w), low = countOf(last?.pct_new_52wl, last?.denom_52w);
   const rule = parseStageRule(stage?.rule);
+  const today = history?.rows.at(-1);
+  const setName = history && set === 'liquid' ? `ซื้อขาย ≥ ${history.minMb} ลบ./วัน` : 'ทุกหุ้น';
   const base = changeOver(rows, 'pct_above_ma50')?.from;
 
   return (
@@ -121,7 +128,7 @@ export default function BreadthClient({ generatedAt, rows, bars, stage, config, 
           <p className="mb-2 mt-1 text-[16px] text-white/80">
             ทำ High <b className={`text-[24px] tabular-nums ${UP}`}>{high ?? '—'}</b> ตัว · Low <b className={`text-[24px] tabular-nums ${DOWN}`}>{low ?? '—'}</b> ตัว
           </p>
-          {net.length > 0 && <NetHighLowChart rows={net} />}
+          {net.length > 0 && <NetBarChart rows={net} upLabel="High" downLabel="Low" height="h-[190px]" testId="chart-hl" />}
           <p className="mt-2 text-[14px] text-white/60">แท่ง = High ลบ Low ต่อวัน (จำนวนตัว) · เหนือศูนย์ = ทำ High มากกว่า</p>
         </section>
 
@@ -142,7 +149,7 @@ export default function BreadthClient({ generatedAt, rows, bars, stage, config, 
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className={H2}>ดัชนีกับหุ้นส่วนใหญ่ไปทางเดียวกันไหม</h2>
-            <p className="text-[14px] text-white/60">สองกราฟใช้วันเดียวกัน อ่านขึ้นลงเทียบกันได้</p>
+            <p className="text-[14px] text-white/60">{history ? 'สามกราฟ' : 'สองกราฟ'}ใช้วันเดียวกัน อ่านขึ้นลงเทียบกันได้</p>
           </div>
           {ranges.length > 0 && (
             <div className="flex items-center gap-1" role="group" aria-label="ช่วงเวลา (วันทำการ)">
@@ -156,6 +163,18 @@ export default function BreadthClient({ generatedAt, rows, bars, stage, config, 
         </div>
         <h3 className="mb-1 text-[16px] font-semibold text-white">ดัชนี SET <span className="text-[14px] font-normal text-white/65">· ลูกศรแดง DD = วันขายหนัก · ลูกศรเขียว FTD = วันยืนยันการกลับตัว</span></h3>
         <SetIndexChart bars={shownBars} />
+        {history && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/[0.07] pt-4">
+            <span className="text-[15px] text-white/70">สองกราฟด้านล่างนับจาก</span>
+            <div className="flex rounded-xl border border-white/[0.1] bg-white/[0.04] p-1" role="group" aria-label="ชุดหุ้น">
+              {([['all', 'ทุกหุ้น'], ['liquid', `ซื้อขาย ≥ ${history.minMb} ลบ./วัน`]] as const).map(([k, label]) => (
+                <button key={k} type="button" onClick={() => setSet(k)} aria-pressed={set === k} data-testid={`set-${k}`}
+                  className={`min-h-11 rounded-lg px-3 text-[15px] font-semibold sm:px-4 ${set === k ? 'bg-[#338ced] text-white' : 'text-white/70 hover:text-white'}`}>{label}</button>
+              ))}
+            </div>
+            {set === 'liquid' && today?.n != null && <span className="text-[14px] text-white/65">วันล่าสุด {today.n.toLocaleString('en-US')} ตัว</span>}
+          </div>
+        )}
         <div className="mb-1 mt-4 flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-[16px] font-semibold text-white">% หุ้นเหนือเส้นค่าเฉลี่ย <span className="text-[14px] font-normal text-white/65">· เส้นประ = {HALF}%</span></h3>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="เลือกเส้น">
@@ -170,7 +189,16 @@ export default function BreadthClient({ generatedAt, rows, bars, stage, config, 
             })}
           </div>
         </div>
-        <BreadthLineChart rows={shownRows} series={series} />
+        <BreadthLineChart rows={maRows} series={series} />
+        {history && (
+          <div data-testid="updown">
+            <h3 className="mt-4 text-[16px] font-semibold text-white">หุ้นขึ้นลบหุ้นลงรายวัน <span className="text-[14px] font-normal text-white/65">· {setName}</span></h3>
+            <p className="mb-1 text-[15px] tabular-nums text-white/75" data-testid="updown-today">
+              วันล่าสุด: ขึ้น <b className={UP}>{today?.[set]?.up ?? '—'}</b> · ลง <b className={DOWN}>{today?.[set]?.down ?? '—'}</b> · เท่าเดิม <b className="text-white">{today?.[set]?.flat ?? '—'}</b>
+            </p>
+            <NetBarChart rows={upDown} upLabel="ขึ้น" downLabel="ลง" flatLabel="เท่าเดิม" height={CHART_H} testId="chart-updown" />
+          </div>
+        )}
       </section>
 
       <section className={CARD}>
@@ -182,6 +210,12 @@ export default function BreadthClient({ generatedAt, rows, bars, stage, config, 
             <li>นับหุ้นทุกตัวเท่ากัน{last?.denom_52w ? ` (วันล่าสุด ${last.denom_52w.toLocaleString('en-US')} ตัว)` : ''} ไม่ถ่วงขนาด จึงบอกว่าหุ้นส่วนใหญ่ไปทางไหน ต่างจากดัชนีที่หุ้นใหญ่มีน้ำหนักมาก</li>
             <li>MA10 และ MA20 = ระยะสั้น · MA50 = ระยะกลาง · MA200 = ระยะยาว</li>
             <li>ดัชนีขึ้นแต่ % หุ้นเหนือเส้นลดลง = มีหุ้นใหญ่ไม่กี่ตัวพาขึ้น</li>
+            {history && (
+              <>
+                <li>หุ้นขึ้นมากกว่าหุ้นลงแต่ดัชนีลง = หุ้นใหญ่กดดัชนี · หุ้นลงมากกว่าแต่ดัชนีขึ้น = หุ้นใหญ่ดันดัชนี</li>
+                <li>ชุด &quot;ซื้อขาย ≥ {history.minMb} ลบ./วัน&quot; วัดสภาพคล่อง ณ วันนั้น จำนวนหุ้นในชุดจึงเปลี่ยนทุกวัน ไม่รวมกองทุน/REIT</li>
+              </>
+            )}
           </Help>
           <Help title="High / Low 52 สัปดาห์">
             <li>จำนวนหุ้นที่ทำจุดสูงสุดหรือต่ำสุดใหม่ในรอบ {config.new_high_low_window} วันทำการ</li>

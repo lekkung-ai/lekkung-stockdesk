@@ -1,5 +1,5 @@
 // หน้า Market Breadth — ฟังก์ชันล้วน (ประโยคสรุป, จำนวนตัว, เทียบ 5 วัน, หุ้นที่ซื้อขายได้จริง) · ไม่มี I/O
-import type { BreadthRow } from './breadthData';
+import type { BreadthRow, TradableRow } from './breadthData';
 
 export type MaKey = 'pct_above_ma10' | 'pct_above_ma20' | 'pct_above_ma50' | 'pct_above_ma200';
 export const HALF = 50;
@@ -43,12 +43,20 @@ export function countOf(pct: number | null | undefined, denom: number | null | u
   return pct == null || denom == null ? null : Math.round((pct * denom) / 100);
 }
 
-/** High − Low รายวัน (จำนวนตัว) */
-export function netHighLow(rows: BreadthRow[]): { date: string; high: number; low: number; net: number }[] {
+/** แท่งสุทธิต่อวัน · null = วันนั้นไม่มีข้อมูล (ยังกินช่องวันที่ ให้ตรงกับกราฟอื่น) */
+export interface NetRow { date: string; up: number | null; down: number | null; flat?: number | null }
+
+/** High / Low รายวัน (จำนวนตัว) */
+export function netHighLow(rows: BreadthRow[]): NetRow[] {
   return rows.flatMap(r => {
     const high = countOf(r.pct_new_52wh, r.denom_52w), low = countOf(r.pct_new_52wl, r.denom_52w);
-    return high == null || low == null ? [] : [{ date: r.date, high, low, net: high - low }];
+    return high == null || low == null ? [] : [{ date: r.date, up: high, down: low }];
   });
+}
+
+/** หุ้นขึ้น / ลงรายวันของชุดที่เลือก */
+export function upDownRows(rows: TradableRow[], set: 'liquid' | 'all'): NetRow[] {
+  return rows.map(r => ({ date: r.date, up: r[set]?.up ?? null, down: r[set]?.down ?? null, flat: r[set]?.flat ?? null }));
 }
 
 /** ปุ่มช่วงที่มีข้อมูลครบจริง · สั้นกว่าทุกปุ่ม = ไม่มีปุ่ม (แสดงทั้งหมด) */

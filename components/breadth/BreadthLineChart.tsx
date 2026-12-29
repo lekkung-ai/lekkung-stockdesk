@@ -7,12 +7,13 @@ import { formatThaiDay } from '@/lib/sectorFlow';
 import { HALF, type MaKey } from '@/lib/breadthView';
 import { autosize, baseOptions, CHART_H, TIP, tipSide } from './chartBase';
 
+export type MaRow = Pick<BreadthRow, 'date' | MaKey>;
 export interface BreadthSeriesSpec { key: MaKey; label: string; color: string }
 
 /** % หุ้นเหนือเส้น MA · แกน 0–100 คงที่ + เส้น 50% */
-export default function BreadthLineChart({ rows, series }: { rows: BreadthRow[]; series: BreadthSeriesSpec[] }) {
+export default function BreadthLineChart({ rows, series }: { rows: MaRow[]; series: BreadthSeriesSpec[] }) {
   const boxRef = useRef<HTMLDivElement>(null);
-  const [tip, setTip] = useState<{ side: string; row: BreadthRow } | null>(null);
+  const [tip, setTip] = useState<{ side: string; row: MaRow } | null>(null);
 
   useEffect(() => {
     const el = boxRef.current;

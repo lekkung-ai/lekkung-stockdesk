@@ -38,9 +38,9 @@ it('เปลี่ยน 5 วันทำการ = แถวล่าสุ�
   expect(changeOver(rows.slice(1), 'pct_above_ma10')).toBeNull();
 });
 
-it('จำนวนตัว 52 สัปดาห์ = % × ตัวหาร ปัดเต็ม · สุทธิ = High − Low', () => {
+it('จำนวนตัว 52 สัปดาห์ = % × ตัวหาร ปัดเต็ม · High / Low รายวัน', () => {
   expect([countOf(2.7, 816), countOf(3.8, 816), countOf(null, 816), countOf(1, undefined)]).toEqual([22, 31, null, null]);
-  expect(netHighLow(rows)[0]).toEqual({ date: '2026-12-20', high: 22, low: 31, net: -9 });
+  expect(netHighLow(rows)[0]).toEqual({ date: '2026-12-20', up: 22, down: 31 });
 });
 
 it('ปุ่มช่วงซ่อนตัวที่ยาวกว่าข้อมูล', () => {
