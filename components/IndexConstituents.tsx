@@ -244,6 +244,7 @@ export default function IndexConstituents({ index, lookup }: { index: string; lo
 
   const [items, setItems] = useState<Item[] | null>(null);
   const [error, setError] = useState(false);
+  const [fromTv, setFromTv] = useState(false); // Settrade ไม่ให้ดึง → รายชื่อ/ราคาจาก TradingView
   const [sortKey, setSortKey] = useState('rank');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   // Filters default to "all" so the page always opens with every constituent visible.
@@ -259,11 +260,12 @@ export default function IndexConstituents({ index, lookup }: { index: string; lo
     let active = true;
     setItems(null);
     setError(false);
+    setFromTv(false);
     fetch(`/api/index-composition/${indexKey}`)
       .then(r => r.json())
       .then(d => {
         if (!active) return;
-        if (Array.isArray(d.items) && d.items.length) setItems(d.items);
+        if (Array.isArray(d.items) && d.items.length) { setItems(d.items); setFromTv(d.source === 'tradingview'); }
         else { setItems([]); setError(true); }
       })
       .catch(() => { if (active) { setItems([]); setError(true); } });
@@ -399,6 +401,9 @@ export default function IndexConstituents({ index, lookup }: { index: string; lo
               </span>
             )}
           </p>
+          {fromTv && (
+            <p className="mt-1 text-[13px] text-[#f0c04f]" data-testid="index-from-tv">ดึงจาก Settrade ไม่ได้ · ใช้ข้อมูลจาก TradingView แทน</p>
+          )}
         </div>
 
         {/* SET50 / SET100 tabs — the active tab is the [index] URL segment */}

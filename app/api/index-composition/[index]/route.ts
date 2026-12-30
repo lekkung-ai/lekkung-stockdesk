@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server';
+import { fetchTvConstituents } from '@/lib/indexFallback';
 
 // SET index constituent lists, sourced from settrade's composition endpoint.
 const ALLOWED = new Set(['SET50', 'SET100']);
@@ -79,7 +80,14 @@ export async function GET(
 
   const list = await fetchComposition(idx);
   if (!list) {
-    return Response.json({ items: [], error: 'upstream_blocked' });
+    const tv = await fetchTvConstituents(idx);
+    if (tv) {
+      return Response.json(
+        { index: idx, items: tv, source: 'tradingview' },
+        { headers: { 'Cache-Control': 'public, max-age=60, s-maxage=60, stale-while-revalidate=120' } }
+      );
+    }
+    return Response.json({ items: [], error: 'upstream_blocked' }, { headers: { 'Cache-Control': 'no-store' } });
   }
 
   const items = list.map(s => ({
