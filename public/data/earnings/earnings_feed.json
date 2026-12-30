@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:12:01.317709+07:00",
+  "generatedAt": "2026-12-30T18:15:54.175788+07:00",
   "windowDays": 45,
   "universeSize": 909,
   "buckets": {
@@ -157,7 +157,7 @@
       "gap_pct": 0.0,
       "drift_d1_pct": 0.0,
       "drift_d2_pct": 0.0,
-      "drift_d5_pct": null,
+      "drift_d5_pct": 0.0,
       "price_path": {
         "pre": [
           -7.14,
@@ -167,6 +167,7 @@
           0.0
         ],
         "post": [
+          0.0,
           0.0,
           0.0,
           0.0,
@@ -10161,12 +10162,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "TFM",
-      "date": "2026-10-30T12:41:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "CSR",
       "date": "2026-10-30T18:10:00+07:00",
       "status": "confirmed",
@@ -10181,12 +10176,6 @@
     {
       "ticker": "TNP",
       "date": "2026-11-02T17:02:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "PSL",
-      "date": "2026-11-02T17:51:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
     },
@@ -10211,12 +10200,6 @@
     {
       "ticker": "SO",
       "date": "2026-11-03T17:19:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "SPVI",
-      "date": "2026-11-03T19:09:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
     },
@@ -10354,12 +10337,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "BCP",
-      "date": "2026-11-05T18:21:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "AIT",
       "date": "2026-11-05T18:26:00+07:00",
       "status": "confirmed",
@@ -10374,12 +10351,6 @@
     {
       "ticker": "SAFE",
       "date": "2026-11-05T18:55:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "OHTL",
-      "date": "2026-11-05T20:06:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
     },
@@ -10700,12 +10671,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "INETREIT",
-      "date": "2026-11-09T18:32:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "YONG",
       "date": "2026-11-09T18:33:00+07:00",
       "status": "confirmed",
@@ -10934,12 +10899,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "TTLPF",
-      "date": "2026-11-10T12:40:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "SNNP",
       "date": "2026-11-10T13:00:00+07:00",
       "status": "confirmed",
@@ -11156,12 +11115,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "LUXF",
-      "date": "2026-11-10T18:13:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 1/2569"
-    },
-    {
       "ticker": "PIN",
       "date": "2026-11-10T18:18:00+07:00",
       "status": "confirmed",
@@ -11254,12 +11207,6 @@
     {
       "ticker": "MTC",
       "date": "2026-11-10T19:43:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "EGATIF",
-      "date": "2026-11-10T19:47:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
     },
@@ -12003,12 +11950,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "ALLY",
-      "date": "2026-11-11T20:41:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "ZAA",
       "date": "2026-11-11T20:47:00+07:00",
       "status": "confirmed",
@@ -12141,12 +12082,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "QTC",
-      "date": "2026-11-12T08:45:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "SMIT",
       "date": "2026-11-12T08:58:00+07:00",
       "status": "confirmed",
@@ -12203,12 +12138,6 @@
     {
       "ticker": "GFPT",
       "date": "2026-11-12T12:38:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "MINT",
-      "date": "2026-11-12T12:39:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
     },
@@ -12988,12 +12917,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "PLANB",
-      "date": "2026-11-12T19:30:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "TWZ",
       "date": "2026-11-12T19:34:00+07:00",
       "status": "confirmed",
@@ -13144,12 +13067,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "PTL",
-      "date": "2026-11-12T21:19:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 2/2569"
-    },
-    {
       "ticker": "PROEN",
       "date": "2026-11-12T21:29:00+07:00",
       "status": "confirmed",
@@ -13160,12 +13077,6 @@
       "date": "2026-11-12T21:40:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "EPG",
-      "date": "2026-11-12T21:49:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 2/2569"
     },
     {
       "ticker": "JPARK",
@@ -13196,12 +13107,6 @@
       "date": "2026-11-13T06:38:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "MC",
-      "date": "2026-11-13T06:45:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 1/2569"
     },
     {
       "ticker": "NEX",
@@ -13340,12 +13245,6 @@
       "date": "2026-11-13T08:29:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "VGI",
-      "date": "2026-11-13T08:34:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 2/2569"
     },
     {
       "ticker": "WGE",
@@ -13504,18 +13403,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "TMW",
-      "date": "2026-11-13T17:00:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 2/2569"
-    },
-    {
-      "ticker": "AMATAR",
-      "date": "2026-11-13T17:00:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "SUSCO",
       "date": "2026-11-13T17:00:00+07:00",
       "status": "confirmed",
@@ -13529,12 +13416,6 @@
     },
     {
       "ticker": "TCJ",
-      "date": "2026-11-13T17:01:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "IND",
       "date": "2026-11-13T17:01:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
@@ -13708,20 +13589,8 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "BTSGIF",
-      "date": "2026-11-13T17:11:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 2/2569"
-    },
-    {
       "ticker": "MONO",
       "date": "2026-11-13T17:12:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "AUCT",
-      "date": "2026-11-13T17:13:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
     },
@@ -14051,12 +13920,6 @@
       "quarter": "ไตรมาส 3/2569"
     },
     {
-      "ticker": "SPRC",
-      "date": "2026-11-13T18:02:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
       "ticker": "ANAN",
       "date": "2026-11-13T18:03:00+07:00",
       "status": "confirmed",
@@ -14131,12 +13994,6 @@
     {
       "ticker": "SAF",
       "date": "2026-11-13T18:19:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "KPNREIT",
-      "date": "2026-11-13T18:20:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
     },
@@ -14246,12 +14103,6 @@
     {
       "ticker": "SIS",
       "date": "2026-11-13T19:09:00+07:00",
-      "status": "confirmed",
-      "quarter": "ไตรมาส 3/2569"
-    },
-    {
-      "ticker": "CHEWA",
-      "date": "2026-11-13T19:10:00+07:00",
       "status": "confirmed",
       "quarter": "ไตรมาส 3/2569"
     },
@@ -15318,13 +15169,6 @@
       "basedOnLastYear": "2026-01-14T08:33:00+07:00"
     },
     {
-      "ticker": "KTC",
-      "date": "2027-01-14T19:23:00+07:00",
-      "status": "predicted",
-      "quarter": null,
-      "basedOnLastYear": "2026-01-14T19:23:00+07:00"
-    },
-    {
       "ticker": "LHFG",
       "date": "2027-01-15T18:19:00+07:00",
       "status": "predicted",
@@ -15736,6 +15580,188 @@
       "status": "predicted",
       "quarter": null,
       "basedOnLastYear": "2026-02-12T17:52:00+07:00"
+    },
+    {
+      "ticker": "OHTL",
+      "date": "2027-02-12T18:18:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T18:18:00+07:00"
+    },
+    {
+      "ticker": "PTL",
+      "date": "2027-02-12T18:21:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T18:21:00+07:00"
+    },
+    {
+      "ticker": "LUXF",
+      "date": "2027-02-12T18:24:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T18:24:00+07:00"
+    },
+    {
+      "ticker": "ALLY",
+      "date": "2027-02-12T18:26:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T18:26:00+07:00"
+    },
+    {
+      "ticker": "PLANB",
+      "date": "2027-02-12T18:49:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T18:49:00+07:00"
+    },
+    {
+      "ticker": "IND",
+      "date": "2027-02-12T18:59:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T18:59:00+07:00"
+    },
+    {
+      "ticker": "SPRC",
+      "date": "2027-02-12T19:09:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T19:09:00+07:00"
+    },
+    {
+      "ticker": "VGI",
+      "date": "2027-02-12T19:33:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T19:33:00+07:00"
+    },
+    {
+      "ticker": "BCP",
+      "date": "2027-02-12T19:52:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T19:52:00+07:00"
+    },
+    {
+      "ticker": "EPG",
+      "date": "2027-02-12T19:59:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T19:59:00+07:00"
+    },
+    {
+      "ticker": "CHEWA",
+      "date": "2027-02-12T20:13:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T20:13:00+07:00"
+    },
+    {
+      "ticker": "INETREIT",
+      "date": "2027-02-12T20:54:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T20:54:00+07:00"
+    },
+    {
+      "ticker": "TFM",
+      "date": "2027-02-12T21:11:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T21:11:00+07:00"
+    },
+    {
+      "ticker": "QTC",
+      "date": "2027-02-12T22:08:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-12T22:08:00+07:00"
+    },
+    {
+      "ticker": "KPNREIT",
+      "date": "2027-02-13T06:46:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T06:46:00+07:00"
+    },
+    {
+      "ticker": "MC",
+      "date": "2027-02-13T08:08:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T08:08:00+07:00"
+    },
+    {
+      "ticker": "SPVI",
+      "date": "2027-02-13T08:57:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T08:57:00+07:00"
+    },
+    {
+      "ticker": "TMW",
+      "date": "2027-02-13T12:30:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T12:30:00+07:00"
+    },
+    {
+      "ticker": "BTSGIF",
+      "date": "2027-02-13T12:32:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T12:32:00+07:00"
+    },
+    {
+      "ticker": "MINT",
+      "date": "2027-02-13T12:33:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T12:33:00+07:00"
+    },
+    {
+      "ticker": "AUCT",
+      "date": "2027-02-13T17:12:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T17:12:00+07:00"
+    },
+    {
+      "ticker": "AMATAR",
+      "date": "2027-02-13T17:21:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T17:21:00+07:00"
+    },
+    {
+      "ticker": "TTLPF",
+      "date": "2027-02-13T17:29:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T17:29:00+07:00"
+    },
+    {
+      "ticker": "EGATIF",
+      "date": "2027-02-13T17:38:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T17:38:00+07:00"
+    },
+    {
+      "ticker": "KTC",
+      "date": "2027-02-13T17:39:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T17:39:00+07:00"
+    },
+    {
+      "ticker": "PSL",
+      "date": "2027-02-13T17:52:00+07:00",
+      "status": "predicted",
+      "quarter": null,
+      "basedOnLastYear": "2026-02-13T17:52:00+07:00"
     }
   ],
   "f45Cache": {
