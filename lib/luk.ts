@@ -317,7 +317,7 @@ export type VerdictKey = 'no_history' | 'lagging' | 'below_ema50' | 'below_ema_l
 export interface LukVerdict { key: VerdictKey; text: string; short: string; reason: string }
 
 /** คำตัดสินที่หุ้นยังไม่ถึงเวลาดูขนาดไม้ → ตัวเลขในช่องคำนวณเป็นแค่ตัวอย่าง */
-const NOT_READY: readonly VerdictKey[] = ['no_history', 'lagging', 'below_ema50', 'below_ema_long', 'extended'];
+const NOT_READY: readonly VerdictKey[] = ['no_history', 'lagging', 'below_ema50', 'below_ema_long', 'extended', 'incomplete'];
 /** ช่องคำนวณไม้: จาง + ข้อความ เมื่อหุ้นยังไม่เข้าเกณฑ์ (แม้ stop ผ่าน) หรือ stop ไม่ผ่าน · null = แสดงปกติ */
 export function sampleNote(v: VerdictKey, r: SizeResult): string | null {
   if (r.calc == null) return null;

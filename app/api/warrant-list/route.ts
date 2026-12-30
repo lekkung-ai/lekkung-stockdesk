@@ -109,6 +109,11 @@ export async function GET() {
     const perParent = await mapWithConcurrency(WARRANT_PARENT_TICKERS, 12, p => fetchParent(p, cookie));
     const warrants = perParent.flat().sort((a, b) => a.symbol.localeCompare(b.symbol));
 
+    // ว่างทั้งตลาด = โดนบล็อก/ล่ม: ห้าม cache ไม่งั้นค้างว่างต่ออีก 5 นาทีหลัง Settrade กลับมา
+    if (warrants.length === 0) {
+      return Response.json({ warrants, error: 'fetch_failed' }, { headers: { 'Cache-Control': 'no-store' } });
+    }
+
     return Response.json(
       { warrants },
       { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=300, stale-while-revalidate=120' } }

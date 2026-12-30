@@ -292,8 +292,8 @@ describe('คำนวณไม้', () => {
     const ea = good({ symbol: 'EA', close: 2.9, ext_adr: 3.492, adr_pct: 4.38 });
     expect(verdict(ea, C).key).toBe('extended');
     const note = 'ตัวเลขตัวอย่าง หุ้นยังไม่เข้าเกณฑ์';
-    for (const k of ['extended', 'lagging', 'below_ema50', 'below_ema_long', 'no_history'] as const) expect(sampleNote(k, r), k).toBe(note);
-    for (const k of ['trap', 'incomplete', 'unordered', 'watch'] as const) expect(sampleNote(k, r), k).toBeNull();
+    for (const k of ['extended', 'lagging', 'below_ema50', 'below_ema_long', 'no_history', 'incomplete'] as const) expect(sampleNote(k, r), k).toBe(note);
+    for (const k of ['trap', 'unordered', 'watch'] as const) expect(sampleNote(k, r), k).toBeNull();
     expect(sampleNote('watch', size(100000, 20, 19.3, 8))).toBe('ตัวเลขตัวอย่าง ยังไม่ผ่านเกณฑ์');
     expect(sampleNote('extended', size('', 60, 59))).toBeNull();   // ใส่เลขไม่ครบ = "—" ไม่ต้องจาง
   });

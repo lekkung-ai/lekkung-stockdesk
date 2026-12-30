@@ -57,7 +57,9 @@ export default function WarrantTable() {
       const res = await fetch('/api/warrant-list');
       if (!res.ok) throw new Error();
       const data = await res.json();
-      setRows(data.warrants ?? []);
+      // ไม่มีสักตัวทั้งตลาด = ดึงจาก Settrade ไม่ได้ ไม่ใช่ "ไม่มี Warrant"
+      if (!data.warrants?.length) throw new Error();
+      setRows(data.warrants);
     } catch {
       setError(true);
     } finally {

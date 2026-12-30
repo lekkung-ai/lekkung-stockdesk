@@ -642,6 +642,8 @@ function CalculatorBody() {
         fetch(`/api/quote/${encodeURIComponent(p)}`),
       ]);
 
+      // Settrade ไม่ให้ดึง ≠ หุ้นนี้ไม่มี warrant (404 = ไม่มีหุ้นนี้)
+      if (!warrantRes.ok && warrantRes.status !== 404) throw new Error();
       const warrantData = warrantRes.ok ? await warrantRes.json() : { warrants: [] };
       const warrants: WarrantInfo[] = warrantData.warrants ?? [];
       const quoteData = quoteRes.ok ? await quoteRes.json() : null;

@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import { liveFallback } from '@/lib/liveFallback';
 import { bangkokDateKey } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 import MiniCandlestick from '@/components/MiniCandlestick';
@@ -293,6 +294,9 @@ function TopMoversContent() {
   const [viewMode, setViewMode] = useState<'today' | 'history'>('today');
 
   const [historyDates, setHistoryDates] = useState<string[]>([]);
+  const [datesReady, setDatesReady] = useState(false);
+  // วันที่ปิดตลาดที่แสดงแทน เพราะดึงสดจาก SETTrade ไม่ได้
+  const [closeOf, setCloseOf] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState(todayISO());
 
   const [gainers,     setGainers]     = useState<MoverItem[]>([]);
@@ -301,7 +305,7 @@ function TopMoversContent() {
   const [activeVolume,setActiveVolume]= useState<MoverItem[]>([]);
   const [reasons, setReasons] = useState<{ gainers?: string; losers?: string; activeValue?: string; activeVolume?: string }>({});
   const [label, setLabel] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [chartMap, setChartMap] = useState<Record<string, ChartEntry>>({});
   const [feMap, setFeMap] = useState<Record<string, Fundamental>>({});
 
@@ -321,7 +325,8 @@ function TopMoversContent() {
         setHistoryDates(dates);
         if (dates.length > 0) setSelectedDate(dates[dates.length - 1]);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setDatesReady(true));
   }, []);
 
   const applyRanking = useCallback((m: Market, ranking: { set: MarketRanking; mai: MarketRanking } | MarketRanking, reasonByType?: Partial<Record<RankingType, string>>) => {
@@ -390,14 +395,14 @@ function TopMoversContent() {
   const loadToday = useCallback(async (m: Market, reqId: number) => {
     const { g, l, v, vol } = await fetchLive(m);
     if (reqId !== requestIdRef.current) return; // a newer load superseded this one - discard
-    const allEmpty = [g, l, v, vol].every(r => r.error === 'market_not_open');
+    // ไม่มีรายการเลยทั้ง 4 ลิสต์: ตลาดยังไม่เปิด หรือ SETTrade ไม่ให้ดึง → ใช้ค่าปิดตลาดล่าสุดที่ระบบสแกนเก็บไว้
+    const fallback = liveFallback([g, l, v, vol]);
 
-    if (allEmpty) {
-      // A.3 fallback: realtime has nothing yet (pre-open) - show the most
-      // recent day's history instead of a bare "market not open" message.
+    if (fallback) {
       const latest = historyDates[historyDates.length - 1];
       if (latest) {
         await loadHistoryDate(m, latest, reqId);
+        if (fallback === 'blocked' && reqId === requestIdRef.current) setCloseOf(latest);
         return;
       }
     }
@@ -424,6 +429,7 @@ function TopMoversContent() {
   const loadData = useCallback(async (m: Market, mode: 'today' | 'history', date: string) => {
     const reqId = ++requestIdRef.current;
     setLoading(true);
+    setCloseOf(null);
     try {
       if (mode === 'today' || date === todayISO()) {
         await loadToday(m, reqId);
@@ -438,12 +444,11 @@ function TopMoversContent() {
   }, [loadToday, loadHistoryDate]);
 
   useEffect(() => {
-    // Wait for historyDates to have loaded at least once before the first
-    // "today" load, so the A.3 fallback has a real latest-date to use
-    // instead of always missing it on the very first render.
+    // รอรายการวันย้อนหลังก่อน: มีวันล่าสุดไว้ใช้แทน และไม่ยิง SETTrade ซ้ำ 2 รอบต่อการเปิดหน้า 1 ครั้ง
+    if (!datesReady) return;
     loadData(market, viewMode, selectedDate);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [market, viewMode, selectedDate, historyDates.length]);
+  }, [market, viewMode, selectedDate, datesReady]);
 
   const go = useCallback((sym: string) => router.push(`/stock/${sym}`), [router]);
 
@@ -494,6 +499,12 @@ function TopMoversContent() {
               ? <>เริ่มสะสม {isoToThaiLabel(historyDates[0])} — มีข้อมูล {historyDates.length} วัน</>
               : 'ยังไม่มีข้อมูลย้อนหลัง (ต้องรอ batch สะสมข้อมูลอย่างน้อย 1 วัน)'}
           </span>
+        </div>
+      )}
+
+      {closeOf && !loading && (
+        <div className="rounded-lg border border-[#EF9F27]/25 bg-[#EF9F27]/10 px-4 py-2.5 text-[13px] text-[#f0c04f]" data-testid="movers-close">
+          ดึงข้อมูลสดไม่ได้ · แสดงค่าปิดตลาด {isoToThaiLabel(closeOf)}
         </div>
       )}
 

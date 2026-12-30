@@ -334,6 +334,7 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
   const [selectedDate, setSelectedDate] = useState(todayISO());
 
   const [caRows, setCaRows] = useState<CalendarRow[]>([]);
+  const [caFailed, setCaFailed] = useState(false); // ดึงรายการสิทธิไม่ได้ (ตอบ 200 แต่ว่าง + error)
   const [earningsFeed, setEarningsFeed] = useState<EarningsFeed | null>(null);
   const [earningsFailed, setEarningsFailed] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -418,6 +419,7 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
       if (!res.ok) throw new Error();
       const data = await res.json();
       setCaRows(data.rows ?? []);
+      setCaFailed(!!data.error);
     } catch {
       setError(true);
     } finally {
@@ -709,6 +711,9 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
         )}
         {earningsFailed && (eventFilter === 'all' || eventFilter === 'earnings') && (
           <p className="px-3 py-2 border-b border-white/[0.06] text-[13px] text-[#EF9F27]" role="status">โหลดประกาศงบไม่ได้</p>
+        )}
+        {caFailed && !loading && eventFilter !== 'earnings' && eventFilter !== 'NEW' && (
+          <p className="px-3 py-2 border-b border-white/[0.06] text-[13px] text-[#EF9F27]" role="status" data-testid="ca-failed">ดึงรายการสิทธิ (XD และอื่นๆ) จาก Settrade ไม่ได้ · รายการด้านล่างอาจไม่ครบ</p>
         )}
         {loading && viewMode === 'week' ? (
           <TableSkeleton rows={8} />
