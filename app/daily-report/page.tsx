@@ -10,7 +10,9 @@ import { readOverview } from '@/lib/overviewData';
 import { readJsonFile } from '@/lib/quantScannerFiles';
 import { WAIT_LABEL } from '@/lib/scanNotes';
 import { READY_MAX_TO_PIVOT } from '@/lib/sepaTier';
-import { styleOf, type PlanStyle } from '@/lib/tomorrowPlan';
+import { BREAKOUT_BOX_WIDTH_MAX_DEFAULT } from '@/lib/breakoutRules';
+import { tableHref } from '@/lib/formulaTable';
+import { NEAR_BOX_MAX_PCT, styleOf, type PlanStyle } from '@/lib/tomorrowPlan';
 import { loadPlan } from '@/lib/tomorrowPlanData';
 import { TS } from '@/lib/typeScale';
 import PlanTable from './PlanTable';
@@ -22,7 +24,7 @@ const CARD = 'rounded-xl border border-white/[0.07] bg-[#13161e]';
 const H2 = 'text-[16px] font-bold text-white';
 
 const SECTIONS: { key: PlanStyle; title: string; about: string[] }[] = [
-  { key: 'short', title: 'เล่นสั้น', about: [`Lekkung Daytrade: ผ่านสแกน และวอลุ่มตั้งแต่ 1.5 เท่าของเฉลี่ย 10 วัน`] },
+  { key: 'breakout', title: 'เบรกกรอบสะสม', about: [`Breakout: พักในกรอบกว้างไม่เกิน ${BREAKOUT_BOX_WIDTH_MAX_DEFAULT}% ห่างขอบบนไม่เกิน ${NEAR_BOX_MAX_PCT}% · ยังไม่มีจุดออก`] },
   { key: 'hold', title: 'ถือตามเทรนด์', about: [`SEPA: ฐาน VCP แกว่งแคบลง ห่าง pivot ไม่เกิน ${READY_MAX_TO_PIVOT}%`, `Lekkung Growth: ห่าง High รอบปีไม่เกิน ${WATCH_NEAR_HIGH_PCT}% · ยังไม่มีจุดออก`] },
 ];
 
@@ -73,7 +75,8 @@ export default function TomorrowPlanPage() {
 
       <div className="space-y-1 text-[13px] leading-relaxed text-white/50" data-testid="plan-rules">
         <p>ทุกตัวซื้อขายเฉลี่ยตั้งแต่ {DEFAULT_MIN_ADTV_MB} ลบ./วัน · ไม่รวมกองทุน/REIT · เรียงจากใกล้จุดเข้าที่สุด ไม่ใช่เรียงตามความน่าสนใจ</p>
-        <p>หุ้นที่มีจุดเข้าหลายสูตรแสดงครั้งเดียว ใช้ราคาจาก SEPA ก่อน แล้ว Daytrade แล้ว Growth</p>
+        <p>หุ้นที่มีจุดเข้าหลายสูตรแสดงครั้งเดียว ใช้ราคาจาก SEPA ก่อน แล้ว Breakout แล้ว Growth</p>
+        <p>เล่นสั้นดูที่ <Link href={tableHref('lekkung_daytrade')} className="text-[#6fb1f5] hover:underline">Lekkung Daytrade</Link> มีจุดเข้า จุดออก และวอลุ่มที่ควรได้ถึง 10:30</p>
       </div>
 
       <section className={`${CARD} px-4 py-3`}>

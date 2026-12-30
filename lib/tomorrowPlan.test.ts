@@ -9,33 +9,35 @@ const REAL: PlanInputs = {
   sepaScan: fixture.sepaScan,
   adtv: fixture.adtv,
   isStock: t => inMap.has(t) && !funds.has(t),
+  // LH, CPALL = แถวจริง 29 ธ.ค. (CPALL กรอบกว้างเกิน 20%) · MAJOR = ตัวอย่างห่างขอบบนเกิน 3%
+  breakout: [
+    { Ticker: 'LH', Price: 3.74, Box_Low: 3.36, 'Box_High(Break)': 3.77, To_Break: '0.86%', Box_Width: '12.21%' },
+    { Ticker: 'CPALL', Price: 51.75, Box_Low: 42.25, 'Box_High(Break)': 51.75, To_Break: '0.0%', Box_Width: '22.49%' },
+    { Ticker: 'MAJOR', Price: 9.8, Box_Low: 8.5, 'Box_High(Break)': 10.12, To_Break: '3.14%', Box_Width: '19%' },
+  ],
 };
 
 describe('แผนพรุ่งนี้ จากสแกนจริง 29 ธ.ค. 2026', () => {
   const plan = buildPlan(REAL);
 
-  it('2 ส่วนตามสูตรที่ให้ราคา · ราคาทุกตัวบอกว่าคืออะไร', () => {
-    expect(plan.rows.filter(r => styleOf(r) === 'short').map(r => [r.ticker, r.entryKind, r.stopKind])).toEqual([
-      ['MAJOR', 'High วัน', 'ปิดวันก่อน'], ['CPALL', 'High วัน', 'Low วัน'], ['BJC', 'High 30 วัน', 'Low วัน'], ['LH', 'High วัน', 'Low วัน']]);
+  it('2 ส่วนตามสูตรที่ให้ราคา · ราคาทุกตัวบอกว่าคืออะไร · Breakout ใช้เกณฑ์ปุ่มเดิม + ห่างไม่เกิน 3%', () => {
+    expect(plan.rows.filter(r => styleOf(r) === 'breakout').map(r => [r.ticker, r.entry, r.entryKind, r.stop, r.stopKind])).toEqual([['LH', 3.77, 'ขอบบนกรอบ', null, null]]);
     expect(plan.rows.filter(r => styleOf(r) === 'hold')).toHaveLength(9);
     expect(plan.rows.find(r => r.ticker === 'NSL')).toMatchObject({ entryKind: 'High รอบปี', stopKind: null });
     expect(plan.rows.find(r => r.ticker === 'III')).toMatchObject({ entryKind: 'pivot', stopKind: 'จุดคัท VCP' });
   });
-  it('แยกกลุ่มรอยืนยัน: Stage ที่ยืนยันยังไม่ใช่ขาขึ้น · รวมสองกลุ่ม = 13 ตัวเดิม ลำดับเดิม · ไม่มีข้อมูล Stage = ไม่แยก', () => {
+  it('แยกกลุ่มรอยืนยัน: Stage ที่ยืนยันยังไม่ใช่ขาขึ้น · รวมสองกลุ่ม = ชุดเดิม ลำดับเดิม · ไม่มีข้อมูล Stage = ไม่แยก', () => {
     const w = (Stage_Pending: string, Stage_Pending_Days: number) => ({ Stage_Confirmed: 'Warning', Stage_Pending, Stage_Pending_Days });
-    const split = buildPlan({ ...REAL, stage: { HANA: w('Bull', 1), PSL: w('Bull', 2), AAI: w('S.Bull', 2), BCH: { Stage_Confirmed: 'Bear' }, MAJOR: { Stage_Confirmed: 'Bull' } } });
+    const split = buildPlan({ ...REAL, stage: { HANA: w('Bull', 1), PSL: w('Bull', 2), AAI: w('S.Bull', 2), BCH: { Stage_Confirmed: 'Bear' }, NSL: { Stage_Confirmed: 'Bull' } } });
     expect(split.waiting.map(r => [r.ticker, r.wait])).toEqual([['HANA', 'รอยืนยัน Bull 1/3'], ['PSL', 'รอยืนยัน Bull 2/3'], ['AAI', 'รอยืนยัน S.Bull 2/3'], ['BCH', 'Stage Bear']]);
     const waits = new Set(split.waiting.map(r => r.ticker));
     expect(split.rows.map(r => r.ticker)).toEqual(plan.rows.map(r => r.ticker).filter(t => !waits.has(t)));
     expect(plan.waiting).toEqual([]);
   });
-  it('ใกล้จุดเข้า 13 ตัว: ราคา / ต้องผ่าน / อีก / ออก / สูตรที่ให้ราคา', () => {
+  it('ใกล้จุดเข้า 10 ตัว ไม่มี Daytrade: ราคา / ต้องผ่าน / อีก / ออก / สูตรที่ให้ราคา', () => {
     expect(plan.rows.map(r => [r.ticker, r.close, r.entry, r.away.toFixed(1), r.stop, r.from[0].key])).toEqual([
-      ['MAJOR', 9.8, 9.82, '0.2', 9.44, 'daytrade'],
       ['NSL', 24.7, 24.8, '0.4', null, 'growth'],
-      ['CPALL', 51.75, 52, '0.5', 51, 'daytrade'],
-      ['BJC', 22.15, 22.35, '0.9', 21.25, 'daytrade'],
-      ['LH', 3.74, 3.78, '1.1', 3.7, 'daytrade'],
+      ['LH', 3.74, 3.77, '0.8', null, 'breakout'],
       ['HANA', 45.4, 46.2, '1.7', 42.75, 'sepa'],
       ['CBG', 66.25, 67.75, '2.2', null, 'growth'],
       ['PSL', 8.9, 9.14, '2.6', 8.5, 'sepa'],
@@ -58,22 +60,22 @@ describe('แผนพรุ่งนี้ จากสแกนจริง 29
     expect(plan.nextDay).toBe('2026-12-30');
   });
 
-  it('ป้ายสูตร: ติดทั้ง SEPA + Growth · "ใหม่" ไม่ขึ้นกับ Daytrade', () => {
+  it('ป้ายสูตร: ติดทั้ง SEPA + Growth', () => {
     const cbg = plan.rows.find(r => r.ticker === 'CBG')!;
-    expect(cbg.from.map(f => f.key)).toEqual(['growth', 'sepa', 'daytrade']);
+    expect(cbg.from.map(f => f.key)).toEqual(['growth', 'sepa']);
     expect(cbg.both).toBe(true);
     expect(plan.rows.find(r => r.ticker === 'HANA')!.from[0].isNew).toBe(true);
-    expect(plan.rows.flatMap(r => r.from).some(f => f.key === 'daytrade' && f.isNew)).toBe(false);
-    expect(plan.rows.find(r => r.ticker === 'MAJOR')!.relVol).toBeGreaterThan(1);
+    expect(plan.rows.find(r => r.ticker === 'LH')!.events).toBeNull();   // ไม่อยู่ในแหล่งที่มีข่าว = ไม่แสดง ไม่ใช่ "—"
   });
 });
 
-const dt = (o = {}) => ({ ticker: 'AAA', status: 'new', close: 10, trigger: 10.2, stop: 9.8, rel_vol: 2, rv_tier: 'hi', min_vol_1030: 1e6, price_stale: false, events: [], ...o });
+const bo = (o = {}) => ({ Ticker: 'AAA', Price: 10, Box_Low: 9, 'Box_High(Break)': 10.2, To_Break: '1.96%', Box_Width: '13%', ...o });
 const se = (o = {}) => ({ Ticker: 'AAA', status: 'stay', Price: 10, RS_Rating: 90, '%_From_High': '-5%', 'ADTV(MB)': 20, VCP_Contracting: true, VCP_T: 2, VCP_Pivot: 10.4, VCP_ToPivot: 3.8, VCP_Footprint: '9W 13/4 2T', price_stale: false, events: [], ...o });
 const gr = (o = {}) => ({ ticker: 'AAA', status: 'stay', close: 10, high_52w: 10.1, pct_from_52w_high: -1, price_stale: false, events: [], ...o });
-const run = (o: { d?: object[]; s?: object[]; g?: object[]; adtv?: number; stock?: boolean; scan?: PlanInputs['sepaScan'] }) => buildPlan({
-  report: { date: '2026-12-30', daytrade: { page: '/x', rows: o.d ?? [], dropped: [] }, sepa: { page: '/x', rows: o.s ?? [], prev_rows: [], dropped: [] }, growth: { page: '/x', rows: o.g ?? [], dropped: [] } } as unknown as DailyReport,
+const run = (o: { b?: object[]; s?: object[]; g?: object[]; adtv?: number; stock?: boolean; scan?: PlanInputs['sepaScan'] }) => buildPlan({
+  report: { date: '2026-12-30', daytrade: { page: '/x', rows: [], dropped: [] }, sepa: { page: '/x', rows: o.s ?? [], prev_rows: [], dropped: [] }, growth: { page: '/x', rows: o.g ?? [], dropped: [] } } as unknown as DailyReport,
   sepaScan: o.scan ?? [{ Ticker: 'AAA', VCP_Pivot: 10.4, VCP_Stop: 9.67 }],
+  breakout: o.b ?? [],
   adtv: { AAA: o.adtv ?? 20 },
   isStock: () => o.stock ?? true,
 }).rows;
@@ -84,29 +86,30 @@ describe('กติกาการรวมแถว', () => {
     expect(toEntryPct(10, 10)).toBe(0);
   });
 
-  it('หลายสูตร: ราคา SEPA → Daytrade → Growth หุ้นละแถวเดียว · จุดออกมาจากสูตรเดียวกับจุดเข้า', () => {
-    const [a, ...rest] = run({ s: [se()], d: [dt()], g: [gr()] });
+  it('หลายสูตร: ราคา SEPA → Breakout → Growth หุ้นละแถวเดียว · จุดออกมาจากสูตรเดียวกับจุดเข้า', () => {
+    const [a, ...rest] = run({ s: [se()], b: [bo()], g: [gr()] });
     expect(rest).toEqual([]);
-    expect([a.entry, a.stop, a.from.map(f => f.key)]).toEqual([10.4, 9.67, ['sepa', 'daytrade', 'growth']]);
-    const [b] = run({ d: [dt()], g: [gr()] });
-    expect([b.entry, b.stop]).toEqual([10.2, 9.8]);
+    expect([a.entry, a.stop, a.from.map(f => f.key)]).toEqual([10.4, 9.67, ['sepa', 'breakout', 'growth']]);
+    const [b] = run({ b: [bo()], g: [gr()] });
+    expect([b.entry, b.stop]).toEqual([10.2, null]);
   });
 
   it('สูตรที่ให้ราคาไม่มีจุดออก → "—" ไม่ยืมของสูตรอื่น', () => {
-    const [a] = run({ s: [se()], d: [dt()], scan: [] });
+    const [a] = run({ s: [se()], b: [bo()], scan: [] });
     expect([a.entry, a.stop]).toEqual([10.4, null]);
     const [b] = run({ s: [se()], scan: [{ Ticker: 'AAA', VCP_Pivot: 11, VCP_Stop: 10.2 }] }); // sepa.json คนละรอบ
     expect(b.stop).toBeNull();
-    const [c] = run({ d: [dt({ rv_tier: 'mid' })], g: [gr()] }); // Daytrade ไม่เข้าเงื่อนไข → ราคา Growth ไม่มีจุดออก
-    expect([c.entry, c.stop, c.from.map(f => f.key)]).toEqual([10.1, null, ['growth', 'daytrade']]);
+    const [c] = run({ b: [bo({ To_Break: '3.1%' })], g: [gr()] }); // Breakout ห่างเกิน 3% → ราคา Growth ไม่มีจุดออก
+    expect([c.entry, c.stop, c.from.map(f => f.key)]).toEqual([10.1, null, ['growth', 'breakout']]);
   });
 
   it('ตัดออก: ราคาค้าง · สภาพคล่อง · ไม่ใช่หุ้นใน sector_map · จุดเข้าต่ำกว่าราคาหรือไม่มี', () => {
-    expect(run({ d: [dt({ price_stale: true })] })).toEqual([]);
-    expect(run({ d: [dt()], adtv: 4.9 })).toEqual([]);
-    expect(run({ d: [dt()], stock: false })).toEqual([]);
-    expect(run({ d: [dt({ trigger: 9.9 })] })).toEqual([]);
-    expect(run({ d: [dt({ trigger: null })] })).toEqual([]);
+    expect(run({ g: [gr({ price_stale: true })] })).toEqual([]);
+    expect(run({ b: [bo({ Box_Width: '20.1%' })] })).toEqual([]);
+    expect(run({ b: [bo()], adtv: 4.9 })).toEqual([]);
+    expect(run({ b: [bo()], stock: false })).toEqual([]);
+    expect(run({ b: [bo({ 'Box_High(Break)': 9.9 })] })).toEqual([]);
+    expect(run({ b: [bo({ 'Box_High(Break)': null })] })).toEqual([]);
     expect(run({ g: [gr({ pct_from_52w_high: -3.1 })] })).toEqual([]);
   });
 

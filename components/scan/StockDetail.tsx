@@ -12,6 +12,7 @@ import { planBoxOf, px } from '@/lib/scanList';
 import { priceTime, selFirst, stageWarning } from '@/lib/scanNotes';
 import { isTvFormula, PAGE_NAME, PAGE_PATH, type ScanPageData, type ScanStock } from '@/lib/scanPages';
 import { isNewFor, stateOf } from '@/lib/scannerView';
+import type { DtRow } from '@/lib/lekkungDaytradeColumns';
 import { pendingLabel } from '@/lib/stageConfirm';
 import { RS7_LIMIT_LABEL, RS7_LIMIT_NOTE } from '@/lib/rs7Study';
 import { VCP_STUDY_WARN } from '@/lib/vcpStudy';
@@ -227,6 +228,7 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
   const date = data.scanDate ? formatShortThaiDate(data.scanDate) : '—';
   const cur = seen?.info ? currentRound(seen.info) : null;
   const curPct = cur?.price != null ? pctFromFirstDay(live.price, { date: cur.date, price: cur.price }) : null;
+  const dt = (data.tables?.lekkung_daytrade?.rows[s.ticker] as DtRow | undefined)?.plan;
   const crossNames = s.cross.map(k => data.labels[k]).join(', ');
   return (
     <section aria-label="รายละเอียดหุ้น" className={`${CARD} min-w-0 px-3.5 pt-3 md:px-4`} data-testid="qs-detail" data-ticker={s.ticker}>
@@ -245,6 +247,14 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
           <span className="text-label text-white/70">ติด {s.keys.length} สูตร</span>
           <span className="flex flex-wrap gap-x-1.5 gap-y-3" data-testid="qs-tags">{selFirst(s.keys, k => k, sel).map(k => <button key={k} type="button" aria-pressed={k === sel} onClick={() => onTag(k)} data-tag={k} title={`เลือกสูตร ${data.labels[k]}`} className="group -my-1.5 inline-flex min-h-11 min-w-11 items-center justify-center"><span className={`whitespace-nowrap rounded-md border px-2 py-0.5 text-label text-[#dcdcff] group-hover:bg-[#8e90ff]/30 ${k === sel ? 'border-[#8e90ff] bg-[#8e90ff]/20 font-semibold' : 'border-dashed border-[#8e90ff]/60'}`}>{data.labels[k]}</span></button>)}</span>
         </div>
+      )}
+      {dt && (
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-body text-white/85" data-testid="qs-dt-plan">
+          <span className="text-label text-white/70">Daytrade</span>
+          <span><span className="text-label text-meta">ต้องผ่าน{dt.entryKind && ` ${dt.entryKind}`}</span> <b>{px(dt.entry)}</b></span>
+          {dt.stop != null && <span><span className="text-label text-meta">ออกเมื่อหลุด{dt.stopKind && ` ${dt.stopKind}`}</span> <b className="text-[#f09595]">{px(dt.stop)}</b></span>}
+          {dt.vol1030 != null && <span><span className="text-label text-meta">วอลุ่มถึง 10:30 ควรได้</span> <b>≥ {fmt(dt.vol1030, 2)} ล้านหุ้น</b></span>}
+        </p>
       )}
       {(warn || passed) && (
         <div className="mt-1.5 flex flex-wrap gap-x-4 text-label leading-5 text-amber-300">

@@ -18,7 +18,8 @@ import { badgeDays, badgeNote, badgeText, badgeTitle, readBearLeaders } from '@/
 import type { SepaRow } from '@/lib/sepaColumns';
 import { avgAdtvMap, withAvgAdtv } from '@/lib/lekkungColumns';
 import { pct } from '@/lib/strategyData/pct';
-import type { DtRow, LekkungDaytradeEntry } from '@/lib/lekkungDaytradeColumns';
+import type { DailyReport } from '@/lib/dailyReport';
+import { dtPlanOf, type DtPlan, type DtRow, type LekkungDaytradeEntry } from '@/lib/lekkungDaytradeColumns';
 import { getScanGeneratedAt } from '@/lib/scanGeneratedAt';
 import { daysInScan } from '@/lib/scanDays';
 import { tickerToSector } from '@/lib/sectorData';
@@ -45,7 +46,7 @@ const incompleteOf = (x: unknown) => rowsOf(x).flatMap(r => { const Ticker = str
 const droppedOf = (diff: unknown) => (isObj(diff) && Array.isArray(diff.droppedTickers) ? diff.droppedTickers.length : 0);
 const sectorName = (t: string) => tickerToSector[t]?.sector ?? null;
 
-interface TableFiles { lekkung: unknown; lekkungHistory: unknown; incomplete: unknown; lekkungDiff: unknown; marketStage: unknown; daytrade: unknown; daytradeDiff: unknown; breakout: unknown; breakoutHistory: unknown; breakoutDiff: unknown; breakoutOthers: FormulaData['others'] }
+interface TableFiles { dtPlans: Map<string, DtPlan | null>; lekkung: unknown; lekkungHistory: unknown; incomplete: unknown; lekkungDiff: unknown; marketStage: unknown; daytrade: unknown; daytradeDiff: unknown; breakout: unknown; breakoutHistory: unknown; breakoutDiff: unknown; breakoutOthers: FormulaData['others'] }
 
 /** แถวของตารางสูตรใน /scan-desk (Lekkung Growth · Lekkung Daytrade · Breakout) */
 function formulaTables(f: TableFiles): Partial<Record<TableId, FormulaData>> {
@@ -68,7 +69,7 @@ function formulaTables(f: TableFiles): Partial<Record<TableId, FormulaData>> {
       generatedAt: getScanGeneratedAt('lekkung'), incomplete: incompleteOf(f.incomplete), dropped: droppedOf(f.lekkungDiff),
     },
     lekkung_daytrade: {
-      rows: Object.fromEntries(dt.map((r): [string, DtRow] => [r.Ticker, { ...r, days: daysInScan('lekkung_daytrade', r.Ticker), sector: sectorName(r.Ticker) }])),
+      rows: Object.fromEntries(dt.map((r): [string, DtRow] => [r.Ticker, { ...r, plan: f.dtPlans.get(r.Ticker) ?? null, days: daysInScan('lekkung_daytrade', r.Ticker), sector: sectorName(r.Ticker) }])),
       generatedAt: str(dtFile.generated_at), universe: num(dtFile.universe_count), incomplete: [], dropped: droppedOf(f.daytradeDiff),
     },
   };
@@ -180,6 +181,8 @@ export function loadScanPage(page: PageId): ScanPageData {
     rcExtra: rcExtrasFromRaw(reportCard),
     byLight: readByLight(reportCard)?.scans,
   });
+  const report = readJsonFile(path.join(cwd, 'data', 'scans', 'daily_report.json')) as DailyReport | null;
+  const dtPlans = new Map((scanDate && report?.date === scanDate ? report.daytrade?.rows ?? [] : []).map(r => [r.ticker, dtPlanOf(r)] as const));
   const set = (tvDesk?.setClose ?? []).slice(-2).map(num);
   const own = built[page];
   return {
@@ -188,7 +191,7 @@ export function loadScanPage(page: PageId): ScanPageData {
     tradeDate: tvDesk?.tradeDate ?? null, dates: tvDesk?.dates ?? [],
     set: set[0] != null && set[1] != null ? [set[0], set[1]] : null,
     ...(page === 'desk' ? { tables: formulaTables({
-      lekkung, lekkungHistory: lekkungHist, marketStage, daytrade, daytradeDiff, breakout, breakoutHistory: breakoutHist, breakoutOthers: built.others.breakout,
+      dtPlans, lekkung, lekkungHistory: lekkungHist, marketStage, daytrade, daytradeDiff, breakout, breakoutHistory: breakoutHist, breakoutOthers: built.others.breakout,
       breakoutDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'breakout_diff.json')),
       incomplete: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_incomplete.json')), lekkungDiff: readJsonFile(path.join(cwd, 'data', 'scans', 'lekkung_diff.json')),
     }) } : { tables: scannerTables({

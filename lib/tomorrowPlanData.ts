@@ -4,7 +4,9 @@ import path from 'path';
 import type { DailyReport } from './dailyReport';
 import { isObj } from './quantScannerInputs';
 import { readJsonFile } from './quantScannerFiles';
+import { getScanGeneratedAt } from './scanGeneratedAt';
 import { isFundTicker, tickerToSector } from './sectorData';
+import { scanDateOf } from './staleScan';
 import { buildPlan, type PlanInputs, type TomorrowPlan } from './tomorrowPlan';
 
 const rowsOf = (x: unknown): Record<string, unknown>[] => {
@@ -25,8 +27,14 @@ const stageRows = () => Object.fromEntries(rowsOf(readJsonFile(path.join(process
 
 export function loadPlan(): TomorrowPlan {
   const raw = readJsonFile(path.join(process.cwd(), 'data', 'scans', 'daily_report.json'));
+  const report = isObj(raw) ? (raw as unknown as DailyReport) : null;
+  // breakout.json ไม่มีวันที่ในไฟล์ → ใช้เมื่อเป็นรอบเดียวกับสรุปเท่านั้น
+  const sameDay = report?.date != null && scanDateOf(getScanGeneratedAt('breakout')) === report.date;
+  const diff = readJsonFile(path.join(process.cwd(), 'data', 'scans', 'breakout_diff.json'));
   return buildPlan({
-    report: isObj(raw) ? (raw as unknown as DailyReport) : null,
+    report,
+    breakout: sameDay ? rowsOf(readJsonFile(path.join(process.cwd(), 'data', 'scans', 'breakout.json'))) : [],
+    newBreakout: new Set(isObj(diff) && diff.currentDate === report?.date && diff.previousDate && Array.isArray(diff.newTickers) ? diff.newTickers.filter((t): t is string => typeof t === 'string') : []),
     sepaScan: rowsOf(readJsonFile(path.join(process.cwd(), 'data', 'scans', 'sepa.json'))) as PlanInputs['sepaScan'],
     adtv: loadAdtv(),
     stage: stageRows(),

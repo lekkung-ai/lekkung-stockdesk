@@ -14,14 +14,13 @@ const NEW = <span className="ml-1 rounded bg-[#1D9E75] px-1 font-semibold text-w
 
 /** สูตรที่ให้ราคา แล้วตามด้วยสูตรอื่นที่หุ้นผ่านวันนี้ (ไม่ได้ใช้ราคาของสูตรนั้น) */
 function From({ r }: { r: PlanRow }) {
-  const [main, ...rest] = r.from, also = r.both ? rest.filter(f => f.key === 'daytrade') : rest;
+  const [main, ...rest] = r.from, also = r.both ? rest.filter(f => f.key === 'breakout') : rest;
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
       {r.wait && <span className="rounded bg-[#f0a35e]/15 px-1.5 font-semibold text-[#f0a35e]" data-testid="plan-wait-tag">{r.wait}</span>}
       {r.both && <span className="rounded border border-[#5fd0a8]/50 bg-[#1D9E75]/20 px-1.5 font-semibold text-[#7ee2bd]" data-testid="plan-both">ผ่านทั้ง SEPA + Growth</span>}
       <span className="font-semibold text-white/85">{PLAN_LABEL[main.key]}{main.isNew && NEW}</span>
       {also.length > 0 && <span className="text-white/55" data-testid="plan-also">ผ่าน {also.map((f, i) => <Fragment key={f.key}>{i > 0 && ', '}{PLAN_LABEL[f.key]}{f.isNew && NEW}</Fragment>)} ด้วย</span>}
-      {r.relVol != null && <span className="text-white/60">วอลุ่ม <span className="tabular-nums">{fmtNum(r.relVol, 1)}</span> เท่า</span>}
     </span>
   );
 }
@@ -32,9 +31,8 @@ function Detail({ r }: { r: PlanRow }) {
       <dt className="text-white/45">ทำไมติด</dt>
       <dd>{r.why.map(w => <span key={w} className="block">{w}</span>)}</dd>
       {r.vcp && <><dt className="text-white/45">ฐาน VCP</dt><dd>{r.vcp.text}{r.vcp.note && <span className="block text-white/50">{r.vcp.note}</span>}</dd></>}
-      {r.vol1030 != null && <><dt className="text-white/45">วอลุ่มถึง 10:30</dt><dd>ควรได้ ≥ <span className="tabular-nums">{fmtNum(r.vol1030)}</span> ล้านหุ้น</dd></>}
-      <dt className="text-white/45">เครื่องหมาย / ข่าว</dt>
-      <dd>{r.events.length ? r.events.map(e => <span key={e.text} className="block">{e.text}{e.title && <span className="text-white/50"> · {e.title}</span>}</span>) : '—'}</dd>
+      {r.events && <><dt className="text-white/45">เครื่องหมาย / ข่าว</dt>
+      <dd>{r.events.length ? r.events.map(e => <span key={e.text} className="block">{e.text}{e.title && <span className="text-white/50"> · {e.title}</span>}</span>) : '—'}</dd></>}
     </dl>
   );
 }
@@ -104,6 +102,11 @@ export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting:
       </li>
     );
   };
+  const moreButton = (
+    <button type="button" onClick={() => setAll(v => !v)} aria-expanded={all} className="min-h-11 w-full text-[14px] text-[#6fb1f5] hover:bg-white/[0.03]" data-testid="plan-more">
+      {all ? 'ย่อ' : `ดูอีก ${more} ตัว`}
+    </button>
+  );
 
   return (
     <div>
@@ -118,6 +121,7 @@ export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting:
         </thead>
         <tbody>
           {shown.map(tableRow)}
+          {more > 0 && <tr><td colSpan={7} className="border-t border-white/[0.06] p-0">{moreButton}</td></tr>}
           {waiting.length > 0 && <tr><td colSpan={7} className={`${WAIT_HEAD} px-3`} data-testid="plan-wait-head">{waitHead}</td></tr>}
           {waiting.map(tableRow)}
         </tbody>
@@ -125,15 +129,10 @@ export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting:
 
       <ul className="md:hidden" data-testid="plan-list">
         {shown.map(listRow)}
+        {more > 0 && <li className="border-t border-white/[0.06]">{moreButton}</li>}
         {waiting.length > 0 && <li className={`${WAIT_HEAD} px-4`}>{waitHead}</li>}
         {waiting.map(listRow)}
       </ul>
-
-      {more > 0 && (
-        <button type="button" onClick={() => setAll(v => !v)} aria-expanded={all} className="min-h-11 w-full border-t border-white/[0.06] text-[14px] text-[#6fb1f5] hover:bg-white/[0.03]" data-testid="plan-more">
-          {all ? 'ย่อ' : `ดูอีก ${more} ตัว`}
-        </button>
-      )}
     </div>
   );
 }

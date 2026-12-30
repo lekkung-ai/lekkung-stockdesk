@@ -1,5 +1,7 @@
 // คอลัมน์และรูปแบบตัวเลขของ Lekkung Daytrade (ยกมาจากหน้า /lekkung-daytrade เดิม) · data/scans/lekkung_daytrade.json
 // เขียนโดย data_engine tools/scanner/scan_lekkung_daytrade.py (TradingView Screener) · ทุก field ตัวเลข/ข้อความเป็น nullable
+import { TRIGGER_LABEL, type DtRow as ReportDtRow } from './dailyReport';
+
 export interface LekkungDaytradeEntry {
   Ticker: string;
   Name: string | null;
@@ -25,6 +27,20 @@ export interface LekkungDaytradeEntry {
 export interface DtRow extends LekkungDaytradeEntry {
   days: number | null;
   sector: string | null;
+  /** จุดเข้า / ออกของวันถัดไป (daily_report.json วันเดียวกับสแกน) */
+  plan?: DtPlan | null;
+}
+
+export interface DtPlan { entry: number; entryKind: string | null; stop: number | null; stopKind: string | null; /** ล้านหุ้นที่ควรได้ถึง 10:30 */ vol1030: number | null }
+
+/** ราคาค้าง / ไม่มีจุดที่สูงกว่าราคาปิด (ปิดสูงสุดใน 30 วัน) = null */
+export function dtPlanOf(r: ReportDtRow): DtPlan | null {
+  if (r.price_stale || r.trigger == null || r.close == null || r.trigger <= r.close) return null;
+  return {
+    entry: r.trigger, entryKind: r.trigger_kind ? TRIGGER_LABEL[r.trigger_kind] : null,
+    stop: r.stop, stopKind: r.stop == null || !r.stop_kind ? null : r.stop_kind === 'low' ? 'Low วัน' : 'ปิดวันก่อน',
+    vol1030: r.min_vol_1030 != null ? r.min_vol_1030 / 1e6 : null,
+  };
 }
 
 export const fmt = (v: number | null, nd = 2) =>

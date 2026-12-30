@@ -1,6 +1,7 @@
 // หน้า "แผนพรุ่งนี้" (/daily-report) + หัวข้อ "วันนี้สแกนเปลี่ยนอะไร" บนหน้าแรก — ฟังก์ชันล้วน ไม่มี I/O
 // เกณฑ์ SEPA / Growth / Stage ใช้ฟังก์ชันเดิมใน lib/dailyReportTabs · ไฟล์ไหนหรือส่วนไหนหาย = ส่วนนั้นว่าง ไม่พัง
-import { RV_LABEL, TRIGGER_LABEL, type DailyReport, type DtRow, type NewsFlag } from './dailyReport';
+import { inBreakoutDefaultView } from './breakoutRules';
+import type { DailyReport, NewsFlag } from './dailyReport';
 import { rankSepa, sepaReadyList, stageWatchLists, WATCH_NEAR_HIGH_PCT, type GrowthRow, type SepaRow } from './dailyReportTabs';
 import { currentHref } from './formulaTable';
 import { fyShort, quarterShort } from './growthPeriod';
@@ -11,14 +12,17 @@ import { signedPct, thaiShortDate } from './overviewData';
 import { toNum, vcpFootprint, vcpTooltip } from './sepaTier';
 import { isSetTradingDay } from './setHolidays';
 
-export type PlanSource = 'sepa' | 'daytrade' | 'growth';
+// Lekkung Daytrade ไม่อยู่ในแผน: ต้องดูแรงซื้อเช้าวันนั้น วางแผนจากเย็นก่อนไม่ได้ (จุดเข้า/ออกอยู่ที่ /scan-desk)
+export type PlanSource = 'sepa' | 'breakout' | 'growth';
 /** ลำดับสูตรที่ให้ราคา: หุ้นเข้าหลายสูตรใช้ราคาของตัวแรกที่มีจุดเข้าใช้ได้ */
-export const PLAN_SOURCES: PlanSource[] = ['sepa', 'daytrade', 'growth'];
-export const PLAN_LABEL: Record<PlanSource, string> = { sepa: 'SEPA', daytrade: 'Daytrade', growth: 'Growth' };
+export const PLAN_SOURCES: PlanSource[] = ['sepa', 'breakout', 'growth'];
+export const PLAN_LABEL: Record<PlanSource, string> = { sepa: 'SEPA', breakout: 'Breakout', growth: 'Growth' };
 /** 2 ส่วนของหน้า ตามสูตรที่ให้ราคา */
-export type PlanStyle = 'short' | 'hold';
-export const styleOf = (r: PlanRow): PlanStyle => (r.from[0].key === 'daytrade' ? 'short' : 'hold');
-export const PLAN_VISIBLE_ROWS = 15;
+export type PlanStyle = 'breakout' | 'hold';
+export const styleOf = (r: PlanRow): PlanStyle => (r.from[0].key === 'breakout' ? 'breakout' : 'hold');
+export const PLAN_VISIBLE_ROWS = 8;
+/** Breakout: ห่างขอบบนกรอบไม่เกิน % (ผู้ใช้เลือก 30 ธ.ค. 2569) */
+export const NEAR_BOX_MAX_PCT = 3;
 export const NAMES_VISIBLE = 8;
 
 export interface PlanTag { key: PlanSource; isNew: boolean }
@@ -31,7 +35,7 @@ export interface PlanRow {
   away: number;
   /** ออกเมื่อหลุด — ของสูตรเดียวกับ entry เท่านั้น · สูตรไม่มีจุดออก = null */
   stop: number | null;
-  /** ราคาทั้งสองคืออะไร เช่น "High วัน" / "pivot" / "High รอบปี" · "Low วัน" / "จุดคัท VCP" · ไม่มีราคา = null */
+  /** ราคาทั้งสองคืออะไร เช่น "pivot" / "ขอบบนกรอบ" / "High รอบปี" · "จุดคัท VCP" · ไม่มีราคา = null */
   entryKind: string | null;
   stopKind: string | null;
   /** สูตรที่ให้ราคาอยู่หน้าสุด แล้วตามด้วยสูตรอื่นที่หุ้นติดวันนี้ */
@@ -40,13 +44,10 @@ export interface PlanRow {
   both: boolean;
   /** Stage ที่ยืนยันยังไม่ใช่ขาขึ้น: "รอยืนยัน Bull 1/3" / "Stage Warning" · ขาขึ้นแล้ว หรือไม่มีข้อมูล = null */
   wait: string | null;
-  /** วอลุ่มเทียบเฉลี่ย (เท่า) เฉพาะแถวที่ราคามาจาก Daytrade */
-  relVol: number | null;
   why: string[];
   vcp: { text: string; note: string | null } | null;
-  /** หุ้นที่ควรได้ภายใน 10:30 (ล้านหุ้น) */
-  vol1030: number | null;
-  events: { text: string; title: string | null }[];
+  /** null = ไม่มีแหล่งข้อมูล (หุ้นที่ติด Breakout อย่างเดียวไม่อยู่ใน daily_report) */
+  events: { text: string; title: string | null }[] | null;
 }
 
 export interface ChangeNames { added: string[]; dropped: string[] }
@@ -77,6 +78,9 @@ export interface PlanInputs {
   report: DailyReport | null;
   /** แถวของ sepa.json (จุดคัทอยู่ที่นี่ ไม่ได้อยู่ใน daily_report) */
   sepaScan: { Ticker?: unknown; VCP_Pivot?: unknown; VCP_Stop?: unknown }[];
+  /** แถวของ breakout.json ของวันเดียวกับ report · newBreakout = เข้าใหม่วันนี้ */
+  breakout?: { Ticker?: unknown; Price?: unknown; Box_Low?: unknown; 'Box_High(Break)'?: unknown; To_Break?: unknown; Box_Width?: unknown }[];
+  newBreakout?: ReadonlySet<string>;
   /** ADTV(MB) จาก market_stage.json */
   adtv: Record<string, number | null | undefined>;
   /** แถวของ market_stage.json ต่อหุ้น (ไม่ส่ง = ไม่แยกกลุ่มรอยืนยัน) */
@@ -104,16 +108,16 @@ function waitOf(r: StageConfirmFields | undefined): string | null {
   return stageWarning('near', stage, pending) == null ? null : pending ? pendingLabel(pending) : `Stage ${stage}`;
 }
 
-export function buildPlanRows({ report, sepaScan, adtv, stage, isStock }: PlanInputs): PlanRow[] {
+export function buildPlanRows({ report, sepaScan, breakout, newBreakout, adtv, stage, isStock }: PlanInputs): PlanRow[] {
   const sepaRows: SepaRow[] = report?.sepa?.rows ?? [];
-  const dtRows: DtRow[] = report?.daytrade?.rows ?? [];
   const growthRows: GrowthRow[] = report?.growth?.rows ?? [];
   const bySepa = new Map(sepaRows.map(r => [r.Ticker, r]));
-  const byDt = new Map(dtRows.map(r => [r.ticker, r]));
+  // เกณฑ์เดียวกับปุ่ม Breakout ใน /scan-desk
+  const byBox = new Map((breakout ?? []).flatMap(r => (typeof r.Ticker === 'string' && inBreakoutDefaultView(toNum(r.To_Break), toNum(r.Box_Width)) ? [[r.Ticker, r] as const] : [])));
   const byGrowth = new Map(growthRows.map(r => [r.ticker, r]));
   const scan = new Map(sepaScan.map(r => [r.Ticker, r]));
 
-  const prices: Record<PlanSource, Map<string, Price>> = { sepa: new Map(), daytrade: new Map(), growth: new Map() };
+  const prices: Record<PlanSource, Map<string, Price>> = { sepa: new Map(), breakout: new Map(), growth: new Map() };
   const put = (k: PlanSource, t: string, stale: boolean, p: Price | null) => { if (!stale && p) prices[k].set(t, p); };
   for (const { row: r } of sepaReadyList(rankSepa(sepaRows, DEFAULT_MIN_ADTV_MB))) {
     // sepa.json คนละรอบกับสรุป (pivot ไม่ตรง) → จุดคัทนั้นไม่ใช่ของ pivot นี้
@@ -121,7 +125,7 @@ export function buildPlanRows({ report, sepaScan, adtv, stage, isStock }: PlanIn
     const stop = s && toNum(s.VCP_Pivot) === toNum(r.VCP_Pivot) ? s.VCP_Stop : null;
     put('sepa', r.Ticker, r.price_stale, price(r.Price, r.VCP_Pivot, stop));
   }
-  for (const r of dtRows) if (r.rv_tier === 'hi') put('daytrade', r.ticker, r.price_stale, price(r.close, r.trigger, r.stop));
+  for (const [t, r] of byBox) if (toNum(r.To_Break)! <= NEAR_BOX_MAX_PCT) put('breakout', t, false, price(r.Price, r['Box_High(Break)'], null));
   for (const r of growthRows) {
     if (r.pct_from_52w_high != null && r.pct_from_52w_high >= -WATCH_NEAR_HIGH_PCT) put('growth', r.ticker, r.price_stale, price(r.close, r.high_52w, null));
   }
@@ -131,15 +135,14 @@ export function buildPlanRows({ report, sepaScan, adtv, stage, isStock }: PlanIn
     if (!isStock(ticker) || !inMinAdtv(adtv[ticker], DEFAULT_MIN_ADTV_MB)) continue;
     const main = PLAN_SOURCES.find(k => prices[k].has(ticker))!;
     const p = prices[main].get(ticker)!;
-    const se = bySepa.get(ticker), dt = byDt.get(ticker), gr = byGrowth.get(ticker);
-    const inScan: Record<PlanSource, boolean> = { sepa: !!se, daytrade: !!dt, growth: !!gr };
-    // Daytrade เปลี่ยนเกือบทั้งชุดทุกวัน → ไม่ติดป้าย "ใหม่"
-    const isNew: Record<PlanSource, boolean> = { sepa: se?.status === 'new', daytrade: false, growth: gr?.status === 'new' };
+    const se = bySepa.get(ticker), box = byBox.get(ticker), gr = byGrowth.get(ticker);
+    const inScan: Record<PlanSource, boolean> = { sepa: !!se, breakout: !!box, growth: !!gr };
+    const isNew: Record<PlanSource, boolean> = { sepa: se?.status === 'new', breakout: !!newBreakout?.has(ticker), growth: gr?.status === 'new' };
     const why: string[] = [];
     if (se) why.push(`SEPA: ผ่าน Trend Template ครบ 8 ข้อ${main === 'sepa' ? ' และฐาน VCP แกว่งแคบลง · จุดที่ต้องผ่าน = pivot' : ''}`);
-    if (dt) {
-      why.push(`Daytrade: ${dt.rv_tier ? `วอลุ่ม${RV_LABEL[dt.rv_tier]}` : 'ผ่านสแกนวันนี้'}`
-        + (main === 'daytrade' ? `${dt.trigger_kind ? ` · จุดที่ต้องผ่าน = ${TRIGGER_LABEL[dt.trigger_kind]}` : ''}${dt.stop_kind ? ` · จุดออก = ${dt.stop_kind === 'low' ? 'Low วัน' : 'ราคาปิดวันก่อน'}` : ''}` : ''));
+    if (box) {
+      const lo = pos(box.Box_Low), hi = pos(box['Box_High(Break)']), w = toNum(box.Box_Width);
+      why.push(`Breakout: พักในกรอบ${lo != null && hi != null ? ` ${lo.toFixed(2)}–${hi.toFixed(2)}` : ''}${w != null ? ` กว้าง ${w.toFixed(1)}%` : ''} ใน 150 วัน${main === 'breakout' ? ' · จุดที่ต้องผ่าน = ขอบบนกรอบ' : ''}`);
     }
     if (gr) {
       const fy = fyShort(gr.rev_gr_period), q = quarterShort(gr.growth_quarter_end);
@@ -148,20 +151,17 @@ export function buildPlanRows({ report, sepaScan, adtv, stage, isStock }: PlanIn
         ...(main === 'growth' ? ['จุดที่ต้องผ่าน = High รอบปี'] : [])].join(' · '));
     }
     const foot = se ? vcpFootprint(se) : null;
-    const events = [...(se?.events ?? dt?.events ?? gr?.events ?? [])]
-      .filter(e => e.type !== 'xd_soon' || !e.date || !report?.date || e.date > report.date);
+    const events = (se?.events ?? gr?.events)?.filter(e => e.type !== 'xd_soon' || !e.date || !report?.date || e.date > report.date);
     out.push({
       ticker, ...p, away: toEntryPct(p.close, p.entry),
       from: [main, ...PLAN_SOURCES.filter(k => k !== main && inScan[k])].map(key => ({ key, isNew: isNew[key] })),
-      entryKind: main === 'sepa' ? 'pivot' : main === 'growth' ? 'High รอบปี' : dt?.trigger_kind ? TRIGGER_LABEL[dt.trigger_kind] : null,
-      stopKind: p.stop == null ? null : main === 'sepa' ? 'จุดคัท VCP' : dt?.stop_kind ? (dt.stop_kind === 'low' ? 'Low วัน' : 'ปิดวันก่อน') : null,
+      entryKind: main === 'sepa' ? 'pivot' : main === 'growth' ? 'High รอบปี' : 'ขอบบนกรอบ',
+      stopKind: p.stop == null ? null : 'จุดคัท VCP',
       both: inScan.sepa && inScan.growth,
       wait: waitOf(stage?.[ticker]),
-      relVol: main === 'daytrade' ? toNum(dt?.rel_vol) : null,
       why,
       vcp: foot && se ? { text: foot, note: vcpTooltip(se) } : null,
-      vol1030: dt?.min_vol_1030 != null ? dt.min_vol_1030 / 1e6 : null,
-      events: events.map(e => ({ text: `${eventText(e)}${e.date ? ` ${thaiShortDate(e.date)}` : ''}`, title: e.title ?? null })),
+      events: events?.map(e => ({ text: `${eventText(e)}${e.date ? ` ${thaiShortDate(e.date)}` : ''}`, title: e.title ?? null })) ?? null,
     });
   }
   return out.sort((a, b) => a.away - b.away || a.ticker.localeCompare(b.ticker));
