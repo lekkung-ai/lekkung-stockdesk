@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   SUBSECTOR_TH, buildChecks, bucketStocks, defaultPick, fmtSigned, funnelText, groupRows, groupTh, leadingClusters, leadingSentence, midHeading,
-  nextEarnings, parseInput, parseLuk, parseStrategy, setSentence, sizePosition, tickDown, ticksBetween, verdict,
+  nextEarnings, parseInput, parseLuk, parseStrategy, sampleNote, setSentence, sizePosition, tickDown, ticksBetween, tickUp, verdict,
   type LukFlow, type LukStock,
 } from './luk';
 import fixture from './__fixtures__/luk-strategy.json';
@@ -31,6 +31,13 @@ describe('parse — ข้อมูลเสียรูปไม่ throw', () 
     }
     for (const raw of [null, undefined, 3, []]) expect(parseLuk(raw)).toBeNull();
     expect(parseLuk({})).toMatchObject({ asOf: null, strategy: null, regime: null, funnel: null, warnings: [] });
+  });
+  it('luk.json รุ่นก่อน 4 ม.ค. (ไม่มี 4 key ใหม่เลย) → ใช้ค่าชุดเดียวกับ data_engine · มีแล้วใช้ค่าจากไฟล์ · มีไม่ครบ → null', () => {
+    const st = clone().strategy, cfg = st.config as Record<string, unknown>, NEW = ['max_stop_pct', 'fee_pct', 'slip_ticks', 'ema_rising_bars'];
+    const old = Object.fromEntries(Object.entries(cfg).filter(([k]) => !NEW.includes(k)));
+    expect(parseStrategy({ ...st, config: old })!.config).toEqual(C);
+    expect(parseStrategy({ ...st, config: { ...cfg, fee_pct: 0.5 } })!.config.fee_pct).toBe(0.5);
+    expect(parseStrategy({ ...st, config: { ...old, max_stop_pct: 3 } })).toBeNull();
   });
   it('config ขาด key หรือ tick_table เสียรูป → null ไม่เดาเกณฑ์', () => {
     const st = clone().strategy;
@@ -138,6 +145,10 @@ describe('ถัง', () => {
     const rest = [good({ symbol: 'M', bucket: 'mediocre' }), good({ symbol: 'G', bucket: 'lagging' }), good({ symbol: 'N', bucket: null })];
     expect(defaultPick([ext, good({ symbol: 'OK', perf_1m: 1 }), ...rest], C)).toBe('OK');
     expect(defaultPick([ext, ...rest], C)).toBe('EXT');
+    // ยืดทุกตัว → ตัวที่ยืดน้อยสุด ไม่ใช่ตัวที่ขึ้นมากสุด (ค่าจริง 30 ธ.ค. 2569)
+    const dec30 = [['EA', 3.492, 18.9], ['KCE', 1.1525, 18.4], ['SPRC', 1.863, 11.9]].map(([symbol, ext_adr, perf_1m]) => good({ symbol: String(symbol), ext_adr: Number(ext_adr), perf_1m: Number(perf_1m) }));
+    expect(defaultPick([...dec30, ...rest], C)).toBe('KCE');
+    expect(defaultPick([good({ symbol: 'NULL', ext_adr: null, perf_1m: 99 }), ext], C)).toBe('EXT');
     expect(defaultPick(rest, C)).toBe('M');
     expect(defaultPick(rest.slice(1), C)).toBe('G');
     expect(defaultPick(rest.slice(2), C)).toBe('N');
@@ -191,6 +202,15 @@ describe('คำตัดสิน', () => {
     });
     expect(verdict(stock('KCE'), C).text).toBe('เฝ้าได้ แต่ยังไม่รีบเข้า');
   });
+  it('เส้นชี้ขึ้น: EMA21 เทียบ 5 แท่งก่อน · เท่ากัน = ไม่ผ่าน · แท่งไม่พอ / null = ไม่มีข้อมูล', () => {
+    const bars = (e: (number | null)[]) => e.map(ema21 => ({ ...good().chart[0], ema21 }));
+    const rise = (e: (number | null)[]) => buildChecks(good({ chart: bars(e) }), C).find(x => x.key === 'rising')!;
+    expect(rise([10, 9, 9, 9, 9, 10.1])).toMatchObject({ status: 'pass', detail: 'EMA21 10.10 เทียบกับ 10.00 เมื่อ 5 วันทำการก่อน' });
+    expect([rise([10, 11, 11, 11, 11, 10]).status, rise([10, 11, 11, 11, 11, 9.9]).status]).toEqual(['fail', 'fail']);
+    expect([rise([10, 11, 12, 13, 14]).status, rise([null, 1, 1, 1, 1, 2]).status, rise([1, 1, 1, 1, 1, null]).status, rise([]).status]).toEqual(['none', 'none', 'none', 'none']);
+    expect(verdict(good({ chart: bars([10, 11, 11, 11, 11, 9]) }), C)).toMatchObject({ key: 'incomplete', text: 'เฝ้าได้ ยังไม่ครบเกณฑ์' });
+    expect(buildChecks(good(), C).map(x => x.key)).toEqual(['bucket', 'group', 'squeeze', 'rising', 'order', 'extended', 'trap', 'reclaim']);
+  });
   it('PLANB: บีบตัว 1.03 ไม่ผ่าน และแสดง 2 ตำแหน่ง', () => {
     const q = buildChecks(stock('PLANB'), C).find(x => x.key === 'squeeze')!;
     expect(q).toMatchObject({ status: 'fail', detail: 'ห่างกัน 1.03 ADR (เกณฑ์ไม่เกิน 1)' });
@@ -220,6 +240,9 @@ describe('ช่องราคา (ตารางใหม่ของ SET)', 
     for (const [p, want] of cases) expect(tickDown(p, T), String(p)).toBe(want);
     expect(tickDown(0.01, T)).toBeNull();
   });
+  it('ขึ้น 1 ช่อง: เส้นแบ่งใช้ช่องฝั่งบน · ราคาไม่ตรงช่องขึ้นไปช่องถัดไป', () => {
+    for (const [p, want] of [[9.98, 10], [10, 10.05], [25, 25.1], [50, 50.25], [100, 100.5], [200, 201], [400, 402], [1.99, 2], [10.03, 10.05]]) expect(tickUp(p, T), String(p)).toBe(want);
+  });
   it('ค่าตั้งต้น stop ของหุ้นใน fixture', () => {
     const want = { KCE: 59, PLANB: 7.14, SMT: 5.38, STECON: 14.8, EA: 2.62 };
     for (const [t, p] of Object.entries(want)) expect(tickDown(stock(t).low!, T), t).toBe(p);
@@ -239,25 +262,54 @@ describe('คำนวณไม้', () => {
     sizePosition({ port: String(port), entry: String(entry), stop: String(stop) }, adr, C);
   it.each([
     // พอร์ต, เข้า, stop, ADR, หุ้น, ช่อง, ผ่าน, เข้าสูงสุด, ข้อความ
-    [100000, 60.25, 59, 4.09, 200, 5, false, 60, 'ต้องเข้าไม่เกิน 60.00'],
-    [100000, 60, 59, 4.09, 300, 4, true, null, 'ระยะ stop ผ่านเกณฑ์'],
+    [100000, 60.25, 59, 4.09, 100, 5, false, 60, 'ต้องเข้าไม่เกิน 60.00'],
+    [100000, 60, 59, 4.09, 100, 4, true, null, 'ระยะ stop ผ่านเกณฑ์'],
     [10000, 60, 59, 4.09, 0, 4, false, null, 'ไม่ถึง 100 หุ้น'],
-    [100000, 10, 9.94, 4, 2500, 3, true, null, 'ผ่าน'],
-    [100000, 25, 24.85, 4, 1000, 3, true, null, 'ผ่าน'],
-    [100000, 50, 49.7, 4, 500, 3, true, null, 'ผ่าน'],
-    [100000, 11, 10.6, 4, 700, 8, false, 10.8, 'ต้องเข้าไม่เกิน 10.80'],
-    [100000, 11, 10.9, 4, 2200, 2, false, null, 'แคบกว่า 3 ช่อง'],
-    [100000, 2.78, 2.62, 4.37, 1800, 8, false, null, 'stop นี้ไม่มีราคาเข้าที่ผ่านทั้งสองเกณฑ์'],
+    [100000, 10, 9.94, 4, 1800, 3, true, null, 'ผ่าน'],
+    [100000, 25, 24.85, 4, 700, 3, true, null, 'ผ่าน'],
+    [100000, 50, 49.7, 4, 300, 3, true, null, 'ผ่าน'],
+    [100000, 11, 10.6, 4, 500, 8, false, 10.8, 'ต้องเข้าไม่เกิน 10.80'],
+    [100000, 11, 10.9, 4, 1200, 2, false, null, 'แคบกว่า 3 ช่อง'],
+    [100000, 2.78, 2.62, 4.37, 1400, 8, false, null, 'stop นี้ไม่มีราคาเข้าที่ผ่านทั้งสองเกณฑ์'],
   ])('พอร์ต %s เข้า %s stop %s ADR %s', (port, entry, stop, adr, shares, ticks, ok, maxEntry, msg) => {
     const r = size(port, entry, stop, adr);
     expect(r.calc).toMatchObject({ shares, ticks, maxEntry });
     expect(r.ok).toBe(ok);
     expect(r.messages.join(' ')).toContain(msg);
   });
-  it('แถวแรก: ระยะ 2.07% เสีย 250 บาท · 10.00/9.94 ชนเพดาน 25%', () => {
+  // ตัวเลขที่ตกลงกับแชทคู่มือ Martin Luk (rev 169)
+  it.each([
+    [20, 19.6, 5, 500, 284, true, null], [60, 59, 5, 100, 170.4, true, null], [10, 9.9, 4, 1400, 285.6, true, null], [20, 19.3, 8, 300, 260.4, false, 19.85],
+  ])('รวมต้นทุน: เข้า %s stop %s ADR %s', (entry, stop, adr, shares, loss, ok, maxEntry) => {
+    const r = size(100000, entry, stop, adr);
+    expect(r).toMatchObject({ ok, calc: { shares, maxEntry } });
+    expect(r.calc!.loss).toBeCloseTo(loss, 6);
+  });
+  it('หุ้นยังไม่เข้าเกณฑ์ → ตัวเลขจางแม้ stop ผ่าน (EA 30 ธ.ค.)', () => {
+    const r = size(100000, 2.9, 2.84, 4.38);
+    expect(r).toMatchObject({ ok: true, calc: { shares: 2700 } });
+    expect(r.calc!.loss).toBeCloseTo(296.622, 6);
+    const ea = good({ symbol: 'EA', close: 2.9, ext_adr: 3.492, adr_pct: 4.38 });
+    expect(verdict(ea, C).key).toBe('extended');
+    const note = 'ตัวเลขตัวอย่าง หุ้นยังไม่เข้าเกณฑ์';
+    for (const k of ['extended', 'lagging', 'below_ema50', 'below_ema_long', 'no_history'] as const) expect(sampleNote(k, r), k).toBe(note);
+    for (const k of ['trap', 'incomplete', 'unordered', 'watch'] as const) expect(sampleNote(k, r), k).toBeNull();
+    expect(sampleNote('watch', size(100000, 20, 19.3, 8))).toBe('ตัวเลขตัวอย่าง ยังไม่ผ่านเกณฑ์');
+    expect(sampleNote('extended', size('', 60, 59))).toBeNull();   // ใส่เลขไม่ครบ = "—" ไม่ต้องจาง
+  });
+  it('ระยะ stop และจำนวนช่องไม่รวมต้นทุน · เสียไม่เกิน 0.3% ของพอร์ตเสมอ · เพดาน 25%', () => {
     const r = size(100000, 60.25, 59, 4.09).calc!;
-    expect([r.stopPct.toFixed(2), r.loss]).toEqual(['2.07', 250]);
-    expect(size(100000, 10, 9.94).calc!.sizePct).toBe(25);
+    expect([r.stopPct.toFixed(2), r.ticks]).toEqual(['2.07', 5]);
+    expect(size(100000, 9.98, 9.96).calc).toMatchObject({ shares: 2500 });
+    for (const x of S.stocks) {
+      const c = size(100000, x.close!, tickDown(x.low!, T)!, x.adr_pct).calc;
+      if (c) expect(c.loss, x.symbol).toBeLessThanOrEqual(300);
+    }
+  });
+  it('เพดาน stop: บอกว่าติดที่ครึ่ง ADR หรือที่ 3%', () => {
+    expect(size(100000, 20, 19.3, 8).messages[0]).toBe('Stop ห่าง 3.50% เกิน 3% ต้องเข้าไม่เกิน 19.85');
+    expect(size(100000, 60.25, 59, 4.09).messages[0]).toBe('Stop ห่าง 2.07% เกิน 0.5 ADR (2.05%) ต้องเข้าไม่เกิน 60.00');
+    expect(size(100000, 20, 19.4, 8).ok).toBe(true);   // 3.00% พอดี
   });
   it('ใส่ผิด → บอกเหตุผล ไม่มี NaN', () => {
     const cases: [ReturnType<typeof size>, string][] = [
@@ -273,7 +325,7 @@ describe('คำนวณไม้', () => {
   it('ไม่มี ADR → คำนวณได้แต่บอกว่าเช็คความกว้างไม่ได้', () => {
     for (const adr of [null, 0]) {
       const r = size(100000, 60, 59, adr);
-      expect(r).toMatchObject({ ok: false, calc: { shares: 300, maxStopPct: null } });
+      expect(r).toMatchObject({ ok: false, calc: { shares: 100, maxStopPct: null } });
       expect(r.messages[0]).toContain('ไม่มีค่า ADR');
     }
   });

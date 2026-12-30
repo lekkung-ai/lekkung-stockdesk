@@ -5,7 +5,7 @@
 import { useState, useSyncExternalStore, type ReactNode } from 'react';
 import Link from 'next/link';
 import {
-  CHECK_TEXT, DEFAULT_PORT, NONE, buildChecks, fmtInt, fmtNum, groupTh, parseInput, sizePosition, tickDown, verdict,
+  CHECK_TEXT, DEFAULT_PORT, NONE, buildChecks, fmtInt, fmtNum, groupTh, parseInput, sampleNote, sizePosition, stopLimit, tickDown, verdict,
   type CheckStatus, type LukBar, type LukEarnings, type LukStock, type LukStrategyConfig, type VerdictKey,
 } from '@/lib/luk';
 import { readStore, writeStore } from '@/lib/safeStorage';
@@ -133,7 +133,9 @@ function Sizer({ stock: s, config: c }: { stock: LukStock; config: LukStrategyCo
   };
   const r = sizePosition({ port, entry, stop }, s.adr_pct, c);
   const k = r.calc;
-  const dim = k != null && !r.ok; // ยังไม่ผ่านเกณฑ์ → จำนวนหุ้น/ขนาดไม้/ขาดทุน เป็นแค่ตัวอย่าง
+  const limit = stopLimit(s.adr_pct, c);
+  const sample = sampleNote(verdict(s, c).key, r); // จำนวนหุ้น/ขนาดไม้/ขาดทุน เป็นแค่ตัวอย่าง
+  const dim = sample != null;
   return (
     <div className={`${CARD} flex flex-wrap gap-x-10 gap-y-5 px-5 py-5 md:px-6`} data-testid="luk-sizer">
       <div className="min-w-0 flex-[1_1_280px] md:flex-[1_1_420px]">
@@ -151,11 +153,11 @@ function Sizer({ stock: s, config: c }: { stock: LukStock; config: LukStrategyCo
       <div className="grid min-w-0 flex-[1_1_280px] grid-cols-2 content-center gap-x-6 gap-y-3.5 md:flex-[1_1_420px]">
         <Out
           id="dist" label="ระยะ stop" value={k ? `${fmtNum(k.stopPct)}% · ${fmtInt(k.ticks)} ช่อง` : NONE}
-          sub={`${s.adr_pct != null && s.adr_pct > 0 ? `ไม่เกิน ${c.max_stop_adr} ADR = ${fmtNum(c.max_stop_adr * s.adr_pct)}%` : 'ไม่มีค่า ADR'} · อย่างน้อย ${c.min_stop_ticks} ช่อง`}
+          sub={`${limit == null ? 'ไม่มีค่า ADR' : limit.by === 'adr' ? `ไม่เกิน ${c.max_stop_adr} ADR = ${fmtNum(limit.pct)}%` : `ไม่เกิน ${c.max_stop_pct}% (แคบกว่า ${c.max_stop_adr} ADR)`} · อย่างน้อย ${c.min_stop_ticks} ช่อง`}
         />
-        <Out id="shares" label="จำนวนหุ้น" value={k ? fmtInt(k.shares) : NONE} sub={dim ? 'ตัวเลขตัวอย่าง ยังไม่ผ่านเกณฑ์' : 'ปัดลงทีละ 100 หุ้น'} dim={dim} />
+        <Out id="shares" label="จำนวนหุ้น" value={k ? fmtInt(k.shares) : NONE} sub={sample ?? 'ปัดลงทีละ 100 หุ้น'} dim={dim} />
         <Out id="size" label="ขนาดไม้" value={k ? `${fmtNum(k.sizePct, 1)}% ของพอร์ต` : NONE} sub={`เพดาน ${c.max_position_pct}% ของพอร์ต`} dim={dim} />
-        <Out id="loss" label="ถ้าโดน stop เสีย" value={k ? `${fmtInt(k.loss)} บาท` : NONE} sub={`ไม่เกิน ${c.risk_pct}% ยังไม่รวมค่าคอมและ gap`} dim={dim} />
+        <Out id="loss" label="ถ้าโดน stop เสีย" value={k ? `${fmtInt(k.loss)} บาท` : NONE} sub={`ไม่เกิน ${c.risk_pct}% รวมต้นทุนแล้ว ยังไม่รวม gap`} dim={dim} />
       </div>
     </div>
   );

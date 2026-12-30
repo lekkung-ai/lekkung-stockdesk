@@ -30,6 +30,7 @@ const lk = tables.lekkung as { rows: Record<string, LkRow> } & typeof tables.lek
 const dt = tables.lekkung_daytrade.rows as Record<string, DtRow>;
 const rowsFor = (id: TableId) => data.rows.filter(r => r.keys.includes(id));
 const rows = rowsFor('lekkung');
+const byTicker = Object.fromEntries(data.rows.map(r => [r.ticker, r]));
 const ordered = (id: TableId, k: SortKey, dir: 'asc' | 'desc') => sortRows(rowsFor(id), { sort: k, dir }, (r, i) => sortValue('desk', id, k, r, i, { price: r.price, chg: r.chg }, tables[id].rows[r.ticker] as LkRow));
 const table = (id: TableId) => new DOMParser().parseFromString(renderToStaticMarkup(createElement(FormulaTable, {
   id, data: tables[id], list: ordered(id, defaultSort(id).sort, defaultSort(id).dir), saved: new Set<string>(), live: r => ({ price: r.price, chg: r.chg, faded: false, title: '', real: null }),
@@ -69,7 +70,10 @@ describe('ตาราง Lekkung Daytrade เทียบ lekkung_daytrade.json
         analyst: ANALYST[r.Analyst_Rating ?? ''] ?? '—',
       };
       for (const [k, v] of Object.entries(want)) expect(cellText(doc, r.Ticker, k), `${r.Ticker} ${k}`).toBe(flat(v));
-      expect(cellText(doc, r.Ticker, 'chg').replace('−', '-'), `${r.Ticker} chg`).toContain(signedPct(r.Change_Pct, 2));
+      // ปัดจากค่าเดียวกับที่เว็บใช้ · ค่านั้นต่างจากไฟล์สแกนได้ไม่เกินเศษของการปัด 2 ตำแหน่ง (0.005)
+      const chg = byTicker[r.Ticker].chg;
+      expect(cellText(doc, r.Ticker, 'chg').replace('−', '-'), `${r.Ticker} chg`).toContain(signedPct(chg, 2));
+      if (r.Change_Pct != null && chg != null) expect(Math.abs(chg - r.Change_Pct), `${r.Ticker} chg`).toBeLessThan(0.0051);
       const row = dt[r.Ticker];
       for (const [k, v] of Object.entries(r)) expect(row[k as keyof DtRow], `${r.Ticker} ${k}`).toEqual(v); // ค่าใน CSV = ค่าในไฟล์
     }

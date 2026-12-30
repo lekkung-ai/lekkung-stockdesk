@@ -8,7 +8,9 @@ export type LukMarket = 'strong' | 'mixed' | 'weak' | 'unknown';
 export type TickTable = [number | null, number][];
 
 export interface LukStrategyConfig {
-  ema_long: number; risk_pct: number; max_position_pct: number; max_stop_adr: number; min_stop_ticks: number;
+  ema_long: number; risk_pct: number; max_position_pct: number; max_stop_adr: number; max_stop_pct: number; min_stop_ticks: number;
+  /** ต้นทุน (สมมติฐาน): ค่าคอมไปกลับ % ของราคาเข้า · เสียเปรียบฝั่งละกี่ช่อง */
+  fee_pct: number; slip_ticks: number; ema_rising_bars: number;
   squeeze_max_adr: number; extended_max_adr: number; trap_run: number; trap_drawdown_pct: number; trap_win: number;
   market_min_counted: number; strong_min_leading_pct: number; flow_offsets: number[]; chart_bars: number; cluster_min: number;
   tick_table: TickTable;
@@ -52,7 +54,7 @@ const isDay = (x: unknown): x is string => typeof x === 'string' && /^\d{4}-\d{2
 const list = <T,>(x: unknown, f: (r: unknown) => T | null): T[] => (Array.isArray(x) ? x.map(f).filter((r): r is T => r !== null) : []);
 
 const CONFIG_NUMBERS = [
-  'ema_long', 'risk_pct', 'max_position_pct', 'max_stop_adr', 'min_stop_ticks', 'squeeze_max_adr', 'extended_max_adr', 'trap_run',
+  'ema_long', 'risk_pct', 'max_position_pct', 'max_stop_adr', 'max_stop_pct', 'min_stop_ticks', 'fee_pct', 'slip_ticks', 'ema_rising_bars', 'squeeze_max_adr', 'extended_max_adr', 'trap_run',
   'trap_drawdown_pct', 'trap_win', 'market_min_counted', 'strong_min_leading_pct', 'chart_bars', 'cluster_min',
 ] as const;
 
@@ -71,7 +73,12 @@ function parseTickTable(x: unknown): TickTable | null {
   return rows.at(-1)![0] === null ? rows : null; // แถวสุดท้ายต้องครอบทุกราคา
 }
 
-function parseConfig(c: unknown): LukStrategyConfig | null {
+/** ค่าชุดเดียวกับ LUK_STRATEGY ใน data_engine (9417a67) · ใช้เฉพาะ luk.json รุ่นก่อน 4 ม.ค. 2570 ที่ยังไม่มีทั้ง 4 key
+ *  มีแล้วใช้ค่าจากไฟล์เสมอ · มีไม่ครบหรือเสีย → null ไม่เดา */
+const BEFORE_JAN_2027 = { max_stop_pct: 3, fee_pct: 0.34, slip_ticks: 1, ema_rising_bars: 5 };
+
+function parseConfig(raw: unknown): LukStrategyConfig | null {
+  const c = isObj(raw) && Object.keys(BEFORE_JAN_2027).every(k => !(k in raw)) ? { ...raw, ...BEFORE_JAN_2027 } : raw;
   if (!isObj(c) || CONFIG_NUMBERS.some(k => num(c[k]) == null)) return null;
   const tick_table = parseTickTable(c.tick_table);
   const flow_offsets = list(c.flow_offsets, num);
@@ -188,12 +195,12 @@ export const groupTh = (subsector: string | null): string => (subsector ? (SUBSE
 
 // ── 1. ตลาดวันนี้ ───────────────────────────────────────────────────────────
 export const MARKET_TEXT: Record<LukMarket, { title: string; action: string | null }> = {
-  weak: { title: 'ยังไม่ใช่เวลาบุก', action: 'เฝ้าให้น้อยลง ไม่เร่งเปิดหลายไม้ และขายเข้าแรงซื้อเร็วขึ้น' },
-  mixed: { title: 'เลือกเฉพาะตัวที่เข้าเกณฑ์', action: 'เริ่มจากไม้เล็ก รอให้ได้ผลก่อนเพิ่ม' },
-  strong: { title: 'ตลาดเอื้อ', action: 'เพิ่มไม้ได้เมื่อไม้ก่อนหน้าได้ผล' },
+  weak: { title: 'ยังไม่ใช่เวลาบุก', action: 'เฝ้าให้น้อยลง ไม่เร่งเปิดหลายไม้' },
+  mixed: { title: 'เลือกเฉพาะตัวที่เข้าเกณฑ์', action: 'ขนาดไม้เท่าเดิม เปิดทีละไม้ รอให้ได้ผลก่อนเปิดไม้ถัดไป' },
+  strong: { title: 'ตลาดเอื้อ', action: 'เปิดไม้ใหม่เพิ่มได้เมื่อมีไม้ที่ได้ผลแล้ว 1–2 ไม้ รวมไม่เกิน 5 ตัว' },
   unknown: { title: 'หุ้นน้อยเกินไป อ่านตลาดจากหน้านี้ไม่ได้', action: null },
 };
-export const STOP_STREAK = 'ถ้าโดน stop ติดกันหลายไม้ ให้ลดความเสี่ยงเอง';
+export const STOP_STREAK = 'โดน stop ติดกัน 15 ไม้ หรือพอร์ตถอย 5% ให้ลดความเสี่ยงเหลือครึ่ง';
 
 const share = (f: LukFlow): string => `${f.leading} จาก ${f.counted} ตัว (${Math.round((f.leading / f.counted) * 100)}%)`;
 
@@ -250,17 +257,17 @@ export const midHeading = (mediocre: LukStock[]): string =>
 
 const isExtended = (s: LukStock, c: LukStrategyConfig): boolean => s.ext_adr != null && s.ext_adr > c.extended_max_adr;
 
-/** ตัวที่เลือกตอนเปิดหน้า: ถังแข็งที่ไม่ยืด → ถังแข็ง → กลาง → อ่อน → ประวัติไม่พอ */
+/** ตัวที่เลือกตอนเปิดหน้า: ถังแข็งที่ไม่ยืด → ถังแข็งที่ยืดน้อยสุด → กลาง → อ่อน → ประวัติไม่พอ */
 export function defaultPick(stocks: LukStock[], c: LukStrategyConfig): string | null {
   const lead = bucketStocks(stocks, 'leading');
   const first = lead.find(s => s.ext_adr != null && !isExtended(s, c))
-    ?? lead[0] ?? bucketStocks(stocks, 'mediocre')[0] ?? bucketStocks(stocks, 'lagging')[0] ?? bucketStocks(stocks, null)[0];
+    ?? [...lead].sort((a, b) => (a.ext_adr ?? 1e9) - (b.ext_adr ?? 1e9))[0] ?? bucketStocks(stocks, 'mediocre')[0] ?? bucketStocks(stocks, 'lagging')[0] ?? bucketStocks(stocks, null)[0];
   return first?.symbol ?? null;
 }
 
 // ── 4. แผนรายตัว ────────────────────────────────────────────────────────────
 export type CheckStatus = 'pass' | 'fail' | 'warn' | 'none' | 'manual';
-export interface LukCheck { key: 'bucket' | 'group' | 'squeeze' | 'order' | 'extended' | 'trap' | 'reclaim'; label: string; detail: string; status: CheckStatus }
+export interface LukCheck { key: 'bucket' | 'group' | 'squeeze' | 'rising' | 'order' | 'extended' | 'trap' | 'reclaim'; label: string; detail: string; status: CheckStatus }
 export const CHECK_TEXT: Record<CheckStatus, string> = { pass: '✓ ผ่าน', fail: '✗ ไม่ผ่าน', warn: 'ระวัง', none: 'ไม่มีข้อมูล', manual: 'ดูเอง' };
 
 const trapText = (s: LukStock, c: LukStrategyConfig): string =>
@@ -276,6 +283,14 @@ export function orderText(s: LukStock): string {
   return `ตอนนี้ ${lines.map(([n, v], i) => (i ? `${v === lines[i - 1][1] ? '=' : '>'} ${n}` : n)).join(' ')}`;
 }
 
+/** EMA21 แท่งล่าสุดเทียบ ema_rising_bars แท่งก่อน (จาก chart) · แท่งไม่พอหรือไม่มีค่า → ไม่มีข้อมูล */
+function risingCheck(s: LukStock, bars: number): LukCheck {
+  const now = s.chart.at(-1)?.ema21 ?? null, then = s.chart.at(-1 - bars)?.ema21 ?? null;
+  const base = { key: 'rising', label: 'เส้นชี้ขึ้น' } as const;
+  if (now == null || then == null) return { ...base, detail: `ต้องมี EMA21 ย้อนหลัง ${bars} วันทำการ`, status: 'none' };
+  return { ...base, detail: `EMA21 ${fmtNum(now)} เทียบกับ ${fmtNum(then)} เมื่อ ${bars} วันทำการก่อน`, status: now > then ? 'pass' : 'fail' };
+}
+
 /** เกณฑ์ตัดสินจากค่าในไฟล์ (ไม่ใช่ค่าที่ปัดแล้ว) */
 export function buildChecks(s: LukStock, c: LukStrategyConfig): LukCheck[] {
   const st = (x: number | null, ok: (v: number) => boolean): CheckStatus => (x == null ? 'none' : ok(x) ? 'pass' : 'fail');
@@ -287,6 +302,7 @@ export function buildChecks(s: LukStock, c: LukStrategyConfig): LukCheck[] {
       detail: s.group_excess_1m == null ? 'ไม่มีผลตอบแทนของกลุ่มเทียบ SET' : `กลุ่ม ${fmtSigned(s.group_excess_1m, 2)}% เทียบกับ SET ใน 1 เดือน`,
     },
     { key: 'squeeze', label: 'EMA 9/21/50 บีบตัว', detail: `ห่างกัน ${fmtNum(s.squeeze_adr)} ADR (เกณฑ์ไม่เกิน ${c.squeeze_max_adr})`, status: st(s.squeeze_adr, v => v <= c.squeeze_max_adr) },
+    risingCheck(s, c.ema_rising_bars),
     { key: 'order', label: 'เส้นเรียง 9 > 21 > 50', detail: orderText(s), status: ordered == null ? 'none' : ordered ? 'pass' : 'warn' },
     { key: 'extended', label: 'ราคาไม่ยืด', detail: `ห่าง EMA21 ${fmtSigned(s.ext_adr, 2)} ADR (เกณฑ์ไม่เกิน ${c.extended_max_adr})`, status: st(s.ext_adr, v => v <= c.extended_max_adr) },
     {
@@ -299,6 +315,14 @@ export function buildChecks(s: LukStock, c: LukStrategyConfig): LukCheck[] {
 
 export type VerdictKey = 'no_history' | 'lagging' | 'below_ema50' | 'below_ema_long' | 'extended' | 'trap' | 'incomplete' | 'unordered' | 'watch';
 export interface LukVerdict { key: VerdictKey; text: string; short: string; reason: string }
+
+/** คำตัดสินที่หุ้นยังไม่ถึงเวลาดูขนาดไม้ → ตัวเลขในช่องคำนวณเป็นแค่ตัวอย่าง */
+const NOT_READY: readonly VerdictKey[] = ['no_history', 'lagging', 'below_ema50', 'below_ema_long', 'extended'];
+/** ช่องคำนวณไม้: จาง + ข้อความ เมื่อหุ้นยังไม่เข้าเกณฑ์ (แม้ stop ผ่าน) หรือ stop ไม่ผ่าน · null = แสดงปกติ */
+export function sampleNote(v: VerdictKey, r: SizeResult): string | null {
+  if (r.calc == null) return null;
+  return NOT_READY.includes(v) ? 'ตัวเลขตัวอย่าง หุ้นยังไม่เข้าเกณฑ์' : r.ok ? null : 'ตัวเลขตัวอย่าง ยังไม่ผ่านเกณฑ์';
+}
 
 /** คำตัดสิน: เช็คตามลำดับ แถวแรกที่ตรงคือคำตอบ */
 export function verdict(s: LukStock, c: LukStrategyConfig): LukVerdict {
@@ -390,6 +414,30 @@ export function tickDown(price: number, table: TickTable): number | null {
   return next > 0 ? next / UNIT : null;
 }
 
+/** ราคาถัดขึ้นไป 1 ช่อง · ราคาตรงเส้นแบ่ง → ช่องฝั่งบน */
+export function tickUp(price: number, table: TickTable): number {
+  const p = toInt(price);
+  const size = toInt((table.find(([limit]) => limit == null || p < toInt(limit)) ?? table[table.length - 1])[1]);
+  return ((Math.floor(p / size) + 1) * size) / UNIT;
+}
+
+/** ต้นทุนต่อหุ้นเมื่อโดน stop: ค่าคอมไปกลับ + ซื้อแพงขึ้นและขายถูกลงฝั่งละ slip_ticks ช่อง */
+export function costPerShare(entry: number, stop: number, c: LukStrategyConfig): number {
+  let up = entry, down = stop;
+  for (let i = 0; i < c.slip_ticks; i++) {
+    up = tickUp(up, c.tick_table);
+    down = tickDown(down, c.tick_table) ?? 0;
+  }
+  return (entry * c.fee_pct) / 100 + (up - entry) + (stop - down);
+}
+
+/** เพดานระยะ stop (%) = ตัวที่แคบกว่าระหว่าง max_stop_adr × ADR กับ max_stop_pct · ไม่มี ADR → null */
+export function stopLimit(adrPct: number | null, c: LukStrategyConfig): { pct: number; by: 'adr' | 'pct' } | null {
+  if (adrPct == null || adrPct <= 0) return null;
+  const adr = c.max_stop_adr * adrPct;
+  return adr <= c.max_stop_pct ? { pct: adr, by: 'adr' } : { pct: c.max_stop_pct, by: 'pct' };
+}
+
 /** จำนวนช่องเมื่อเดินลงทีละช่องจาก from จนถึง (หรือต่ำกว่า) to */
 export function ticksBetween(from: number, to: number, table: TickTable): number {
   let p = toInt(from);
@@ -444,23 +492,24 @@ export function sizePosition(input: { port: string; entry: string; stop: string 
   const table = c.tick_table;
   const stopPct = (gap / entry) * 100;
   const ticks = ticksBetween(entry, stop, table);
-  const raw = Math.min((port * c.risk_pct) / 100 / gap, (port * c.max_position_pct) / 100 / entry);
+  const lossPerShare = gap + costPerShare(entry, stop, c);
+  const raw = Math.min((port * c.risk_pct) / 100 / lossPerShare, (port * c.max_position_pct) / 100 / entry);
   const shares = Math.floor(raw / LOT + 1e-9) * LOT;
-  const maxStopPct = adrPct != null && adrPct > 0 ? c.max_stop_adr * adrPct : null;
+  const limit = stopLimit(adrPct, c), maxStopPct = limit?.pct ?? null;
 
   const messages: string[] = [];
   let maxEntry: number | null = null;
-  if (maxStopPct == null) messages.push('หุ้นนี้ไม่มีค่า ADR จึงเช็คไม่ได้ว่า stop กว้างเกินเกณฑ์หรือไม่');
+  if (limit == null || maxStopPct == null) messages.push('หุ้นนี้ไม่มีค่า ADR จึงเช็คไม่ได้ว่า stop กว้างเกินเกณฑ์หรือไม่');
   else if (stopPct > maxStopPct + 1e-9) {
     const m = maxStopPct < 100 ? floorToTick(stop / (1 - maxStopPct / 100), table) : entry;
     if (m > stop && ticksBetween(m, stop, table) >= c.min_stop_ticks) maxEntry = m;
-    messages.push(`Stop กว้างเกิน ${c.max_stop_adr} ADR ${maxEntry != null ? `ต้องเข้าไม่เกิน ${fmtNum(maxEntry)}` : '· stop นี้ไม่มีราคาเข้าที่ผ่านทั้งสองเกณฑ์'}`);
+    messages.push(`Stop ห่าง ${fmtNum(stopPct)}% เกิน ${limit.by === 'adr' ? `${c.max_stop_adr} ADR (${fmtNum(maxStopPct)}%)` : `${c.max_stop_pct}%`} ${maxEntry != null ? `ต้องเข้าไม่เกิน ${fmtNum(maxEntry)}` : '· stop นี้ไม่มีราคาเข้าที่ผ่านทั้งสองเกณฑ์'}`);
   }
   if (ticks < c.min_stop_ticks) messages.push(`Stop แคบกว่า ${c.min_stop_ticks} ช่อง ขยับนิดเดียวก็โดน`);
-  if (shares < LOT) messages.push(`พอร์ตนี้ได้ไม่ถึง ${LOT} หุ้นภายใต้ความเสี่ยง ${c.risk_pct}% และเพดาน ${c.max_position_pct}% ของพอร์ต`);
+  if (shares < LOT) messages.push(`พอร์ตนี้ได้ไม่ถึง ${LOT} หุ้นภายใต้ความเสี่ยง ${c.risk_pct}% รวมต้นทุน และเพดาน ${c.max_position_pct}% ของพอร์ต`);
   return {
     ok: messages.length === 0, messages: messages.length ? messages : ['ระยะ stop ผ่านเกณฑ์'],
-    calc: { stopPct, ticks, shares, sizePct: ((shares * entry) / port) * 100, loss: shares * gap, maxStopPct, maxEntry },
+    calc: { stopPct, ticks, shares, sizePct: ((shares * entry) / port) * 100, loss: shares * lossPerShare, maxStopPct, maxEntry },
   };
 }
 
