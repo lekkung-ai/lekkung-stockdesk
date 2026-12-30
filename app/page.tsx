@@ -80,6 +80,7 @@ export default function OverviewPage() {
   // ค่าหลังปิดตลาด ใช้เมื่อดึงสดจาก Settrade ไม่ได้
   const rawImpact = readJsonFile(path.join(process.cwd(), 'data', 'scans', 'index_impact.json'));
   const IMPACT_SNAPSHOT = impactSnapshot(rawImpact), INVESTOR_SNAPSHOT = investorSnapshot(rawImpact);
+  const VOLUME_SNAPSHOT = INVESTOR_SNAPSHOT?.total != null ? { value: INVESTOR_SNAPSHOT.total, day: thaiShortDate(INVESTOR_SNAPSHOT.date) ?? INVESTOR_SNAPSHOT.date } : null;
   const OV_VOLUME_LINE = (() => {
     const t = volumeRatioText(OV.volume?.ratio ?? null);
     return t ? `${t} · คิดจากหุ้นที่ติดตาม${OV_AS_OF ? ` · ณ ปิด ${OV_AS_OF}` : ''}` : null;
@@ -164,7 +165,7 @@ export default function OverviewPage() {
       <div className="space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <SetIndexCard large />
-          <VolumeCard large subline={OV_VOLUME_LINE} />
+          <VolumeCard large subline={OV_VOLUME_LINE} snapshot={VOLUME_SNAPSHOT} />
         </div>
         {/* SET50 / SET100: 2 การ์ดเต็มแถว  */}
         <div className="grid grid-cols-2 gap-3" data-testid="home-set50-100">

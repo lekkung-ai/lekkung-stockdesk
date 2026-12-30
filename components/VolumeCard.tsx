@@ -9,7 +9,8 @@ function formatVolume(v: number): { main: string; unit: string } {
 }
 
 // subline = บรรทัดรองจาก pipeline (overview.json volume.ratio · มูลค่าหุ้นที่ติดตาม เทียบเฉลี่ย 50 วัน) · null = ไม่แสดง
-export default function VolumeCard({ large = false, subline = null }: { large?: boolean; subline?: string | null } = {}) {
+// snapshot = มูลค่าหลังปิดตลาดล่าสุด ใช้เมื่อดึงสดไม่ได้
+export default function VolumeCard({ large = false, subline = null, snapshot = null }: { large?: boolean; subline?: string | null; snapshot?: { value: number; day: string } | null } = {}) {
   const [value, setValue] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -23,7 +24,9 @@ export default function VolumeCard({ large = false, subline = null }: { large?: 
       .catch(() => setLoading(false));
   }, []);
 
-  const fmt = value != null ? formatVolume(value) : null;
+  const closed = value == null ? snapshot : null;
+  const shown = value ?? closed?.value ?? null;
+  const fmt = shown != null ? formatVolume(shown) : null;
   const valueCls = large ? 'text-[36px]' : 'text-[25px]';
   const subCls = large ? 'text-[14px]' : 'text-[12px]';
 
@@ -38,7 +41,8 @@ export default function VolumeCard({ large = false, subline = null }: { large?: 
       ) : fmt ? (
         <>
           <p className={`${valueCls} font-bold text-white leading-none tabular-nums`}>{fmt.main}</p>
-          <p className={`${subCls} mt-1.5 text-white/35`}>{fmt.unit} · วันนี้</p>
+          <p className={`${subCls} mt-1.5 text-white/35`}>{fmt.unit} · {closed ? `ปิด ${closed.day}` : 'วันนี้'}</p>
+          {closed && <p className="text-[13px] text-[#f0c04f]" data-testid="volume-close">ดึงข้อมูลสดไม่ได้ · แสดงค่าปิดตลาด</p>}
         </>
       ) : (
         <>

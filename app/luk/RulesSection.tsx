@@ -29,9 +29,18 @@ export default function RulesSection({ config: c, firstTest }: { config: LukStra
     <section className="space-y-3" data-testid="luk-rules">
       <h2 className={H2}>6. กฎของกลยุทธ์ และผลทดสอบ</h2>
       <Fold title="กฎของกลยุทธ์">
-        <Table label="กฎของกลยุทธ์" min="min-w-[680px]" head={[['ขั้น', 'w-[18%]'], ['Luk ทำจริง', 'w-[41%]'], ['ใช้กับหุ้นไทย', 'w-[41%]']]}>
+        <ul className="md:hidden" data-testid="luk-rules-list">
+          {rules.map(([a, b, d]) => (
+            <li key={a} className="border-b border-[#252b38] py-3 last:border-b-0">
+              <div className="font-bold">{a}</div>
+              <div className="mt-0.5 whitespace-pre-line">{d}</div>
+              <div className={`mt-1 text-[14px] ${MUTED}`}>Luk: {b}</div>
+            </li>
+          ))}
+        </ul>
+        <div className="max-md:hidden"><Table label="กฎของกลยุทธ์" min="min-w-[680px]" head={[['ขั้น', 'w-[18%]'], ['Luk ทำจริง', 'w-[41%]'], ['ใช้กับหุ้นไทย', 'w-[41%]']]}>
           {rules.map(([a, b, d]) => <tr key={a}><th scope="row" className={CELL}>{a}</th><td className={CELL}>{b}</td><td className={`${CELL} whitespace-pre-line`}>{d}</td></tr>)}
-        </Table>
+        </Table></div>
         <p className={`px-3 py-3 ${SOFT}`}>
           ตัวเลข {c.squeeze_max_adr} ADR, {c.trap_run} เท่า และ {c.trap_drawdown_pct}% ในช่องหุ้นไทยเป็นเกณฑ์ที่ตั้งเอง ยังไม่ได้ทดสอบ
         </p>
@@ -39,7 +48,7 @@ export default function RulesSection({ config: c, firstTest }: { config: LukStra
         <p className={`px-3 pb-3 ${SOFT}`}>เพดานรวมทุกไม้ กฎลดไม้ วิธีขาย และเกณฑ์เส้นชี้ขึ้น เป็นเกณฑ์ที่ตั้งเอง ยังไม่ได้ทดสอบ</p>
       </Fold>
       <Fold title="ผลทดสอบกับหุ้นไทย: ไม่ผ่าน">
-        <Table label="ผลทดสอบกับหุ้นไทย" min="min-w-[560px]" head={[['ทดสอบอะไร', 'w-[60%]'], ['จำนวนไม้', 'w-[15%]'], ['เฉลี่ยต่อไม้', 'w-[25%]']]}>
+        <Table label="ผลทดสอบกับหุ้นไทย" min="md:min-w-[560px]" head={[['ทดสอบอะไร', 'w-[60%]'], ['จำนวนไม้', 'w-[15%]'], ['เฉลี่ยต่อไม้', 'w-[25%]']]}>
           {firstTest && <TestRow id="first" name="รอบแรก: stop แคบแบบ Luk" note="Report Card ที่เป็นบวกคือถือครบ 10 วัน ไม่ใช้ stop" n={firstTest.n} avg={firstTest.avg} />}
           <TestRow id="second" name="รอบสอง: ปรับกับหุ้นไทย หักต้นทุนแล้ว" note={SECOND_TEST.source} n={SECOND_TEST.n} avg={SECOND_TEST.avg} />
         </Table>

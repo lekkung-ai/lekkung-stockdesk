@@ -11,6 +11,8 @@ const COMPACT_ROWS = 5; // ตอนย่อ: หนุน 5 ตัว กด 5
 
 interface ImpactData {
   setIndex: { current: number; prevClose: number; change: number; changePercent: number };
+  /** รวมทุกตัว (gainers / losers มีแค่ 10 ตัวแรก) */
+  netImpact: number;
   gainers: StockImpact[];
   losers: StockImpact[];
   sectorImpacts: SectorImpactItem[];
@@ -72,7 +74,7 @@ function SectorRow({ item, positive }: { item: SectorImpactItem; positive: boole
   const color = positive ? '#1D9E75' : '#E24B4A';
   return (
     <div className="flex items-center gap-2 py-[4px] border-b border-white/[0.04] last:border-0">
-      <span className="text-[13px] font-bold text-white/75 w-[68px] shrink-0">${item.sector}</span>
+      <span className="text-[13px] font-bold text-white/75 w-[68px] shrink-0">{item.sector}</span>
       <span className="text-[13px] tabular-nums text-white/45 w-[30px] text-right shrink-0">
         {item.stockCount}
       </span>
@@ -113,7 +115,7 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
 
   const totalGain = data?.gainers.reduce((s, x) => s + x.impact, 0) ?? 0;
   const totalLoss = data?.losers.reduce((s, x) => s + x.impact, 0) ?? 0;
-  const netImpact = totalGain + totalLoss;
+  const netImpact = data?.netImpact ?? 0;
   const setIdx = data?.setIndex;
   const idxUp = (setIdx?.changePercent ?? 0) >= 0;
 
@@ -121,7 +123,6 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
   const sectorLosers = [...(data?.sectorImpacts.filter(x => x.impact < 0) ?? [])].reverse().slice(0, 8);
   const sectorTotalGain = sectorGainers.reduce((s, x) => s + x.impact, 0);
   const sectorTotalLoss = sectorLosers.reduce((s, x) => s + x.impact, 0);
-  const sectorNetImpact = sectorTotalGain + sectorTotalLoss;
 
   return (
     <div className="@container bg-[#13161e] border border-white/[0.07] rounded-xl p-4" data-testid="home-index-impact">
@@ -182,7 +183,7 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
         <p className="text-[13px] text-white/45 py-4 text-center">ไม่มีข้อมูล</p>
       ) : !full ? (
         <div data-testid="impact-compact">
-          <p className="mb-2 text-[14px] text-white/60">Net impact <b className="tabular-nums" style={{ color: netImpact >= 0 ? GREEN : RED }}>{signedNum(netImpact)} จุด</b></p>
+          <p className="mb-2 text-[14px] text-white/60">รวมทุกตัวใน SET100 <b className="tabular-nums" style={{ color: netImpact >= 0 ? GREEN : RED }}>{signedNum(netImpact)} จุด</b></p>
           <div className="grid grid-cols-1 gap-x-5 gap-y-3 min-[420px]:grid-cols-2">
             <MiniList title="หนุน SET" items={data.gainers} color={GREEN} />
             <MiniList title="กด SET" items={data.losers} color={RED} />
@@ -201,7 +202,7 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
                 }
               >
                 {netImpact >= 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
-                Net SET100 impact: {signedNum(netImpact)} จุด
+                รวมทุกตัวใน SET100: {signedNum(netImpact)} จุด
               </div>
             </div>
           )}
@@ -226,7 +227,7 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
                 data.gainers.map(item => <StockRow key={item.ticker} item={item} positive />)
               )}
               <div className="flex items-center justify-between pt-2 mt-1 border-t border-white/[0.06]">
-                <span className="text-[13px] text-white/35">รวมหนุน</span>
+                <span className="text-[13px] text-white/35">รวม {data.gainers.length} ตัวนี้</span>
                 <span className="text-[15px] font-bold tabular-nums" style={{ color: '#1D9E75' }}>
                   {signedNum(totalGain)} จุด
                 </span>
@@ -253,7 +254,7 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
                 data.losers.map(item => <StockRow key={item.ticker} item={item} positive={false} />)
               )}
               <div className="flex items-center justify-between pt-2 mt-1 border-t border-white/[0.06]">
-                <span className="text-[13px] text-white/35">รวมกด</span>
+                <span className="text-[13px] text-white/35">รวม {data.losers.length} ตัวนี้</span>
                 <span className="text-[15px] font-bold tabular-nums" style={{ color: '#E24B4A' }}>
                   {signedNum(totalLoss)} จุด
                 </span>
@@ -271,13 +272,13 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
                 <div
                   className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-semibold"
                   style={
-                    sectorNetImpact >= 0
+                    netImpact >= 0
                       ? { background: 'rgba(29,158,117,.12)', color: '#1D9E75', border: '1px solid rgba(29,158,117,.25)' }
                       : { background: 'rgba(226,75,74,.12)', color: '#E24B4A', border: '1px solid rgba(226,75,74,.25)' }
                   }
                 >
-                  {sectorNetImpact >= 0 ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
-                  {signedNum(sectorNetImpact)} จุด
+                  {netImpact >= 0 ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
+                  รวมทุกตัวใน SET100: {signedNum(netImpact)} จุด
                 </div>
               </div>
               <div className="grid grid-cols-1 @min-[420px]:grid-cols-2 gap-x-4 gap-y-4">
@@ -300,7 +301,7 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
                   )}
                   {sectorGainers.length > 0 && (
                     <div className="flex items-center justify-between pt-1.5 mt-1 border-t border-white/[0.06]">
-                      <span className="text-[13px] text-white/45">รวม</span>
+                      <span className="text-[13px] text-white/45">รวม {sectorGainers.length} กลุ่มนี้</span>
                       <span className="text-[13px] font-bold tabular-nums" style={{ color: '#1D9E75' }}>
                         {signedNum(sectorTotalGain)} pt
                       </span>
@@ -327,7 +328,7 @@ export default function IndexImpactSection({ snapshot = null }: { snapshot?: Imp
                   )}
                   {sectorLosers.length > 0 && (
                     <div className="flex items-center justify-between pt-1.5 mt-1 border-t border-white/[0.06]">
-                      <span className="text-[13px] text-white/45">รวม</span>
+                      <span className="text-[13px] text-white/45">รวม {sectorLosers.length} กลุ่มนี้</span>
                       <span className="text-[13px] font-bold tabular-nums" style={{ color: '#E24B4A' }}>
                         {signedNum(sectorTotalLoss)} pt
                       </span>

@@ -72,10 +72,8 @@ async function fetchWithSession(url: string): Promise<unknown | null> {
   }
 }
 
-const ENDPOINTS = [
-  'https://www.settrade.com/api/set/index/SET/info',
-  'https://www.settrade.com/api/set/index/mai/info',
-];
+// SET เท่านั้น: ห้ามใช้ mai แทนเมื่อ SET ดึงไม่ได้ (คนละตลาด ตัวเลขต่างกันหลายสิบเท่า)
+const ENDPOINTS = ['https://www.settrade.com/api/set/index/SET/info'];
 
 export async function GET() {
   for (const url of ENDPOINTS) {

@@ -44,11 +44,13 @@ export async function GET() {
     ticker: r.ticker, company: r.company, price: r.price, priceChange: r.priceChange, pctChange: r.pctChange, impact: r.impact,
   }));
 
+  // ทุกตัวที่คิดได้ ไม่ใช่แค่ 10 ตัวแรก
+  const netImpact = rows.reduce((s, r) => s + r.impactRaw, 0);
   const gainers = impacts.filter(x => x.impact > 0).slice(0, 10);
   const losers  = impacts.filter(x => x.impact < 0).reverse().slice(0, 10);
 
   return Response.json(
-    { setIndex, set100MarketCap, totalSETMarketCap, totalSETMarketCapSource, gainers, losers, sectorImpacts },
+    { setIndex, set100MarketCap, totalSETMarketCap, totalSETMarketCapSource, netImpact, gainers, losers, sectorImpacts },
     { headers: { 'Cache-Control': 'public, max-age=120, stale-while-revalidate=60' } }
   );
 }
