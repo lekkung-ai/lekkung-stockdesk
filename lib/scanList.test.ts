@@ -44,6 +44,13 @@ describe('กลุ่มรายชื่อ', () => {
     expect(orderOf('scanner', list, 'any', 'all')).toEqual(list);
     expect(groupsOf(list, 'any', 'near').map(x => x.key)).toEqual(['near']);
   });
+  it('ใกล้จุดเข้าแต่ Stage ยังไม่ใช่ขาขึ้น = กลุ่มรอยืนยัน ต่อท้ายใกล้จุดเข้า · ไม่มีหุ้นหาย · ลำดับก่อนหน้า/ถัดไปตรงกับที่แสดง', () => {
+    const at = (t: string, color: 'green' | 'yellow' | 'gray', stage: string | null) => ({ ...stock(t, [chip({ color })]), stage, pending: null }) as ScanStock;
+    const all = [at('G', 'green', 'Warning'), at('W1', 'yellow', 'Warning'), at('OK', 'yellow', 'Bull'), at('IPO', 'yellow', 'IPO'), at('W2', 'yellow', 'Bear'), at('X', 'gray', 'Warning')];
+    expect(groupsOf(all, 'any', 'all').map(g => [g.key, g.rows.map(r => r.ticker)])).toEqual([['today', ['G']], ['near', ['OK', 'IPO']], ['wait', ['W1', 'W2']], ['watch', ['X']]]);
+    expect(orderOf('scanner', all, 'any', 'all').map(r => r.ticker)).toEqual(['G', 'OK', 'IPO', 'W1', 'W2', 'X']);
+    expect(groupsOf(all, 'any', 'near').map(g => g.key)).toEqual(['near', 'wait']);
+  });
   it('หน้า desk ไม่แตะลำดับ', () => expect(orderOf('desk', [list[2], list[0]], 'any', 'all').map(r => r.ticker)).toEqual(['W', 'G']));
 });
 

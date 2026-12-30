@@ -1,6 +1,7 @@
 // ข้อความและการจัดกลุ่มของรายชื่อ / กล่องแผนใน /scanner และ /scan-desk — ฟังก์ชันล้วน ไม่เปลี่ยนเกณฑ์หรือลำดับหุ้น
 import type { QsTab } from './quantScanner';
 import type { PageId, ScanStock } from './scanPages';
+import { stageWarning } from './scanNotes';
 import { MULTI, ANY, stateOf } from './scannerView';
 import { hasEntry, isPlanKey, livePassed, PLAN_LABEL, PLAN_ORDER, planChip, rs7LimitOf, type PlanChip, type PlanKey } from './strategyPage';
 
@@ -9,10 +10,17 @@ export const STATE_GROUPS: QsTab[] = ['today', 'near', 'watch'];
 
 export const px = (v: number) => (v >= 100 && Number.isInteger(v) ? v.toFixed(0) : v.toFixed(2));
 
-export interface Group { key: QsTab; rows: ScanStock[] }
+/** wait = อยู่ระยะใกล้จุดเข้าแล้ว แต่ Stage ที่ยืนยันยังไม่ใช่ขาขึ้น (เกณฑ์เดียวกับคำเตือน ⚠ ในรายละเอียดหุ้น) */
+export type GroupKey = QsTab | 'wait';
+export interface Group { key: GroupKey; rows: ScanStock[] }
 /** กลุ่มของรายชื่อหน้า scanner · ลำดับหุ้นในกลุ่ม = ลำดับเดิม · state ไม่ใช่ all (ลิงก์ ?tab=) = กลุ่มเดียว */
 export function groupsOf(list: ScanStock[], sel: string, state: QsTab | 'all'): Group[] {
-  return STATE_GROUPS.filter(k => state === 'all' || state === k).map(key => ({ key, rows: list.filter(r => stateOf(r, sel) === key) }));
+  return STATE_GROUPS.filter(k => state === 'all' || state === k).flatMap((key): Group[] => {
+    const rows = list.filter(r => stateOf(r, sel) === key);
+    if (key !== 'near') return [{ key, rows }];
+    const waiting = (r: ScanStock) => stageWarning('near', r.stage, r.pending) != null, wait = rows.filter(waiting);
+    return [{ key, rows: rows.filter(r => !waiting(r)) }, ...(wait.length ? [{ key: 'wait' as const, rows: wait }] : [])];
+  });
 }
 /** ลำดับที่เห็นจริง (ใช้กับ ก่อนหน้า / ตัวถัดไป และทุกมุมมอง) */
 export const orderOf = (page: PageId, list: ScanStock[], sel: string, state: QsTab | 'all'): ScanStock[] =>

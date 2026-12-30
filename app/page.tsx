@@ -186,7 +186,7 @@ export default function OverviewPage() {
         <div className="mb-1 flex flex-wrap items-center justify-between gap-x-4">
           <h2 className="text-[14px] font-semibold text-white">วันนี้สแกนเปลี่ยนอะไร{plan.date && <span className="font-normal text-[13px] text-white/45"> · จากสแกน {thaiShortDate(plan.date)}</span>}</h2>
           <Link href="/daily-report" className="inline-flex items-center text-[14px] text-[#7dd3fc] hover:underline max-md:min-h-11" data-testid="home-plan-link">
-            ใกล้จุดเข้า {plan.rows.length} ตัว · ดูแผนพรุ่งนี้ →
+            ใกล้จุดเข้า {plan.rows.length} ตัว{plan.waiting.length > 0 && ` · รอยืนยัน ${plan.waiting.length}`} · ดูแผนพรุ่งนี้ →
           </Link>
         </div>
         <ScanChanges changes={plan.changes} />

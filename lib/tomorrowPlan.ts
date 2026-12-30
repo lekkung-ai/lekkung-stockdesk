@@ -5,6 +5,8 @@ import { rankSepa, sepaReadyList, stageWatchLists, WATCH_NEAR_HIGH_PCT, type Gro
 import { currentHref } from './formulaTable';
 import { fyShort, quarterShort } from './growthPeriod';
 import { DEFAULT_MIN_ADTV_MB, inMinAdtv } from './liquidity';
+import { stageWarning } from './scanNotes';
+import { pendingLabel, pendingOf, shownStage, type StageConfirmFields } from './stageConfirm';
 import { signedPct, thaiShortDate } from './overviewData';
 import { toNum, vcpFootprint, vcpTooltip } from './sepaTier';
 import { isSetTradingDay } from './setHolidays';
@@ -13,6 +15,9 @@ export type PlanSource = 'sepa' | 'daytrade' | 'growth';
 /** ลำดับสูตรที่ให้ราคา: หุ้นเข้าหลายสูตรใช้ราคาของตัวแรกที่มีจุดเข้าใช้ได้ */
 export const PLAN_SOURCES: PlanSource[] = ['sepa', 'daytrade', 'growth'];
 export const PLAN_LABEL: Record<PlanSource, string> = { sepa: 'SEPA', daytrade: 'Daytrade', growth: 'Growth' };
+/** 2 ส่วนของหน้า ตามสูตรที่ให้ราคา */
+export type PlanStyle = 'short' | 'hold';
+export const styleOf = (r: PlanRow): PlanStyle => (r.from[0].key === 'daytrade' ? 'short' : 'hold');
 export const PLAN_VISIBLE_ROWS = 15;
 export const NAMES_VISIBLE = 8;
 
@@ -26,10 +31,15 @@ export interface PlanRow {
   away: number;
   /** ออกเมื่อหลุด — ของสูตรเดียวกับ entry เท่านั้น · สูตรไม่มีจุดออก = null */
   stop: number | null;
+  /** ราคาทั้งสองคืออะไร เช่น "High วัน" / "pivot" / "High รอบปี" · "Low วัน" / "จุดคัท VCP" · ไม่มีราคา = null */
+  entryKind: string | null;
+  stopKind: string | null;
   /** สูตรที่ให้ราคาอยู่หน้าสุด แล้วตามด้วยสูตรอื่นที่หุ้นติดวันนี้ */
   from: PlanTag[];
   /** ติดทั้ง SEPA และ Growth */
   both: boolean;
+  /** Stage ที่ยืนยันยังไม่ใช่ขาขึ้น: "รอยืนยัน Bull 1/3" / "Stage Warning" · ขาขึ้นแล้ว หรือไม่มีข้อมูล = null */
+  wait: string | null;
   /** วอลุ่มเทียบเฉลี่ย (เท่า) เฉพาะแถวที่ราคามาจาก Daytrade */
   relVol: number | null;
   why: string[];
@@ -50,7 +60,10 @@ export interface ScanChanges {
 export interface TomorrowPlan {
   date: string | null;
   nextDay: string | null;
+  /** Stage ยืนยันเป็นขาขึ้นแล้ว (หรือไม่มีข้อมูล Stage) */
   rows: PlanRow[];
+  /** ใกล้จุดเข้าแต่ Stage ยังไม่ยืนยัน */
+  waiting: PlanRow[];
   changes: ScanChanges;
   warnings: string[];
 }
@@ -66,6 +79,8 @@ export interface PlanInputs {
   sepaScan: { Ticker?: unknown; VCP_Pivot?: unknown; VCP_Stop?: unknown }[];
   /** ADTV(MB) จาก market_stage.json */
   adtv: Record<string, number | null | undefined>;
+  /** แถวของ market_stage.json ต่อหุ้น (ไม่ส่ง = ไม่แยกกลุ่มรอยืนยัน) */
+  stage?: Record<string, StageConfirmFields | undefined>;
   /** อยู่ใน sector_map และไม่ใช่กองทุน/REIT */
   isStock: (ticker: string) => boolean;
 }
@@ -83,7 +98,13 @@ function eventText(e: NewsFlag): string {
   return e.type === 'xd_soon' ? e.label.replace(/\s*(ใน \d+ วัน|วันนี้)$/, '') : e.label;
 }
 
-export function buildPlanRows({ report, sepaScan, adtv, isStock }: PlanInputs): PlanRow[] {
+/** เกณฑ์เดียวกับคำเตือน Stage ของหน้า Quant Scanner */
+function waitOf(r: StageConfirmFields | undefined): string | null {
+  const stage = shownStage(r), pending = pendingOf(r);
+  return stageWarning('near', stage, pending) == null ? null : pending ? pendingLabel(pending) : `Stage ${stage}`;
+}
+
+export function buildPlanRows({ report, sepaScan, adtv, stage, isStock }: PlanInputs): PlanRow[] {
   const sepaRows: SepaRow[] = report?.sepa?.rows ?? [];
   const dtRows: DtRow[] = report?.daytrade?.rows ?? [];
   const growthRows: GrowthRow[] = report?.growth?.rows ?? [];
@@ -132,7 +153,10 @@ export function buildPlanRows({ report, sepaScan, adtv, isStock }: PlanInputs): 
     out.push({
       ticker, ...p, away: toEntryPct(p.close, p.entry),
       from: [main, ...PLAN_SOURCES.filter(k => k !== main && inScan[k])].map(key => ({ key, isNew: isNew[key] })),
+      entryKind: main === 'sepa' ? 'pivot' : main === 'growth' ? 'High รอบปี' : dt?.trigger_kind ? TRIGGER_LABEL[dt.trigger_kind] : null,
+      stopKind: p.stop == null ? null : main === 'sepa' ? 'จุดคัท VCP' : dt?.stop_kind ? (dt.stop_kind === 'low' ? 'Low วัน' : 'ปิดวันก่อน') : null,
       both: inScan.sepa && inScan.growth,
+      wait: waitOf(stage?.[ticker]),
       relVol: main === 'daytrade' ? toNum(dt?.rel_vol) : null,
       why,
       vcp: foot && se ? { text: foot, note: vcpTooltip(se) } : null,
@@ -176,11 +200,12 @@ export function nextTradingDay(iso: string): string {
 
 export function buildPlan(inputs: PlanInputs): TomorrowPlan {
   const { report } = inputs;
-  const date = report?.date ?? null;
+  const date = report?.date ?? null, all = buildPlanRows(inputs);
   return {
     date,
     nextDay: report?.calendar?.next_trading_day ?? (date ? nextTradingDay(date) : null),
-    rows: buildPlanRows(inputs),
+    rows: all.filter(r => r.wait == null),
+    waiting: all.filter(r => r.wait != null),
     changes: buildScanChanges(report),
     warnings: report?.warnings ?? [],
   };

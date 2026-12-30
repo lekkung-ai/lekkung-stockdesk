@@ -21,12 +21,15 @@ export function loadAdtv(): Record<string, number> {
   return out;
 }
 
+const stageRows = () => Object.fromEntries(rowsOf(readJsonFile(path.join(process.cwd(), 'data', 'scans', 'market_stage.json'))).flatMap(r => (typeof r.Ticker === 'string' ? [[r.Ticker, r]] : [])));
+
 export function loadPlan(): TomorrowPlan {
   const raw = readJsonFile(path.join(process.cwd(), 'data', 'scans', 'daily_report.json'));
   return buildPlan({
     report: isObj(raw) ? (raw as unknown as DailyReport) : null,
     sepaScan: rowsOf(readJsonFile(path.join(process.cwd(), 'data', 'scans', 'sepa.json'))) as PlanInputs['sepaScan'],
     adtv: loadAdtv(),
+    stage: stageRows(),
     isStock: t => t in tickerToSector && !isFundTicker(t),
   });
 }

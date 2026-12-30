@@ -48,6 +48,9 @@ export interface ScanStock {
   /** ของอีกหน้า · crossListed = หุ้นนี้มีอยู่ในอีกหน้า */
   cross: string[];
   crossListed: boolean;
+  /** ของอีกหน้าแบบเต็ม ให้ดูได้โดยไม่ต้องย้ายหน้า (crossListed เท่านั้น): แผนตามกลยุทธ์ (หน้า desk) · เงื่อนไขของสูตร (หน้า scanner) */
+  crossChips?: PlanChip[];
+  crossWhy?: Record<string, Cond[]>;
   /** เฉพาะหน้า scanner */
   chips: PlanChip[];
   /** เฉพาะหน้า desk */
@@ -178,6 +181,7 @@ export function buildPages(raw: PagesRaw) {
     const b = base.get(t), d = deskBy.get(t), m = stages.get(t), c = combined.get(t);
     const chips = plans.get(t) ?? [], planKeys = PLAN_ORDER.filter(k => chips.some(x => x.key === k)), formulas = formulasOf(t);
     const keys: string[] = page === 'scanner' ? planKeys : formulas;
+    const whyAll = () => Object.fromEntries(formulas.map(k => [k, whyOf(k, t, raw.why)])), listed = inPage[page === 'scanner' ? 'desk' : 'scanner'].has(t);
     const sp = raw.sparklines[t], short = Array.isArray(sp) ? sp.map(num).filter((v): v is number => v != null) : [];
     // กราฟเต็มเมื่อ tv_scans.json มีราคามากกว่ากราฟย่อ (หุ้นเข้าใหม่มีไม่ครบ 6 เดือนก็ได้)
     const chart: ChartKind = d && known(d.closes) > Math.max(1, short.length) ? 'full' : short.length > 1 ? 'short' : 'none';
@@ -189,9 +193,10 @@ export function buildPages(raw: PagesRaw) {
       adtv: num(m?.['ADTV(MB)']), pe: num(m?.PE_Ratio), high52: d?.high52 ?? num(checklist.get(t)?.['52W_High']), high52Adj: d?.high52 == null && num(checklist.get(t)?.['52W_High']) != null, valueMb: d?.valueMb ?? null,
       subsector: inputs.subsector[t] ?? null, vsSet: chart === 'full' && desk ? relativeToSet(d!, desk.setClose) : null, efinDays: desk ? d?.efinDays.length ?? 0 : null,
       keys, fresh: keys.filter(k => raw.fresh[k]?.has(t)),
-      cross: page === 'scanner' ? formulas : planKeys, crossListed: inPage[page === 'scanner' ? 'desk' : 'scanner'].has(t),
+      cross: page === 'scanner' ? formulas : planKeys, crossListed: listed,
+      ...(listed && page === 'desk' && chips.length ? { crossChips: chips } : {}), ...(listed && page === 'scanner' && formulas.length ? { crossWhy: whyAll() } : {}),
       ...(page === 'scanner' && fundPass.has(t) ? { fp: true } : {}),
-      chips: page === 'scanner' ? chips : [], why: page === 'desk' ? Object.fromEntries(formulas.map(k => [k, whyOf(k, t, raw.why)])) : {},
+      chips: page === 'scanner' ? chips : [], why: page === 'desk' ? whyAll() : {},
       seen: Object.fromEntries(keys.flatMap(k => { const s = raw.seen[k]?.get(t); return s ? [[k, s]] : []; })),
       first: Object.fromEntries(keys.flatMap(k => { const p = raw.first?.[k]?.get(t); return p != null ? [[k, p]] : []; })),
       chart, closes: chart === 'full' ? d!.closes : chart === 'short' ? short : [], ema50: chart === 'full' ? d!.ema50 : [],

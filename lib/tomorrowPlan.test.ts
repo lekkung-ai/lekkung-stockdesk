@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/tomorrowPlan.2026-12-29.json';
 import type { DailyReport } from './dailyReport';
-import { buildPlan, nextTradingDay, splitNames, toEntryPct, type PlanInputs } from './tomorrowPlan';
+import { buildPlan, nextTradingDay, splitNames, styleOf, toEntryPct, type PlanInputs } from './tomorrowPlan';
 
 const inMap = new Set(fixture.inMap), funds = new Set(fixture.funds);
 const REAL: PlanInputs = {
@@ -14,6 +14,21 @@ const REAL: PlanInputs = {
 describe('แผนพรุ่งนี้ จากสแกนจริง 29 ธ.ค. 2026', () => {
   const plan = buildPlan(REAL);
 
+  it('2 ส่วนตามสูตรที่ให้ราคา · ราคาทุกตัวบอกว่าคืออะไร', () => {
+    expect(plan.rows.filter(r => styleOf(r) === 'short').map(r => [r.ticker, r.entryKind, r.stopKind])).toEqual([
+      ['MAJOR', 'High วัน', 'ปิดวันก่อน'], ['CPALL', 'High วัน', 'Low วัน'], ['BJC', 'High 30 วัน', 'Low วัน'], ['LH', 'High วัน', 'Low วัน']]);
+    expect(plan.rows.filter(r => styleOf(r) === 'hold')).toHaveLength(9);
+    expect(plan.rows.find(r => r.ticker === 'NSL')).toMatchObject({ entryKind: 'High รอบปี', stopKind: null });
+    expect(plan.rows.find(r => r.ticker === 'III')).toMatchObject({ entryKind: 'pivot', stopKind: 'จุดคัท VCP' });
+  });
+  it('แยกกลุ่มรอยืนยัน: Stage ที่ยืนยันยังไม่ใช่ขาขึ้น · รวมสองกลุ่ม = 13 ตัวเดิม ลำดับเดิม · ไม่มีข้อมูล Stage = ไม่แยก', () => {
+    const w = (Stage_Pending: string, Stage_Pending_Days: number) => ({ Stage_Confirmed: 'Warning', Stage_Pending, Stage_Pending_Days });
+    const split = buildPlan({ ...REAL, stage: { HANA: w('Bull', 1), PSL: w('Bull', 2), AAI: w('S.Bull', 2), BCH: { Stage_Confirmed: 'Bear' }, MAJOR: { Stage_Confirmed: 'Bull' } } });
+    expect(split.waiting.map(r => [r.ticker, r.wait])).toEqual([['HANA', 'รอยืนยัน Bull 1/3'], ['PSL', 'รอยืนยัน Bull 2/3'], ['AAI', 'รอยืนยัน S.Bull 2/3'], ['BCH', 'Stage Bear']]);
+    const waits = new Set(split.waiting.map(r => r.ticker));
+    expect(split.rows.map(r => r.ticker)).toEqual(plan.rows.map(r => r.ticker).filter(t => !waits.has(t)));
+    expect(plan.waiting).toEqual([]);
+  });
   it('ใกล้จุดเข้า 13 ตัว: ราคา / ต้องผ่าน / อีก / ออก / สูตรที่ให้ราคา', () => {
     expect(plan.rows.map(r => [r.ticker, r.close, r.entry, r.away.toFixed(1), r.stop, r.from[0].key])).toEqual([
       ['MAJOR', 9.8, 9.82, '0.2', 9.44, 'daytrade'],

@@ -62,6 +62,11 @@ describe('buildPages', () => {
     expect(P.scanner.elsewhere.sort()).toEqual(['EFBEAR', 'EFLOW', 'PENNY']);
     expect(P.desk.elsewhere.sort()).toEqual(['BEARK', 'GRAY']);
   });
+  it('แผน / เงื่อนไขของอีกหน้ามาพร้อมแถว (เท่ากับของหน้านั้น) เฉพาะหุ้นที่อยู่ทั้ง 2 หน้า', () => {
+    expect(of('desk', 'NEAR').crossChips).toEqual(of('scanner', 'NEAR').chips);
+    expect(of('scanner', 'NEAR').crossWhy).toEqual(of('desk', 'NEAR').why);
+    expect([of('desk', 'PENNY').crossChips, of('desk', 'EFLOW').crossChips, of('scanner', 'GRAY').crossWhy]).toEqual([undefined, undefined, undefined]);
+  });
   it('ราคา / กราฟ / 52 สัปดาห์จากแหล่งที่มี', () => {
     expect(of('desk', 'EFBEAR')).toMatchObject({ stage: 'Bear', adtv: 40, pe: 12.3, chart: 'full' });
     expect(of('scanner', 'GRAY')).toMatchObject({ chart: 'short', high52: 12, chg: 25 });

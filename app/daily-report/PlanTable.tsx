@@ -5,20 +5,22 @@ import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { fmtNum } from '@/lib/dailyReport';
+import { WAIT_LABEL, WAIT_NOTE } from '@/lib/scanNotes';
 import { PLAN_LABEL, PLAN_VISIBLE_ROWS, type PlanRow } from '@/lib/tomorrowPlan';
 
 const awayText = (r: PlanRow) => `${r.away.toFixed(1)}%`;
 
+const NEW = <span className="ml-1 rounded bg-[#1D9E75] px-1 font-semibold text-white">ใหม่</span>;
+
+/** สูตรที่ให้ราคา แล้วตามด้วยสูตรอื่นที่หุ้นผ่านวันนี้ (ไม่ได้ใช้ราคาของสูตรนั้น) */
 function From({ r }: { r: PlanRow }) {
+  const [main, ...rest] = r.from, also = r.both ? rest.filter(f => f.key === 'daytrade') : rest;
   return (
     <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
-      {r.both && <span className="rounded border border-[#5fd0a8]/50 bg-[#1D9E75]/20 px-1.5 font-semibold text-[#7ee2bd]" data-testid="plan-both">ติดทั้ง SEPA + Growth</span>}
-      {r.from.map((f, i) => (
-        <span key={f.key} className={i === 0 ? 'font-semibold text-white/85' : 'text-white/50'}>
-          {i > 0 && <span className="mr-2 text-white/25">·</span>}{PLAN_LABEL[f.key]}
-          {f.isNew && <span className="ml-1 rounded bg-[#1D9E75] px-1 font-semibold text-white">ใหม่</span>}
-        </span>
-      ))}
+      {r.wait && <span className="rounded bg-[#f0a35e]/15 px-1.5 font-semibold text-[#f0a35e]" data-testid="plan-wait-tag">{r.wait}</span>}
+      {r.both && <span className="rounded border border-[#5fd0a8]/50 bg-[#1D9E75]/20 px-1.5 font-semibold text-[#7ee2bd]" data-testid="plan-both">ผ่านทั้ง SEPA + Growth</span>}
+      <span className="font-semibold text-white/85">{PLAN_LABEL[main.key]}{main.isNew && NEW}</span>
+      {also.length > 0 && <span className="text-white/55" data-testid="plan-also">ผ่าน {also.map((f, i) => <Fragment key={f.key}>{i > 0 && ', '}{PLAN_LABEL[f.key]}{f.isNew && NEW}</Fragment>)} ด้วย</span>}
       {r.relVol != null && <span className="text-white/60">วอลุ่ม <span className="tabular-nums">{fmtNum(r.relVol, 1)}</span> เท่า</span>}
     </span>
   );
@@ -46,73 +48,85 @@ function Toggle({ open, onClick, id, ticker }: { open: boolean; onClick: () => v
   );
 }
 
+const Kind = ({ text }: { text: string | null }) => text && <span className="block text-[13px] font-normal text-white/55" data-testid="plan-kind">{text}</span>;
+
+const WAIT_HEAD = 'border-t border-white/[0.07] bg-[#f0a35e]/[0.08] py-2.5 text-[15px] text-[#f0a35e]';
 const TH = 'px-3 py-2.5 font-semibold whitespace-nowrap';
 const TD = 'px-3 py-2 tabular-nums whitespace-nowrap';
 
-export default function PlanTable({ rows }: { rows: PlanRow[] }) {
+export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting: PlanRow[] }) {
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [all, setAll] = useState(false);
   const flip = (t: string) => setOpen(prev => { const n = new Set(prev); if (!n.delete(t)) n.add(t); return n; });
   // กดที่ไหนในแถวก็กางได้ ยกเว้นลิงก์ / ปุ่ม (ปุ่มลูกศรคือทางของแป้นพิมพ์)
   const onRow = (e: React.MouseEvent, t: string) => { if (!(e.target as HTMLElement).closest('a,button')) flip(t); };
-  if (!rows.length) return <p className="px-4 py-6 text-[14px] text-white/60" data-testid="plan-empty">วันนี้ไม่มีหุ้นใกล้จุดเข้า</p>;
+  if (!rows.length && !waiting.length) return <p className="px-4 py-6 text-[14px] text-white/60" data-testid="plan-empty">วันนี้ไม่มีหุ้นใกล้จุดเข้าในกลุ่มนี้</p>;
   const shown = all ? rows : rows.slice(0, PLAN_VISIBLE_ROWS);
   const more = rows.length - PLAN_VISIBLE_ROWS;
   const stock = (t: string) => <Link href={`/stock/${t}`} prefetch={false} className="font-bold text-white hover:underline">{t}</Link>;
 
+  const waitHead = <><b>{WAIT_LABEL} {waiting.length} ตัว</b><span className="ml-2 font-normal text-white/60">{WAIT_NOTE}</span></>;
+  const tableRow = (r: PlanRow) => {
+    const on = open.has(r.ticker), id = `plan-d-${r.ticker}`;
+    return (
+      <Fragment key={r.ticker}>
+        <tr className="cursor-pointer border-t border-white/[0.05] hover:bg-white/[0.025]" onClick={e => onRow(e, r.ticker)} data-testid="plan-row" data-ticker={r.ticker}>
+          <td className={TD}>{stock(r.ticker)}</td>
+          <td className={`${TD} text-right font-semibold text-[#7dd3fc]`}>{fmtNum(r.close)}</td>
+          <td className={`${TD} text-right font-semibold text-white`}>{fmtNum(r.entry)}<Kind text={r.entryKind} /></td>
+          <td className={`${TD} text-right text-white/80`}>{awayText(r)}</td>
+          <td className={`${TD} text-right text-white/80`}>{fmtNum(r.stop)}<Kind text={r.stopKind} /></td>
+          <td className="py-2 pl-6 pr-3"><From r={r} /></td>
+          <td className="px-2 py-1"><Toggle open={on} onClick={() => flip(r.ticker)} id={id} ticker={r.ticker} /></td>
+        </tr>
+        <tr id={id} hidden={!on}><td colSpan={7} className="bg-white/[0.02] px-3 py-3"><Detail r={r} /></td></tr>
+      </Fragment>
+    );
+  };
+  const listRow = (r: PlanRow) => {
+    const on = open.has(r.ticker), id = `plan-m-${r.ticker}`;
+    return (
+      <li key={r.ticker} className="border-t border-white/[0.06] first:border-t-0" data-testid="plan-item" data-ticker={r.ticker}>
+        <div className="py-2 pl-4 pr-1" onClick={e => onRow(e, r.ticker)}>
+          <div className="flex items-center gap-3">
+            <span className="text-[17px]">{stock(r.ticker)}</span>
+            <span className="text-[17px] font-semibold tabular-nums text-[#7dd3fc]">{fmtNum(r.close)}</span>
+            <span className="ml-auto text-[14px] text-white/60">อีก <b className="tabular-nums text-white">{awayText(r)}</b></span>
+            <Toggle open={on} onClick={() => flip(r.ticker)} id={id} ticker={r.ticker} />
+          </div>
+          <div className="flex flex-wrap gap-x-5 text-[14px] text-white/55">
+            <span>ต้องผ่าน{r.entryKind && ` ${r.entryKind}`} <b className="tabular-nums text-white">{fmtNum(r.entry)}</b></span>
+            <span>{r.stop == null ? 'ยังไม่มีจุดออก' : <>ออกเมื่อหลุด{r.stopKind && ` ${r.stopKind}`} <b className="tabular-nums text-white/85">{fmtNum(r.stop)}</b></>}</span>
+          </div>
+          <div className="mt-1 pr-3"><From r={r} /></div>
+        </div>
+        <div id={id} hidden={!on} className="bg-white/[0.02] px-4 py-3"><Detail r={r} /></div>
+      </li>
+    );
+  };
+
   return (
     <div>
-      <table className="w-full border-collapse text-[15px] max-md:hidden" data-testid="plan-table">
+      <table className="w-full border-collapse text-[15px] max-md:hidden lg:table-fixed" data-testid="plan-table">
+        <colgroup><col className="lg:w-[96px]" /><col className="lg:w-[92px]" /><col className="lg:w-[150px]" /><col className="lg:w-[84px]" /><col className="lg:w-[140px]" /><col /><col className="lg:w-[56px]" /></colgroup>
         <thead>
           <tr className="border-b border-white/[0.07] text-left text-[13px] text-white/45">
             <th className={TH}>หุ้น</th><th className={`${TH} text-right`}>ราคา</th><th className={`${TH} text-right`}>ต้องผ่าน</th>
-            <th className={`${TH} text-right`}>อีก</th><th className={`${TH} text-right`}>ออกเมื่อหลุด</th><th className={`${TH} w-full pl-6`}>มาจากสูตร</th>
+            <th className={`${TH} text-right`}>อีก</th><th className={`${TH} text-right`}>ออกเมื่อหลุด</th><th className={`${TH} pl-6`}>มาจากสูตร</th>
             <th className={TH}><span className="sr-only">รายละเอียด</span></th>
           </tr>
         </thead>
         <tbody>
-          {shown.map(r => {
-            const on = open.has(r.ticker), id = `plan-d-${r.ticker}`;
-            return (
-              <Fragment key={r.ticker}>
-                <tr className="cursor-pointer border-t border-white/[0.05] hover:bg-white/[0.025]" onClick={e => onRow(e, r.ticker)} data-testid="plan-row" data-ticker={r.ticker}>
-                  <td className={TD}>{stock(r.ticker)}</td>
-                  <td className={`${TD} text-right font-semibold text-[#7dd3fc]`}>{fmtNum(r.close)}</td>
-                  <td className={`${TD} text-right font-semibold text-white`}>{fmtNum(r.entry)}</td>
-                  <td className={`${TD} text-right text-white/80`}>{awayText(r)}</td>
-                  <td className={`${TD} text-right text-white/80`}>{fmtNum(r.stop)}</td>
-                  <td className="py-2 pl-6 pr-3"><From r={r} /></td>
-                  <td className="px-2 py-1"><Toggle open={on} onClick={() => flip(r.ticker)} id={id} ticker={r.ticker} /></td>
-                </tr>
-                <tr id={id} hidden={!on}><td colSpan={7} className="bg-white/[0.02] px-3 py-3"><Detail r={r} /></td></tr>
-              </Fragment>
-            );
-          })}
+          {shown.map(tableRow)}
+          {waiting.length > 0 && <tr><td colSpan={7} className={`${WAIT_HEAD} px-3`} data-testid="plan-wait-head">{waitHead}</td></tr>}
+          {waiting.map(tableRow)}
         </tbody>
       </table>
 
       <ul className="md:hidden" data-testid="plan-list">
-        {shown.map(r => {
-          const on = open.has(r.ticker), id = `plan-m-${r.ticker}`;
-          return (
-            <li key={r.ticker} className="border-t border-white/[0.06] first:border-t-0" data-testid="plan-item" data-ticker={r.ticker}>
-              <div className="py-2 pl-4 pr-1" onClick={e => onRow(e, r.ticker)}>
-                <div className="flex items-center gap-3">
-                  <span className="text-[17px]">{stock(r.ticker)}</span>
-                  <span className="text-[17px] font-semibold tabular-nums text-[#7dd3fc]">{fmtNum(r.close)}</span>
-                  <span className="ml-auto text-[14px] text-white/60">อีก <b className="tabular-nums text-white">{awayText(r)}</b></span>
-                  <Toggle open={on} onClick={() => flip(r.ticker)} id={id} ticker={r.ticker} />
-                </div>
-                <div className="flex flex-wrap gap-x-5 text-[14px] text-white/55">
-                  <span>ต้องผ่าน <b className="tabular-nums text-white">{fmtNum(r.entry)}</b></span>
-                  <span>ออกเมื่อหลุด <b className="tabular-nums text-white/85">{fmtNum(r.stop)}</b></span>
-                </div>
-                <div className="mt-1 pr-3"><From r={r} /></div>
-              </div>
-              <div id={id} hidden={!on} className="bg-white/[0.02] px-4 py-3"><Detail r={r} /></div>
-            </li>
-          );
-        })}
+        {shown.map(listRow)}
+        {waiting.length > 0 && <li className={`${WAIT_HEAD} px-4`}>{waitHead}</li>}
+        {waiting.map(listRow)}
       </ul>
 
       {more > 0 && (

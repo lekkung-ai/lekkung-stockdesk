@@ -26,7 +26,8 @@ import { SCORE_TIP, TREND_TEMPLATE, type SepaRow } from '@/lib/sepaColumns';
 import ScanWarningBanner from '@/components/ScanWarningBanner';
 import { firstPctOf, isServerOrder, nextSort, sortOptions, sortRows, sortValue, type SortKey } from '@/lib/scanSort';
 import { dated } from '@/lib/dataDay';
-import { priceTime } from '@/lib/scanNotes';
+import { priceTime, WAIT_LABEL, WAIT_NOTE } from '@/lib/scanNotes';
+import { pendingLabel } from '@/lib/stageConfirm';
 import { signalNote } from '@/lib/strategyPage';
 import { useLivePrices } from '@/lib/useLivePrices';
 import { formatShortThaiDate } from '@/lib/utils';
@@ -45,7 +46,7 @@ import { DayProvider, useDated, useDayLabel } from './day';
 const VIEWS = [['desk', 'ทีละตัว'], ['table', 'ตาราง'], ['wall', 'กราฟรวม']] as const;
 const thaiDate = (iso: string) => `${formatShortThaiDate(iso)} ${Number(iso.slice(0, 4)) + 543}`;
 const isUptrend = (s: ReadonlySet<string>) => s.size === QS_DEFAULT_STAGES.length && QS_DEFAULT_STAGES.every(x => s.has(x));
-const NO_FOLDS: Folds = { why: false, seen: false, facts: false };
+const NO_FOLDS: Folds = { why: false, cross: false, seen: false, facts: false };
 const LIGHT: Record<string, { name: string; dot: string; edge: string }> = {
   red: { name: 'แดง', dot: 'bg-[#e5484d]', edge: 'border-l-[#e5484d]' }, yellow: { name: 'เหลือง', dot: 'bg-[#e9b93a]', edge: 'border-l-[#e9b93a]' }, green: { name: 'เขียว', dot: 'bg-[#00a888]', edge: 'border-l-[#00a888]' },
 };
@@ -459,7 +460,7 @@ interface ListProps {
   onPick: (t: string) => void; onStep: (t: string) => void; sortProps: SortProps;
 }
 const HEAD = 'flex w-full flex-wrap items-center gap-x-2 border-b border-white/[0.06] bg-[#181c26] px-3.5 py-1 text-left text-label';
-const GROUP_COLOR = { today: 'text-[#2fd3b3]', near: 'text-[#f0c04f]', watch: 'text-ink' };
+const GROUP_COLOR = { today: 'text-[#2fd3b3]', near: 'text-[#f0c04f]', wait: 'text-[#f0a35e]', watch: 'text-ink' };
 
 function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, watchOpen, onWatch, onPick, onStep, sortProps }: ListProps) {
   const card = useRef<HTMLElement>(null), box = useRef<HTMLDivElement>(null);
@@ -495,8 +496,8 @@ function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, 
     onStep(to);
     requestAnimationFrame(() => box.current?.querySelector<HTMLElement>(`button[data-row="${to}"]`)?.focus({ preventScroll: true }));
   };
-  const item = (r: ScanStock) => (
-    <Row key={r.ticker} r={r} on={!phone && r === cur} sel={sel} saved={saved.has(r.ticker)} live={live(r)} second={second(r)} onPick={onPick} />
+  const item = (r: ScanStock, wait = false) => (
+    <Row key={r.ticker} r={r} wait={wait} on={!phone && r === cur} sel={sel} saved={saved.has(r.ticker)} live={live(r)} second={second(r)} onPick={onPick} />
   );
 
   const sortButton = <SortButton {...sortProps} className="ml-auto" />;
@@ -510,7 +511,7 @@ function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, 
 
   let body: ReactNode;
   if (!scanner || !isServerOrder(v)) {
-    body = <>{head(<span>{list.length} ตัว</span>, 'qs-count')}{list.map(item)}</>;
+    body = <>{head(<span>{list.length} ตัว</span>, 'qs-count')}{list.map(r => item(r))}</>;
   } else if (noOwnEntry(sel)) {
     // ข้อความยาว 2 บรรทัด: ปุ่มลอยขวาในบรรทัดแรก ไม่เพิ่มบรรทัด
     body = (
@@ -522,25 +523,25 @@ function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, 
           </div>
           <SortPanel {...sortProps} />
         </div>
-        {list.map(item)}
+        {list.map(r => item(r))}
       </>
     );
   } else {
     const groups = groupsOf(list, sel, v.state), only = !groups.some(g => g.key !== 'watch' && g.rows.length);
     // ปุ่มเรียงอยู่ในหัวกลุ่มแรก (ไม่เพิ่มบรรทัด) · กลุ่มแรกเป็น "เฝ้าดู" (หัวเป็นปุ่มอยู่แล้ว) → หัวแยก
     body = groups.map(({ key, rows }, gi) => {
-      const name = d(key === 'today' ? 'เข้าได้วันนี้' : STATE_LABEL[key]);
+      const name = key === 'wait' ? WAIT_LABEL : d(key === 'today' ? 'เข้าได้วันนี้' : STATE_LABEL[key]);
       const lead = gi === 0 && key !== 'watch';
       if (!rows.length) {
         const text = <><b className={GROUP_COLOR[key]}>{name} 0</b><span>· {key === 'today' ? (lead ? 'ยังไม่มีสัญญาณ' : 'ยังไม่มีตัวไหนให้สัญญาณซื้อ') : 'ไม่มี'}</span></>;
         return <div key={key} data-group={key} data-n="0">{lead ? head(text) : <p className={`${HEAD} min-h-[30px] text-meta`}>{text}</p>}</div>;
       }
       if (key !== 'watch') {
-        const text = <><b className={GROUP_COLOR[key]}>{name} {rows.length}</b>{key === 'near' ? <span>· {d('ระยะจากราคาปิด')} {data.scanDate ? formatShortThaiDate(data.scanDate) : '—'}</span> : data.light?.nPass === 0 && <span>· ไม้ทดลอง</span>}</>;
+        const text = <><b className={GROUP_COLOR[key]}>{name} {rows.length}</b>{key === 'near' ? <span>· {d('ระยะจากราคาปิด')} {data.scanDate ? formatShortThaiDate(data.scanDate) : '—'}</span> : key === 'wait' ? <span>· {WAIT_NOTE}</span> : data.light?.nPass === 0 && <span>· ไม้ทดลอง</span>}</>;
         return (
           <div key={key} data-group={key} data-n={rows.length}>
             {lead ? head(text) : <p className={`${HEAD} min-h-[30px] text-meta`}>{text}</p>}
-            {rows.map(item)}
+            {rows.map(r => item(r, key === 'wait'))}
           </div>
         );
       }
@@ -556,7 +557,7 @@ function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, 
           <button type="button" aria-expanded={open} onClick={toggle} className={`${HEAD} min-h-11 text-body hover:bg-[#1f2431]`} data-testid="qs-watch-toggle">
             <b className={GROUP_COLOR[key]}>{name} {rows.length}</b><span className="text-label text-meta">ยังไม่ใช่จังหวะ</span><span aria-hidden="true" className="ml-auto text-label text-meta">{open ? '▲' : '▼'}</span>
           </button>
-          {open && rows.map(item)}
+          {open && rows.map(r => item(r))}
         </div>
       );
     });
@@ -569,12 +570,12 @@ function StockList({ data, list, cur, v, saved, live, second, secondFor, phone, 
   );
 }
 
-function Row({ r, on, sel, saved, live, second, onPick }: { r: ScanStock; on: boolean; sel: string; saved: boolean; live: LivePrice; second: ReactNode; onPick: (t: string) => void }) {
+function Row({ r, on, wait, sel, saved, live, second, onPick }: { r: ScanStock; on: boolean; wait: boolean; sel: string; saved: boolean; live: LivePrice; second: ReactNode; onPick: (t: string) => void }) {
   return (
     <button type="button" aria-pressed={on} onClick={() => onPick(r.ticker)} data-row={r.ticker}
       className={`grid min-h-[54px] w-full grid-cols-[minmax(0,1fr)_auto] content-center gap-x-2.5 border-b border-white/[0.05] px-3.5 py-1 text-left transition-colors ${on ? 'bg-[#8e90ff]/15 shadow-[inset_3px_0_#8e90ff]' : 'hover:bg-white/[0.04]'}`}>
       <span className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap" data-name>
-        <strong className="text-body font-semibold text-white">{r.ticker}</strong><StageBadge stage={r.stage} />{isNewFor(r, sel) && <New />}
+        <strong className="text-body font-semibold text-white">{r.ticker}</strong>{wait && r.pending ? <span className="shrink-0 rounded bg-[#f0a35e]/15 px-1.5 text-label font-semibold text-[#f0a35e]" data-testid="qs-pending">{pendingLabel(r.pending)}</span> : <StageBadge stage={r.stage} />}{isNewFor(r, sel) && <New />}
         {saved && <span className="text-label text-[#a9abff]" title="อยู่ในหุ้นที่เก็บไว้" aria-label="เก็บไว้แล้ว">★</span>}
       </span>
       <span className={`text-right text-body ${priceCls(live)}`} title={live.title}>{fmt(live.price)}</span>

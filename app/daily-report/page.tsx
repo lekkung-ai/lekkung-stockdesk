@@ -8,7 +8,9 @@ import { WATCH_NEAR_HIGH_PCT } from '@/lib/dailyReportTabs';
 import { DEFAULT_MIN_ADTV_MB } from '@/lib/liquidity';
 import { readOverview } from '@/lib/overviewData';
 import { readJsonFile } from '@/lib/quantScannerFiles';
+import { WAIT_LABEL } from '@/lib/scanNotes';
 import { READY_MAX_TO_PIVOT } from '@/lib/sepaTier';
+import { styleOf, type PlanStyle } from '@/lib/tomorrowPlan';
 import { loadPlan } from '@/lib/tomorrowPlanData';
 import { TS } from '@/lib/typeScale';
 import PlanTable from './PlanTable';
@@ -18,6 +20,11 @@ const LIGHT: Record<string, { name: string; dot: string }> = {
 };
 const CARD = 'rounded-xl border border-white/[0.07] bg-[#13161e]';
 const H2 = 'text-[16px] font-bold text-white';
+
+const SECTIONS: { key: PlanStyle; title: string; about: string[] }[] = [
+  { key: 'short', title: 'เล่นสั้น', about: [`Lekkung Daytrade: ผ่านสแกน และวอลุ่มตั้งแต่ 1.5 เท่าของเฉลี่ย 10 วัน`] },
+  { key: 'hold', title: 'ถือตามเทรนด์', about: [`SEPA: ฐาน VCP แกว่งแคบลง ห่าง pivot ไม่เกิน ${READY_MAX_TO_PIVOT}%`, `Lekkung Growth: ห่าง High รอบปีไม่เกิน ${WATCH_NEAR_HIGH_PCT}% · ยังไม่มีจุดออก`] },
+];
 
 export default function TomorrowPlanPage() {
   const plan = loadPlan();
@@ -38,6 +45,9 @@ export default function TomorrowPlanPage() {
               {ov.asOf && ov.asOf !== plan.date && <span className="text-white/50"> · ข้อมูล {shortDate(ov.asOf)}</span>}</>
           ) : 'ยังไม่มีข้อมูลไฟตลาด'}
         </p>
+        <p className="text-[14px] text-white/80">
+          ใกล้จุดเข้า <b className="tabular-nums text-white" data-testid="plan-count">{plan.rows.length}</b> ตัว{plan.waiting.length > 0 && <> · {WAIT_LABEL} <b className="tabular-nums text-white">{plan.waiting.length}</b> ตัว</>}
+        </p>
         <p className="text-[14px] text-white/60">
           รายการเฝ้า ไม่ใช่สัญญาณซื้อ · ดูผลย้อนหลังที่ <Link href="/report-card" className="text-[#6fb1f5] hover:underline">Report Card</Link>
         </p>
@@ -48,15 +58,23 @@ export default function TomorrowPlanPage() {
         )}
       </header>
 
-      <section className={CARD}>
-        <h2 className={`${H2} border-b border-white/[0.07] px-4 py-3 md:px-3`}>ใกล้จุดเข้า <span className="tabular-nums" data-testid="plan-count">{plan.rows.length}</span> ตัว</h2>
-        <PlanTable rows={plan.rows} />
-        <div className="space-y-1 border-t border-white/[0.07] px-4 py-3 text-[13px] leading-relaxed text-white/50 md:px-3" data-testid="plan-rules">
-          <p>SEPA: ฐาน VCP แกว่งแคบลง ห่าง pivot ไม่เกิน {READY_MAX_TO_PIVOT}% · Daytrade: วอลุ่มมาจริงและมีจุดที่ต้องผ่าน · Growth: ห่าง High รอบปีไม่เกิน {WATCH_NEAR_HIGH_PCT}%</p>
-          <p>ซื้อขายเฉลี่ยตั้งแต่ {DEFAULT_MIN_ADTV_MB} ลบ./วัน · ไม่รวมกองทุน/REIT · ติดหลายสูตรใช้ราคาจาก SEPA ก่อน แล้ว Daytrade แล้ว Growth</p>
-          <p>อีก = ระยะจากราคาปิดถึงจุดที่ต้องผ่าน · ออกเมื่อหลุด “—” = สูตรนั้นยังไม่มีจุดออก</p>
-        </div>
-      </section>
+      {SECTIONS.map(x => {
+        const rows = plan.rows.filter(r => styleOf(r) === x.key), waiting = plan.waiting.filter(r => styleOf(r) === x.key);
+        return (
+          <section key={x.key} className={CARD} data-testid={`plan-${x.key}`}>
+            <div className="border-b border-white/[0.07] px-4 py-3 md:px-3">
+              <h2 className={H2}>{x.title} <span className="tabular-nums">{rows.length}</span> ตัว</h2>
+              {x.about.map(t => <p key={t} className="mt-0.5 text-[14px] text-white/60">{t}</p>)}
+            </div>
+            <PlanTable rows={rows} waiting={waiting} />
+          </section>
+        );
+      })}
+
+      <div className="space-y-1 text-[13px] leading-relaxed text-white/50" data-testid="plan-rules">
+        <p>ทุกตัวซื้อขายเฉลี่ยตั้งแต่ {DEFAULT_MIN_ADTV_MB} ลบ./วัน · ไม่รวมกองทุน/REIT · เรียงจากใกล้จุดเข้าที่สุด ไม่ใช่เรียงตามความน่าสนใจ</p>
+        <p>หุ้นที่มีจุดเข้าหลายสูตรแสดงครั้งเดียว ใช้ราคาจาก SEPA ก่อน แล้ว Daytrade แล้ว Growth</p>
+      </div>
 
       <section className={`${CARD} px-4 py-3`}>
         <h2 className={`${H2} mb-1`}>วันนี้เปลี่ยนอะไร</h2>

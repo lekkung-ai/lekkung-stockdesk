@@ -27,7 +27,7 @@ import { RcText } from './Picks';
 import { priceLevels, SEEN_COLOR } from './PriceChart';
 import StockGraph from './StockGraph';
 
-export type FoldId = 'why' | 'seen' | 'facts';
+export type FoldId = 'why' | 'cross' | 'seen' | 'facts';
 export type Folds = Record<FoldId, boolean>;
 
 function Fold({ id, title, sub, open, onToggle, children }: { id: FoldId; title: string; sub: ReactNode; open: boolean; onToggle: (id: FoldId) => void; children: () => ReactNode }) {
@@ -115,6 +115,25 @@ function Why({ s, data, sel }: { s: ScanStock; data: ScanPageData; sel: string }
       {off.length > 0 && <p className="border-t border-white/[0.06] py-2 text-body text-meta" data-testid="qs-why-off">ไม่ติด: {off.map(p => p.label).join(', ')}</p>}
       {tv.length > 0 && <p className="pb-2 text-label text-meta" data-testid="qs-tv-note">ค่าของ {tv.map(k => data.labels[k]).join(', ')} มาจาก TradingView (P/E อาจต่างจากช่องตัวเลขเล็กน้อย)</p>}
       <Links keys={s.keys} labels={data.labels} />
+    </div>
+  );
+}
+
+/** ของอีกหน้า แสดงในหน้านี้เลย: แผนตามกลยุทธ์ (หน้าสูตร) · เงื่อนไขของสูตร (หน้ากลยุทธ์) */
+function Cross({ s, data, date, live }: { s: ScanStock; data: ScanPageData; date: string | null; live: number | null }) {
+  const to = data.page === 'scanner' ? 'desk' : 'scanner';
+  return (
+    <div className="@container" data-testid="qs-cross-body">
+      {s.crossChips && <PlanRows chips={s.crossChips} date={date} close={s.price} live={live} cols="md:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" />}
+      {s.crossWhy && Object.entries(s.crossWhy).map(([k, list]) => (
+        <details key={`${s.ticker}-${k}`} className="group border-t border-white/[0.07] first:border-t-0" data-why={k}>
+          <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-2.5 py-1 text-label text-meta [&::-webkit-details-marker]:hidden">
+            <FormulaTag label={data.labels[k]} />{condSummary(list)}<span aria-hidden="true" className="ml-auto group-open:hidden">▼</span><span aria-hidden="true" className="ml-auto hidden group-open:inline">▲</span>
+          </summary>
+          <Conds list={list} />
+        </details>
+      ))}
+      <Link href={`${PAGE_PATH[to]}?ticker=${encodeURIComponent(s.ticker)}`} className="inline-flex min-h-11 items-center text-label text-[#6fb1f5] hover:underline" data-testid="qs-cross-link">เปิด {s.ticker} ในหน้า {PAGE_NAME[to]} →</Link>
     </div>
   );
 }
@@ -208,7 +227,6 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
   const date = data.scanDate ? formatShortThaiDate(data.scanDate) : '—';
   const cur = seen?.info ? currentRound(seen.info) : null;
   const curPct = cur?.price != null ? pctFromFirstDay(live.price, { date: cur.date, price: cur.price }) : null;
-  const to = scanner ? 'desk' : 'scanner';
   const crossNames = s.cross.map(k => data.labels[k]).join(', ');
   return (
     <section aria-label="รายละเอียดหุ้น" className={`${CARD} min-w-0 px-3.5 pt-3 md:px-4`} data-testid="qs-detail" data-ticker={s.ticker}>
@@ -239,6 +257,9 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
         {scanner
           ? <Fold id="why" title="แผนตามกลยุทธ์" sub={`ผ่าน ${s.keys.length} จาก ${PLAN_ORDER.length}`} open={folds.why} onToggle={onFold}>{() => <Plan onTag={onTag} s={s} labels={data.labels} date={data.scanDate ? date : null} live={live.real?.price ?? null} />}</Fold>
           : <Fold id="why" title="ติดเพราะอะไร" sub={`เงื่อนไขของ ${s.keys.length} สูตร`} open={folds.why} onToggle={onFold}>{() => <Why s={s} data={data} sel={sel} />}</Fold>}
+        {s.cross.length > 0 && s.crossListed && (
+          <Fold id="cross" title={scanner ? 'ติดสูตรคัดหุ้น' : 'แผนตามกลยุทธ์'} sub={crossNames} open={folds.cross} onToggle={onFold}>{() => <Cross s={s} data={data} date={data.scanDate ? date : null} live={live.real?.price ?? null} />}</Fold>
+        )}
         <Fold id="seen" title="ประวัติที่เจอ" open={folds.seen} onToggle={onFold}
           sub={seen?.info && cur ? <>{label} {seen.info.rounds.length > 1 ? 'รอบนี้เริ่ม' : seen.info.since ? 'ติดตั้งแต่เริ่มเก็บ' : 'เจอครั้งแรก'} {shortThaiDate(cur.date)}{curPct != null && ` · ${signed(curPct, 1)}`}</> : ''}>
           {() => (
@@ -249,11 +270,9 @@ export default function StockDetail({ data, s, sel, live, actions, folds, onFold
           )}
         </Fold>
         <Fold id="facts" title="ตัวเลขอื่น" sub={s.rs != null ? `RS ${s.rs}` : ''} open={folds.facts} onToggle={onFold}>{() => <Facts s={s} day={data.tradeDate ? formatShortThaiDate(data.tradeDate) : null} warned={!!warn} high={high52} adj={adj} extra={factsOf(data, sel, s.ticker)} />}</Fold>
-        {s.cross.length > 0 && (
+        {s.cross.length > 0 && !s.crossListed && (
           <div className="flex min-h-11 items-center border-t border-white/[0.08] text-body" data-testid="qs-cross">
-            {s.crossListed
-              ? <Link href={`${PAGE_PATH[to]}?ticker=${encodeURIComponent(s.ticker)}`} className="inline-flex min-h-11 items-center text-[#6fb1f5] hover:underline">{scanner ? `ติดสูตร ${crossNames} · ดูที่${PAGE_NAME.desk} →` : `ผ่านกลยุทธ์ ${crossNames} · ดูแผน →`}</Link>
-              : <span className="py-1 text-label text-meta">ผ่านกลยุทธ์ {crossNames} แต่ไม่ขึ้นหน้า {PAGE_NAME.scanner} เพราะราคาต่ำกว่า 2 บาทหรือเป็นกองทุน</span>}
+            <span className="py-1 text-label text-meta">ผ่านกลยุทธ์ {crossNames} แต่ไม่ขึ้นหน้า {PAGE_NAME.scanner} เพราะราคาต่ำกว่า 2 บาทหรือเป็นกองทุน</span>
           </div>
         )}
       </div>

@@ -8,6 +8,10 @@ export function stageWarning(state: string, stage: string | null, pending: Stage
   return `Stage ยังไม่ใช่ขาขึ้น${pending ? ` · ${pendingLabel(pending)}` : ''}`;
 }
 
+/** กลุ่มที่อยู่ใกล้จุดเข้าแล้วแต่ stageWarning ยังเตือน (Quant Scanner และแผนพรุ่งนี้) */
+export const WAIT_LABEL = 'รอยืนยัน';
+export const WAIT_NOTE = 'Stage ยังไม่ยืนยันเป็นขาขึ้น';
+
 /** ป้ายที่เลือกอยู่ขึ้นก่อน ที่เหลือคงลำดับเดิม */
 export const selFirst = <T>(list: T[], keyOf: (x: T) => string, sel: string): T[] =>
   [...list].sort((a, b) => Number(keyOf(b) === sel) - Number(keyOf(a) === sel));
