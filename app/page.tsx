@@ -12,6 +12,7 @@ import InvestorTypeSection from '@/components/InvestorTypeSection';
 import MarketSummaryBar from '@/components/MarketSummaryBar';
 import StrengthWeaknessCard from '@/components/StrengthWeaknessCard';
 import { readOverview, thaiShortDate, volumeRatioText, type ScannerKey } from '@/lib/overviewData';
+import { impactSnapshot, investorSnapshot } from '@/lib/impactSnapshot';
 import IndexImpactSection from '@/components/IndexImpactSection';
 import CompanyNewsCard from '@/components/CompanyNewsCard';
 import ScanChanges from '@/components/plan/ScanChanges';
@@ -76,6 +77,9 @@ const STAGE_COLORS: Record<string, string> = {
 export default function OverviewPage() {
   const OV = readOverview(readJsonFile(path.join(process.cwd(), 'data', 'scans', 'overview.json')));
   const OV_AS_OF = thaiShortDate(OV.asOf);
+  // ค่าหลังปิดตลาด ใช้เมื่อดึงสดจาก Settrade ไม่ได้
+  const rawImpact = readJsonFile(path.join(process.cwd(), 'data', 'scans', 'index_impact.json'));
+  const IMPACT_SNAPSHOT = impactSnapshot(rawImpact), INVESTOR_SNAPSHOT = investorSnapshot(rawImpact);
   const OV_VOLUME_LINE = (() => {
     const t = volumeRatioText(OV.volume?.ratio ?? null);
     return t ? `${t} · คิดจากหุ้นที่ติดตาม${OV_AS_OF ? ` · ณ ปิด ${OV_AS_OF}` : ''}` : null;
@@ -171,8 +175,8 @@ export default function OverviewPage() {
 
       {/* ── 3. Index Impact | แรงซื้อขาย ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-        <IndexImpactSection />
-        <InvestorTypeSection />
+        <IndexImpactSection snapshot={IMPACT_SNAPSHOT} />
+        <InvestorTypeSection snapshot={INVESTOR_SNAPSHOT} />
       </div>
 
       {/* ── 4. กำลังจะขึ้นเครื่องหมาย | ข่าวบริษัท ── */}

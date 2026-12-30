@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import type { InvestorGroup } from '@/app/api/investor-type/route';
+import type { InvestorSnapshot } from '@/lib/impactSnapshot';
 import { thaiShortDate } from '@/lib/overviewData';
 
 function fmt(n: number): string {
@@ -136,21 +137,28 @@ function DesktopRow({ group, maxAbsNet }: { group: InvestorGroup; maxAbsNet: num
   );
 }
 
-export default function InvestorTypeSection() {
+/** snapshot = ค่าหลังปิดตลาดล่าสุด ใช้เมื่อดึงข้อมูลสดไม่ได้ */
+export default function InvestorTypeSection({ snapshot = null }: { snapshot?: InvestorSnapshot | null }) {
   const [data, setData] = useState<InvestorGroup[] | null>(null);
   const [date, setDate] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
+    const failed = () => {
+      if (snapshot) { setData(snapshot.data); setDate(thaiShortDate(snapshot.date)); setSaved(true); }
+      setLoading(false);
+    };
     fetch('/api/investor-type')
       .then(r => r.json())
       .then(json => {
-        setData(Array.isArray(json.data) ? json.data : null);
+        if (!Array.isArray(json.data) || !json.data.length) { failed(); return; }
+        setData(json.data);
         setDate(thaiShortDate(typeof json.date === 'string' ? json.date : null));
         setLoading(false);
       })
-      .catch(() => setLoading(false));
-  }, []);
+      .catch(failed);
+  }, [snapshot]);
 
   const maxAbsNet = data ? Math.max(...data.map(g => Math.abs(g.net)), 1) : 1;
 
@@ -163,6 +171,7 @@ export default function InvestorTypeSection() {
           <span className="hidden md:inline">มูลค่าซื้อขายสุทธิตามประเภทนักลงทุน · ล้านบาท</span>
           {date && data && data.length > 0 && <span className="text-white/60" data-testid="investor-date"> · ข้อมูลวันที่ {date}</span>}
         </p>
+        {saved && <p className="text-[13px] text-[#f0c04f]" data-testid="investor-close">ดึงข้อมูลสดไม่ได้ · แสดงค่าปิดตลาด {date}</p>}
       </div>
 
       {loading ? (

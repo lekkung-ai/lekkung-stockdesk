@@ -2,25 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import { TrendingUp, TrendingDown } from 'lucide-react';
-import type { SectorImpact as SectorImpactItem } from '@/app/api/index-impact/route';
+import type { SectorImpact as SectorImpactItem, StockImpact } from '@/app/api/index-impact/route';
 import { signedNum } from '@/lib/homeEvents';
+import type { ImpactSnapshot } from '@/lib/impactSnapshot';
+import { thaiShortDate } from '@/lib/overviewData';
 
 const COMPACT_ROWS = 5; // ตอนย่อ: หนุน 5 ตัว กด 5 ตัว
 
-interface StockImpact {
-  ticker: string;
-  company: string;
-  price: number;
-  priceChange: number;
-  pctChange: number;
-  marketCap: number;
-  impact: number;
-}
-
 interface ImpactData {
   setIndex: { current: number; prevClose: number; change: number; changePercent: number };
-  totalMarketCap: number;
-  divisor: number;
   gainers: StockImpact[];
   losers: StockImpact[];
   sectorImpacts: SectorImpactItem[];
@@ -97,23 +87,29 @@ function SectorRow({ item, positive }: { item: SectorImpactItem; positive: boole
 const TABS = ['รายหุ้น', 'รายกลุ่ม'] as const;
 type Tab = (typeof TABS)[number];
 
-export default function IndexImpactSection() {
+/** snapshot = ค่าหลังปิดตลาดล่าสุด ใช้เมื่อดึงข้อมูลสดไม่ได้ (บอกวันที่ไว้เสมอ) */
+export default function IndexImpactSection({ snapshot = null }: { snapshot?: ImpactSnapshot | null }) {
   const [data, setData] = useState<ImpactData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [closeOf, setCloseOf] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('รายหุ้น');
   const [full, setFull] = useState(false);
 
   useEffect(() => {
+    const failed = () => {
+      if (snapshot) { setData(snapshot); setCloseOf(snapshot.date); } else setError(true);
+      setLoading(false);
+    };
     fetch('/api/index-impact')
       .then(r => r.json())
       .then(d => {
-        if (d.error) { setError(true); setLoading(false); return; }
+        if (d.error) { failed(); return; }
         setData(d);
         setLoading(false);
       })
-      .catch(() => { setError(true); setLoading(false); });
-  }, []);
+      .catch(failed);
+  }, [snapshot]);
 
   const totalGain = data?.gainers.reduce((s, x) => s + x.impact, 0) ?? 0;
   const totalLoss = data?.losers.reduce((s, x) => s + x.impact, 0) ?? 0;
@@ -133,12 +129,13 @@ export default function IndexImpactSection() {
       <div className="flex items-start justify-between mb-3 flex-wrap gap-2">
         <div>
           <p className="text-[13px] font-semibold uppercase tracking-wider text-white/45 mb-0.5">
-            Index Impact วันนี้
+            Index Impact {closeOf ? thaiShortDate(closeOf) : 'วันนี้'}
           </p>
           <p className="text-[13px] text-white/45">
             <span className="md:hidden">SET100</span>
             <span className="hidden md:inline">SET100 · คำนวณจาก market-cap weighted</span>
           </p>
+          {closeOf && <p className="text-[13px] text-[#f0c04f]" data-testid="impact-close">ดึงข้อมูลสดไม่ได้ · แสดงค่าปิดตลาด {thaiShortDate(closeOf)}</p>}
         </div>
         {setIdx && setIdx.current > 0 && (
           <div className="text-right">
