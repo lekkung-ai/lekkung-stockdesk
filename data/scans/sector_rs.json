@@ -1,34 +1,34 @@
 {
-  "generated_at": "2026-12-29T18:05:05.407140+07:00",
+  "generated_at": "2026-12-30T18:06:32.622516+07:00",
   "method": "median_stock_rs",
   "sectors": {
     "SET": {
       "Technology": {
-        "rsScore": 50,
+        "rsScore": 52,
         "count": 44
       },
       "Agro": {
-        "rsScore": 52,
+        "rsScore": 51,
         "count": 71
       },
       "Financials": {
         "rsScore": 60,
         "count": 67
       },
-      "Services": {
-        "rsScore": 58,
-        "count": 129
+      "Resources": {
+        "rsScore": 61,
+        "count": 54
       },
       "Property": {
         "rsScore": 46,
         "count": 110
       },
-      "Resources": {
+      "Services": {
         "rsScore": 60,
-        "count": 54
+        "count": 129
       },
       "Industrials": {
-        "rsScore": 60,
+        "rsScore": 58,
         "count": 93
       },
       "Consump": {
@@ -38,11 +38,11 @@
     },
     "MAI": {
       "Services": {
-        "rsScore": 31,
+        "rsScore": 30,
         "count": 62
       },
       "Consumer": {
-        "rsScore": 22,
+        "rsScore": 20,
         "count": 20
       },
       "Industrials": {
@@ -50,15 +50,15 @@
         "count": 46
       },
       "Resources": {
-        "rsScore": 42,
+        "rsScore": 57,
         "count": 11
       },
       "Property": {
-        "rsScore": 27,
+        "rsScore": 32,
         "count": 36
       },
       "Agro": {
-        "rsScore": 51,
+        "rsScore": 45,
         "count": 13
       },
       "Technology": {
@@ -66,7 +66,7 @@
         "count": 24
       },
       "Financials": {
-        "rsScore": 40,
+        "rsScore": 46,
         "count": 10
       }
     }

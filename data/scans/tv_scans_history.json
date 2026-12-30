@@ -1,4 +1,4 @@
-{"generated_at":"2026-12-29T18:06:59+07:00","scans":{
+{"generated_at":"2026-12-30T18:09:03+07:00","scans":{
 "th_efin_formula":{
 "2026-01-05":{"src":"efin","tickers":["ADVANC","CPN","DELTA","ICHI","TACC","TISCO"]},
 "2026-01-06":{"src":"efin","tickers":["ADVANC","CPN","DELTA","ICHI","TACC"]},
@@ -195,7 +195,8 @@
 "2026-12-24":{"src":"tv","tickers":["BA","CBG","COM7","KCG","KLINIQ","KTC","MBK","MGC","RCL","TFG"]},
 "2026-12-25":{"src":"tv","tickers":["BA","CBG","COM7","KCG","KTC","MBK","RCL"]},
 "2026-12-28":{"src":"tv","tickers":["BA","CBG","KCG","KTC","MBK","MGC","RCL"]},
-"2026-12-29":{"src":"tv","tickers":["BA","BDMS","BTG","CBG","COM7","CREDIT","KCG","KTC","MBK","MGC","RCL","SIS","TFG"]}
+"2026-12-29":{"src":"tv","tickers":["BA","BDMS","BTG","CBG","COM7","CREDIT","KCG","KTC","MBK","MGC","RCL","SIS","TFG"]},
+"2026-12-30":{"src":"tv","tickers":["BA","BDMS","CBG","COM7","CREDIT","KTC","MBK","NSL","RCL","SIS","TFG"]}
 },
 "th_quality_uptrend":{
 "2026-12-21":{"src":"tv","tickers":["KTC","CBG","TFG","BA","RCL","MGC","KCG","NTF"]},
@@ -204,7 +205,8 @@
 "2026-12-24":{"src":"tv","tickers":["KTC","COM7","CBG","TFG","BA","RCL"]},
 "2026-12-25":{"src":"tv","tickers":["KTC","COM7","CBG","BA","MBK","LHSC","KCG","NYT","MPJ"]},
 "2026-12-28":{"src":"tv","tickers":["KTC","CBG","BA","RCL","MBK","LHSC","KCG","NTF"]},
-"2026-12-29":{"src":"tv","tickers":["KTC","COM7","CBG","CENTEL","TFG","BA","RCL","CREDIT","MBK","NYT","WPH","GABLE"]}
+"2026-12-29":{"src":"tv","tickers":["KTC","COM7","CBG","CENTEL","TFG","BA","RCL","CREDIT","MBK","NYT","WPH","GABLE"]},
+"2026-12-30":{"src":"tv","tickers":["KTC","COM7","CBG","CENTEL","TFG","BA","RCL","CREDIT","MBK","NYT","GABLE","NTF","VCOM"]}
 },
 "th_fin_and_volume":{
 "2026-12-21":{"src":"tv","tickers":["CBG","TFG","RCL","SGC"]},
@@ -213,7 +215,8 @@
 "2026-12-24":{"src":"tv","tickers":["COM7","CBG","TFG","CPNREIT","RCL","HUMAN"]},
 "2026-12-25":{"src":"tv","tickers":["COM7","CBG","TFG","CPNREIT","PR9","SGC","HUMAN"]},
 "2026-12-28":{"src":"tv","tickers":["CBG","TFG","CPNREIT","RCL","MBK","PR9","HUMAN"]},
-"2026-12-29":{"src":"tv","tickers":["COM7","CBG","TFG","CPNREIT","RCL","MBK","PR9","XPG","HUMAN"]}
+"2026-12-29":{"src":"tv","tickers":["COM7","CBG","TFG","CPNREIT","RCL","MBK","PR9","XPG","HUMAN"]},
+"2026-12-30":{"src":"tv","tickers":["COM7","CBG","TFG","CPNREIT","RCL","MBK","HUMAN","VCOM"]}
 },
 "th_top_gainer_daytrade":{
 "2026-12-21":{"src":"tv","tickers":["MK","BBIK","LIT","GLORY","SGC","DELTA","RBF","XO","KCG","SMT","SJWD","RWI"]},
@@ -222,7 +225,8 @@
 "2026-12-24":{"src":"tv","tickers":["EA","MK","NEX","IND","JPARK","JAS","UMS","TSE"]},
 "2026-12-25":{"src":"tv","tickers":["JTS","JAS","DELTA","UMS"]},
 "2026-12-28":{"src":"tv","tickers":["UMI","EA"]},
-"2026-12-29":{"src":"tv","tickers":["SKIN","VGI","PLAT","BJC","MAJOR","ONSENS","ROCTEC","SPRC"]}
+"2026-12-29":{"src":"tv","tickers":["SKIN","VGI","PLAT","BJC","MAJOR","ONSENS","ROCTEC","SPRC"]},
+"2026-12-30":{"src":"tv","tickers":["NVD","SKIN","PSL","HANN","NL","CHAYO","VCOM","GABLE","SPRC","BBIK","ALT","NV","IRPC"]}
 },
 "th_52w_high":{
 "2026-12-21":{"src":"tv","tickers":["CIG","DEXON","KCG","AKP","TSC","SCP","CSC","TRITN","TTT"]},
@@ -231,6 +235,7 @@
 "2026-12-24":{"src":"tv","tickers":["MK","SOLAR","DEXON","MFEC","SAT","TU","TSC","CSC","CIG","METCO","TTT","TRITN"]},
 "2026-12-25":{"src":"tv","tickers":["TRITN","SOLAR","FANCY","TTT","METCO","TSC","CIG","CSC","MFEC","SCP","TU"]},
 "2026-12-28":{"src":"tv","tickers":["MK","SOLAR","TU","NKI","SCP","MFEC","TSC","METCO","CHIC","DEMCO","CIG","TRITN"]},
-"2026-12-29":{"src":"tv","tickers":["TRITN","MAJOR","APCO","TU","METCO","SAT","MFEC","SCP","AF"]}
+"2026-12-29":{"src":"tv","tickers":["TRITN","MAJOR","APCO","TU","METCO","SAT","MFEC","SCP","AF"]},
+"2026-12-30":{"src":"tv","tickers":["JCT","VCOM","MFEC","CBG","TQR","TCJ","BKIH","APP","KLINIQ","TSC","SCP","TTT","METCO","TRITN","TU","MAJOR","APCO","KCG","BJC","FANCY"]}
 }
 }}
