@@ -21,10 +21,10 @@ describe('แผนพรุ่งนี้ จากสแกนจริง 29
   const plan = buildPlan(REAL);
 
   it('2 ส่วนตามสูตรที่ให้ราคา · ราคาทุกตัวบอกว่าคืออะไร · Breakout ใช้เกณฑ์ปุ่มเดิม + ห่างไม่เกิน 3%', () => {
-    expect(plan.rows.filter(r => styleOf(r) === 'breakout').map(r => [r.ticker, r.entry, r.entryKind, r.stop, r.stopKind])).toEqual([['LH', 3.77, 'ขอบบนกรอบ', null, null]]);
+    expect(plan.rows.filter(r => styleOf(r) === 'breakout').map(r => [r.ticker, r.entry, r.entryKind, r.stop, r.stopKind])).toEqual([['LH', 3.77, 'ขอบบนกรอบ', 3.5, 'จำกัดขาดทุน −7%']]);
     expect(plan.rows.filter(r => styleOf(r) === 'hold')).toHaveLength(9);
     expect(plan.rows.find(r => r.ticker === 'NSL')).toMatchObject({ entryKind: 'High รอบปี', stopKind: null });
-    expect(plan.rows.find(r => r.ticker === 'III')).toMatchObject({ entryKind: 'pivot', stopKind: 'จุดคัท VCP' });
+    expect(plan.rows.find(r => r.ticker === 'III')).toMatchObject({ entryKind: 'pivot', stopKind: 'จำกัดขาดทุน −7%' });
   });
   it('แยกกลุ่มรอยืนยัน: Stage ที่ยืนยันยังไม่ใช่ขาขึ้น · รวมสองกลุ่ม = ชุดเดิม ลำดับเดิม · ไม่มีข้อมูล Stage = ไม่แยก', () => {
     const w = (Stage_Pending: string, Stage_Pending_Days: number) => ({ Stage_Confirmed: 'Warning', Stage_Pending, Stage_Pending_Days });
@@ -37,7 +37,7 @@ describe('แผนพรุ่งนี้ จากสแกนจริง 29
   it('ใกล้จุดเข้า 10 ตัว ไม่มี Daytrade: ราคา / ต้องผ่าน / อีก / ออก / สูตรที่ให้ราคา', () => {
     expect(plan.rows.map(r => [r.ticker, r.close, r.entry, r.away.toFixed(1), r.stop, r.from[0].key])).toEqual([
       ['NSL', 24.7, 24.8, '0.4', null, 'growth'],
-      ['LH', 3.74, 3.77, '0.8', null, 'breakout'],
+      ['LH', 3.74, 3.77, '0.8', 3.5, 'breakout'],
       ['HANA', 45.4, 46.2, '1.7', 42.75, 'sepa'],
       ['CBG', 66.25, 67.75, '2.2', null, 'growth'],
       ['PSL', 8.9, 9.14, '2.6', 8.5, 'sepa'],
@@ -91,7 +91,7 @@ describe('กติกาการรวมแถว', () => {
     expect(rest).toEqual([]);
     expect([a.entry, a.stop, a.from.map(f => f.key)]).toEqual([10.4, 9.67, ['sepa', 'breakout', 'growth']]);
     const [b] = run({ b: [bo()], g: [gr()] });
-    expect([b.entry, b.stop]).toEqual([10.2, null]);
+    expect([b.entry, b.stop]).toEqual([10.2, 9.48]); // 10.2 × 0.93 ปัดลง 2 ตำแหน่ง
   });
 
   it('สูตรที่ให้ราคาไม่มีจุดออก → "—" ไม่ยืมของสูตรอื่น', () => {
@@ -133,4 +133,10 @@ describe('กติกาการรวมแถว', () => {
     expect(splitNames(n).more).toEqual(['T8', 'T9']);
     expect(splitNames(n.slice(0, 8)).more).toEqual([]);
   });
+});
+
+it('วันถัดไปในไฟล์ตรงวันหยุด SET → ใช้วันทำการจริง', () => {
+  const at = (date: string, next: string) => buildPlan({ report: { date, calendar: { next_trading_day: next } } as unknown as DailyReport, sepaScan: [], adtv: {}, isStock: () => true }).nextDay;
+  expect(at('2026-12-30', '2026-12-31')).toBe('2027-01-04');
+  expect(at('2026-12-29', '2026-12-30')).toBe('2026-12-30');
 });

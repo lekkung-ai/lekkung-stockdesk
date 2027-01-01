@@ -5,9 +5,12 @@ import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { fmtNum } from '@/lib/dailyReport';
+import { LIMIT_LABEL } from '@/lib/exitStudy';
 import { WAIT_LABEL, WAIT_NOTE } from '@/lib/scanNotes';
 import { PLAN_LABEL, PLAN_VISIBLE_ROWS, type PlanRow } from '@/lib/tomorrowPlan';
 
+// Breakout คิดบนเว็บ ยังไม่ปัดตามช่องราคา SET (SEPA ปัดมาจากไฟล์แล้ว)
+const stopText = (r: PlanRow) => `${r.stop != null && r.from[0].key === 'breakout' ? '≈ ' : ''}${fmtNum(r.stop)}`;
 const awayText = (r: PlanRow) => `${r.away.toFixed(1)}%`;
 
 const NEW = <span className="ml-1 rounded bg-[#1D9E75] px-1 font-semibold text-white">ใหม่</span>;
@@ -73,7 +76,7 @@ export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting:
           <td className={`${TD} text-right font-semibold text-[#7dd3fc]`}>{fmtNum(r.close)}</td>
           <td className={`${TD} text-right font-semibold text-white`}>{fmtNum(r.entry)}<Kind text={r.entryKind} /></td>
           <td className={`${TD} text-right text-white/80`}>{awayText(r)}</td>
-          <td className={`${TD} text-right text-white/80`}>{fmtNum(r.stop)}<Kind text={r.stopKind} /></td>
+          <td className={`${TD} text-right text-[#c4b5fd]`}>{stopText(r)}</td>
           <td className="py-2 pl-6 pr-3"><From r={r} /></td>
           <td className="px-2 py-1"><Toggle open={on} onClick={() => flip(r.ticker)} id={id} ticker={r.ticker} /></td>
         </tr>
@@ -94,7 +97,7 @@ export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting:
           </div>
           <div className="flex flex-wrap gap-x-5 text-[14px] text-white/55">
             <span>ต้องผ่าน{r.entryKind && ` ${r.entryKind}`} <b className="tabular-nums text-white">{fmtNum(r.entry)}</b></span>
-            <span>{r.stop == null ? 'ยังไม่มีจุดออก' : <>ออกเมื่อหลุด{r.stopKind && ` ${r.stopKind}`} <b className="tabular-nums text-white/85">{fmtNum(r.stop)}</b></>}</span>
+            <span>{r.stop == null ? 'ยังไม่มีจุดออก' : <>{r.stopKind} <b className="tabular-nums text-[#c4b5fd]">{stopText(r)}</b></>}</span>
           </div>
           <div className="mt-1 pr-3"><From r={r} /></div>
         </div>
@@ -111,11 +114,11 @@ export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting:
   return (
     <div>
       <table className="w-full border-collapse text-[15px] max-md:hidden lg:table-fixed" data-testid="plan-table">
-        <colgroup><col className="lg:w-[96px]" /><col className="lg:w-[92px]" /><col className="lg:w-[150px]" /><col className="lg:w-[84px]" /><col className="lg:w-[140px]" /><col /><col className="lg:w-[56px]" /></colgroup>
+        <colgroup><col className="lg:w-[96px]" /><col className="lg:w-[92px]" /><col className="lg:w-[150px]" /><col className="lg:w-[84px]" /><col className="lg:w-[160px]" /><col /><col className="lg:w-[56px]" /></colgroup>
         <thead>
           <tr className="border-b border-white/[0.07] text-left text-[13px] text-white/45">
             <th className={TH}>หุ้น</th><th className={`${TH} text-right`}>ราคา</th><th className={`${TH} text-right`}>ต้องผ่าน</th>
-            <th className={`${TH} text-right`}>อีก</th><th className={`${TH} text-right`}>ออกเมื่อหลุด</th><th className={`${TH} pl-6`}>มาจากสูตร</th>
+            <th className={`${TH} text-right`}>อีก</th><th className={`${TH} text-right`}>{LIMIT_LABEL}</th><th className={`${TH} pl-6`}>มาจากสูตร</th>
             <th className={TH}><span className="sr-only">รายละเอียด</span></th>
           </tr>
         </thead>

@@ -15,6 +15,7 @@ import { tableHref } from '@/lib/formulaTable';
 import { NEAR_BOX_MAX_PCT, styleOf, type PlanStyle } from '@/lib/tomorrowPlan';
 import { loadPlan } from '@/lib/tomorrowPlanData';
 import { TS } from '@/lib/typeScale';
+import LimitNote from './LimitNote';
 import PlanTable from './PlanTable';
 
 const LIGHT: Record<string, { name: string; dot: string }> = {
@@ -24,7 +25,7 @@ const CARD = 'rounded-xl border border-white/[0.07] bg-[#13161e]';
 const H2 = 'text-[16px] font-bold text-white';
 
 const SECTIONS: { key: PlanStyle; title: string; about: string[] }[] = [
-  { key: 'breakout', title: 'เบรกกรอบสะสม', about: [`Breakout: พักในกรอบกว้างไม่เกิน ${BREAKOUT_BOX_WIDTH_MAX_DEFAULT}% ห่างขอบบนไม่เกิน ${NEAR_BOX_MAX_PCT}% · ยังไม่มีจุดออก`] },
+  { key: 'breakout', title: 'เบรกกรอบสะสม', about: [`Breakout: พักในกรอบกว้างไม่เกิน ${BREAKOUT_BOX_WIDTH_MAX_DEFAULT}% ห่างขอบบนไม่เกิน ${NEAR_BOX_MAX_PCT}%`] },
   { key: 'hold', title: 'ถือตามเทรนด์', about: [`SEPA: ฐาน VCP แกว่งแคบลง ห่าง pivot ไม่เกิน ${READY_MAX_TO_PIVOT}%`, `Lekkung Growth: ห่าง High รอบปีไม่เกิน ${WATCH_NEAR_HIGH_PCT}% · ยังไม่มีจุดออก`] },
 ];
 
@@ -72,6 +73,8 @@ export default function TomorrowPlanPage() {
           </section>
         );
       })}
+
+      <LimitNote />
 
       <div className="space-y-1 text-[13px] leading-relaxed text-white/50" data-testid="plan-rules">
         <p>ทุกตัวซื้อขายเฉลี่ยตั้งแต่ {DEFAULT_MIN_ADTV_MB} ลบ./วัน · ไม่รวมกองทุน/REIT · เรียงจากใกล้จุดเข้าที่สุด ไม่ใช่เรียงตามความน่าสนใจ</p>

@@ -4,11 +4,13 @@ import { inBreakoutDefaultView } from './breakoutRules';
 import type { DailyReport, NewsFlag } from './dailyReport';
 import { rankSepa, sepaReadyList, stageWatchLists, WATCH_NEAR_HIGH_PCT, type GrowthRow, type SepaRow } from './dailyReportTabs';
 import { currentHref } from './formulaTable';
+import { LIMIT_LABEL } from './exitStudy';
 import { fyShort, quarterShort } from './growthPeriod';
 import { DEFAULT_MIN_ADTV_MB, inMinAdtv } from './liquidity';
 import { stageWarning } from './scanNotes';
 import { pendingLabel, pendingOf, shownStage, type StageConfirmFields } from './stageConfirm';
 import { signedPct, thaiShortDate } from './overviewData';
+import { rs7LimitPrice } from './rs7Study';
 import { toNum, vcpFootprint, vcpTooltip } from './sepaTier';
 import { isSetTradingDay } from './setHolidays';
 
@@ -33,9 +35,9 @@ export interface PlanRow {
   entry: number;
   /** อีก % ถึงจุดที่ต้องผ่าน */
   away: number;
-  /** ออกเมื่อหลุด — ของสูตรเดียวกับ entry เท่านั้น · สูตรไม่มีจุดออก = null */
+  /** เส้นจำกัดขาดทุน −7% จาก entry (lib/exitStudy) · SEPA = VCP_Stop ของไฟล์ (pivot × 0.93 ปัดตามช่องราคา) · Growth ยังไม่ได้ทดสอบ = null */
   stop: number | null;
-  /** ราคาทั้งสองคืออะไร เช่น "pivot" / "ขอบบนกรอบ" / "High รอบปี" · "จุดคัท VCP" · ไม่มีราคา = null */
+  /** ราคาทั้งสองคืออะไร เช่น "pivot" / "ขอบบนกรอบ" / "High รอบปี" · "จำกัดขาดทุน −7%" · ไม่มีราคา = null */
   entryKind: string | null;
   stopKind: string | null;
   /** สูตรที่ให้ราคาอยู่หน้าสุด แล้วตามด้วยสูตรอื่นที่หุ้นติดวันนี้ */
@@ -97,6 +99,9 @@ const price = (close: unknown, entry: unknown, stop: unknown): Price | null => {
   return c == null || e == null || e < c ? null : { close: c, entry: e, stop: pos(stop) };
 };
 
+/** จุดเข้าที่แสดง × 0.93 (สูตรเดียวกับ RS-7) */
+const limitOf = (entry: unknown): number | null => { const e = pos(entry); return e == null ? null : rs7LimitPrice(e); };
+
 function eventText(e: NewsFlag): string {
   // "XD ใน 6 วัน" นับจากวันที่สร้างไฟล์ → เขียนวันจริงแทน
   return e.type === 'xd_soon' ? e.label.replace(/\s*(ใน \d+ วัน|วันนี้)$/, '') : e.label;
@@ -125,7 +130,7 @@ export function buildPlanRows({ report, sepaScan, breakout, newBreakout, adtv, s
     const stop = s && toNum(s.VCP_Pivot) === toNum(r.VCP_Pivot) ? s.VCP_Stop : null;
     put('sepa', r.Ticker, r.price_stale, price(r.Price, r.VCP_Pivot, stop));
   }
-  for (const [t, r] of byBox) if (toNum(r.To_Break)! <= NEAR_BOX_MAX_PCT) put('breakout', t, false, price(r.Price, r['Box_High(Break)'], null));
+  for (const [t, r] of byBox) if (toNum(r.To_Break)! <= NEAR_BOX_MAX_PCT) put('breakout', t, false, price(r.Price, r['Box_High(Break)'], limitOf(r['Box_High(Break)'])));
   for (const r of growthRows) {
     if (r.pct_from_52w_high != null && r.pct_from_52w_high >= -WATCH_NEAR_HIGH_PCT) put('growth', r.ticker, r.price_stale, price(r.close, r.high_52w, null));
   }
@@ -156,7 +161,7 @@ export function buildPlanRows({ report, sepaScan, breakout, newBreakout, adtv, s
       ticker, ...p, away: toEntryPct(p.close, p.entry),
       from: [main, ...PLAN_SOURCES.filter(k => k !== main && inScan[k])].map(key => ({ key, isNew: isNew[key] })),
       entryKind: main === 'sepa' ? 'pivot' : main === 'growth' ? 'High รอบปี' : 'ขอบบนกรอบ',
-      stopKind: p.stop == null ? null : 'จุดคัท VCP',
+      stopKind: p.stop == null ? null : LIMIT_LABEL,
       both: inScan.sepa && inScan.growth,
       wait: waitOf(stage?.[ticker]),
       why,
@@ -200,10 +205,11 @@ export function nextTradingDay(iso: string): string {
 
 export function buildPlan(inputs: PlanInputs): TomorrowPlan {
   const { report } = inputs;
-  const date = report?.date ?? null, all = buildPlanRows(inputs);
+  const date = report?.date ?? null, fileDay = report?.calendar?.next_trading_day, all = buildPlanRows(inputs);
   return {
     date,
-    nextDay: report?.calendar?.next_trading_day ?? (date ? nextTradingDay(date) : null),
+    // ไฟล์สรุปข้ามแค่เสาร์–อาทิตย์ (30 ธ.ค. บอกว่าวันถัดไปคือ 31 ธ.ค. ที่ตลาดปิด) → ตรงวันหยุดใช้ปฏิทิน SET แทน
+    nextDay: fileDay && isSetTradingDay(fileDay) ? fileDay : date ? nextTradingDay(date) : null,
     rows: all.filter(r => r.wait == null),
     waiting: all.filter(r => r.wait != null),
     changes: buildScanChanges(report),
