@@ -1,5 +1,6 @@
 // หน้า "แผนพรุ่งนี้" (/daily-report) + หัวข้อ "วันนี้สแกนเปลี่ยนอะไร" บนหน้าแรก — ฟังก์ชันล้วน ไม่มี I/O
 // เกณฑ์ SEPA / Growth / Stage ใช้ฟังก์ชันเดิมใน lib/dailyReportTabs · ไฟล์ไหนหรือส่วนไหนหาย = ส่วนนั้นว่าง ไม่พัง
+import { shownBox } from './breakoutBox';
 import { inBreakoutDefaultView } from './breakoutRules';
 import type { DailyReport, NewsFlag } from './dailyReport';
 import { rankSepa, sepaReadyList, stageWatchLists, WATCH_NEAR_HIGH_PCT, type GrowthRow, type SepaRow } from './dailyReportTabs';
@@ -13,6 +14,7 @@ import { signedPct, thaiShortDate } from './overviewData';
 import { rs7LimitPrice } from './rs7Study';
 import { toNum, vcpFootprint, vcpTooltip } from './sepaTier';
 import { isSetTradingDay } from './setHolidays';
+import { floorToSetTick } from './setTick';
 
 // Lekkung Daytrade ไม่อยู่ในแผน: ต้องดูแรงซื้อเช้าวันนั้น วางแผนจากเย็นก่อนไม่ได้ (จุดเข้า/ออกอยู่ที่ /scan-desk)
 export type PlanSource = 'sepa' | 'breakout' | 'growth';
@@ -39,6 +41,8 @@ export interface PlanRow {
   stop: number | null;
   /** ราคาทั้งสองคืออะไร เช่น "pivot" / "ขอบบนกรอบ" / "High รอบปี" · "จำกัดขาดทุน −7%" · ไม่มีราคา = null */
   entryKind: string | null;
+  /** ราคาที่ต้องผ่านมาจากราคาปรับปันผล (ไฟล์ไม่มีขอบบนจริง) → ขึ้น ≈ */
+  approx: boolean;
   stopKind: string | null;
   /** สูตรที่ให้ราคาอยู่หน้าสุด แล้วตามด้วยสูตรอื่นที่หุ้นติดวันนี้ */
   from: PlanTag[];
@@ -81,7 +85,7 @@ export interface PlanInputs {
   /** แถวของ sepa.json (จุดคัทอยู่ที่นี่ ไม่ได้อยู่ใน daily_report) */
   sepaScan: { Ticker?: unknown; VCP_Pivot?: unknown; VCP_Stop?: unknown }[];
   /** แถวของ breakout.json ของวันเดียวกับ report · newBreakout = เข้าใหม่วันนี้ */
-  breakout?: { Ticker?: unknown; Price?: unknown; Box_Low?: unknown; 'Box_High(Break)'?: unknown; To_Break?: unknown; Box_Width?: unknown }[];
+  breakout?: { Ticker?: unknown; Price?: unknown; Box_Low?: unknown; 'Box_High(Break)'?: unknown; Box_Low_Real?: unknown; Box_High_Real?: unknown; To_Break?: unknown; Box_Width?: unknown }[];
   newBreakout?: ReadonlySet<string>;
   /** ADTV(MB) จาก market_stage.json */
   adtv: Record<string, number | null | undefined>;
@@ -99,8 +103,8 @@ const price = (close: unknown, entry: unknown, stop: unknown): Price | null => {
   return c == null || e == null || e < c ? null : { close: c, entry: e, stop: pos(stop) };
 };
 
-/** จุดเข้าที่แสดง × 0.93 (สูตรเดียวกับ RS-7) */
-const limitOf = (entry: unknown): number | null => { const e = pos(entry); return e == null ? null : rs7LimitPrice(e); };
+/** จุดเข้าที่แสดง × 0.93 (สูตรเดียวกับ RS-7) ปัดลงตามช่องราคา SET */
+const limitOf = (entry: unknown): number | null => { const e = pos(entry); return e == null ? null : floorToSetTick(rs7LimitPrice(e)); };
 
 function eventText(e: NewsFlag): string {
   // "XD ใน 6 วัน" นับจากวันที่สร้างไฟล์ → เขียนวันจริงแทน
@@ -130,7 +134,11 @@ export function buildPlanRows({ report, sepaScan, breakout, newBreakout, adtv, s
     const stop = s && toNum(s.VCP_Pivot) === toNum(r.VCP_Pivot) ? s.VCP_Stop : null;
     put('sepa', r.Ticker, r.price_stale, price(r.Price, r.VCP_Pivot, stop));
   }
-  for (const [t, r] of byBox) if (toNum(r.To_Break)! <= NEAR_BOX_MAX_PCT) put('breakout', t, false, price(r.Price, r['Box_High(Break)'], limitOf(r['Box_High(Break)'])));
+  // ระยะและราคาที่แสดง = ขอบบนจริงบนกราฟ (เกณฑ์คัดด้านบนยังใช้ค่าของสแกน)
+  for (const [t, r] of byBox) {
+    const { high, away } = shownBox(r);
+    if (away != null && away <= NEAR_BOX_MAX_PCT) put('breakout', t, false, price(r.Price, high, limitOf(high)));
+  }
   for (const r of growthRows) {
     if (r.pct_from_52w_high != null && r.pct_from_52w_high >= -WATCH_NEAR_HIGH_PCT) put('growth', r.ticker, r.price_stale, price(r.close, r.high_52w, null));
   }
@@ -146,7 +154,7 @@ export function buildPlanRows({ report, sepaScan, breakout, newBreakout, adtv, s
     const why: string[] = [];
     if (se) why.push(`SEPA: ผ่าน Trend Template ครบ 8 ข้อ${main === 'sepa' ? ' และฐาน VCP แกว่งแคบลง · จุดที่ต้องผ่าน = pivot' : ''}`);
     if (box) {
-      const lo = pos(box.Box_Low), hi = pos(box['Box_High(Break)']), w = toNum(box.Box_Width);
+      const { low: lo, high: hi } = shownBox(box), w = toNum(box.Box_Width);
       why.push(`Breakout: พักในกรอบ${lo != null && hi != null ? ` ${lo.toFixed(2)}–${hi.toFixed(2)}` : ''}${w != null ? ` กว้าง ${w.toFixed(1)}%` : ''} ใน 150 วัน${main === 'breakout' ? ' · จุดที่ต้องผ่าน = ขอบบนกรอบ' : ''}`);
     }
     if (gr) {
@@ -161,6 +169,7 @@ export function buildPlanRows({ report, sepaScan, breakout, newBreakout, adtv, s
       ticker, ...p, away: toEntryPct(p.close, p.entry),
       from: [main, ...PLAN_SOURCES.filter(k => k !== main && inScan[k])].map(key => ({ key, isNew: isNew[key] })),
       entryKind: main === 'sepa' ? 'pivot' : main === 'growth' ? 'High รอบปี' : 'ขอบบนกรอบ',
+      approx: main === 'breakout' && shownBox(box!).approx,
       stopKind: p.stop == null ? null : LIMIT_LABEL,
       both: inScan.sepa && inScan.growth,
       wait: waitOf(stage?.[ticker]),

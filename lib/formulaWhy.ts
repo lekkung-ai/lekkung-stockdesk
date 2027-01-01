@@ -1,6 +1,7 @@
 // /scan-desk กล่อง "ติดเพราะอะไร": เงื่อนไข + เกณฑ์ + ค่าจริงของหุ้นในแต่ละสูตร — ฟังก์ชันล้วน
 // สูตร TradingView: เงื่อนไขและค่าจาก tv_scans.json (conditions) · ไฟล์แบบเก่าไม่มี → ใช้ TV_RULES เฉพาะเกณฑ์ ไม่มีค่า (ห้ามเดาเป็น ✗ หรือ 0)
 // สูตรของเราเอง: ค่าจากไฟล์สแกนเจ้าของ + scan_values ใน tv_scans.json (ค่าที่ไฟล์สแกนไม่ได้เก็บ)
+import { shownBox } from './breakoutBox';
 import { BREAKOUT_BOX_WIDTH_MAX_DEFAULT } from './breakoutRules';
 import { isObj, num, str } from './quantScannerInputs';
 
@@ -109,11 +110,11 @@ export function whyOf(id: string, t: string, raw: WhyRaw): Cond[] {
     ];
   }
   if (id === 'breakout') {
-    const r = raw.breakout.get(t) ?? {}, top = num(r['Box_High(Break)']);
+    const r = raw.breakout.get(t) ?? {}, box = shownBox(r);
     return [
       cond('ความกว้างกรอบราคา 150 วัน', `ไม่เกิน ${BREAKOUT_BOX_WIDTH_MAX_DEFAULT}%`, r.Box_Width, pct, v => v <= BREAKOUT_BOX_WIDTH_MAX_DEFAULT),
       cond('ความชันของ SMA150 ใน 20 วัน', '−2.5% ถึง 2.5%', own('slope_pct'), pct, v => Math.abs(v) <= 2.5),
-      cond('ราคาอยู่ใต้ขอบบนกรอบ', '0% ถึง 5%', r.To_Break, v => `${pct(v)}${top != null ? ` (ขอบบน ${two(top)})` : ''}`, v => v >= 0 && v <= 5),
+      cond('ราคาอยู่ใต้ขอบบนกรอบ', '0% ถึง 5%', r.To_Break, v => `${pct(v)}${box.high == null ? '' : box.approx ? ` (ขอบบน ≈ ${two(box.high)} ดูกราฟ)` : box.away === v ? ` (ขอบบน ${two(box.high)})` : ` ตามราคาปรับปันผล (บนกราฟ ขอบบน ${two(box.high)})`}`, v => v >= 0 && v <= 5),
       above('ราคาปิด เทียบ SMA150', own('close') ?? null, own('sma150')),
       cond('มูลค่าซื้อขายเฉลี่ย 50 วัน', 'ตั้งแต่ 10 ลบ.', r['ADTV(MB)'], v => `${one(v)} ลบ.`, v => v >= 10), cond('ราคา', 'ตั้งแต่ 2 บาท', r.Price, two, v => v >= 2),
     ];

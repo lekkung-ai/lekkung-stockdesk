@@ -24,7 +24,7 @@ export function buildStockInputs(scan) {
   const kell = byTicker(scan('oliver_kell'), 'Ticker', ['Ticker', 'Signal', 'EMA10', 'Dist_EMA10_%']);
   const rs7Raw = scan('rs7');
   const rs7 = byTicker(rs7Raw && Array.isArray(rs7Raw.stocks) ? rs7Raw.stocks : [], 'ticker', ['ticker', 'patterns', 'pivot', 'to_pivot']);
-  const breakout = byTicker(scan('breakout'), 'Ticker', ['Ticker', 'Box_High(Break)', 'To_Break', 'Box_Width']);
+  const breakout = byTicker(scan('breakout'), 'Ticker', ['Ticker', 'Price', 'Box_High(Break)', 'Box_High_Real', 'To_Break', 'Box_Width']);
   const lekkung = byTicker(scan('lekkung'), 'Ticker', ['Ticker']);
   const ppbp = byTicker(scan('ppbp'), 'Ticker', ['Ticker']);
   const tickers = {};

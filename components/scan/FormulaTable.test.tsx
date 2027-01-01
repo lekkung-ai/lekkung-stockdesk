@@ -116,16 +116,18 @@ describe('ตาราง Breakout เทียบ breakout.json', () => {
   });
   it('ทุกหุ้นทุกคอลัมน์ทั้ง 2 ตาราง ต่าง 0 · เรียง % To Break น้อย→มาก', () => {
     for (const doc of docs) {
-      const g = [...doc.querySelectorAll('tbody tr')].map(tr => bo[tr.getAttribute('data-row')!].To_Break!);
+      const g = [...doc.querySelectorAll('tbody tr')].map(tr => bo[tr.getAttribute('data-row')!].box.away!);
       expect(g.length).toBeGreaterThan(0);
     }
-    const sorted = sortRows(on, defaultSort('breakout'), (r, i) => sortValue('desk', 'breakout', 'tobreak', r, i, { price: r.price, chg: r.chg }, bo[r.ticker])).map(r => bo[r.ticker].To_Break!);
+    const sorted = sortRows(on, defaultSort('breakout'), (r, i) => sortValue('desk', 'breakout', 'tobreak', r, i, { price: r.price, chg: r.chg }, bo[r.ticker])).map(r => bo[r.ticker].box.away!);
     expect(sorted).toEqual([...sorted].sort((a, b) => a - b));
     for (const r of file) {
       const t = r.Ticker as string, doc = docs.find(d => d.querySelector(`tbody tr[data-row="${t}"]`))!;
-      const to = num(r.To_Break), box = num(r.Box_Width), sma = r.SMA150_Chg as number;
+      // ขอบบนจริงบนกราฟถ้าไฟล์มี · ไม่มี = ราคาปรับปันผล + ≈
+      const real = r.Box_High_Real as number | null | undefined, close = r.Price as number;
+      const to = real ? Math.round((real - close) / real * 1e4) / 100 : num(r.To_Break), box = num(r.Box_Width), sma = r.SMA150_Chg as number;
       const want: Record<string, string> = {
-        days: String(days.breakout?.[t] ?? '—'), breakprice: (r['Box_High(Break)'] as number).toFixed(2),
+        days: String(days.breakout?.[t] ?? '—'), breakprice: real ? real.toFixed(2) : `≈ ${(r['Box_High(Break)'] as number).toFixed(2)}`,
         tobreak: `${to >= 0 ? '+' : ''}${to.toFixed(1)}%`, boxwidth: `${box.toFixed(1)}%`,
         sma150: `${sma >= 0 ? '+' : ''}${sma.toFixed(2)}%`, adtv: (r['ADTV(MB)'] as number).toFixed(0),
       };

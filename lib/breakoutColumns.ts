@@ -1,6 +1,7 @@
 // คอลัมน์ สี และเหตุผล "ไม่ขึ้นปุ่ม" ของตาราง Breakout ใน /scan-desk (ยกมาจากหน้า /breakout เดิม) · data/scans/breakout.json
 // เกณฑ์ขึ้นปุ่ม / ป้าย BROKE อยู่ใน lib/breakoutRules ที่เดียว
 import { BREAKOUT_BOX_WIDTH_MAX_DEFAULT, BREAKOUT_TO_BREAK_MAX_DEFAULT } from './breakoutRules';
+import type { ShownBox } from './breakoutBox';
 import type { FirstDay } from './firstDay';
 import { QS_MIN_PRICE } from './quantScanner';
 
@@ -14,6 +15,8 @@ export interface BoRow {
   'ADTV(MB)': number | null;
   Box_Width: number | null;
   SMA150_Chg: number | null;
+  /** ขอบกรอบและระยะที่แสดง (ราคาจริงบนกราฟ) · ฟิลด์ด้านบน = ราคาปรับปันผล ใช้คัดเท่านั้น */
+  box: ShownBox;
   days: number | null;
   first: FirstDay | null;
   sector: string | null;
@@ -23,7 +26,7 @@ export const TO_BREAK_NEAR = 3;
 export const BOX_TIGHT = 8;
 export const TO_BREAK_TIP = 'ยิ่งน้อยยิ่งใกล้ขอบบนกรอบ · 0 หรือติดลบ = ถึงหรือผ่านแล้ว';
 
-export const boxHighText = (v: number | null) => (v == null ? '—' : v.toFixed(2));
+export const boxHighText = (b: ShownBox) => (b.high == null ? '—' : `${b.approx ? '≈ ' : ''}${b.high.toFixed(2)}`);
 export const toBreakText = (v: number | null) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`);
 export const toBreakCls = (v: number | null) => (v == null ? '' : v <= 0 ? 'font-semibold text-[#1D9E75]' : v <= TO_BREAK_NEAR ? 'font-semibold text-[#EF9F27]' : 'font-semibold');
 export const boxWidthText = (v: number | null) => (v == null ? '—' : `${v.toFixed(1)}%`);

@@ -91,7 +91,17 @@ describe('กติกาการรวมแถว', () => {
     expect(rest).toEqual([]);
     expect([a.entry, a.stop, a.from.map(f => f.key)]).toEqual([10.4, 9.67, ['sepa', 'breakout', 'growth']]);
     const [b] = run({ b: [bo()], g: [gr()] });
-    expect([b.entry, b.stop]).toEqual([10.2, 9.48]); // 10.2 × 0.93 ปัดลง 2 ตำแหน่ง
+    expect([b.entry, b.stop]).toEqual([10.2, 9.48]); // 10.2 × 0.93 = 9.486 → ช่องละ 0.02
+  });
+
+  it('Breakout ใช้ขอบบนจริงบนกราฟ: ราคา ระยะ เส้น −7% · ไฟล์เก่าไม่มีฟิลด์ = ≈ ราคาเดิม', () => {
+    const [a] = run({ b: [bo({ Box_Low_Real: 9.1, Box_High_Real: 10.3 })] });
+    expect([a.entry, a.stop, a.approx]).toEqual([10.3, 9.56, false]); // 9.579 → 9.56
+    expect(a.away).toBeCloseTo(2.913, 2);
+    expect(a.why[0]).toContain('9.10–10.30');
+    expect(run({ b: [bo({ Box_Low_Real: null, Box_High_Real: null })] })[0]).toMatchObject({ entry: 10.2, approx: true });
+    expect(run({ b: [bo({ Box_High_Real: 10.4 })] })).toEqual([]); // ในไฟล์ห่าง 1.96% แต่บนกราฟ 3.8%
+    expect(run({ s: [se()], b: [bo()] })[0].approx).toBe(false);   // ราคามาจาก SEPA
   });
 
   it('สูตรที่ให้ราคาไม่มีจุดออก → "—" ไม่ยืมของสูตรอื่น', () => {

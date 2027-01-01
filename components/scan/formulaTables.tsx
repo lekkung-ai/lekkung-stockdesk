@@ -6,6 +6,7 @@ import FirstDayCell, { FIRST_DAY_TIP } from '@/components/FirstDayCell';
 import NewsFlagBadges from '@/components/NewsFlagBadges';
 import { formatPE, rsColor } from '@/components/StrategyTable';
 import { boxHighText, boxWidthCls, boxWidthText, sma150Cls, sma150Text, TO_BREAK_TIP, toBreakCls, toBreakText, toEdgeText, type BoRow } from '@/lib/breakoutColumns';
+import { APPROX_TIP } from '@/lib/breakoutBox';
 import { isBreakoutBroke } from '@/lib/breakoutRules';
 import { pctFromFirstDay } from '@/lib/firstDay';
 import type { TableId } from '@/lib/formulaTable';
@@ -127,21 +128,21 @@ const daytrade: FormulaSpec<DtRow> = {
 const breakout: FormulaSpec<BoRow> = {
   phoneFallback: 'tobreak',
   chg: () => null,
-  tags: s => isBreakoutBroke(s.To_Break) && <span className="rounded bg-[#EAF3DE] px-1.5 text-label font-bold text-[#27500A]">BROKE</span>,
+  tags: s => isBreakoutBroke(s.box.away) && <span className="rounded bg-[#EAF3DE] px-1.5 text-label font-bold text-[#27500A]">BROKE</span>,
   below: ticker => <NewsFlagBadges ticker={ticker} />,
   cols: [
     { key: 'chg', head: <PriceHead />, tier: 'main', title: 'เรียงตาม % วันนี้', cell: (s, _r, l) => price(l.real?.price ?? s.Price, l, l.chg) },
     count,
     days<BoRow>('วันทำการตั้งแต่เริ่มไม้นี้ · หลุดไม่ถึง 5 วันยังนับต่อ · กดเลขเพื่อดูย้อนหลัง'),
     { key: 'first', head: 'จากวันแรก', tier: 'core', title: FIRST_DAY_TIP, cell: (s, _r, l) => <FirstDayCell first={s.first} pct={pctFromFirstDay(l.real?.price ?? s.Price, s.first)} /> },
-    { key: 'breakprice', head: 'Break Price', tier: 'core', title: 'ราคาขอบบนกรอบ', cell: s => boxHighText(s['Box_High(Break)']) },
-    { key: 'tobreak', head: '% To Break', tier: 'core', title: TO_BREAK_TIP, cell: s => <span className={toBreakCls(s.To_Break)}>{toBreakText(s.To_Break)}</span> },
+    { key: 'breakprice', head: 'Break Price', tier: 'core', title: `ราคาขอบบนกรอบ ตามราคาจริงบนกราฟ · ${APPROX_TIP}`, cell: s => boxHighText(s.box) },
+    { key: 'tobreak', head: '% To Break', tier: 'core', title: TO_BREAK_TIP, cell: s => <span className={toBreakCls(s.box.away)}>{toBreakText(s.box.away)}</span> },
     { key: 'boxwidth', head: 'Box Width', tier: 'core', title: 'ความกว้างกรอบราคา', cell: s => <span className={boxWidthCls(s.Box_Width)}>{boxWidthText(s.Box_Width)}</span> },
     { key: 'sma150', head: 'SMA150 Chg', tier: 'side', cell: s => <span className={sma150Cls(s.SMA150_Chg)}>{sma150Text(s.SMA150_Chg)}</span> },
     { key: 'adtv', head: 'ADTV', tier: 'side', title: 'มูลค่าซื้อขายเฉลี่ย 50 วัน (ล้านบาท/วัน)', cell: s => s['ADTV(MB)']?.toFixed(0) ?? '—' },
   ],
-  second: (k, s) => k === 'tobreak' ? toEdgeText(s.To_Break) : k === 'boxwidth' ? `กรอบกว้าง ${boxWidthText(s.Box_Width)}` : k === 'days' ? `Days ${s.days ?? '—'}`
-    : k === 'breakprice' ? `ขอบบน ${boxHighText(s['Box_High(Break)'])}` : k === 'sma150' ? `SMA150 ${sma150Text(s.SMA150_Chg)}` : null,
+  second: (k, s) => k === 'tobreak' ? toEdgeText(s.box.away) : k === 'boxwidth' ? `กรอบกว้าง ${boxWidthText(s.Box_Width)}` : k === 'days' ? `Days ${s.days ?? '—'}`
+    : k === 'breakprice' ? `ขอบบน ${boxHighText(s.box)}` : k === 'sma150' ? `SMA150 ${sma150Text(s.SMA150_Chg)}` : null,
   // ขอบบนกรอบ / To Break / Box Width อยู่ใน "ติดเพราะอะไร" แล้ว
   facts: s => [['SMA150 Chg', s.SMA150_Chg != null ? <span className={sma150Cls(s.SMA150_Chg)}>{sma150Text(s.SMA150_Chg)}</span> : null]],
 };

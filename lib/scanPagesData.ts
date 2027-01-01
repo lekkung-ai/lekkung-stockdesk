@@ -1,6 +1,7 @@
 // ตัวโหลดของ /scanner และ /scan-desk (server เท่านั้น — อ่านด้วย fs ตอน build ของหน้า static ○)
 // ไม่ import JSON ตรง: ไฟล์ไหนไม่มี / อ่านไม่ได้ → ถือว่าว่าง แล้ว build ยังผ่าน · อ่านทีละฟิลด์ ไม่ cast ทั้งไฟล์
 // ทุกไฟล์อ่านด้วย path literal (lib/quantScannerFiles.ts อธิบายเหตุผล) · ห้ามอ่าน data/history/ (ใช้ data/generated/scan_hits.json)
+import { shownBox } from './breakoutBox';
 import path from 'path';
 import { buildFirstDayMap } from '@/lib/firstDayMap';
 import { buildSeen, newFromHits, type HitsToday } from '@/lib/firstSeen';
@@ -58,7 +59,7 @@ function formulaTables(f: TableFiles): Partial<Record<TableId, FormulaData>> {
   const boFirst = isObj(f.breakoutHistory) && Array.isArray(f.breakoutHistory.tickers) ? buildFirstDayMap(f.breakoutHistory as unknown as ScanHistoryData) : new Map();
   const bo = rowsOf(f.breakout).filter(r => str(r.Ticker)).map((r): [string, BoRow] => {
     const Ticker = str(r.Ticker)!;
-    return [Ticker, { ...(r as unknown as BoRow), To_Break: pct(r.To_Break), Box_Width: pct(r.Box_Width), days: daysInScan('breakout', Ticker), first: boFirst.get(Ticker) ?? null, sector: sectorName(Ticker) }];
+    return [Ticker, { ...(r as unknown as BoRow), To_Break: pct(r.To_Break), Box_Width: pct(r.Box_Width), box: shownBox(r as Record<string, unknown>), days: daysInScan('breakout', Ticker), first: boFirst.get(Ticker) ?? null, sector: sectorName(Ticker) }];
   });
   return {
     breakout: {

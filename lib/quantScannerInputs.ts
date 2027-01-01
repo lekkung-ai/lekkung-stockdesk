@@ -2,6 +2,7 @@
 // ใช้ร่วมกัน 2 ที่ — อ่านทีละฟิลด์ ไม่ cast ทั้งไฟล์:
 //   /scanner : lib/scanPagesData.ts ส่งไฟล์เต็มจาก data/scans/ (ตอน build)
 //   /stock   : lib/stockStrategyPlanData.ts ส่งแถวของหุ้นตัวเดียวจาก data/generated/stock_strategy_inputs.json
+import { shownBox } from './breakoutBox';
 import { parseStock } from './rs7';
 import { parseRs7Events } from './rcEvents';
 import { measuredSpan } from './reportCardMeta';
@@ -73,7 +74,8 @@ export function inputsFromRaw(
   });
   const breakout = rowsOf(raw.breakout).flatMap(r => {
     const Ticker = str(r.Ticker);
-    return Ticker ? [{ Ticker, boxHigh: num(r['Box_High(Break)']), toBreak: num(r.To_Break), boxWidth: num(r.Box_Width) }] : [];
+    const box = shownBox(r);
+    return Ticker ? [{ Ticker, boxHigh: box.high, away: box.away, toBreak: num(r.To_Break), boxWidth: num(r.Box_Width) }] : [];
   });
   return {
     base, adtv, subsector, sepa, rs7, breakout,

@@ -106,9 +106,9 @@ export function sortValue(page: PageId, sel: string, k: SortKey, r: ScanStock, i
     case 'epsg': return dt?.EPS_Growth_YoY ?? null;
     case 'div': return dt?.Div_Yield ?? null;
     case 'analyst': return dt ? analystRatingRank(dt.Analyst_Rating) : null;
-    case 'tobreak': return bo?.To_Break ?? null;
+    case 'tobreak': return bo?.box.away ?? null;
     case 'boxwidth': return bo?.Box_Width ?? null;
-    case 'breakprice': return bo?.['Box_High(Break)'] ?? null;
+    case 'breakprice': return bo?.box.high ?? null;
     case 'sma150': return bo?.SMA150_Chg ?? null;
     case 'passed': return r.keys.length;
     case 'signal': return ke?.Signal ?? null;

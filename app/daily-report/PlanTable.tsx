@@ -5,12 +5,15 @@ import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { fmtNum } from '@/lib/dailyReport';
+import { APPROX_TIP } from '@/lib/breakoutBox';
 import { LIMIT_LABEL } from '@/lib/exitStudy';
 import { WAIT_LABEL, WAIT_NOTE } from '@/lib/scanNotes';
 import { PLAN_LABEL, PLAN_VISIBLE_ROWS, type PlanRow } from '@/lib/tomorrowPlan';
 
-// Breakout คิดบนเว็บ ยังไม่ปัดตามช่องราคา SET (SEPA ปัดมาจากไฟล์แล้ว)
-const stopText = (r: PlanRow) => `${r.stop != null && r.from[0].key === 'breakout' ? '≈ ' : ''}${fmtNum(r.stop)}`;
+// ≈ = ไฟล์สแกนไม่มีขอบบนจริง ราคานี้มาจากราคาปรับปันผล (lib/breakoutBox)
+const near = (r: PlanRow) => (r.approx ? '≈ ' : '');
+const stopText = (r: PlanRow) => `${r.stop != null ? near(r) : ''}${fmtNum(r.stop)}`;
+const kindText = (r: PlanRow) => (r.approx ? `${r.entryKind} · ดูกราฟ` : r.entryKind);
 const awayText = (r: PlanRow) => `${r.away.toFixed(1)}%`;
 
 const NEW = <span className="ml-1 rounded bg-[#1D9E75] px-1 font-semibold text-white">ใหม่</span>;
@@ -32,7 +35,7 @@ function Detail({ r }: { r: PlanRow }) {
   return (
     <dl className="grid gap-x-4 gap-y-1.5 text-[14px] text-white/75 md:grid-cols-[150px_minmax(0,1fr)]">
       <dt className="text-white/45">ทำไมติด</dt>
-      <dd>{r.why.map(w => <span key={w} className="block">{w}</span>)}</dd>
+      <dd>{r.why.map(w => <span key={w} className="block">{w}</span>)}{r.approx && <span className="block text-[#f0a35e]">{APPROX_TIP}</span>}</dd>
       {r.vcp && <><dt className="text-white/45">ฐาน VCP</dt><dd>{r.vcp.text}{r.vcp.note && <span className="block text-white/50">{r.vcp.note}</span>}</dd></>}
       {r.events && <><dt className="text-white/45">เครื่องหมาย / ข่าว</dt>
       <dd>{r.events.length ? r.events.map(e => <span key={e.text} className="block">{e.text}{e.title && <span className="text-white/50"> · {e.title}</span>}</span>) : '—'}</dd></>}
@@ -74,7 +77,7 @@ export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting:
         <tr className="cursor-pointer border-t border-white/[0.05] hover:bg-white/[0.025]" onClick={e => onRow(e, r.ticker)} data-testid="plan-row" data-ticker={r.ticker}>
           <td className={TD}>{stock(r.ticker)}</td>
           <td className={`${TD} text-right font-semibold text-[#7dd3fc]`}>{fmtNum(r.close)}</td>
-          <td className={`${TD} text-right font-semibold text-white`}>{fmtNum(r.entry)}<Kind text={r.entryKind} /></td>
+          <td className={`${TD} text-right font-semibold text-white`}>{near(r)}{fmtNum(r.entry)}<Kind text={kindText(r)} /></td>
           <td className={`${TD} text-right text-white/80`}>{awayText(r)}</td>
           <td className={`${TD} text-right text-[#c4b5fd]`}>{stopText(r)}</td>
           <td className="py-2 pl-6 pr-3"><From r={r} /></td>
@@ -96,7 +99,7 @@ export default function PlanTable({ rows, waiting }: { rows: PlanRow[]; waiting:
             <Toggle open={on} onClick={() => flip(r.ticker)} id={id} ticker={r.ticker} />
           </div>
           <div className="flex flex-wrap gap-x-5 text-[14px] text-white/55">
-            <span>ต้องผ่าน{r.entryKind && ` ${r.entryKind}`} <b className="tabular-nums text-white">{fmtNum(r.entry)}</b></span>
+            <span>ต้องผ่าน{r.entryKind && ` ${kindText(r)}`} <b className="tabular-nums text-white">{near(r)}{fmtNum(r.entry)}</b></span>
             <span>{r.stop == null ? 'ยังไม่มีจุดออก' : <>{r.stopKind} <b className="tabular-nums text-[#c4b5fd]">{stopText(r)}</b></>}</span>
           </div>
           <div className="mt-1 pr-3"><From r={r} /></div>

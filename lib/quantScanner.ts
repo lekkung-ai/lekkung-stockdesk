@@ -43,7 +43,7 @@ export interface QsSepaIn extends SepaTierFields { Ticker: string; VCP_Pivot?: u
 /** Signal / EMA10 / Dist_EMA10_% = ฟิลด์ของ oliver_kell.json (ไม่มี = ไม่มีค่า) */
 export interface QsKellIn { Ticker: string; Signal?: unknown; EMA10?: unknown; Dist_EMA10_Pct?: unknown }
 export interface QsRs7In { ticker: string; patterns: { id: number; status: string }[]; pivot: number | null; to_pivot: number | null }
-export interface QsBreakoutIn { Ticker: string; boxHigh: number | null; toBreak: number | null; boxWidth: number | null }
+export interface QsBreakoutIn { Ticker: string; /** ขอบบนที่แสดง */ boxHigh: number | null; /** % ของสแกน (ใช้คัด) */ toBreak: number | null; boxWidth: number | null; /** % ถึงขอบบนที่แสดง · ไม่มี = toBreak */ away?: number | null }
 export interface QsInputs {
   base: QsBase[];
   adtv: Record<string, number>;
@@ -117,10 +117,10 @@ export function rs7Chip(s: QsRs7In): QsChip | null {
 /** Breakout: ผ่านเกณฑ์ใน lib/breakoutRules เท่านั้น · BROKE = เขียว · อื่น = เทา */
 export function breakoutChip(b: QsBreakoutIn): QsChip | null {
   if (!inBreakoutDefaultView(b.toBreak, b.boxWidth)) return null;
-  const broke = isBreakoutBroke(b.toBreak);
+  const away = b.away ?? b.toBreak, broke = isBreakoutBroke(away);
   return {
     key: 'breakout', color: broke ? 'green' : 'gray', status: broke ? 'BROKE' : 'ยังไม่เบรกกรอบ',
-    entry: fin(b.boxHigh), entryField: 'Box_High(Break)', toEntryPct: fin(b.toBreak),
+    entry: fin(b.boxHigh), entryField: 'Box_High(Break)', toEntryPct: fin(away),
   };
 }
 
