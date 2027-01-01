@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T21:02:17+07:00",
- "as_of": "2026-12-31",
+ "generated_at": "2027-01-01T09:02:02+07:00",
+ "as_of": "2027-01-01",
  "schema_version": 1,
  "sources": {
   "set_news": {
@@ -683,36 +683,6 @@
   }
  ],
  "fetched": {
-  "108287801": {
-   "status": "ok",
-   "kind": "listing",
-   "ticker": "AJA",
-   "date": "2026-11-26",
-   "data": {
-    "ticker": "AJA",
-    "date": "2026-11-27",
-    "source_type": "CB",
-    "shares": {
-     "old": 5755838869,
-     "new": 12626262,
-     "total": 5768465131,
-     "basis": "actual"
-    },
-    "price": 0.099,
-    "prices": null,
-    "ratio": {
-     "a": 1.0,
-     "b": 10101.01
-    },
-    "allottees": [],
-    "subscription": [
-     "2026-11-23"
-    ],
-    "par": 0.1,
-    "note": null
-   },
-   "pdf": "https://weblink.set.or.th/dat/news/202611/0000NWS261120260800028140T.pdf"
-  },
   "108306601": {
    "status": "ok",
    "kind": "listing",
