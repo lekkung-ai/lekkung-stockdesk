@@ -200,7 +200,7 @@ export const MARKET_TEXT: Record<LukMarket, { title: string; action: string | nu
   strong: { title: 'ตลาดเอื้อ', action: 'เปิดไม้ใหม่เพิ่มได้เมื่อมีไม้ที่ได้ผลแล้ว 1–2 ไม้ รวมไม่เกิน 5 ตัว' },
   unknown: { title: 'หุ้นน้อยเกินไป อ่านตลาดจากหน้านี้ไม่ได้', action: null },
 };
-export const STOP_STREAK = 'โดน stop ติดกัน 15 ไม้ หรือพอร์ตถอย 5% ให้ลดความเสี่ยงเหลือครึ่ง';
+export const STOP_STREAK = 'วันไหนโดน stop ครบ 5 ไม้ ให้หยุดเปิดไม้ใหม่ทั้งวัน · โดน stop ติดกัน 15 ไม้ หรือพอร์ตถอย 5% ให้ลดความเสี่ยงเหลือครึ่ง';
 
 const share = (f: LukFlow): string => `${f.leading} จาก ${f.counted} ตัว (${Math.round((f.leading / f.counted) * 100)}%)`;
 
