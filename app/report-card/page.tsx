@@ -1,4 +1,4 @@
-import { fmtRcRange, isSmallN } from '@/lib/reportCardMeta';
+import { fmtRcRange, isSmallN, RC_SMALL_N } from '@/lib/reportCardMeta';
 import Link from 'next/link';
 import rawReportCard from '@/data/scans/report_card.json';
 import { formatThaiDate } from '@/lib/utils';
@@ -25,11 +25,15 @@ import {
   isNum,
   returnColor,
 } from '@/lib/reportCard';
-import { allText, comparePeriods, isLongHistory, setCountText, sinceLabel } from '@/lib/reportCardPeriods';
+import { readSetupAdtv } from '@/lib/historySummary/setupAdtv';
+import { COST_NOTE, LIQUID_LABEL, liquidStats } from '@/lib/reportCardLiquid';
+import { allText, COMPARE_FROM, comparePeriods, lineText, isLongHistory, setCountText, sinceLabel } from '@/lib/reportCardPeriods';
 
 const data = rawReportCard as unknown as ReportCardFile;
 // แยกตามไฟสัญญาณตลาด (ขั้น 3) — report_card.json ที่ยังไม่มี by_light = null → หน้าเหมือนเดิม
 const light = loadReportCardLight(rawReportCard);
+// สภาพคล่องของแต่ละไม้ ณ วันแรกที่ติดสแกน · ไม่มีไฟล์ = {} → การ์ดใช้ผลรวมเดิม
+const setupAdtv = readSetupAdtv();
 
 const HORIZONS = ['5', '10', '20'];
 
@@ -61,10 +65,13 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
   const nextDay = DAYTRADE_SCANS.includes(scanKey) && (card.next_day?.n ?? 0) > 0 ? card.next_day! : null;
   // สูตรที่ยาวกว่าสูตรอื่น (eFin): ตัวใหญ่ = ช่วงเดียวกับสูตรอื่น
   const periods = collecting ? null : comparePeriods(card);
-  const big = periods
+  // ตัวใหญ่ = เฉพาะหุ้นที่หน้าสแกนแสดง (≥ 5 ลบ./วัน) · หุ้นซื้อขายน้อยอยู่บรรทัด "รวมทุกหุ้น"
+  const liq = collecting ? null : liquidStats(card.setups, setupAdtv[scanKey], periods ? COMPARE_FROM : '');
+  const nShown = liq ? liq.liquid.n : periods ? periods.since.n : sum?.n_closed ?? 0;
+  const big = liq ? { avg: liq.liquid.avg, win: liq.liquid.winPct, payoff: liq.liquid.payoff } : periods
     ? { avg: periods.since.avg, win: periods.since.winPct, payoff: periods.since.payoff }
     : { avg: sum?.avg_return_pct ?? null, win: sum?.win_rate_pct ?? null, payoff: sum?.payoff_ratio ?? null };
-  const isSmallSample = sum != null && isSmallN(periods ? periods.since.n : sum.n_closed);
+  const isSmallSample = sum != null && !collecting && nShown < RC_SMALL_N;
   const range = fmtRcRange(card.scan_range?.first_date, card.scan_range?.last_date);
 
   return (
@@ -79,7 +86,7 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
             {SCAN_LABELS[scanKey] ?? scanKey}
           </h3>
           <p className={`${TS.caption} text-white/45 mt-0.5 tabular-nums`}>
-            {sum ? <>{fmtInt(sum.n_closed)} ไม้ที่ปิดแล้ว · ยังถือ {fmtInt(sum.n_open)}</> : <>{fmtInt(card.total_picks)} picks สะสม</>}
+            {sum ? <>{fmtInt(liq ? nShown : sum.n_closed)} ไม้ที่ปิดแล้ว{liq ? ` · ${LIQUID_LABEL}` : ` · ยังถือ ${fmtInt(sum.n_open)}`}</> : <>{fmtInt(card.total_picks)} picks สะสม</>}
           </p>
           {range && <p className={`${TS.caption} text-white/45 tabular-nums`} data-testid="rc-card-range">ช่วงที่วัด {range}</p>}
         </div>
@@ -87,7 +94,7 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
           {isSmallSample && (
             <span
               className={`${TS.caption} font-medium px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20`}
-              title={`ไม้ที่ปิดแล้วมีเพียง ${periods ? periods.since.n : sum!.n_closed} ไม้ (< 30) ตัวเลขยังไม่นิ่ง`}
+              title={`ไม้ที่ปิดแล้วมีเพียง ${nShown} ไม้ (< 30) ตัวเลขยังไม่นิ่ง`}
             >
               ไม้น้อย
             </span>
@@ -109,15 +116,16 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
       {collecting && <p className={`${TS.tableCell} text-white/75 mt-3.5`} data-testid="rc-collecting">{nextDay ? 'ผลถือ 5–20 วัน: ' : ''}{collectingText(card.scan_range)}</p>}
 
       {nextDay && !collecting && <div className={`${TS.body} text-white/55 mt-3 -mb-2`}>ข้อมูลประกอบ: ถือจนหลุดสแกน</div>}
-      {periods && <div className={`${TS.body} text-white/75 mt-3 -mb-2`} data-testid="rc-card-since">{sinceLabel()} · {fmtInt(periods.since.n)} ไม้</div>}
+      {periods && <div className={`${TS.body} text-white/75 mt-3 -mb-2`} data-testid="rc-card-since">{sinceLabel()} · {fmtInt(nShown)} ไม้</div>}
       {sum && !collecting && (
         <div className="grid grid-cols-3 gap-3 mt-3.5">
-          <CardStat value={fmtPct(big.avg)} label="ผลเฉลี่ยต่อไม้" color={returnColor(big.avg)} />
+          <CardStat value={fmtPct(big.avg)} label={`ผลเฉลี่ยต่อไม้${liq?.liquid.se != null && nShown >= RC_SMALL_N ? ` ±${liq.liquid.se.toFixed(1)}` : ''}`} color={returnColor(big.avg)} />
           <CardStat value={isNum(big.win) ? `${big.win.toFixed(0)}%` : '—'} label="ไม้ที่กำไร" color={NEUTRAL} />
           <CardStat value={isNum(big.payoff) ? big.payoff.toFixed(2) : '—'} label="ได้ ÷ เสีย ต่อไม้" color={NEUTRAL} />
         </div>
       )}
-      {periods && <p className={`${TS.body} text-white/55 mt-2`} data-testid="rc-card-all">{allText(periods)}</p>}
+      {liq && liq.thin.n > 0 && <p className={`${TS.body} text-white/55 mt-2 tabular-nums`} data-testid="rc-card-thin">รวมหุ้นซื้อขายน้อย: {lineText(liq.all)}</p>}
+      {periods && <p className={`${TS.body} text-white/55 mt-2`} data-testid="rc-card-all">{allText(periods)}{liq && ' (ทุกหุ้น)'}</p>}
 
       {hasD5 && (
         <div className="flex items-center justify-between gap-3 mt-3.5 pt-3 border-t border-white/[0.06]">
@@ -129,7 +137,7 @@ function ScanSummaryCard({ scanKey, card }: { scanKey: string; card: ScanReport 
             </div>
             {setCountText(d5) && <div className={`${TS.body} text-white/55 tabular-nums`}>{setCountText(d5)}</div>}
             <div className={`${TS.caption} text-white/40 mt-1 flex items-center gap-1.5 whitespace-nowrap`}>
-              <Measure kind="dn" /> ถือตายตัว{periods && ` · ตั้งแต่ ${fmtShortDate(periods.allFrom)}`}
+              <Measure kind="dn" /> ถือตายตัว · ทุกหุ้น{periods && ` · ตั้งแต่ ${fmtShortDate(periods.allFrom)}`}
             </div>
           </div>
           <HorizonSpark horizons={card.horizons} color={color} />
@@ -253,6 +261,11 @@ export default function ReportCardPage() {
         <p className={`${TS.tableCell} text-white/75 mt-1 ${READABLE}`}>
           ผลย้อนหลังของแต่ละสแกน ถ้าซื้อทุกตัวที่สแกนเจอ ตัวเลขบนการ์ดนับ <b className="text-white">ตามไม้</b>{' '}
           (ซื้อวันถัดจากติดสแกน ขายวันที่หลุดสแกนครบ 5 วันทำการ) สีเขียว/แดงใช้กับผลตอบแทนเท่านั้น
+        </p>
+        <p className={`${TS.tableCell} text-white/75 mt-1 ${READABLE}`} data-testid="rc-liquid-note">
+          การ์ดนับ <b className="text-white">เฉพาะหุ้นที่ซื้อขายเฉลี่ย {LIQUID_LABEL}</b> ในวันที่ติดสแกน (ตัวกรองเริ่มต้นของหน้าสแกน) ·{' '}
+          <b className="text-[#EF9F27]">{COST_NOTE}</b> และไม่มีเส้น −7% ผลจึงไม่ใช่ผลของแผนพรุ่งนี้ · ± = ค่าเฉลี่ยคลาดได้ประมาณเท่านี้ ·
+          ตารางไฟ, D+N, RS-7 และ Martin Luk นับทุกหุ้น
         </p>
         <p className={`${TS.body} text-meta mt-1`}>
           ข้อมูลสแกน {scanFirst} ถึง {scanLast}

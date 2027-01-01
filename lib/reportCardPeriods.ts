@@ -29,10 +29,10 @@ export function comparePeriods(scan: Pick<ScanReport, 'scan_range' | 'setups'>):
   return { since: periodStats(scan.setups, COMPARE_FROM), all: periodStats(scan.setups), allFrom: first! };
 }
 
-const line = (p: PeriodStats) => `${signedPctText(p.avg)} · ชนะ ${p.winPct == null ? '—' : `${p.winPct.toFixed(0)}%`} · ${p.n.toLocaleString('en-US')} ไม้`;
+export const lineText = (p: PeriodStats) => `${signedPctText(p.avg)} · ชนะ ${p.winPct == null ? '—' : `${p.winPct.toFixed(0)}%`} · ${p.n.toLocaleString('en-US')} ไม้`;
 export const sinceLabel = () => `ตั้งแต่ ${fmtShortDate(COMPARE_FROM)} (ช่วงเดียวกับสูตรอื่น)`;
-export const sinceText = (p: Periods) => `${sinceLabel()}: ${line(p.since)}`;
-export const allText = (p: Periods) => `ทั้งหมดตั้งแต่ ${fmtShortDate(p.allFrom)}: ${line(p.all)}`;
+export const sinceText = (p: Periods) => `${sinceLabel()}: ${lineText(p.since)}`;
+export const allText = (p: Periods) => `ทั้งหมดตั้งแต่ ${fmtShortDate(p.allFrom)}: ${lineText(p.all)}`;
 
 /** SET มีข้อมูลไม่ครบช่วง → บอกว่าเทียบได้กี่ครั้ง · เทียบได้ครบ = null */
 export const setCountText = (m: { n: number; n_set?: number }): string | null =>

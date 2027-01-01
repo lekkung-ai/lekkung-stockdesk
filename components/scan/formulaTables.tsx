@@ -141,7 +141,7 @@ const breakout: FormulaSpec<BoRow> = {
     { key: 'sma150', head: 'SMA150 Chg', tier: 'side', cell: s => <span className={sma150Cls(s.SMA150_Chg)}>{sma150Text(s.SMA150_Chg)}</span> },
     { key: 'adtv', head: 'ADTV', tier: 'side', title: 'มูลค่าซื้อขายเฉลี่ย 50 วัน (ล้านบาท/วัน)', cell: s => s['ADTV(MB)']?.toFixed(0) ?? '—' },
   ],
-  second: (k, s) => k === 'tobreak' ? toEdgeText(s.box.away) : k === 'boxwidth' ? `กรอบกว้าง ${boxWidthText(s.Box_Width)}` : k === 'days' ? `Days ${s.days ?? '—'}`
+  second: (k, s) => k === 'tobreak' ? toEdgeText(s.box) : k === 'boxwidth' ? `กรอบกว้าง ${boxWidthText(s.Box_Width)}` : k === 'days' ? `Days ${s.days ?? '—'}`
     : k === 'breakprice' ? `ขอบบน ${boxHighText(s.box)}` : k === 'sma150' ? `SMA150 ${sma150Text(s.SMA150_Chg)}` : null,
   // ขอบบนกรอบ / To Break / Box Width อยู่ใน "ติดเพราะอะไร" แล้ว
   facts: s => [['SMA150 Chg', s.SMA150_Chg != null ? <span className={sma150Cls(s.SMA150_Chg)}>{sma150Text(s.SMA150_Chg)}</span> : null]],

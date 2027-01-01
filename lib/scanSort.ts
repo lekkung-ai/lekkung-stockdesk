@@ -17,7 +17,7 @@ export type SortDir = 'asc' | 'desc';
 export interface Sort { sort: SortKey; dir: SortDir }
 
 const LABEL: Record<SortKey, string> = {
-  count: 'จำนวนสูตร', np: 'กำไรโต', rev: 'รายได้โต', roe: 'ROE', pe: 'P/E', days: 'Days', first: '% จากวันแรก', chg: '% วันนี้', rs: 'RS', adtv: 'ซื้อขายเฉลี่ย', name: 'ชื่อหุ้น',
+  count: 'จำนวนสูตร (eFin + Growth นับ 1)', np: 'กำไรโต', rev: 'รายได้โต', roe: 'ROE', pe: 'P/E', days: 'Days', first: '% จากวันแรก', chg: '% วันนี้', rs: 'RS', adtv: 'ซื้อขายเฉลี่ย', name: 'ชื่อหุ้น',
   price: 'ราคา', high52: 'สูงสุด 52 สัปดาห์', ema10: 'เทียบ EMA10', mcap: 'Market Cap',
   vol: 'Vol', relvol: 'Rel Vol', tech: 'Tech Rating', rsi: 'RSI(7)', adx: 'ADX', ema200: '% เหนือ EMA200', eps: 'EPS', epsg: 'EPS โต', div: 'Div Yield', analyst: 'Analyst Rating',
   tobreak: '% To Break', boxwidth: 'Box Width', breakprice: 'Break Price', sma150: 'SMA150 Chg',

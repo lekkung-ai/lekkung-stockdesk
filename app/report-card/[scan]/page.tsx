@@ -5,6 +5,8 @@ import ReportCardDetailClient from './ReportCardDetailClient';
 import { loadReportCardLight } from '@/lib/reportCardLightData';
 import { ReportCardLightB } from '@/components/reportCard/LightSection';
 import ScanTopNotes from '@/components/reportCard/ScanTopNotes';
+import LiquidBox from '@/components/reportCard/LiquidBox';
+import { readSetupAdtv } from '@/lib/historySummary/setupAdtv';
 import { BackLink } from '@/components/reportCard/EventsUi';
 import { SCAN_ROUTE_MAP } from '@/components/reportCard/scanRoutes';
 import { isCollecting, ReportCardFile, SCAN_COLORS, SCAN_DESC, SCAN_LABELS, SCAN_ORDER } from '@/lib/reportCard';
@@ -49,7 +51,7 @@ export default async function ScanDetailPage({
   const light = loadReportCardLight(rawReportCard, scan);
   return (
     <ReportCardDetailClient
-      topSlot={<ScanTopNotes scanKey={scan} scan={scanData} />}
+      topSlot={<><LiquidBox scan={scanData} adtv={readSetupAdtv()[scan]} /><ScanTopNotes scanKey={scan} scan={scanData} /></>}
       lightSlot={light && !isCollecting(scanData) ? <ReportCardLightB scanKey={scan} data={light.byLight} nPass={light.nPass} extras={light.extras} /> : null}
       scanKey={scan}
       scanLabel={SCAN_LABELS[scan]}

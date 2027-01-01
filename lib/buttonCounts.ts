@@ -16,6 +16,12 @@ export function sepaButtonTickers(): Set<string> {
   return new Set(inputs.sepa.map(r => r.Ticker).filter(t => isListable(base.get(t)) && inMinAdtv(inputs.adtv[t] ?? null, DEFAULT_MIN_ADTV_MB)));
 }
 
+/** ติดทั้ง SEPA และ Kell (ชุดเดียวกับปุ่มทั้งสอง) */
+export function dualButtonCount(): number {
+  const sepa = sepaButtonTickers();
+  return new Set(loadQsInputs().kell.map(r => r.Ticker).filter(t => sepa.has(t))).size;
+}
+
 export function kellButtonCount(): number {
   const inputs = loadQsInputs(), base = new Map(inputs.base.map(b => [b.ticker, b]));
   return counted([...new Set(inputs.kell.map(r => r.Ticker))].filter(t => isListable(base.get(t))), inputs.adtv);

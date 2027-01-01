@@ -22,6 +22,7 @@
 //   sepa_tickers.json           SEPA tickers of every dated snapshot (lib/newSepaTickers.ts, home page)
 //   scan_hits.json              days + close of every VCP / RS-7 / PPBP hit (lib/historySummary/scanHits.ts, /scanner + /scan-desk)
 //   stock_strategy_inputs.json  per-ticker rows of the scan files + formula lists (lib/stockStrategyPlanData.ts, /stock/[ticker])
+//   setup_adtv.json             liquidity on the first scan day of every closed Report Card setup (lib/historySummary/setupAdtv.ts, /report-card)
 // + public/generated/rs-line/<TICKER>.json (gitignored · static asset, not in any function)
 //   แยก data/scans/rs_line.json (data_engine build_rs_line.py · format 2 จำนวนเต็ม × 10^-e หรือแบบเดิม) ทีละหุ้น (scripts/rs-line-split.mjs) → components/RsLineChart โหลดเฉพาะตัวที่เปิด
 //   ไม่มีไฟล์ / อ่านไม่ได้ → ไม่มีไฟล์ต่อหุ้น → กราฟแสดง "ยังไม่มีข้อมูล RS line" · ทบทวนตอน refactor: RS line
@@ -30,6 +31,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildStockInputs } from './stock-strategy-inputs.mjs';
 import { splitRsLine } from './rs-line-split.mjs';
+import { setupAdtv } from './setup-adtv.mjs';
 
 const ROOT = process.cwd();
 const DATA_HISTORY = path.join(ROOT, 'data', 'history');
@@ -204,6 +206,17 @@ write('stock_strategy_inputs.json', {
   generated_at: generatedAt,
   ...buildStockInputs(name => readJson(path.join(ROOT, 'data', 'scans', `${name}.json`))),
 });
+
+// ── Report Card: สภาพคล่องของแต่ละไม้ ณ วันแรกที่ติดสแกน (scripts/setup-adtv.mjs) ──
+{
+  const days = [];
+  for (const d of dataDirs) {
+    const raw = readJson(path.join(DATA_HISTORY, d, 'market_stage.json'));
+    const rows = Array.isArray(raw) ? raw : Array.isArray(raw?.data) ? raw.data : null;
+    if (rows) days.push([d, new Map(rows.filter(r => r && typeof r['ADTV(MB)'] === 'number').map(r => [r.Ticker, r['ADTV(MB)']]))]);
+  }
+  write('setup_adtv.json', { generated_at: generatedAt, scans: setupAdtv(readJson(path.join(ROOT, 'data', 'scans', 'report_card.json')), days) });
+}
 
 // ── RS line ต่อหุ้น (public/generated/rs-line/<T>.json) ───────────────────────────────────────
 {

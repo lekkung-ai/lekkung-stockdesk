@@ -34,7 +34,10 @@ export const boxWidthCls = (v: number | null) => (v != null && v <= BOX_TIGHT ? 
 export const sma150Text = (v: number | null) => (v == null ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(2)}%`);
 export const sma150Cls = (v: number | null) => (v == null ? '' : v >= 0 ? 'text-[#1D9E75]' : 'text-[#E24B4A]');
 /** บรรทัดรองของรายชื่อ */
-export const toEdgeText = (v: number | null) => (v == null ? 'ไม่มีระยะถึงขอบบน' : v > 0 ? `อีก ${v.toFixed(1)}% ถึงขอบบน` : v === 0 ? 'ถึงขอบบนแล้ว' : `ผ่านขอบบนแล้ว ${Math.abs(v).toFixed(1)}%`);
+export const toEdgeText = ({ away: v, approx }: ShownBox) => {
+  const near = approx ? '≈ ' : '';
+  return v == null ? 'ไม่มีระยะถึงขอบบน' : v > 0 ? `อีก ${near}${v.toFixed(1)}% ถึงขอบบน` : v === 0 ? `ถึงขอบบนแล้ว${approx ? ' (≈)' : ''}` : `ผ่านขอบบนแล้ว ${near}${Math.abs(v).toFixed(1)}%`;
+};
 
 const two = (v: number) => v.toFixed(2).replace(/\.?0+$/, '');
 /** ทำไมหุ้นในไฟล์ไม่ขึ้นปุ่ม Breakout · base = ข้อมูลหุ้นตัวเดียวกับที่ isListable ใช้ */
