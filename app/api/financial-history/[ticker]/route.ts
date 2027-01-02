@@ -1,9 +1,10 @@
 import type { NextRequest } from 'next/server';
 import https from 'https';
+import { STATEMENT_TYPES, buildStatements } from '@/lib/statements';
 
 const YF_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 
-const TYPES = [
+const TYPES = [...new Set([
   'annualTotalRevenue',
   'annualNetIncome',
   'annualBasicEPS',
@@ -13,7 +14,10 @@ const TYPES = [
   'annualTotalLiabilitiesNetMinorityInterest',
   'annualOperatingCashFlow',
   'annualFreeCashFlow',
-].join(',');
+  'annualOperatingRevenue',
+  'annualDilutedEPS',
+  ...STATEMENT_TYPES,
+])].join(',');
 
 function httpsGet(url: string, headers: Record<string, string>): Promise<{ body: string; cookies: string[] }> {
   return new Promise((resolve, reject) => {
@@ -122,9 +126,11 @@ export async function GET(
       return noData(404, 'no_data');
     }
 
-    const revenue = seriesOf(results, 'annualTotalRevenue');
+    // บางบริษัท (เช่น CPALL) Yahoo ไม่ใส่ TotalRevenue / BasicEPS → ใช้ช่องสำรองเมื่อช่องหลักว่างทั้งแถว
+    const firstOf = (...types: string[]) => types.map(t => seriesOf(results, t)).find(m => m.size) ?? new Map<string, number>();
+    const revenue = firstOf('annualTotalRevenue', 'annualOperatingRevenue');
     const netIncome = seriesOf(results, 'annualNetIncome');
-    const eps = seriesOf(results, 'annualBasicEPS');
+    const eps = firstOf('annualBasicEPS', 'annualDilutedEPS');
     const grossProfit = seriesOf(results, 'annualGrossProfit');
     const totalAssets = seriesOf(results, 'annualTotalAssets');
     const equity = seriesOf(results, 'annualStockholdersEquity');
@@ -161,7 +167,7 @@ export async function GET(
     });
 
     return Response.json(
-      { years: yearly },
+      { years: yearly, statements: buildStatements(results) },
       { headers: { 'Cache-Control': 'public, max-age=3600, stale-while-revalidate=600' } }
     );
   } catch {

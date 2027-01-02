@@ -22,6 +22,9 @@ import StockTimeline from './StockTimeline';
 import { BUCKET_LABEL, BUCKET_BADGE_STYLE } from '@/lib/earningsBucket';
 import type { CalendarRow } from '@/app/api/corporate-action/route';
 import type { YearlyFinancials } from '@/app/api/financial-history/[ticker]/route';
+import type { Statements } from '@/lib/statements';
+import StockFinancials from '@/components/StockFinancials';
+import StockTechnicals from '@/components/StockTechnicals';
 import type { F45Data } from '@/app/api/f45/[ticker]/route';
 import type { ShareholderData } from '@/app/api/shareholder/[ticker]/route';
 import NewsFlagBadges from '@/components/NewsFlagBadges';
@@ -490,6 +493,7 @@ export default function StockDetailPage({
   const [sec246, setSec246] = useState<SecData | null>(null);
   const [upcomingCA, setUpcomingCA] = useState<CalendarRow[]>([]);
   const [financials, setFinancials] = useState<YearlyFinancials[] | null>(null);
+  const [statements, setStatements] = useState<Statements | null>(null);
   const [f45, setF45] = useState<F45Data | null>(null);
   const [f45Failed, setF45Failed] = useState(false);
   const [shareholders, setShareholders] = useState<ShareholderData | null>(null);
@@ -565,8 +569,8 @@ export default function StockDetailPage({
     // ?soft=1: "ไม่มีข้อมูล" เป็นคำตอบปกติ (กองทุน / หุ้นเปลี่ยนชื่อ) ไม่ใช่ 404 ที่ browser ฟ้อง console — เหมือน endpoint อื่นของหน้านี้
     fetch(`/api/financial-history/${encodeURIComponent(ticker)}?soft=1`)
       .then(r => r.ok ? r.json() : null)
-      .then(data => setFinancials(Array.isArray(data?.years) ? data.years : null))
-      .catch(() => setFinancials(null));
+      .then(data => { setFinancials(Array.isArray(data?.years) ? data.years : null); setStatements(data?.statements ?? null); })
+      .catch(() => { setFinancials(null); setStatements(null); });
   }, [ticker]);
 
   useEffect(() => {
@@ -984,6 +988,7 @@ export default function StockDetailPage({
               </>
             )}
           </div>
+          <StockTechnicals key={ticker} ticker={ticker} />
           {insights && (
             <>
               <StrategyPlanCard plan={insights.strategyPlan} vcp={insights.vcpBase} livePrice={quote?.price ?? null} isFund={isFund} />
@@ -1121,6 +1126,9 @@ export default function StockDetailPage({
           {!flowInLeft && flowCard}
         </section>
       </div>
+
+      {/* ── งบการเงินเต็ม ── */}
+      {statements && <StockFinancials key={`fin-${ticker}`} data={statements} />}
 
       {/* ── ⑤ เทียบกลุ่มย่อย ── */}
       <PeerComparisonTable
