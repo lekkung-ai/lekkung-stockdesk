@@ -10,6 +10,7 @@ export default function CompanyProfileCard({ ticker, data, sector, subsector }: 
   const [open, setOpen] = useState(false);
   const [thai, setThai] = useState<string | null>(null);
   const [state, setState] = useState<'idle' | 'busy' | 'error'>('idle');
+  const officers = data.officers ?? []; // คำตอบเก่าที่เบราว์เซอร์จำไว้อาจยังไม่มีช่องนี้
   const facts: [string, string][] = [];
   if (sector) facts.push(['กลุ่ม', subsector && subsector !== sector ? `${sector} · ${subsector}` : sector]);
   if (data.industry) facts.push(['อุตสาหกรรม', data.industry]);
@@ -56,11 +57,11 @@ export default function CompanyProfileCard({ ticker, data, sector, subsector }: 
             </div>
           </>
         )}
-        {data.officers.length > 0 && (
+        {officers.length > 0 && (
           <div>
             <h3 className="mb-1 text-[16px] font-semibold text-[#eceef3]">ผู้บริหาร</h3>
             <ul className="grid gap-x-8 md:grid-cols-2">
-              {data.officers.map(o => (
+              {officers.map(o => (
                 <li key={o.name + o.title} className="border-b border-white/[0.05] py-2">
                   <div className="text-[15px] text-[#eceef3]">{o.name}{o.born != null && <span className={MUTED}> · เกิด {o.born + 543}</span>}</div>
                   <div className={`text-[14px] ${MUTED}`}>{o.title}</div>

@@ -27,6 +27,7 @@ import type { CompanyProfile } from '@/lib/companyProfile';
 import CompanyProfileCard from '@/components/CompanyProfileCard';
 import type { Basis } from '@/lib/valuationHistory';
 import StockValuationHistory from '@/components/StockValuationHistory';
+import SafeSection from '@/components/SafeSection';
 import StockFinancials from '@/components/StockFinancials';
 import StockTechnicals from '@/components/StockTechnicals';
 import type { F45Data } from '@/app/api/f45/[ticker]/route';
@@ -573,9 +574,9 @@ export default function StockDetailPage({
 
   useEffect(() => {
     // ?soft=1: "ไม่มีข้อมูล" เป็นคำตอบปกติ (กองทุน / หุ้นเปลี่ยนชื่อ) ไม่ใช่ 404 ที่ browser ฟ้อง console — เหมือน endpoint อื่นของหน้านี้
-    fetch(`/api/financial-history/${encodeURIComponent(ticker)}?soft=1`)
+    fetch(`/api/financial-history/${encodeURIComponent(ticker)}?soft=1&v=3`)
       .then(r => r.ok ? r.json() : null)
-      .then(data => { setFinancials(Array.isArray(data?.years) ? data.years : null); setStatements(data?.statements ?? null); setProfile(data?.profile ?? null); setBasis(data?.basis ?? null); })
+      .then(data => { setFinancials(Array.isArray(data?.years) ? data.years : null); setStatements(data?.statements?.annual && data.statements.quarterly ? data.statements : null); setProfile(data?.profile ?? null); setBasis(Array.isArray(data?.basis) ? data.basis : null); })
       .catch(() => { setFinancials(null); setStatements(null); setProfile(null); setBasis(null); });
   }, [ticker]);
 
@@ -893,7 +894,7 @@ export default function StockDetailPage({
         <section data-testid="detail-timeline">
           <SectionHeading color="#EF9F27">ไทม์ไลน์</SectionHeading>
           <div className={`${CARD} p-4`}>
-            <StockTimeline key={ticker} ticker={ticker} calendar={fullCA} />
+            <SafeSection key={ticker}><StockTimeline ticker={ticker} calendar={fullCA} /></SafeSection>
           </div>
         </section>
       )}
@@ -994,7 +995,7 @@ export default function StockDetailPage({
               </>
             )}
           </div>
-          <StockTechnicals key={ticker} ticker={ticker} />
+          <SafeSection key={ticker}><StockTechnicals ticker={ticker} /></SafeSection>
           {insights && (
             <>
               <StrategyPlanCard plan={insights.strategyPlan} vcp={insights.vcpBase} livePrice={quote?.price ?? null} isFund={isFund} />
@@ -1134,13 +1135,13 @@ export default function StockDetailPage({
       </div>
 
       {/* ── ข้อมูลบริษัท ── */}
-      {profile && <CompanyProfileCard key={`co-${ticker}`} ticker={ticker} data={profile} sector={sectorInfo?.sector ?? null} subsector={sectorInfo?.subsector ?? null} />}
+      {profile && <SafeSection key={`co-${ticker}`}><CompanyProfileCard ticker={ticker} data={profile} sector={sectorInfo?.sector ?? null} subsector={sectorInfo?.subsector ?? null} /></SafeSection>}
 
       {/* ── P/E P/BV ปันผล ย้อนหลัง ── */}
-      {basis && <StockValuationHistory key={`vh-${ticker}`} ticker={ticker} basis={basis} />}
+      {basis && <SafeSection key={`vh-${ticker}`}><StockValuationHistory ticker={ticker} basis={basis} /></SafeSection>}
 
       {/* ── งบการเงินเต็ม ── */}
-      {statements && <StockFinancials key={`fin-${ticker}`} data={statements} />}
+      {statements && <SafeSection key={`fin-${ticker}`}><StockFinancials data={statements} /></SafeSection>}
 
       {/* ── ⑤ เทียบกลุ่มย่อย ── */}
       <PeerComparisonTable
