@@ -329,6 +329,17 @@ def xr_xw_events(cal_days, start, end):
     return out
 
 
+def kept_xr_xw(prev, start, end):
+    """XR / XW of the previous file (still in the window) + when Settrade last answered - used when it does not answer now."""
+    prev = prev or {}
+    cal = (prev.get('sources') or {}).get('settrade_calendar') or {}
+    as_of = cal.get('as_of') or (prev.get('generated_at') if cal.get('ok') else None)
+    if not as_of:
+        return [], None
+    return [dict(e) for e in prev.get('events') or []
+            if e.get('kind') in ('XR', 'XW') and start.isoformat() <= (e.get('date') or '') <= end.isoformat()], as_of
+
+
 # ── linking ──────────────────────────────────────────────────────────────────
 
 def link_ro_results(events):
@@ -501,9 +512,9 @@ def build(today, fetch=True, prev=None, max_fetch=MAX_FETCH):
     cache = {k: v for k, v in cache.items() if (v.get('date') or '') >= cutoff}
 
     # 2) Settrade XR / XW
-    xr_ok = False
+    xr_ok, xr_error = False, '--no-fetch'
+    start, end = today - timedelta(days=XR_BACK_DAYS), today + timedelta(days=XR_AHEAD_DAYS)
     if fetcher:
-        start, end = today - timedelta(days=XR_BACK_DAYS), today + timedelta(days=XR_AHEAD_DAYS)
         try:
             fetcher.get(CAL_PAGE, accept='text/html', timeout=15)
             days = []
@@ -513,12 +524,18 @@ def build(today, fetch=True, prev=None, max_fetch=MAX_FETCH):
                 if not isinstance(got, list):
                     raise ValueError(f'{y}-{m:02d}: not a list')
                 days.extend(got)
+            if not days:  # two months without a single XD / XM / XR never happens
+                raise ValueError('empty calendar')
             events.extend(xr_xw_events(days, start, end))
             xr_ok = True
         except Exception as e:
-            warnings.append(f'settrade x-calendar failed: {e} - XR/XW empty this run')
-    else:
-        warnings.append('--no-fetch: XR/XW not fetched')
+            xr_error = f'settrade x-calendar failed: {e}'
+    cal = {'ok': xr_ok, 'as_of': datetime.now(BANGKOK_TZ).isoformat(timespec='seconds')}
+    if not xr_ok:
+        kept, cal['as_of'] = kept_xr_xw(prev, start, end)
+        events.extend(kept)
+        cal['kept'] = len(kept)
+        warnings.append(f"{xr_error} - " + (f"kept {len(kept)} XR/XW from {cal['as_of']}" if cal['as_of'] else 'no earlier XR/XW to keep'))
 
     link_ro_results(events)
     events.sort(key=lambda e: (e['date'], e['ticker'], e['kind']))
@@ -530,7 +547,7 @@ def build(today, fetch=True, prev=None, max_fetch=MAX_FETCH):
         'as_of': today.isoformat(),
         'schema_version': 1,
         'sources': {'set_news': {'headlines': len(news), 'fetched_now': fetched_now, 'pending': pending},
-                    'settrade_calendar': {'ok': xr_ok}, 'requests': fetcher.count if fetcher else 0},
+                    'settrade_calendar': cal, 'requests': fetcher.count if fetcher else 0},
         'counts': counts,
         'warnings': warnings,
         'events': events,
@@ -559,8 +576,8 @@ def main():
     t0 = time.monotonic()
     try:
         out = build(today, fetch=not args.no_fetch, prev=prev, max_fetch=args.max_fetch)
-    except Exception as e:  # never fail the job: write an empty file with the reason
-        out = {'generated_at': datetime.now(BANGKOK_TZ).isoformat(timespec='seconds'), 'as_of': today.isoformat(), 'schema_version': 1,
+    except Exception as e:  # never fail the job: keep the previous file with the reason (nothing before → empty file)
+        out = {**prev, 'warnings': [f'build failed: {e} - previous file kept']} if (prev or {}).get('events') else {'generated_at': datetime.now(BANGKOK_TZ).isoformat(timespec='seconds'), 'as_of': today.isoformat(), 'schema_version': 1,
                'warnings': [f'build failed: {e}'], 'events': [], 'fetched': (prev or {}).get('fetched') or {}}
     try:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

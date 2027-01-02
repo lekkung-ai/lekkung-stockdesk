@@ -12,6 +12,7 @@ import {
 } from '@/lib/capitalCalc';
 import { mergeMarks, type MarkRow, type XdRow } from '@/lib/homeEvents';
 import type { NewsFlagsFile } from '@/lib/newsFlags';
+import { rightsAsOf, rightsStamp } from '@/lib/keptRights';
 import { useBangkokToday } from './useBangkokToday';
 
 const AMBER = '#f59e0b';
@@ -133,6 +134,9 @@ export default function CapitalEventsCard({ prices, xd, asOf }: { prices: Record
       ) : (
         <>
           {state === 'failed' && <p className="text-[13px] text-white/45 py-1">ยังโหลดข้อมูล XR / XW / หุ้นเพิ่มทุนไม่ได้</p>}
+          {state === 'ok' && file?.sources?.settrade_calendar?.ok === false && (
+            <p className="text-[13px] text-[#EF9F27] py-1" data-testid="rights-kept">{rightsAsOf(file) ? `รอบล่าสุดดึง XR / XW ไม่ได้ · ใช้ข้อมูลที่เก็บไว้เมื่อ ${rightsStamp(rightsAsOf(file), today)}` : 'รอบล่าสุดดึง XR / XW ไม่ได้ · รายการอาจไม่ครบ'}</p>
+          )}
           {xd == null && <p className="text-[13px] text-white/45 py-1">ยังโหลดข้อมูล XD ไม่ได้</p>}
           {(state === 'ok' || (xd?.length ?? 0) > 0) && <Rows rows={marks} today={today} empty={`ไม่มีเครื่องหมายใน ${CARD_AHEAD_TRADING_DAYS} วันทำการข้างหน้า`} />}
           <div><Link href="/calendar" className={LINK}>ดูทั้งหมดในปฏิทิน →</Link></div>

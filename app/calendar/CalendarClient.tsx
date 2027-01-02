@@ -11,6 +11,7 @@ import { BUCKET_ORDER, BUCKET_LABEL, BUCKET_COLOR, type EarningsBucket } from '@
 import { loadMyStockSymbols } from '@/lib/myStocks';
 import { isAfterMarketClose, isHalted, listingCalc, tradingDaysBack, xrCalc, type CapitalEvent, type CapitalEventsFile } from '@/lib/capitalCalc';
 import type { NewsFlagsFile } from '@/lib/newsFlags';
+import { keptRightsRows, rightsAsOf, rightsStamp } from '@/lib/keptRights';
 import CapitalRow, { type CapitalRowInput } from './CapitalDetail';
 
 const MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -333,7 +334,7 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
   });
   const [selectedDate, setSelectedDate] = useState(todayISO());
 
-  const [caRows, setCaRows] = useState<CalendarRow[]>([]);
+  const [liveRows, setCaRows] = useState<CalendarRow[]>([]);
   const [caFailed, setCaFailed] = useState(false); // ดึงรายการสิทธิไม่ได้ (ตอบ 200 แต่ว่าง + error)
   const [earningsFeed, setEarningsFeed] = useState<EarningsFeed | null>(null);
   const [earningsFailed, setEarningsFailed] = useState(false);
@@ -428,6 +429,10 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
   }, []);
 
   useEffect(() => { loadCA(rangeFrom, rangeTo); }, [loadCA, rangeFrom, rangeTo]);
+
+  // ดึงสดไม่ได้ → ใช้ XR / XW ที่เก็บไว้ในไฟล์ (แถบเตือนบอกว่าเป็นข้อมูลของเมื่อไร)
+  const caRows = useMemo(() => (caFailed ? [...liveRows, ...keptRightsRows(capFile, rangeFrom, rangeTo)] : liveRows), [caFailed, liveRows, capFile, rangeFrom, rangeTo]);
+  const keptAt = caFailed ? rightsStamp(rightsAsOf(capFile), todayISO()) : '';
 
   // ─── Merge earnings (real + predicted) and every CA type into one list ───
   const allEvents = useMemo<UnifiedEvent[]>(() => {
@@ -713,7 +718,9 @@ export default function CalendarClient({ prices, priceDate }: { prices: Record<s
           <p className="px-3 py-2 border-b border-white/[0.06] text-[13px] text-[#EF9F27]" role="status">โหลดประกาศงบไม่ได้</p>
         )}
         {caFailed && !loading && eventFilter !== 'earnings' && eventFilter !== 'NEW' && (
-          <p className="px-3 py-2 border-b border-white/[0.06] text-[13px] text-[#EF9F27]" role="status" data-testid="ca-failed">ดึงรายการสิทธิ (XD และอื่นๆ) จาก Settrade ไม่ได้ · รายการด้านล่างอาจไม่ครบ</p>
+          <p className="px-3 py-2 border-b border-white/[0.06] text-[13px] text-[#EF9F27]" role="status" data-testid="ca-failed">{keptAt
+            ? `ดึงสดจาก Settrade ไม่ได้ · XR และ XW ใช้ข้อมูลที่เก็บไว้เมื่อ ${keptAt}${eventFilter === 'XR_XW' ? '' : ' · XD และ XM ยังไม่มี'}`
+            : 'ดึงรายการสิทธิ (XD และอื่นๆ) จาก Settrade ไม่ได้ · รายการด้านล่างอาจไม่ครบ'}</p>
         )}
         {loading && viewMode === 'week' ? (
           <TableSkeleton rows={8} />

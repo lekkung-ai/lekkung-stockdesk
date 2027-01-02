@@ -6,6 +6,7 @@ Usage:
     python -m pytest scripts/test_build_capital_events.py -q
 """
 
+import json
 import os
 import sys
 from datetime import date
@@ -161,3 +162,65 @@ def test_link_ro_results_to_listing():
     bce.link_ro_results(events)
     assert events[0]['result']['take_up_pct'] == 16.62 and events[0]['result']['news_id'] == '107434001'
     assert events[1]['result']['take_up_pct'] == 100.0 and events[1]['result']['from'] == 'listing÷ratio'
+
+
+# ── Settrade down → keep the last good XR / XW ──────────────────────────────
+
+GOOD_AT = '2027-01-02T17:02:01+07:00'
+TODAY = date(2027, 1, 2)
+
+
+def prev_file(**cal):
+    def row(t, k, d):
+        return {'id': f'{k}:{t}:{d}', 'kind': k, 'ticker': t, 'date': d, 'price': 1.0, 'shares': {'old': 1, 'new': 1, 'basis': 'max'}, 'linked': None}
+    return {'generated_at': GOOD_AT, 'sources': {'settrade_calendar': {'ok': True, **cal}}, 'fetched': {},
+            'events': [row('JAK', 'XW', '2027-01-07'), row('VNG', 'XR', '2027-01-20'), row('OLD', 'XR', '2026-06-01'),
+                       {'id': 'BOARD:X:1', 'kind': 'board', 'ticker': 'X', 'date': '2026-12-30'}]}
+
+
+class FakeFetcher:
+    count = 0
+    answer = None  # bytes · None = Settrade down
+
+    def get(self, url, **kw):
+        if self.answer is None:
+            raise OSError('HTTP Error 502: Bad Gateway')
+        return self.answer
+
+
+def run_build(monkeypatch, prev, answer=None):
+    monkeypatch.setattr(bce, 'Fetcher', type('F', (FakeFetcher,), {'answer': answer}))
+    monkeypatch.setattr(bce, 'load_capital_news', lambda *a: [])
+    return bce.build(TODAY, prev=prev)
+
+
+def test_settrade_down_keeps_last_good_with_its_time(monkeypatch):
+    out = run_build(monkeypatch, prev_file())
+    assert [e['ticker'] for e in out['events']] == ['JAK', 'VNG']  # outside the window / other kinds are not carried
+    assert out['sources']['settrade_calendar'] == {'ok': False, 'as_of': GOOD_AT, 'kept': 2}
+    again = run_build(monkeypatch, {**out, 'generated_at': '2027-01-02T21:01:48+07:00'})  # down twice: still the first good time
+    assert again['sources']['settrade_calendar']['as_of'] == GOOD_AT and len(again['events']) == 2
+
+
+def test_settrade_down_without_earlier_data(monkeypatch):
+    out = run_build(monkeypatch, {'generated_at': GOOD_AT, 'sources': {'settrade_calendar': {'ok': False}}, 'events': []})
+    assert out['events'] == [] and out['sources']['settrade_calendar']['as_of'] is None
+
+
+def test_empty_calendar_counts_as_down_and_good_answer_replaces(monkeypatch):
+    assert len(run_build(monkeypatch, prev_file(), b'[]')['events']) == 2
+    good = json.dumps([{'date': '2027-01-19', 'types': [{'type': 'XR', 'corporateActions': [ca('FTREIT', 'XR', '2027-01-19', '10 : 1', 9, 1000)]}]}]).encode()
+    out = run_build(monkeypatch, prev_file(), good)
+    assert {e['ticker'] for e in out['events']} == {'FTREIT'}  # fresh answer = no old rows left
+    assert out['sources']['settrade_calendar']['ok'] and out['sources']['settrade_calendar']['as_of'] != GOOD_AT
+
+
+def test_build_crash_keeps_previous_file(monkeypatch, tmp_path):
+    p = tmp_path / 'capital_events.json'
+    p.write_text(json.dumps(prev_file()), encoding='utf-8')
+    monkeypatch.setattr(bce, 'build', lambda *a, **k: 1 / 0)
+    monkeypatch.setattr(sys, 'argv', ['x', '--out', str(p)])
+    bce.main()
+    out = json.loads(p.read_text(encoding='utf-8'))
+    assert len(out['events']) == 4 and out['generated_at'] == GOOD_AT and 'build failed' in out['warnings'][0]
+

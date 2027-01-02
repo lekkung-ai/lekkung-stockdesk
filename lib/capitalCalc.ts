@@ -29,12 +29,17 @@ export interface CapitalEvent {
   sold?: number;        // ro_result
   allot_share?: number | null; // XR / XW: new shares / warrants offered at most
   linked?: string[] | null;
+  record_date?: string | null;                                       // XR / XW
+  subscription?: { begin?: string | null; end?: string | null } | (string | null)[] | null; // XR / XW = {begin, end} · listing / ro_result = [a, b]
+  rights_for?: string | null;                                        // XR / XW
   origin?: { source: string; news_id?: string | null; link?: string | null; pdf?: string | null };
 }
 
 export interface CapitalEventsFile {
   generated_at?: string;
   as_of?: string;
+  /** settrade_calendar: ok = รอบนี้ดึงได้ · as_of = เวลาที่ดึงได้ล่าสุด (XR/XW ในไฟล์เป็นของเวลานั้น) */
+  sources?: { settrade_calendar?: { ok?: boolean; as_of?: string | null; kept?: number } };
   warnings?: string[];
   events?: CapitalEvent[];
 }
