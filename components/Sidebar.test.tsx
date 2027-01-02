@@ -25,7 +25,7 @@ vi.mock('next/link', () => ({
 const HREFS = [
   '/', '/daily-report', '/breadth', '/sector', '/sector-flow', '/set-index/set100', '/macro',
   '/top-movers', '/top-movers/biglot', '/top-movers/r59', '/top-movers/r246', '/nvdr', '/news', '/analysts', '/earnings',
-  '/calendar', '/calculator', '/knowledge', '/report-card', '/backtest', '/survivor.html',
+  '/calendar', '/calculator', '/knowledge', '/compare', '/report-card', '/backtest', '/survivor.html',
   '/scanner', '/scan-desk', '/rs-leaders', '/luk', '/market-stage',
   '/valuation/pe-pbv', '/valuation/dcf', '/valuation/ddm', '/settings',
 ];
