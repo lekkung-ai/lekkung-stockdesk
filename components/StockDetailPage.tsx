@@ -1,7 +1,7 @@
 'use client';
 
 // หน้าหุ้นรายตัว /stock/[ticker] — layout v2 (mockups/stock-detail-v2.html)
-// ① หัวหน้า → ② การ์ดสรุปเทคนิค | พื้นฐาน → ③ กราฟ → ④ รายละเอียดเทคนิค | พื้นฐาน → ⑤ เทียบกลุ่มย่อย → ⑥ แท็บข่าว/ประกาศ/ผู้ถือหุ้น
+// ① หัวหน้า → ② การ์ดสรุปเทคนิค | พื้นฐาน → ③ กราฟ + ไทม์ไลน์ → ④ รายละเอียดเทคนิค | พื้นฐาน → ⑤ เทียบกลุ่มย่อย → ⑥ แท็บข่าว/ประกาศ/ผู้ถือหุ้น
 // ขนาดตัวอักษรในหน้านี้ 4 ระดับ: 28 / 18 / 14 / 12 px · ข้อความรอง #848ca0 · เขียว/แดงเฉพาะดี/แย่
 // (class เฉพาะหน้านี้ ไม่แตะ token ทั้งแอปใน globals.css)
 
@@ -18,6 +18,7 @@ import FairValueCompare, { useFairValue } from './FairValueCompare';
 import MacroFactorCard from './MacroFactorCard';
 import NewsCard from './NewsCard';
 import ResearchCard from './ResearchCard';
+import StockTimeline from './StockTimeline';
 import { BUCKET_LABEL, BUCKET_BADGE_STYLE } from '@/lib/earningsBucket';
 import type { CalendarRow } from '@/app/api/corporate-action/route';
 import type { YearlyFinancials } from '@/app/api/financial-history/[ticker]/route';
@@ -157,6 +158,8 @@ interface Props {
   insights?: StockInsights | null;
   /** server รู้ว่าหุ้นนี้มีไฟล์ RS line ไหม (lib/rsLineManifest) · false = กราฟไม่ขอไฟล์ · ไม่ส่ง = ขอไฟล์เหมือนเดิม */
   hasRsLine?: boolean | null;
+  /** มีไฟล์ไทม์ไลน์ของหุ้นนี้ (lib/timelineManifest) · ไม่มี = ซ่อนส่วนนี้ */
+  hasTimeline?: boolean;
   // ── ตัดจากไฟล์ทั้งก้อนฝั่ง server (ห้าม import combined / market_stage / weinstein / macro ในหน้านี้) ──
   /** แถวของตาราง "เทียบกลุ่ม" */
   peerGroup: PeerGroup;
@@ -456,6 +459,7 @@ export default function StockDetailPage({
   rsRank = null,
   insights = null,
   hasRsLine = null,
+  hasTimeline = false,
   peerGroup,
   valuation,
   macroFactors,
@@ -873,6 +877,16 @@ export default function StockDetailPage({
       {/* ── ③ Chart ── */}
       <StockChart ticker={ticker} height={chartHeight} isPpbp={isPpbp} soft />
       <RsLineChart ticker={ticker} hasFile={hasRsLine} />
+
+      {/* ไทม์ไลน์ — เส้นทางของหุ้นเรียงตามวัน (ใต้กราฟ: เห็นราคาแล้วดูต่อว่าเกิดอะไรขึ้น) */}
+      {hasTimeline && (
+        <section data-testid="detail-timeline">
+          <SectionHeading color="#EF9F27">ไทม์ไลน์</SectionHeading>
+          <div className={`${CARD} p-4`}>
+            <StockTimeline key={ticker} ticker={ticker} calendar={fullCA} />
+          </div>
+        </section>
+      )}
 
       {/* ── ④ รายละเอียด เทคนิค | พื้นฐาน ── */}
       <div className="grid grid-cols-1 @4xl:grid-cols-2 gap-4 items-start">

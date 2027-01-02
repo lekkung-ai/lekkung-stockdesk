@@ -69,6 +69,8 @@ const nextConfig: NextConfig = {
       './data/scans/overview.json',
       // lib/rsLineManifest.ts: รายชื่อหุ้นที่มีไฟล์ RS line (หน้าไม่ยิงขอไฟล์ของหุ้นที่ไม่มี → ไม่มี 404 ใน console)
       './data/generated/rs_line_tickers.json',
+      // lib/timelineManifest.ts: รายชื่อหุ้นที่มีไฟล์ไทม์ไลน์ (หุ้นที่ไม่มี = ซ่อนส่วนนี้)
+      './data/generated/timeline_tickers.json',
     ],
     // lib/listingStatusData.ts (same summary as /stock/*)
     '/api/listing-status': ['./data/generated/listing_status_inputs.json', './data/scans/universe_changes.json'],

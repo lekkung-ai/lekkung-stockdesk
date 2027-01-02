@@ -66,6 +66,7 @@ const NAV_GROUPS: NavGroup[] = [
         group: {
           id: 'news',
           children: [
+            { label: 'มุมมองโบรก', href: '/analysts', icon: Scale },
             { label: 'ประกาศงบ', href: '/earnings', icon: FileBarChart },
             { label: 'ปฏิทินหลักทรัพย์', href: '/calendar', icon: CalendarDays },
           ],

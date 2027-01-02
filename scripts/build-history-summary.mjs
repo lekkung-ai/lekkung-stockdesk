@@ -26,12 +26,15 @@
 // + public/generated/rs-line/<TICKER>.json (gitignored · static asset, not in any function)
 //   แยก data/scans/rs_line.json (data_engine build_rs_line.py · format 2 จำนวนเต็ม × 10^-e หรือแบบเดิม) ทีละหุ้น (scripts/rs-line-split.mjs) → components/RsLineChart โหลดเฉพาะตัวที่เปิด
 //   ไม่มีไฟล์ / อ่านไม่ได้ → ไม่มีไฟล์ต่อหุ้น → กราฟแสดง "ยังไม่มีข้อมูล RS line" · ทบทวนตอน refactor: RS line
+// + public/generated/timeline/<TICKER>.json (gitignored · static asset) ไทม์ไลน์รายหุ้นจากข้อมูลที่เก็บไว้แล้ว (scripts/stock-timeline.mjs → components/StockTimeline)
+//   timeline_tickers.json  รายชื่อหุ้นที่มีไฟล์ไทม์ไลน์ (lib/timelineManifest.ts, /stock/[ticker])
 //   rs_line_tickers.json   รายชื่อหุ้นที่มีไฟล์ข้างบน (lib/rsLineManifest.ts, /stock/[ticker] → กราฟไม่ขอไฟล์ที่ไม่มี)
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildStockInputs } from './stock-strategy-inputs.mjs';
 import { splitRsLine } from './rs-line-split.mjs';
 import { setupAdtv } from './setup-adtv.mjs';
+import { buildTimelines } from './stock-timeline.mjs';
 
 const ROOT = process.cwd();
 const DATA_HISTORY = path.join(ROOT, 'data', 'history');
@@ -229,6 +232,29 @@ write('stock_strategy_inputs.json', {
   sizes.push(`rs-line ${n} files`);
   // รายชื่อหุ้นที่มีไฟล์ (lib/rsLineManifest.ts → หน้า /stock ไม่ยิงขอไฟล์ของหุ้นที่ไม่มี) · เขียนทุกครั้งที่สคริปต์รัน (ว่าง = ไม่มีไฟล์ใดเลย)
   write('rs_line_tickers.json', { tickers: [...files.keys()].sort() });
+}
+
+// ── ไทม์ไลน์ต่อหุ้น (public/generated/timeline/<T>.json) ─────────────────────────────────────
+{
+  const dir = path.join(ROOT, 'public', 'generated', 'timeline');
+  fs.rmSync(dir, { recursive: true, force: true });
+  let files = new Map();
+  try {
+    files = buildTimelines({
+      dataDirs, publicDirs,
+      read: (d, f) => readJson(path.join(DATA_HISTORY, d, f)),
+      readPublic: (d, f) => readJson(path.join(PUBLIC_HISTORY, d, f)),
+      transitions: readJson(path.join(ROOT, 'data', 'scans', 'market_stage_transitions.json')),
+      capital: readJson(path.join(ROOT, 'public', 'data', 'capital_events.json')),
+      earnings: readJson(path.join(ROOT, 'public', 'data', 'earnings', 'earnings_feed.json')),
+    });
+  } catch (e) {
+    console.warn(`timeline: ข้าม (${e.message})`); // ส่วนเสริม — พังแล้วส่วนไทม์ไลน์หายไปเฉย ๆ ไม่ทำให้ build ล้ม
+  }
+  if (files.size) fs.mkdirSync(dir, { recursive: true });
+  for (const [t, body] of files) fs.writeFileSync(path.join(dir, `${t}.json`), JSON.stringify(body));
+  sizes.push(`timeline ${files.size} files`);
+  write('timeline_tickers.json', { tickers: [...files.keys()].sort() });
 }
 
 console.log(`history summary → data/generated (${dataDirs.length} data dates, ${publicDirs.length} public dates): ${sizes.join(' · ')}`);

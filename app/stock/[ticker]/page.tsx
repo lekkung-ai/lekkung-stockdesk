@@ -16,6 +16,7 @@ import { isFundTicker } from '@/lib/sectorData';
 import { rsRankInGroup } from '@/lib/stockSummary';
 import { stockInsightsFor } from '@/lib/stockInsightsData';
 import { hasRsLineFile } from '@/lib/rsLineManifest';
+import { hasTimelineFile } from '@/lib/timelineManifest';
 import { buildPeerGroup, type PeerCombined, type PeerWeinstein } from '@/lib/peerGroup';
 import { valuationSnapshot } from '@/lib/valuation';
 import { macroCommoditiesForTicker } from '@/lib/macroData';
@@ -146,6 +147,7 @@ export default async function StockPage({
       rsRank={rsRank}
       insights={insights}
       hasRsLine={hasRsLineFile(t)}
+      hasTimeline={hasTimelineFile(t)}
       peerGroup={peerGroup}
       valuation={valuationSnapshot(t)}
       macroFactors={toMacroFactors(macroCommoditiesForTicker(t), t)}
