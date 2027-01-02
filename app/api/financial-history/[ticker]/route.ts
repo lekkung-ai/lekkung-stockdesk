@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import https from 'https';
+import { parseProfile, type CompanyProfile } from '@/lib/companyProfile';
 import { STATEMENT_TYPES, buildStatements } from '@/lib/statements';
 
 const YF_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -54,6 +55,19 @@ async function getYahooCrumb(symbol: string): Promise<{ cookie: string; crumb: s
     if (!crumb || crumb.startsWith('{')) return null;
 
     return { cookie, crumb };
+  } catch {
+    return null;
+  }
+}
+
+// ข้อมูลบริษัท: ใช้ crumb เดียวกับงบ · ดึงไม่ได้ → null (งบยังขึ้นตามปกติ)
+async function fetchProfile(symbol: string, auth: { cookie: string; crumb: string }): Promise<CompanyProfile | null> {
+  try {
+    const res = await fetch(`https://query2.finance.yahoo.com/v10/finance/quoteSummary/${encodeURIComponent(symbol)}?modules=assetProfile&crumb=${encodeURIComponent(auth.crumb)}`, {
+      headers: { 'User-Agent': YF_UA, Accept: 'application/json', Cookie: auth.cookie },
+      signal: AbortSignal.timeout(6000),
+    });
+    return res.ok ? parseProfile(await res.json()) : null;
   } catch {
     return null;
   }
@@ -115,6 +129,7 @@ export async function GET(
     url.searchParams.set('period2', String(Math.floor(Date.now() / 1000) + 86400));
     url.searchParams.set('crumb', auth.crumb);
 
+    const profileP = fetchProfile(symbol, auth);
     const res = await fetch(url.toString(), {
       headers: { 'User-Agent': YF_UA, Accept: 'application/json', Cookie: auth.cookie },
     });
@@ -167,7 +182,7 @@ export async function GET(
     });
 
     return Response.json(
-      { years: yearly, statements: buildStatements(results) },
+      { years: yearly, statements: buildStatements(results), profile: await profileP },
       { headers: { 'Cache-Control': 'public, max-age=3600, stale-while-revalidate=600' } }
     );
   } catch {

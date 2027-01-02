@@ -44,7 +44,7 @@ export default function NewsCard({
   return (
     <div className={`hover:bg-white/[0.025] transition-colors ${className}`}>
       <a
-        href={item.link}
+        href={item.link.startsWith('/') && item.source === 'TODAY Biz' ? `https://workpointtoday.com${item.link}` : item.link}
         target="_blank"
         rel="noopener noreferrer"
         className="block text-body text-ink leading-snug line-clamp-2 hover:text-[#5B9BD5] transition-colors"

@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import TableSkeleton from '@/components/TableSkeleton';
 import ResearchTab from '@/components/ResearchTab';
 import NewsCard from '@/components/NewsCard';
+import NewsSearch from '@/components/NewsSearch';
 import { newsSourceCls } from '@/lib/newsSourceStyle';
 
 interface NewsItem {
@@ -57,17 +58,18 @@ function NewsPageContent() {
   const rawTab = searchParams.get('tab');
   const initialResearchTicker = searchParams.get('ticker') ?? '';
 
-  const [activeTab, setActiveTab] = useState<'set' | 'news' | 'research'>(() =>
-    rawTab === 'set' ? 'set' : rawTab === 'research' ? 'research' : 'news'
+  const [activeTab, setActiveTab] = useState<'set' | 'news' | 'research' | 'search'>(() =>
+    rawTab === 'search' ? 'search' : rawTab === 'set' ? 'set' : rawTab === 'research' ? 'research' : 'news'
   );
 
   useEffect(() => {
     if (rawTab === 'set') setActiveTab('set');
     else if (rawTab === 'research') setActiveTab('research');
     else if (rawTab === 'news') setActiveTab('news');
+    else if (rawTab === 'search') setActiveTab('search');
   }, [rawTab]);
 
-  function switchTab(next: 'set' | 'news' | 'research') {
+  function switchTab(next: 'set' | 'news' | 'research' | 'search') {
     setActiveTab(next);
     setSelectedSources([]);
     setTickerFilter('');
@@ -76,6 +78,7 @@ function NewsPageContent() {
     const params = new URLSearchParams(searchParams.toString());
     params.set('tab', next);
     if (next !== 'research') params.delete('ticker');
+    if (next !== 'search') params.delete('q');
     router.push(`/news?${params.toString()}`);
   }
 
@@ -170,7 +173,7 @@ function NewsPageContent() {
 
   // Auto-adjust selectedDate when switching activeTab if selectedDate has no items for the tab
   useEffect(() => {
-    if (!allNews || allNews.length === 0 || activeTab === 'research') return;
+    if (!allNews || allNews.length === 0 || activeTab === 'research' || activeTab === 'search') return;
 
     const isSetTab = activeTab === 'set';
     const relevant = allNews.filter(n => {
@@ -310,7 +313,9 @@ function NewsPageContent() {
       <div>
         <h1 className="text-[18px] font-bold text-white">ข่าว & บทวิเคราะห์</h1>
         <p className="text-[12px] text-white/35 mt-0.5">
-          {activeTab === 'set'
+          {activeTab === 'search'
+            ? 'ค้นหัวข้อข่าวและประกาศ SET ที่เก็บไว้ย้อนหลัง'
+            : activeTab === 'set'
             ? 'ข่าวและประกาศแจ้งตลาดอย่างเป็นทางการจาก set.or.th'
             : activeTab === 'news'
             ? 'รวมข่าวหุ้นและการเงินจากหลายสำนักข่าว · กรองตามแหล่ง หุ้น และวันที่'
@@ -350,9 +355,21 @@ function NewsPageContent() {
         >
           📊 บทวิเคราะห์ (โบรกเกอร์)
         </button>
+        <button
+          onClick={() => switchTab('search')}
+          className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-[13px] font-semibold transition-colors ${
+            activeTab === 'search'
+              ? 'bg-[#8b9cff]/20 text-[#b4bfff] border border-[#8b9cff]/40 font-bold'
+              : 'bg-white/[0.03] text-white/40 hover:text-white/70'
+          }`}
+        >
+          🔎 ค้นข่าวย้อนหลัง
+        </button>
       </div>
 
-      {activeTab === 'research' ? (
+      {activeTab === 'search' ? (
+        <NewsSearch key={searchParams.get('q') ?? ''} initialQuery={searchParams.get('q') ?? ''} />
+      ) : activeTab === 'research' ? (
         <ResearchTab initialTicker={initialResearchTicker} />
       ) : (
         <>

@@ -35,6 +35,7 @@ import { buildStockInputs } from './stock-strategy-inputs.mjs';
 import { splitRsLine } from './rs-line-split.mjs';
 import { setupAdtv } from './setup-adtv.mjs';
 import { buildTimelines } from './stock-timeline.mjs';
+import { buildNewsIndex } from './news-index.mjs';
 
 const ROOT = process.cwd();
 const DATA_HISTORY = path.join(ROOT, 'data', 'history');
@@ -255,6 +256,19 @@ write('stock_strategy_inputs.json', {
   for (const [t, body] of files) fs.writeFileSync(path.join(dir, `${t}.json`), JSON.stringify(body));
   sizes.push(`timeline ${files.size} files`);
   write('timeline_tickers.json', { tickers: [...files.keys()].sort() });
+}
+
+// ── คลังหัวข้อข่าวสำหรับค้นย้อนหลัง (public/generated/news-index/<YYYY-MM>.json) ──
+{
+  const dir = path.join(ROOT, 'public', 'generated', 'news-index');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const months = buildNewsIndex(publicDirs.map(d => [d, readJson(path.join(PUBLIC_HISTORY, d, 'news.json'))]));
+  for (const [m, body] of months) fs.writeFileSync(path.join(dir, `${m}.json`), JSON.stringify(body));
+  // ก่อน เม.ย. 2026 เก็บไว้เดือนละไม่กี่ข่าว → ไม่แสดงเป็นเดือนที่ค้นได้
+  const list = [...months].filter(([m]) => m >= '2026-04').map(([m]) => m).sort().reverse();
+  fs.writeFileSync(path.join(dir, 'months.json'), JSON.stringify({ months: list }));
+  sizes.push(`news-index ${months.size} months`);
 }
 
 console.log(`history summary → data/generated (${dataDirs.length} data dates, ${publicDirs.length} public dates): ${sizes.join(' · ')}`);

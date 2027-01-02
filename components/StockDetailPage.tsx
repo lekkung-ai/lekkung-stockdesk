@@ -23,6 +23,8 @@ import { BUCKET_LABEL, BUCKET_BADGE_STYLE } from '@/lib/earningsBucket';
 import type { CalendarRow } from '@/app/api/corporate-action/route';
 import type { YearlyFinancials } from '@/app/api/financial-history/[ticker]/route';
 import type { Statements } from '@/lib/statements';
+import type { CompanyProfile } from '@/lib/companyProfile';
+import CompanyProfileCard from '@/components/CompanyProfileCard';
 import StockFinancials from '@/components/StockFinancials';
 import StockTechnicals from '@/components/StockTechnicals';
 import type { F45Data } from '@/app/api/f45/[ticker]/route';
@@ -494,6 +496,7 @@ export default function StockDetailPage({
   const [upcomingCA, setUpcomingCA] = useState<CalendarRow[]>([]);
   const [financials, setFinancials] = useState<YearlyFinancials[] | null>(null);
   const [statements, setStatements] = useState<Statements | null>(null);
+  const [profile, setProfile] = useState<CompanyProfile | null>(null);
   const [f45, setF45] = useState<F45Data | null>(null);
   const [f45Failed, setF45Failed] = useState(false);
   const [shareholders, setShareholders] = useState<ShareholderData | null>(null);
@@ -569,8 +572,8 @@ export default function StockDetailPage({
     // ?soft=1: "ไม่มีข้อมูล" เป็นคำตอบปกติ (กองทุน / หุ้นเปลี่ยนชื่อ) ไม่ใช่ 404 ที่ browser ฟ้อง console — เหมือน endpoint อื่นของหน้านี้
     fetch(`/api/financial-history/${encodeURIComponent(ticker)}?soft=1`)
       .then(r => r.ok ? r.json() : null)
-      .then(data => { setFinancials(Array.isArray(data?.years) ? data.years : null); setStatements(data?.statements ?? null); })
-      .catch(() => { setFinancials(null); setStatements(null); });
+      .then(data => { setFinancials(Array.isArray(data?.years) ? data.years : null); setStatements(data?.statements ?? null); setProfile(data?.profile ?? null); })
+      .catch(() => { setFinancials(null); setStatements(null); setProfile(null); });
   }, [ticker]);
 
   useEffect(() => {
@@ -1127,6 +1130,9 @@ export default function StockDetailPage({
         </section>
       </div>
 
+      {/* ── ข้อมูลบริษัท ── */}
+      {profile && <CompanyProfileCard key={`co-${ticker}`} ticker={ticker} data={profile} sector={sectorInfo?.sector ?? null} subsector={sectorInfo?.subsector ?? null} />}
+
       {/* ── งบการเงินเต็ม ── */}
       {statements && <StockFinancials key={`fin-${ticker}`} data={statements} />}
 
@@ -1161,6 +1167,9 @@ export default function StockDetailPage({
             </div>
 
             <div className="pt-3" role="tabpanel" data-testid={`tab-panel-${activeTab}`}>
+              {(activeTab === 'set' || activeTab === 'news') && (
+                <Link href={`/news?tab=search&q=${encodeURIComponent(ticker)}`} prefetch={false} className="mb-1 inline-flex min-h-11 items-center text-[15px] font-semibold text-[#8b9cff] hover:text-[#b4bfff]">ค้นข่าวย้อนหลังของ {ticker} →</Link>
+              )}
               {/* ข่าวแจ้งตลาด (set.or.th) */}
               {activeTab === 'set' && (
                 news === null ? (
