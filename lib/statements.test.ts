@@ -24,6 +24,11 @@ describe('statements', () => {
     expect(yoy(s.quarterly, 'revenue', 1)).toBeNull();
     expect(yoy(s.quarterly, 'net', 0)).toBeNull();
   });
+  it('หนี้สินรวม/ทุน ใช้ทุนรวมผู้ถือหุ้นส่วนน้อย (CPALL ก.ย. 69 = 1.90 ไม่ใช่ 4.39)', () => {
+    const at = (v: number): [string, number][] => [['2026-09-30', v]];
+    const b = buildStatements([row('quarterlyOperatingRevenue', at(252925)), row('quarterlyTotalAssets', at(988066)), row('quarterlyTotalLiabilitiesNetMinorityInterest', at(647852)), row('quarterlyStockholdersEquity', at(147554))]);
+    expect(b.quarterly.rows.de![0]).toBeCloseTo(1.904, 3);
+  });
   it('ป้ายงวด', () => {
     expect([periodLabel('2026-09-30', 'quarterly'), periodLabel('2025-12-31', 'annual'), periodLabel('2025-09-30', 'annual')]).toEqual(['ก.ย. 69', '2568', 'ก.ย. 2568']);
   });

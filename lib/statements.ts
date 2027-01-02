@@ -90,7 +90,8 @@ export function buildStatements(results: Results): Statements {
     ratio('grossMargin', rows.gross, rows.revenue);
     ratio('netMargin', rows.net, rows.revenue);
     if (kind === 'annual') { ratio('roe', rows.net, rows.equity); ratio('roa', rows.net, rows.assets); } // ไตรมาสเดียวเทียบทั้งปีไม่ได้
-    ratio('de', rows.liabilities, rows.equity, 1);
+    // ทุน = สินทรัพย์ − หนี้สิน (รวมผู้ถือหุ้นส่วนน้อย) เพราะหนี้สินรวมเป็นของทั้งกลุ่มบริษัท
+    ratio('de', rows.liabilities, periods.map((_, i) => { const a = rows.assets?.[i], l = rows.liabilities?.[i]; return a != null && l != null ? a - l : null; }), 1);
     return { periods, rows };
   };
   return { currency, annual: build('annual'), quarterly: build('quarterly') };

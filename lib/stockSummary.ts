@@ -47,9 +47,20 @@ export function techSummary(input: TechSummaryInput): SummaryLine | null {
 export const VALUE_BAND_PCT = 10;
 export const PROFIT_BAND_PCT = 10;
 
+/** upside ((มูลค่า − ราคา) ÷ ราคา) → ราคาสูง/ต่ำกว่ามูลค่ากี่ % ((ราคา − มูลค่า) ÷ มูลค่า) · ต่ำกว่าได้ไม่เกิน 100% */
+export const priceGapPct = (upsidePct: number) => (100 / (100 + upsidePct) - 1) * 100;
+/** สูงกว่าเกิน 100% เขียนเป็น "เท่า" อ่านง่ายกว่า */
+export function priceGapText(upsidePct: number, base: string): string {
+  const g = priceGapPct(upsidePct);
+  if (g > 100) return `ราคาเป็น ${(1 + g / 100).toFixed(1)} เท่าของ${base}`;
+  return `ราคา${g > 0 ? 'สูง' : 'ต่ำ'}กว่า${base} ~${Math.round(Math.abs(g))}%`;
+}
+
 export interface FundSummaryInput {
   /** (มูลค่าประเมิน − ราคา) ÷ ราคา × 100 — ค่าเดียวกับ % ในส่วนราคาเหมาะสม · null = ประเมินไม่ได้ */
   fairUpsidePct: number | null;
+  /** แต่ละวิธีให้ผลต่างกันมาก → ยังบอกตัวเลข แต่ไม่ให้สีเขียว */
+  fairDiverged?: boolean;
   /** กำไรสุทธิไตรมาสล่าสุด YoY % (F45) · null = ไม่มี */
   profitYoYPct: number | null;
   /** P/E ตอนนี้แพงกว่ากี่ % ของช่วงราว 4 ปีของหุ้นเอง (0–100) · null / ไม่ส่ง = ไม่มีข้อมูล */
@@ -57,25 +68,24 @@ export interface FundSummaryInput {
 }
 
 /**
- * ราคาเทียบมูลค่าประเมิน: ราคาสูงกว่า > 10% "ราคาสูงกว่ามูลค่าประเมิน ~X%" · ต่ำกว่า > 10% "ราคาต่ำกว่ามูลค่าประเมิน ~X%"
+ * ราคาเทียบมูลค่าประเมิน (% ของมูลค่าประเมิน): ราคาสูงกว่า > 10% "ราคาสูงกว่ามูลค่าประเมิน ~X%" · ต่ำกว่า > 10% "ราคาต่ำกว่ามูลค่าประเมิน ~X%"
  * อื่น ๆ "ราคาใกล้มูลค่าประเมิน" · ต่อด้วยกำไร YoY: ≥ +10% "กำไรโต" · ≤ −10% "กำไรลด" · อื่น ๆ "กำไรทรงตัว"
  * สี: นับท่อนดี (+1) / แย่ (−1) รวมกัน > 0 ดี · < 0 แย่ · 0 กลาง
  */
 export function fundSummary(input: FundSummaryInput): SummaryLine | null {
   const parts: string[] = [];
-  let score = 0;
+  let score = 0, fairSide = 0;
   const u = input.fairUpsidePct;
   if (u != null && Number.isFinite(u)) {
-    const x = Math.round(Math.abs(u));
-    if (u < -VALUE_BAND_PCT) { parts.push(`ราคาสูงกว่ามูลค่าประเมิน ~${x}%`); score -= 1; }
-    else if (u > VALUE_BAND_PCT) { parts.push(`ราคาต่ำกว่ามูลค่าประเมิน ~${x}%`); score += 1; }
+    const g = priceGapPct(u);
+    if (Math.abs(g) > VALUE_BAND_PCT) { parts.push(priceGapText(u, 'มูลค่าประเมิน')); fairSide = g > 0 ? -1 : 1; score += fairSide; }
     else parts.push('ราคาใกล้มูลค่าประเมิน');
   }
   const p = input.pastBelowPct;
   if (p != null && (p < 35 || p > 65)) {
     const text = p < 35 ? 'ถูกเมื่อเทียบอดีตของตัวเอง' : 'แพงเมื่อเทียบอดีตของตัวเอง', side = p < 35 ? 1 : -1;
     // สวนทางกับมูลค่าประเมิน → เชื่อมด้วย "แต่" ให้อ่านเป็นเรื่องเดียวกัน
-    if (parts.length && score === -side) parts[0] += ` แต่${text}`; else parts.push(text);
+    if (parts.length && fairSide === -side) parts[0] += ` แต่${text}`; else parts.push(text);
     score += side;
   }
   const y = input.profitYoYPct;
@@ -85,7 +95,7 @@ export function fundSummary(input: FundSummaryInput): SummaryLine | null {
     else parts.push('กำไรทรงตัว');
   }
   if (parts.length === 0) return null;
-  return { text: parts.join(' · '), tone: score > 0 ? 'good' : score < 0 ? 'bad' : 'neutral' };
+  return { text: parts.join(' · '), tone: score > 0 ? (fairSide > 0 && input.fairDiverged ? 'neutral' : 'good') : score < 0 ? 'bad' : 'neutral' };
 }
 
 /**

@@ -30,19 +30,19 @@ describe('techSummary', () => {
 describe('fundSummary', () => {
   it('price above fair value > 10% and flat profit', () => {
     expect(fundSummary({ fairUpsidePct: -18.0, profitYoYPct: -2.2 }))
-      .toEqual({ text: 'ราคาสูงกว่ามูลค่าประเมิน ~18% · กำไรทรงตัว', tone: 'bad' });
+      .toEqual({ text: 'ราคาสูงกว่ามูลค่าประเมิน ~22% · กำไรทรงตัว', tone: 'bad' });
   });
   it('price below fair value and growing profit → good', () => {
     expect(fundSummary({ fairUpsidePct: 25.4, profitYoYPct: 12 }))
-      .toEqual({ text: 'ราคาต่ำกว่ามูลค่าประเมิน ~25% · กำไรโต', tone: 'good' });
+      .toEqual({ text: 'ราคาต่ำกว่ามูลค่าประเมิน ~20% · กำไรโต', tone: 'good' });
   });
   it('mixed signals → neutral', () => {
     expect(fundSummary({ fairUpsidePct: 30, profitYoYPct: -10 }))
-      .toEqual({ text: 'ราคาต่ำกว่ามูลค่าประเมิน ~30% · กำไรลด', tone: 'neutral' });
+      .toEqual({ text: 'ราคาต่ำกว่ามูลค่าประเมิน ~23% · กำไรลด', tone: 'neutral' });
   });
   it('within ±10% → near fair value; boundaries', () => {
     expect(fundSummary({ fairUpsidePct: 10, profitYoYPct: 10 })?.text).toBe('ราคาใกล้มูลค่าประเมิน · กำไรโต');
-    expect(fundSummary({ fairUpsidePct: -10, profitYoYPct: -9.9 })?.text).toBe('ราคาใกล้มูลค่าประเมิน · กำไรทรงตัว');
+    expect(fundSummary({ fairUpsidePct: -9, profitYoYPct: -9.9 })?.text).toBe('ราคาใกล้มูลค่าประเมิน · กำไรทรงตัว');
   });
   it('drops missing parts', () => {
     expect(fundSummary({ fairUpsidePct: null, profitYoYPct: -15 })).toEqual({ text: 'กำไรลด', tone: 'bad' });
@@ -65,7 +65,19 @@ describe('rsRankInGroup', () => {
 });
 
 describe('fundSummary + อดีตของตัวเอง', () => {
-  it('สวนทาง → แต่ · สีกลาง', () => expect(fundSummary({ fairUpsidePct: -26, profitYoYPct: null, pastBelowPct: 19 })).toEqual({ text: 'ราคาสูงกว่ามูลค่าประเมิน ~26% แต่ถูกเมื่อเทียบอดีตของตัวเอง', tone: 'neutral' }));
-  it('ทางเดียวกัน', () => expect(fundSummary({ fairUpsidePct: -26, profitYoYPct: null, pastBelowPct: 90 })).toEqual({ text: 'ราคาสูงกว่ามูลค่าประเมิน ~26% · แพงเมื่อเทียบอดีตของตัวเอง', tone: 'bad' }));
+  it('สวนทาง → แต่ · สีกลาง', () => expect(fundSummary({ fairUpsidePct: -26, profitYoYPct: null, pastBelowPct: 19 })).toEqual({ text: 'ราคาสูงกว่ามูลค่าประเมิน ~35% แต่ถูกเมื่อเทียบอดีตของตัวเอง', tone: 'neutral' }));
+  it('ทางเดียวกัน', () => expect(fundSummary({ fairUpsidePct: -26, profitYoYPct: null, pastBelowPct: 90 })).toEqual({ text: 'ราคาสูงกว่ามูลค่าประเมิน ~35% · แพงเมื่อเทียบอดีตของตัวเอง', tone: 'bad' }));
   it('กลาง ๆ = ไม่พูดถึง', () => expect(fundSummary({ fairUpsidePct: 0, profitYoYPct: null, pastBelowPct: 50 })?.text).toBe('ราคาใกล้มูลค่าประเมิน'));
+});
+
+describe('ราคาเทียบมูลค่าประเมิน — คิดจากมูลค่าประเมินเป็นฐาน', () => {
+  const up = (fair: number, price: number) => ((fair - price) / price) * 100;
+  const text = (fair: number, price: number) => fundSummary({ fairUpsidePct: up(fair, price), profitYoYPct: null })?.text;
+  it('CPALL 51 บาท มูลค่า 37.71 → สูงกว่า 35%', () => expect(text(37.71, 51)).toBe('ราคาสูงกว่ามูลค่าประเมิน ~35%'));
+  it('NOBLE 1.29 บาท มูลค่า 9.74 → ต่ำกว่า 87% (ไม่ใช่ 655%)', () => expect(text(9.74, 1.29)).toBe('ราคาต่ำกว่ามูลค่าประเมิน ~87%'));
+  it('แพงเกินเท่าตัว → บอกเป็นเท่า', () => expect(text(15.41, 195.06)).toBe('ราคาเป็น 12.7 เท่าของมูลค่าประเมิน'));
+  it('แต่ละวิธีต่างกันมาก → ไม่ให้สีเขียว แต่ยังเตือนแดงได้', () => {
+    expect(fundSummary({ fairUpsidePct: 655, fairDiverged: true, profitYoYPct: null })?.tone).toBe('neutral');
+    expect(fundSummary({ fairUpsidePct: -26, fairDiverged: true, profitYoYPct: null })?.tone).toBe('bad');
+  });
 });

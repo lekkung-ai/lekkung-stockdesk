@@ -66,9 +66,9 @@ export default function StockValuationHistory({ ticker, data, hasBasis, children
             <span className="text-[26px] font-bold leading-tight text-[#eceef3]" data-testid="past-now">{b.s.now.toFixed(d)} เท่า</span>
             <span className={`text-[15px] ${MUTED}`}>ค่ากลาง {b.s.median.toFixed(d)} · ต่ำสุด {b.s.min.toFixed(d)} · สูงสุด {b.s.max.toFixed(d)}</span>
           </div>
-          <p className="mb-3 text-[16px] text-[#eceef3]">{b.s.below < 50 ? `ตอนนี้ถูกกว่า ${Math.round(100 - b.s.below)}% ของช่วงที่ผ่านมา` : `ตอนนี้แพงกว่า ${Math.round(b.s.below)}% ของช่วงที่ผ่านมา`}</p>
+          <p className="mb-3 text-[16px] text-[#eceef3]">{b.s.below >= 35 && b.s.below <= 65 ? 'ตอนนี้ใกล้ค่ากลางของช่วงที่ผ่านมา' : b.s.below < 50 ? `ตอนนี้ถูกกว่า ${Math.round(100 - b.s.below)}% ของช่วงที่ผ่านมา` : `ตอนนี้แพงกว่า ${Math.round(b.s.below)}% ของช่วงที่ผ่านมา`}</p>
           <Line points={b.points} median={b.s.median} label={`${b.name} ย้อนหลังของ ${ticker}`} />
-          {b.name === 'P/BV' && !data?.pe && <p className={`mt-2 text-[14px] ${MUTED}`}>ไม่มี P/E เพราะกำไร 12 เดือนล่าสุดติดลบหรือข้อมูลไม่ครบ</p>}
+          {b.name === 'P/BV' && !data?.pe && <p className={`mt-2 text-[14px] ${MUTED}`}>ไม่มีกราฟ P/E เพราะช่วงที่มีกำไรยังสั้นเกินไป หรืองบใน Yahoo ไม่ครบ</p>}
         </>
       ) : (
         <p className={`py-4 text-[15px] ${data?.stale ? 'text-[#EF9F27]' : MUTED}`} data-testid={data?.stale ? 'past-stale' : undefined}>

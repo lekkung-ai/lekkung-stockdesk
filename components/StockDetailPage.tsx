@@ -510,7 +510,7 @@ export default function StockDetailPage({
 
   useEffect(() => {
     // ?soft=1: "ไม่มีข้อมูล" เป็นคำตอบปกติ (กองทุน / หุ้นเปลี่ยนชื่อ) ไม่ใช่ 404 ที่ browser ฟ้อง console — เหมือน endpoint อื่นของหน้านี้
-    fetch(`/api/financial-history/${encodeURIComponent(ticker)}?soft=1&v=4`)
+    fetch(`/api/financial-history/${encodeURIComponent(ticker)}?soft=1&v=5`)
       .then(r => r.ok ? r.json() : null)
       .then(data => { setStatements(data?.statements?.annual && data.statements.quarterly ? data.statements : null); setProfile(data?.profile ?? null); setBasis(Array.isArray(data?.basis) ? data.basis : null); })
       .catch(() => { setStatements(null); setProfile(null); setBasis(null); });
@@ -570,7 +570,7 @@ export default function StockDetailPage({
   // อัตราปันผล: ไม่มีจากแหล่งหลัก → ปันผล/หุ้น ÷ ราคา
   const dps = fv.ddmInputs?.dps ?? null;
   const divYield = fundamental?.divYield ?? (dps != null && dps > 0 && livePrice ? (dps / livePrice) * 100 : null);
-  const fundLine = fundSummary({ fairUpsidePct: fv.loading ? null : fv.medianUpside, profitYoYPct: profitQ?.yoy ?? null, pastBelowPct: past?.pe?.s.below ?? null });
+  const fundLine = fundSummary({ fairUpsidePct: fv.loading ? null : fv.medianUpside, fairDiverged: fv.diverged, profitYoYPct: profitQ?.yoy ?? null, pastBelowPct: past?.pe?.s.below ?? null });
   const grp = fv.group;
   const groupLabel = grp ? (grp.level === 'sector' ? `sector ${grp.sector}` : grp.sector) : null;
 

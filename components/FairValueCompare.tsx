@@ -20,7 +20,7 @@ import Link from 'next/link';
 import type { SectorSpread, StockValuation, ValuationGroupMedians, ValuationSnapshot } from '@/lib/valuation';
 import StockFold from '@/components/StockFold';
 import { MIN_SUBSECTOR_COMPLETE_PEERS } from '@/lib/valuationRange';
-import { VALUE_BAND_PCT } from '@/lib/stockSummary';
+import { VALUE_BAND_PCT, priceGapPct, priceGapText } from '@/lib/stockSummary';
 
 const DIVERGENCE_SPREAD_PCT = 30; // ช่วง upside ระหว่างวิธีสูงสุด-ต่ำสุด เกินเท่านี้ = ไม่น่าเชื่อถือพอจะสรุปเลขเดียว
 
@@ -501,17 +501,14 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
 
   // ป้าย: ราคาเทียบค่ากลาง — upside < 0 = ราคาแพงกว่าค่ากลาง
   // สีตามเกณฑ์เดียวกับประโยคสรุปด้านบน (±10%) · ข้อความบอกทิศทางเสมอเมื่อห่างเกิน 0.5%
-  const tone = medianUpside < -VALUE_BAND_PCT ? 'bad' : medianUpside > VALUE_BAND_PCT ? 'good' : 'neutral';
+  const gap = priceGapPct(medianUpside);
+  const tone = gap > VALUE_BAND_PCT ? 'bad' : gap < -VALUE_BAND_PCT ? 'good' : 'neutral';
   const chipCls = tone === 'bad'
     ? 'bg-[#E24B4A]/12 text-[#E24B4A] border-[#E24B4A]/30'
     : tone === 'good'
       ? 'bg-[#1D9E75]/12 text-[#1D9E75] border-[#1D9E75]/30'
       : `bg-white/[0.05] ${INK2} border-white/10`;
-  const chipText = medianUpside <= -0.5
-    ? `แพงกว่าค่ากลาง ${Math.abs(medianUpside).toFixed(0)}%`
-    : medianUpside >= 0.5
-      ? `ถูกกว่าค่ากลาง ${medianUpside.toFixed(0)}%`
-      : 'ราคาเท่าค่ากลาง';
+  const chipText = Math.abs(gap) >= 0.5 ? priceGapText(medianUpside, 'ค่ากลาง') : 'ราคาเท่าค่ากลาง';
 
   return (
     <div data-testid="fair-value" data-median={medianFair.toFixed(2)} data-upside={medianUpside.toFixed(1)}>
