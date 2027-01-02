@@ -8,7 +8,7 @@ import {
   Layers, Newspaper, Activity, Fuel,
   X, FileText, Package, CalendarDays, Calculator, BookOpen, Award, FileBarChart, Settings, RotateCw,
   Scale, Coins, CircleDollarSign, ListOrdered, CandlestickChart,
-  ClipboardList, Trophy, Crosshair, ChevronDown,
+  ClipboardList, FlaskConical, Trophy, Crosshair, ChevronDown,
 } from 'lucide-react';
 import type { NavCounts } from '@/lib/navCounts';
 import { readStore, writeStore } from '@/lib/safeStorage';
@@ -75,6 +75,7 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'เครื่องคำนวณ Warrant', href: '/calculator', icon: Calculator },
       { label: 'Knowledge Base', href: '/knowledge', icon: BookOpen },
       { label: 'Report Card', href: '/report-card', icon: Award },
+      { label: 'Backtest', href: '/backtest', icon: FlaskConical },
       { label: 'Survivor', href: '/survivor.html', icon: CandlestickChart, external: true },
     ],
   },
