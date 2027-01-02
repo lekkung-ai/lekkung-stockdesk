@@ -2,7 +2,7 @@
 // หน้าหุ้น: P/E และ P/BV เทียบกับอดีตของตัวเอง + ปันผลต่อหุ้นรายปี (lib/valuationHistory.ts)
 // useValuationHistory() โหลด/คำนวณครั้งเดียว → การ์ดสรุป การ์ดมูลค่า และส่วนงบใช้ค่าเดียวกัน
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { basisStale, dividendYears, ratioSeries, stats, type Basis, type Dividend, type ValPoint, type ValStats } from '@/lib/valuationHistory';
+import { basisStale, dividend12m, dividendYears, ratioSeries, stats, type Basis, type Dividend, type ValPoint, type ValStats } from '@/lib/valuationHistory';
 
 const MUTED = 'text-[#a3aabb]';
 const W = 1000, H = 200;
@@ -25,7 +25,7 @@ function Line({ points, median, label }: { points: ValPoint[]; median: number; l
 }
 
 type Key = 'eps' | 'bvps';
-export interface ValuationHistory { pe: { points: ValPoint[]; s: ValStats } | null; pb: { points: ValPoint[]; s: ValStats } | null; years: ReturnType<typeof dividendYears>; stale: boolean; lastFrom: string | null }
+export interface ValuationHistory { pe: { points: ValPoint[]; s: ValStats } | null; pb: { points: ValPoint[]; s: ValStats } | null; years: ReturnType<typeof dividendYears>; div12: ReturnType<typeof dividend12m>; stale: boolean; lastFrom: string | null }
 
 export function useValuationHistory(ticker: string, basis: Basis[] | null): ValuationHistory | null {
   const [got, setGot] = useState<{ bars: { time: string; close: number }[]; dividends: Dividend[]; at: number } | null>(null);
@@ -39,7 +39,7 @@ export function useValuationHistory(ticker: string, basis: Basis[] | null): Valu
     if (!got) return null;
     const last = got.bars[got.bars.length - 1]?.time, b = basis ?? [], stale = basisStale(b, got.at);
     const one = (key: Key) => { const points = ratioSeries(got.bars, b, key), s = stale ? null : stats(points, last); return s ? { points, s } : null; };
-    return { pe: one('eps'), pb: one('bvps'), years: dividendYears(got.dividends).slice(0, 6), stale, lastFrom: b[b.length - 1]?.from ?? null };
+    return { pe: one('eps'), pb: one('bvps'), years: dividendYears(got.dividends).slice(0, 6), div12: dividend12m(got.dividends, got.at), stale, lastFrom: b[b.length - 1]?.from ?? null };
   }, [got, basis]);
 }
 

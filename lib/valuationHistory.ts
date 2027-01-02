@@ -77,6 +77,13 @@ export function dividendYears(d: Dividend[]): { year: number; total: number; tim
   return [...m].map(([year, e]) => ({ year, ...e })).sort((a, b) => b.year - a.year);
 }
 
+/** ปันผลต่อหุ้นที่ขึ้น XD ใน 12 เดือนก่อน now · XD รอบเดียวกันของปีก่อนที่ยังค้างในช่วง (ห่างจากครั้งล่าสุดเกิน 335 วัน) ไม่นับซ้ำ */
+export function dividend12m(d: Dividend[], now: number): { total: number; times: number } {
+  const t = d.map(x => ({ at: Date.parse(x.date), amount: x.amount })).filter(x => x.at <= now && now - x.at < 365 * DAY);
+  const last = Math.max(...t.map(x => x.at)), use = t.filter(x => last - x.at <= 335 * DAY);
+  return { total: use.reduce((a, x) => a + x.amount, 0), times: use.length };
+}
+
 /** งบใหม่ควรมาห่างกันไม่เกินราว 110 วัน (Q3 → งบปี) · เกินนี้ = Yahoo ยังไม่อัปเดต P/E ที่คิดได้เชื่อไม่ได้ */
 export const STALE_DAYS = 115;
 export const basisStale = (basis: Basis[], now: number) => basis.length > 0 && now - Date.parse(basis[basis.length - 1].from) > STALE_DAYS * DAY;

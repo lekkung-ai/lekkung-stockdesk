@@ -567,9 +567,12 @@ export default function StockDetailPage({
   const profitQ = f45Found?.netProfit != null
     ? { label: f45Found.quarter ? `กำไร ${f45Found.quarter}` : 'กำไรไตรมาสล่าสุด', value: f45Found.netProfit, yoy: f45Found.netProfitYoY ?? null }
     : qp && statements?.currency === 'THB' ? { label: `กำไรไตรมาส ${qp.label}`, value: qp.value, yoy: qp.yoy } : null;
-  // อัตราปันผล: ไม่มีจากแหล่งหลัก → ปันผล/หุ้น ÷ ราคา
-  const dps = fv.ddmInputs?.dps ?? null;
-  const divYield = fundamental?.divYield ?? (dps != null && dps > 0 && livePrice ? (dps / livePrice) * 100 : null);
+  // ปันผล: รวมที่ขึ้น XD ใน 12 เดือนล่าสุด ÷ ราคา (ชุดเดียวกับตารางปันผลในส่วนงบ) · Yahoo ไม่มีประวัติปันผล → ปันผลของปีงบล่าสุด
+  const fyDps = fv.ddmInputs?.dps ?? null;
+  const has12 = !!past?.years.length;
+  const dps = has12 ? past!.div12.total : fyDps;
+  const divYield = dps != null && dps > 0 && livePrice ? (dps / livePrice) * 100 : has12 ? null : fundamental?.divYield ?? null;
+  const divSub = has12 && dps === 0 ? 'ไม่มี XD ใน 12 เดือน' : dps != null && dps > 0 ? `${Number(dps.toFixed(4))} บาท · ${has12 ? 'XD ใน 12 เดือน' : 'ปีงบล่าสุด'}` : undefined;
   const fundLine = fundSummary({ fairUpsidePct: fv.loading ? null : fv.medianUpside, fairDiverged: fv.diverged, profitYoYPct: profitQ?.yoy ?? null, pastBelowPct: past?.pe?.s.below ?? null });
   const grp = fv.group;
   const groupLabel = grp ? (grp.level === 'sector' ? `sector ${grp.sector}` : grp.sector) : null;
@@ -825,7 +828,7 @@ export default function StockDetailPage({
             <Tile
               label="ปันผล"
               value={divYield != null ? `${divYield.toFixed(1)}%` : '—'}
-              sub={dps != null && dps > 0 ? `${Number(dps.toFixed(4))} บาท/หุ้น` : undefined}
+              sub={divSub}
               testId="sum-div"
             />
           </div>
