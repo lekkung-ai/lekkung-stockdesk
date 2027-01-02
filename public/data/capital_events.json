@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T17:02:01+07:00",
+ "generated_at": "2027-01-02T21:01:48+07:00",
  "as_of": "2027-01-02",
  "schema_version": 1,
  "sources": {
@@ -9,18 +9,18 @@
    "pending": 0
   },
   "settrade_calendar": {
-   "ok": true
+   "ok": false
   },
-  "requests": 5
+  "requests": 2
  },
  "counts": {
   "board": 5,
   "listing": 11,
-  "ro_result": 2,
-  "XR": 3,
-  "XW": 1
+  "ro_result": 2
  },
- "warnings": [],
+ "warnings": [
+  "settrade x-calendar failed: HTTP Error 502: Bad Gateway - XR/XW empty this run"
+ ],
  "events": [
   {
    "id": "BOARD:SOLAR:108408101",
@@ -468,34 +468,6 @@
    }
   },
   {
-   "id": "XR:NOBLE:2026-12-29",
-   "kind": "XR",
-   "ticker": "NOBLE",
-   "date": "2026-12-29",
-   "record_date": "2026-12-30",
-   "subscription": {
-    "begin": "2027-01-15",
-    "end": "2027-01-22"
-   },
-   "ratio": {
-    "old": 2.29,
-    "new": 1.0,
-    "text": "2.29 : 1"
-   },
-   "price": 1.35,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 597997245,
-   "shares": {
-    "old": 1369413691,
-    "new": 597997245,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
    "id": "LIST:AJA:2026-12-30:108642601",
    "kind": "listing",
    "ticker": "AJA",
@@ -563,90 +535,6 @@
     "news_id": "108642701",
     "link": "https://www.set.or.th/th/market/news-and-alert/newsdetails?id=108642701&symbol=TL",
     "pdf": "https://weblink.set.or.th/dat/news/202612/0282NWS291220260800041480T.pdf"
-   }
-  },
-  {
-   "id": "XW:JAK:2027-01-07",
-   "kind": "XW",
-   "ticker": "JAK",
-   "date": "2027-01-07",
-   "record_date": "2027-01-08",
-   "subscription": {
-    "begin": null,
-    "end": null
-   },
-   "ratio": {
-    "old": 3.2,
-    "new": 1.0,
-    "text": "3.2 : 1"
-   },
-   "price": null,
-   "rights_for": "ใบสำคัญแสดงสิทธิ (Warrants)",
-   "allot_share": 100000000,
-   "shares": {
-    "old": 320000000,
-    "new": 100000000,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
-   "id": "XR:FTREIT:2027-01-19",
-   "kind": "XR",
-   "ticker": "FTREIT",
-   "date": "2027-01-19",
-   "record_date": "2027-01-20",
-   "subscription": {
-    "begin": null,
-    "end": null
-   },
-   "ratio": {
-    "old": null,
-    "new": null,
-    "text": null
-   },
-   "price": null,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 182000000,
-   "shares": {
-    "old": null,
-    "new": 182000000,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
-   }
-  },
-  {
-   "id": "XR:VNG:2027-01-20",
-   "kind": "XR",
-   "ticker": "VNG",
-   "date": "2027-01-20",
-   "record_date": "2027-01-21",
-   "subscription": {
-    "begin": "2027-02-08",
-    "end": "2027-02-12"
-   },
-   "ratio": {
-    "old": 10.0,
-    "new": 1.0,
-    "text": "10 : 1"
-   },
-   "price": 1.69,
-   "rights_for": "หุ้นสามัญ",
-   "allot_share": 173523748,
-   "shares": {
-    "old": 1735237480,
-    "new": 173523748,
-    "basis": "max"
-   },
-   "linked": null,
-   "origin": {
-    "source": "settrade-calendar"
    }
   }
  ],
