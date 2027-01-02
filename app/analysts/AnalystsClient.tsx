@@ -4,7 +4,7 @@ import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, Search } from 'lucide-react';
 import FullWidthPage from '@/components/FullWidthPage';
-import { CHANGE_DAYS, SIDE_LABEL, WINDOW_DAYS, type AnalystChange, type AnalystData, type AnalystRow, type Side } from '@/lib/analystView';
+import { CHANGE_DAYS, SIDE_LABEL, WINDOW_DAYS, consensusUrl, type AnalystChange, type AnalystData, type AnalystRow, type Side } from '@/lib/analystView';
 import { formatThaiDay } from '@/lib/sectorFlow';
 import { formatShortThaiDate } from '@/lib/utils';
 
@@ -32,7 +32,7 @@ function Changes({ title, rows, cls }: { title: string; rows: AnalystChange[]; c
         {(all ? rows : rows.slice(0, SHOW_CHANGES)).map(r => (
           <li key={`${r.ticker}-${r.broker}`} className="flex items-center gap-3 border-t border-white/[0.05] first:border-0">
             <Link href={`/stock/${r.ticker}`} prefetch={false} className="flex min-h-11 w-[88px] shrink-0 items-center text-[16px] font-bold text-white hover:text-[#7dd3fc] hover:underline">{r.ticker}</Link>
-            <span className="min-w-0 flex-1 text-[15px] text-white/75">{r.broker} · {r.link ? <a href={r.link} target="_blank" rel="noopener noreferrer" className="hover:text-[#7dd3fc] hover:underline">{r.rating}</a> : r.rating}</span>
+            <span className="min-w-0 flex-1 text-[15px] text-white/75">{r.broker} · {r.from && <span className="text-white/55">{r.from} → </span>}{r.link ? <a href={r.link} target="_blank" rel="noopener noreferrer" className={`font-semibold ${cls} hover:underline`}>{r.to}</a> : <b className={cls}>{r.to}</b>}</span>
             <span className="shrink-0 text-[14px] text-white/60">{formatShortThaiDate(r.date)}</span>
           </li>
         ))}
@@ -78,8 +78,8 @@ export default function AnalystsClient({ data }: { data: AnalystData }) {
       {data.rows.length === 0 ? <p className={`${CARD} p-5 text-[16px] text-white/70`}>ยังไม่มีข้อมูลบทวิเคราะห์</p> : (
         <>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <Changes title="เพิ่งปรับขึ้น" rows={data.ups} cls="text-emerald-400" />
-            <Changes title="เพิ่งปรับลง" rows={data.downs} cls="text-rose-400" />
+            <Changes title="โบรกปรับคำแนะนำขึ้น" rows={data.ups} cls="text-emerald-400" />
+            <Changes title="โบรกปรับคำแนะนำลง" rows={data.downs} cls="text-rose-400" />
           </div>
 
           <section className={CARD}>
@@ -124,6 +124,7 @@ export default function AnalystsClient({ data }: { data: AnalystData }) {
                               </li>
                             ))}
                           </ul>
+                          <a href={consensusUrl(r.ticker)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-[15px] font-semibold text-[#7dd3fc] hover:underline">ดูราคาเป้าของ {r.ticker} ที่ SETTRADE ↗</a>
                         </td></tr>
                       )}
                     </Fragment>
@@ -133,7 +134,7 @@ export default function AnalystsClient({ data }: { data: AnalystData }) {
             )}
             {rows.length > n && <button type="button" onClick={() => setN(v => v + SHOW)} className="min-h-12 w-full text-[15px] text-[#7dd3fc] hover:underline">ดูเพิ่ม (อีก {rows.length - n} ตัว)</button>}
           </section>
-          <p className="text-[14px] leading-relaxed text-white/60">ที่มา SETTrade IAA · Trading นับเป็นถือ · ไม่นับเครดิตเรตติ้งและรายงานที่รวมหลายหุ้น · แหล่งข้อมูลนี้ไม่มีราคาเป้าหมาย</p>
+          <p className="text-[14px] leading-relaxed text-white/60">ที่มา SETTrade IAA · Trading นับเป็นถือ · ไม่นับเครดิตเรตติ้งและรายงานที่รวมหลายหุ้น · ราคาเป้าหมายกดดูที่ SETTRADE ในแถวของแต่ละหุ้น</p>
         </>
       )}
     </FullWidthPage>

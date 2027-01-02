@@ -13,8 +13,12 @@ describe('analystView', () => {
   });
   it('ปรับมุมมอง: จากคำของโบรก หรือเทียบรายงานก่อนหน้า', () => {
     const d = run([item('AAA', 'X', 'BUY', '2026-12-20'), item('AAA', 'X', 'Neutral', '2026-11-01'), item('AAA', 'Y', 'Outperform (Downgraded)', '2026-12-25'), item('AAA', 'Z', 'BUY (Maintain)', '2026-12-25'), item('AAA', 'Z', 'Neutral', '2026-11-01')]);
-    expect(d.ups.map(x => x.broker)).toEqual(['X']);
+    expect(d.ups.map(x => [x.broker, x.from, x.to])).toEqual([['X', 'Neutral', 'BUY']]);
     expect(d.downs.map(x => x.broker)).toEqual(['Y']);
+  });
+  it('คำแนะนำเดิม: ใช้คำที่โบรกเขียน (from X) · ไม่รู้ = null', () => {
+    const d = run([item('AAA', 'X', 'Buy (Upgrade from gradual buying)', '2026-12-20'), item('AAA', 'Y', 'BUY (Upgrade)', '2026-12-20')]);
+    expect(d.ups.map(x => [x.broker, x.from, x.to])).toEqual([['X', 'gradual buying', 'Buy'], ['Y', null, 'BUY']]);
   });
   it('ไฟล์เสีย = ว่าง', () => expect(buildAnalystData(null, new Map()).rows).toEqual([]));
 });
