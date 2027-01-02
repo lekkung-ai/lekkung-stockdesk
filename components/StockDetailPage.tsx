@@ -25,6 +25,8 @@ import type { YearlyFinancials } from '@/app/api/financial-history/[ticker]/rout
 import type { Statements } from '@/lib/statements';
 import type { CompanyProfile } from '@/lib/companyProfile';
 import CompanyProfileCard from '@/components/CompanyProfileCard';
+import type { Basis } from '@/lib/valuationHistory';
+import StockValuationHistory from '@/components/StockValuationHistory';
 import StockFinancials from '@/components/StockFinancials';
 import StockTechnicals from '@/components/StockTechnicals';
 import type { F45Data } from '@/app/api/f45/[ticker]/route';
@@ -497,6 +499,7 @@ export default function StockDetailPage({
   const [financials, setFinancials] = useState<YearlyFinancials[] | null>(null);
   const [statements, setStatements] = useState<Statements | null>(null);
   const [profile, setProfile] = useState<CompanyProfile | null>(null);
+  const [basis, setBasis] = useState<Basis[] | null>(null);
   const [f45, setF45] = useState<F45Data | null>(null);
   const [f45Failed, setF45Failed] = useState(false);
   const [shareholders, setShareholders] = useState<ShareholderData | null>(null);
@@ -572,8 +575,8 @@ export default function StockDetailPage({
     // ?soft=1: "ไม่มีข้อมูล" เป็นคำตอบปกติ (กองทุน / หุ้นเปลี่ยนชื่อ) ไม่ใช่ 404 ที่ browser ฟ้อง console — เหมือน endpoint อื่นของหน้านี้
     fetch(`/api/financial-history/${encodeURIComponent(ticker)}?soft=1`)
       .then(r => r.ok ? r.json() : null)
-      .then(data => { setFinancials(Array.isArray(data?.years) ? data.years : null); setStatements(data?.statements ?? null); setProfile(data?.profile ?? null); })
-      .catch(() => { setFinancials(null); setStatements(null); setProfile(null); });
+      .then(data => { setFinancials(Array.isArray(data?.years) ? data.years : null); setStatements(data?.statements ?? null); setProfile(data?.profile ?? null); setBasis(data?.basis ?? null); })
+      .catch(() => { setFinancials(null); setStatements(null); setProfile(null); setBasis(null); });
   }, [ticker]);
 
   useEffect(() => {
@@ -1132,6 +1135,9 @@ export default function StockDetailPage({
 
       {/* ── ข้อมูลบริษัท ── */}
       {profile && <CompanyProfileCard key={`co-${ticker}`} ticker={ticker} data={profile} sector={sectorInfo?.sector ?? null} subsector={sectorInfo?.subsector ?? null} />}
+
+      {/* ── P/E P/BV ปันผล ย้อนหลัง ── */}
+      {basis && <StockValuationHistory key={`vh-${ticker}`} ticker={ticker} basis={basis} />}
 
       {/* ── งบการเงินเต็ม ── */}
       {statements && <StockFinancials key={`fin-${ticker}`} data={statements} />}

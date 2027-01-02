@@ -15,7 +15,8 @@ export async function GET(
 
   const interval = req.nextUrl.searchParams.get('interval') ?? '1d';
   const range = req.nextUrl.searchParams.get('range') ?? '2y';
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=${interval}&range=${range}`;
+  const withDiv = req.nextUrl.searchParams.get('events') === 'div'; // ปันผลย้อนหลัง (หน้าหุ้น)
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=${interval}&range=${range}${withDiv ? '&events=div' : ''}`;
 
   try {
     const res = await fetch(url, {
@@ -66,7 +67,12 @@ export async function GET(
       })
       .filter((p): p is NonNullable<typeof p> => p !== null);
 
-    return Response.json({ data }, {
+    const dividends = withDiv
+      ? Object.values((result.events?.dividends ?? {}) as Record<string, { date?: number; amount?: number }>)
+        .filter(d => typeof d.date === 'number' && typeof d.amount === 'number')
+        .map(d => ({ date: new Date(d.date! * 1000).toISOString().slice(0, 10), amount: d.amount! }))
+      : undefined;
+    return Response.json({ data, dividends }, {
       headers: { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=60' },
     });
   } catch (err) {

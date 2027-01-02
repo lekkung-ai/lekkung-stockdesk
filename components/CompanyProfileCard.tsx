@@ -16,6 +16,11 @@ export default function CompanyProfileCard({ ticker, data, sector, subsector }: 
   if (data.employees) facts.push(['พนักงาน', `${data.employees.toLocaleString('en-US')} คน`]);
   if (data.city) facts.push(['สำนักงานใหญ่', data.city]);
 
+  if (data.insidersPct != null) facts.push(['คนใน/ผู้ถือรายใหญ่ถือ', `${data.insidersPct.toFixed(1)}%`]);
+  if (data.institutionsPct != null) facts.push(['สถาบันถือ', `${data.institutionsPct.toFixed(1)}%`]);
+  const sec = `https://market.sec.or.th/public/idisc/th/companyprofile/listed/${encodeURIComponent(ticker)}`;
+  const fs = `https://market.sec.or.th/public/idisc/th/viewmore/fs-full?searchSymbol=${encodeURIComponent(ticker)}`;
+
   async function summarize() {
     setState('busy');
     try {
@@ -51,6 +56,26 @@ export default function CompanyProfileCard({ ticker, data, sector, subsector }: 
             </div>
           </>
         )}
+        {data.officers.length > 0 && (
+          <div>
+            <h3 className="mb-1 text-[16px] font-semibold text-[#eceef3]">ผู้บริหาร</h3>
+            <ul className="grid gap-x-8 md:grid-cols-2">
+              {data.officers.map(o => (
+                <li key={o.name + o.title} className="border-b border-white/[0.05] py-2">
+                  <div className="text-[15px] text-[#eceef3]">{o.name}{o.born != null && <span className={MUTED}> · เกิด {o.born + 543}</span>}</div>
+                  <div className={`text-[14px] ${MUTED}`}>{o.title}</div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          <h3 className="text-[16px] font-semibold text-[#eceef3]">เอกสารทางการ (ก.ล.ต.)</h3>
+          <div className="flex flex-wrap gap-x-6">
+            <a href={fs} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-[15px] ${LINK}`}>งบการเงินฉบับเต็ม ↗</a>
+            <a href={sec} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-[15px] ${LINK}`}>แบบ 56-1 · คะแนน CG, AGM, CAC, ESG ↗</a>
+          </div>
+        </div>
         <p className={`text-[13px] ${MUTED}`}>ที่มา: Yahoo Finance{data.website && <> · <a href={data.website} target="_blank" rel="noopener noreferrer" className={LINK}>เว็บไซต์บริษัท</a></>}</p>
       </div>
     </section>
