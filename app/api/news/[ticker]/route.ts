@@ -9,6 +9,7 @@ import {
   titleHasTicker,
   isKnownTicker,
 } from '@/lib/feedParsing';
+import { markOffTopic } from '@/lib/newsRelevance';
 import { fetchEfinanceThai } from '@/lib/efinanceThai';
 import { fetchSetNews } from '@/lib/setNews';
 import { createMemo, memoized, settleExceptStragglers } from '@/lib/serverMemo';
@@ -336,7 +337,7 @@ export async function GET(
     isGeneral = true;
   } else {
     const matches = all.filter(
-      item => (item.tickerHint && item.tickerHint.toUpperCase() === t) || titleHasTicker(item.title, t)
+      item => (item.tickerHint && item.tickerHint.toUpperCase() === t) || (isKnownTicker(t) ? extractTickers(item.title).includes(t) : titleHasTicker(item.title, t))
     );
     if (matches.length > 0) {
       const isSet = (item: NewsItem) => item.source === 'SET (ตลาดหลักทรัพย์)' || item.link.includes('set.or.th');
@@ -350,7 +351,7 @@ export async function GET(
     }
   }
 
-  const news = selected.map(item => {
+  const tagged = selected.map(item => {
     const hint = item.tickerHint?.toUpperCase();
     return {
       title: item.title,
@@ -363,6 +364,8 @@ export async function GET(
       stale: item.stale ?? false,
     };
   });
+  // off = why the item is not stock-related (lib/newsRelevance); /news keeps those behind a button, nothing is dropped
+  const news = wantGeneral ? markOffTopic(tagged, bangkokDateKey) : tagged;
 
   // The page asks for the newest day first (?part=head) and the other days right after (?part=rest):
   // the full week is ~750 KB of JSON (~150 KB compressed) but the page shows one day at a time, so the

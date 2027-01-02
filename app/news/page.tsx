@@ -19,6 +19,8 @@ interface NewsItem {
   tickers: string[];
   sentiment: 'pos' | 'neg' | 'neu';
   stale?: boolean;
+  /** เหตุผลที่ไม่เกี่ยวกับหุ้น (lib/newsRelevance) → อยู่หลังปุ่ม "ดูทั้งหมด" */
+  off?: string | null;
 }
 
 // First response of /api/news/all?part=head: only the newest day's items + what the filter bar needs
@@ -97,6 +99,7 @@ function NewsPageContent() {
   const minDate = useMemo(() => bangkokDateKey(Date.now() - 6 * 86400000), []);
   const [selectedDate, setSelectedDate] = useState(today);
   const [page, setPage] = useState(0);
+  const [showOff, setShowOff] = useState(false);
 
   const tickerBoxRef = useRef<HTMLDivElement>(null);
   const dateAutoSet = useRef(false);
@@ -212,7 +215,7 @@ function NewsPageContent() {
   // reset to first page whenever a filter changes
   useEffect(() => {
     setPage(0);
-  }, [selectedSources, tickerFilter, selectedDate]);
+  }, [selectedSources, tickerFilter, selectedDate, showOff]);
 
   // distinct sources present in the data (for the chip bar)
   const sources = useMemo(() => {
@@ -241,7 +244,7 @@ function NewsPageContent() {
     return tickerOptions.filter(t => t.includes(q)).slice(0, 8);
   }, [tickerInput, tickerOptions]);
 
-  const filtered = useMemo(() => {
+  const matching = useMemo(() => {
     if (!allNews) return [];
     return allNews.filter(n => {
       if (localDate(n.ts) !== selectedDate) return false;
@@ -253,6 +256,11 @@ function NewsPageContent() {
       return true;
     });
   }, [allNews, selectedDate, selectedSources, tickerFilter, activeTab]);
+
+  // ข่าวทั่วไปที่ไม่เกี่ยวกับหุ้นซ่อนไว้หลังปุ่ม · เลือกสำนักหรือหุ้นเอง = แสดงครบ
+  const canHide = activeTab === 'news' && !selectedSources.length && !tickerFilter;
+  const offCount = canHide ? matching.filter(n => n.off).length : 0;
+  const filtered = offCount > 0 && !showOff ? matching.filter(n => !n.off) : matching;
 
   // While only the newest day is loaded, a date (or a tab) it cannot answer is "still loading", not
   // "no news": the tab's own latest date may be an older day that arrives with the rest.
@@ -500,11 +508,17 @@ function NewsPageContent() {
       </div>
 
       {/* ── Results ── */}
-      <div className="flex items-center justify-between px-1">
-        <span className="text-[11px] text-white/30">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 px-1">
+        <span className="text-[13px] text-white/55">
           {allNews === null || waitingForRest ? 'กำลังโหลด…' : `${filtered.length} ข่าว`}
           {tickerFilter && ` · กรอง ${tickerFilter}`}
         </span>
+        {offCount > 0 && !waitingForRest && (
+          <button type="button" aria-pressed={showOff} onClick={() => setShowOff(v => !v)} data-testid="news-off-toggle"
+            className="-my-2 min-h-11 rounded-lg px-2 text-[14px] text-[#7dd3fc] hover:text-white">
+            {showOff ? `ซ่อนข่าวทั่วไป ${offCount} ข่าว` : `ซ่อนข่าวทั่วไปไว้ ${offCount} ข่าว · ดูทั้งหมด`}
+          </button>
+        )}
         {totalPages > 1 && (
           <span className="text-[11px] text-white/25">หน้า {page + 1}/{totalPages}</span>
         )}

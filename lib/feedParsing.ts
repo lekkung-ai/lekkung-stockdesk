@@ -1,4 +1,5 @@
 import rawSectorMap from '@/data/scans/sector_map.json';
+import { findTickers } from './newsTickers';
 
 // Shared RSS-parsing + ticker-extraction utilities, factored out of
 // app/api/news/[ticker]/route.ts so app/api/research/[ticker]/route.ts can
@@ -167,28 +168,8 @@ export function isKnownTicker(symbol: string): boolean {
   return TICKER_SET.has(symbol.toUpperCase());
 }
 
-// Common English/finance words that collide with real ticker symbols — skip
-// them to cut false positives from English headlines ("speed UP THAI", "dip AS ...").
-const TICKER_STOPWORDS = new Set<string>([
-  'NEW', 'BIG', 'TOP', 'ALL', 'AND', 'FOR', 'THE', 'WAS', 'NOW', 'NEWS', 'NEXT',
-  'ASIA', 'ASIAN', 'THAI', 'CEO', 'CFO', 'USD', 'THB', 'GDP', 'ETF', 'IPO', 'ESG',
-  'AGM', 'EGM', 'NPL', 'SET', 'MAI', 'WHO', 'OUT', 'OUR', 'ARE', 'HAS', 'CAN',
-  'GET', 'ONE', 'TWO', 'BUY', 'NET', 'WIN', 'WORK', 'PLAN', 'BEAUTY', 'PANEL', 'STAR',
-]);
-
-// Extract SET tickers that appear as standalone tokens in a headline.
-// Require >= 3 chars (drops noise like AS/UP/AI/OR/IT) and skip the stopword
-// list. This is also the "context-aware" matching used to decide whether a
-// research article is "about" a given ticker (app/stock/[ticker]) — a bare
-// standalone all-caps token is already a much stronger signal than a raw
-// substring match, which is what keeps short/generic-word tickers like TRUE
-// or PLAN from false-positiving on unrelated English words in a title.
+// Tickers named in a headline: upper-case codes as written + the Thai names outlets use for companies.
+// Rules and word lists live in lib/newsTickers.ts.
 export function extractTickers(title: string): string[] {
-  const found = new Set<string>();
-  const tokens = title.toUpperCase().match(/[A-Z][A-Z0-9]{2,}/g) ?? [];
-  for (const tok of tokens) {
-    if (TICKER_STOPWORDS.has(tok)) continue;
-    if (TICKER_SET.has(tok)) found.add(tok);
-  }
-  return [...found];
+  return findTickers(title, TICKER_SET);
 }
