@@ -20,7 +20,7 @@ export const BUDGET = {
   '/calculator': { kb: 690, gz: 212 },
   '/settings': { kb: 780, gz: 225 },
   '/calendar': { kb: 720, gz: 222 },
-  '/stock/[ticker]': { kb: 1200, gz: 350 },
+  '/stock/[ticker]': { kb: 1150, gz: 345 },
 };
 
 const root = process.cwd();
@@ -45,7 +45,7 @@ function size(rel) {
   return sizes.get(rel);
 }
 
-/** หน้า static → ไฟล์ HTML ที่ build ไว้ · หน้า dynamic → entryJSFiles ของหน้า + ไฟล์ที่ทุกหน้าโหลด (จาก HTML ของ /) */
+/** หน้า static → ไฟล์ HTML ที่ build ไว้ · หน้า dynamic → entryJSFiles ของหน้า + ไฟล์ที่ทุกหน้าโหลด (shared) */
 function chunksOf(route, manifest, shared) {
   const html = path.join(app, `${route === '/' ? 'index' : route.slice(1)}.html`);
   if (fs.existsSync(html)) return new Set([...fs.readFileSync(html, 'utf-8').matchAll(CHUNK)].map(m => m[1]));
@@ -59,7 +59,10 @@ if (!fs.existsSync(app)) {
   console.error('check:page-js: .next/server/app not found - run `next build` first');
   process.exit(2);
 }
-const shared = chunksOf('/', null, []);
+// ไฟล์ที่ทุกหน้าโหลดจริง = ไฟล์ที่ซ้ำกันใน HTML ของทุกหน้า static ในรายการ (HTML ของ / อย่างเดียวมีโค้ดเฉพาะหน้าแรกปนมา)
+const statics = Object.keys(BUDGET).filter(r => fs.existsSync(path.join(app, `${r === '/' ? 'index' : r.slice(1)}.html`)));
+const shared = statics.length < 2 ? chunksOf('/', null, [])
+  : statics.map(r => chunksOf(r, null, [])).reduce((a, b) => new Set([...a].filter(x => b.has(x))));
 const rows = walk(app).map(f => {
   const route = '/' + path.relative(app, path.dirname(f)).split(path.sep).filter(s => s && !/^\(.*\)$/.test(s)).join('/');
   const s = [...chunksOf(route, f, shared)].map(size);
