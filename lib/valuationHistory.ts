@@ -76,3 +76,7 @@ export function dividendYears(d: Dividend[]): { year: number; total: number; tim
   for (const x of d) { const y = Number(x.date.slice(0, 4)), e = m.get(y) ?? { total: 0, times: 0 }; e.total += x.amount; e.times++; m.set(y, e); }
   return [...m].map(([year, e]) => ({ year, ...e })).sort((a, b) => b.year - a.year);
 }
+
+/** งบใหม่ควรมาห่างกันไม่เกินราว 110 วัน (Q3 → งบปี) · เกินนี้ = Yahoo ยังไม่อัปเดต P/E ที่คิดได้เชื่อไม่ได้ */
+export const STALE_DAYS = 115;
+export const basisStale = (basis: Basis[], now: number) => basis.length > 0 && now - Date.parse(basis[basis.length - 1].from) > STALE_DAYS * DAY;

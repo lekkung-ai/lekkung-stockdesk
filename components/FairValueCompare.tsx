@@ -18,6 +18,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { SectorSpread, StockValuation, ValuationGroupMedians, ValuationSnapshot } from '@/lib/valuation';
+import StockFold from '@/components/StockFold';
 import { MIN_SUBSECTOR_COMPLETE_PEERS } from '@/lib/valuationRange';
 import { VALUE_BAND_PCT } from '@/lib/stockSummary';
 
@@ -37,7 +38,7 @@ const DCF_WACC_BAND_PCT = 1; // ช่วงมูลค่าที่แสด
 const LOW_PEER_N = 10;   // peer น้อยกว่านี้ = เตือนว่ากลุ่มตัวอย่างเล็ก เชื่อ median ได้น้อยลง
 
 // สี/ขนาดเฉพาะหน้านี้ (ไม่แตะ token ทั้งแอป) — ต้องตรงกับ StockDetailPage
-const META = 'text-[#848ca0]';
+const META = 'text-[#a3aabb]';
 const INK2 = 'text-[#b4bac8]';
 const UP = '#1D9E75';
 const DOWN = '#E24B4A';
@@ -370,20 +371,20 @@ function GroupCompareBar({ rel, n, pctile }: { rel: RelativeCompare; n?: number;
 
   const Row = ({ label, value, pct, color }: { label: string; value: number; pct: number; color: string }) => (
     <div className="flex items-center gap-2.5">
-      <div className={`w-[110px] shrink-0 text-[12px] ${META}`}>{label}</div>
+      <div className={`w-[110px] shrink-0 text-[14px] ${META}`}>{label}</div>
       <div className="relative flex-1 h-2 rounded-sm bg-white/[0.05] overflow-hidden">
         <div className="absolute inset-y-0 left-0 rounded-sm" style={{ width: `${Math.max(2, pct)}%`, background: color }} />
       </div>
-      <div className="w-[56px] shrink-0 text-right text-[12px] font-semibold text-[#eceef3]">{value.toFixed(2)}×</div>
+      <div className="w-[64px] shrink-0 text-right text-[14px] font-semibold text-[#eceef3]">{value.toFixed(2)}×</div>
     </div>
   );
 
   return (
     <div className="space-y-1.5 rounded-md bg-black/20 px-3 py-2.5">
-      <div className="text-[12px] font-semibold text-[#eceef3]">{rel.unit}</div>
+      <div className="text-[14px] font-semibold text-[#eceef3]">{rel.unit}</div>
       <Row label="หุ้นนี้" value={current} pct={(current / max) * 100} color={stockColor} />
       <Row label={`กลาง ${rel.sector} (n=${peerN})`} value={grp} pct={(grp / max) * 100} color="rgba(255,255,255,0.30)" />
-      <div className="flex items-center justify-between gap-2 flex-wrap text-[12px]">
+      <div className="flex items-center justify-between gap-2 flex-wrap text-[14px]">
         <span className="font-semibold" style={{ color: stockColor }}>
           เทรด{stockAbove ? 'สูง' : 'ต่ำ'}กว่ากลุ่ม {Math.abs(premium).toFixed(0)}%
           {rank && <span style={{ color: rank.color }}> · {rank.text}</span>}
@@ -429,7 +430,7 @@ function ValueScale({ fv }: { fv: FairValueResult }) {
   return (
     <div data-testid="fair-value-scale">
       <div className="relative h-[62px] mx-1.5">
-        <span className={`absolute top-0 ${tagAlign} whitespace-nowrap text-[12px] font-semibold text-[#eceef3]`} style={{ left: `${pricePos}%` }}>
+        <span className={`absolute top-0 ${tagAlign} whitespace-nowrap text-[14px] font-semibold text-[#eceef3]`} style={{ left: `${pricePos}%` }}>
           ราคาตอนนี้ {fmtBaht(price)}
         </span>
         <div className="absolute inset-x-0 top-[30px] h-1 rounded bg-white/[0.07]" />
@@ -454,10 +455,10 @@ function ValueScale({ fv }: { fv: FairValueResult }) {
           />
         ))}
         <span className="absolute top-[21px] -ml-0.5 h-[22px] w-1 rounded bg-[#eceef3]" style={{ left: `${pricePos}%` }} />
-        <span className={`absolute left-0 top-[44px] text-[12px] ${META}`}>{fmtBaht(lo)}</span>
-        <span className={`absolute right-0 top-[44px] text-[12px] ${META}`}>{fmtBaht(hi)}</span>
+        <span className={`absolute left-0 top-[44px] text-[14px] ${META}`}>{fmtBaht(lo)}</span>
+        <span className={`absolute right-0 top-[44px] text-[14px] ${META}`}>{fmtBaht(hi)}</span>
       </div>
-      <div className={`mt-1 flex items-center gap-x-4 gap-y-1 flex-wrap text-[12px] ${META}`}>
+      <div className={`mt-1 flex items-center gap-x-4 gap-y-1 flex-wrap text-[14px] ${META}`}>
         <span className="inline-flex items-center gap-1.5">
           <span className="inline-block h-2.5 w-5 rounded-full bg-[#8b9cff]/25" />
           ช่วงมูลค่า <span className={INK2}>{fmtBaht(zoneLo)}–{fmtBaht(zoneHi)}</span> บาท
@@ -482,7 +483,7 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
 
   const header = (chip?: ReactNode) => (
     <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
-      <h3 className="text-[16px] font-semibold text-[#eceef3]">ราคาเหมาะสม</h3>
+      <h3 className="text-[17px] font-semibold text-[#eceef3]">เทียบกับหุ้นในกลุ่มและกระแสเงินสด</h3>
       {chip}
     </div>
   );
@@ -491,7 +492,7 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
     return (
       <div data-testid="fair-value">
         {header()}
-        <p className={`text-[12px] ${META}`}>
+        <p className={`text-[14px] ${META}`}>
           {fv.loading && price != null ? 'กำลังประเมิน...' : 'ไม่มีข้อมูลพอจะประเมินมูลค่าหุ้นตัวนี้ (ต้องมี P/E หรือ P/BV และราคาปัจจุบัน)'}
         </p>
       </div>
@@ -514,20 +515,20 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
 
   return (
     <div data-testid="fair-value" data-median={medianFair.toFixed(2)} data-upside={medianUpside.toFixed(1)}>
-      {header(<span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[12px] font-semibold ${chipCls}`}>{chipText}</span>)}
+      {header(<span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[14px] font-semibold ${chipCls}`}>{chipText}</span>)}
 
       {/* 1 · ตัวเลขใหญ่ 2 ตัว */}
       <div className="flex items-end justify-between gap-4 flex-wrap mb-1">
         <div>
-          <div className={`text-[12px] font-medium ${META}`}>ราคาเหมาะสม (ค่ากลาง {usable.length} วิธี)</div>
+          <div className={`text-[14px] font-medium ${META}`}>ราคาเหมาะสม (ค่ากลาง {usable.length} วิธี)</div>
           <div className="text-[28px] font-bold leading-tight text-[#eceef3]" data-testid="fair-value-median">
-            {fmtBaht(medianFair)} <span className={`text-[12px] font-normal ${META}`}>บาท</span>
+            {fmtBaht(medianFair)} <span className={`text-[14px] font-normal ${META}`}>บาท</span>
           </div>
         </div>
         <div className="text-right">
-          <div className={`text-[12px] font-medium ${META}`}>ราคาตลาด</div>
+          <div className={`text-[14px] font-medium ${META}`}>ราคาตลาด</div>
           <div className="text-[28px] font-bold leading-tight text-[#eceef3]">
-            {fmtBaht(price)} <span className={`text-[12px] font-normal ${META}`}>บาท</span>
+            {fmtBaht(price)} <span className={`text-[14px] font-normal ${META}`}>บาท</span>
           </div>
         </div>
       </div>
@@ -535,6 +536,17 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
       {/* 2 · เส้นราคาเส้นเดียว */}
       <ValueScale fv={fv} />
 
+      {/* ธงเตือน spread กว้าง */}
+      {fv.diverged && fv.spread != null && (
+        <div className="mt-2 flex items-start gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[14px] px-3 py-2 rounded-lg">
+          <span className="leading-none mt-0.5">⚠</span>
+          <span>
+            แต่ละวิธีให้ผลต่างกันมาก (ช่วง upside กว้าง {fv.spread.toFixed(0)}%) — ค่ากลางยังไม่ควรใช้เป็นข้อสรุปเดี่ยว ให้ดูที่มาของแต่ละวิธีประกอบ
+          </span>
+        </div>
+      )}
+
+      <StockFold label="ดูที่มาแต่ละวิธี">
       {/* 3 · รายการวิธีละ 1 บรรทัด */}
       <div className="mt-2" data-testid="fair-value-methods">
         {fv.methods.map(m => {
@@ -542,11 +554,11 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
           return (
             <div
               key={m.key}
-              className="grid grid-cols-[minmax(92px,auto)_1fr_auto] items-baseline gap-x-3 py-1.5 border-b border-white/[0.06] last:border-0 text-[14px]"
+              className="grid grid-cols-[minmax(92px,auto)_1fr_auto] items-baseline gap-x-3 py-1.5 border-b border-white/[0.06] last:border-0 text-[15px]"
               data-method={m.key}
             >
               <span className={ok ? 'text-[#eceef3]' : META}>{m.label}</span>
-              <span className={`text-[12px] ${META} min-w-0 break-words`}>
+              <span className={`text-[14px] ${META} min-w-0 break-words`}>
                 {ok ? m.sublabel : m.ineligible ?? 'ไม่มีข้อมูล'}
                 {ok && m.band && <> · ช่วง WACC ±1%: {m.band.lo.toFixed(2)}–{m.band.hi.toFixed(2)}</>}
               </span>
@@ -556,21 +568,9 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
         })}
       </div>
 
-      {groupText && <p className={`mt-2 text-[12px] ${META}`} data-testid="fair-value-group">{groupText}</p>}
-
-      {/* ธงเตือน spread กว้าง */}
-      {fv.diverged && fv.spread != null && (
-        <div className="mt-2 flex items-start gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[12px] px-3 py-2 rounded-lg">
-          <span className="leading-none mt-0.5">⚠</span>
-          <span>
-            แต่ละวิธีให้ผลต่างกันมาก (ช่วง upside กว้าง {fv.spread.toFixed(0)}%) — ค่ากลางยังไม่ควรใช้เป็นข้อสรุปเดี่ยว ให้ดูที่มาของแต่ละวิธีประกอบ
-          </span>
-        </div>
-      )}
-
+      {groupText && <p className={`mt-2 text-[14px] ${META}`} data-testid="fair-value-group">{groupText}</p>}
       {/* 4 · ที่มา + ปรับสมมติฐาน (ของเดิมทั้งหมด พับไว้) */}
-      <details className="mt-2 group">
-        <summary className={`text-[12px] ${META} cursor-pointer select-none hover:text-[#b4bac8]`}>ที่มาและปรับสมมติฐานเอง</summary>
+      <div>
         <div className="mt-2 space-y-2">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {fv.relative.map(m => {
@@ -578,7 +578,7 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
               if (!rel || m.fair == null) return null;
               if (rel.groupMedian == null) {
                 return (
-                  <div key={m.key} className="text-[12px] text-amber-400/80 rounded-md bg-black/20 px-3 py-2.5">
+                  <div key={m.key} className="text-[14px] text-amber-400/80 rounded-md bg-black/20 px-3 py-2.5">
                     {m.label}: ไม่มีค่ากลางของกลุ่ม — อิงค่าปัจจุบันของหุ้นเอง (ไม่ใช่การเทียบกลุ่ม)
                   </div>
                 );
@@ -593,17 +593,17 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
               );
             })}
           </div>
-          <p className={`text-[12px] ${META} leading-relaxed`}>
+          <p className={`text-[14px] ${META} leading-relaxed`}>
             <span className={INK2}>“เทียบกลุ่ม”</span> = เอากำไร/หุ้น หรือมูลค่าบัญชี/หุ้น คูณกับ P/E · P/BV กลาง (median) ของหุ้นในกลุ่มเดียวกัน —
             ถ้าหุ้นเทรดต่ำกว่าค่ากลางกลุ่ม มูลค่าที่ได้จะสูงกว่าราคา (ดูมี upside) และกลับกัน ·
             ส่วน DDM/DCF เป็นการประเมินมูลค่าแท้จริงจากปันผล/กระแสเงินสด ไม่อิงกลุ่ม
           </p>
-          <p className={`text-[12px] ${META} leading-relaxed`}>
+          <p className={`text-[14px] ${META} leading-relaxed`}>
             สมมติฐานมาตรฐานเดียวกับหน้า valuation · DCF: WACC {DCF_WACC_PCT}% · g {DCF_GROWTH_PCT}% · terminal {DCF_TERMINAL_GROWTH_PCT}% · {DCF_YEARS} ปี ·
             DDM: r {DDM_REQUIRED_RETURN_PCT}% · g {DDM_GROWTH_PCT}% — เปลี่ยน WACC 1 จุด มูลค่า DCF ขยับ 20-30% (แถบจางบนเส้นราคาคือช่วงนั้น) ·
             หน้า valuation P/E · P/BV เทียบระดับ sector จึงอาจได้ตัวเลขต่างจากที่นี่เมื่อใช้กลุ่มย่อย
           </p>
-          <div className="flex items-center gap-3 flex-wrap text-[12px]">
+          <div className="flex items-center gap-3 flex-wrap text-[14px]">
             <Link href={`/valuation/pe-pbv?ticker=${encodeURIComponent(ticker)}`} className="text-[#8b9cff] hover:text-[#b4bfff] underline decoration-dotted underline-offset-2">
               ปรับสมมติฐาน P/E · P/BV เอง
             </Link>
@@ -615,7 +615,8 @@ export default function FairValueCompare({ fv }: { fv: FairValueResult }) {
             </Link>
           </div>
         </div>
-      </details>
+      </div>
+      </StockFold>
     </div>
   );
 }

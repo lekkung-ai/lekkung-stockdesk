@@ -28,6 +28,7 @@ import PlanRows from '@/components/scan/PlanRows';
 import { formatShortThaiDate } from '@/lib/utils';
 import { DayProvider, useDayLabel } from '@/components/scan/day';
 import { FormulaTag } from '@/components/scan/parts';
+import StockFold from '@/components/StockFold';
 
 const META = 'text-[#a3aabb]'; // 2026-11-20: สว่างขึ้นจาก #848ca0 — ใช้เฉพาะไฟล์นี้
 const INK2 = 'text-[#b4bac8]';
@@ -50,10 +51,10 @@ function CardHead({ title, right, question }: { title: string; right?: ReactNode
   return (
     <>
       <div className="flex items-center justify-between gap-3 flex-wrap mb-1">
-        <h3 className={`text-[16px] font-semibold ${INK}`}>{title}</h3>
+        <h3 className={`text-[17px] font-semibold ${INK}`}>{title}</h3>
         {right}
       </div>
-      <p className={`text-[13px] ${META} mb-3`}>{question}</p>
+      <p className={`text-[14px] ${META} mb-3`}>{question}</p>
     </>
   );
 }
@@ -66,10 +67,10 @@ function Hint({ text, testId }: { text: string; testId: string }) {
   );
 }
 
-function MiniTile({ label, value, sub, valueCls = INK, subCls = META, subSize = 'text-[12px]', testId }: { label: string; value: ReactNode; sub?: ReactNode; valueCls?: string; subCls?: string; subSize?: string; testId?: string }) {
+function MiniTile({ label, value, sub, valueCls = INK, subCls = META, subSize = 'text-[14px]', testId }: { label: string; value: ReactNode; sub?: ReactNode; valueCls?: string; subCls?: string; subSize?: string; testId?: string }) {
   return (
     <div className={TILE} data-testid={testId}>
-      <div className={`text-[13px] font-medium ${META}`}>{label}</div>
+      <div className={`text-[14px] font-medium ${META}`}>{label}</div>
       <div className={`text-[14px] font-semibold leading-snug mt-0.5 break-words ${valueCls}`}>{value}</div>
       {sub != null && <div className={`${subSize} mt-0.5 break-words ${subCls}`}>{sub}</div>}
     </div>
@@ -138,11 +139,11 @@ function PriceLevels({ markers }: { markers: Marker[] }) {
               {row === 0 ? (
                 <>
                   <b className={`text-[14px] font-semibold ${m.valueCls}`}>{m.label}</b>
-                  <span className={`text-[13px] ${META} mt-4`}>{m.caption}</span>
+                  <span className={`text-[14px] ${META} mt-4`}>{m.caption}</span>
                 </>
               ) : (
                 <>
-                  <span className={`text-[13px] ${META}`}>{m.caption}</span>
+                  <span className={`text-[14px] ${META}`}>{m.caption}</span>
                   <b className={`text-[14px] font-semibold ${m.valueCls}`}>{m.label}</b>
                 </>
               )}
@@ -161,21 +162,21 @@ function VcpTiles({ vcp }: { vcp: VcpBase }) {
     <div className="grid grid-cols-2 @md:grid-cols-3 gap-2 mt-2" data-testid="entry-vcp" title={`ฐาน VCP · ${vcp.footprint}`}>
       <MiniTile
         testId="entry-base"
-        subSize="text-[13px]"
+        subSize="text-[14px]"
         label="ฐานราคา"
         value={vcp.weeks != null ? `${vcp.weeks % 1 === 0 ? vcp.weeks.toFixed(0) : vcp.weeks.toFixed(1)} สัปดาห์` : '—'}
         sub={`ย่อ ${vcp.contractions ?? '—'} ครั้ง · แคบลง ${vcp.contracting == null ? '—' : vcp.contracting ? '✓' : '✗'}`}
       />
       <MiniTile
         testId="entry-depth"
-        subSize="text-[13px]"
+        subSize="text-[14px]"
         label="ความลึก"
         value={vcp.maxDepth != null && vcp.finalDepth != null ? `${vcp.maxDepth.toFixed(1)}% → ${vcp.finalDepth.toFixed(1)}%` : '—'}
         sub="ย่อครั้งแรก → ล่าสุด"
       />
       <MiniTile
         testId="entry-vol"
-        subSize="text-[13px]"
+        subSize="text-[14px]"
         label="วอลุ่มช่วงย่อ"
         value={vcp.volRatio != null ? `${vcp.volRatio.toFixed(2)}×` : '—'}
         valueCls={dry == null ? INK : dry ? UP_TXT : WARN_TXT}
@@ -186,28 +187,40 @@ function VcpTiles({ vcp }: { vcp: VcpBase }) {
 }
 
 /** การ์ด "แผนตามกลยุทธ์" — แถวเดียวกับแถบแผนของ /scanner (กฎใน lib/strategyPage) + สูตรคัดหุ้นที่ติด */
-export function StrategyPlanCard({ plan, vcp, livePrice, isFund }: { plan: StockPlan | null; vcp: VcpBase | null; livePrice: number | null; isFund: boolean }) {
+export interface PlanCheck { key: 'sepa' | 'kell'; label: string; result: ReactNode; node: ReactNode }
+
+/** checks = เช็กลิสต์ SEPA / Kell ที่พับไว้ใต้แถวของกลยุทธ์นั้น (ไม่ผ่าน → ต่อท้ายการ์ด ดูว่าขาดข้อไหน) · children = ประวัติในสแกน */
+export function StrategyPlanCard({ plan, vcp, livePrice, isFund, checks = [], children }: { plan: StockPlan | null; vcp: VcpBase | null; livePrice: number | null; isFund: boolean; checks?: PlanCheck[]; children?: ReactNode }) {
   const day = useDayLabel(plan?.scanDate ?? null);
   const { ticker } = useParams<{ ticker: string }>();
-  if (isFund) return null;
   const q = encodeURIComponent(decodeURIComponent(ticker ?? '').toUpperCase());
   const link = 'inline-flex min-h-11 items-center whitespace-nowrap text-body text-[#6fb1f5] hover:underline';
   const head = (
     <CardHead
-      title="แผนตามกลยุทธ์"
-      question="หุ้นตัวนี้ผ่านกลยุทธ์ไหน · จุดเข้าอยู่ตรงไหน?"
+      title="ผ่านกลยุทธ์ไหน และทำอะไรต่อ"
+      question="กลยุทธ์ที่ผ่าน จุดเข้า และสิ่งที่ต้องรอ"
       right={plan?.scannerListed && <Link href={`/scanner?ticker=${q}`} className={`-my-3 ${link}`}>Quant Scanner →</Link>}
     />
   );
-  if (!plan) {
+  const checkRow = (c: PlanCheck) => (
+    <div key={c.key} className="border-t border-white/[0.06] pt-2" data-check={c.key}>
+      <div className="flex items-center justify-between gap-3 text-[15px]"><span className={`font-semibold ${INK}`}>{c.label}</span>{c.result}</div>
+      <StockFold label="ดูเช็กลิสต์">{c.node}</StockFold>
+    </div>
+  );
+  if (!plan || isFund) {
+    if (isFund && !checks.length) return null;
     return (
-      <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state="nodata">
+      <div className={`${CARD} p-4`} data-testid="card-entry" data-state="nodata">
         {head}
-        <p className={`text-[14px] ${INK2}`}>ยังไม่มีข้อมูลกลยุทธ์</p>
+        {!checks.length && <p className={`text-[15px] ${INK2}`}>ยังไม่มีข้อมูลกลยุทธ์</p>}
+        {checks.map(checkRow)}
+        {children}
       </div>
     );
   }
   const { chips, formulas } = plan;
+  const passedKeys = new Set<string>(chips.map(c => c.key));
   // กล่องฐาน VCP บอกครบทุกข้อของประโยค note แล้ว (ความลึกต้องมีครบคู่ หรือไม่มีทั้งคู่) → ไม่ต้องเขียนซ้ำ
   const vcpCovered = !!vcp && (vcp.maxDepth == null) === (vcp.finalDepth == null);
   // จุดเข้ามีเฉพาะ VCP / RS-7
@@ -219,14 +232,19 @@ export function StrategyPlanCard({ plan, vcp, livePrice, isFund }: { plan: Stock
     markers.push({ key: 'now', value: livePrice, label: fmtPrice(livePrice), caption: 'ราคาตอนนี้', valueCls: 'text-[#7dd3fc]', tick: '#7dd3fc', tickH: 16 });
   }
   return (
-    <div className={`${CARD} p-4 mt-4`} data-testid="card-entry" data-state={chips.length ? 'plan' : 'none'}>
+    <div className={`${CARD} p-4`} data-testid="card-entry" data-state={chips.length ? 'plan' : 'none'}>
       {head}
       {markers.length >= 2 && <PriceLevels markers={markers} />}
       {chips.length ? (
         <DayProvider value={day}>
-          <PlanRows chips={chips} date={plan.scanDate ? formatShortThaiDate(plan.scanDate) : null} close={plan.close} live={livePrice} hideNote={k => k === 'vcp' && vcpCovered} cols="@2xl:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" below={k => (k === 'vcp' && vcp ? <VcpTiles vcp={vcp} /> : null)} />
+          <PlanRows chips={chips} date={plan.scanDate ? formatShortThaiDate(plan.scanDate) : null} close={plan.close} live={livePrice} hideNote={k => k === 'vcp' && vcpCovered} cols="@2xl:grid-cols-[88px_minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.1fr)]" below={k => {
+            if (k === 'vcp' && vcp) return <VcpTiles vcp={vcp} />;
+            const c = checks.find(x => x.key === k);
+            return c ? <StockFold label={<>ดูเช็กลิสต์ {c.label}</>} testId={`check-${k}`}>{c.node}</StockFold> : null;
+          }} />
         </DayProvider>
       ) : <p className={`text-[14px] ${INK2}`}>ยังไม่ผ่านกลยุทธ์ใด</p>}
+      {checks.filter(c => !passedKeys.has(c.key)).map(checkRow)}
       <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-white/[0.06] pt-2 text-body" data-testid="entry-formulas">
         <span className={META}>ติดสูตรคัดหุ้น:</span>
         {formulas.length ? (
@@ -236,9 +254,10 @@ export function StrategyPlanCard({ plan, vcp, livePrice, isFund }: { plan: Stock
           </>
         ) : <span className={META}>ไม่ติดสูตรใด</span>}
       </div>
-      <p className={`text-[13px] ${META} mt-2`}>
+      <p className={`text-[14px] ${META} mt-2`}>
         กลยุทธ์ / จุดเข้า มาจากไฟล์สแกนรอบล่าสุด (กฎเดียวกับหน้า Quant Scanner) · {CUT_AVAILABILITY_NOTE}
       </p>
+      {children}
     </div>
   );
 }
@@ -254,7 +273,7 @@ function StripRow({ label, cells, right, testId, onHover }: { label: string; cel
   };
   return (
     <div className="grid grid-cols-[64px_minmax(0,1fr)_64px] items-center gap-2 mb-1.5" data-testid={testId}>
-      <span className={`text-[13px] ${META} truncate`}>{label}</span>
+      <span className={`text-[14px] ${META} truncate`}>{label}</span>
       <div
         className="grid gap-[2px] cursor-crosshair [&>i]:block [&>i]:h-3 [&>i]:rounded-[2px] [&>i]:bg-white/5"
         style={{ gridTemplateColumns: `repeat(${cells.length}, minmax(0, 1fr))` }}
@@ -268,11 +287,12 @@ function StripRow({ label, cells, right, testId, onHover }: { label: string; cel
               : <i key={i} />,
         )}
       </div>
-      <span className={`text-[12px] ${INK2} text-right whitespace-nowrap`}>{right}</span>
+      <span className={`text-[14px] ${INK2} text-right whitespace-nowrap`}>{right}</span>
     </div>
   );
 }
 
+/** อยู่ในส่วนพับของการ์ดกลยุทธ์ (ไม่มีกรอบของตัวเอง) */
 export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
   const [hover, setHover] = useState<number | null>(null);
   if (!data) return null;
@@ -296,10 +316,9 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
 
   if (empty) {
     return (
-      <div className={`${CARD} p-4 mt-4`} data-testid="card-history" data-state="empty">
-        <CardHead title="ประวัติในสแกน" question="สัญญาณนี้ต่อเนื่องและเชื่อได้แค่ไหน?" right={<span className={`text-[13px] ${META}`}>30 วันทำการล่าสุด</span>} />
+      <div className="@container" data-testid="card-history" data-state="empty">
         {stageRow}
-        <p className={`text-[13px] ${META} ${hasStage ? 'mt-2' : ''}`} data-testid="strip-hover">{hoverText ?? `ไม่ติดสแกนใดใน 30 วันล่าสุด${range ? ` (${range})` : ''}`}</p>
+        <p className={`text-[14px] ${META} ${hasStage ? 'mt-2' : ''}`} data-testid="strip-hover">{hoverText ?? `ไม่ติดสแกนใดใน 30 วันล่าสุด${range ? ` (${range})` : ''}`}</p>
       </div>
     );
   }
@@ -309,8 +328,7 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
   const lightStats = data.lightStats ?? null;
 
   return (
-    <div className={`${CARD} p-4 mt-4`} data-testid="card-history" data-state="full">
-      <CardHead title="ประวัติในสแกน" question="สัญญาณนี้ต่อเนื่องและเชื่อได้แค่ไหน?" right={<span className={`text-[13px] ${META}`}>30 วันทำการล่าสุด</span>} />
+    <div className="@container" data-testid="card-history" data-state="full">
       {stageRow}
       {rows.map(r => (
         <StripRow
@@ -322,7 +340,7 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
           right={r.days != null ? <span data-testid={`days-${r.key}`}>ติด {r.days} วัน</span> : undefined}
         />
       ))}
-      <div className={`flex gap-3 flex-wrap text-[13px] ${META} mt-1 mb-3`}>
+      <div className={`flex gap-3 flex-wrap text-[14px] ${META} mt-1 mb-3`}>
         {stagesShown.map(s => (
           <span key={s} className="inline-flex items-center gap-1"><i className="inline-block w-2.5 h-2.5 rounded-[2px]" style={{ background: STAGE_COLORS[s] ?? '#9e9e9e' }} />{s}</span>
         ))}
@@ -332,7 +350,7 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
 
       {setups.length > 0 && (
         <div className="overflow-x-auto -mx-1 px-1">
-          <table className="w-full border-collapse text-[12px]" data-testid="setup-table">
+          <table className="w-full border-collapse text-[14px]" data-testid="setup-table">
             <thead>
               <tr className="border-b border-white/[0.06]">
                 {['setup', 'เข้า', 'ถือ', 'ตอนนี้', 'สูงสุด', 'ลึกสุด'].map((h, i) => (
@@ -360,20 +378,20 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
               })}
             </tbody>
           </table>
-          <p className={`text-[13px] ${META} mt-1`}>ตอนนี้ = ผลถึงวันสแกนล่าสุด (แถวที่ปิดแล้ว = ผลตอนปิด) · สูงสุด/ลึกสุด นับจากราคาเข้า</p>
+          <p className={`text-[14px] ${META} mt-1`}>ตอนนี้ = ผลถึงวันสแกนล่าสุด (แถวที่ปิดแล้ว = ผลตอนปิด) · สูงสุด/ลึกสุด นับจากราคาเข้า</p>
         </div>
       )}
 
       {stats.length > 0 && (
         <>
           <div className="flex items-center justify-between gap-3 flex-wrap mt-4 mb-2">
-            <h4 className={`text-[12px] font-semibold ${INK}`}>สถิติ Report Card (ทุกหุ้น)</h4>
-            <Link href="/report-card" className="text-[12px] text-[#8b9cff] hover:text-[#b4bfff]">Report Card →</Link>
+            <h4 className={`text-[14px] font-semibold ${INK}`}>สถิติ Report Card (ทุกหุ้น)</h4>
+            <Link href="/report-card" className="text-[14px] text-[#8b9cff] hover:text-[#b4bfff]">Report Card →</Link>
           </div>
-          <p className={`text-[13px] ${META} mb-2`} data-testid="stat-measure-note">{lightStats ? STOCK_LIGHT_NOTE : SETUP_MEASURE_NOTE}</p>
+          <p className={`text-[14px] ${META} mb-2`} data-testid="stat-measure-note">{lightStats ? STOCK_LIGHT_NOTE : SETUP_MEASURE_NOTE}</p>
           {lightStats ? <LightStatTable ls={lightStats} /> : (
           <div className="overflow-x-auto -mx-1 px-1">
-            <table className="w-full border-collapse text-[12px]" data-testid="stat-table">
+            <table className="w-full border-collapse text-[14px]" data-testid="stat-table">
               <thead>
                 <tr className="border-b border-white/[0.06]">
                   <th className={`pb-2 pr-1.5 text-left font-medium ${META}`} />
@@ -390,7 +408,7 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
                       <span className={META}>
                         {s.stage ? ` · เข้าตอน ${s.stage}` : ` · ภาพรวม${s.entryStage && s.entryStage !== 'ไม่มีข้อมูล' ? ` (${s.entryStage} n < ${RC_SMALL_N})` : ''}`}
                       </span>
-                      <span className={`block text-[12px] ${META}`} data-testid="stat-range">
+                      <span className={`block text-[14px] ${META}`} data-testid="stat-range">
                         ช่วงที่วัด {fmtRcRange(s.from, s.to) ?? '—'}
                       </span>
                     </td>
@@ -399,7 +417,7 @@ export function ScanHistoryCard({ data }: { data: ScanHistoryData | null }) {
                     <td className={`py-1.5 px-1.5 text-right whitespace-nowrap ${signCls(s.avgMfe)}`}>{s.avgMfe != null ? signed(s.avgMfe) : '—'}</td>
                     <td className={`py-1.5 pl-1.5 text-right whitespace-nowrap ${META}`}>
                       {s.n.toLocaleString('en-US')}
-                      {isSmallN(s.n) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[12px] text-[#EF9F27]" data-testid="stat-small">ตัวอย่างน้อย</span>}
+                      {isSmallN(s.n) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[14px] text-[#EF9F27]" data-testid="stat-small">ตัวอย่างน้อย</span>}
                     </td>
                   </tr>
                 ))}
@@ -420,11 +438,11 @@ function LightStatTable({ ls }: { ls: NonNullable<ScanHistoryData['lightStats']>
   return (
     <div className="overflow-x-auto -mx-1 px-1">
       {k && (
-        <p className={`mb-1.5 text-[13px] ${INK2}`} data-testid="stat-light-today">
+        <p className={`mb-1.5 text-[14px] ${INK2}`} data-testid="stat-light-today">
           ไฟวันนี้ <i className="mx-1 inline-block h-[10px] w-[10px] rounded-full align-[-1px]" style={{ background: LIGHT_DOT[k] }} /><b>ไฟ {k} {LIGHT_NAME[k]}</b> · ผลถือ 10 วันของวันที่ไฟเป็นแบบนี้
         </p>
       )}
-      <table className="w-full border-collapse text-[12px]" data-testid="stat-table" data-mode="light">
+      <table className="w-full border-collapse text-[14px]" data-testid="stat-table" data-mode="light">
         <thead>
           <tr className="border-b border-white/[0.06]">
             <th className={`pb-2 pr-1.5 text-left font-medium ${META}`}>สแกน</th>
@@ -445,7 +463,7 @@ function LightStatTable({ ls }: { ls: NonNullable<ScanHistoryData['lightStats']>
                 <td className={`py-1.5 px-1.5 text-right whitespace-nowrap ${INK}`}>{c?.winPct != null ? `${c.winPct.toFixed(1)}%` : '—'}</td>
                 <td className={`py-1.5 px-1.5 text-right whitespace-nowrap ${META}`}>
                   {c ? `${c.n.toLocaleString('en-US')}${c.nDays != null ? ` · ${c.nDays.toLocaleString('en-US')} วัน` : ''}` : '—'}
-                  {c && isSmallCell(c.n, c.nDays) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[12px] text-[#EF9F27]" data-testid="stat-small">ตัวอย่างน้อย</span>}
+                  {c && isSmallCell(c.n, c.nDays) && <span className="ml-1 rounded border border-[#EF9F27]/40 bg-[#EF9F27]/10 px-1 text-[14px] text-[#EF9F27]" data-testid="stat-small">ตัวอย่างน้อย</span>}
                 </td>
                 <td className={`py-1.5 pl-1.5 text-right whitespace-nowrap ${META}`}>{c?.se != null ? `±${c.se.toFixed(2)}` : '—'}</td>
               </tr>
@@ -494,17 +512,17 @@ export function MoneyFlowCard({ data, scanAt = null }: { data: MoneyFlowData | n
   const arrow = rsDelta == null ? '' : rsDelta >= 3 ? ' ↑' : rsDelta <= -3 ? ' ↓' : ' →';
   const tileCount = (today ? 1 : 0) + (d5 ? 1 : 0) + (rs ? 1 : 0);
   const sparkColor = rs?.latest == null ? '#b4bac8' : rs.latest >= 70 ? '#1D9E75' : rs.latest <= 40 ? '#E24B4A' : '#b4bac8';
-  const unit = <span className={`text-[13px] font-normal ${META}`}>ลบ.</span>;
+  const unit = <span className={`text-[14px] font-normal ${META}`}>ลบ.</span>;
   const fmtRs = (v: number) => (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1));
 
   return (
-    <div className={`${CARD} p-4 mt-4`} data-testid="card-flow">
+    <div className={`${CARD} p-4`} data-testid="card-flow">
       <CardHead
-        title="แรงเงิน & กลุ่ม"
-        question="เงินไหลเข้าหรือออก?"
+        title="แรงเงินและกลุ่ม"
+        question="เงินไหลเข้าหรือออก"
         right={nvdrDate ? (
           <span
-            className={`text-[13px] ${nvdrStale ? WARN_TXT : META}`}
+            className={`text-[14px] ${nvdrStale ? WARN_TXT : META}`}
             data-testid="nvdr-date"
             data-stale={nvdrStale ? 'true' : undefined}
           >
@@ -543,15 +561,15 @@ export function MoneyFlowCard({ data, scanAt = null }: { data: MoneyFlowData | n
       </div>
       {rs && (
         <div className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] items-center gap-3 mt-3">
-          <span className={`text-[13px] ${META}`}>RS {rs.group} 20 วัน</span>
+          <span className={`text-[14px] ${META}`}>RS {rs.group} 20 วัน</span>
           <Sparkline series={rs.series} color={sparkColor} />
         </div>
       )}
       {rs?.level === 'sector' && (
-        <p className={`text-[13px] ${META} mt-1`}>ไม่มีข้อมูล RS กลุ่มย่อย ใช้ทั้งกลุ่ม {rs.group} แทน</p>
+        <p className={`text-[14px] ${META} mt-1`}>ไม่มีข้อมูล RS กลุ่มย่อย ใช้ทั้งกลุ่ม {rs.group} แทน</p>
       )}
       {summary && <Hint text={summary.text} testId="flow-summary" />}
-      <p className={`text-[13px] ${META} mt-2`}>
+      <p className={`text-[14px] ${META} mt-2`}>
         {today || d5 ? 'NVDR = ซื้อขายผ่าน Thai NVDR (มักใช้แทนแรงต่างชาติ) · ' : ''}RS กลุ่ม = ค่ากลาง RS ของหุ้นในกลุ่ม
       </p>
     </div>

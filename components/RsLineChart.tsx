@@ -68,7 +68,7 @@ export default function RsLineChart({ ticker, height = 160, hasFile = null }: { 
 
   return (
     <div className="bg-[#13161e] border border-white/[0.07] rounded-xl overflow-hidden" data-testid="rs-line">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 border-b border-white/[0.06] text-[12px] text-white/50">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 border-b border-white/[0.06] text-[14px] text-white/60">
         <span className="text-[14px] font-semibold text-white/85">RS line</span>
         <span className="flex items-center gap-1.5" title={`RS = ${RS_LINE_FORMULA} (แสดงเป็นเปอร์เซ็นต์ของอัตราส่วน · ค่าในไฟล์ข้อมูลเป็นอัตราส่วนดิบ)`}><span className="h-0.5 w-3 rounded-full" style={{ background: RS_COLOR }} />RS = {RS_LINE_FORMULA}</span>
         <span className="flex items-center gap-1.5"><span className="h-0.5 w-3 rounded-full" style={{ background: MA_COLOR }} />เฉลี่ย {data?.maWindow ?? 30} วัน</span>
@@ -77,7 +77,7 @@ export default function RsLineChart({ ticker, height = 160, hasFile = null }: { 
       </div>
       {status === 'ready'
         ? <div ref={ref} style={{ height }} />
-        : <div className="flex items-center justify-center text-[13px] text-white/35" style={{ height }} data-testid="rs-line-empty">
+        : <div className="flex items-center justify-center text-[14px] text-white/60" style={{ height }} data-testid="rs-line-empty">
             {status === 'loading' ? 'กำลังโหลด RS line…' : RS_LINE_EMPTY}
           </div>}
     </div>

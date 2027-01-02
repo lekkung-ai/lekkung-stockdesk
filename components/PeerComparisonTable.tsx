@@ -33,7 +33,7 @@ interface Row {
 }
 
 type SortKey = 'ticker' | 'price' | 'rs' | 'stage' | 'dist52wh' | 'pe' | 'roe' | 'revGrowth' | 'npGrowth';
-const DEFAULT_WINDOW = 10;
+const DEFAULT_WINDOW = 5;
 const GROWTH_CAP = 1000; // beyond this the base is small enough that %YoY stops being a meaningful comparison
 
 function fmt(n: number | null, digits = 2, suffix = ''): string {
@@ -104,7 +104,7 @@ export default function PeerComparisonTable({
   const scanned = useMemo(() => sortRows(rows.filter(r => r.hasScanData)), [rows, sortKey, sortDir]);
   const unscanned = useMemo(() => sortRows(rows.filter(r => !r.hasScanData)), [rows, sortKey, sortDir]);
 
-  // Default view centers a 10-row window on the ticker being viewed (ranked
+  // Default view centers a 5-row window on the ticker being viewed (ranked
   // by whatever column is currently sorted) instead of dumping the full
   // peer group - "ดูทั้งหมด" expands to everything.
   const visibleScanned = useMemo(() => {
@@ -134,8 +134,8 @@ export default function PeerComparisonTable({
       <th
         onClick={() => handleSort(k)}
         title={title}
-        className={`px-3 py-2 text-[12px] font-semibold cursor-pointer select-none whitespace-nowrap transition-colors ${
-          active ? 'text-white/70' : 'text-[#848ca0] hover:text-white/70'
+        className={`px-3 py-2 text-[14px] font-semibold cursor-pointer select-none whitespace-nowrap transition-colors ${
+          active ? 'text-white/70' : 'text-[#a3aabb] hover:text-white/70'
         } ${className}`}
       >
         {label}{active && <span className="ml-1">{sortDir === 'asc' ? '▲' : '▼'}</span>}
@@ -154,51 +154,51 @@ export default function PeerComparisonTable({
           isCurrent ? 'bg-[#7F77DD]/[0.08] cursor-default' : 'hover:bg-white/[0.03] cursor-pointer'
         }`}
       >
-        <td className={`px-3 py-2.5 text-[14px] font-bold whitespace-nowrap ${isCurrent ? 'shadow-[inset_3px_0_0_#7F77DD]' : ''}`} style={{ color: isCurrent ? '#7F77DD' : 'var(--color-ink)' }} data-current={isCurrent ? 'true' : undefined}>
+        <td className={`px-3 py-2.5 text-[15px] font-bold whitespace-nowrap ${isCurrent ? 'shadow-[inset_3px_0_0_#7F77DD]' : ''}`} style={{ color: isCurrent ? '#7F77DD' : 'var(--color-ink)' }} data-current={isCurrent ? 'true' : undefined}>
           {r.ticker}
         </td>
-        <td className="px-3 py-2.5 text-[12px] tabular-nums whitespace-nowrap">
+        <td className="px-3 py-2.5 text-[14px] tabular-nums whitespace-nowrap">
           <span className="text-ink">{r.price != null ? r.price.toFixed(2) : '—'}</span>
           {r.change1d != null && (
-            <span className={`ml-1.5 ${r.change1d > 0 ? 'text-[#1D9E75]' : r.change1d < 0 ? 'text-[#E24B4A]' : 'text-[#848ca0]'}`}>
+            <span className={`ml-1.5 ${r.change1d > 0 ? 'text-[#1D9E75]' : r.change1d < 0 ? 'text-[#E24B4A]' : 'text-[#a3aabb]'}`}>
               {r.change1d > 0 ? '+' : ''}{r.change1d.toFixed(2)}%
             </span>
           )}
         </td>
-        <td className="px-3 py-2.5 text-[12px] tabular-nums font-semibold" style={{ color: r.rs != null ? (r.rs >= 80 ? '#1D9E75' : r.rs >= 50 ? '#BA7517' : '#E24B4A') : 'var(--color-meta)' }}>
+        <td className="px-3 py-2.5 text-[14px] tabular-nums font-semibold" style={{ color: r.rs != null ? (r.rs >= 80 ? '#1D9E75' : r.rs >= 50 ? '#BA7517' : '#E24B4A') : 'var(--color-meta)' }}>
           {r.rs ?? '—'}
         </td>
         <td className="px-3 py-2.5">
           {r.stage ? (
             <span
-              className="inline-flex items-center px-2 py-0.5 rounded text-[12px] font-semibold"
+              className="inline-flex items-center px-2 py-0.5 rounded text-[14px] font-semibold"
               style={{ background: STAGE_COLORS[r.stage] ?? '#424242', color: ['Warning', 'Accumulation', 'Recovery', 'Bull'].includes(r.stage) ? 'black' : 'white' }}
             >
               {r.stage}
             </span>
-          ) : <span className="text-[#848ca0] text-[12px]">—</span>}
+          ) : <span className="text-[#a3aabb] text-[14px]">—</span>}
         </td>
-        <td className="px-3 py-2.5 text-[12px] tabular-nums text-[#848ca0] whitespace-nowrap">{fmt(r.dist52wh, 1, '%')}</td>
-        <td className="px-3 py-2.5 text-[12px] tabular-nums text-[#848ca0] hidden md:table-cell">{fmt(r.pe, 1)}</td>
-        <td className="px-3 py-2.5 text-[12px] tabular-nums text-[#848ca0] hidden md:table-cell">{fmt(r.roe, 1, '%')}</td>
+        <td className="px-3 py-2.5 text-[14px] tabular-nums text-[#a3aabb] whitespace-nowrap">{fmt(r.dist52wh, 1, '%')}</td>
+        <td className="px-3 py-2.5 text-[14px] tabular-nums text-[#a3aabb] hidden md:table-cell">{fmt(r.pe, 1)}</td>
+        <td className="px-3 py-2.5 text-[14px] tabular-nums text-[#a3aabb] hidden md:table-cell">{fmt(r.roe, 1, '%')}</td>
         <td
-          className={`px-3 py-2.5 text-[12px] tabular-nums whitespace-nowrap ${r.revGrowth != null ? (r.revGrowth > 0 ? 'text-[#1D9E75]' : 'text-[#E24B4A]') : 'text-[#848ca0]'}`}
+          className={`px-3 py-2.5 text-[14px] tabular-nums whitespace-nowrap ${r.revGrowth != null ? (r.revGrowth > 0 ? 'text-[#1D9E75]' : 'text-[#E24B4A]') : 'text-[#a3aabb]'}`}
           title={rev.title}
         >
           {rev.text}
         </td>
         <td
-          className={`px-3 py-2.5 text-[12px] tabular-nums whitespace-nowrap ${r.npGrowth != null ? (r.npGrowth > 0 ? 'text-[#1D9E75]' : 'text-[#E24B4A]') : 'text-[#848ca0]'}`}
+          className={`px-3 py-2.5 text-[14px] tabular-nums whitespace-nowrap ${r.npGrowth != null ? (r.npGrowth > 0 ? 'text-[#1D9E75]' : 'text-[#E24B4A]') : 'text-[#a3aabb]'}`}
           title={np.title}
         >
           {np.text}
         </td>
         <td className="px-3 py-2.5">
-          <div className="flex items-center gap-1 flex-wrap">
-            {r.sepa && <span className="px-1.5 py-0.5 rounded text-[12px] font-bold bg-[#1D9E75]/15 text-[#1D9E75]">SEPA</span>}
-            {r.kell && <span className="px-1.5 py-0.5 rounded text-[12px] font-bold bg-[#378ADD]/15 text-[#378ADD]">Kell</span>}
-            {r.breakout && <span className="px-1.5 py-0.5 rounded text-[12px] font-bold bg-[#EF9F27]/15 text-[#EF9F27]">BO</span>}
-            {!r.sepa && !r.kell && !r.breakout && <span className="text-[#848ca0] text-[12px]">—</span>}
+          <div className="flex items-center gap-1">
+            {r.sepa && <span className="px-1.5 py-0.5 rounded text-[14px] font-bold bg-[#1D9E75]/15 text-[#1D9E75]">SEPA</span>}
+            {r.kell && <span className="px-1.5 py-0.5 rounded text-[14px] font-bold bg-[#378ADD]/15 text-[#378ADD]">Kell</span>}
+            {r.breakout && <span className="px-1.5 py-0.5 rounded text-[14px] font-bold bg-[#EF9F27]/15 text-[#EF9F27]">BO</span>}
+            {!r.sepa && !r.kell && !r.breakout && <span className="text-[#a3aabb] text-[14px]">—</span>}
           </div>
         </td>
       </tr>
@@ -212,7 +212,7 @@ export default function PeerComparisonTable({
       <div className="px-5 py-4 border-b border-white/[0.06] flex items-center justify-between gap-3">
         <div>
           <h2 className="text-[18px] font-semibold text-ink">เทียบกลุ่ม {groupLabel}</h2>
-          <p className="text-[12px] text-[#848ca0] mt-0.5">
+          <p className="text-[14px] text-[#a3aabb] mt-0.5">
             {usedFallback
               ? `กลุ่ม ${subsector} มีน้อยกว่า 3 ตัว แสดงระดับ sector "${sector}" แทน (${peers.length} ตัว)`
               : `${peers.length} หุ้นใน subsector เดียวกัน`}
@@ -221,7 +221,7 @@ export default function PeerComparisonTable({
         {!expanded && scanned.length > DEFAULT_WINDOW && (
           <button
             onClick={() => setExpanded(true)}
-            className="flex-shrink-0 px-3 py-1.5 rounded-lg text-[12px] font-semibold bg-white/[0.06] text-white/70 hover:bg-white/[0.1] hover:text-white transition-colors"
+            className="flex-shrink-0 min-h-11 px-3.5 rounded-lg text-[14px] font-semibold bg-white/[0.06] text-white/70 hover:bg-white/[0.1] hover:text-white transition-colors"
           >
             ดูทั้งหมด ({scanned.length})
           </button>
@@ -240,7 +240,7 @@ export default function PeerComparisonTable({
               <SortTh label="ROE" k="roe" className="hidden md:table-cell" />
               <SortTh label="RevGrowth" k="revGrowth" />
               <SortTh label="NPGrowth" k="npGrowth" />
-              <th className="px-3 py-2 text-[12px] font-semibold text-[#848ca0]">Signals</th>
+              <th className="px-3 py-2 text-[14px] font-semibold text-[#a3aabb]">Signals</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.04]">
@@ -250,7 +250,7 @@ export default function PeerComparisonTable({
       </div>
       {unscanned.length > 0 && (
         <details className="border-t border-white/[0.06]">
-          <summary className="px-5 py-2.5 text-[12px] text-[#848ca0] cursor-pointer hover:text-white/70 transition-colors select-none">
+          <summary className="px-5 py-2.5 text-[14px] text-[#a3aabb] cursor-pointer hover:text-white/70 transition-colors select-none">
             ไม่มีข้อมูลสแกน ({unscanned.length} ตัว) — กองทุนอสังหา/REIT ที่ไม่อยู่ในชุดสแกน
           </summary>
           <div className="overflow-x-auto">

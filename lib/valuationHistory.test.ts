@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildBasis, dividendYears, ratioSeries, stats } from './valuationHistory';
+import { basisStale, buildBasis, dividendYears, ratioSeries, stats } from './valuationHistory';
 
 const row = (type: string, pts: [string, number][], currencyCode = 'THB') => ({ meta: { type: [type] }, [type]: pts.map(([asOfDate, raw]) => ({ asOfDate, currencyCode, reportedValue: { raw } })) });
 const Y: [string, number][] = [['2024-12-31', 100], ['2025-12-31', 200]];
@@ -28,5 +28,9 @@ describe('valuationHistory', () => {
     expect(stats(p, 't60')).toBeNull();
     expect(stats(p.slice(0, 51), 't50')).toBeNull();
     expect(dividendYears([{ date: '2025-05-06', amount: 1 }, { date: '2026-04-30', amount: 1 }, { date: '2026-09-01', amount: 0.5 }])).toEqual([{ year: 2026, total: 1.5, times: 2 }, { year: 2025, total: 1, times: 1 }]);
+  });
+  it('งบค้างเกิน 115 วัน = เก่า', () => {
+    const b = [{ from: '2026-08-14', eps: 1, bvps: 1 }], at = (d: string) => Date.parse(d);
+    expect([basisStale(b, at('2026-11-14')), basisStale(b, at('2027-01-02')), basisStale([], 0)]).toEqual([false, true, false]);
   });
 });

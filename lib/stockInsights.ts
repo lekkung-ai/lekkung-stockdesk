@@ -5,6 +5,7 @@
 
 import type { LightStats } from '@/lib/reportCardLight';
 import type { PlanChip } from './strategyPage';
+import { SCAN_LABELS } from './reportCard';
 import { RC_SMALL_N } from './reportCardMeta';
 
 export type Tone = 'good' | 'bad' | 'neutral';
@@ -135,7 +136,7 @@ function toSetupRow(scan: string, s: RawSetup): SetupRow | null {
   const entryPrice = num(s.entry_price);
   if (!entryDate || entryPrice == null) return null;
   return {
-    scan, label: RC_SCAN_LABEL[scan] ?? scan, seq: num(s.setup_seq),
+    scan, label: RC_SCAN_LABEL[scan] ?? SCAN_LABELS[scan] ?? scan, seq: num(s.setup_seq),
     entryDate, entryPrice, holdingDays: num(s.holding_days),
     returnPct: num(s.return_pct), mfePct: num(s.mfe_pct), maePct: num(s.mae_pct),
     status: s.status === 'open' ? 'open' : 'closed',
@@ -174,7 +175,7 @@ const NO_STAGE = 'ไม่มีข้อมูล';
 /** สถิติ Report Card ของ setup ที่เปิดอยู่: by_stage ของ stage ตอนเข้า · n < 30 / ไม่มี stage → ภาพรวมของสแกน */
 export function statForSetup(scan: string, stageAtEntry: string | null, summary: RawSummary | null | undefined): StatRow | null {
   if (!summary) return null;
-  const label = RC_SCAN_LABEL[scan] ?? scan;
+  const label = RC_SCAN_LABEL[scan] ?? SCAN_LABELS[scan] ?? scan;
   const byStage = Array.isArray(summary.by_stage) ? (summary.by_stage as Record<string, unknown>[]) : [];
   const hit = stageAtEntry && stageAtEntry !== NO_STAGE ? byStage.find(b => b.stage === stageAtEntry) : undefined;
   const hitN = hit ? num(hit.n) : null;

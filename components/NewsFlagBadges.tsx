@@ -29,13 +29,13 @@ function tip(f: NewsFlag): string {
 
 function Badge({ flag, large = false }: { flag: NewsFlag; large?: boolean }) {
   const href = safeLink(flag.link);
-  const cls = `group/flag relative inline-flex items-center px-1.5 py-px rounded border ${large ? 'text-[12px]' : 'text-[10px]'} font-semibold leading-tight whitespace-nowrap focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${STYLE[flag.severity] ?? STYLE.gray}`;
+  const cls = `group/flag relative inline-flex items-center px-1.5 py-px rounded border ${large ? 'text-[14px]' : 'text-[10px]'} font-semibold leading-tight whitespace-nowrap focus:outline-none focus-visible:ring-1 focus-visible:ring-white/50 ${STYLE[flag.severity] ?? STYLE.gray}`;
   const body = (
     <>
       {flag.label}
       <span
         role="tooltip"
-        className={`pointer-events-none absolute left-0 top-full z-30 mt-1 hidden w-max max-w-[320px] whitespace-normal rounded-md border border-white/15 bg-[#1b1f2a] px-2 py-1.5 ${large ? 'text-[12px]' : 'text-[11px]'} font-normal text-white/85 shadow-lg group-hover/flag:block group-focus/flag:block`}
+        className={`pointer-events-none absolute left-0 top-full z-30 mt-1 hidden w-max max-w-[320px] whitespace-normal rounded-md border border-white/15 bg-[#1b1f2a] px-2 py-1.5 ${large ? 'text-[14px]' : 'text-[11px]'} font-normal text-white/85 shadow-lg group-hover/flag:block group-focus/flag:block`}
       >
         {tip(flag)}
       </span>
@@ -78,7 +78,7 @@ export default function NewsFlagBadges({ ticker, className = '', large = false }
       {more.length > 0 && (
         <span
           tabIndex={0}
-          className={`${large ? 'text-[12px]' : 'text-[10px]'} text-white/45 px-1 rounded border border-white/15`}
+          className={`${large ? 'text-[14px]' : 'text-[10px]'} text-white/45 px-1 rounded border border-white/15`}
           title={more.map(f => `${f.label} · ${tip(f)}`).join('\n')}
           onClick={e => e.stopPropagation()}
         >

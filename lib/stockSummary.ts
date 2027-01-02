@@ -52,6 +52,8 @@ export interface FundSummaryInput {
   fairUpsidePct: number | null;
   /** กำไรสุทธิไตรมาสล่าสุด YoY % (F45) · null = ไม่มี */
   profitYoYPct: number | null;
+  /** P/E ตอนนี้แพงกว่ากี่ % ของช่วงราว 4 ปีของหุ้นเอง (0–100) · null / ไม่ส่ง = ไม่มีข้อมูล */
+  pastBelowPct?: number | null;
 }
 
 /**
@@ -68,6 +70,13 @@ export function fundSummary(input: FundSummaryInput): SummaryLine | null {
     if (u < -VALUE_BAND_PCT) { parts.push(`ราคาสูงกว่ามูลค่าประเมิน ~${x}%`); score -= 1; }
     else if (u > VALUE_BAND_PCT) { parts.push(`ราคาต่ำกว่ามูลค่าประเมิน ~${x}%`); score += 1; }
     else parts.push('ราคาใกล้มูลค่าประเมิน');
+  }
+  const p = input.pastBelowPct;
+  if (p != null && (p < 35 || p > 65)) {
+    const text = p < 35 ? 'ถูกเมื่อเทียบอดีตของตัวเอง' : 'แพงเมื่อเทียบอดีตของตัวเอง', side = p < 35 ? 1 : -1;
+    // สวนทางกับมูลค่าประเมิน → เชื่อมด้วย "แต่" ให้อ่านเป็นเรื่องเดียวกัน
+    if (parts.length && score === -side) parts[0] += ` แต่${text}`; else parts.push(text);
+    score += side;
   }
   const y = input.profitYoYPct;
   if (y != null && Number.isFinite(y)) {

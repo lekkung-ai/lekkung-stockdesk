@@ -22,6 +22,8 @@ export const ROWS: Record<StatementId, RowDef[]> = {
     { key: 'eps', label: 'กำไรต่อหุ้น (บาท)', fields: ['BasicEPS', 'DilutedEPS'], kind: 'number' },
     { key: 'grossMargin', label: 'อัตรากำไรขั้นต้น', fields: [], kind: 'percent' },
     { key: 'netMargin', label: 'อัตรากำไรสุทธิ', fields: [], kind: 'percent' },
+    { key: 'roe', label: 'ROE', fields: [], kind: 'percent' },
+    { key: 'roa', label: 'ROA', fields: [], kind: 'percent' },
   ],
   balance: [
     { key: 'cash', label: 'เงินสด', fields: ['CashAndCashEquivalents', 'CashCashEquivalentsAndShortTermInvestments'] },
@@ -35,6 +37,7 @@ export const ROWS: Record<StatementId, RowDef[]> = {
     { key: 'liabilities', label: 'หนี้สินรวม', fields: ['TotalLiabilitiesNetMinorityInterest'], strong: true },
     { key: 'retained', label: 'กำไรสะสม', fields: ['RetainedEarnings'] },
     { key: 'equity', label: 'ส่วนของผู้ถือหุ้นบริษัทใหญ่', fields: ['StockholdersEquity', 'CommonStockEquity'], strong: true },
+    { key: 'de', label: 'หนี้สินรวม/ทุน (เท่า)', fields: [], kind: 'number' },
   ],
   cash: [
     { key: 'cfo', label: 'เงินสดจากการดำเนินงาน', fields: ['OperatingCashFlow'], strong: true },
@@ -80,12 +83,14 @@ export function buildStatements(results: Results): Statements {
       const v = periods.map(d => m?.get(d) ?? null);
       if (v.some(x => x != null)) rows[key] = v;
     }
-    const pct = (key: string, num?: (number | null)[]) => {
-      const v = periods.map((_, i) => { const a = num?.[i], b = rows.revenue?.[i]; return a != null && b ? (a / b) * 100 : null; });
+    const ratio = (key: string, num?: (number | null)[], den?: (number | null)[], k = 100) => {
+      const v = periods.map((_, i) => { const a = num?.[i], b = den?.[i]; return a != null && b != null && b > 0 ? (a / b) * k : null; });
       if (v.some(x => x != null)) rows[key] = v;
     };
-    pct('grossMargin', rows.gross);
-    pct('netMargin', rows.net);
+    ratio('grossMargin', rows.gross, rows.revenue);
+    ratio('netMargin', rows.net, rows.revenue);
+    if (kind === 'annual') { ratio('roe', rows.net, rows.equity); ratio('roa', rows.net, rows.assets); } // ไตรมาสเดียวเทียบทั้งปีไม่ได้
+    ratio('de', rows.liabilities, rows.equity, 1);
     return { periods, rows };
   };
   return { currency, annual: build('annual'), quarterly: build('quarterly') };
@@ -106,4 +111,10 @@ export function periodLabel(date: string, kind: PeriodKind): string {
   const [y, m] = date.split('-').map(Number);
   const month = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][m - 1];
   return kind === 'annual' ? (m === 12 ? `${y + 543}` : `${month} ${y + 543}`) : `${month} ${String(y + 543).slice(2)}`;
+}
+
+/** กำไรสุทธิไตรมาสล่าสุด — ใช้แทนเมื่อไม่มีรายงาน F45 · ไม่มีข้อมูล → null */
+export function latestQuarterProfit(s: Statements | null): { label: string; value: number; yoy: number | null } | null {
+  const q = s?.quarterly, v = q?.rows.net?.[0];
+  return q && v != null ? { label: periodLabel(q.periods[0], 'quarterly'), value: v, yoy: yoy(q, 'net', 0) } : null;
 }

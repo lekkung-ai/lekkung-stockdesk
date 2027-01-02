@@ -90,7 +90,7 @@ export function formatStockContext(ctx: StockContext): string {
   lines.push(`Ticker: ${ctx.ticker}`);
   lines.push(`Market Stage: ${ctx.stage ?? 'ไม่มีข้อมูล (ไม่อยู่ในชุดสแกน)'}`);
   lines.push(`RS Score: ${ctx.rsScore ?? 'ไม่มีข้อมูล'}`);
-  lines.push(`Combo Score: ${ctx.comboScore != null ? `${ctx.comboScore}/4` : 'ไม่มีข้อมูล'}`);
+  lines.push(`Combo Score: ${ctx.comboScore != null ? `${ctx.comboScore}` : 'ไม่มีข้อมูล'}`);
   lines.push(`ผ่าน SEPA Trend Template: ${ctx.sepa == null ? 'ไม่มีข้อมูล' : ctx.sepa ? 'ผ่าน' : 'ไม่ผ่าน'}`);
   lines.push(`ผ่าน Oliver Kell EMAC: ${ctx.kell == null ? 'ไม่มีข้อมูล' : ctx.kell ? 'ผ่าน' : 'ไม่ผ่าน'}`);
   if (ctx.lowLiquidity) {

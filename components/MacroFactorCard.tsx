@@ -16,7 +16,7 @@ export default function MacroFactorCard({ items: commodities }: { items: MacroFa
     <div className="bg-[#13161e] border border-white/[0.07] rounded-xl overflow-hidden">
       <div className="px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
         <h2 className="text-section text-ink">ปัจจัยมหภาคที่เกี่ยวข้อง</h2>
-        <Link href="/macro" className="text-label text-[#5B9BD5] hover:text-[#8FC1EA] transition-colors">
+        <Link href="/macro" className="text-[14px] text-[#5B9BD5] hover:text-[#8FC1EA] transition-colors">
           ดู Macro & Commodities →
         </Link>
       </div>
@@ -56,16 +56,16 @@ export default function MacroFactorCard({ items: commodities }: { items: MacroFa
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <p className="text-body text-ink font-medium truncate">{c.name_th}</p>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${impactBadgeStyle}`}>
+                  <span className={`text-[14px] font-bold px-2 py-0.5 rounded border ${impactBadgeStyle}`}>
                     {impactText}
                   </span>
                   {isSynthetic && (
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-purple-500/10 text-purple-300 border-purple-500/20">
+                    <span className="text-[14px] font-bold px-1.5 py-0.5 rounded border bg-purple-500/10 text-purple-300 border-purple-500/20">
                       ค่าประมาณ
                     </span>
                   )}
                 </div>
-                <p className="text-label text-meta truncate mt-0.5">
+                <p className="text-[14px] text-meta truncate mt-0.5">
                   {c.symbol} · {hasValidPrice ? `${formatPrice(c.latest.close)} ${c.unit}` : 'ไม่มีข้อมูล'}{priceDateStr}
                 </p>
               </div>

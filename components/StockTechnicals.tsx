@@ -25,27 +25,27 @@ export default function StockTechnicals({ ticker }: { ticker: string }) {
     ['ATR (14)', `${t.atrPct.toFixed(1)}%`, `แกว่งวันละราว ${t.atr.toFixed(2)} บาท`],
   ];
   return (
-    <div className="@container mt-4 rounded-xl border border-white/[0.07] bg-[#13161e] p-4" data-testid="technicals">
+    <div className="@container rounded-xl border border-white/[0.07] bg-[#13161e] p-4" data-testid="technicals">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3">
-        <h3 className="text-[16px] font-semibold text-[#eceef3]">ตัวชี้วัดเทคนิค</h3>
-        <span className={`text-[13px] ${MUTED}`}>แท่งวัน {new Date(t.date).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' })}{t.relVol != null && ` · วอลุ่ม ${t.relVol.toFixed(1)} เท่าของเฉลี่ย 20 วัน`}</span>
+        <h3 className="text-[17px] font-semibold text-[#eceef3]">ตัวชี้วัดเทคนิค</h3>
+        <span className={`text-[14px] ${MUTED}`}>แท่งวัน {new Date(t.date).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' })}{t.relVol != null && ` · วอลุ่ม ${t.relVol.toFixed(1)} เท่าของเฉลี่ย 20 วัน`}</span>
       </div>
       <div className="grid grid-cols-2 gap-2 @lg:grid-cols-3">
         {tiles.map(([label, value, read]) => (
           <div key={label} className="min-w-0 rounded-lg bg-white/[0.035] px-3 py-2.5">
-            <div className={`text-[13px] font-medium ${MUTED}`}>{label}</div>
+            <div className={`text-[14px] font-medium ${MUTED}`}>{label}</div>
             <div className="mt-0.5 text-[18px] font-semibold leading-snug text-[#eceef3]">{value}</div>
-            <div className="mt-0.5 text-[13px] text-[#b4bac8]">{read}</div>
+            <div className="mt-0.5 text-[14px] text-[#b4bac8]">{read}</div>
           </div>
         ))}
       </div>
-      <h4 className={`mb-1.5 mt-3 text-[13px] font-medium ${MUTED}`}>ราคาห่างจากเส้นค่าเฉลี่ย</h4>
-      <div className="grid grid-cols-5 gap-1 text-center">
+      <h4 className={`mb-1.5 mt-3 text-[14px] font-medium ${MUTED}`}>ราคาห่างจากเส้นค่าเฉลี่ย</h4>
+      <div className="grid grid-cols-3 gap-x-1 gap-y-3 text-center @md:grid-cols-5">
         {t.ma.map(m => (
           <div key={m.label} className="min-w-0">
-            <div className={`text-[13px] ${MUTED}`}>{m.label}</div>
+            <div className={`text-[14px] ${MUTED}`}>{m.label}</div>
             <div className={`text-[15px] font-semibold ${m.dist == null ? MUTED : m.dist >= 0 ? 'text-[#1D9E75]' : 'text-[#E24B4A]'}`}>{m.dist == null ? '—' : `${sign(m.dist)}%`}</div>
-            <div className={`text-[13px] ${MUTED}`}>{m.value?.toFixed(2) ?? ''}</div>
+            <div className={`text-[14px] ${MUTED}`}>{m.value?.toFixed(2) ?? ''}</div>
           </div>
         ))}
       </div>

@@ -1,7 +1,8 @@
 'use client';
 // หน้าหุ้น: P/E และ P/BV เทียบกับอดีตของตัวเอง + ปันผลต่อหุ้นรายปี (lib/valuationHistory.ts)
-import { useEffect, useMemo, useState } from 'react';
-import { dividendYears, ratioSeries, stats, type Basis, type Dividend, type ValPoint } from '@/lib/valuationHistory';
+// useValuationHistory() โหลด/คำนวณครั้งเดียว → การ์ดสรุป การ์ดมูลค่า และส่วนงบใช้ค่าเดียวกัน
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { basisStale, dividendYears, ratioSeries, stats, type Basis, type Dividend, type ValPoint, type ValStats } from '@/lib/valuationHistory';
 
 const MUTED = 'text-[#a3aabb]';
 const W = 1000, H = 200;
@@ -18,69 +19,84 @@ function Line({ points, median, label }: { points: ValPoint[]; median: number; l
         <line x1="0" x2={W} y1={y(median)} y2={y(median)} stroke="#a3aabb" strokeDasharray="6 6" vectorEffect="non-scaling-stroke" />
         <polyline fill="none" stroke="#8b9cff" strokeWidth="2" vectorEffect="non-scaling-stroke" points={points.map((p, i) => `${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ')} />
       </svg>
-      <div className={`mt-1 flex justify-between text-[13px] ${MUTED}`}><span>{monthTh(points[0].time)}</span><span>เส้นประ = ค่ากลาง</span><span>{monthTh(points[points.length - 1].time)}</span></div>
+      <div className={`mt-1 flex justify-between text-[14px] ${MUTED}`}><span>{monthTh(points[0].time)}</span><span>เส้นประ = ค่ากลาง</span><span>{monthTh(points[points.length - 1].time)}</span></div>
     </div>
   );
 }
 
-export default function StockValuationHistory({ ticker, basis }: { ticker: string; basis: Basis[] }) {
-  const [got, setGot] = useState<{ bars: { time: string; close: number }[]; dividends: Dividend[] } | null>(null);
+type Key = 'eps' | 'bvps';
+export interface ValuationHistory { pe: { points: ValPoint[]; s: ValStats } | null; pb: { points: ValPoint[]; s: ValStats } | null; years: ReturnType<typeof dividendYears>; stale: boolean; lastFrom: string | null }
+
+export function useValuationHistory(ticker: string, basis: Basis[] | null): ValuationHistory | null {
+  const [got, setGot] = useState<{ bars: { time: string; close: number }[]; dividends: Dividend[]; at: number } | null>(null);
   useEffect(() => {
     let live = true;
     fetch(`/api/chart/${encodeURIComponent(ticker)}?interval=1wk&range=5y&events=div&soft=1`).then(r => (r.ok ? r.json() : null))
-      .then(j => { if (live && Array.isArray(j?.data)) setGot({ bars: j.data, dividends: j.dividends ?? [] }); }).catch(() => {});
+      .then(j => { if (live && Array.isArray(j?.data)) setGot({ bars: j.data, dividends: j.dividends ?? [], at: Date.now() }); }).catch(() => {});
     return () => { live = false; };
   }, [ticker]);
-  const blocks = useMemo(() => {
-    if (!got) return [];
-    const last = got.bars[got.bars.length - 1]?.time;
-    return ([['P/E', 'eps'], ['P/BV', 'bvps']] as const).flatMap(([name, key]) => {
-      const points = ratioSeries(got.bars, basis, key), s = stats(points, last);
-      return s ? [{ name, points, s }] : [];
-    });
+  return useMemo(() => {
+    if (!got) return null;
+    const last = got.bars[got.bars.length - 1]?.time, b = basis ?? [], stale = basisStale(b, got.at);
+    const one = (key: Key) => { const points = ratioSeries(got.bars, b, key), s = stale ? null : stats(points, last); return s ? { points, s } : null; };
+    return { pe: one('eps'), pb: one('bvps'), years: dividendYears(got.dividends).slice(0, 6), stale, lastFrom: b[b.length - 1]?.from ?? null };
   }, [got, basis]);
-  const years = useMemo(() => dividendYears(got?.dividends ?? []).slice(0, 6), [got]);
-  if (!got || (!blocks.length && !years.length)) return null;
+}
+
+const CARD = 'rounded-xl border border-white/[0.07] bg-[#13161e] p-4';
+
+export default function StockValuationHistory({ ticker, data, hasBasis, children }: { ticker: string; data: ValuationHistory | null; hasBasis: boolean; children?: ReactNode }) {
+  const [want, setWant] = useState<'P/E' | 'P/BV'>('P/E');
+  const blocks = ([['P/E', data?.pe], ['P/BV', data?.pb]] as const).flatMap(([name, b]) => (b ? [{ name, ...b }] : []));
+  const b = blocks.find(x => x.name === want) ?? blocks[0];
+  const d = b?.name === 'P/E' ? 1 : 2;
   return (
-    <section data-testid="valuation-history">
-      <h2 className="mb-3 flex items-center gap-2.5 text-[18px] font-semibold text-[#eceef3]">
-        <span className="inline-block h-4 w-[3px] rounded bg-[#fbbf24]" />ถูกหรือแพงเทียบกับอดีต
-      </h2>
-      <div className="space-y-5 rounded-xl border border-white/[0.07] bg-[#13161e] p-4">
-        {blocks.length > 0 && (
-          <div className={`grid gap-6 ${blocks.length > 1 ? 'md:grid-cols-2' : ''}`}>
-            {blocks.map(({ name, points, s }) => (
-              <div key={name} className="min-w-0">
-                <div className="flex flex-wrap items-baseline gap-x-3">
-                  <h3 className="text-[16px] font-semibold text-[#eceef3]">{name}</h3>
-                  <span className="text-[22px] font-semibold text-[#eceef3]">{s.now.toFixed(name === 'P/E' ? 1 : 2)}</span>
-                  <span className={`text-[15px] ${MUTED}`}>ค่ากลาง {s.median.toFixed(name === 'P/E' ? 1 : 2)}</span>
-                </div>
-                <p className="mb-2 text-[15px] text-[#b4bac8]">
-                  {s.below < 50 ? `ถูกกว่า ${Math.round(100 - s.below)}% ของช่วงที่ผ่านมา` : `แพงกว่า ${Math.round(s.below)}% ของช่วงที่ผ่านมา`} (ต่ำสุด {s.min.toFixed(1)} · สูงสุด {s.max.toFixed(1)})
-                </p>
-                <Line points={points} median={s.median} label={`${name} ย้อนหลังของ ${ticker}`} />
-              </div>
-            ))}
+    <div className={CARD} data-testid="valuation-history">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[17px] font-semibold text-[#eceef3]">เทียบกับอดีตของตัวเอง</h3>
+        {blocks.length > 1 && (
+          <div role="group" aria-label="เลือกค่า" className="flex rounded-lg border border-white/[0.09] p-0.5">
+            {blocks.map(x => <button key={x.name} type="button" aria-pressed={b.name === x.name} onClick={() => setWant(x.name)} className={`min-h-11 rounded-md px-3.5 text-[15px] ${b.name === x.name ? 'bg-white/[0.1] font-semibold text-white' : `${MUTED} hover:text-white`}`}>{x.name}</button>)}
           </div>
         )}
-        {got.bars.length > 0 && blocks.every(b => b.name !== 'P/E') && basis.length > 0 && <p className={`text-[15px] ${MUTED}`}>ไม่แสดง P/E: กำไร 12 เดือนล่าสุดติดลบ หรือข้อมูลย้อนหลังไม่ถึง 1 ปี</p>}
-        {years.length > 0 && (
-          <div>
-            <h3 className="mb-2 text-[16px] font-semibold text-[#eceef3]">ปันผลต่อหุ้นย้อนหลัง</h3>
-            <dl className="flex flex-wrap gap-2">
-              {years.map(y => (
-                <div key={y.year} className="min-w-[92px] rounded-lg bg-white/[0.035] px-3 py-2.5">
-                  <dt className={`text-[13px] ${MUTED}`}>{y.year + 543}</dt>
-                  <dd className="text-[18px] font-semibold text-[#eceef3]">{Number(y.total.toFixed(4))}</dd>
-                  <dd className={`text-[13px] ${MUTED}`}>{y.times} ครั้ง</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        )}
-        <p className={`text-[13px] ${MUTED}`}>คำนวณจากราคารายสัปดาห์และงบของ Yahoo Finance · ใช้ตัวเลขงบหลังวันที่ควรประกาศแล้วเท่านั้น{years.length > 0 && ' · ปันผลเป็นบาท นับตามปีของวัน XD ย้อนหลัง 5 ปี'}</p>
       </div>
-    </section>
+      {b ? (
+        <>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-3">
+            <span className="text-[26px] font-bold leading-tight text-[#eceef3]" data-testid="past-now">{b.s.now.toFixed(d)} เท่า</span>
+            <span className={`text-[15px] ${MUTED}`}>ค่ากลาง {b.s.median.toFixed(d)} · ต่ำสุด {b.s.min.toFixed(d)} · สูงสุด {b.s.max.toFixed(d)}</span>
+          </div>
+          <p className="mb-3 text-[16px] text-[#eceef3]">{b.s.below < 50 ? `ตอนนี้ถูกกว่า ${Math.round(100 - b.s.below)}% ของช่วงที่ผ่านมา` : `ตอนนี้แพงกว่า ${Math.round(b.s.below)}% ของช่วงที่ผ่านมา`}</p>
+          <Line points={b.points} median={b.s.median} label={`${b.name} ย้อนหลังของ ${ticker}`} />
+          {b.name === 'P/BV' && !data?.pe && <p className={`mt-2 text-[14px] ${MUTED}`}>ไม่มี P/E เพราะกำไร 12 เดือนล่าสุดติดลบหรือข้อมูลไม่ครบ</p>}
+        </>
+      ) : (
+        <p className={`py-4 text-[15px] ${data?.stale ? 'text-[#EF9F27]' : MUTED}`} data-testid={data?.stale ? 'past-stale' : undefined}>
+          {data?.stale ? 'งบใน Yahoo ยังไม่อัปเดตงวดล่าสุด จึงยังไม่สรุปว่าถูกหรือแพงกว่าอดีต' : data || !hasBasis ? 'ข้อมูลย้อนหลังไม่พอเทียบ (ต้องมีอย่างน้อย 1 ปี และงบเป็นเงินบาท)' : 'กำลังโหลด…'}
+        </p>
+      )}
+      {children}
+      {b && <p className={`mt-3 text-[14px] ${MUTED}`}>คิดจากราคารายสัปดาห์และงบของ Yahoo Finance · ใช้ตัวเลขงบหลังวันที่ควรประกาศแล้ว</p>}
+    </div>
+  );
+}
+
+/** ปันผลต่อหุ้นรายปี (ส่วนงบการเงิน) */
+export function DividendYears({ years }: { years: ValuationHistory['years'] }) {
+  if (!years.length) return null;
+  return (
+    <div data-testid="dividend-years">
+      <h3 className="mb-2 mt-5 text-[17px] font-semibold text-[#eceef3]">ปันผลต่อหุ้น (บาท)</h3>
+      <dl className="flex flex-wrap gap-2">
+        {years.map(y => (
+          <div key={y.year} className="min-w-[88px] rounded-lg bg-white/[0.035] px-3 py-2.5">
+            <dt className={`text-[14px] ${MUTED}`}>{y.year + 543}</dt>
+            <dd className="text-[18px] font-semibold text-[#eceef3]">{Number(y.total.toFixed(4))}</dd>
+            <dd className={`text-[14px] ${MUTED}`}>{y.times} ครั้ง</dd>
+          </div>
+        ))}
+      </dl>
+      <p className={`mt-2 text-[14px] ${MUTED}`}>นับตามปีของวัน XD ย้อนหลัง 5 ปี · Yahoo Finance</p>
+    </div>
   );
 }

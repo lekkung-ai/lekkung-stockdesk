@@ -63,3 +63,9 @@ describe('rsRankInGroup', () => {
     expect(rsRankInGroup('A', [{ ticker: 'A', rs: 50 }])).toBeNull();
   });
 });
+
+describe('fundSummary + อดีตของตัวเอง', () => {
+  it('สวนทาง → แต่ · สีกลาง', () => expect(fundSummary({ fairUpsidePct: -26, profitYoYPct: null, pastBelowPct: 19 })).toEqual({ text: 'ราคาสูงกว่ามูลค่าประเมิน ~26% แต่ถูกเมื่อเทียบอดีตของตัวเอง', tone: 'neutral' }));
+  it('ทางเดียวกัน', () => expect(fundSummary({ fairUpsidePct: -26, profitYoYPct: null, pastBelowPct: 90 })).toEqual({ text: 'ราคาสูงกว่ามูลค่าประเมิน ~26% · แพงเมื่อเทียบอดีตของตัวเอง', tone: 'bad' }));
+  it('กลาง ๆ = ไม่พูดถึง', () => expect(fundSummary({ fairUpsidePct: 0, profitYoYPct: null, pastBelowPct: 50 })?.text).toBe('ราคาใกล้มูลค่าประเมิน'));
+});
